@@ -12,6 +12,7 @@ import 'package:flutter/material.dart';
 
 import '../app_prefs.dart';
 import '../languages.dart';
+import '../phrasebook/thai_gender.dart';
 import '../turn/turn_machine.dart';
 import '../turn/turn_state.dart';
 import 'ocr_screen.dart';
@@ -94,6 +95,8 @@ class _TakeTurnsScreenState extends State<TakeTurnsScreen> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 _DirectionBar(machine: machine),
+                const SizedBox(height: 4),
+                _PartnerGenderChip(machine: machine),
                 const SizedBox(height: 8),
                 _RecordingIndicator(isRecording: machine.isRecording),
                 const SizedBox(height: 16),
@@ -122,6 +125,41 @@ class _TakeTurnsScreenState extends State<TakeTurnsScreen> {
             ),
           );
         },
+      ),
+    );
+  }
+}
+
+/// Live "who am I talking with" indicator. Auto-detected from the other person's
+/// Thai gender markers; tap to override (unknown → male → female → unknown).
+class _PartnerGenderChip extends StatelessWidget {
+  const _PartnerGenderChip({required this.machine});
+  final TurnMachine machine;
+
+  @override
+  Widget build(BuildContext context) {
+    final Gender? g = machine.partnerGender;
+    final IconData icon = g == Gender.female
+        ? Icons.female
+        : g == Gender.male
+            ? Icons.male
+            : Icons.person_outline;
+    final String who = g == Gender.female
+        ? 'a woman'
+        : g == Gender.male
+            ? 'a man'
+            : 'unknown';
+    final String tag = g == null
+        ? ' — tap to set'
+        : machine.partnerGenderAuto
+            ? ' (detected)'
+            : ' (manual)';
+    return Center(
+      child: ActionChip(
+        avatar: Icon(icon, size: 18),
+        label: Text('Talking with: $who$tag'),
+        onPressed: machine.cyclePartnerGender,
+        visualDensity: VisualDensity.compact,
       ),
     );
   }

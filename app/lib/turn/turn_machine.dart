@@ -22,6 +22,8 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 
 import '../audio/audio_route.dart';
+import '../languages.dart';
+import '../phrasebook/thai_gender.dart';
 import '../pipeline/pipeline_events.dart';
 import '../pipeline/preparable.dart';
 import '../pipeline/speech_recognizer.dart';
@@ -51,6 +53,29 @@ class TurnMachine extends ChangeNotifier {
 
   /// Called whenever the language pair changes, so it can be persisted.
   final void Function(LangCode myLang, LangCode theirLang)? onLanguagesChanged;
+
+  /// The other person's gender — auto-detected from how they speak (their own
+  /// Thai gender markers), or set manually. null = unknown. Used where the
+  /// listener's gender actually changes the translation (compliments, Spanish
+  /// adjective agreement). The owner's own gender is separate and always applies.
+  Gender? partnerGender;
+  bool _partnerGenderManual = false;
+  bool get partnerGenderAuto => !_partnerGenderManual;
+
+  /// Tap-cycle: unknown(auto) → male → female → unknown(auto).
+  void cyclePartnerGender() {
+    if (partnerGender == null) {
+      partnerGender = Gender.male;
+      _partnerGenderManual = true;
+    } else if (partnerGender == Gender.male) {
+      partnerGender = Gender.female;
+      _partnerGenderManual = true;
+    } else {
+      partnerGender = null;
+      _partnerGenderManual = false; // resume auto-detection
+    }
+    notifyListeners();
+  }
 
   // ---- Observable state (UI binds to these) ------------------------------
 
@@ -205,6 +230,17 @@ class TurnMachine extends ChangeNotifier {
     }
 
     sourceText = text;
+
+    // If the OTHER person just spoke Thai, detect their gender from their own
+    // markers (ค่ะ/ฉัน → female, ครับ/ผม → male). Manual override wins.
+    final Turn turn = _turn!;
+    if (turn.direction == TurnDirection.theirsToMine &&
+        languageFor(turn.sourceLang).mtCode == 'th' &&
+        !_partnerGenderManual) {
+      final Gender? detected = detectThaiGender(text);
+      if (detected != null) partnerGender = detected;
+    }
+
     notifyListeners();
     if (text.trim().isEmpty) {
       _fail("Didn't catch that — try again.");
@@ -214,7 +250,6 @@ class TurnMachine extends ChangeNotifier {
     _stageClock
       ..reset()
       ..start();
-    final Turn turn = _turn!;
     _mtSub =
         _translator.translate(text, turn.sourceLang, turn.targetLang).listen(
       (MtEvent e) {

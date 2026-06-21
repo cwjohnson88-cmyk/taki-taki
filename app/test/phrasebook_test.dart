@@ -34,6 +34,22 @@ void main() {
     });
   });
 
+  group('detectThaiGender', () {
+    test('female particle → female', () {
+      expect(detectThaiGender('สวัสดีค่ะ'), Gender.female);
+      expect(detectThaiGender('เท่าไหร่คะ'), Gender.female);
+    });
+    test('male particle → male', () {
+      expect(detectThaiGender('สวัสดีครับ'), Gender.male);
+    });
+    test('female pronoun → female', () {
+      expect(detectThaiGender('ฉันไม่เข้าใจ'), Gender.female);
+    });
+    test('no marker → null', () {
+      expect(detectThaiGender('ห้องน้ำอยู่ที่ไหน'), isNull);
+    });
+  });
+
   group('Phrasebook.lookup with gender', () {
     final book = Phrasebook(
       const [

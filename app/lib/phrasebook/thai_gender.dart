@@ -33,3 +33,17 @@ String genderizeRoman(String maleRoman, Gender gender, {required bool isQuestion
   s = s.replaceAll('kráp', isQuestion ? 'ká' : 'kâ');
   return s;
 }
+
+/// Detect the SPEAKER's gender from a Thai utterance by their own gender
+/// markers — used to figure out who the owner is talking to. Returns null when
+/// no marker is present (people often drop them). Particles are checked before
+/// pronouns (stronger signal); manual override should take precedence upstream.
+Gender? detectThaiGender(String thai) {
+  if (thai.contains('ค่ะ') || thai.contains('คะ')) return Gender.female;
+  if (thai.contains('ครับ') || thai.contains('คับ')) return Gender.male;
+  if (thai.contains('ดิฉัน') || thai.contains('ฉัน') || thai.contains('หนู')) {
+    return Gender.female;
+  }
+  if (thai.contains('กระผม') || thai.contains('ผม')) return Gender.male;
+  return null;
+}
