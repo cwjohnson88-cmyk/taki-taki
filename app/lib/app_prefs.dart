@@ -13,6 +13,7 @@ class AppPrefs {
   static const String _kMyLang = 'my_lang';
   static const String _kTheirLang = 'their_lang';
   static const String _kGender = 'owner_gender';
+  static const String _kGoogleKey = 'google_api_key';
 
   /// Default for the OTHER side until the user changes it.
   static const String defaultTheirLang = 'th';
@@ -31,6 +32,12 @@ class AppPrefs {
   /// 'male' | 'female' — the owner's gender, for correct Thai pronouns/particles.
   String get ownerGender => _prefs.getString(_kGender) ?? 'male';
   Future<void> setOwnerGender(String g) => _prefs.setString(_kGender, g);
+
+  /// Google Cloud Translation API key ('' = cloud off, offline-only). Stored
+  /// on-device only; never committed.
+  String get googleApiKey => _prefs.getString(_kGoogleKey) ?? '';
+  Future<void> setGoogleApiKey(String k) =>
+      _prefs.setString(_kGoogleKey, k.trim());
 
   Future<void> setMyLang(String code) => _prefs.setString(_kMyLang, code);
   Future<void> setTheirLang(String code) => _prefs.setString(_kTheirLang, code);

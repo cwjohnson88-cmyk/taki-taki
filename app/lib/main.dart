@@ -12,6 +12,8 @@ import 'app_prefs.dart';
 import 'audio/audio_route.dart';
 import 'phrasebook/phrasebook.dart';
 import 'phrasebook/thai_gender.dart';
+import 'pipeline/adapters/google_cloud_translator.dart';
+import 'pipeline/adapters/hybrid_translator.dart';
 import 'pipeline/adapters/offline_synthesizer.dart';
 import 'pipeline/adapters/offline_translator.dart';
 import 'pipeline/adapters/phrasebook_translator.dart';
@@ -55,10 +57,15 @@ class _TranslationAppState extends State<TranslationApp> {
   TurnMachine _buildMachine(String my, String their) {
     return TurnMachine(
       PlatformSpeechRecognizer(), // device speech recognizer (free, real-time)
-      // Verified phrasebook first (rendered in the owner's gender), ML Kit fallback.
+      // Verified phrasebook first (gender-rendered); else hybrid: cloud when a
+      // key is set + reachable, ML Kit offline fallback.
       PhrasebookTranslator(
         widget.phrasebook,
-        OfflineTranslator(),
+        HybridTranslator(
+          GoogleCloudTranslator(() => widget.prefs.googleApiKey),
+          OfflineTranslator(),
+          () => widget.prefs.googleApiKey.isNotEmpty,
+        ),
         () => genderFromString(widget.prefs.ownerGender),
       ),
       OfflineSynthesizer(), // platform TTS

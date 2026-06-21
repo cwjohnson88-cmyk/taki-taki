@@ -15,6 +15,7 @@ import '../languages.dart';
 import '../turn/turn_machine.dart';
 import '../turn/turn_state.dart';
 import 'ocr_screen.dart';
+import 'settings_screen.dart';
 
 class TakeTurnsScreen extends StatefulWidget {
   const TakeTurnsScreen({super.key, required this.machine, required this.prefs});
@@ -68,6 +69,16 @@ class _TakeTurnsScreenState extends State<TakeTurnsScreen> {
                 ),
               ),
             ),
+          ),
+          IconButton(
+            tooltip: 'Settings',
+            icon: const Icon(Icons.settings),
+            onPressed: () async {
+              await Navigator.of(context).push(MaterialPageRoute<void>(
+                builder: (_) => SettingsScreen(prefs: widget.prefs),
+              ));
+              if (mounted) setState(() {}); // reflect gender/key changes
+            },
           ),
         ],
       ),
