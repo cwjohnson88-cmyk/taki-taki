@@ -16,6 +16,7 @@ import '../phrasebook/phrasebook.dart';
 import '../phrasebook/thai_gender.dart';
 import '../turn/turn_machine.dart';
 import '../turn/turn_state.dart';
+import 'ambient_screen.dart';
 import 'ocr_screen.dart';
 import 'settings_screen.dart';
 import 'teaching_screen.dart';
@@ -66,6 +67,19 @@ class _TakeTurnsScreenState extends State<TakeTurnsScreen> {
                 : Icons.male),
             label: Text(widget.prefs.ownerGender == 'female' ? 'ค่ะ' : 'ครับ'),
             style: TextButton.styleFrom(foregroundColor: Colors.white),
+          ),
+          IconButton(
+            tooltip: 'Listen / overhear',
+            icon: const Icon(Icons.hearing),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => AmbientScreen(
+                  prefs: widget.prefs,
+                  sourceLang: machine.theirLang,
+                  targetLang: machine.myLang,
+                ),
+              ),
+            ),
           ),
           IconButton(
             tooltip: 'Learn / practice',
