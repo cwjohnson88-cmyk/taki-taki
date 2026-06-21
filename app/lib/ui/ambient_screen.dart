@@ -15,11 +15,15 @@ import 'package:flutter/material.dart';
 import '../app_prefs.dart';
 import '../languages.dart';
 import '../pipeline/adapters/google_cloud_translator.dart';
+import '../pipeline/adapters/google_cloud_tts.dart';
+import '../pipeline/adapters/hybrid_synthesizer.dart';
 import '../pipeline/adapters/hybrid_translator.dart';
+import '../pipeline/adapters/offline_synthesizer.dart';
 import '../pipeline/adapters/offline_translator.dart';
 import '../pipeline/adapters/platform_speech_recognizer.dart';
 import '../pipeline/pipeline_events.dart';
 import '../pipeline/speech_recognizer.dart';
+import '../pipeline/synthesizer.dart';
 import '../pipeline/translator.dart';
 
 class _Line {
@@ -51,10 +55,18 @@ class _AmbientScreenState extends State<AmbientScreen> {
     OfflineTranslator(),
     (_) => widget.prefs.googleApiKey.isNotEmpty,
   );
+  late final Synthesizer _synth = HybridSynthesizer(
+    GoogleCloudTts(() => widget.prefs.googleApiKey),
+    OfflineSynthesizer(),
+    () => widget.prefs.googleApiKey.isNotEmpty,
+  );
   final ScrollController _scroll = ScrollController();
 
   late String _source = widget.sourceLang;
   bool _running = false;
+  bool _readAloud = true; // speak the translation into the earbuds
+  bool _speaking = false; // ignore the mic while our own voice plays
+  final List<String> _speakQueue = [];
   String _partial = '';
   final List<_Line> _lines = [];
   StreamSubscription<AsrEvent>? _sub;
@@ -64,6 +76,7 @@ class _AmbientScreenState extends State<AmbientScreen> {
     _running = false;
     _sub?.cancel();
     _recognizer.cancel();
+    _synth.stop();
     _scroll.dispose();
     super.dispose();
   }
@@ -73,6 +86,9 @@ class _AmbientScreenState extends State<AmbientScreen> {
       _running = false;
       _sub?.cancel();
       _recognizer.cancel();
+      _synth.stop();
+      _speakQueue.clear();
+      _speaking = false;
       setState(() => _partial = '');
     } else {
       setState(() => _running = true);
@@ -108,6 +124,9 @@ class _AmbientScreenState extends State<AmbientScreen> {
   Future<void> _onChunk(String text) async {
     final String t = text.trim();
     if (t.isEmpty) return;
+    // While the earpiece is talking, ignore the mic — otherwise our own English
+    // read-out leaks back in and gets re-translated into nonsense.
+    if (_readAloud && _speaking) return;
     final _Line line = _Line(t, '…');
     setState(() {
       _lines.add(line);
@@ -115,17 +134,48 @@ class _AmbientScreenState extends State<AmbientScreen> {
     });
     _autoScroll();
     try {
+      String translation = '';
       await for (final MtEvent e
           in _translator.translate(t, _source, widget.targetLang)) {
         if (e is MtFinal) {
+          translation = e.text;
           if (!mounted) return;
           setState(() => line.translation = e.text);
           _autoScroll();
         }
       }
+      if (_readAloud && translation.isNotEmpty) {
+        _speakQueue.add(translation);
+        _drainSpeak();
+      }
     } catch (_) {
       if (mounted) setState(() => line.translation = '(translation failed)');
     }
+  }
+
+  /// Speak queued translations one at a time so they don't overlap.
+  Future<void> _drainSpeak() async {
+    if (_speaking || _speakQueue.isEmpty) return;
+    _speaking = true;
+    while (_speakQueue.isNotEmpty && _running) {
+      final String text = _speakQueue.removeAt(0);
+      final Completer<void> done = Completer<void>();
+      final StreamSubscription<SynthEvent> s =
+          _synth.speak(text, widget.targetLang).listen(
+        (SynthEvent e) {
+          if (e is SynthCompleted && !done.isCompleted) done.complete();
+        },
+        onError: (_) {
+          if (!done.isCompleted) done.complete();
+        },
+        onDone: () {
+          if (!done.isCompleted) done.complete();
+        },
+      );
+      await done.future;
+      await s.cancel();
+    }
+    _speaking = false;
   }
 
   void _autoScroll() {
@@ -171,7 +221,23 @@ class _AmbientScreenState extends State<AmbientScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Listen / overhear')),
+      appBar: AppBar(
+        title: const Text('Listen / overhear'),
+        actions: [
+          IconButton(
+            tooltip: _readAloud ? 'Speaking in earbuds' : 'Subtitles only',
+            icon: Icon(_readAloud ? Icons.headset_mic : Icons.subtitles),
+            onPressed: () {
+              setState(() => _readAloud = !_readAloud);
+              if (!_readAloud) {
+                _synth.stop();
+                _speakQueue.clear();
+                _speaking = false;
+              }
+            },
+          ),
+        ],
+      ),
       body: Column(
         children: [
           Padding(
