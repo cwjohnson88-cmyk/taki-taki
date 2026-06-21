@@ -12,17 +12,25 @@ import 'package:flutter/material.dart';
 
 import '../app_prefs.dart';
 import '../languages.dart';
+import '../phrasebook/phrasebook.dart';
 import '../phrasebook/thai_gender.dart';
 import '../turn/turn_machine.dart';
 import '../turn/turn_state.dart';
 import 'ocr_screen.dart';
 import 'settings_screen.dart';
+import 'teaching_screen.dart';
 
 class TakeTurnsScreen extends StatefulWidget {
-  const TakeTurnsScreen({super.key, required this.machine, required this.prefs});
+  const TakeTurnsScreen({
+    super.key,
+    required this.machine,
+    required this.prefs,
+    required this.phrasebook,
+  });
 
   final TurnMachine machine;
   final AppPrefs prefs;
+  final Phrasebook phrasebook;
 
   @override
   State<TakeTurnsScreen> createState() => _TakeTurnsScreenState();
@@ -58,6 +66,20 @@ class _TakeTurnsScreenState extends State<TakeTurnsScreen> {
                 : Icons.male),
             label: Text(widget.prefs.ownerGender == 'female' ? 'ค่ะ' : 'ครับ'),
             style: TextButton.styleFrom(foregroundColor: Colors.white),
+          ),
+          IconButton(
+            tooltip: 'Learn / practice',
+            icon: const Icon(Icons.school),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => TeachingScreen(
+                  prefs: widget.prefs,
+                  phrasebook: widget.phrasebook,
+                  myLang: machine.myLang,
+                  theirLang: machine.theirLang,
+                ),
+              ),
+            ),
           ),
           IconButton(
             tooltip: 'Camera translate',

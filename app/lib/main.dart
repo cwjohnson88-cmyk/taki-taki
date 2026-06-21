@@ -121,7 +121,11 @@ class _TranslationAppState extends State<TranslationApp> {
       theme: ThemeData(useMaterial3: true, colorSchemeSeed: Colors.indigo),
       home: machine == null
           ? FirstRunScreen(onPicked: _onFirstRunPicked)
-          : TakeTurnsScreen(machine: machine, prefs: widget.prefs),
+          : TakeTurnsScreen(
+              machine: machine,
+              prefs: widget.prefs,
+              phrasebook: widget.phrasebook,
+            ),
     );
   }
 }
