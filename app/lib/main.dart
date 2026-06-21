@@ -12,6 +12,7 @@ import 'app_prefs.dart';
 import 'audio/audio_route.dart';
 import 'phrasebook/phrasebook.dart';
 import 'phrasebook/thai_gender.dart';
+import 'pipeline/adapters/genderizing_translator.dart';
 import 'pipeline/adapters/google_cloud_translator.dart';
 import 'pipeline/adapters/hybrid_translator.dart';
 import 'pipeline/adapters/offline_synthesizer.dart';
@@ -61,10 +62,15 @@ class _TranslationAppState extends State<TranslationApp> {
       // key is set + reachable, ML Kit offline fallback.
       PhrasebookTranslator(
         widget.phrasebook,
-        HybridTranslator(
-          GoogleCloudTranslator(() => widget.prefs.googleApiKey),
-          OfflineTranslator(),
-          () => widget.prefs.googleApiKey.isNotEmpty,
+        // Genderize the MT fallback so cloud + ML Kit Thai also match the owner's
+        // gender (phrasebook handles its own, with explicit overrides).
+        GenderizingTranslator(
+          HybridTranslator(
+            GoogleCloudTranslator(() => widget.prefs.googleApiKey),
+            OfflineTranslator(),
+            () => widget.prefs.googleApiKey.isNotEmpty,
+          ),
+          () => genderFromString(widget.prefs.ownerGender),
         ),
         () => genderFromString(widget.prefs.ownerGender),
       ),
