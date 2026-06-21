@@ -7,9 +7,11 @@
 /// build is incompatible with current Flutter/AGP. All Tesseract specifics stay
 /// in this file.
 ///
-/// To cut gibberish, we read HOCR (which carries per-word confidence) and keep
-/// only words at/above [minConfidence] — low-confidence noise (icons, blur,
-/// transliteration lines) gets dropped.
+/// Returns Tesseract's plain text with a CONSERVATIVE cleanup: drop blank lines
+/// and pure-symbol/number lines (no letters in any script). We intentionally do
+/// NOT do aggressive confidence/HOCR filtering here — an earlier HOCR attempt
+/// produced garbage. A proper confidence pass needs the real HOCR format
+/// captured from the device first (see tidyOcrText / TODO).
 library;
 
 import 'package:flutter_tesseract_ocr/flutter_tesseract_ocr.dart';
@@ -18,25 +20,20 @@ import '../../languages.dart';
 import '../image_text_recognizer.dart';
 
 class TesseractTextRecognizer implements ImageTextRecognizer {
-  TesseractTextRecognizer({this.minConfidence = 55});
-
-  /// Drop recognized words scoring below this (0–100).
-  final int minConfidence;
-
   @override
   Future<String> recognize(String imagePath, String languageCode) async {
     final String? lang = _tessLang(languageFor(languageCode).ocrScript);
     if (lang == null) {
       throw UnsupportedError('No bundled Tesseract data for "$languageCode".');
     }
-    final String hocr = await FlutterTesseractOcr.extractHocr(
+    final String text = await FlutterTesseractOcr.extractText(
       imagePath,
       language: lang,
       args: {
         'preserve_interword_spaces': '1',
       },
     );
-    return cleanHocr(hocr, minConfidence: minConfidence);
+    return tidyOcrText(text);
   }
 
   /// Tesseract language codes for the non-ML-Kit scripts. Only return a code we
@@ -52,39 +49,16 @@ class TesseractTextRecognizer implements ImageTextRecognizer {
   Future<void> close() async {}
 }
 
-/// Parse Tesseract HOCR, keeping only words scoring at/above [minConfidence],
-/// regrouped into lines. Low-confidence noise (icons, blur, stray marks) drops
-/// out. Top-level for testability.
-String cleanHocr(String hocr, {int minConfidence = 55}) {
-  final RegExp lineSplit = RegExp("class=['\"]ocr_line['\"]");
-  final RegExp wordRe = RegExp(
-    "class=['\"]ocrx_word['\"]([^>]*)>(.*?)</span>",
-    dotAll: true,
-  );
-  final RegExp confRe = RegExp(r'x_wconf\s+(\d+)');
-  final RegExp tagRe = RegExp('<[^>]*>');
-
-  final List<String> lines = [];
-  for (final String chunk in hocr.split(lineSplit)) {
-    final List<String> words = [];
-    for (final Match m in wordRe.allMatches(chunk)) {
-      final String attrs = m.group(1) ?? '';
-      final int conf =
-          int.tryParse(confRe.firstMatch(attrs)?.group(1) ?? '') ?? 0;
-      if (conf < minConfidence) continue;
-      final String word =
-          _unescape((m.group(2) ?? '').replaceAll(tagRe, '')).trim();
-      if (word.isNotEmpty) words.add(word);
-    }
-    if (words.isNotEmpty) lines.add(words.join(' '));
+/// Conservative OCR cleanup: trim, drop blank lines and lines with no letters
+/// (pure punctuation/symbols/numbers). Engine-agnostic; top-level for testing.
+String tidyOcrText(String raw) {
+  final RegExp hasLetter = RegExp(r'\p{L}', unicode: true);
+  final List<String> kept = [];
+  for (final String line in raw.split('\n')) {
+    final String t = line.trim();
+    if (t.isEmpty) continue;
+    if (!hasLetter.hasMatch(t)) continue; // pure symbols/numbers
+    kept.add(t);
   }
-  return lines.join('\n');
+  return kept.join('\n');
 }
-
-String _unescape(String s) => s
-    .replaceAll('&amp;', '&')
-    .replaceAll('&lt;', '<')
-    .replaceAll('&gt;', '>')
-    .replaceAll('&quot;', '"')
-    .replaceAll('&#39;', "'")
-    .replaceAll('&nbsp;', ' ');
