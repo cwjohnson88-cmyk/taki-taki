@@ -157,6 +157,20 @@ paths. Intent (TTFA, streaming-ready) preserved. See `pipeline/pipeline_events.d
   `setMyLang/setTheirLang` keep the pair distinct and re-prepare engines. Regional variants
   (e.g. Spanish (Spain) `es` vs Spanish (Latin America) `es-MX`) share one MT model but use
   different accent locales for ASR/TTS. Thai (`th`) + LatAm Spanish added. 12 tests pass.
+- ✅ First-run owner-language pick + persistence (`app_prefs.dart`, `first_run_screen.dart`),
+  default **English ⇄ Thai**. App always reopens in the owner's language.
+- ✅ Camera OCR (ML Kit) SHIPPED: photograph text → recognize → translate into your
+  language. `ImageTextRecognizer` interface + `MlKitTextRecognizer` (Latin/CJK/Devanagari) +
+  `RoutingTextRecognizer` (routes by `OcrScript`). Capture via `image_picker`. UI
+  `ocr_screen.dart`, opened from take-turns app-bar camera icon.
+- ⛔ Thai/Tesseract OCR DEFERRED: `flutter_tesseract_ocr` 0.4.31 Android build is
+  incompatible with current Flutter/AGP (old `buildscript`+`jcenter`, NPE at project eval).
+  Package removed; `TesseractTextRecognizer` is a PLACEHOLDER that throws;
+  `kBundledTesseractScripts` is empty so the UI gates Thai/Cyrillic/Arabic out of OCR (shows
+  "coming soon"). Thai data already bundled at `assets/tessdata/tha.traineddata`. To finish:
+  vendor+patch flutter_tesseract_ocr (drop its `buildscript` block + `jcenter`) OR switch to
+  the maintained `tesseract_ocr` package; then re-add the engine + `OcrScript.thai` to the
+  bundled set. Architecture + routing are ready for the drop-in.
 - ⏭️ TOMORROW: (#3) UX polish — hold-to-talk, repeat/slower controls, cleaner screen;
   (#4) strict on-device privacy — recognizer `onDevice:true` when the model is present.
 - ⏭️ Cloud (online) adapters still stubs (`pipeline/adapters/online_*`) — wire when Pro

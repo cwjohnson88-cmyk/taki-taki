@@ -13,6 +13,7 @@ import 'package:flutter/material.dart';
 import '../languages.dart';
 import '../turn/turn_machine.dart';
 import '../turn/turn_state.dart';
+import 'ocr_screen.dart';
 
 class TakeTurnsScreen extends StatefulWidget {
   const TakeTurnsScreen({super.key, required this.machine});
@@ -36,7 +37,23 @@ class _TakeTurnsScreenState extends State<TakeTurnsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Take Turns')),
+      appBar: AppBar(
+        title: const Text('Take Turns'),
+        actions: [
+          IconButton(
+            tooltip: 'Camera translate',
+            icon: const Icon(Icons.camera_alt),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => OcrScreen(
+                  myLang: machine.myLang,
+                  theirLang: machine.theirLang,
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
       body: ListenableBuilder(
         listenable: machine,
         builder: (context, _) {

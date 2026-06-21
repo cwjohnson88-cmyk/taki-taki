@@ -18,7 +18,8 @@ dependencies:
   whisper_ggml_plus: ^1.5.2
   speech_to_text: ^7.4.0
   shared_preferences: ^2.5.5
-
+  google_mlkit_text_recognition: ^0.15.1
+  image_picker: ^1.2.2
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -26,7 +27,10 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  assets:
+    - assets/
+    - assets/tessdata/
 
-# NOTE: No vendor SDKs are listed yet. Online ASR/MT/TTS dependencies get added ONLY
-# after the vendor is chosen (ask first) and ONLY inside that vendor's adapter.
+# NOTE: Online ASR/MT/TTS (cloud) dependencies get added ONLY after the vendor is
+# chosen (ask first) and ONLY inside that vendor's adapter.
 # See ../CLAUDE.md guardrails and docs/tier-and-pipeline-build-spec.md §2.

@@ -6,6 +6,10 @@
 	<true/>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Used to capture your speech so it can be translated for the other person.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Used to photograph text (signs, menus) so it can be translated.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Used to pick a photo of text to translate.</string>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
