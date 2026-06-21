@@ -1,0 +1,37 @@
+group 'io.paratoner.flutter_tesseract_ocr'
+version '1.0'
+
+// PATCHED for modern Flutter/AGP: removed the package's own `buildscript {}`
+// block (it declared its own com.android.tools.build:gradle classpath, which
+// NPE-crashed project evaluation under the app's plugin management) and the dead
+// `jcenter()` repo. The app's root Gradle provides AGP. The bundled
+// tesseract4android AAR is resolved via the flatDir below.
+
+rootProject.allprojects {
+    repositories {
+        google()
+        mavenCentral()
+        flatDir {
+            dirs project(':flutter_tesseract_ocr').file('libs')
+        }
+    }
+}
+
+apply plugin: 'com.android.library'
+
+android {
+    namespace "io.paratoner.flutter_tesseract_ocr"
+    compileSdkVersion 34
+
+    defaultConfig {
+        minSdkVersion 21
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+    lintOptions {
+        disable 'InvalidPackage'
+    }
+}
+
+dependencies {
+    api(name: 'tesseract4android-release', ext: 'aar')
+}

@@ -1,5 +1,9 @@
 include: package:flutter_lints/flutter.yaml
 
+analyzer:
+  exclude:
+    - third_party/** # vendored deps; not our code to lint
+
 linter:
   rules:
     prefer_final_locals: true

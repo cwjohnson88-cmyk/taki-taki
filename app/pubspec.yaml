@@ -20,6 +20,9 @@ dependencies:
   shared_preferences: ^2.5.5
   google_mlkit_text_recognition: ^0.15.1
   image_picker: ^1.2.2
+  # Vendored + patched for modern Flutter/AGP (pub version's Android build is broken).
+  flutter_tesseract_ocr:
+    path: third_party/flutter_tesseract_ocr
 dev_dependencies:
   flutter_test:
     sdk: flutter

@@ -30,11 +30,12 @@ const Set<OcrScript> kMlKitScripts = {
   OcrScript.devanagari,
 };
 
-/// Scripts whose OCR works on-device via Tesseract today. EMPTY until the
-/// Tesseract engine is wired (see TesseractTextRecognizer) — even though Thai
-/// data is bundled, the package's Android build is incompatible for now. Add a
-/// script here only once OCR for it actually runs end-to-end.
-const Set<OcrScript> kBundledTesseractScripts = {};
+/// Scripts whose OCR works on-device via Tesseract today (data bundled in
+/// assets/tessdata + the vendored, patched flutter_tesseract_ocr). Add a script
+/// here only after bundling its `<lang>.traineddata` and confirming it runs.
+const Set<OcrScript> kBundledTesseractScripts = {
+  OcrScript.thai,
+};
 
 class AppLanguage {
   const AppLanguage({

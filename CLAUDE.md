@@ -163,14 +163,17 @@ paths. Intent (TTFA, streaming-ready) preserved. See `pipeline/pipeline_events.d
   language. `ImageTextRecognizer` interface + `MlKitTextRecognizer` (Latin/CJK/Devanagari) +
   `RoutingTextRecognizer` (routes by `OcrScript`). Capture via `image_picker`. UI
   `ocr_screen.dart`, opened from take-turns app-bar camera icon.
-- ⛔ Thai/Tesseract OCR DEFERRED: `flutter_tesseract_ocr` 0.4.31 Android build is
-  incompatible with current Flutter/AGP (old `buildscript`+`jcenter`, NPE at project eval).
-  Package removed; `TesseractTextRecognizer` is a PLACEHOLDER that throws;
-  `kBundledTesseractScripts` is empty so the UI gates Thai/Cyrillic/Arabic out of OCR (shows
-  "coming soon"). Thai data already bundled at `assets/tessdata/tha.traineddata`. To finish:
-  vendor+patch flutter_tesseract_ocr (drop its `buildscript` block + `jcenter`) OR switch to
-  the maintained `tesseract_ocr` package; then re-add the engine + `OcrScript.thai` to the
-  bundled set. Architecture + routing are ready for the drop-in.
+- ✅ Thai OCR WORKING via VENDORED Tesseract: `flutter_tesseract_ocr` 0.4.31 is vendored at
+  `app/third_party/flutter_tesseract_ocr` (path dep) with its `android/build.gradle` PATCHED
+  (removed the package's `buildscript{}` AGP-classpath block + `jcenter` → that was the NPE).
+  It's a Java plugin; native `tesseract4android-release.aar` (14 MB) is bundled and loads on
+  Android 16. `analysis_options.yaml` excludes `third_party/**`. Verified end-to-end on
+  device (Thai sign → English).
+  - Gibberish fix: Tesseract reads everything in frame (icons, blur, transliteration). The
+    adapter now uses `extractHocr` + `cleanHocr()` (top-level, tested) to keep only words with
+    `x_wconf >= minConfidence` (default 55). Tune the threshold if it's too aggressive/lax.
+  - FUTURE (user idea): scrape YouTube/Thai-teaching sources for Thai-font text samples to
+    build a custom OCR dataset — Thai's font diversity breaks generic `tha` data. Differentiator.
 - ⏭️ TOMORROW: (#3) UX polish — hold-to-talk, repeat/slower controls, cleaner screen;
   (#4) strict on-device privacy — recognizer `onDevice:true` when the model is present.
 - ⏭️ Cloud (online) adapters still stubs (`pipeline/adapters/online_*`) — wire when Pro
