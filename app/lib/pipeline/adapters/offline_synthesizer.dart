@@ -79,6 +79,14 @@ class OfflineSynthesizer implements Synthesizer, Preparable {
         final String locale = _toLocale(targetLang);
         await _tts.setLanguage(locale);
         await _applyVoice(locale, voiceGender);
+        // Pitch is the dependable gender cue: many devices have only one
+        // (often female) voice per language, so shift pitch down for a male
+        // speaker / up for a female speaker regardless of the installed voice.
+        await _tts.setPitch(voiceGender == 'male'
+            ? 0.8
+            : voiceGender == 'female'
+                ? 1.15
+                : 1.0);
         await _tts.speak(text);
       } catch (e) {
         if (!out.isClosed) {
