@@ -34,6 +34,7 @@ flutter:
   assets:
     - assets/
     - assets/tessdata/
+    - assets/phrasebook/
 
 # NOTE: Online ASR/MT/TTS (cloud) dependencies get added ONLY after the vendor is
 # chosen (ask first) and ONLY inside that vendor's adapter.

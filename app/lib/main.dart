@@ -10,8 +10,10 @@ import 'package:flutter/material.dart';
 
 import 'app_prefs.dart';
 import 'audio/audio_route.dart';
+import 'phrasebook/phrasebook.dart';
 import 'pipeline/adapters/offline_synthesizer.dart';
 import 'pipeline/adapters/offline_translator.dart';
+import 'pipeline/adapters/phrasebook_translator.dart';
 import 'pipeline/adapters/platform_speech_recognizer.dart';
 import 'turn/turn_machine.dart';
 import 'ui/first_run_screen.dart';
@@ -20,12 +22,19 @@ import 'ui/take_turns_screen.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final AppPrefs prefs = await AppPrefs.load();
-  runApp(TranslationApp(prefs: prefs));
+  Phrasebook book;
+  try {
+    book = await Phrasebook.load();
+  } catch (_) {
+    book = Phrasebook.empty(); // degrade to MT-only if the asset is missing
+  }
+  runApp(TranslationApp(prefs: prefs, phrasebook: book));
 }
 
 class TranslationApp extends StatefulWidget {
-  const TranslationApp({super.key, required this.prefs});
+  const TranslationApp({super.key, required this.prefs, required this.phrasebook});
   final AppPrefs prefs;
+  final Phrasebook phrasebook;
 
   @override
   State<TranslationApp> createState() => _TranslationAppState();
@@ -45,7 +54,8 @@ class _TranslationAppState extends State<TranslationApp> {
   TurnMachine _buildMachine(String my, String their) {
     return TurnMachine(
       PlatformSpeechRecognizer(), // device speech recognizer (free, real-time)
-      OfflineTranslator(), // on-device ML Kit
+      // Verified phrasebook first, ML Kit as the fallback (cloud later).
+      PhrasebookTranslator(widget.phrasebook, OfflineTranslator()),
       OfflineSynthesizer(), // platform TTS
       AudioRoute(),
       myLang: my,

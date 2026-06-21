@@ -1,0 +1,427 @@
+{
+  "version": 1,
+  "languages": [
+    "en",
+    "th"
+  ],
+  "count": 32,
+  "verifiedCount": 22,
+  "phrases": [
+    {
+      "id": "greet-hello",
+      "category": "greetings",
+      "verified": true,
+      "texts": {
+        "en": "Hello",
+        "th": "สวัสดีครับ"
+      },
+      "roman": {
+        "th": "sà-wàt-dii kráp"
+      },
+      "notes": "male speaker particle kráp"
+    },
+    {
+      "id": "greet-thanks",
+      "category": "greetings",
+      "verified": true,
+      "texts": {
+        "en": "Thank you",
+        "th": "ขอบคุณครับ"
+      },
+      "roman": {
+        "th": "kɔ̀ɔp-kun kráp"
+      },
+      "notes": ""
+    },
+    {
+      "id": "greet-yes",
+      "category": "basics",
+      "verified": true,
+      "texts": {
+        "en": "Yes",
+        "th": "ใช่"
+      },
+      "roman": {
+        "th": "châi"
+      },
+      "notes": ""
+    },
+    {
+      "id": "greet-no",
+      "category": "basics",
+      "verified": true,
+      "texts": {
+        "en": "No",
+        "th": "ไม่"
+      },
+      "roman": {
+        "th": "mâi"
+      },
+      "notes": ""
+    },
+    {
+      "id": "basics-sorry",
+      "category": "basics",
+      "verified": true,
+      "texts": {
+        "en": "Excuse me / Sorry",
+        "th": "ขอโทษครับ"
+      },
+      "roman": {
+        "th": "kɔ̌ɔ-tôot kráp"
+      },
+      "notes": ""
+    },
+    {
+      "id": "basics-no-understand",
+      "category": "basics",
+      "verified": true,
+      "texts": {
+        "en": "I don't understand",
+        "th": "ผมไม่เข้าใจ"
+      },
+      "roman": {
+        "th": "pǒm mâi kâo-jai"
+      },
+      "notes": "male speaker uses pǒm"
+    },
+    {
+      "id": "basics-no-thai",
+      "category": "basics",
+      "verified": true,
+      "texts": {
+        "en": "I don't speak Thai",
+        "th": "ผมพูดภาษาไทยไม่ได้"
+      },
+      "roman": {
+        "th": "pǒm pûut paa-sǎa-tai mâi dâai"
+      },
+      "notes": ""
+    },
+    {
+      "id": "basics-slowly",
+      "category": "basics",
+      "verified": false,
+      "texts": {
+        "en": "Please speak slowly",
+        "th": "พูดช้าๆ ได้ไหมครับ"
+      },
+      "roman": {
+        "th": "pûut cháa-cháa dâai mǎi kráp"
+      },
+      "notes": ""
+    },
+    {
+      "id": "help-help",
+      "category": "emergency",
+      "verified": true,
+      "texts": {
+        "en": "Help!",
+        "th": "ช่วยด้วย"
+      },
+      "roman": {
+        "th": "chûuai dûuai"
+      },
+      "notes": ""
+    },
+    {
+      "id": "help-police",
+      "category": "emergency",
+      "verified": true,
+      "texts": {
+        "en": "Police",
+        "th": "ตำรวจ"
+      },
+      "roman": {
+        "th": "tam-rùat"
+      },
+      "notes": ""
+    },
+    {
+      "id": "help-hospital",
+      "category": "emergency",
+      "verified": true,
+      "texts": {
+        "en": "Hospital",
+        "th": "โรงพยาบาล"
+      },
+      "roman": {
+        "th": "roong-pá-yaa-baan"
+      },
+      "notes": ""
+    },
+    {
+      "id": "help-doctor",
+      "category": "emergency",
+      "verified": false,
+      "texts": {
+        "en": "I need a doctor",
+        "th": "ผมต้องการหมอ"
+      },
+      "roman": {
+        "th": "pǒm tɔ̂ng-gaan mɔ̌ɔ"
+      },
+      "notes": ""
+    },
+    {
+      "id": "help-allergic",
+      "category": "health",
+      "verified": false,
+      "texts": {
+        "en": "I am allergic to peanuts",
+        "th": "ผมแพ้ถั่ว"
+      },
+      "roman": {
+        "th": "pǒm pɛ́ɛ tùua"
+      },
+      "notes": "SAFETY: verify with native speaker before relying on this"
+    },
+    {
+      "id": "health-pharmacy",
+      "category": "health",
+      "verified": false,
+      "texts": {
+        "en": "Where is a pharmacy?",
+        "th": "ร้านขายยาอยู่ที่ไหนครับ"
+      },
+      "roman": {
+        "th": "ráan-kǎai-yaa yùu tîi-nǎi kráp"
+      },
+      "notes": ""
+    },
+    {
+      "id": "dir-where",
+      "category": "directions",
+      "verified": true,
+      "texts": {
+        "en": "Where is it?",
+        "th": "อยู่ที่ไหน"
+      },
+      "roman": {
+        "th": "yùu tîi-nǎi"
+      },
+      "notes": ""
+    },
+    {
+      "id": "dir-bathroom",
+      "category": "directions",
+      "verified": true,
+      "texts": {
+        "en": "Where is the bathroom?",
+        "th": "ห้องน้ำอยู่ที่ไหนครับ"
+      },
+      "roman": {
+        "th": "hɔ̂ng-náam yùu tîi-nǎi kráp"
+      },
+      "notes": ""
+    },
+    {
+      "id": "dir-station",
+      "category": "directions",
+      "verified": false,
+      "texts": {
+        "en": "Where is the train station?",
+        "th": "สถานีรถไฟอยู่ที่ไหนครับ"
+      },
+      "roman": {
+        "th": "sà-tǎa-nii rót-fai yùu tîi-nǎi kráp"
+      },
+      "notes": ""
+    },
+    {
+      "id": "dir-left",
+      "category": "directions",
+      "verified": true,
+      "texts": {
+        "en": "Left",
+        "th": "ซ้าย"
+      },
+      "roman": {
+        "th": "sáai"
+      },
+      "notes": ""
+    },
+    {
+      "id": "dir-right",
+      "category": "directions",
+      "verified": true,
+      "texts": {
+        "en": "Right",
+        "th": "ขวา"
+      },
+      "roman": {
+        "th": "kwǎa"
+      },
+      "notes": ""
+    },
+    {
+      "id": "dir-straight",
+      "category": "directions",
+      "verified": false,
+      "texts": {
+        "en": "Go straight",
+        "th": "ตรงไป"
+      },
+      "roman": {
+        "th": "trong bpai"
+      },
+      "notes": ""
+    },
+    {
+      "id": "dine-menu",
+      "category": "dining",
+      "verified": true,
+      "texts": {
+        "en": "Can I see the menu?",
+        "th": "ขอดูเมนูได้ไหมครับ"
+      },
+      "roman": {
+        "th": "kɔ̌ɔ duu meo-nuu dâai mǎi kráp"
+      },
+      "notes": ""
+    },
+    {
+      "id": "dine-water",
+      "category": "dining",
+      "verified": true,
+      "texts": {
+        "en": "Water",
+        "th": "น้ำ"
+      },
+      "roman": {
+        "th": "náam"
+      },
+      "notes": ""
+    },
+    {
+      "id": "dine-not-spicy",
+      "category": "dining",
+      "verified": false,
+      "texts": {
+        "en": "Not spicy please",
+        "th": "ไม่เผ็ดนะครับ"
+      },
+      "roman": {
+        "th": "mâi pèt ná kráp"
+      },
+      "notes": "common request"
+    },
+    {
+      "id": "dine-delicious",
+      "category": "dining",
+      "verified": true,
+      "texts": {
+        "en": "Delicious",
+        "th": "อร่อย"
+      },
+      "roman": {
+        "th": "à-rɔ̀i"
+      },
+      "notes": ""
+    },
+    {
+      "id": "dine-check",
+      "category": "dining",
+      "verified": false,
+      "texts": {
+        "en": "Check please",
+        "th": "เก็บเงินด้วยครับ"
+      },
+      "roman": {
+        "th": "gèp ngən dûuai kráp"
+      },
+      "notes": ""
+    },
+    {
+      "id": "dine-veg",
+      "category": "dining",
+      "verified": false,
+      "texts": {
+        "en": "I don't eat meat",
+        "th": "ผมไม่กินเนื้อสัตว์"
+      },
+      "roman": {
+        "th": "pǒm mâi gin núua-sàt"
+      },
+      "notes": ""
+    },
+    {
+      "id": "shop-howmuch",
+      "category": "shopping",
+      "verified": true,
+      "texts": {
+        "en": "How much is it?",
+        "th": "เท่าไหร่ครับ"
+      },
+      "roman": {
+        "th": "tâo-rài kráp"
+      },
+      "notes": ""
+    },
+    {
+      "id": "shop-expensive",
+      "category": "shopping",
+      "verified": true,
+      "texts": {
+        "en": "Too expensive",
+        "th": "แพงเกินไป"
+      },
+      "roman": {
+        "th": "pɛɛng gən bpai"
+      },
+      "notes": ""
+    },
+    {
+      "id": "shop-cheaper",
+      "category": "shopping",
+      "verified": false,
+      "texts": {
+        "en": "Can you lower the price?",
+        "th": "ลดราคาได้ไหมครับ"
+      },
+      "roman": {
+        "th": "lót raa-kaa dâai mǎi kráp"
+      },
+      "notes": ""
+    },
+    {
+      "id": "num-one",
+      "category": "numbers",
+      "verified": true,
+      "texts": {
+        "en": "One",
+        "th": "หนึ่ง"
+      },
+      "roman": {
+        "th": "nɯ̀ng"
+      },
+      "notes": ""
+    },
+    {
+      "id": "num-two",
+      "category": "numbers",
+      "verified": true,
+      "texts": {
+        "en": "Two",
+        "th": "สอง"
+      },
+      "roman": {
+        "th": "sɔ̌ɔng"
+      },
+      "notes": ""
+    },
+    {
+      "id": "num-three",
+      "category": "numbers",
+      "verified": true,
+      "texts": {
+        "en": "Three",
+        "th": "สาม"
+      },
+      "roman": {
+        "th": "sǎam"
+      },
+      "notes": ""
+    }
+  ]
+}

@@ -179,8 +179,29 @@ paths. Intent (TTFA, streaming-ready) preserved. See `pipeline/pipeline_events.d
   - FUTURE (user idea): scrape YouTube/Thai-teaching sources for Thai-font text samples to
     build a custom OCR dataset — Thai's font diversity breaks generic `tha` data. Differentiator.
   - FUTURE: auto-crop / live ROI overlay so the user doesn't crop manually each time.
-- ⏭️ TOMORROW: (#3) UX polish — hold-to-talk, repeat/slower controls, cleaner screen;
-  (#4) strict on-device privacy — recognizer `onDevice:true` when the model is present.
+- ✅ Verified Thai PHRASEBOOK + data pipeline: human-checked phrase pairs take priority over
+  MT (the answer to weak offline Thai — see Translation-quality finding below). Source of
+  truth `data/phrasebook/phrases.csv` → `tools/build_phrasebook.py` → bundled asset
+  `app/assets/phrasebook/phrasebook.json`. App: `lib/phrasebook/` (loader + fuzzy
+  `phraseSimilarity` matcher) + `PhrasebookTranslator` decorator (verified-first, ML Kit
+  fallback) wired in main.dart. Only `status: verified` rows are used. Seed = 32 phrases
+  (22 verified). Grow per `data/phrasebook/README.md` (Tatoeba/OPUS/scrape → review →
+  verify). Particles are gendered (seed uses male ครับ).
+
+### Translation-quality finding (2026-06-21) — why the phrasebook exists
+Offline Thai MT is weak and there's no good offline fix: ML Kit is mediocre; tested OPUS-MT
+(via HF router, opus-mt-en-mul + th-en) and it's no better / sometimes dangerous ("allergic
+to peanuts" → "avillic and a wooden town"); NLLB would be good but is CC-BY-NC (non-commercial)
++ ~900 MB. So: (1) verified phrasebook for the phrases that matter, (2) cloud hybrid for the
+long tail (NEXT — user chose Google Cloud Translation; needs a free API key; ASK/guide when
+wiring), (3) custom fine-tuned Thai model = future, needs the dataset first. HF token lives in
+`C:\Users\cwjoh\.claude\skills\generate-image\keys.env` (used for the OPUS probe).
+
+- ⏭️ NEXT: cloud hybrid translator (Google Cloud Translation) — online for quality, ML Kit
+  offline fallback, behind the existing `online_translator.dart` slot.
+- ⏭️ LATER: (#3) UX polish — hold-to-talk, repeat/slower; (#4) strict on-device privacy.
+- 🔧 Samsung Galaxy A42 5G (SM-A426U, Android 13, serial R5CR80QPNRR) now authorized —
+  `adb -s R5CR80QPNRR install -r <apk>` installs directly (no MIUI gate like the Redmi).
 - ⏭️ Cloud (online) adapters still stubs (`pipeline/adapters/online_*`) — wire when Pro
   tier lands (ASK before selecting cloud vendors).
 - git: initial commit `dd489b9` (take-turns core); language selection committed after.
