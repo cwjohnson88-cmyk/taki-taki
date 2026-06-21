@@ -17,19 +17,35 @@ Gender genderFromString(String? s) =>
 
 String genderToString(Gender g) => g == Gender.male ? 'male' : 'female';
 
-/// Render the Thai for [gender] from the canonical male [maleThai]. [isQuestion]
-/// selects the female particle (คะ for questions, ค่ะ for statements).
-String genderizeThai(String maleThai, Gender gender, {required bool isQuestion}) {
-  if (gender == Gender.male) return maleThai;
-  String s = maleThai.replaceAll('ผม', 'ฉัน');
+/// Force the Thai [thai] into [gender] — BIDIRECTIONAL, so it corrects whatever
+/// pronoun/particle the engine produced (e.g. an LLM that wrongly used ฉัน for a
+/// male speaker). [isQuestion] selects the female particle (คะ for questions,
+/// ค่ะ for statements). Swaps the first-person pronoun (ผม↔ฉัน) and the polite
+/// particle (ครับ↔ค่ะ/คะ).
+String genderizeThai(String thai, Gender gender, {required bool isQuestion}) {
+  if (gender == Gender.male) {
+    return thai
+        .replaceAll('ดิฉัน', 'ผม')
+        .replaceAll('ฉัน', 'ผม')
+        .replaceAll('ค่ะ', 'ครับ')
+        .replaceAll('คะ', 'ครับ');
+  }
+  String s = thai.replaceAll('กระผม', 'ฉัน').replaceAll('ผม', 'ฉัน');
   s = s.replaceAll('ครับ', isQuestion ? 'คะ' : 'ค่ะ');
   return s;
 }
 
-/// Same idea for the romanization (display aid only).
-String genderizeRoman(String maleRoman, Gender gender, {required bool isQuestion}) {
-  if (gender == Gender.male) return maleRoman;
-  String s = maleRoman.replaceAll('pǒm', 'chán');
+/// Same idea for the romanization (display aid only). Best-effort — spelling
+/// varies, so the prompt is the primary fix and this is a backstop.
+String genderizeRoman(String roman, Gender gender, {required bool isQuestion}) {
+  if (gender == Gender.male) {
+    return roman
+        .replaceAll('dì-chán', 'pǒm')
+        .replaceAll('chán', 'pǒm')
+        .replaceAll('kâ', 'kráp')
+        .replaceAll('ká', 'kráp');
+  }
+  String s = roman.replaceAll('pǒm', 'chán');
   s = s.replaceAll('kráp', isQuestion ? 'ká' : 'kâ');
   return s;
 }

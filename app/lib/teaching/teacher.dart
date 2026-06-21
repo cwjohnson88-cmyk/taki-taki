@@ -37,10 +37,27 @@ class Teacher {
 
   Future<TeachingResult> teach(
       String text, LangCode src, LangCode tgt, Gender gender) async {
+    final bool isQ = text.trim().endsWith('?');
+    final bool toThai = languageFor(tgt).mtCode == 'th';
+
+    /// Force the learner's gender onto Thai output (the phrasebook is already
+    /// correct; the LLM sometimes isn't).
+    TeachingResult fix(TeachingResult r) {
+      if (!toThai) return r;
+      return TeachingResult(
+        translation: genderizeThai(r.translation, gender, isQuestion: isQ),
+        pronunciation: r.pronunciation.isEmpty
+            ? ''
+            : genderizeRoman(r.pronunciation, gender, isQuestion: isQ),
+        tip: r.tip,
+        source: r.source,
+      );
+    }
+
     // 1) Verified phrasebook — guaranteed correct, with stored romanization.
     final PhraseMatch? m = _phrasebook.lookup(text, src, tgt, gender);
     if (m != null) {
-      return TeachingResult(
+      return fix(TeachingResult(
         translation: m.target,
         pronunciation: m.phrase.roman.isEmpty
             ? ''
@@ -48,33 +65,38 @@ class Teacher {
                 isQuestion: m.phrase.question),
         tip: m.phrase.notes,
         source: 'phrasebook',
-      );
+      ));
     }
     // 2) Gemini — translation + pronunciation + tip in one call.
     if (_geminiKey().isNotEmpty) {
       final TeachingResult? g = await _gemini(text, src, tgt, gender);
-      if (g != null) return g;
+      if (g != null) return fix(g);
     }
     // 3) Google translation only (no pronunciation guide).
     final String t = await _googleTranslate(text, src, tgt);
-    return TeachingResult(
+    return fix(TeachingResult(
       translation: t,
       pronunciation: '',
       tip: 'Add a Gemini key in Settings for a pronunciation guide.',
       source: 'google',
-    );
+    ));
   }
 
   Future<TeachingResult?> _gemini(
       String text, LangCode src, LangCode tgt, Gender gender) async {
+    final String g = gender == Gender.female ? 'female' : 'male';
+    final String thaiRule = gender == Gender.female
+        ? 'For Thai: use ฉัน (chán) for "I/me" and end with ค่ะ (kâ) for '
+            'statements / คะ (ká) for questions. Never use ผม or ครับ.'
+        : 'For Thai: use ผม (pǒm) for "I/me" and end with ครับ (kráp). Never '
+            'use ฉัน, ค่ะ or คะ.';
     final String prompt =
         'The user speaks ${languageName(src)} and wants to learn to say this '
-        'in ${languageName(tgt)}. The learner is '
-        '${gender == Gender.female ? 'female' : 'male'}. Give the natural, '
-        'correctly-gendered translation, a romanization/pronunciation guide '
-        '(include tone marks if the language is tonal, e.g. Thai), and one '
-        'short pronunciation tip. Respond ONLY as compact JSON with keys '
-        '"translation", "pronunciation", "tip".\n\nText: $text';
+        'in ${languageName(tgt)}. The learner is $g — use the correct gendered '
+        'forms for a $g speaker. $thaiRule Give the natural translation, a '
+        'romanization/pronunciation guide (include tone marks if the language '
+        'is tonal), and one short pronunciation tip. Respond ONLY as compact '
+        'JSON with keys "translation", "pronunciation", "tip".\n\nText: $text';
     try {
       final http.Response resp = await http
           .post(

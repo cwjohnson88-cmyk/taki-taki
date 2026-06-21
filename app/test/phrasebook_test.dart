@@ -32,6 +32,11 @@ void main() {
       expect(genderizeThai('เท่าไหร่ครับ', Gender.female, isQuestion: true),
           'เท่าไหร่คะ');
     });
+    test('bidirectional: forces a female form to male', () {
+      // an LLM wrongly produced female forms for a male speaker
+      expect(genderizeThai('ฉันหิวค่ะ', Gender.male, isQuestion: false),
+          'ผมหิวครับ');
+    });
   });
 
   group('detectThaiGender', () {
