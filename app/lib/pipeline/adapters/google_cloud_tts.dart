@@ -1,0 +1,156 @@
+/// ONLINE TTS adapter — Google Cloud Text-to-Speech (REST, API-key auth).
+///
+/// Real, natural MALE and FEMALE voices per language (e.g. Thai male voices via
+/// Chirp3-HD) — the thing the device's bare voice list can't do. We pick a voice
+/// matching the requested [voiceGender] (the original speaker's gender), fetch
+/// the audio, and play it ourselves (Google returns MP3 bytes). Falls back via
+/// the hybrid wrapper when offline / no key. All Google specifics stay here.
+library;
+
+import 'dart:async';
+import 'dart:convert';
+
+import 'package:audioplayers/audioplayers.dart';
+import 'package:flutter/foundation.dart';
+import 'package:http/http.dart' as http;
+
+import '../../languages.dart';
+import '../pipeline_events.dart';
+import '../synthesizer.dart';
+
+class _Voice {
+  const _Voice(this.name, this.languageCode, this.gender);
+  final String name;
+  final String languageCode;
+  final String gender; // MALE / FEMALE / NEUTRAL
+}
+
+class GoogleCloudTts implements Synthesizer {
+  GoogleCloudTts(this._apiKey);
+
+  final String Function() _apiKey;
+  final AudioPlayer _player = AudioPlayer();
+  final Map<String, List<_Voice>> _voicesByLang = {}; // mtCode -> voices
+  StreamSubscription<void>? _completeSub;
+
+  @override
+  Stream<SynthEvent> speak(String text, LangCode targetLang,
+      {String? voiceGender}) {
+    final StreamController<SynthEvent> out = StreamController<SynthEvent>();
+    () async {
+      try {
+        final String key = _apiKey();
+        if (key.isEmpty) throw StateError('Google API key not set');
+        final _Voice voice = await _pickVoice(targetLang, voiceGender, key);
+        final Uint8List audio = await _synthesize(text, voice, key);
+
+        await _completeSub?.cancel();
+        _completeSub = _player.onPlayerComplete.listen((_) {
+          if (!out.isClosed) {
+            out.add(const SynthCompleted());
+            out.close();
+          }
+        });
+        await _player.stop();
+        await _player.play(BytesSource(audio, mimeType: 'audio/mpeg'));
+        if (!out.isClosed) out.add(const SynthStarted());
+      } catch (e) {
+        debugPrint('[cloudTTS] $e');
+        if (!out.isClosed) {
+          out.addError(e);
+          await out.close();
+        }
+      }
+    }();
+    return out.stream;
+  }
+
+  @override
+  Future<void> stop() async {
+    await _completeSub?.cancel();
+    _completeSub = null;
+    await _player.stop();
+  }
+
+  Future<Uint8List> _synthesize(String text, _Voice v, String key) async {
+    final http.Response resp = await http
+        .post(
+          Uri.parse(
+              'https://texttospeech.googleapis.com/v1/text:synthesize?key=$key'),
+          headers: {'Content-Type': 'application/json'},
+          body: jsonEncode({
+            'input': {'text': text},
+            'voice': {'languageCode': v.languageCode, 'name': v.name},
+            'audioConfig': {'audioEncoding': 'MP3'},
+          }),
+        )
+        .timeout(const Duration(seconds: 10));
+    if (resp.statusCode != 200) {
+      throw http.ClientException('Cloud TTS ${resp.statusCode}: ${resp.body}');
+    }
+    final Map<String, dynamic> body =
+        jsonDecode(resp.body) as Map<String, dynamic>;
+    return base64Decode(body['audioContent'] as String);
+  }
+
+  /// Choose a voice for [code] matching [gender], preferring the right region
+  /// and cheaper voice tiers, only falling back to premium (Chirp3) when that's
+  /// the only gendered option (e.g. Thai male).
+  Future<_Voice> _pickVoice(
+      LangCode code, String? gender, String key) async {
+    final String mt = languageFor(code).mtCode;
+    final String ttsLocale = languageFor(code).ttsLocale.toLowerCase();
+    final List<_Voice> voices = await _loadVoices(mt, key);
+    if (voices.isEmpty) throw StateError('No cloud voices for $mt');
+
+    final String? want = gender == 'female'
+        ? 'FEMALE'
+        : gender == 'male'
+            ? 'MALE'
+            : null;
+    List<_Voice> cands =
+        voices.where((v) => want == null || v.gender == want).toList();
+    if (cands.isEmpty) cands = voices;
+
+    int tierRank(String name) {
+      final String n = name.toLowerCase();
+      if (n.contains('neural2')) return 0;
+      if (n.contains('wavenet')) return 1;
+      if (n.contains('standard')) return 2;
+      if (n.contains('chirp3')) return 3;
+      return 4; // studio / other premium
+    }
+
+    cands.sort((a, b) {
+      final int ar = a.languageCode.toLowerCase() == ttsLocale ? 0 : 1;
+      final int br = b.languageCode.toLowerCase() == ttsLocale ? 0 : 1;
+      if (ar != br) return ar.compareTo(br);
+      return tierRank(a.name).compareTo(tierRank(b.name));
+    });
+    return cands.first;
+  }
+
+  Future<List<_Voice>> _loadVoices(String mt, String key) async {
+    final List<_Voice>? cached = _voicesByLang[mt];
+    if (cached != null) return cached;
+    final http.Response resp = await http
+        .get(Uri.parse(
+            'https://texttospeech.googleapis.com/v1/voices?key=$key&languageCode=$mt'))
+        .timeout(const Duration(seconds: 10));
+    if (resp.statusCode != 200) {
+      throw http.ClientException('Cloud TTS voices ${resp.statusCode}');
+    }
+    final Map<String, dynamic> body =
+        jsonDecode(resp.body) as Map<String, dynamic>;
+    final List<_Voice> list = ((body['voices'] ?? []) as List).map((e) {
+      final Map<String, dynamic> v = e as Map<String, dynamic>;
+      return _Voice(
+        v['name'] as String,
+        (v['languageCodes'] as List).first as String,
+        (v['ssmlGender'] ?? 'NEUTRAL') as String,
+      );
+    }).toList();
+    _voicesByLang[mt] = list;
+    return list;
+  }
+}

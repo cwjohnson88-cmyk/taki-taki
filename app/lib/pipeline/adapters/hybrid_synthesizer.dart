@@ -1,0 +1,47 @@
+/// Hybrid TTS: real cloud voices when available, device voice otherwise.
+/// Falls back to the device synthesizer if the cloud path errors before audio
+/// starts (no key / offline / API error). Mirrors the translation hybrid.
+library;
+
+import 'package:flutter/foundation.dart';
+
+import '../pipeline_events.dart';
+import '../synthesizer.dart';
+
+class HybridSynthesizer implements Synthesizer {
+  HybridSynthesizer(this._cloud, this._device, this._cloudEnabled);
+
+  final Synthesizer _cloud;
+  final Synthesizer _device;
+  final bool Function() _cloudEnabled;
+
+  @override
+  Stream<SynthEvent> speak(String text, LangCode targetLang,
+      {String? voiceGender}) async* {
+    if (_cloudEnabled()) {
+      bool started = false;
+      try {
+        await for (final SynthEvent e
+            in _cloud.speak(text, targetLang, voiceGender: voiceGender)) {
+          if (e is SynthStarted) started = true;
+          yield e;
+        }
+        return;
+      } catch (e) {
+        debugPrint('[TTS] cloud failed → device fallback: $e');
+        if (started) {
+          // Audio already played; don't double-speak on the device.
+          yield const SynthCompleted();
+          return;
+        }
+      }
+    }
+    yield* _device.speak(text, targetLang, voiceGender: voiceGender);
+  }
+
+  @override
+  Future<void> stop() async {
+    await _cloud.stop();
+    await _device.stop();
+  }
+}

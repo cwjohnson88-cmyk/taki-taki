@@ -16,6 +16,8 @@ import 'phrasebook/thai_gender.dart';
 import 'pipeline/adapters/gemini_translator.dart';
 import 'pipeline/adapters/genderizing_translator.dart';
 import 'pipeline/adapters/google_cloud_translator.dart';
+import 'pipeline/adapters/google_cloud_tts.dart';
+import 'pipeline/adapters/hybrid_synthesizer.dart';
 import 'pipeline/adapters/hybrid_translator.dart';
 import 'pipeline/adapters/offline_synthesizer.dart';
 import 'pipeline/adapters/offline_translator.dart';
@@ -87,7 +89,13 @@ class _TranslationAppState extends State<TranslationApp> {
         ),
         () => genderFromString(widget.prefs.ownerGender),
       ),
-      OfflineSynthesizer(), // platform TTS
+      // Real cloud voices (natural male/female per language) when a Google key is
+      // set; device TTS otherwise / offline.
+      HybridSynthesizer(
+        GoogleCloudTts(() => widget.prefs.googleApiKey),
+        OfflineSynthesizer(),
+        () => widget.prefs.googleApiKey.isNotEmpty,
+      ),
       AudioRoute(),
       myLang: my,
       theirLang: their,
