@@ -17,6 +17,7 @@ dependencies:
   path_provider: ^2.1.6
   whisper_ggml_plus: ^1.5.2
   speech_to_text: ^7.4.0
+  shared_preferences: ^2.5.5
 
 dev_dependencies:
   flutter_test:

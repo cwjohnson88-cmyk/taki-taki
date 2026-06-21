@@ -37,6 +37,7 @@ class TurnMachine extends ChangeNotifier {
     this._audio, {
     required this.myLang,
     required this.theirLang,
+    this.onLanguagesChanged,
   });
 
   final SpeechRecognizer _recognizer;
@@ -47,6 +48,9 @@ class TurnMachine extends ChangeNotifier {
   // Session language pair. Switching is one-tap (spec §4, §6).
   LangCode myLang;
   LangCode theirLang;
+
+  /// Called whenever the language pair changes, so it can be persisted.
+  final void Function(LangCode myLang, LangCode theirLang)? onLanguagesChanged;
 
   // ---- Observable state (UI binds to these) ------------------------------
 
@@ -147,6 +151,7 @@ class TurnMachine extends ChangeNotifier {
     final LangCode tmp = myLang;
     myLang = theirLang;
     theirLang = tmp;
+    onLanguagesChanged?.call(myLang, theirLang);
     notifyListeners();
   }
 
@@ -156,6 +161,7 @@ class TurnMachine extends ChangeNotifier {
     if (_state != TurnState.idle || code == myLang) return;
     if (code == theirLang) theirLang = myLang;
     myLang = code;
+    onLanguagesChanged?.call(myLang, theirLang);
     notifyListeners();
     await prepareSession();
   }
@@ -165,6 +171,7 @@ class TurnMachine extends ChangeNotifier {
     if (_state != TurnState.idle || code == theirLang) return;
     if (code == myLang) myLang = theirLang;
     theirLang = code;
+    onLanguagesChanged?.call(myLang, theirLang);
     notifyListeners();
     await prepareSession();
   }

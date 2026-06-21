@@ -1,0 +1,37 @@
+/// Lightweight persistence for the user's language choices.
+///
+/// The owner's (your) language is chosen on first launch and remembered so the
+/// app always opens in it; the other side defaults to Thai and is remembered
+/// across launches too.
+library;
+
+import 'package:shared_preferences/shared_preferences.dart';
+
+class AppPrefs {
+  AppPrefs(this._prefs);
+
+  static const String _kMyLang = 'my_lang';
+  static const String _kTheirLang = 'their_lang';
+
+  /// Default for the OTHER side until the user changes it.
+  static const String defaultTheirLang = 'th';
+
+  final SharedPreferences _prefs;
+
+  static Future<AppPrefs> load() async =>
+      AppPrefs(await SharedPreferences.getInstance());
+
+  /// True once the owner has picked their language (first-run complete).
+  bool get hasOwnerLang => _prefs.containsKey(_kMyLang);
+
+  String? get myLang => _prefs.getString(_kMyLang);
+  String get theirLang => _prefs.getString(_kTheirLang) ?? defaultTheirLang;
+
+  Future<void> setMyLang(String code) => _prefs.setString(_kMyLang, code);
+  Future<void> setTheirLang(String code) => _prefs.setString(_kTheirLang, code);
+
+  Future<void> setLanguages(String my, String their) async {
+    await _prefs.setString(_kMyLang, my);
+    await _prefs.setString(_kTheirLang, their);
+  }
+}
