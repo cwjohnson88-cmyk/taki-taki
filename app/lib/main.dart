@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 
 import 'app_prefs.dart';
 import 'audio/audio_route.dart';
+import 'languages.dart';
 import 'phrasebook/phrasebook.dart';
 import 'phrasebook/thai_gender.dart';
 import 'pipeline/adapters/gemini_translator.dart';
@@ -76,11 +77,13 @@ class _TranslationAppState extends State<TranslationApp> {
             HybridTranslator(
               GoogleCloudTranslator(() => widget.prefs.googleApiKey),
               OfflineTranslator(),
-              () => widget.prefs.googleApiKey.isNotEmpty,
+              (_) => widget.prefs.googleApiKey.isNotEmpty,
             ),
             () => genderFromString(widget.prefs.ownerGender),
           ),
-          () => widget.prefs.geminiApiKey.isNotEmpty,
+          // Use Gemini only where it's needed (agreement-gender langs like
+          // Spanish); Thai/others take the fast Google+swap path.
+          (tgt) => widget.prefs.geminiApiKey.isNotEmpty && needsLlmForGender(tgt),
         ),
         () => genderFromString(widget.prefs.ownerGender),
       ),
@@ -89,6 +92,7 @@ class _TranslationAppState extends State<TranslationApp> {
       myLang: my,
       theirLang: their,
       onLanguagesChanged: (m, t) => widget.prefs.setLanguages(m, t),
+      ownerGender: () => genderFromString(widget.prefs.ownerGender),
     );
   }
 

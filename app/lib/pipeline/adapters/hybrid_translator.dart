@@ -14,12 +14,14 @@ class HybridTranslator implements Translator {
 
   final Translator _cloud;
   final Translator _offline;
-  final bool Function() _cloudEnabled; // e.g. an API key is configured
+  /// Whether to use the cloud path for this target (e.g. a key is set, and the
+  /// target actually benefits from it).
+  final bool Function(LangCode targetLang) _cloudEnabled;
 
   @override
   Stream<MtEvent> translate(
       String text, LangCode sourceLang, LangCode targetLang) async* {
-    if (_cloudEnabled()) {
+    if (_cloudEnabled(targetLang)) {
       final String? out = await _tryCloud(text, sourceLang, targetLang);
       if (out != null) {
         yield MtFinal(out);

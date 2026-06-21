@@ -14,7 +14,8 @@ import '../synthesizer.dart';
 
 class OnlineSynthesizer implements Synthesizer {
   @override
-  Stream<SynthEvent> speak(String text, LangCode targetLang, {String? voice}) {
+  Stream<SynthEvent> speak(String text, LangCode targetLang,
+      {String? voiceGender}) {
     // TODO(vendor): stream synthesis from the chosen TTS vendor, feed chunks to
     // an audio player as they arrive (do not buffer the whole utterance), and
     // emit SynthStarted on the first chunk / SynthCompleted at the end. TTFA.

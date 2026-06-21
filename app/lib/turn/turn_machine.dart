@@ -40,6 +40,7 @@ class TurnMachine extends ChangeNotifier {
     required this.myLang,
     required this.theirLang,
     this.onLanguagesChanged,
+    this.ownerGender,
   });
 
   final SpeechRecognizer _recognizer;
@@ -53,6 +54,10 @@ class TurnMachine extends ChangeNotifier {
 
   /// Called whenever the language pair changes, so it can be persisted.
   final void Function(LangCode myLang, LangCode theirLang)? onLanguagesChanged;
+
+  /// The owner's gender — used to pick a matching TTS voice when the owner is
+  /// the one speaking (so the listener hears a male/female voice as set).
+  final Gender Function()? ownerGender;
 
   /// The other person's gender — auto-detected from how they speak (their own
   /// Thai gender markers), or set manually. null = unknown. Used where the
@@ -278,7 +283,14 @@ class TurnMachine extends ChangeNotifier {
       return;
     }
     _enter(TurnState.speaking);
-    _ttsSub = _synthesizer.speak(text, turn.targetLang).listen(
+    // Voice gender = the gender of whoever SPOKE this turn: the owner when it's
+    // mine→theirs, the detected partner when it's theirs→mine.
+    final Gender? speaker = turn.direction == TurnDirection.mineToTheirs
+        ? ownerGender?.call()
+        : partnerGender;
+    final String? voiceGender = speaker == null ? null : genderToString(speaker);
+    _ttsSub =
+        _synthesizer.speak(text, turn.targetLang, voiceGender: voiceGender).listen(
       (SynthEvent e) {
         if (e is SynthStarted) {
           debugPrint(

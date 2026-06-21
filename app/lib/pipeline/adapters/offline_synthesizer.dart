@@ -11,6 +11,7 @@ library;
 
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 
 import '../../languages.dart';
@@ -44,6 +45,7 @@ class OfflineSynthesizer implements Synthesizer, Preparable {
 
   final FlutterTts _tts = FlutterTts();
   StreamController<SynthEvent>? _active;
+  List<Map<String, String>>? _voices; // cached from getVoices
 
   @override
   Future<void> prepare(Iterable<LangCode> languages) async {
@@ -68,12 +70,15 @@ class OfflineSynthesizer implements Synthesizer, Preparable {
   }
 
   @override
-  Stream<SynthEvent> speak(String text, LangCode targetLang, {String? voice}) {
+  Stream<SynthEvent> speak(String text, LangCode targetLang,
+      {String? voiceGender}) {
     final StreamController<SynthEvent> out = StreamController<SynthEvent>();
     _active = out;
     () async {
       try {
-        await _tts.setLanguage(_toLocale(targetLang));
+        final String locale = _toLocale(targetLang);
+        await _tts.setLanguage(locale);
+        await _applyVoice(locale, voiceGender);
         await _tts.speak(text);
       } catch (e) {
         if (!out.isClosed) {
@@ -85,13 +90,74 @@ class OfflineSynthesizer implements Synthesizer, Preparable {
     return out.stream;
   }
 
+  /// Pick a voice for [locale] matching [voiceGender] ('male'/'female') so the
+  /// listener hears the right-sounding voice. Best-effort: depends on the
+  /// device's installed voices; falls back to the default when it can't tell.
+  Future<void> _applyVoice(String locale, String? voiceGender) async {
+    if (voiceGender == null) return;
+    final List<Map<String, String>> voices = await _loadVoices();
+    final String loc = locale.toLowerCase().replaceAll('_', '-');
+    final List<Map<String, String>> local = voices
+        .where((v) =>
+            (v['locale'] ?? '').toLowerCase().replaceAll('_', '-') == loc)
+        .toList();
+    if (local.isEmpty) return;
+
+    bool isFemale(Map<String, String> v) {
+      final String n = (v['name'] ?? '').toLowerCase();
+      final String g = (v['gender'] ?? '').toLowerCase();
+      return g == 'female' || n.contains('female') || n.contains('#f');
+    }
+
+    bool isMale(Map<String, String> v) {
+      final String n = (v['name'] ?? '').toLowerCase();
+      final String g = (v['gender'] ?? '').toLowerCase();
+      return g == 'male' || (n.contains('male') && !n.contains('female')) ||
+          n.contains('#m');
+    }
+
+    final bool wantFemale = voiceGender == 'female';
+    Map<String, String>? pick = local
+        .where((v) => wantFemale ? isFemale(v) : isMale(v))
+        .cast<Map<String, String>?>()
+        .firstWhere((_) => true, orElse: () => null);
+
+    // Fallback: no explicit gender in names but multiple voices — pick a stable
+    // distinct one per gender (last vs first) so at least the two differ.
+    if (pick == null && local.length > 1) {
+      pick = wantFemale ? local.last : local.first;
+    }
+    if (pick != null) {
+      try {
+        await _tts.setVoice({'name': pick['name']!, 'locale': pick['locale']!});
+      } catch (_) {/* keep default */}
+    }
+  }
+
+  Future<List<Map<String, String>>> _loadVoices() async {
+    if (_voices != null) return _voices!;
+    try {
+      final dynamic raw = await _tts.getVoices;
+      final List<Map<String, String>> list = (raw as List)
+          .map((e) => (e as Map)
+              .map((k, v) => MapEntry(k.toString(), v.toString())))
+          .toList();
+      _voices = list;
+      debugPrint('[tts] ${list.length} voices: '
+          '${list.map((v) => '${v['locale']}/${v['name']}').take(60).join(', ')}');
+    } catch (e) {
+      debugPrint('[tts] getVoices failed: $e');
+      _voices = const [];
+    }
+    return _voices!;
+  }
+
   @override
   Future<void> stop() async {
     _active = null;
     await _tts.stop();
   }
 
-  /// Resolve the TTS locale from the language registry. TODO(voice): query
-  /// installed voices and prefer a matching one per locale.
+  /// Resolve the TTS locale from the language registry.
   String _toLocale(LangCode code) => languageFor(code).ttsLocale;
 }

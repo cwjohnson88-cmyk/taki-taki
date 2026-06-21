@@ -107,3 +107,14 @@ bool isOcrSupported(String code) {
   final OcrScript s = languageFor(code).ocrScript;
   return kMlKitScripts.contains(s) || kBundledTesseractScripts.contains(s);
 }
+
+/// Languages whose gender is *grammatical agreement* (scattered across the
+/// sentence) — these need the LLM to gender free-form output correctly. Thai is
+/// NOT here: its gender is a fixed particle swap handled offline. Others use no
+/// special gendering. Keyed by ML Kit base code so regional variants (es-MX) map
+/// through.
+const Set<String> _agreementGenderMtCodes = {'es', 'fr', 'it', 'pt'};
+
+/// Does free-form gendering of [code] require the LLM (vs the offline swap)?
+bool needsLlmForGender(String code) =>
+    _agreementGenderMtCodes.contains(languageFor(code).mtCode);

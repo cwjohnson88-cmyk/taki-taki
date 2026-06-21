@@ -16,8 +16,11 @@ import 'pipeline_events.dart';
 
 abstract interface class Synthesizer {
   /// Synthesize and play [text] in [targetLang] on the active output route.
-  /// [voice] is an optional vendor-neutral voice id.
-  Stream<SynthEvent> speak(String text, LangCode targetLang, {String? voice});
+  /// [voiceGender] ('male'/'female') requests a matching voice — the original
+  /// speaker's gender, so the listener hears a man's or woman's voice as
+  /// appropriate. Best-effort (depends on installed voices).
+  Stream<SynthEvent> speak(String text, LangCode targetLang,
+      {String? voiceGender});
 
   /// Stop playback immediately (barge-in / cancel). Idempotent.
   Future<void> stop();

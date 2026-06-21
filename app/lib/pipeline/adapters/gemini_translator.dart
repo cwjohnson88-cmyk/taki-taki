@@ -22,7 +22,7 @@ class GeminiTranslator implements Translator {
     this._apiKey,
     this._ownerGender,
     this._partnerGender, {
-    this.model = 'gemini-2.5-flash',
+    this.model = 'gemini-2.5-flash-lite',
   });
 
   final String Function() _apiKey;
