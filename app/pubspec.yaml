@@ -23,6 +23,7 @@ dependencies:
   # Vendored + patched for modern Flutter/AGP (pub version's Android build is broken).
   flutter_tesseract_ocr:
     path: third_party/flutter_tesseract_ocr
+  image_cropper: ^12.2.1
 dev_dependencies:
   flutter_test:
     sdk: flutter

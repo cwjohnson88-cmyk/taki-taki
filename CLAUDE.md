@@ -169,11 +169,16 @@ paths. Intent (TTFA, streaming-ready) preserved. See `pipeline/pipeline_events.d
   It's a Java plugin; native `tesseract4android-release.aar` (14 MB) is bundled and loads on
   Android 16. `analysis_options.yaml` excludes `third_party/**`. Verified end-to-end on
   device (Thai sign → English).
-  - Gibberish fix: Tesseract reads everything in frame (icons, blur, transliteration). The
-    adapter now uses `extractHocr` + `cleanHocr()` (top-level, tested) to keep only words with
-    `x_wconf >= minConfidence` (default 55). Tune the threshold if it's too aggressive/lax.
+  - Gibberish: Tesseract reads the WHOLE frame and CONFIDENTLY misreads non-target regions
+    (English/transliteration/icons) as Thai. Verified on device: garbage words score 80–96,
+    same as real text (93–97) — so **confidence/HOCR filtering does NOT work** (a tried HOCR
+    pass also joined Thai's 1-char word fragments with spaces → "alphabet soup"). FIX:
+    **crop-to-text** via `image_cropper` (UCrop; activity registered in AndroidManifest) — the
+    OCR flow now pickImage → cropImage → recognize, so only the selected words are read. Plus
+    `tidyOcrText()` drops blank/pure-symbol lines. Real signs are cleaner than screenshots.
   - FUTURE (user idea): scrape YouTube/Thai-teaching sources for Thai-font text samples to
     build a custom OCR dataset — Thai's font diversity breaks generic `tha` data. Differentiator.
+  - FUTURE: auto-crop / live ROI overlay so the user doesn't crop manually each time.
 - ⏭️ TOMORROW: (#3) UX polish — hold-to-talk, repeat/slower controls, cleaner screen;
   (#4) strict on-device privacy — recognizer `onDevice:true` when the model is present.
 - ⏭️ Cloud (online) adapters still stubs (`pipeline/adapters/online_*`) — wire when Pro

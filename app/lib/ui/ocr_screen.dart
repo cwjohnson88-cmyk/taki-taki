@@ -5,6 +5,7 @@ library;
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../languages.dart';
@@ -55,15 +56,31 @@ class _OcrScreenState extends State<OcrScreen> {
       final XFile? file =
           await _picker.pickImage(source: source, imageQuality: 90);
       if (file == null) return;
+
+      // Crop to just the text — this is what removes surrounding clutter so OCR
+      // reads only the words you want.
+      final CroppedFile? cropped = await ImageCropper().cropImage(
+        sourcePath: file.path,
+        uiSettings: [
+          AndroidUiSettings(
+            toolbarTitle: 'Crop to the text',
+            lockAspectRatio: false,
+            hideBottomControls: false,
+          ),
+          IOSUiSettings(title: 'Crop to the text'),
+        ],
+      );
+      if (cropped == null) return; // user cancelled the crop
+
       setState(() {
-        _imagePath = file.path;
+        _imagePath = cropped.path;
         _recognized = '';
         _translated = '';
         _error = null;
         _busy = true;
       });
 
-      final String text = await _recognizer.recognize(file.path, _ocrLang);
+      final String text = await _recognizer.recognize(cropped.path, _ocrLang);
       final String trimmed = text.trim();
       if (trimmed.isEmpty) {
         setState(() {
