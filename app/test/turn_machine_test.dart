@@ -113,4 +113,18 @@ void main() {
     m.swapLanguages(); // ignored mid-turn
     expect(m.myLang, 'es');
   });
+
+  test('setMyLang to the other side swaps to keep the pair distinct', () async {
+    final m = build(); // en / es
+    await m.setMyLang('es');
+    expect(m.myLang, 'es');
+    expect(m.theirLang, 'en');
+  });
+
+  test('setTheirLang to a new language updates and stays distinct', () async {
+    final m = build(); // en / es
+    await m.setTheirLang('fr');
+    expect(m.theirLang, 'fr');
+    expect(m.myLang, 'en');
+  });
 }

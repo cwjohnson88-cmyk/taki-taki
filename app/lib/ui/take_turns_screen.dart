@@ -10,6 +10,7 @@ library;
 
 import 'package:flutter/material.dart';
 
+import '../languages.dart';
 import '../turn/turn_machine.dart';
 import '../turn/turn_state.dart';
 
@@ -53,8 +54,10 @@ class _TakeTurnsScreenState extends State<TakeTurnsScreen> {
                 const SizedBox(height: 16),
                 Expanded(
                   child: _DualTranscript(
-                    sourceLabel: machine.currentTurn?.sourceLang ?? machine.myLang,
-                    targetLabel: machine.currentTurn?.targetLang ?? machine.theirLang,
+                    sourceLabel: languageName(
+                        machine.currentTurn?.sourceLang ?? machine.myLang),
+                    targetLabel: languageName(
+                        machine.currentTurn?.targetLang ?? machine.theirLang),
                     sourceText: machine.sourceText,
                     targetText: machine.targetText,
                   ),
@@ -103,28 +106,117 @@ class _PreparingView extends StatelessWidget {
   }
 }
 
-/// Direction indicator + one-tap language swap (spec §4, §5).
+/// Direction indicator with tappable language pickers + one-tap swap (spec §4, §5).
 class _DirectionBar extends StatelessWidget {
   const _DirectionBar({required this.machine});
   final TurnMachine machine;
 
   @override
   Widget build(BuildContext context) {
+    final bool idle = machine.state == TurnState.idle;
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text('You: ${machine.myLang}',
-            style: const TextStyle(fontWeight: FontWeight.bold)),
+        _LangChip(
+          label: 'You',
+          code: machine.myLang,
+          onTap: idle
+              ? () => _pickLanguage(context,
+                  title: 'Your language',
+                  current: machine.myLang,
+                  onPick: machine.setMyLang)
+              : null,
+        ),
         IconButton(
           tooltip: 'Swap languages',
           icon: const Icon(Icons.swap_horiz),
-          onPressed: machine.state == TurnState.idle ? machine.swapLanguages : null,
+          onPressed: idle ? machine.swapLanguages : null,
         ),
-        Text('Them: ${machine.theirLang}',
-            style: const TextStyle(fontWeight: FontWeight.bold)),
+        _LangChip(
+          label: 'Them',
+          code: machine.theirLang,
+          onTap: idle
+              ? () => _pickLanguage(context,
+                  title: 'Their language',
+                  current: machine.theirLang,
+                  onPick: machine.setTheirLang)
+              : null,
+        ),
       ],
     );
   }
+}
+
+class _LangChip extends StatelessWidget {
+  const _LangChip({required this.label, required this.code, this.onTap});
+  final String label;
+  final String code;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Expanded(
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(8),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
+          child: Column(
+            children: [
+              Text(label, style: Theme.of(context).textTheme.labelSmall),
+              const SizedBox(height: 2),
+              Text(
+                languageName(code),
+                textAlign: TextAlign.center,
+                style: const TextStyle(fontWeight: FontWeight.bold),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Bottom-sheet language picker.
+Future<void> _pickLanguage(
+  BuildContext context, {
+  required String title,
+  required String current,
+  required void Function(String) onPick,
+}) async {
+  final String? selected = await showModalBottomSheet<String>(
+    context: context,
+    showDragHandle: true,
+    builder: (ctx) => SafeArea(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+            child: Text(title, style: Theme.of(ctx).textTheme.titleMedium),
+          ),
+          Flexible(
+            child: ListView(
+              shrinkWrap: true,
+              children: [
+                for (final AppLanguage lang in kSupportedLanguages)
+                  ListTile(
+                    title: Text(lang.name),
+                    trailing: lang.code == current
+                        ? const Icon(Icons.check)
+                        : null,
+                    onTap: () => Navigator.pop(ctx, lang.code),
+                  ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
+  if (selected != null) onPick(selected);
 }
 
 /// COMPLIANCE: must be visible whenever the mic is capturing (spec §5/§7).
@@ -235,7 +327,7 @@ class _TalkButtons extends StatelessWidget {
             onPressed: idle
                 ? () => machine.startTurn(TurnDirection.mineToTheirs)
                 : null,
-            child: Text('Talk (${machine.myLang})'),
+            child: Text('Talk (${languageName(machine.myLang)})'),
           ),
         ),
         const SizedBox(width: 12),
@@ -244,7 +336,7 @@ class _TalkButtons extends StatelessWidget {
             onPressed: idle
                 ? () => machine.startTurn(TurnDirection.theirsToMine)
                 : null,
-            child: Text('Talk (${machine.theirLang})'),
+            child: Text('Talk (${languageName(machine.theirLang)})'),
           ),
         ),
       ],

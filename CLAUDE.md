@@ -151,5 +151,11 @@ paths. Intent (TTFA, streaming-ready) preserved. See `pipeline/pipeline_events.d
   `/sdcard/Download/` (MIUI blocks `flutter run` install: INSTALL_FAILED_USER_RESTRICTED);
   user side-loads. Logs: `adb logcat -s flutter:V` (Tee-Object writes UTF-16 — strip nulls
   with `tr -d '\000'` before grep). Markers: `[TurnMachine]`, `[ASR]`.
+- ✅ Language selection (#2): `lib/languages.dart` curated list; tappable pickers in the
+  direction bar; `TurnMachine.setMyLang/setTheirLang` keep the pair distinct and re-prepare
+  engines (download MT models + warm TTS for the new language). 9 tests pass.
+- ⏭️ TOMORROW: (#3) UX polish — hold-to-talk, repeat/slower controls, cleaner screen;
+  (#4) strict on-device privacy — recognizer `onDevice:true` when the model is present.
 - ⏭️ Cloud (online) adapters still stubs (`pipeline/adapters/online_*`) — wire when Pro
-  tier lands (ASK before selecting cloud vendors). Not committed to git yet.
+  tier lands (ASK before selecting cloud vendors).
+- git: initial commit `dd489b9` (take-turns core); language selection committed after.

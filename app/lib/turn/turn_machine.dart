@@ -150,6 +150,25 @@ class TurnMachine extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Change the user's language (the pair is kept distinct: picking the other
+  /// side's language swaps them). Re-prepares engines for the new language.
+  Future<void> setMyLang(LangCode code) async {
+    if (_state != TurnState.idle || code == myLang) return;
+    if (code == theirLang) theirLang = myLang;
+    myLang = code;
+    notifyListeners();
+    await prepareSession();
+  }
+
+  /// Change the other party's language (kept distinct; re-prepares engines).
+  Future<void> setTheirLang(LangCode code) async {
+    if (_state != TurnState.idle || code == theirLang) return;
+    if (code == myLang) myLang = theirLang;
+    theirLang = code;
+    notifyListeners();
+    await prepareSession();
+  }
+
   @override
   void dispose() {
     _teardown();
