@@ -17,17 +17,21 @@ class SettingsScreen extends StatefulWidget {
 class _SettingsScreenState extends State<SettingsScreen> {
   late final TextEditingController _key =
       TextEditingController(text: widget.prefs.googleApiKey);
+  late final TextEditingController _gemini =
+      TextEditingController(text: widget.prefs.geminiApiKey);
   late String _gender = widget.prefs.ownerGender;
   bool _obscure = true;
 
   @override
   void dispose() {
     _key.dispose();
+    _gemini.dispose();
     super.dispose();
   }
 
   Future<void> _save() async {
     await widget.prefs.setGoogleApiKey(_key.text);
+    await widget.prefs.setGeminiApiKey(_gemini.text);
     await widget.prefs.setOwnerGender(_gender);
     if (!mounted) return;
     ScaffoldMessenger.of(context)
@@ -64,6 +68,25 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 icon: Icon(_obscure ? Icons.visibility : Icons.visibility_off),
                 onPressed: () => setState(() => _obscure = !_obscure),
               ),
+            ),
+          ),
+          const SizedBox(height: 20),
+          Text('Gender-aware translation (Gemini)',
+              style: Theme.of(context).textTheme.titleMedium),
+          const SizedBox(height: 4),
+          Text(
+            'Optional. With a free Gemini API key, free-form translations use the '
+            'correct gendered forms for you AND the person you\'re talking to '
+            '(e.g. Spanish cansado/cansada) — not just the phrasebook.',
+            style: TextStyle(color: Theme.of(context).colorScheme.outline),
+          ),
+          const SizedBox(height: 12),
+          TextField(
+            controller: _gemini,
+            obscureText: _obscure,
+            decoration: const InputDecoration(
+              labelText: 'Gemini API key (optional)',
+              border: OutlineInputBorder(),
             ),
           ),
           const SizedBox(height: 24),

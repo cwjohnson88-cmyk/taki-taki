@@ -12,6 +12,7 @@ import 'app_prefs.dart';
 import 'audio/audio_route.dart';
 import 'phrasebook/phrasebook.dart';
 import 'phrasebook/thai_gender.dart';
+import 'pipeline/adapters/gemini_translator.dart';
 import 'pipeline/adapters/genderizing_translator.dart';
 import 'pipeline/adapters/google_cloud_translator.dart';
 import 'pipeline/adapters/hybrid_translator.dart';
@@ -62,15 +63,24 @@ class _TranslationAppState extends State<TranslationApp> {
       // key is set + reachable, ML Kit offline fallback.
       PhrasebookTranslator(
         widget.phrasebook,
-        // Genderize the MT fallback so cloud + ML Kit Thai also match the owner's
-        // gender (phrasebook handles its own, with explicit overrides).
-        GenderizingTranslator(
-          HybridTranslator(
-            GoogleCloudTranslator(() => widget.prefs.googleApiKey),
-            OfflineTranslator(),
-            () => widget.prefs.googleApiKey.isNotEmpty,
+        // Fallback chain (when no phrasebook match):
+        //   Gemini (gender-aware, both speakers) if a Gemini key is set,
+        //   else Google/ML Kit with the owner-gender fix applied.
+        HybridTranslator(
+          GeminiTranslator(
+            () => widget.prefs.geminiApiKey,
+            () => genderFromString(widget.prefs.ownerGender),
+            () => _machine?.partnerGender,
           ),
-          () => genderFromString(widget.prefs.ownerGender),
+          GenderizingTranslator(
+            HybridTranslator(
+              GoogleCloudTranslator(() => widget.prefs.googleApiKey),
+              OfflineTranslator(),
+              () => widget.prefs.googleApiKey.isNotEmpty,
+            ),
+            () => genderFromString(widget.prefs.ownerGender),
+          ),
+          () => widget.prefs.geminiApiKey.isNotEmpty,
         ),
         () => genderFromString(widget.prefs.ownerGender),
       ),

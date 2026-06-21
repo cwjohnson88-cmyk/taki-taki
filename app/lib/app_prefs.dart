@@ -14,6 +14,7 @@ class AppPrefs {
   static const String _kTheirLang = 'their_lang';
   static const String _kGender = 'owner_gender';
   static const String _kGoogleKey = 'google_api_key';
+  static const String _kGeminiKey = 'gemini_api_key';
 
   /// Default for the OTHER side until the user changes it.
   static const String defaultTheirLang = 'th';
@@ -38,6 +39,11 @@ class AppPrefs {
   String get googleApiKey => _prefs.getString(_kGoogleKey) ?? '';
   Future<void> setGoogleApiKey(String k) =>
       _prefs.setString(_kGoogleKey, k.trim());
+
+  /// Gemini API key — enables gender-aware LLM translation. On-device only.
+  String get geminiApiKey => _prefs.getString(_kGeminiKey) ?? '';
+  Future<void> setGeminiApiKey(String k) =>
+      _prefs.setString(_kGeminiKey, k.trim());
 
   Future<void> setMyLang(String code) => _prefs.setString(_kMyLang, code);
   Future<void> setTheirLang(String code) => _prefs.setString(_kTheirLang, code);

@@ -1,0 +1,87 @@
+/// ONLINE gender-aware MT — Google Gemini (Generative Language API, API-key auth).
+///
+/// The one translator we can actually TELL the genders to: the prompt states the
+/// speaker's gender and the addressee's gender, so the model produces correct
+/// gendered forms (pronouns, particles, adjective agreement) for ANY sentence in
+/// ANY gendered language — the gap plain MT can't close. Used when a Gemini key
+/// is set. Throws on missing key / network / API error so the hybrid wrapper can
+/// fall back. All Gemini specifics stay in this file.
+library;
+
+import 'dart:convert';
+
+import 'package:http/http.dart' as http;
+
+import '../../languages.dart';
+import '../../phrasebook/thai_gender.dart';
+import '../pipeline_events.dart';
+import '../translator.dart';
+
+class GeminiTranslator implements Translator {
+  GeminiTranslator(
+    this._apiKey,
+    this._ownerGender,
+    this._partnerGender, {
+    this.model = 'gemini-2.0-flash',
+  });
+
+  final String Function() _apiKey;
+  final Gender Function() _ownerGender;
+  final Gender? Function() _partnerGender;
+  final String model;
+
+  @override
+  Stream<MtEvent> translate(
+      String text, LangCode sourceLang, LangCode targetLang) async* {
+    final String key = _apiKey();
+    if (key.isEmpty) throw StateError('Gemini API key not set');
+
+    final String speaker =
+        _ownerGender() == Gender.female ? 'female' : 'male';
+    final Gender? pg = _partnerGender();
+    final String listener = pg == null
+        ? 'a person whose gender is unknown'
+        : (pg == Gender.female ? 'a woman' : 'a man');
+
+    final String prompt =
+        'Translate the text from ${languageName(sourceLang)} to '
+        '${languageName(targetLang)}. The speaker is $speaker, speaking to '
+        '$listener. Use the correct gendered forms (pronouns, politeness '
+        'particles, adjective agreement) for both the speaker and the person '
+        'addressed. Reply with ONLY the translation — no quotes, no notes.\n\n'
+        'Text: $text';
+
+    final Uri uri = Uri.parse(
+        'https://generativelanguage.googleapis.com/v1beta/models/$model:generateContent?key=$key');
+    final http.Response resp = await http
+        .post(uri,
+            headers: {'Content-Type': 'application/json'},
+            body: jsonEncode({
+              'contents': [
+                {
+                  'parts': [
+                    {'text': prompt}
+                  ]
+                }
+              ],
+              'generationConfig': {'temperature': 0.2},
+            }))
+        .timeout(const Duration(seconds: 12));
+
+    if (resp.statusCode != 200) {
+      throw http.ClientException('Gemini ${resp.statusCode}: ${resp.body}');
+    }
+    final Map<String, dynamic> body =
+        jsonDecode(resp.body) as Map<String, dynamic>;
+    final List<dynamic> candidates = body['candidates'] as List<dynamic>;
+    if (candidates.isEmpty) {
+      throw const FormatException('Gemini returned no candidates');
+    }
+    final List<dynamic> parts = ((candidates.first
+        as Map<String, dynamic>)['content'] as Map<String, dynamic>)['parts']
+        as List<dynamic>;
+    final String out =
+        (parts.first as Map<String, dynamic>)['text'] as String;
+    yield MtFinal(out.trim());
+  }
+}
