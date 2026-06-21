@@ -1,0 +1,290 @@
+/// TurnMachine — the take-turns state machine (take-turns spec §2).
+///
+/// IDLE → CAPTURING → TRANSLATING → SPEAKING → IDLE
+///
+/// Orchestrates the three engines (ASR, MT, TTS) + the AudioRoute lane arbiter,
+/// all behind interfaces, and exposes state to the UI via [ChangeNotifier].
+///
+/// The recognizer owns its own audio source, so the machine never threads audio
+/// itself — it starts a turn, shows partials live, and on end-of-turn finalizes.
+/// End-of-turn can come from the user (endTurn) OR from the recognizer detecting
+/// end-of-speech on its own; both are handled.
+///
+/// Invariants (spec §2):
+///   - exactly one audio route is live at a time — the capture lane is released
+///     BEFORE the playback lane is acquired (AudioRoute throws on violation)
+///   - a new turn while SPEAKING cancels playback (barge-in), never overlaps
+///   - any state can fall back to IDLE on error/cancel — never hang
+library;
+
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+
+import '../audio/audio_route.dart';
+import '../pipeline/pipeline_events.dart';
+import '../pipeline/preparable.dart';
+import '../pipeline/speech_recognizer.dart';
+import '../pipeline/synthesizer.dart';
+import '../pipeline/translator.dart';
+import 'turn_state.dart';
+
+class TurnMachine extends ChangeNotifier {
+  TurnMachine(
+    this._recognizer,
+    this._translator,
+    this._synthesizer,
+    this._audio, {
+    required this.myLang,
+    required this.theirLang,
+  });
+
+  final SpeechRecognizer _recognizer;
+  final Translator _translator;
+  final Synthesizer _synthesizer;
+  final AudioRoute _audio;
+
+  // Session language pair. Switching is one-tap (spec §4, §6).
+  LangCode myLang;
+  LangCode theirLang;
+
+  // ---- Observable state (UI binds to these) ------------------------------
+
+  TurnState _state = TurnState.idle;
+  TurnState get state => _state;
+
+  Turn? _turn;
+  Turn? get currentTurn => _turn;
+
+  /// Live recognized (source) text for the current turn.
+  String sourceText = '';
+
+  /// Live translated (target) text for the current turn.
+  String targetText = '';
+
+  String? errorMessage;
+
+  /// True iff the mic is actively capturing — drives the compliance recording
+  /// indicator (spec §5/§7).
+  bool get isRecording => _state == TurnState.capturing;
+
+  StreamSubscription<AsrEvent>? _asrSub;
+  StreamSubscription<MtEvent>? _mtSub;
+  StreamSubscription<SynthEvent>? _ttsSub;
+
+  /// Measures perceived latency from recognized-text → translation → first audio.
+  final Stopwatch _stageClock = Stopwatch();
+
+  // ---- Public control surface (called by the UI) -------------------------
+
+  /// Warm up engines for the session languages before the first turn, surfacing
+  /// [TurnState.preparing] so the UI can show progress. Safe to call once.
+  Future<void> prepareSession() async {
+    if (_state != TurnState.idle) return;
+    final Set<LangCode> langs = {myLang, theirLang};
+    _enter(TurnState.preparing);
+    debugPrint('[TurnMachine] preparing engines for $langs …');
+    try {
+      for (final Object engine in [_recognizer, _translator, _synthesizer]) {
+        if (engine is Preparable) {
+          await engine.prepare(langs);
+        }
+      }
+      debugPrint('[TurnMachine] prepare complete — ready.');
+      _enter(TurnState.idle);
+    } catch (e) {
+      debugPrint('[TurnMachine] prepare FAILED: $e');
+      _fail('Could not prepare languages: $e');
+    }
+  }
+
+  /// Begin a turn in [direction]. Mid-SPEAKING this is a barge-in (spec §2, §6).
+  Future<void> startTurn(TurnDirection direction) async {
+    if (_state == TurnState.speaking) {
+      await _bargeIn();
+    }
+    if (_state != TurnState.idle) return;
+
+    final Turn turn = _resolveTurn(direction);
+    _turn = turn;
+    sourceText = '';
+    targetText = '';
+    errorMessage = null;
+
+    try {
+      await _audio.acquireCapture();
+    } catch (e) {
+      _fail('Audio capture unavailable: $e');
+      return;
+    }
+
+    _enter(TurnState.capturing);
+    _asrSub = _recognizer.start(turn.sourceLang).listen(
+      _onAsrEvent,
+      onError: (Object e) => _fail('Speech recognition failed: $e'),
+    );
+  }
+
+  /// End the capture phase (user tapped stop). Finalizes recognition; the
+  /// [AsrFinal] drives the rest of the pipeline.
+  Future<void> endTurn() async {
+    if (_state != TurnState.capturing) return;
+    _enter(TurnState.translating);
+    await _audio.release(); // free the capture lane before playback can start
+    await _recognizer.finish();
+  }
+
+  /// Cancel everything and return to IDLE (spec §6).
+  Future<void> cancel() async {
+    await _teardown();
+    _turn = null;
+    _enter(TurnState.idle);
+  }
+
+  /// Swap source/target languages for the session — one tap (spec §4, §6).
+  void swapLanguages() {
+    if (_state != TurnState.idle) return;
+    final LangCode tmp = myLang;
+    myLang = theirLang;
+    theirLang = tmp;
+    notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    _teardown();
+    super.dispose();
+  }
+
+  // ---- Pipeline event handlers -------------------------------------------
+
+  void _onAsrEvent(AsrEvent event) {
+    switch (event) {
+      case AsrPartial(:final text):
+        sourceText = text;
+        notifyListeners();
+      case AsrFinal(:final text):
+        _onRecognized(text);
+    }
+  }
+
+  Future<void> _onRecognized(String text) async {
+    // The final can arrive after endTurn (TRANSLATING) or from the recognizer
+    // auto-detecting end-of-speech while still CAPTURING.
+    if (_state == TurnState.capturing) {
+      _enter(TurnState.translating);
+      await _audio.release();
+    } else if (_state != TurnState.translating) {
+      return;
+    }
+
+    sourceText = text;
+    notifyListeners();
+    if (text.trim().isEmpty) {
+      _fail("Didn't catch that — try again.");
+      return;
+    }
+
+    _stageClock
+      ..reset()
+      ..start();
+    final Turn turn = _turn!;
+    _mtSub =
+        _translator.translate(text, turn.sourceLang, turn.targetLang).listen(
+      (MtEvent e) {
+        switch (e) {
+          case MtPartial(:final text):
+            targetText = text;
+            notifyListeners();
+          case MtFinal(:final text):
+            debugPrint('[latency] MT done at ${_stageClock.elapsedMilliseconds}ms');
+            targetText = text;
+            notifyListeners();
+            _speak(text);
+        }
+      },
+      onError: (Object e) => _fail('Translation failed: $e'),
+    );
+  }
+
+  Future<void> _speak(String text) async {
+    if (_state != TurnState.translating) return;
+    final Turn turn = _turn!;
+    try {
+      await _audio.acquirePlayback();
+    } catch (e) {
+      _fail('Audio output unavailable: $e');
+      return;
+    }
+    _enter(TurnState.speaking);
+    _ttsSub = _synthesizer.speak(text, turn.targetLang).listen(
+      (SynthEvent e) {
+        if (e is SynthStarted) {
+          debugPrint(
+              '[latency] first audio at ${_stageClock.elapsedMilliseconds}ms (recognized→spoken)');
+        } else if (e is SynthCompleted) {
+          _finish();
+        }
+      },
+      onError: (Object e) => _fail('Speech playback failed: $e'),
+      onDone: () {
+        if (_state == TurnState.speaking) _finish();
+      },
+    );
+  }
+
+  // ---- Internals ---------------------------------------------------------
+
+  Turn _resolveTurn(TurnDirection direction) {
+    return switch (direction) {
+      TurnDirection.mineToTheirs =>
+        Turn(direction: direction, sourceLang: myLang, targetLang: theirLang),
+      TurnDirection.theirsToMine =>
+        Turn(direction: direction, sourceLang: theirLang, targetLang: myLang),
+    };
+  }
+
+  Future<void> _bargeIn() async {
+    await _synthesizer.stop();
+    await _teardown();
+    _turn = null;
+    _enter(TurnState.idle);
+  }
+
+  Future<void> _finish() async {
+    await _teardown();
+    _turn = null;
+    _enter(TurnState.idle);
+  }
+
+  void _fail(String message) {
+    errorMessage = message;
+    _teardown();
+    _turn = null;
+    _enter(TurnState.idle);
+  }
+
+  /// Best-effort release of every resource regardless of current state.
+  Future<void> _teardown() async {
+    await _asrSub?.cancel();
+    _asrSub = null;
+    await _mtSub?.cancel();
+    _mtSub = null;
+    await _ttsSub?.cancel();
+    _ttsSub = null;
+    try {
+      await _recognizer.cancel();
+    } catch (_) {}
+    try {
+      await _synthesizer.stop();
+    } catch (_) {}
+    try {
+      await _audio.release();
+    } catch (_) {}
+  }
+
+  void _enter(TurnState s) {
+    _state = s;
+    notifyListeners();
+  }
+}

@@ -1,0 +1,142 @@
+/// OFFLINE/PLATFORM ASR adapter — the device's built-in speech recognizer via
+/// `speech_to_text`. Free (no API key, no bill), real-time, and gives live
+/// partial transcripts. It owns the OS mic itself.
+///
+/// This is the spec's "platform recognizer" offline option (tier spec §2). It
+/// replaced on-device Whisper as the default after Whisper ran ~100s/phrase on
+/// target hardware (kept behind the same interface; see offline_speech_recognizer).
+///
+/// NOTE on "on-device": we currently let the platform pick (onDevice:false) so it
+/// works out of the box — Android's recognizer is free but may use the network
+/// for languages whose on-device model isn't installed. TODO(privacy): prefer
+/// onDevice:true once we detect the on-device model is present, to honor the
+/// text-is-the-firewall posture. All speech_to_text types stay in this file.
+library;
+
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:speech_to_text/speech_recognition_result.dart';
+import 'package:speech_to_text/speech_to_text.dart';
+
+import '../pipeline_events.dart';
+import '../preparable.dart';
+import '../speech_recognizer.dart';
+
+class PlatformSpeechRecognizer implements SpeechRecognizer, Preparable {
+  final SpeechToText _stt = SpeechToText();
+  bool _initialized = false;
+
+  StreamController<AsrEvent>? _out;
+  String _lastWords = '';
+  bool _finalSent = false;
+
+  Future<bool> _ensureInit() async {
+    if (_initialized) return true;
+    _initialized = await _stt.initialize(
+      onError: (e) => debugPrint('[ASR] stt error: ${e.errorMsg}'),
+      onStatus: _onStatus,
+    );
+    return _initialized;
+  }
+
+  @override
+  Future<void> prepare(Iterable<LangCode> languages) async {
+    await _ensureInit();
+  }
+
+  @override
+  Stream<AsrEvent> start(LangCode sourceLang) {
+    final StreamController<AsrEvent> out = StreamController<AsrEvent>();
+    _out = out;
+    _lastWords = '';
+    _finalSent = false;
+
+    () async {
+      final bool ok = await _ensureInit();
+      if (!ok) {
+        if (!out.isClosed) {
+          out.addError(StateError('Speech recognition unavailable on device'));
+          await out.close();
+        }
+        return;
+      }
+      await _stt.listen(
+        onResult: (SpeechRecognitionResult r) {
+          if (out.isClosed) return;
+          _lastWords = r.recognizedWords;
+          if (r.finalResult) {
+            _emitFinal();
+          } else {
+            out.add(AsrPartial(r.recognizedWords));
+          }
+        },
+        listenOptions: SpeechListenOptions(
+          partialResults: true,
+          localeId: _toLocaleId(sourceLang),
+          listenMode: ListenMode.dictation,
+          cancelOnError: true,
+          // onDevice:false for now — see file header TODO(privacy).
+          onDevice: false,
+          // User controls the turn end; keep a long ceiling.
+          listenFor: const Duration(minutes: 2),
+        ),
+      );
+    }();
+
+    return out.stream;
+  }
+
+  @override
+  Future<void> finish() async {
+    // Ask the recognizer to finalize; the final arrives via onResult/onStatus.
+    if (_stt.isListening) await _stt.stop();
+  }
+
+  @override
+  Future<void> cancel() async {
+    await _stt.cancel();
+    final StreamController<AsrEvent>? out = _out;
+    _out = null;
+    if (out != null && !out.isClosed) await out.close();
+  }
+
+  /// If listening ends without a final result event, synthesize the final from
+  /// the last partial so the pipeline never hangs.
+  void _onStatus(String status) {
+    debugPrint('[ASR] stt status: $status');
+    if (status == 'done' || status == 'notListening') {
+      _emitFinal();
+    }
+  }
+
+  void _emitFinal() {
+    final StreamController<AsrEvent>? out = _out;
+    if (out == null || out.isClosed || _finalSent) return;
+    _finalSent = true;
+    out.add(AsrFinal(_lastWords));
+    out.close();
+  }
+
+  /// Map our short [LangCode] ("es") to a speech locale id ("es_ES").
+  String _toLocaleId(LangCode code) {
+    if (code.contains('_')) return code;
+    if (code.contains('-')) return code.replaceAll('-', '_');
+    const Map<String, String> defaults = {
+      'en': 'en_US',
+      'es': 'es_ES',
+      'fr': 'fr_FR',
+      'de': 'de_DE',
+      'it': 'it_IT',
+      'pt': 'pt_BR',
+      'nl': 'nl_NL',
+      'ru': 'ru_RU',
+      'ja': 'ja_JP',
+      'ko': 'ko_KR',
+      'zh': 'zh_CN',
+      'ar': 'ar_SA',
+      'hi': 'hi_IN',
+    };
+    return defaults[code] ?? code;
+  }
+}

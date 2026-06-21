@@ -1,0 +1,77 @@
+# ===== Secrets / signing (NEVER commit) =====
+**/upload-keystore.jks
+**/*.jks
+**/*.keystore
+**/key.properties
+**/*.p12
+**/*.pem
+**/*.env
+keys.env
+
+# ===== Flutter / Dart =====
+**/.dart_tool/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/.packages
+**/.pub-cache/
+**/.pub/
+**/build/
+**/generated_plugin_registrant.dart
+.flutter-versions
+*.lock.bak
+
+# ===== Android =====
+**/android/.gradle/
+**/android/captures/
+**/android/local.properties
+**/android/key.properties
+**/android/app/release/
+**/android/**/GeneratedPluginRegistrant.java
+**/.cxx/
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# ===== iOS / macOS (built later on a Mac) =====
+**/ios/Pods/
+**/ios/.symlinks/
+**/ios/Flutter/Flutter.framework
+**/ios/Flutter/Flutter.podspec
+**/ios/Flutter/ephemeral/
+**/macos/Pods/
+**/macos/Flutter/ephemeral/
+**/Flutter/flutter_export_environment.sh
+
+# ===== Native C++ build output =====
+**/native/**/build/
+**/native/**/*.o
+**/native/**/*.obj
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+
+# ===== Windows / Linux desktop build =====
+**/windows/flutter/ephemeral/
+**/linux/flutter/ephemeral/
+
+# ===== IDE / editor =====
+.idea/
+.vscode/
+*.iml
+*.swp
+
+# ===== Build / run logs =====
+**/build_log.txt
+**/run_log.txt
+**/logcat*.txt
+**/debug.log
+
+# ===== OS junk =====
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python cache
+**/__pycache__/
+*.pyc

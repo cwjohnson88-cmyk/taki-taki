@@ -1,0 +1,31 @@
+name: translation_app
+description: "Near-real-time voice translation — take-turns core (build-order step 1)."
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.12.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  record: ^7.1.0
+  google_mlkit_translation: ^0.13.1
+  flutter_tts: ^4.2.5
+  permission_handler: ^12.0.3
+  path_provider: ^2.1.6
+  whisper_ggml_plus: ^1.5.2
+  speech_to_text: ^7.4.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+
+# NOTE: No vendor SDKs are listed yet. Online ASR/MT/TTS dependencies get added ONLY
+# after the vendor is chosen (ask first) and ONLY inside that vendor's adapter.
+# See ../CLAUDE.md guardrails and docs/tier-and-pipeline-build-spec.md §2.
