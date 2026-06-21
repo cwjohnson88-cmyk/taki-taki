@@ -32,7 +32,15 @@ should start as `review` until a Thai speaker confirms them.
 ## Workflow
 
 1. **Collect** candidates → append rows to `phrases.csv` (`status: review`).
-2. **Verify** with a native speaker / trusted source → flip to `status: verified`.
+2. **Verify** with a native speaker. Two ways:
+   - quick: edit `phrases.csv` directly and flip `status` to `verified`; or
+   - **native-speaker spreadsheet** (recommended for a batch):
+     1. `py tools/export_verification_xlsx.py` → `data/phrasebook/thai_verification.xlsx`
+        (purple header, yellow fill-in columns).
+     2. Send it to a Thai speaker. They fill **Correct? (y/n)**, **Corrected Thai**
+        (only if wrong), and **Comments**.
+     3. `py tools/import_verification.py` → merges their answers back into
+        `phrases.csv` (marks rows verified, applies corrections, appends comments).
    - SAFETY: medical/allergy phrases must be verified before relying on them.
 3. **Build**: `py tools/build_phrasebook.py` → regenerates the asset.
 4. **Ship**: rebuild the app; verified phrases now take priority over MT.
