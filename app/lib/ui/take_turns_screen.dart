@@ -10,15 +10,17 @@ library;
 
 import 'package:flutter/material.dart';
 
+import '../app_prefs.dart';
 import '../languages.dart';
 import '../turn/turn_machine.dart';
 import '../turn/turn_state.dart';
 import 'ocr_screen.dart';
 
 class TakeTurnsScreen extends StatefulWidget {
-  const TakeTurnsScreen({super.key, required this.machine});
+  const TakeTurnsScreen({super.key, required this.machine, required this.prefs});
 
   final TurnMachine machine;
+  final AppPrefs prefs;
 
   @override
   State<TakeTurnsScreen> createState() => _TakeTurnsScreenState();
@@ -26,6 +28,13 @@ class TakeTurnsScreen extends StatefulWidget {
 
 class _TakeTurnsScreenState extends State<TakeTurnsScreen> {
   TurnMachine get machine => widget.machine;
+
+  Future<void> _toggleGender() async {
+    final String next =
+        widget.prefs.ownerGender == 'male' ? 'female' : 'male';
+    await widget.prefs.setOwnerGender(next);
+    if (mounted) setState(() {});
+  }
 
   @override
   void initState() {
@@ -40,6 +49,14 @@ class _TakeTurnsScreenState extends State<TakeTurnsScreen> {
       appBar: AppBar(
         title: const Text('Take Turns'),
         actions: [
+          TextButton.icon(
+            onPressed: _toggleGender,
+            icon: Icon(widget.prefs.ownerGender == 'female'
+                ? Icons.female
+                : Icons.male),
+            label: Text(widget.prefs.ownerGender == 'female' ? 'ค่ะ' : 'ครับ'),
+            style: TextButton.styleFrom(foregroundColor: Colors.white),
+          ),
           IconButton(
             tooltip: 'Camera translate',
             icon: const Icon(Icons.camera_alt),

@@ -1,10 +1,11 @@
 """Merge a friend's filled-in verification spreadsheet back into phrases.csv.
 
-For each row keyed by id:
-  - 'Correct?' == y           -> mark status=verified (Thai unchanged)
-  - 'Correct?' == n + a value in 'Corrected Thai' -> replace Thai, status=verified
+Per row (keyed by id):
+  - 'Male OK?' == y                 -> status=verified (male unchanged)
+  - 'Male OK?' == n + 'Corrected male'   -> replace male Thai, status=verified
+  - 'Female OK?' == n + 'Corrected female' -> store explicit th_female override
   - 'Comments' -> appended to notes
-Rows left blank are untouched.
+Blank rows are left untouched.
 
 Run from the repo root:  py tools/import_verification.py
 Then rebuild:            py tools/build_phrasebook.py
@@ -17,7 +18,14 @@ from openpyxl import load_workbook
 
 CSV = os.path.join("data", "phrasebook", "phrases.csv")
 XLSX = os.path.join("data", "phrasebook", "thai_verification.xlsx")
-FIELDS = ["id", "category", "status", "en", "th", "th_roman", "notes"]
+FIELDS = ["id", "category", "status", "en", "th", "th_female", "th_roman", "notes"]
+
+
+def cell(headers, vals, name):
+    try:
+        return str(vals[headers.index(name)] or "").strip()
+    except ValueError:
+        return ""
 
 
 def main() -> int:
@@ -27,22 +35,23 @@ def main() -> int:
 
     wb = load_workbook(XLSX)
     ws = wb.active
-    head = [str(c.value).strip() if c.value else "" for c in ws[1]]
-
-    def idx(name):
-        return head.index(name)
+    headers = [str(c.value).strip() if c.value else "" for c in ws[1]]
 
     edits = {}
     for row in ws.iter_rows(min_row=2):
         vals = [c.value for c in row]
-        if not vals or not vals[idx("id")]:
+        pid = cell(headers, vals, "id")
+        if not pid:
             continue
-        pid = str(vals[idx("id")]).strip()
-        correct = str(vals[idx("Correct? (y/n)")] or "").strip().lower()
-        corrected = str(vals[idx("Corrected Thai")] or "").strip()
-        comments = str(vals[idx("Comments")] or "").strip()
-        if correct or corrected or comments:
-            edits[pid] = {"correct": correct, "corrected": corrected, "comments": comments}
+        e = {
+            "male_ok": cell(headers, vals, "Male OK? (y/n)").lower(),
+            "female_ok": cell(headers, vals, "Female OK? (y/n)").lower(),
+            "male_fix": cell(headers, vals, "Corrected male"),
+            "female_fix": cell(headers, vals, "Corrected female"),
+            "comments": cell(headers, vals, "Comments"),
+        }
+        if any(e.values()):
+            edits[pid] = e
 
     if not edits:
         print("No filled-in rows found — nothing to merge.")
@@ -56,13 +65,15 @@ def main() -> int:
         e = edits.get(r["id"])
         if not e:
             continue
-        if e["correct"].startswith("y"):
+        if e["male_ok"].startswith("y"):
             r["status"] = "verified"
             changed += 1
-        elif e["correct"].startswith("n") and e["corrected"]:
-            r["th"] = e["corrected"]
+        elif e["male_ok"].startswith("n") and e["male_fix"]:
+            r["th"] = e["male_fix"]
             r["status"] = "verified"
             changed += 1
+        if e["female_ok"].startswith("n") and e["female_fix"]:
+            r["th_female"] = e["female_fix"]  # explicit override
         if e["comments"]:
             r["notes"] = (r.get("notes", "") + " | " + e["comments"]).strip(" |")
 

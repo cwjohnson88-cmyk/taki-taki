@@ -40,12 +40,16 @@ def main() -> int:
             if status not in ("verified", "review"):
                 errors.append(f"row {i}: status must be verified|review, got '{status}'")
 
+            en = row.get("en", "")
             phrases.append({
                 "id": pid,
                 "category": row.get("category", ""),
                 "verified": status == "verified",
-                "texts": {"en": row.get("en", ""), "th": row.get("th", "")},
-                "roman": {"th": row.get("th_roman", "")},
+                "en": en,
+                "th": row.get("th", ""),           # canonical MALE Thai
+                "th_female": row.get("th_female", ""),  # optional override
+                "question": en.strip().endswith("?"),
+                "roman": row.get("th_roman", ""),
                 "notes": row.get("notes", ""),
             })
 

@@ -11,6 +11,7 @@ import 'package:flutter/material.dart';
 import 'app_prefs.dart';
 import 'audio/audio_route.dart';
 import 'phrasebook/phrasebook.dart';
+import 'phrasebook/thai_gender.dart';
 import 'pipeline/adapters/offline_synthesizer.dart';
 import 'pipeline/adapters/offline_translator.dart';
 import 'pipeline/adapters/phrasebook_translator.dart';
@@ -54,8 +55,12 @@ class _TranslationAppState extends State<TranslationApp> {
   TurnMachine _buildMachine(String my, String their) {
     return TurnMachine(
       PlatformSpeechRecognizer(), // device speech recognizer (free, real-time)
-      // Verified phrasebook first, ML Kit as the fallback (cloud later).
-      PhrasebookTranslator(widget.phrasebook, OfflineTranslator()),
+      // Verified phrasebook first (rendered in the owner's gender), ML Kit fallback.
+      PhrasebookTranslator(
+        widget.phrasebook,
+        OfflineTranslator(),
+        () => genderFromString(widget.prefs.ownerGender),
+      ),
       OfflineSynthesizer(), // platform TTS
       AudioRoute(),
       myLang: my,
@@ -64,9 +69,10 @@ class _TranslationAppState extends State<TranslationApp> {
     );
   }
 
-  Future<void> _onFirstRunPicked(String code) async {
-    // Owner picks their language; the other side defaults to Thai.
+  Future<void> _onFirstRunPicked(String code, String gender) async {
+    // Owner picks their language + gender; the other side defaults to Thai.
     await widget.prefs.setLanguages(code, AppPrefs.defaultTheirLang);
+    await widget.prefs.setOwnerGender(gender);
     setState(() {
       _machine = _buildMachine(code, AppPrefs.defaultTheirLang);
     });
@@ -80,7 +86,7 @@ class _TranslationAppState extends State<TranslationApp> {
       theme: ThemeData(useMaterial3: true, colorSchemeSeed: Colors.indigo),
       home: machine == null
           ? FirstRunScreen(onPicked: _onFirstRunPicked)
-          : TakeTurnsScreen(machine: machine),
+          : TakeTurnsScreen(machine: machine, prefs: widget.prefs),
     );
   }
 }

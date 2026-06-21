@@ -9,8 +9,8 @@ import '../languages.dart';
 class FirstRunScreen extends StatefulWidget {
   const FirstRunScreen({super.key, required this.onPicked});
 
-  /// Called with the chosen owner language code.
-  final void Function(String code) onPicked;
+  /// Called with the chosen owner language code and gender ('male'|'female').
+  final void Function(String code, String gender) onPicked;
 
   @override
   State<FirstRunScreen> createState() => _FirstRunScreenState();
@@ -18,6 +18,7 @@ class FirstRunScreen extends StatefulWidget {
 
 class _FirstRunScreenState extends State<FirstRunScreen> {
   String _selected = 'en';
+  String _gender = 'male';
 
   @override
   Widget build(BuildContext context) {
@@ -54,10 +55,33 @@ class _FirstRunScreenState extends State<FirstRunScreen> {
                 ],
               ),
             ),
+            const Divider(height: 1),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+              child: Row(
+                children: [
+                  const Expanded(
+                    child: Text(
+                      'Your gender\n(for correct Thai he/she wording)',
+                      style: TextStyle(fontSize: 13),
+                    ),
+                  ),
+                  SegmentedButton<String>(
+                    segments: const [
+                      ButtonSegment(value: 'male', label: Text('Male')),
+                      ButtonSegment(value: 'female', label: Text('Female')),
+                    ],
+                    selected: {_gender},
+                    onSelectionChanged: (s) =>
+                        setState(() => _gender = s.first),
+                  ),
+                ],
+              ),
+            ),
             Padding(
               padding: const EdgeInsets.all(16),
               child: FilledButton(
-                onPressed: () => widget.onPicked(_selected),
+                onPressed: () => widget.onPicked(_selected, _gender),
                 child: const Padding(
                   padding: EdgeInsets.symmetric(vertical: 8),
                   child: Text('Continue'),

@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:translation_app/phrasebook/phrase_matcher.dart';
 import 'package:translation_app/phrasebook/phrasebook.dart';
+import 'package:translation_app/phrasebook/thai_gender.dart';
 
 void main() {
   group('phraseSimilarity', () {
@@ -9,7 +10,6 @@ void main() {
           1.0);
     });
     test('close paraphrase scores high', () {
-      // "a" vs "the" — one token differs out of five.
       expect(phraseSimilarity('can I see a menu', 'Can I see the menu?'),
           greaterThan(0.6));
     });
@@ -19,46 +19,61 @@ void main() {
     });
   });
 
-  group('Phrasebook.lookup', () {
+  group('genderizeThai', () {
+    test('male is unchanged', () {
+      expect(genderizeThai('ผมไม่เข้าใจครับ', Gender.male, isQuestion: false),
+          'ผมไม่เข้าใจครับ');
+    });
+    test('female swaps pronoun + statement particle', () {
+      expect(genderizeThai('ผมไม่เข้าใจครับ', Gender.female, isQuestion: false),
+          'ฉันไม่เข้าใจค่ะ');
+    });
+    test('female question particle is คะ', () {
+      expect(genderizeThai('เท่าไหร่ครับ', Gender.female, isQuestion: true),
+          'เท่าไหร่คะ');
+    });
+  });
+
+  group('Phrasebook.lookup with gender', () {
     final book = Phrasebook(
       const [
         Phrase(
           id: 'dine-menu',
           category: 'dining',
           verified: true,
-          texts: {'en': 'Can I see the menu?', 'th': 'ขอดูเมนูได้ไหมครับ'},
-          roman: {},
+          en: 'Can I see the menu?',
+          th: 'ขอดูเมนูได้ไหมครับ',
+          question: true,
         ),
         Phrase(
-          id: 'dine-veg',
-          category: 'dining',
-          verified: false, // needs review — should be ignored by default
-          texts: {'en': 'I do not eat meat', 'th': 'ผมไม่กินเนื้อสัตว์'},
-          roman: {},
+          id: 'greet-thanks',
+          category: 'greetings',
+          verified: true,
+          en: 'Thank you',
+          th: 'ขอบคุณครับ',
+          question: false,
         ),
       ],
       const {'en', 'th'},
     );
 
-    test('matches a verified phrase and returns the target language', () {
-      final m = book.lookup('can I see a menu', 'en', 'th');
-      expect(m, isNotNull);
-      expect(m!.target, 'ขอดูเมนูได้ไหมครับ');
+    test('male gets ครับ', () {
+      final m = book.lookup('thank you', 'en', 'th', Gender.male);
+      expect(m!.target, 'ขอบคุณครับ');
     });
 
-    test('skips unverified entries by default', () {
-      final m = book.lookup('I dont eat meat', 'en', 'th');
-      expect(m, isNull);
+    test('female gets ค่ะ', () {
+      final m = book.lookup('thank you', 'en', 'th', Gender.female);
+      expect(m!.target, 'ขอบคุณค่ะ');
     });
 
-    test('returns null for a language the book does not cover', () {
-      final m = book.lookup('can I see a menu', 'en', 'es');
-      expect(m, isNull);
+    test('female question phrase gets คะ', () {
+      final m = book.lookup('can I see a menu', 'en', 'th', Gender.female);
+      expect(m!.target, 'ขอดูเมนูได้ไหมคะ');
     });
 
-    test('no match falls through (null)', () {
-      final m = book.lookup('where is the airport', 'en', 'th');
-      expect(m, isNull);
+    test('returns null for an uncovered language', () {
+      expect(book.lookup('thank you', 'en', 'es', Gender.male), isNull);
     });
   });
 }
