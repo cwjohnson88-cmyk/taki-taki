@@ -151,9 +151,12 @@ paths. Intent (TTFA, streaming-ready) preserved. See `pipeline/pipeline_events.d
   `/sdcard/Download/` (MIUI blocks `flutter run` install: INSTALL_FAILED_USER_RESTRICTED);
   user side-loads. Logs: `adb logcat -s flutter:V` (Tee-Object writes UTF-16 — strip nulls
   with `tr -d '\000'` before grep). Markers: `[TurnMachine]`, `[ASR]`.
-- ✅ Language selection (#2): `lib/languages.dart` curated list; tappable pickers in the
-  direction bar; `TurnMachine.setMyLang/setTheirLang` keep the pair distinct and re-prepare
-  engines (download MT models + warm TTS for the new language). 9 tests pass.
+- ✅ Language selection (#2): `lib/languages.dart` is the SINGLE SOURCE OF TRUTH — each
+  `AppLanguage` carries `mtCode` (ML Kit), `ttsLocale`, `sttLocale`; adapters resolve locales
+  via `languageFor(code)` (no per-adapter maps). Tappable pickers in the direction bar;
+  `setMyLang/setTheirLang` keep the pair distinct and re-prepare engines. Regional variants
+  (e.g. Spanish (Spain) `es` vs Spanish (Latin America) `es-MX`) share one MT model but use
+  different accent locales for ASR/TTS. Thai (`th`) + LatAm Spanish added. 12 tests pass.
 - ⏭️ TOMORROW: (#3) UX polish — hold-to-talk, repeat/slower controls, cleaner screen;
   (#4) strict on-device privacy — recognizer `onDevice:true` when the model is present.
 - ⏭️ Cloud (online) adapters still stubs (`pipeline/adapters/online_*`) — wire when Pro

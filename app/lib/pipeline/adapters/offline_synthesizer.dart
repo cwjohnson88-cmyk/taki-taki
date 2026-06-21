@@ -13,6 +13,7 @@ import 'dart:async';
 
 import 'package:flutter_tts/flutter_tts.dart';
 
+import '../../languages.dart';
 import '../pipeline_events.dart';
 import '../preparable.dart';
 import '../synthesizer.dart';
@@ -90,26 +91,7 @@ class OfflineSynthesizer implements Synthesizer, Preparable {
     await _tts.stop();
   }
 
-  /// Map our short [LangCode] (e.g. "es") to a TTS locale (e.g. "es-ES"). If a
-  /// code is already a full locale or unmapped, it is passed through. TODO(voice):
-  /// query installed voices and prefer a matching one per locale.
-  String _toLocale(LangCode code) {
-    if (code.contains('-')) return code;
-    const Map<String, String> defaults = {
-      'en': 'en-US',
-      'es': 'es-ES',
-      'fr': 'fr-FR',
-      'de': 'de-DE',
-      'it': 'it-IT',
-      'pt': 'pt-BR',
-      'nl': 'nl-NL',
-      'ru': 'ru-RU',
-      'ja': 'ja-JP',
-      'ko': 'ko-KR',
-      'zh': 'zh-CN',
-      'ar': 'ar-SA',
-      'hi': 'hi-IN',
-    };
-    return defaults[code] ?? code;
-  }
+  /// Resolve the TTS locale from the language registry. TODO(voice): query
+  /// installed voices and prefer a matching one per locale.
+  String _toLocale(LangCode code) => languageFor(code).ttsLocale;
 }

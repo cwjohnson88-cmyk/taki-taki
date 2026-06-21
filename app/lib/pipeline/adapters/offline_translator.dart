@@ -14,6 +14,7 @@ library;
 
 import 'package:google_mlkit_translation/google_mlkit_translation.dart';
 
+import '../../languages.dart';
 import '../pipeline_events.dart';
 import '../preparable.dart';
 import '../translator.dart';
@@ -63,12 +64,14 @@ class OfflineTranslator implements Translator, Preparable {
 
   Future<OnDeviceTranslator> _translatorFor(
       LangCode sourceLang, LangCode targetLang) async {
-    final String key = '$sourceLang>$targetLang';
+    final TranslateLanguage src = _resolve(sourceLang);
+    final TranslateLanguage tgt = _resolve(targetLang);
+    // Key by the resolved MT codes so regional variants (es / es-MX → es) share
+    // a single translator instead of loading the same model twice.
+    final String key = '${src.bcpCode}>${tgt.bcpCode}';
     final OnDeviceTranslator? existing = _cache[key];
     if (existing != null) return existing;
 
-    final TranslateLanguage src = _resolve(sourceLang);
-    final TranslateLanguage tgt = _resolve(targetLang);
     await _ensureModel(src);
     await _ensureModel(tgt);
     final OnDeviceTranslator t =
@@ -83,11 +86,13 @@ class OfflineTranslator implements Translator, Preparable {
     }
   }
 
-  /// Map our vendor-neutral [LangCode] to ML Kit's enum via BCP-47 code.
+  /// Map our [LangCode] to ML Kit's enum: registry → MT base code → enum.
+  /// Regional variants (e.g. es-MX) resolve through their shared mtCode (es).
   TranslateLanguage _resolve(LangCode code) {
+    final String mt = languageFor(code).mtCode;
     for (final TranslateLanguage l in TranslateLanguage.values) {
-      if (l.bcpCode == code) return l;
+      if (l.bcpCode == mt) return l;
     }
-    throw ArgumentError('Unsupported offline MT language: $code');
+    throw ArgumentError('Unsupported offline MT language: $code (mt=$mt)');
   }
 }

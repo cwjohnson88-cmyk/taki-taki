@@ -19,6 +19,7 @@ import 'package:flutter/foundation.dart';
 import 'package:speech_to_text/speech_recognition_result.dart';
 import 'package:speech_to_text/speech_to_text.dart';
 
+import '../../languages.dart';
 import '../pipeline_events.dart';
 import '../preparable.dart';
 import '../speech_recognizer.dart';
@@ -118,25 +119,6 @@ class PlatformSpeechRecognizer implements SpeechRecognizer, Preparable {
     out.close();
   }
 
-  /// Map our short [LangCode] ("es") to a speech locale id ("es_ES").
-  String _toLocaleId(LangCode code) {
-    if (code.contains('_')) return code;
-    if (code.contains('-')) return code.replaceAll('-', '_');
-    const Map<String, String> defaults = {
-      'en': 'en_US',
-      'es': 'es_ES',
-      'fr': 'fr_FR',
-      'de': 'de_DE',
-      'it': 'it_IT',
-      'pt': 'pt_BR',
-      'nl': 'nl_NL',
-      'ru': 'ru_RU',
-      'ja': 'ja_JP',
-      'ko': 'ko_KR',
-      'zh': 'zh_CN',
-      'ar': 'ar_SA',
-      'hi': 'hi_IN',
-    };
-    return defaults[code] ?? code;
-  }
+  /// Resolve the speech-recognition locale id from the language registry.
+  String _toLocaleId(LangCode code) => languageFor(code).sttLocale;
 }
