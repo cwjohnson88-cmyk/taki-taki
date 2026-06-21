@@ -9,10 +9,12 @@ library;
 
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
+import 'package:path_provider/path_provider.dart';
 
 import '../../languages.dart';
 import '../pipeline_events.dart';
@@ -44,6 +46,12 @@ class GoogleCloudTts implements Synthesizer {
         final _Voice voice = await _pickVoice(targetLang, voiceGender, key);
         final Uint8List audio = await _synthesize(text, voice, key);
 
+        // Play from a temp WAV file — far more reliable than streaming bytes
+        // (which crackled on Android).
+        final Directory dir = await getTemporaryDirectory();
+        final File f = File('${dir.path}/cloud_tts.wav');
+        await f.writeAsBytes(audio, flush: true);
+
         await _completeSub?.cancel();
         _completeSub = _player.onPlayerComplete.listen((_) {
           if (!out.isClosed) {
@@ -52,7 +60,7 @@ class GoogleCloudTts implements Synthesizer {
           }
         });
         await _player.stop();
-        await _player.play(BytesSource(audio, mimeType: 'audio/mpeg'));
+        await _player.play(DeviceFileSource(f.path));
         if (!out.isClosed) out.add(const SynthStarted());
       } catch (e) {
         debugPrint('[cloudTTS] $e');
@@ -81,7 +89,11 @@ class GoogleCloudTts implements Synthesizer {
           body: jsonEncode({
             'input': {'text': text},
             'voice': {'languageCode': v.languageCode, 'name': v.name},
-            'audioConfig': {'audioEncoding': 'MP3'},
+            // LINEAR16 (lossless WAV) avoids MP3 compression crackle.
+            'audioConfig': {
+              'audioEncoding': 'LINEAR16',
+              'sampleRateHertz': 24000,
+            },
           }),
         )
         .timeout(const Duration(seconds: 10));
