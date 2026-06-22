@@ -39,10 +39,26 @@ class SttPhrase {
 }
 
 class StreamingMicRecognizer {
-  StreamingMicRecognizer(this._apiKey);
+  /// [allowBluetoothMic]: if true, capture from a connected Bluetooth headset
+  /// (earbud) mic when present, else the built-in mic. Ambient forces the
+  /// built-in mic (false); paired hands-free uses the earbuds (true).
+  StreamingMicRecognizer(this._apiKey, {this.allowBluetoothMic = false});
 
   final String Function() _apiKey;
+  final bool allowBluetoothMic;
   final AudioRecorder _recorder = AudioRecorder();
+
+  /// Whether a Bluetooth headset (earbud) mic is currently available.
+  Future<bool> hasBluetoothMic() async {
+    try {
+      final List<InputDevice> devices = await _recorder.listInputDevices();
+      return devices.any((d) =>
+          d.type == InputDeviceType.bluetoothSco ||
+          d.type == InputDeviceType.bluetoothLe);
+    } catch (_) {
+      return false;
+    }
+  }
 
   static const int _sampleRate = 16000;
 
@@ -66,16 +82,29 @@ class StreamingMicRecognizer {
           return;
         }
         InputDevice? mic;
+        bool usingBt = false;
         try {
           final List<InputDevice> devices = await _recorder.listInputDevices();
-          for (final InputDevice d in devices) {
-            if (d.type == InputDeviceType.builtIn) {
-              mic = d;
-              break;
+          if (allowBluetoothMic) {
+            for (final InputDevice d in devices) {
+              if (d.type == InputDeviceType.bluetoothSco ||
+                  d.type == InputDeviceType.bluetoothLe) {
+                mic = d;
+                usingBt = true;
+                break;
+              }
+            }
+          }
+          if (mic == null) {
+            for (final InputDevice d in devices) {
+              if (d.type == InputDeviceType.builtIn) {
+                mic = d;
+                break;
+              }
             }
           }
           debugPrint('[stream] inputs=${devices.map((d) => '${d.label}:${d.type.name}').toList()} '
-              'forced=${mic?.label ?? 'default'}');
+              'forced=${mic?.label ?? 'default'} bt=$usingBt');
         } catch (e) {
           debugPrint('[stream] listInputDevices failed: $e');
         }
@@ -86,7 +115,9 @@ class StreamingMicRecognizer {
             sampleRate: _sampleRate,
             numChannels: 1,
             device: mic,
-            androidConfig: const AndroidRecordConfig(manageBluetooth: false),
+            // Use the BT (earbud) mic when we picked one; otherwise keep the
+            // built-in mic and refuse SCO.
+            androidConfig: AndroidRecordConfig(manageBluetooth: usingBt),
             audioInterruption: AudioInterruptionMode.none,
           ),
         );

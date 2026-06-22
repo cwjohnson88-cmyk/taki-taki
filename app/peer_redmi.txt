@@ -240,3 +240,529 @@
 06-22 12:52:24.653 E/flutter (11803): #11     _startMicrotaskLoop (dart:async/schedule_microtask.dart:49:5)
 06-22 12:52:24.653 E/flutter (11803): 
 06-22 12:54:55.475 I/flutter (11803): [stream] recognize error: gRPC Error (code: 11, codeName: OUT_OF_RANGE, message: Audio Timeout Error: Long duration elapsed without audio. Audio should be sent close to real time., details: [], rawResponse: null, trailers: {endpoint-load-metrics-bin: MYCfOkcQLgZASWVF2c6kq9c/, grpc-server-stats-bin: AACOqUFXAgAAAA, pcx-high-bwd-bin: KgaYATO4AQE})
+06-22 12:57:31.925 I/flutter (15254): [IMPORTANT:flutter/shell/platform/android/android_context_vk_impeller.cc(62)] Using the Impeller rendering backend (Vulkan).
+06-22 12:57:32.155 I/flutter (15254): The Dart VM service is listening on http://127.0.0.1:34325/-Mu3PwQ4nEk=/
+06-22 12:57:35.374 I/flutter (15254): [TurnMachine] preparing engines for {th, en} …
+06-22 12:57:35.906 I/flutter (15254): [TurnMachine] prepare complete — ready.
+06-22 12:57:41.373 I/flutter (15254): [peer] role=JOIN name="Thai"
+06-22 12:57:41.408 I/flutter (15254): [peer] perms: {location: true, bluetoothScan: true, bluetoothAdvertise: true, bluetoothConnect: true, nearbyWifiDevices: true}
+06-22 12:57:41.599 I/flutter (15254): [peer] startDiscovery("Thai") -> true
+06-22 12:57:41.625 I/flutter (15254): [peer] FOUND English (RNAM)
+06-22 12:57:44.140 I/flutter (15254): [peer] connection result RNAM: Status.CONNECTED
+06-22 12:57:55.356 I/flutter (15254): [paired] hands-free: streaming (th)
+06-22 12:57:55.492 I/flutter (15254): [stream] inputs=[2409BRN2CA:builtIn, 2409BRN2CA:builtIn, 2409BRN2CA:unknown] forced=2409BRN2CA
+06-22 12:57:55.650 I/flutter (15254): [stream] 152 speech-context hints for th-TH
+06-22 12:57:55.741 I/flutter (15254): [stream] streaming started (th-TH)
+06-22 12:58:01.419 I/flutter (15254): [stream] FINAL conf=0.88 "Hello"
+06-22 12:58:01.421 I/flutter (15254): [paired] hands-free final: "Hello"
+06-22 12:58:07.421 I/flutter (15254): [paired] hands-free: streaming (th)
+06-22 12:58:07.463 I/flutter (15254): [stream] inputs=[2409BRN2CA:builtIn, 2409BRN2CA:builtIn, 2409BRN2CA:unknown] forced=2409BRN2CA
+06-22 12:58:07.556 I/flutter (15254): [stream] 152 speech-context hints for th-TH
+06-22 12:58:07.557 I/flutter (15254): [stream] streaming started (th-TH)
+06-22 12:58:11.828 E/flutter (15254): [ERROR:flutter/runtime/dart_vm_initializer.cc(40)] Unhandled Exception: Bad state: Cannot add new events after calling close
+06-22 12:58:11.828 E/flutter (15254): #0      _BroadcastStreamController.add (dart:async/broadcast_stream_controller.dart:256:24)
+06-22 12:58:11.828 E/flutter (15254): #1      Subject._add (package:rxdart/src/subjects/subject.dart:151:17)
+06-22 12:58:11.828 E/flutter (15254): #2      Subject.add (package:rxdart/src/subjects/subject.dart:141:5)
+06-22 12:58:11.828 E/flutter (15254): #3      EndlessStreamingService._startStream.<anonymous closure> (package:google_speech/endless_streaming_service.dart:155:22)
+06-22 12:58:11.828 E/flutter (15254): #4      _RootZone.runUnaryGuarded (dart:async/zone.dart:891:10)
+06-22 12:58:11.828 E/flutter (15254): #5      _BufferingStreamSubscription._sendData (dart:async/stream_impl.dart:381:11)
+06-22 12:58:11.828 E/flutter (15254): #6      _DelayedData.perform (dart:async/stream_impl.dart:573:14)
+06-22 12:58:11.828 E/flutter (15254): #7      _PendingEvents.handleNext (dart:async/stream_impl.dart:678:11)
+06-22 12:58:11.828 E/flutter (15254): #8      _PendingEvents.schedule.<anonymous closure> (dart:async/stream_impl.dart:649:7)
+06-22 12:58:11.828 E/flutter (15254): #9      _microtaskLoop (dart:async/schedule_microtask.dart:40:35)
+06-22 12:58:11.828 E/flutter (15254): #10     _startMicrotaskLoop (dart:async/schedule_microtask.dart:49:5)
+06-22 12:58:11.828 E/flutter (15254): 
+06-22 12:58:11.850 E/flutter (15254): [ERROR:flutter/runtime/dart_vm_initializer.cc(40)] Unhandled Exception: Bad state: Cannot add new events after calling close
+06-22 12:58:11.850 E/flutter (15254): #0      _BroadcastStreamController.addError (dart:async/broadcast_stream_controller.dart:261:24)
+06-22 12:58:11.850 E/flutter (15254): #1      Subject._addError (package:rxdart/src/subjects/subject.dart:95:17)
+06-22 12:58:11.850 E/flutter (15254): #2      Subject.addError (package:rxdart/src/subjects/subject.dart:85:5)
+06-22 12:58:11.850 E/flutter (15254): #3      EndlessStreamingService._startStream.<anonymous closure> (package:google_speech/endless_streaming_service.dart:157:22)
+06-22 12:58:11.850 E/flutter (15254): #4      _RootZone.runUnaryGuarded (dart:async/zone.dart:891:10)
+06-22 12:58:11.850 E/flutter (15254): #5      _BufferingStreamSubscription._sendError.sendError (dart:async/stream_impl.dart:402:15)
+06-22 12:58:11.850 E/flutter (15254): #6      _BufferingStreamSubscription._sendError (dart:async/stream_impl.dart:418:7)
+06-22 12:58:11.850 E/flutter (15254): #7      _DelayedError.perform (dart:async/stream_impl.dart:584:14)
+06-22 12:58:11.850 E/flutter (15254): #8      _PendingEvents.handleNext (dart:async/stream_impl.dart:678:11)
+06-22 12:58:11.850 E/flutter (15254): #9      _PendingEvents.schedule.<anonymous closure> (dart:async/stream_impl.dart:649:7)
+06-22 12:58:11.850 E/flutter (15254): #10     _microtaskLoop (dart:async/schedule_microtask.dart:40:35)
+06-22 12:58:11.850 E/flutter (15254): #11     _startMicrotaskLoop (dart:async/schedule_microtask.dart:49:5)
+06-22 12:58:11.850 E/flutter (15254): 
+06-22 12:58:13.464 I/flutter (15254): [paired] hands-free: streaming (th)
+06-22 12:58:13.515 I/flutter (15254): [stream] inputs=[2409BRN2CA:builtIn, 2409BRN2CA:builtIn, 2409BRN2CA:unknown] forced=2409BRN2CA
+06-22 12:58:13.616 I/flutter (15254): [stream] 152 speech-context hints for th-TH
+06-22 12:58:13.617 I/flutter (15254): [stream] streaming started (th-TH)
+06-22 12:58:18.595 E/flutter (15254): [ERROR:flutter/runtime/dart_vm_initializer.cc(40)] Unhandled Exception: Bad state: Cannot add new events after calling close
+06-22 12:58:18.595 E/flutter (15254): #0      _BroadcastStreamController.add (dart:async/broadcast_stream_controller.dart:256:24)
+06-22 12:58:18.595 E/flutter (15254): #1      Subject._add (package:rxdart/src/subjects/subject.dart:151:17)
+06-22 12:58:18.595 E/flutter (15254): #2      Subject.add (package:rxdart/src/subjects/subject.dart:141:5)
+06-22 12:58:18.595 E/flutter (15254): #3      EndlessStreamingService._startStream.<anonymous closure> (package:google_speech/endless_streaming_service.dart:155:22)
+06-22 12:58:18.595 E/flutter (15254): #4      _RootZone.runUnaryGuarded (dart:async/zone.dart:891:10)
+06-22 12:58:18.595 E/flutter (15254): #5      _BufferingStreamSubscription._sendData (dart:async/stream_impl.dart:381:11)
+06-22 12:58:18.595 E/flutter (15254): #6      _DelayedData.perform (dart:async/stream_impl.dart:573:14)
+06-22 12:58:18.595 E/flutter (15254): #7      _PendingEvents.handleNext (dart:async/stream_impl.dart:678:11)
+06-22 12:58:18.595 E/flutter (15254): #8      _PendingEvents.schedule.<anonymous closure> (dart:async/stream_impl.dart:649:7)
+06-22 12:58:18.595 E/flutter (15254): #9      _microtaskLoop (dart:async/schedule_microtask.dart:40:35)
+06-22 12:58:18.595 E/flutter (15254): #10     _startMicrotaskLoop (dart:async/schedule_microtask.dart:49:5)
+06-22 12:58:18.595 E/flutter (15254): 
+06-22 12:58:18.612 E/flutter (15254): [ERROR:flutter/runtime/dart_vm_initializer.cc(40)] Unhandled Exception: Bad state: Cannot add new events after calling close
+06-22 12:58:18.612 E/flutter (15254): #0      _BroadcastStreamController.addError (dart:async/broadcast_stream_controller.dart:261:24)
+06-22 12:58:18.612 E/flutter (15254): #1      Subject._addError (package:rxdart/src/subjects/subject.dart:95:17)
+06-22 12:58:18.612 E/flutter (15254): #2      Subject.addError (package:rxdart/src/subjects/subject.dart:85:5)
+06-22 12:58:18.612 E/flutter (15254): #3      EndlessStreamingService._startStream.<anonymous closure> (package:google_speech/endless_streaming_service.dart:157:22)
+06-22 12:58:18.612 E/flutter (15254): #4      _RootZone.runUnaryGuarded (dart:async/zone.dart:891:10)
+06-22 12:58:18.612 E/flutter (15254): #5      _BufferingStreamSubscription._sendError.sendError (dart:async/stream_impl.dart:402:15)
+06-22 12:58:18.612 E/flutter (15254): #6      _BufferingStreamSubscription._sendError (dart:async/stream_impl.dart:418:7)
+06-22 12:58:18.612 E/flutter (15254): #7      _DelayedError.perform (dart:async/stream_impl.dart:584:14)
+06-22 12:58:18.612 E/flutter (15254): #8      _PendingEvents.handleNext (dart:async/stream_impl.dart:678:11)
+06-22 12:58:18.612 E/flutter (15254): #9      _PendingEvents.schedule.<anonymous closure> (dart:async/stream_impl.dart:649:7)
+06-22 12:58:18.612 E/flutter (15254): #10     _microtaskLoop (dart:async/schedule_microtask.dart:40:35)
+06-22 12:58:18.612 E/flutter (15254): #11     _startMicrotaskLoop (dart:async/schedule_microtask.dart:49:5)
+06-22 12:58:18.612 E/flutter (15254): 
+06-22 12:58:21.701 I/flutter (15254): [stream] FINAL conf=0.92 "วัยทอง"
+06-22 12:58:21.702 I/flutter (15254): [paired] hands-free final: "วัยทอง"
+06-22 12:58:27.872 I/flutter (15254): [paired] hands-free: streaming (th)
+06-22 12:58:27.918 I/flutter (15254): [stream] inputs=[2409BRN2CA:builtIn, 2409BRN2CA:builtIn, 2409BRN2CA:unknown] forced=2409BRN2CA
+06-22 12:58:28.018 I/flutter (15254): [stream] 152 speech-context hints for th-TH
+06-22 12:58:28.019 I/flutter (15254): [stream] streaming started (th-TH)
+06-22 12:58:31.991 E/flutter (15254): [ERROR:flutter/runtime/dart_vm_initializer.cc(40)] Unhandled Exception: Bad state: Cannot add new events after calling close
+06-22 12:58:31.991 E/flutter (15254): #0      _BroadcastStreamController.add (dart:async/broadcast_stream_controller.dart:256:24)
+06-22 12:58:31.991 E/flutter (15254): #1      Subject._add (package:rxdart/src/subjects/subject.dart:151:17)
+06-22 12:58:31.991 E/flutter (15254): #2      Subject.add (package:rxdart/src/subjects/subject.dart:141:5)
+06-22 12:58:31.991 E/flutter (15254): #3      EndlessStreamingService._startStream.<anonymous closure> (package:google_speech/endless_streaming_service.dart:155:22)
+06-22 12:58:31.991 E/flutter (15254): #4      _RootZone.runUnaryGuarded (dart:async/zone.dart:891:10)
+06-22 12:58:31.991 E/flutter (15254): #5      _BufferingStreamSubscription._sendData (dart:async/stream_impl.dart:381:11)
+06-22 12:58:31.991 E/flutter (15254): #6      _DelayedData.perform (dart:async/stream_impl.dart:573:14)
+06-22 12:58:31.991 E/flutter (15254): #7      _PendingEvents.handleNext (dart:async/stream_impl.dart:678:11)
+06-22 12:58:31.991 E/flutter (15254): #8      _PendingEvents.schedule.<anonymous closure> (dart:async/stream_impl.dart:649:7)
+06-22 12:58:31.991 E/flutter (15254): #9      _microtaskLoop (dart:async/schedule_microtask.dart:40:35)
+06-22 12:58:31.991 E/flutter (15254): #10     _startMicrotaskLoop (dart:async/schedule_microtask.dart:49:5)
+06-22 12:58:31.991 E/flutter (15254): 
+06-22 12:58:31.994 E/flutter (15254): [ERROR:flutter/runtime/dart_vm_initializer.cc(40)] Unhandled Exception: Bad state: Cannot add new events after calling close
+06-22 12:58:31.994 E/flutter (15254): #0      _BroadcastStreamController.addError (dart:async/broadcast_stream_controller.dart:261:24)
+06-22 12:58:31.994 E/flutter (15254): #1      Subject._addError (package:rxdart/src/subjects/subject.dart:95:17)
+06-22 12:58:31.994 E/flutter (15254): #2      Subject.addError (package:rxdart/src/subjects/subject.dart:85:5)
+06-22 12:58:31.994 E/flutter (15254): #3      EndlessStreamingService._startStream.<anonymous closure> (package:google_speech/endless_streaming_service.dart:157:22)
+06-22 12:58:31.994 E/flutter (15254): #4      _RootZone.runUnaryGuarded (dart:async/zone.dart:891:10)
+06-22 12:58:31.994 E/flutter (15254): #5      _BufferingStreamSubscription._sendError.sendError (dart:async/stream_impl.dart:402:15)
+06-22 12:58:31.994 E/flutter (15254): #6      _BufferingStreamSubscription._sendError (dart:async/stream_impl.dart:418:7)
+06-22 12:58:31.994 E/flutter (15254): #7      _DelayedError.perform (dart:async/stream_impl.dart:584:14)
+06-22 12:58:31.994 E/flutter (15254): #8      _PendingEvents.handleNext (dart:async/stream_impl.dart:678:11)
+06-22 12:58:31.994 E/flutter (15254): #9      _PendingEvents.schedule.<anonymous closure> (dart:async/stream_impl.dart:649:7)
+06-22 12:58:31.994 E/flutter (15254): #10     _microtaskLoop (dart:async/schedule_microtask.dart:40:35)
+06-22 12:58:31.994 E/flutter (15254): #11     _startMicrotaskLoop (dart:async/schedule_microtask.dart:49:5)
+06-22 12:58:31.994 E/flutter (15254): 
+06-22 12:58:33.406 I/flutter (15254): [paired] hands-free: streaming (th)
+06-22 12:58:33.465 I/flutter (15254): [stream] inputs=[2409BRN2CA:builtIn, 2409BRN2CA:builtIn, 2409BRN2CA:unknown] forced=2409BRN2CA
+06-22 12:58:33.559 I/flutter (15254): [stream] 152 speech-context hints for th-TH
+06-22 12:58:33.560 I/flutter (15254): [stream] streaming started (th-TH)
+06-22 12:58:39.756 E/flutter (15254): [ERROR:flutter/runtime/dart_vm_initializer.cc(40)] Unhandled Exception: Bad state: Cannot add new events after calling close
+06-22 12:58:39.756 E/flutter (15254): #0      _BroadcastStreamController.add (dart:async/broadcast_stream_controller.dart:256:24)
+06-22 12:58:39.756 E/flutter (15254): #1      Subject._add (package:rxdart/src/subjects/subject.dart:151:17)
+06-22 12:58:39.756 E/flutter (15254): #2      Subject.add (package:rxdart/src/subjects/subject.dart:141:5)
+06-22 12:58:39.756 E/flutter (15254): #3      EndlessStreamingService._startStream.<anonymous closure> (package:google_speech/endless_streaming_service.dart:155:22)
+06-22 12:58:39.756 E/flutter (15254): #4      _RootZone.runUnaryGuarded (dart:async/zone.dart:891:10)
+06-22 12:58:39.756 E/flutter (15254): #5      _BufferingStreamSubscription._sendData (dart:async/stream_impl.dart:381:11)
+06-22 12:58:39.756 E/flutter (15254): #6      _DelayedData.perform (dart:async/stream_impl.dart:573:14)
+06-22 12:58:39.756 E/flutter (15254): #7      _PendingEvents.handleNext (dart:async/stream_impl.dart:678:11)
+06-22 12:58:39.756 E/flutter (15254): #8      _PendingEvents.schedule.<anonymous closure> (dart:async/stream_impl.dart:649:7)
+06-22 12:58:39.756 E/flutter (15254): #9      _microtaskLoop (dart:async/schedule_microtask.dart:40:35)
+06-22 12:58:39.756 E/flutter (15254): #10     _startMicrotaskLoop (dart:async/schedule_microtask.dart:49:5)
+06-22 12:58:39.756 E/flutter (15254): 
+06-22 12:58:39.763 E/flutter (15254): [ERROR:flutter/runtime/dart_vm_initializer.cc(40)] Unhandled Exception: Bad state: Cannot add new events after calling close
+06-22 12:58:39.763 E/flutter (15254): #0      _BroadcastStreamController.addError (dart:async/broadcast_stream_controller.dart:261:24)
+06-22 12:58:39.763 E/flutter (15254): #1      Subject._addError (package:rxdart/src/subjects/subject.dart:95:17)
+06-22 12:58:39.763 E/flutter (15254): #2      Subject.addError (package:rxdart/src/subjects/subject.dart:85:5)
+06-22 12:58:39.763 E/flutter (15254): #3      EndlessStreamingService._startStream.<anonymous closure> (package:google_speech/endless_streaming_service.dart:157:22)
+06-22 12:58:39.763 E/flutter (15254): #4      _RootZone.runUnaryGuarded (dart:async/zone.dart:891:10)
+06-22 12:58:39.763 E/flutter (15254): #5      _BufferingStreamSubscription._sendError.sendError (dart:async/stream_impl.dart:402:15)
+06-22 12:58:39.763 E/flutter (15254): #6      _BufferingStreamSubscription._sendError (dart:async/stream_impl.dart:418:7)
+06-22 12:58:39.763 E/flutter (15254): #7      _DelayedError.perform (dart:async/stream_impl.dart:584:14)
+06-22 12:58:39.763 E/flutter (15254): #8      _PendingEvents.handleNext (dart:async/stream_impl.dart:678:11)
+06-22 12:58:39.763 E/flutter (15254): #9      _PendingEvents.schedule.<anonymous closure> (dart:async/stream_impl.dart:649:7)
+06-22 12:58:39.763 E/flutter (15254): #10     _microtaskLoop (dart:async/schedule_microtask.dart:40:35)
+06-22 12:58:39.763 E/flutter (15254): #11     _startMicrotaskLoop (dart:async/schedule_microtask.dart:49:5)
+06-22 12:58:39.763 E/flutter (15254): 
+06-22 12:58:58.915 I/flutter (15254): [paired] hands-free: streaming (th)
+06-22 12:58:58.978 I/flutter (15254): [stream] inputs=[2409BRN2CA:builtIn, 2409BRN2CA:builtIn, 2409BRN2CA:unknown] forced=2409BRN2CA
+06-22 12:58:59.078 I/flutter (15254): [stream] 152 speech-context hints for th-TH
+06-22 12:58:59.079 I/flutter (15254): [stream] streaming started (th-TH)
+06-22 12:59:03.749 E/flutter (15254): [ERROR:flutter/runtime/dart_vm_initializer.cc(40)] Unhandled Exception: Bad state: Cannot add new events after calling close
+06-22 12:59:03.749 E/flutter (15254): #0      _BroadcastStreamController.add (dart:async/broadcast_stream_controller.dart:256:24)
+06-22 12:59:03.749 E/flutter (15254): #1      Subject._add (package:rxdart/src/subjects/subject.dart:151:17)
+06-22 12:59:03.749 E/flutter (15254): #2      Subject.add (package:rxdart/src/subjects/subject.dart:141:5)
+06-22 12:59:03.749 E/flutter (15254): #3      EndlessStreamingService._startStream.<anonymous closure> (package:google_speech/endless_streaming_service.dart:155:22)
+06-22 12:59:03.749 E/flutter (15254): #4      _RootZone.runUnaryGuarded (dart:async/zone.dart:891:10)
+06-22 12:59:03.749 E/flutter (15254): #5      _BufferingStreamSubscription._sendData (dart:async/stream_impl.dart:381:11)
+06-22 12:59:03.749 E/flutter (15254): #6      _DelayedData.perform (dart:async/stream_impl.dart:573:14)
+06-22 12:59:03.749 E/flutter (15254): #7      _PendingEvents.handleNext (dart:async/stream_impl.dart:678:11)
+06-22 12:59:03.749 E/flutter (15254): #8      _PendingEvents.schedule.<anonymous closure> (dart:async/stream_impl.dart:649:7)
+06-22 12:59:03.749 E/flutter (15254): #9      _microtaskLoop (dart:async/schedule_microtask.dart:40:35)
+06-22 12:59:03.749 E/flutter (15254): #10     _startMicrotaskLoop (dart:async/schedule_microtask.dart:49:5)
+06-22 12:59:03.749 E/flutter (15254): 
+06-22 12:59:03.755 E/flutter (15254): [ERROR:flutter/runtime/dart_vm_initializer.cc(40)] Unhandled Exception: Bad state: Cannot add new events after calling close
+06-22 12:59:03.755 E/flutter (15254): #0      _BroadcastStreamController.addError (dart:async/broadcast_stream_controller.dart:261:24)
+06-22 12:59:03.755 E/flutter (15254): #1      Subject._addError (package:rxdart/src/subjects/subject.dart:95:17)
+06-22 12:59:03.755 E/flutter (15254): #2      Subject.addError (package:rxdart/src/subjects/subject.dart:85:5)
+06-22 12:59:03.755 E/flutter (15254): #3      EndlessStreamingService._startStream.<anonymous closure> (package:google_speech/endless_streaming_service.dart:157:22)
+06-22 12:59:03.755 E/flutter (15254): #4      _RootZone.runUnaryGuarded (dart:async/zone.dart:891:10)
+06-22 12:59:03.755 E/flutter (15254): #5      _BufferingStreamSubscription._sendError.sendError (dart:async/stream_impl.dart:402:15)
+06-22 12:59:03.755 E/flutter (15254): #6      _BufferingStreamSubscription._sendError (dart:async/stream_impl.dart:418:7)
+06-22 12:59:03.755 E/flutter (15254): #7      _DelayedError.perform (dart:async/stream_impl.dart:584:14)
+06-22 12:59:03.755 E/flutter (15254): #8      _PendingEvents.handleNext (dart:async/stream_impl.dart:678:11)
+06-22 12:59:03.755 E/flutter (15254): #9      _PendingEvents.schedule.<anonymous closure> (dart:async/stream_impl.dart:649:7)
+06-22 12:59:03.755 E/flutter (15254): #10     _microtaskLoop (dart:async/schedule_microtask.dart:40:35)
+06-22 12:59:03.755 E/flutter (15254): #11     _startMicrotaskLoop (dart:async/schedule_microtask.dart:49:5)
+06-22 12:59:03.755 E/flutter (15254): 
+06-22 12:59:08.329 I/flutter (15254): [paired] hands-free: streaming (th)
+06-22 12:59:08.368 I/flutter (15254): [stream] inputs=[2409BRN2CA:builtIn, 2409BRN2CA:builtIn, 2409BRN2CA:unknown] forced=2409BRN2CA
+06-22 12:59:08.465 I/flutter (15254): [stream] 152 speech-context hints for th-TH
+06-22 12:59:08.466 I/flutter (15254): [stream] streaming started (th-TH)
+06-22 12:59:14.805 E/flutter (15254): [ERROR:flutter/runtime/dart_vm_initializer.cc(40)] Unhandled Exception: Bad state: Cannot add new events after calling close
+06-22 12:59:14.805 E/flutter (15254): #0      _BroadcastStreamController.add (dart:async/broadcast_stream_controller.dart:256:24)
+06-22 12:59:14.805 E/flutter (15254): #1      Subject._add (package:rxdart/src/subjects/subject.dart:151:17)
+06-22 12:59:14.805 E/flutter (15254): #2      Subject.add (package:rxdart/src/subjects/subject.dart:141:5)
+06-22 12:59:14.805 E/flutter (15254): #3      EndlessStreamingService._startStream.<anonymous closure> (package:google_speech/endless_streaming_service.dart:155:22)
+06-22 12:59:14.805 E/flutter (15254): #4      _RootZone.runUnaryGuarded (dart:async/zone.dart:891:10)
+06-22 12:59:14.805 E/flutter (15254): #5      _BufferingStreamSubscription._sendData (dart:async/stream_impl.dart:381:11)
+06-22 12:59:14.805 E/flutter (15254): #6      _DelayedData.perform (dart:async/stream_impl.dart:573:14)
+06-22 12:59:14.805 E/flutter (15254): #7      _PendingEvents.handleNext (dart:async/stream_impl.dart:678:11)
+06-22 12:59:14.805 E/flutter (15254): #8      _PendingEvents.schedule.<anonymous closure> (dart:async/stream_impl.dart:649:7)
+06-22 12:59:14.805 E/flutter (15254): #9      _microtaskLoop (dart:async/schedule_microtask.dart:40:35)
+06-22 12:59:14.805 E/flutter (15254): #10     _startMicrotaskLoop (dart:async/schedule_microtask.dart:49:5)
+06-22 12:59:14.805 E/flutter (15254): 
+06-22 12:59:14.811 E/flutter (15254): [ERROR:flutter/runtime/dart_vm_initializer.cc(40)] Unhandled Exception: Bad state: Cannot add new events after calling close
+06-22 12:59:14.811 E/flutter (15254): #0      _BroadcastStreamController.addError (dart:async/broadcast_stream_controller.dart:261:24)
+06-22 12:59:14.811 E/flutter (15254): #1      Subject._addError (package:rxdart/src/subjects/subject.dart:95:17)
+06-22 12:59:14.811 E/flutter (15254): #2      Subject.addError (package:rxdart/src/subjects/subject.dart:85:5)
+06-22 12:59:14.811 E/flutter (15254): #3      EndlessStreamingService._startStream.<anonymous closure> (package:google_speech/endless_streaming_service.dart:157:22)
+06-22 12:59:14.811 E/flutter (15254): #4      _RootZone.runUnaryGuarded (dart:async/zone.dart:891:10)
+06-22 12:59:14.811 E/flutter (15254): #5      _BufferingStreamSubscription._sendError.sendError (dart:async/stream_impl.dart:402:15)
+06-22 12:59:14.811 E/flutter (15254): #6      _BufferingStreamSubscription._sendError (dart:async/stream_impl.dart:418:7)
+06-22 12:59:14.811 E/flutter (15254): #7      _DelayedError.perform (dart:async/stream_impl.dart:584:14)
+06-22 12:59:14.811 E/flutter (15254): #8      _PendingEvents.handleNext (dart:async/stream_impl.dart:678:11)
+06-22 12:59:14.811 E/flutter (15254): #9      _PendingEvents.schedule.<anonymous closure> (dart:async/stream_impl.dart:649:7)
+06-22 12:59:14.811 E/flutter (15254): #10     _microtaskLoop (dart:async/schedule_microtask.dart:40:35)
+06-22 12:59:14.811 E/flutter (15254): #11     _startMicrotaskLoop (dart:async/schedule_microtask.dart:49:5)
+06-22 12:59:14.811 E/flutter (15254): 
+06-22 12:59:18.049 I/flutter (15254): [paired] hands-free: streaming (th)
+06-22 12:59:18.117 I/flutter (15254): [stream] inputs=[2409BRN2CA:builtIn, 2409BRN2CA:builtIn, 2409BRN2CA:unknown] forced=2409BRN2CA
+06-22 12:59:18.216 I/flutter (15254): [stream] 152 speech-context hints for th-TH
+06-22 12:59:18.217 I/flutter (15254): [stream] streaming started (th-TH)
+06-22 12:59:24.293 E/flutter (15254): [ERROR:flutter/runtime/dart_vm_initializer.cc(40)] Unhandled Exception: Bad state: Cannot add new events after calling close
+06-22 12:59:24.293 E/flutter (15254): #0      _BroadcastStreamController.add (dart:async/broadcast_stream_controller.dart:256:24)
+06-22 12:59:24.293 E/flutter (15254): #1      Subject._add (package:rxdart/src/subjects/subject.dart:151:17)
+06-22 12:59:24.293 E/flutter (15254): #2      Subject.add (package:rxdart/src/subjects/subject.dart:141:5)
+06-22 12:59:24.293 E/flutter (15254): #3      EndlessStreamingService._startStream.<anonymous closure> (package:google_speech/endless_streaming_service.dart:155:22)
+06-22 12:59:24.293 E/flutter (15254): #4      _RootZone.runUnaryGuarded (dart:async/zone.dart:891:10)
+06-22 12:59:24.293 E/flutter (15254): #5      _BufferingStreamSubscription._sendData (dart:async/stream_impl.dart:381:11)
+06-22 12:59:24.293 E/flutter (15254): #6      _DelayedData.perform (dart:async/stream_impl.dart:573:14)
+06-22 12:59:24.293 E/flutter (15254): #7      _PendingEvents.handleNext (dart:async/stream_impl.dart:678:11)
+06-22 12:59:24.293 E/flutter (15254): #8      _PendingEvents.schedule.<anonymous closure> (dart:async/stream_impl.dart:649:7)
+06-22 12:59:24.293 E/flutter (15254): #9      _microtaskLoop (dart:async/schedule_microtask.dart:40:35)
+06-22 12:59:24.293 E/flutter (15254): #10     _startMicrotaskLoop (dart:async/schedule_microtask.dart:49:5)
+06-22 12:59:24.293 E/flutter (15254): 
+06-22 12:59:24.296 E/flutter (15254): [ERROR:flutter/runtime/dart_vm_initializer.cc(40)] Unhandled Exception: Bad state: Cannot add new events after calling close
+06-22 12:59:24.296 E/flutter (15254): #0      _BroadcastStreamController.addError (dart:async/broadcast_stream_controller.dart:261:24)
+06-22 12:59:24.296 E/flutter (15254): #1      Subject._addError (package:rxdart/src/subjects/subject.dart:95:17)
+06-22 12:59:24.296 E/flutter (15254): #2      Subject.addError (package:rxdart/src/subjects/subject.dart:85:5)
+06-22 12:59:24.296 E/flutter (15254): #3      EndlessStreamingService._startStream.<anonymous closure> (package:google_speech/endless_streaming_service.dart:157:22)
+06-22 12:59:24.296 E/flutter (15254): #4      _RootZone.runUnaryGuarded (dart:async/zone.dart:891:10)
+06-22 12:59:24.296 E/flutter (15254): #5      _BufferingStreamSubscription._sendError.sendError (dart:async/stream_impl.dart:402:15)
+06-22 12:59:24.296 E/flutter (15254): #6      _BufferingStreamSubscription._sendError (dart:async/stream_impl.dart:418:7)
+06-22 12:59:24.296 E/flutter (15254): #7      _DelayedError.perform (dart:async/stream_impl.dart:584:14)
+06-22 12:59:24.296 E/flutter (15254): #8      _PendingEvents.handleNext (dart:async/stream_impl.dart:678:11)
+06-22 12:59:24.296 E/flutter (15254): #9      _PendingEvents.schedule.<anonymous closure> (dart:async/stream_impl.dart:649:7)
+06-22 12:59:24.296 E/flutter (15254): #10     _microtaskLoop (dart:async/schedule_microtask.dart:40:35)
+06-22 12:59:24.296 E/flutter (15254): #11     _startMicrotaskLoop (dart:async/schedule_microtask.dart:49:5)
+06-22 12:59:24.296 E/flutter (15254): 
+06-22 12:59:28.202 I/flutter (15254): [paired] hands-free: streaming (th)
+06-22 12:59:28.267 I/flutter (15254): [stream] inputs=[2409BRN2CA:builtIn, 2409BRN2CA:builtIn, 2409BRN2CA:unknown] forced=2409BRN2CA
+06-22 12:59:28.371 I/flutter (15254): [stream] 152 speech-context hints for th-TH
+06-22 12:59:28.373 I/flutter (15254): [stream] streaming started (th-TH)
+06-22 12:59:33.948 E/flutter (15254): [ERROR:flutter/runtime/dart_vm_initializer.cc(40)] Unhandled Exception: Bad state: Cannot add new events after calling close
+06-22 12:59:33.948 E/flutter (15254): #0      _BroadcastStreamController.add (dart:async/broadcast_stream_controller.dart:256:24)
+06-22 12:59:33.948 E/flutter (15254): #1      Subject._add (package:rxdart/src/subjects/subject.dart:151:17)
+06-22 12:59:33.948 E/flutter (15254): #2      Subject.add (package:rxdart/src/subjects/subject.dart:141:5)
+06-22 12:59:33.948 E/flutter (15254): #3      EndlessStreamingService._startStream.<anonymous closure> (package:google_speech/endless_streaming_service.dart:155:22)
+06-22 12:59:33.948 E/flutter (15254): #4      _RootZone.runUnaryGuarded (dart:async/zone.dart:891:10)
+06-22 12:59:33.948 E/flutter (15254): #5      _BufferingStreamSubscription._sendData (dart:async/stream_impl.dart:381:11)
+06-22 12:59:33.948 E/flutter (15254): #6      _DelayedData.perform (dart:async/stream_impl.dart:573:14)
+06-22 12:59:33.948 E/flutter (15254): #7      _PendingEvents.handleNext (dart:async/stream_impl.dart:678:11)
+06-22 12:59:33.948 E/flutter (15254): #8      _PendingEvents.schedule.<anonymous closure> (dart:async/stream_impl.dart:649:7)
+06-22 12:59:33.948 E/flutter (15254): #9      _microtaskLoop (dart:async/schedule_microtask.dart:40:35)
+06-22 12:59:33.948 E/flutter (15254): #10     _startMicrotaskLoop (dart:async/schedule_microtask.dart:49:5)
+06-22 12:59:33.948 E/flutter (15254): 
+06-22 12:59:33.955 E/flutter (15254): [ERROR:flutter/runtime/dart_vm_initializer.cc(40)] Unhandled Exception: Bad state: Cannot add new events after calling close
+06-22 12:59:33.955 E/flutter (15254): #0      _BroadcastStreamController.addError (dart:async/broadcast_stream_controller.dart:261:24)
+06-22 12:59:33.955 E/flutter (15254): #1      Subject._addError (package:rxdart/src/subjects/subject.dart:95:17)
+06-22 12:59:33.955 E/flutter (15254): #2      Subject.addError (package:rxdart/src/subjects/subject.dart:85:5)
+06-22 12:59:33.955 E/flutter (15254): #3      EndlessStreamingService._startStream.<anonymous closure> (package:google_speech/endless_streaming_service.dart:157:22)
+06-22 12:59:33.955 E/flutter (15254): #4      _RootZone.runUnaryGuarded (dart:async/zone.dart:891:10)
+06-22 12:59:33.955 E/flutter (15254): #5      _BufferingStreamSubscription._sendError.sendError (dart:async/stream_impl.dart:402:15)
+06-22 12:59:33.955 E/flutter (15254): #6      _BufferingStreamSubscription._sendError (dart:async/stream_impl.dart:418:7)
+06-22 12:59:33.955 E/flutter (15254): #7      _DelayedError.perform (dart:async/stream_impl.dart:584:14)
+06-22 12:59:33.955 E/flutter (15254): #8      _PendingEvents.handleNext (dart:async/stream_impl.dart:678:11)
+06-22 12:59:33.955 E/flutter (15254): #9      _PendingEvents.schedule.<anonymous closure> (dart:async/stream_impl.dart:649:7)
+06-22 12:59:33.955 E/flutter (15254): #10     _microtaskLoop (dart:async/schedule_microtask.dart:40:35)
+06-22 12:59:33.955 E/flutter (15254): #11     _startMicrotaskLoop (dart:async/schedule_microtask.dart:49:5)
+06-22 12:59:33.955 E/flutter (15254): 
+06-22 12:59:48.114 I/flutter (15254): [stream] FINAL conf=0.96 "สวัสดีครับ"
+06-22 12:59:48.115 I/flutter (15254): [paired] hands-free final: "สวัสดีครับ"
+06-22 12:59:59.768 I/flutter (15254): [stream] FINAL conf=0.96 "ชอบกินทุเรียนไหม"
+06-22 12:59:59.769 I/flutter (15254): [paired] hands-free final: "ชอบกินทุเรียนไหม"
+06-22 13:00:30.307 I/flutter (15254): [paired] hands-free: streaming (th)
+06-22 13:00:30.353 I/flutter (15254): [stream] inputs=[2409BRN2CA:builtIn, 2409BRN2CA:builtIn, 2409BRN2CA:unknown] forced=2409BRN2CA
+06-22 13:00:30.447 I/flutter (15254): [stream] 152 speech-context hints for th-TH
+06-22 13:00:30.448 I/flutter (15254): [stream] streaming started (th-TH)
+06-22 13:00:37.233 E/flutter (15254): [ERROR:flutter/runtime/dart_vm_initializer.cc(40)] Unhandled Exception: Bad state: Cannot add new events after calling close
+06-22 13:00:37.233 E/flutter (15254): #0      _BroadcastStreamController.add (dart:async/broadcast_stream_controller.dart:256:24)
+06-22 13:00:37.233 E/flutter (15254): #1      Subject._add (package:rxdart/src/subjects/subject.dart:151:17)
+06-22 13:00:37.233 E/flutter (15254): #2      Subject.add (package:rxdart/src/subjects/subject.dart:141:5)
+06-22 13:00:37.233 E/flutter (15254): #3      EndlessStreamingService._startStream.<anonymous closure> (package:google_speech/endless_streaming_service.dart:155:22)
+06-22 13:00:37.233 E/flutter (15254): #4      _RootZone.runUnaryGuarded (dart:async/zone.dart:891:10)
+06-22 13:00:37.233 E/flutter (15254): #5      _BufferingStreamSubscription._sendData (dart:async/stream_impl.dart:381:11)
+06-22 13:00:37.233 E/flutter (15254): #6      _DelayedData.perform (dart:async/stream_impl.dart:573:14)
+06-22 13:00:37.233 E/flutter (15254): #7      _PendingEvents.handleNext (dart:async/stream_impl.dart:678:11)
+06-22 13:00:37.233 E/flutter (15254): #8      _PendingEvents.schedule.<anonymous closure> (dart:async/stream_impl.dart:649:7)
+06-22 13:00:37.233 E/flutter (15254): #9      _microtaskLoop (dart:async/schedule_microtask.dart:40:35)
+06-22 13:00:37.233 E/flutter (15254): #10     _startMicrotaskLoop (dart:async/schedule_microtask.dart:49:5)
+06-22 13:00:37.233 E/flutter (15254): 
+06-22 13:00:37.239 E/flutter (15254): [ERROR:flutter/runtime/dart_vm_initializer.cc(40)] Unhandled Exception: Bad state: Cannot add new events after calling close
+06-22 13:00:37.239 E/flutter (15254): #0      _BroadcastStreamController.addError (dart:async/broadcast_stream_controller.dart:261:24)
+06-22 13:00:37.239 E/flutter (15254): #1      Subject._addError (package:rxdart/src/subjects/subject.dart:95:17)
+06-22 13:00:37.239 E/flutter (15254): #2      Subject.addError (package:rxdart/src/subjects/subject.dart:85:5)
+06-22 13:00:37.239 E/flutter (15254): #3      EndlessStreamingService._startStream.<anonymous closure> (package:google_speech/endless_streaming_service.dart:157:22)
+06-22 13:00:37.239 E/flutter (15254): #4      _RootZone.runUnaryGuarded (dart:async/zone.dart:891:10)
+06-22 13:00:37.239 E/flutter (15254): #5      _BufferingStreamSubscription._sendError.sendError (dart:async/stream_impl.dart:402:15)
+06-22 13:00:37.239 E/flutter (15254): #6      _BufferingStreamSubscription._sendError (dart:async/stream_impl.dart:418:7)
+06-22 13:00:37.239 E/flutter (15254): #7      _DelayedError.perform (dart:async/stream_impl.dart:584:14)
+06-22 13:00:37.239 E/flutter (15254): #8      _PendingEvents.handleNext (dart:async/stream_impl.dart:678:11)
+06-22 13:00:37.239 E/flutter (15254): #9      _PendingEvents.schedule.<anonymous closure> (dart:async/stream_impl.dart:649:7)
+06-22 13:00:37.239 E/flutter (15254): #10     _microtaskLoop (dart:async/schedule_microtask.dart:40:35)
+06-22 13:00:37.239 E/flutter (15254): #11     _startMicrotaskLoop (dart:async/schedule_microtask.dart:49:5)
+06-22 13:00:37.239 E/flutter (15254): 
+06-22 13:00:44.628 I/flutter (15254): [stream] FINAL conf=0.96 "สวัสดีครับ"
+06-22 13:00:44.628 I/flutter (15254): [paired] hands-free final: "สวัสดีครับ"
+06-22 13:00:54.708 I/flutter (15254): [paired] hands-free settled: "คุณชื่ออะไรครับ"
+06-22 13:00:54.809 I/flutter (15254): [stream] FINAL conf=0.96 "คุณชื่ออะไรครับ"
+06-22 13:00:54.810 I/flutter (15254): [paired] hands-free final: "คุณชื่ออะไรครับ"
+06-22 13:01:18.027 I/flutter (15254): [paired] hands-free: streaming (th)
+06-22 13:01:18.118 I/flutter (15254): [stream] inputs=[2409BRN2CA:builtIn, 2409BRN2CA:builtIn, 2409BRN2CA:unknown] forced=2409BRN2CA
+06-22 13:01:18.229 I/flutter (15254): [stream] 152 speech-context hints for th-TH
+06-22 13:01:18.230 I/flutter (15254): [stream] streaming started (th-TH)
+06-22 13:01:24.643 E/flutter (15254): [ERROR:flutter/runtime/dart_vm_initializer.cc(40)] Unhandled Exception: Bad state: Cannot add new events after calling close
+06-22 13:01:24.643 E/flutter (15254): #0      _BroadcastStreamController.add (dart:async/broadcast_stream_controller.dart:256:24)
+06-22 13:01:24.643 E/flutter (15254): #1      Subject._add (package:rxdart/src/subjects/subject.dart:151:17)
+06-22 13:01:24.643 E/flutter (15254): #2      Subject.add (package:rxdart/src/subjects/subject.dart:141:5)
+06-22 13:01:24.643 E/flutter (15254): #3      EndlessStreamingService._startStream.<anonymous closure> (package:google_speech/endless_streaming_service.dart:155:22)
+06-22 13:01:24.643 E/flutter (15254): #4      _RootZone.runUnaryGuarded (dart:async/zone.dart:891:10)
+06-22 13:01:24.643 E/flutter (15254): #5      _BufferingStreamSubscription._sendData (dart:async/stream_impl.dart:381:11)
+06-22 13:01:24.643 E/flutter (15254): #6      _DelayedData.perform (dart:async/stream_impl.dart:573:14)
+06-22 13:01:24.643 E/flutter (15254): #7      _PendingEvents.handleNext (dart:async/stream_impl.dart:678:11)
+06-22 13:01:24.643 E/flutter (15254): #8      _PendingEvents.schedule.<anonymous closure> (dart:async/stream_impl.dart:649:7)
+06-22 13:01:24.643 E/flutter (15254): #9      _microtaskLoop (dart:async/schedule_microtask.dart:40:35)
+06-22 13:01:24.643 E/flutter (15254): #10     _startMicrotaskLoop (dart:async/schedule_microtask.dart:49:5)
+06-22 13:01:24.643 E/flutter (15254): 
+06-22 13:01:24.650 E/flutter (15254): [ERROR:flutter/runtime/dart_vm_initializer.cc(40)] Unhandled Exception: Bad state: Cannot add new events after calling close
+06-22 13:01:24.650 E/flutter (15254): #0      _BroadcastStreamController.addError (dart:async/broadcast_stream_controller.dart:261:24)
+06-22 13:01:24.650 E/flutter (15254): #1      Subject._addError (package:rxdart/src/subjects/subject.dart:95:17)
+06-22 13:01:24.650 E/flutter (15254): #2      Subject.addError (package:rxdart/src/subjects/subject.dart:85:5)
+06-22 13:01:24.650 E/flutter (15254): #3      EndlessStreamingService._startStream.<anonymous closure> (package:google_speech/endless_streaming_service.dart:157:22)
+06-22 13:01:24.650 E/flutter (15254): #4      _RootZone.runUnaryGuarded (dart:async/zone.dart:891:10)
+06-22 13:01:24.650 E/flutter (15254): #5      _BufferingStreamSubscription._sendError.sendError (dart:async/stream_impl.dart:402:15)
+06-22 13:01:24.650 E/flutter (15254): #6      _BufferingStreamSubscription._sendError (dart:async/stream_impl.dart:418:7)
+06-22 13:01:24.650 E/flutter (15254): #7      _DelayedError.perform (dart:async/stream_impl.dart:584:14)
+06-22 13:01:24.650 E/flutter (15254): #8      _PendingEvents.handleNext (dart:async/stream_impl.dart:678:11)
+06-22 13:01:24.650 E/flutter (15254): #9      _PendingEvents.schedule.<anonymous closure> (dart:async/stream_impl.dart:649:7)
+06-22 13:01:24.650 E/flutter (15254): #10     _microtaskLoop (dart:async/schedule_microtask.dart:40:35)
+06-22 13:01:24.650 E/flutter (15254): #11     _startMicrotaskLoop (dart:async/schedule_microtask.dart:49:5)
+06-22 13:01:24.650 E/flutter (15254): 
+06-22 13:01:27.136 I/flutter (15254): [stream] FINAL conf=0.96 "ชอบกินเผ็ด"
+06-22 13:01:27.137 I/flutter (15254): [paired] hands-free final: "ชอบกินเผ็ด"
+06-22 13:01:50.033 I/flutter (15254): [stream] FINAL conf=0.69 "OK sulfonylureas"
+06-22 13:02:00.141 E/flutter (15254): [ERROR:flutter/runtime/dart_vm_initializer.cc(40)] Unhandled Exception: Bad state: Cannot add new events after calling close
+06-22 13:02:00.141 E/flutter (15254): #0      _BroadcastStreamController.add (dart:async/broadcast_stream_controller.dart:256:24)
+06-22 13:02:00.141 E/flutter (15254): #1      Subject._add (package:rxdart/src/subjects/subject.dart:151:17)
+06-22 13:02:00.141 E/flutter (15254): #2      Subject.add (package:rxdart/src/subjects/subject.dart:141:5)
+06-22 13:02:00.141 E/flutter (15254): #3      EndlessStreamingService._startStream.<anonymous closure> (package:google_speech/endless_streaming_service.dart:155:22)
+06-22 13:02:00.141 E/flutter (15254): #4      _RootZone.runUnaryGuarded (dart:async/zone.dart:891:10)
+06-22 13:02:00.141 E/flutter (15254): #5      _BufferingStreamSubscription._sendData (dart:async/stream_impl.dart:381:11)
+06-22 13:02:00.141 E/flutter (15254): #6      _DelayedData.perform (dart:async/stream_impl.dart:573:14)
+06-22 13:02:00.141 E/flutter (15254): #7      _PendingEvents.handleNext (dart:async/stream_impl.dart:678:11)
+06-22 13:02:00.141 E/flutter (15254): #8      _PendingEvents.schedule.<anonymous closure> (dart:async/stream_impl.dart:649:7)
+06-22 13:02:00.141 E/flutter (15254): #9      _microtaskLoop (dart:async/schedule_microtask.dart:40:35)
+06-22 13:02:00.141 E/flutter (15254): #10     _startMicrotaskLoop (dart:async/schedule_microtask.dart:49:5)
+06-22 13:02:00.141 E/flutter (15254): 
+06-22 13:02:00.147 E/flutter (15254): [ERROR:flutter/runtime/dart_vm_initializer.cc(40)] Unhandled Exception: Bad state: Cannot add new events after calling close
+06-22 13:02:00.147 E/flutter (15254): #0      _BroadcastStreamController.addError (dart:async/broadcast_stream_controller.dart:261:24)
+06-22 13:02:00.147 E/flutter (15254): #1      Subject._addError (package:rxdart/src/subjects/subject.dart:95:17)
+06-22 13:02:00.147 E/flutter (15254): #2      Subject.addError (package:rxdart/src/subjects/subject.dart:85:5)
+06-22 13:02:00.147 E/flutter (15254): #3      EndlessStreamingService._startStream.<anonymous closure> (package:google_speech/endless_streaming_service.dart:157:22)
+06-22 13:02:00.147 E/flutter (15254): #4      _RootZone.runUnaryGuarded (dart:async/zone.dart:891:10)
+06-22 13:02:00.147 E/flutter (15254): #5      _BufferingStreamSubscription._sendError.sendError (dart:async/stream_impl.dart:402:15)
+06-22 13:02:00.147 E/flutter (15254): #6      _BufferingStreamSubscription._sendError (dart:async/stream_impl.dart:418:7)
+06-22 13:02:00.147 E/flutter (15254): #7      _DelayedError.perform (dart:async/stream_impl.dart:584:14)
+06-22 13:02:00.147 E/flutter (15254): #8      _PendingEvents.handleNext (dart:async/stream_impl.dart:678:11)
+06-22 13:02:00.147 E/flutter (15254): #9      _PendingEvents.schedule.<anonymous closure> (dart:async/stream_impl.dart:649:7)
+06-22 13:02:00.147 E/flutter (15254): #10     _microtaskLoop (dart:async/schedule_microtask.dart:40:35)
+06-22 13:02:00.147 E/flutter (15254): #11     _startMicrotaskLoop (dart:async/schedule_microtask.dart:49:5)
+06-22 13:02:00.147 E/flutter (15254): 
+06-22 13:07:08.485 I/flutter (20170): [IMPORTANT:flutter/shell/platform/android/android_context_vk_impeller.cc(62)] Using the Impeller rendering backend (Vulkan).
+06-22 13:07:08.682 I/flutter (20170): The Dart VM service is listening on http://127.0.0.1:38051/gIMnta0S08Q=/
+06-22 13:07:12.260 I/flutter (20170): [TurnMachine] preparing engines for {th, en} …
+06-22 13:07:12.644 I/flutter (20170): [TurnMachine] prepare complete — ready.
+06-22 13:07:18.511 I/flutter (20170): [peer] role=HOST name="Thai"
+06-22 13:07:18.543 I/flutter (20170): [peer] perms: {location: true, bluetoothScan: true, bluetoothAdvertise: true, bluetoothConnect: true, nearbyWifiDevices: true}
+06-22 13:07:20.408 I/flutter (20170): [peer] startAdvertising("Thai") -> true
+06-22 13:08:06.459 I/flutter (20170): [peer] role=JOIN name="Thai"
+06-22 13:08:06.462 I/flutter (20170): [peer] perms: {location: true, bluetoothScan: true, bluetoothAdvertise: true, bluetoothConnect: true, nearbyWifiDevices: true}
+06-22 13:08:06.534 I/flutter (20170): [peer] startDiscovery("Thai") -> true
+06-22 13:08:06.569 I/flutter (20170): [peer] FOUND English (TNBX)
+06-22 13:08:09.009 I/flutter (20170): [peer] connection result TNBX: Status.CONNECTED
+06-22 13:08:14.482 I/flutter (20170): [paired] hands-free: streaming (th)
+06-22 13:08:14.586 I/flutter (20170): [stream] inputs=[2409BRN2CA:builtIn, 2409BRN2CA:builtIn, 2409BRN2CA:unknown] forced=2409BRN2CA
+06-22 13:08:14.752 I/flutter (20170): [stream] 152 speech-context hints for th-TH
+06-22 13:08:14.840 I/flutter (20170): [stream] streaming started (th-TH)
+06-22 13:08:30.009 I/flutter (20170): [paired] hands-free: streaming (th)
+06-22 13:08:30.050 I/flutter (20170): [stream] inputs=[2409BRN2CA:builtIn, 2409BRN2CA:builtIn, 2409BRN2CA:unknown] forced=2409BRN2CA
+06-22 13:08:30.164 I/flutter (20170): [stream] 152 speech-context hints for th-TH
+06-22 13:08:30.166 I/flutter (20170): [stream] streaming started (th-TH)
+06-22 13:08:35.525 E/flutter (20170): [ERROR:flutter/runtime/dart_vm_initializer.cc(40)] Unhandled Exception: Bad state: Cannot add new events after calling close
+06-22 13:08:35.525 E/flutter (20170): #0      _BroadcastStreamController.add (dart:async/broadcast_stream_controller.dart:256:24)
+06-22 13:08:35.525 E/flutter (20170): #1      Subject._add (package:rxdart/src/subjects/subject.dart:151:17)
+06-22 13:08:35.525 E/flutter (20170): #2      Subject.add (package:rxdart/src/subjects/subject.dart:141:5)
+06-22 13:08:35.525 E/flutter (20170): #3      EndlessStreamingService._startStream.<anonymous closure> (package:google_speech/endless_streaming_service.dart:155:22)
+06-22 13:08:35.525 E/flutter (20170): #4      _RootZone.runUnaryGuarded (dart:async/zone.dart:891:10)
+06-22 13:08:35.525 E/flutter (20170): #5      _BufferingStreamSubscription._sendData (dart:async/stream_impl.dart:381:11)
+06-22 13:08:35.525 E/flutter (20170): #6      _DelayedData.perform (dart:async/stream_impl.dart:573:14)
+06-22 13:08:35.525 E/flutter (20170): #7      _PendingEvents.handleNext (dart:async/stream_impl.dart:678:11)
+06-22 13:08:35.525 E/flutter (20170): #8      _PendingEvents.schedule.<anonymous closure> (dart:async/stream_impl.dart:649:7)
+06-22 13:08:35.525 E/flutter (20170): #9      _microtaskLoop (dart:async/schedule_microtask.dart:40:35)
+06-22 13:08:35.525 E/flutter (20170): #10     _startMicrotaskLoop (dart:async/schedule_microtask.dart:49:5)
+06-22 13:08:35.525 E/flutter (20170): 
+06-22 13:08:35.542 E/flutter (20170): [ERROR:flutter/runtime/dart_vm_initializer.cc(40)] Unhandled Exception: Bad state: Cannot add new events after calling close
+06-22 13:08:35.542 E/flutter (20170): #0      _BroadcastStreamController.addError (dart:async/broadcast_stream_controller.dart:261:24)
+06-22 13:08:35.542 E/flutter (20170): #1      Subject._addError (package:rxdart/src/subjects/subject.dart:95:17)
+06-22 13:08:35.542 E/flutter (20170): #2      Subject.addError (package:rxdart/src/subjects/subject.dart:85:5)
+06-22 13:08:35.542 E/flutter (20170): #3      EndlessStreamingService._startStream.<anonymous closure> (package:google_speech/endless_streaming_service.dart:157:22)
+06-22 13:08:35.542 E/flutter (20170): #4      _RootZone.runUnaryGuarded (dart:async/zone.dart:891:10)
+06-22 13:08:35.542 E/flutter (20170): #5      _BufferingStreamSubscription._sendError.sendError (dart:async/stream_impl.dart:402:15)
+06-22 13:08:35.542 E/flutter (20170): #6      _BufferingStreamSubscription._sendError (dart:async/stream_impl.dart:418:7)
+06-22 13:08:35.542 E/flutter (20170): #7      _DelayedError.perform (dart:async/stream_impl.dart:584:14)
+06-22 13:08:35.542 E/flutter (20170): #8      _PendingEvents.handleNext (dart:async/stream_impl.dart:678:11)
+06-22 13:08:35.542 E/flutter (20170): #9      _PendingEvents.schedule.<anonymous closure> (dart:async/stream_impl.dart:649:7)
+06-22 13:08:35.542 E/flutter (20170): #10     _microtaskLoop (dart:async/schedule_microtask.dart:40:35)
+06-22 13:08:35.542 E/flutter (20170): #11     _startMicrotaskLoop (dart:async/schedule_microtask.dart:49:5)
+06-22 13:08:35.542 E/flutter (20170): 
+06-22 13:08:49.549 I/flutter (20170): [stream] FINAL conf=0.70 "ฝนธนสุนทร"
+06-22 13:08:53.471 I/flutter (20170): [paired] hands-free: streaming (th)
+06-22 13:08:53.517 I/flutter (20170): [stream] inputs=[2409BRN2CA:builtIn, 2409BRN2CA:builtIn, 2409BRN2CA:unknown] forced=2409BRN2CA
+06-22 13:08:53.617 I/flutter (20170): [stream] 152 speech-context hints for th-TH
+06-22 13:08:53.618 I/flutter (20170): [stream] streaming started (th-TH)
+06-22 13:08:59.665 E/flutter (20170): [ERROR:flutter/runtime/dart_vm_initializer.cc(40)] Unhandled Exception: Bad state: Cannot add new events after calling close
+06-22 13:08:59.665 E/flutter (20170): #0      _BroadcastStreamController.add (dart:async/broadcast_stream_controller.dart:256:24)
+06-22 13:08:59.665 E/flutter (20170): #1      Subject._add (package:rxdart/src/subjects/subject.dart:151:17)
+06-22 13:08:59.665 E/flutter (20170): #2      Subject.add (package:rxdart/src/subjects/subject.dart:141:5)
+06-22 13:08:59.665 E/flutter (20170): #3      EndlessStreamingService._startStream.<anonymous closure> (package:google_speech/endless_streaming_service.dart:155:22)
+06-22 13:08:59.665 E/flutter (20170): #4      _RootZone.runUnaryGuarded (dart:async/zone.dart:891:10)
+06-22 13:08:59.665 E/flutter (20170): #5      _BufferingStreamSubscription._sendData (dart:async/stream_impl.dart:381:11)
+06-22 13:08:59.665 E/flutter (20170): #6      _DelayedData.perform (dart:async/stream_impl.dart:573:14)
+06-22 13:08:59.665 E/flutter (20170): #7      _PendingEvents.handleNext (dart:async/stream_impl.dart:678:11)
+06-22 13:08:59.665 E/flutter (20170): #8      _PendingEvents.schedule.<anonymous closure> (dart:async/stream_impl.dart:649:7)
+06-22 13:08:59.665 E/flutter (20170): #9      _microtaskLoop (dart:async/schedule_microtask.dart:40:35)
+06-22 13:08:59.665 E/flutter (20170): #10     _startMicrotaskLoop (dart:async/schedule_microtask.dart:49:5)
+06-22 13:08:59.665 E/flutter (20170): 
+06-22 13:08:59.675 E/flutter (20170): [ERROR:flutter/runtime/dart_vm_initializer.cc(40)] Unhandled Exception: Bad state: Cannot add new events after calling close
+06-22 13:08:59.675 E/flutter (20170): #0      _BroadcastStreamController.addError (dart:async/broadcast_stream_controller.dart:261:24)
+06-22 13:08:59.675 E/flutter (20170): #1      Subject._addError (package:rxdart/src/subjects/subject.dart:95:17)
+06-22 13:08:59.675 E/flutter (20170): #2      Subject.addError (package:rxdart/src/subjects/subject.dart:85:5)
+06-22 13:08:59.675 E/flutter (20170): #3      EndlessStreamingService._startStream.<anonymous closure> (package:google_speech/endless_streaming_service.dart:157:22)
+06-22 13:08:59.675 E/flutter (20170): #4      _RootZone.runUnaryGuarded (dart:async/zone.dart:891:10)
+06-22 13:08:59.675 E/flutter (20170): #5      _BufferingStreamSubscription._sendError.sendError (dart:async/stream_impl.dart:402:15)
+06-22 13:08:59.675 E/flutter (20170): #6      _BufferingStreamSubscription._sendError (dart:async/stream_impl.dart:418:7)
+06-22 13:08:59.675 E/flutter (20170): #7      _DelayedError.perform (dart:async/stream_impl.dart:584:14)
+06-22 13:08:59.675 E/flutter (20170): #8      _PendingEvents.handleNext (dart:async/stream_impl.dart:678:11)
+06-22 13:08:59.675 E/flutter (20170): #9      _PendingEvents.schedule.<anonymous closure> (dart:async/stream_impl.dart:649:7)
+06-22 13:08:59.675 E/flutter (20170): #10     _microtaskLoop (dart:async/schedule_microtask.dart:40:35)
+06-22 13:08:59.675 E/flutter (20170): #11     _startMicrotaskLoop (dart:async/schedule_microtask.dart:49:5)
+06-22 13:08:59.675 E/flutter (20170): 
+06-22 13:09:04.274 I/flutter (20170): [paired] hands-free settled: "คุณชื่ออะไรหรอ"
+06-22 13:09:04.876 I/flutter (20170): [stream] FINAL conf=0.96 "คุณชื่ออะไรหรอ"
+06-22 13:09:04.879 I/flutter (20170): [paired] hands-free final: "คุณชื่ออะไรหรอ"
+06-22 13:09:15.492 I/flutter (20170): [paired] hands-free: streaming (th)
+06-22 13:09:15.550 I/flutter (20170): [stream] inputs=[2409BRN2CA:builtIn, 2409BRN2CA:builtIn, 2409BRN2CA:unknown] forced=2409BRN2CA
+06-22 13:09:15.646 I/flutter (20170): [stream] 152 speech-context hints for th-TH
+06-22 13:09:15.647 I/flutter (20170): [stream] streaming started (th-TH)
+06-22 13:09:21.877 I/flutter (20170): [stream] FINAL conf=0.87 "ฉัน"
+06-22 13:09:21.878 I/flutter (20170): [paired] hands-free final: "ฉัน"
+06-22 13:09:22.873 E/flutter (20170): [ERROR:flutter/runtime/dart_vm_initializer.cc(40)] Unhandled Exception: Bad state: Cannot add new events after calling close
+06-22 13:09:22.873 E/flutter (20170): #0      _BroadcastStreamController.add (dart:async/broadcast_stream_controller.dart:256:24)
+06-22 13:09:22.873 E/flutter (20170): #1      Subject._add (package:rxdart/src/subjects/subject.dart:151:17)
+06-22 13:09:22.873 E/flutter (20170): #2      Subject.add (package:rxdart/src/subjects/subject.dart:141:5)
+06-22 13:09:22.873 E/flutter (20170): #3      EndlessStreamingService._startStream.<anonymous closure> (package:google_speech/endless_streaming_service.dart:155:22)
+06-22 13:09:22.873 E/flutter (20170): #4      _RootZone.runUnaryGuarded (dart:async/zone.dart:891:10)
+06-22 13:09:22.873 E/flutter (20170): #5      _BufferingStreamSubscription._sendData (dart:async/stream_impl.dart:381:11)
+06-22 13:09:22.873 E/flutter (20170): #6      _DelayedData.perform (dart:async/stream_impl.dart:573:14)
+06-22 13:09:22.873 E/flutter (20170): #7      _PendingEvents.handleNext (dart:async/stream_impl.dart:678:11)
+06-22 13:09:22.873 E/flutter (20170): #8      _PendingEvents.schedule.<anonymous closure> (dart:async/stream_impl.dart:649:7)
+06-22 13:09:22.873 E/flutter (20170): #9      _microtaskLoop (dart:async/schedule_microtask.dart:40:35)
+06-22 13:09:22.873 E/flutter (20170): #10     _startMicrotaskLoop (dart:async/schedule_microtask.dart:49:5)
+06-22 13:09:22.873 E/flutter (20170): 
+06-22 13:09:22.876 E/flutter (20170): [ERROR:flutter/runtime/dart_vm_initializer.cc(40)] Unhandled Exception: Bad state: Cannot add new events after calling close
+06-22 13:09:22.876 E/flutter (20170): #0      _BroadcastStreamController.addError (dart:async/broadcast_stream_controller.dart:261:24)
+06-22 13:09:22.876 E/flutter (20170): #1      Subject._addError (package:rxdart/src/subjects/subject.dart:95:17)
+06-22 13:09:22.876 E/flutter (20170): #2      Subject.addError (package:rxdart/src/subjects/subject.dart:85:5)
+06-22 13:09:22.876 E/flutter (20170): #3      EndlessStreamingService._startStream.<anonymous closure> (package:google_speech/endless_streaming_service.dart:157:22)
+06-22 13:09:22.876 E/flutter (20170): #4      _RootZone.runUnaryGuarded (dart:async/zone.dart:891:10)
+06-22 13:09:22.876 E/flutter (20170): #5      _BufferingStreamSubscription._sendError.sendError (dart:async/stream_impl.dart:402:15)
+06-22 13:09:22.876 E/flutter (20170): #6      _BufferingStreamSubscription._sendError (dart:async/stream_impl.dart:418:7)
+06-22 13:09:22.876 E/flutter (20170): #7      _DelayedError.perform (dart:async/stream_impl.dart:584:14)
+06-22 13:09:22.876 E/flutter (20170): #8      _PendingEvents.handleNext (dart:async/stream_impl.dart:678:11)
+06-22 13:09:22.876 E/flutter (20170): #9      _PendingEvents.schedule.<anonymous closure> (dart:async/stream_impl.dart:649:7)
+06-22 13:09:22.876 E/flutter (20170): #10     _microtaskLoop (dart:async/schedule_microtask.dart:40:35)
+06-22 13:09:22.876 E/flutter (20170): #11     _startMicrotaskLoop (dart:async/schedule_microtask.dart:49:5)
+06-22 13:09:22.876 E/flutter (20170): 
+06-22 13:09:27.494 I/flutter (20170): [paired] hands-free settled: "แนวเลย"
+06-22 13:09:27.772 E/flutter (20170): [ERROR:flutter/runtime/dart_vm_initializer.cc(40)] Unhandled Exception: Bad state: Cannot add new events after calling close
+06-22 13:09:27.772 E/flutter (20170): #0      _BroadcastStreamController.add (dart:async/broadcast_stream_controller.dart:256:24)
+06-22 13:09:27.772 E/flutter (20170): #1      Subject._add (package:rxdart/src/subjects/subject.dart:151:17)
+06-22 13:09:27.772 E/flutter (20170): #2      Subject.add (package:rxdart/src/subjects/subject.dart:141:5)
+06-22 13:09:27.772 E/flutter (20170): #3      EndlessStreamingService._startStream.<anonymous closure> (package:google_speech/endless_streaming_service.dart:155:22)
+06-22 13:09:27.772 E/flutter (20170): #4      _RootZone.runUnaryGuarded (dart:async/zone.dart:891:10)
+06-22 13:09:27.772 E/flutter (20170): #5      _BufferingStreamSubscription._sendData (dart:async/stream_impl.dart:381:11)
+06-22 13:09:27.772 E/flutter (20170): #6      _DelayedData.perform (dart:async/stream_impl.dart:573:14)
+06-22 13:09:27.772 E/flutter (20170): #7      _PendingEvents.handleNext (dart:async/stream_impl.dart:678:11)
+06-22 13:09:27.772 E/flutter (20170): #8      _PendingEvents.schedule.<anonymous closure> (dart:async/stream_impl.dart:649:7)
+06-22 13:09:27.772 E/flutter (20170): #9      _microtaskLoop (dart:async/schedule_microtask.dart:40:35)
+06-22 13:09:27.772 E/flutter (20170): #10     _startMicrotaskLoop (dart:async/schedule_microtask.dart:49:5)
+06-22 13:09:27.772 E/flutter (20170): 
+06-22 13:09:33.369 I/flutter (20170): [paired] hands-free: streaming (th)
+06-22 13:09:33.412 I/flutter (20170): [stream] inputs=[2409BRN2CA:builtIn, 2409BRN2CA:builtIn, 2409BRN2CA:unknown] forced=2409BRN2CA
+06-22 13:09:33.517 I/flutter (20170): [stream] 152 speech-context hints for th-TH
+06-22 13:09:33.518 I/flutter (20170): [stream] streaming started (th-TH)
+06-22 13:09:37.703 E/flutter (20170): [ERROR:flutter/runtime/dart_vm_initializer.cc(40)] Unhandled Exception: Bad state: Cannot add new events after calling close
+06-22 13:09:37.703 E/flutter (20170): #0      _BroadcastStreamController.add (dart:async/broadcast_stream_controller.dart:256:24)
+06-22 13:09:37.703 E/flutter (20170): #1      Subject._add (package:rxdart/src/subjects/subject.dart:151:17)
+06-22 13:09:37.703 E/flutter (20170): #2      Subject.add (package:rxdart/src/subjects/subject.dart:141:5)
+06-22 13:09:37.703 E/flutter (20170): #3      EndlessStreamingService._startStream.<anonymous closure> (package:google_speech/endless_streaming_service.dart:155:22)
+06-22 13:09:37.703 E/flutter (20170): #4      _RootZone.runUnaryGuarded (dart:async/zone.dart:891:10)
+06-22 13:09:37.703 E/flutter (20170): #5      _BufferingStreamSubscription._sendData (dart:async/stream_impl.dart:381:11)
+06-22 13:09:37.703 E/flutter (20170): #6      _DelayedData.perform (dart:async/stream_impl.dart:573:14)
+06-22 13:09:37.703 E/flutter (20170): #7      _PendingEvents.handleNext (dart:async/stream_impl.dart:678:11)
+06-22 13:09:37.703 E/flutter (20170): #8      _PendingEvents.schedule.<anonymous closure> (dart:async/stream_impl.dart:649:7)
+06-22 13:09:37.703 E/flutter (20170): #9      _microtaskLoop (dart:async/schedule_microtask.dart:40:35)
+06-22 13:09:37.703 E/flutter (20170): #10     _startMicrotaskLoop (dart:async/schedule_microtask.dart:49:5)
+06-22 13:09:37.703 E/flutter (20170): 
+06-22 13:09:37.710 E/flutter (20170): [ERROR:flutter/runtime/dart_vm_initializer.cc(40)] Unhandled Exception: Bad state: Cannot add new events after calling close
+06-22 13:09:37.710 E/flutter (20170): #0      _BroadcastStreamController.addError (dart:async/broadcast_stream_controller.dart:261:24)
+06-22 13:09:37.710 E/flutter (20170): #1      Subject._addError (package:rxdart/src/subjects/subject.dart:95:17)
+06-22 13:09:37.710 E/flutter (20170): #2      Subject.addError (package:rxdart/src/subjects/subject.dart:85:5)
+06-22 13:09:37.710 E/flutter (20170): #3      EndlessStreamingService._startStream.<anonymous closure> (package:google_speech/endless_streaming_service.dart:157:22)
+06-22 13:09:37.710 E/flutter (20170): #4      _RootZone.runUnaryGuarded (dart:async/zone.dart:891:10)
+06-22 13:09:37.710 E/flutter (20170): #5      _BufferingStreamSubscription._sendError.sendError (dart:async/stream_impl.dart:402:15)
+06-22 13:09:37.710 E/flutter (20170): #6      _BufferingStreamSubscription._sendError (dart:async/stream_impl.dart:418:7)
+06-22 13:09:37.710 E/flutter (20170): #7      _DelayedError.perform (dart:async/stream_impl.dart:584:14)
+06-22 13:09:37.710 E/flutter (20170): #8      _PendingEvents.handleNext (dart:async/stream_impl.dart:678:11)
+06-22 13:09:37.710 E/flutter (20170): #9      _PendingEvents.schedule.<anonymous closure> (dart:async/stream_impl.dart:649:7)
+06-22 13:09:37.710 E/flutter (20170): #10     _microtaskLoop (dart:async/schedule_microtask.dart:40:35)
+06-22 13:09:37.710 E/flutter (20170): #11     _startMicrotaskLoop (dart:async/schedule_microtask.dart:49:5)
+06-22 13:09:37.710 E/flutter (20170): 

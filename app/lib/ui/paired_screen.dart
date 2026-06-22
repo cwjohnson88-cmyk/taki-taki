@@ -60,9 +60,11 @@ class _PairedScreenState extends State<PairedScreen> {
   final SpeechRecognizer _recognizer =
       PlatformSpeechRecognizer(pauseFor: const Duration(milliseconds: 1500));
   // Hands-free uses the cloud streaming recognizer (continuous; the platform one
-  // times out / gets throttled when re-armed in a loop).
-  late final StreamingMicRecognizer _streamMic =
-      StreamingMicRecognizer(() => widget.prefs.googleApiKey);
+  // times out / gets throttled when re-armed in a loop). allowBluetoothMic so an
+  // earbud mic is used when earbuds are in (talk with the phone in your pocket).
+  late final StreamingMicRecognizer _streamMic = StreamingMicRecognizer(
+      () => widget.prefs.googleApiKey,
+      allowBluetoothMic: true);
   late final GoogleCloudTts _cloudTts = GoogleCloudTts(() => widget.prefs.googleApiKey);
   late final Synthesizer _synth = HybridSynthesizer(
     _cloudTts,
@@ -290,22 +292,25 @@ class _PairedScreenState extends State<PairedScreen> {
   // ---- hands-free: continuous CLOUD streaming (the platform recognizer can't
   // do continuous — it times out in ~2s and Android throttles restarts). ----
 
-  void _setHandsFree(bool on) {
+  Future<void> _setHandsFree(bool on) async {
     if (on && widget.prefs.googleApiKey.isEmpty) {
       setState(() => _status = 'Hands-free needs a Google API key (Settings).');
       return;
     }
     setState(() => _handsFree = on);
-    // Route the voice to the earpiece (hold to ear, phone-call style) in
-    // hands-free — quiet + directional so the other phone barely picks it up.
-    _cloudTts.setEarpiece(on);
     if (on) {
+      // Earbuds in → earbud mic + earbud output (talk with phone away).
+      // No earbuds → built-in mic + EARPIECE (hold to ear, phone-call style).
+      final bool earbuds = await _streamMic.hasBluetoothMic();
+      await _cloudTts.setEarpiece(!earbuds);
+      debugPrint('[paired] hands-free on (earbuds=$earbuds)');
       _talkWatchdog?.cancel();
       _asrSub?.cancel();
       _recognizer.cancel();
       _listening = false;
-      _startHandsFree();
+      if (_handsFree) _startHandsFree();
     } else {
+      await _cloudTts.setEarpiece(false);
       _stopHandsFree();
     }
   }
