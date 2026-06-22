@@ -64,7 +64,10 @@ class _PairedScreenState extends State<PairedScreen> {
   // earbud mic is used when earbuds are in (talk with the phone in your pocket).
   late final StreamingMicRecognizer _streamMic = StreamingMicRecognizer(
       () => widget.prefs.googleApiKey,
-      allowBluetoothMic: true);
+      allowBluetoothMic: true,
+      // Loudness gate on the phone mic (no earbuds): only close/direct speech is
+      // recognized, so the other person across the table isn't picked up.
+      gateRms: 900);
   late final GoogleCloudTts _cloudTts = GoogleCloudTts(() => widget.prefs.googleApiKey);
   late final Synthesizer _synth = HybridSynthesizer(
     _cloudTts,

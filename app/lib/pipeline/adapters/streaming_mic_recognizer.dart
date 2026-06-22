@@ -17,6 +17,7 @@
 library;
 
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:google_speech/endless_streaming_service.dart';
@@ -42,11 +43,50 @@ class StreamingMicRecognizer {
   /// [allowBluetoothMic]: if true, capture from a connected Bluetooth headset
   /// (earbud) mic when present, else the built-in mic. Ambient forces the
   /// built-in mic (false); paired hands-free uses the earbuds (true).
-  StreamingMicRecognizer(this._apiKey, {this.allowBluetoothMic = false});
+  ///
+  /// [gateRms]: if > 0, a loudness gate on the BUILT-IN mic — audio below this
+  /// RMS is treated as silence, so only close/direct speech is recognized
+  /// (shrinks pickup range to reject the other person across the table). NOT
+  /// applied to the earbud mic (already near-field). 0 = no gate.
+  StreamingMicRecognizer(
+    this._apiKey, {
+    this.allowBluetoothMic = false,
+    this.gateRms = 0,
+  });
 
   final String Function() _apiKey;
   final bool allowBluetoothMic;
+  final double gateRms;
   final AudioRecorder _recorder = AudioRecorder();
+
+  // Loudness-gate state (built-in mic only). Hangover keeps the gate open
+  // briefly after a loud moment so words aren't chopped.
+  static const int _gateHangoverMs = 300;
+  int _gateHang = 0;
+  bool _gateActive = false;
+
+  /// Pass [bytes] through only when it's loud enough (close/direct speech);
+  /// quiet/distant audio becomes silence. A short hangover keeps the gate open
+  /// between syllables so words aren't chopped.
+  Uint8List _gate(Uint8List bytes) {
+    final int n = bytes.length ~/ 2;
+    if (n == 0) return bytes;
+    final ByteData bd = ByteData.sublistView(bytes);
+    double sum = 0;
+    for (int i = 0; i < n; i++) {
+      final double s = bd.getInt16(i * 2, Endian.little).toDouble();
+      sum += s * s;
+    }
+    final double rms = math.sqrt(sum / n);
+    final int ms = n * 1000 ~/ _sampleRate;
+    if (rms >= gateRms) {
+      if (_gateHang == 0) debugPrint('[stream] gate OPEN rms=${rms.toStringAsFixed(0)}');
+      _gateHang = _gateHangoverMs;
+    } else {
+      _gateHang = math.max(0, _gateHang - ms);
+    }
+    return _gateHang > 0 ? bytes : Uint8List(bytes.length); // silence when closed
+  }
 
   /// Whether a Bluetooth headset (earbud) mic is currently available.
   Future<bool> hasBluetoothMic() async {
@@ -109,6 +149,10 @@ class StreamingMicRecognizer {
           debugPrint('[stream] listInputDevices failed: $e');
         }
 
+        // Loudness gate only on the built-in mic (earbuds are already near-field).
+        _gateActive = gateRms > 0 && !usingBt;
+        _gateHang = 0;
+
         final Stream<Uint8List> pcm = await _recorder.startStream(
           RecordConfig(
             encoder: AudioEncoder.pcm16bits,
@@ -118,6 +162,9 @@ class StreamingMicRecognizer {
             // Use the BT (earbud) mic when we picked one; otherwise keep the
             // built-in mic and refuse SCO.
             androidConfig: AndroidRecordConfig(manageBluetooth: usingBt),
+            // Near-field cleanup helps reject ambient when gating the phone mic.
+            noiseSuppress: _gateActive,
+            echoCancel: _gateActive,
             audioInterruption: AudioInterruptionMode.none,
           ),
         );
@@ -128,7 +175,8 @@ class StreamingMicRecognizer {
         _audio = audio;
         _micSub = pcm.listen(
           (Uint8List d) {
-            if (!audio.isClosed) audio.add(d);
+            if (audio.isClosed) return;
+            audio.add(_gateActive ? _gate(d) : d);
           },
           onError: (Object e) => debugPrint('[stream] mic error: $e'),
           cancelOnError: false,
