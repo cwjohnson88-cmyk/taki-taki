@@ -72,6 +72,10 @@ class _AmbientScreenState extends State<AmbientScreen> {
   String _partial = '';
   final List<_Line> _lines = [];
   StreamSubscription<AsrEvent>? _sub;
+  // Speaking runs concurrently with listening (full-duplex): phone mic listens,
+  // earbuds speak — physically separated, so no feedback.
+  final List<String> _speakQueue = [];
+  bool _speaking = false;
 
   @override
   void dispose() {
@@ -89,6 +93,8 @@ class _AmbientScreenState extends State<AmbientScreen> {
       _sub?.cancel();
       _recognizer.cancel();
       _synth.stop();
+      _speakQueue.clear();
+      _speaking = false;
       setState(() => _partial = '');
     } else {
       setState(() => _running = true);
@@ -96,16 +102,16 @@ class _AmbientScreenState extends State<AmbientScreen> {
     }
   }
 
-  /// listen → translate → (speak) → listen, until stopped.
+  /// Continuous: keep listening utterance after utterance; translate + speak
+  /// happen concurrently (fire-and-forget) so the mic never stops.
   Future<void> _cycle() async {
     while (_running) {
       final String heard = await _listenOnce();
       if (!_running) break;
       final String t = heard.trim();
       if (t.isNotEmpty) {
-        await _handle(t);
+        unawaited(_handle(t)); // don't block listening on translate/speak
       }
-      // brief breath so the recognizer resets cleanly between utterances
       await Future<void>.delayed(const Duration(milliseconds: 150));
     }
   }
@@ -165,8 +171,20 @@ class _AmbientScreenState extends State<AmbientScreen> {
       return;
     }
     if (_readAloud && translation.isNotEmpty && _running) {
-      await _speak(translation);
+      _speakQueue.add(translation);
+      unawaited(_drainSpeak());
     }
+  }
+
+  /// Speak queued translations one at a time (so they don't overlap each other),
+  /// concurrently with ongoing listening.
+  Future<void> _drainSpeak() async {
+    if (_speaking) return;
+    _speaking = true;
+    while (_speakQueue.isNotEmpty && _running) {
+      await _speak(_speakQueue.removeAt(0));
+    }
+    _speaking = false;
   }
 
   Future<void> _speak(String text) async {
