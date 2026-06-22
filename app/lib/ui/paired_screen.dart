@@ -63,8 +63,9 @@ class _PairedScreenState extends State<PairedScreen> {
   // times out / gets throttled when re-armed in a loop).
   late final StreamingMicRecognizer _streamMic =
       StreamingMicRecognizer(() => widget.prefs.googleApiKey);
+  late final GoogleCloudTts _cloudTts = GoogleCloudTts(() => widget.prefs.googleApiKey);
   late final Synthesizer _synth = HybridSynthesizer(
-    GoogleCloudTts(() => widget.prefs.googleApiKey),
+    _cloudTts,
     OfflineSynthesizer(),
     () => widget.prefs.googleApiKey.isNotEmpty,
   );
@@ -295,6 +296,9 @@ class _PairedScreenState extends State<PairedScreen> {
       return;
     }
     setState(() => _handsFree = on);
+    // Route the voice to the earpiece (hold to ear, phone-call style) in
+    // hands-free — quiet + directional so the other phone barely picks it up.
+    _cloudTts.setEarpiece(on);
     if (on) {
       _talkWatchdog?.cancel();
       _asrSub?.cancel();

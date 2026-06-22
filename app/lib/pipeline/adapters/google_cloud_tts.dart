@@ -88,6 +88,23 @@ class GoogleCloudTts implements Synthesizer {
     return out.stream;
   }
 
+  /// Route playback to the EARPIECE (top of phone, held to the ear like a call)
+  /// instead of the loudspeaker — quiet + directional, so a nearby phone barely
+  /// hears it (used by hands-free paired mode). Pass false to go back to normal.
+  Future<void> setEarpiece(bool earpiece) async {
+    _ctxSet = true; // we now manage the audio context explicitly
+    await _player.setAudioContext(
+      AudioContextConfig(
+        route: earpiece
+            ? AudioContextConfigRoute.earpiece
+            : AudioContextConfigRoute.system,
+        focus: mixWithOthers
+            ? AudioContextConfigFocus.mixWithOthers
+            : AudioContextConfigFocus.gain,
+      ).build(),
+    );
+  }
+
   @override
   Future<void> stop() async {
     await _completeSub?.cancel();

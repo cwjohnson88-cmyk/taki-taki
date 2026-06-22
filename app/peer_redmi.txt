@@ -239,3 +239,4 @@
 06-22 12:52:24.653 E/flutter (11803): #10     _microtaskLoop (dart:async/schedule_microtask.dart:40:35)
 06-22 12:52:24.653 E/flutter (11803): #11     _startMicrotaskLoop (dart:async/schedule_microtask.dart:49:5)
 06-22 12:52:24.653 E/flutter (11803): 
+06-22 12:54:55.475 I/flutter (11803): [stream] recognize error: gRPC Error (code: 11, codeName: OUT_OF_RANGE, message: Audio Timeout Error: Long duration elapsed without audio. Audio should be sent close to real time., details: [], rawResponse: null, trailers: {endpoint-load-metrics-bin: MYCfOkcQLgZASWVF2c6kq9c/, grpc-server-stats-bin: AACOqUFXAgAAAA, pcx-high-bwd-bin: KgaYATO4AQE})
