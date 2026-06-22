@@ -1,0 +1,8 @@
+﻿--------- beginning of main
+06-22 11:26:37.675 I/flutter (16086): [IMPORTANT:flutter/shell/platform/android/android_context_vk_impeller.cc(62)] Using the Impeller rendering backend (Vulkan).
+06-22 11:26:37.942 I/flutter (16086): The Dart VM service is listening on http://127.0.0.1:35625/tPWoWYhby1g=/
+06-22 11:26:41.435 I/flutter (16086): [TurnMachine] preparing engines for {en, th} …
+06-22 11:26:41.754 I/flutter (16086): [TurnMachine] prepare complete — ready.
+06-22 11:26:57.760 I/flutter (16086): [peer] role=JOIN name="English"
+06-22 11:26:57.792 I/flutter (16086): [peer] perms: {location: false, bluetoothScan: true, bluetoothAdvertise: true, bluetoothConnect: true, nearbyWifiDevices: true}
+06-22 11:26:57.924 I/flutter (16086): [peer] discover EXCEPTION: PlatformException(Failure, 8032: MISSING_PERMISSION_ACCESS_WIFI_STATE, null, null)

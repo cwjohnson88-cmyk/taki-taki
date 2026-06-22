@@ -5,8 +5,11 @@
     <uses-permission android:name="android.permission.INTERNET"/>
     <!-- Paired conversation mode: offline phone-to-phone link via Nearby
          Connections (Bluetooth + Wi-Fi Direct). -->
-    <uses-permission android:maxSdkVersion="31" android:name="android.permission.ACCESS_WIFI_STATE" />
-    <uses-permission android:maxSdkVersion="31" android:name="android.permission.CHANGE_WIFI_STATE" />
+    <!-- No maxSdkVersion: Nearby's Wi-Fi Direct (P2P_POINT_TO_POINT) needs these
+         on Android 12+ too, else startAdvertising/Discovery fail with
+         MISSING_PERMISSION_ACCESS_WIFI_STATE. They're normal install-time perms. -->
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
     <uses-permission android:maxSdkVersion="30" android:name="android.permission.BLUETOOTH" />
     <uses-permission android:maxSdkVersion="30" android:name="android.permission.BLUETOOTH_ADMIN" />
     <uses-permission android:maxSdkVersion="28" android:name="android.permission.ACCESS_COARSE_LOCATION" />
