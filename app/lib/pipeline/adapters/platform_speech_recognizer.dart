@@ -25,6 +25,17 @@ import '../preparable.dart';
 import '../speech_recognizer.dart';
 
 class PlatformSpeechRecognizer implements SpeechRecognizer, Preparable {
+  /// [pauseFor] = how long a silence ends an utterance (a final). Short (~0.7s)
+  /// for ambient mode so it chunks sentence-by-sentence and stays responsive;
+  /// null = engine default (longer) for take-turns where the user taps stop.
+  PlatformSpeechRecognizer({
+    this.pauseFor,
+    this.listenFor = const Duration(minutes: 2),
+  });
+
+  final Duration? pauseFor;
+  final Duration listenFor;
+
   final SpeechToText _stt = SpeechToText();
   bool _initialized = false;
 
@@ -79,8 +90,8 @@ class PlatformSpeechRecognizer implements SpeechRecognizer, Preparable {
           cancelOnError: true,
           // onDevice:false for now — see file header TODO(privacy).
           onDevice: false,
-          // User controls the turn end; keep a long ceiling.
-          listenFor: const Duration(minutes: 2),
+          listenFor: listenFor,
+          pauseFor: pauseFor,
         ),
       );
     }();

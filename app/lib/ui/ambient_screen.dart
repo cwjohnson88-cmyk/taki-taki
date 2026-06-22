@@ -50,7 +50,10 @@ class AmbientScreen extends StatefulWidget {
 }
 
 class _AmbientScreenState extends State<AmbientScreen> {
-  final SpeechRecognizer _recognizer = PlatformSpeechRecognizer();
+  // Short pause threshold → finalize on sentence-level pauses so it stays
+  // responsive instead of waiting for the speaker to finish a whole paragraph.
+  final SpeechRecognizer _recognizer =
+      PlatformSpeechRecognizer(pauseFor: const Duration(milliseconds: 700));
   late final Translator _translator = HybridTranslator(
     GoogleCloudTranslator(() => widget.prefs.googleApiKey),
     OfflineTranslator(),
