@@ -34,12 +34,14 @@ class CloudMicRecognizer {
   static const int _sampleRate = 16000;
   // VAD tuning (int16 PCM). Logged so it can be calibrated on real audio.
   static const double _speechRms = 550; // RMS above this = speech
-  static const int _hangMs = 450; // trailing silence that ends an utterance
+  // Trailing silence that ends an utterance. Long enough to not clip the last
+  // words of a sentence on a brief pause, short enough to stay responsive.
+  static const int _hangMs = 600;
   static const int _minSpeechMs = 300; // ignore blips/clicks
-  // Force-cut for CONTINUOUS speech (no pauses) — keeps start latency low so it
-  // begins talking in your ear within a few seconds instead of waiting out a
-  // whole monologue. Tradeoff: an occasional mid-sentence cut.
-  static const int _maxSegMs = 3500;
+  // Force-cut only for genuinely run-on speech with no pause. Normal sentences
+  // finalize earlier on their natural pause (above), so this mostly bounds
+  // worst-case latency without splitting typical sentences mid-word.
+  static const int _maxSegMs = 6000;
   static const int _prerollMs = 300; // keep audio just before onset
 
   StreamController<String>? _out;
@@ -150,17 +152,31 @@ class CloudMicRecognizer {
       _seg.add(data);
       _segMs += ms;
       _silenceMs = voiced ? 0 : _silenceMs + ms;
-      if (_silenceMs >= _hangMs || _segMs >= _maxSegMs) {
-        _finalizeSegment(langCode);
+      final bool ended = _silenceMs >= _hangMs;
+      if (ended || _segMs >= _maxSegMs) {
+        _finalizeSegment(langCode, forced: !ended);
       }
     }
   }
 
-  void _finalizeSegment(String langCode) {
+  void _finalizeSegment(String langCode, {bool forced = false}) {
     final Uint8List pcm = _seg.toBytes();
     final int durMs = _segMs;
-    _resetVad();
-    debugPrint('[cloudmic] segment ${durMs}ms (${pcm.length} bytes)');
+    // On a mid-speech forced cut, carry a short tail into the next segment so a
+    // word split by the cut still appears (whole) in the next recognition.
+    const int overlapBytes = 400 * _sampleRate ~/ 1000 * 2; // ~400ms
+    if (forced && pcm.length > overlapBytes) {
+      _seg.clear();
+      _preroll.clear();
+      _prerollBytes = 0;
+      _seg.add(Uint8List.sublistView(pcm, pcm.length - overlapBytes));
+      _inSpeech = true;
+      _silenceMs = 0;
+      _segMs = overlapBytes ~/ 2 * 1000 ~/ _sampleRate;
+    } else {
+      _resetVad();
+    }
+    debugPrint('[cloudmic] segment ${durMs}ms${forced ? ' (forced)' : ''} (${pcm.length} bytes)');
     if (durMs < _minSpeechMs) return;
     unawaited(_recognizeAndEmit(pcm, langCode));
   }
