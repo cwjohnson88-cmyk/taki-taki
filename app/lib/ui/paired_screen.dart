@@ -97,6 +97,11 @@ class _PairedScreenState extends State<PairedScreen> {
   String _lastPartial = ''; // newest partial, used if no final lands on Stop
   bool _turnDone = false; // exactly-once guard per talk turn
   Timer? _talkWatchdog;
+  // Hands-free (no earbuds): continuous listening + speaker output. The phone
+  // goes deaf while it speaks an incoming translation, so it never hears itself.
+  bool _handsFree = false;
+  bool _playing = false; // currently speaking an incoming message out loud
+  bool _loopRunning = false;
   final List<_Msg> _msgs = [];
   final ScrollController _scroll = ScrollController();
 
@@ -113,6 +118,8 @@ class _PairedScreenState extends State<PairedScreen> {
 
   @override
   void dispose() {
+    _loopRunning = false;
+    _handsFree = false;
     _talkWatchdog?.cancel();
     _asrSub?.cancel();
     _recognizer.cancel();
@@ -229,10 +236,80 @@ class _PairedScreenState extends State<PairedScreen> {
     if (translation.isEmpty) return;
     setState(() => _msgs.add(_Msg(false, original, translation)));
     _autoScroll();
-    // Speak it in MY ear, in MY language, in THEIR gender's voice.
-    _synth
-        .speak(translation, widget.myLang, voiceGender: genderToString(g))
-        .listen((_) {}, onError: (_) {});
+    _speakIncoming(translation, g);
+  }
+
+  /// Speak an incoming translation out loud (my language, their gender's voice).
+  /// In hands-free mode, go deaf while it plays so the mic can't hear the speaker.
+  void _speakIncoming(String translation, Gender g) {
+    if (_handsFree) {
+      _playing = true;
+      _asrSub?.cancel();
+      _recognizer.cancel();
+      if (mounted) setState(() => _partial = '');
+    }
+    void resume() {
+      if (!_handsFree) return;
+      _playing = false;
+      _armListen();
+    }
+
+    _synth.speak(translation, widget.myLang, voiceGender: genderToString(g)).listen(
+      (SynthEvent e) {
+        if (e is SynthCompleted) resume();
+      },
+      onError: (_) => resume(),
+      onDone: resume,
+    );
+  }
+
+  // ---- hands-free continuous loop ----
+
+  void _setHandsFree(bool on) {
+    setState(() => _handsFree = on);
+    if (on) {
+      _talkWatchdog?.cancel();
+      _listening = false;
+      _loopRunning = true;
+      _armListen();
+    } else {
+      _loopRunning = false;
+      _asrSub?.cancel();
+      _recognizer.cancel();
+      setState(() => _partial = '');
+    }
+  }
+
+  /// Listen for one utterance; on the natural pause (final) translate + send,
+  /// then re-arm — unless we're currently speaking an incoming message.
+  void _armListen() {
+    if (!_handsFree || !_loopRunning || _playing || !mounted) return;
+    _asrSub?.cancel();
+    _lastPartial = '';
+    if (mounted) setState(() => _listening = true);
+    _asrSub = _recognizer.start(widget.myLang).listen(
+      (AsrEvent e) {
+        switch (e) {
+          case AsrPartial(:final text):
+            _lastPartial = text;
+            if (mounted) setState(() => _partial = text);
+          case AsrFinal(:final text):
+            final String t = text.trim();
+            if (mounted) setState(() => _partial = '');
+            if (t.isNotEmpty) unawaited(_translateAndSend(t));
+        }
+      },
+      onError: (_) => _rearmSoon(),
+      onDone: _rearmSoon,
+    );
+  }
+
+  void _rearmSoon() {
+    if (mounted) setState(() => _listening = false);
+    if (!_handsFree || !_loopRunning) return;
+    Timer(const Duration(milliseconds: 350), () {
+      if (_handsFree && _loopRunning && !_playing) _armListen();
+    });
   }
 
   // ---- talking ----
@@ -479,19 +556,56 @@ class _PairedScreenState extends State<PairedScreen> {
             child: Text('🎙  $_partial',
                 style: TextStyle(color: Theme.of(context).colorScheme.outline)),
           ),
-        const SizedBox(height: 8),
-        SizedBox(
-          width: double.infinity,
-          child: FilledButton.icon(
-            onPressed: _peerLang.isEmpty ? null : _toggleTalk,
-            style: FilledButton.styleFrom(
-              padding: const EdgeInsets.symmetric(vertical: 18),
-              backgroundColor: _listening ? Colors.red : null,
-            ),
-            icon: Icon(_listening ? Icons.stop : Icons.mic),
-            label: Text(_listening ? 'Stop' : 'Tap to talk'),
-          ),
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          title: const Text('Hands-free (no earbuds)'),
+          subtitle: const Text('Listens continuously, speaks out loud'),
+          value: _handsFree,
+          onChanged: _peerLang.isEmpty ? null : _setHandsFree,
         ),
+        const SizedBox(height: 4),
+        if (_handsFree)
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.symmetric(vertical: 16),
+            decoration: BoxDecoration(
+              color: _playing
+                  ? Theme.of(context).colorScheme.tertiaryContainer
+                  : _listening
+                      ? Theme.of(context).colorScheme.primaryContainer
+                      : Theme.of(context).colorScheme.surfaceContainerHighest,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(_playing
+                    ? Icons.volume_up
+                    : _listening
+                        ? Icons.mic
+                        : Icons.hourglass_empty),
+                const SizedBox(width: 8),
+                Text(_playing
+                    ? 'Speaking…'
+                    : _listening
+                        ? 'Listening — just talk'
+                        : '…'),
+              ],
+            ),
+          )
+        else
+          SizedBox(
+            width: double.infinity,
+            child: FilledButton.icon(
+              onPressed: _peerLang.isEmpty ? null : _toggleTalk,
+              style: FilledButton.styleFrom(
+                padding: const EdgeInsets.symmetric(vertical: 18),
+                backgroundColor: _listening ? Colors.red : null,
+              ),
+              icon: Icon(_listening ? Icons.stop : Icons.mic),
+              label: Text(_listening ? 'Stop' : 'Tap to talk'),
+            ),
+          ),
       ],
     );
   }
