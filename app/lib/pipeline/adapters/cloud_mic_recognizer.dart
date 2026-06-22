@@ -90,6 +90,9 @@ class CloudMicRecognizer {
             // The crux: don't take the Bluetooth mic. Phone mic in, earbuds
             // stay in media mode for output.
             androidConfig: const AndroidRecordConfig(manageBluetooth: false),
+            // Keep capturing even while our TTS read-out plays — otherwise the
+            // recorder pauses on the first playback and never resumes.
+            audioInterruption: AudioInterruptionMode.none,
           ),
         );
         _resetVad();

@@ -28,12 +28,18 @@ class _Voice {
 }
 
 class GoogleCloudTts implements Synthesizer {
-  GoogleCloudTts(this._apiKey);
+  /// [mixWithOthers] = play WITHOUT requesting audio focus (AndroidAudioFocus.none).
+  /// Needed in ambient mode so the read-out doesn't interrupt the mic capture
+  /// that's recording at the same time. Default false (take-turns is half-duplex
+  /// and wants normal focus).
+  GoogleCloudTts(this._apiKey, {this.mixWithOthers = false});
 
   final String Function() _apiKey;
+  final bool mixWithOthers;
   final AudioPlayer _player = AudioPlayer();
   final Map<String, List<_Voice>> _voicesByLang = {}; // mtCode -> voices
   StreamSubscription<void>? _completeSub;
+  bool _ctxSet = false;
 
   @override
   Stream<SynthEvent> speak(String text, LangCode targetLang,
@@ -43,6 +49,15 @@ class GoogleCloudTts implements Synthesizer {
       try {
         final String key = _apiKey();
         if (key.isEmpty) throw StateError('Google API key not set');
+        // Play without grabbing audio focus when mixing (ambient): otherwise the
+        // concurrent mic recorder gets paused.
+        if (mixWithOthers && !_ctxSet) {
+          await _player.setAudioContext(
+              AudioContextConfig(focus: AudioContextConfigFocus.mixWithOthers)
+                  .build());
+          _ctxSet = true;
+        }
+
         final _Voice voice = await _pickVoice(targetLang, voiceGender, key);
         final Uint8List audio = await _synthesize(text, voice, key);
 

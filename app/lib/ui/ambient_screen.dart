@@ -66,7 +66,9 @@ class _AmbientScreenState extends State<AmbientScreen> {
     (_) => widget.prefs.googleApiKey.isNotEmpty,
   );
   late final Synthesizer _synth = HybridSynthesizer(
-    GoogleCloudTts(() => widget.prefs.googleApiKey),
+    // mixWithOthers: don't grab audio focus, so the read-out doesn't pause the
+    // concurrent phone-mic capture.
+    GoogleCloudTts(() => widget.prefs.googleApiKey, mixWithOthers: true),
     OfflineSynthesizer(),
     () => widget.prefs.googleApiKey.isNotEmpty,
   );
