@@ -176,6 +176,13 @@ class _AmbientScreenState extends State<AmbientScreen> {
     return best;
   }
 
+  /// Thai combining marks (vowels above/below + tone marks) that must stay
+  /// attached to their base consonant — never start/cut a chunk on one.
+  bool _isThaiCombining(int cu) =>
+      cu == 0x0E31 ||
+      (cu >= 0x0E34 && cu <= 0x0E3A) ||
+      (cu >= 0x0E47 && cu <= 0x0E4E);
+
   /// Number of leading characters [a] and [b] share.
   int _commonPrefix(String a, String b) {
     final int n = a.length < b.length ? a.length : b.length;
@@ -225,6 +232,11 @@ class _AmbientScreenState extends State<AmbientScreen> {
           return;
         }
       }
+    }
+    // Don't cut in the middle of a Thai character cluster (a consonant + its
+    // vowel/tone marks) — that leaves an orphaned mark like "ี่" on the next chunk.
+    while (end > _spokenLen && end < t.length && _isThaiCombining(t.codeUnitAt(end))) {
+      end--;
     }
     if (end <= _spokenLen) return;
     final String newPart = t.substring(_spokenLen, end).trim();
