@@ -1,0 +1,1230 @@
+﻿--------- beginning of main
+06-21 20:06:51.488 I/flutter (23212): [IMPORTANT:flutter/shell/platform/android/android_context_vk_impeller.cc(62)] Using the Impeller rendering backend (Vulkan).
+06-21 20:06:51.499 I/flutter (23212): [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+06-21 20:06:51.598 I/flutter (23212): The Dart VM service is listening on http://127.0.0.1:45501/dMVmcCSp6Q8=/
+06-21 20:06:54.189 I/flutter (23212): [TurnMachine] preparing engines for {en, th} …
+06-21 20:06:54.747 I/flutter (23212): [TurnMachine] prepare complete — ready.
+06-21 20:07:04.750 I/flutter (23212): [cloudmic] inputs=[SM-A426U:builtIn, JBL TUNE BUDS:bluetoothSco, SM-A426U:builtIn] forced=SM-A426U
+06-21 20:07:07.407 I/flutter (23212): [cloudmic] segment 2080ms (66560 bytes)
+06-21 20:07:08.084 I/flutter (23212): [cloudmic] STT 403: {
+06-21 20:07:08.084 I/flutter (23212):   "error": {
+06-21 20:07:08.084 I/flutter (23212):     "code": 403,
+06-21 20:07:08.084 I/flutter (23212):     "message": "Requests to this API speech.googleapis.com method google.cloud.speech.v1.Speech.Recognize are blocked.",
+06-21 20:07:08.084 I/flutter (23212):     "status": "PERMISSION_DENIED",
+06-21 20:07:08.084 I/flutter (23212):     "details": [
+06-21 20:07:08.084 I/flutter (23212):       {
+06-21 20:07:08.084 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+06-21 20:07:08.084 I/flutter (23212):         "reason": "API_KEY_SERVICE_BLOCKED",
+06-21 20:07:08.084 I/flutter (23212):         "domain": "googleapis.com",
+06-21 20:07:08.084 I/flutter (23212):         "metadata": {
+06-21 20:07:08.084 I/flutter (23212):           "consumer": "projects/205785523997",
+06-21 20:07:08.084 I/flutter (23212):           "apiName": "speech.googleapis.com",
+06-21 20:07:08.084 I/flutter (23212):           "service": "speech.googleapis.com",
+06-21 20:07:08.084 I/flutter (23212):           "methodName": "google.cloud.speech.v1.Speech.Recognize"
+06-21 20:07:08.084 I/flutter (23212):         }
+06-21 20:07:08.084 I/flutter (23212):       },
+06-21 20:07:08.084 I/flutter (23212):       {
+06-21 20:07:08.084 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.LocalizedMessage",
+06-21 20:07:08.084 I/flutter (23212):         "locale": "en-US",
+06-21 20:07:08.084 I/flutter (23212):         "message": "Requests to this API speech.googleapis.com method google.cloud.speech.v1.Speech.Recognize are blocked."
+06-21 20:07:08.084 I/flutter (23212):       }
+06-21 20:07:08.084 I/flutter (23212):     ]
+06-21 20:07:08.084 I/flutter (23212):   }
+06-21 20:07:08.084 I/flutter (23212): }
+06-21 20:07:08.084 I/flutter (23212): 
+06-21 20:07:08.085 I/flutter (23212): [cloudmic] recognized ""
+06-21 20:07:08.601 I/flutter (23212): [cloudmic] segment 1280ms (40960 bytes)
+06-21 20:07:08.848 I/flutter (23212): [cloudmic] STT 403: {
+06-21 20:07:08.848 I/flutter (23212):   "error": {
+06-21 20:07:08.848 I/flutter (23212):     "code": 403,
+06-21 20:07:08.848 I/flutter (23212):     "message": "Cloud Speech-to-Text API has not been used in project 205785523997 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/speech.googleapis.com/overview?project=205785523997 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.",
+06-21 20:07:08.848 I/flutter (23212):     "status": "PERMISSION_DENIED",
+06-21 20:07:08.848 I/flutter (23212):     "details": [
+06-21 20:07:08.848 I/flutter (23212):       {
+06-21 20:07:08.848 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+06-21 20:07:08.848 I/flutter (23212):         "reason": "SERVICE_DISABLED",
+06-21 20:07:08.849 I/flutter (23212):         "domain": "googleapis.com",
+06-21 20:07:08.849 I/flutter (23212):         "metadata": {
+06-21 20:07:08.849 I/flutter (23212):           "serviceTitle": "Cloud Speech-to-Text API",
+06-21 20:07:08.849 I/flutter (23212):           "activationUrl": "https://console.developers.google.com/apis/api/speech.googleapis.com/overview?project=205785523997",
+06-21 20:07:08.849 I/flutter (23212):           "containerInfo": "205785523997",
+06-21 20:07:08.849 I/flutter (23212):           "service": "speech.googleapis.com",
+06-21 20:07:08.849 I/flutter (23212):           "consumer": "projects/205785523997"
+06-21 20:07:08.849 I/flutter (23212):         }
+06-21 20:07:08.849 I/flutter (23212):       },
+06-21 20:07:08.849 I/flutter (23212):       {
+06-21 20:07:08.849 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.LocalizedMessage",
+06-21 20:07:08.849 I/flutter (23212):         "locale": "en-US",
+06-21 20:07:08.849 I/flutter (23212):         "message": "Cloud Speech-to-Text API has not been used in project 205785523997 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/speech.googleapis.com/overview?project=205785523997 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry."
+06-21 20:07:08.849 I/flutter (23212):       },
+06-21 20:07:08.849 I/flutter (23212):       {
+06-21 20:07:08.849 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.Help",
+06-21 20:07:08.849 I/flutter (23212):         "links": [
+06-21 20:07:08.849 I/flutter (23212):           {
+06-21 20:07:08.849 I/flutter (23212):             "description": "Google developers console API activation",
+06-21 20:07:08.849 I/flutter (23212):             "url": "https://console.developers.google.com/apis/api/speech.googleapis.com/overview?project=205785523997"
+06-21 20:07:08.849 I/flutter (23212):           }
+06-21 20:07:08.849 I/flutter (23212):         ]
+06-21 20:07:08.849 I/flutter (23212):       }
+06-21 20:07:08.850 I/flutter (23212):     ]
+06-21 20:07:08.850 I/flutter (23212):   }
+06-21 20:07:08.850 I/flutter (23212): }
+06-21 20:07:08.850 I/flutter (23212): 
+06-21 20:07:08.850 I/flutter (23212): [cloudmic] recognized ""
+06-21 20:07:22.601 I/flutter (23212): [cloudmic] segment 14000ms (448000 bytes)
+06-21 20:07:22.947 I/flutter (23212): [cloudmic] STT 403: {
+06-21 20:07:22.947 I/flutter (23212):   "error": {
+06-21 20:07:22.947 I/flutter (23212):     "code": 403,
+06-21 20:07:22.947 I/flutter (23212):     "message": "Requests to this API speech.googleapis.com method google.cloud.speech.v1.Speech.Recognize are blocked.",
+06-21 20:07:22.947 I/flutter (23212):     "status": "PERMISSION_DENIED",
+06-21 20:07:22.947 I/flutter (23212):     "details": [
+06-21 20:07:22.947 I/flutter (23212):       {
+06-21 20:07:22.947 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+06-21 20:07:22.947 I/flutter (23212):         "reason": "API_KEY_SERVICE_BLOCKED",
+06-21 20:07:22.947 I/flutter (23212):         "domain": "googleapis.com",
+06-21 20:07:22.947 I/flutter (23212):         "metadata": {
+06-21 20:07:22.947 I/flutter (23212):           "service": "speech.googleapis.com",
+06-21 20:07:22.947 I/flutter (23212):           "methodName": "google.cloud.speech.v1.Speech.Recognize",
+06-21 20:07:22.947 I/flutter (23212):           "consumer": "projects/205785523997",
+06-21 20:07:22.948 I/flutter (23212):           "apiName": "speech.googleapis.com"
+06-21 20:07:22.948 I/flutter (23212):         }
+06-21 20:07:22.948 I/flutter (23212):       },
+06-21 20:07:22.948 I/flutter (23212):       {
+06-21 20:07:22.948 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.LocalizedMessage",
+06-21 20:07:22.948 I/flutter (23212):         "locale": "en-US",
+06-21 20:07:22.948 I/flutter (23212):         "message": "Requests to this API speech.googleapis.com method google.cloud.speech.v1.Speech.Recognize are blocked."
+06-21 20:07:22.948 I/flutter (23212):       }
+06-21 20:07:22.948 I/flutter (23212):     ]
+06-21 20:07:22.948 I/flutter (23212):   }
+06-21 20:07:22.948 I/flutter (23212): }
+06-21 20:07:22.948 I/flutter (23212): 
+06-21 20:07:22.948 I/flutter (23212): [cloudmic] recognized ""
+06-21 20:07:31.321 I/flutter (23212): [cloudmic] segment 8800ms (281600 bytes)
+06-21 20:07:31.630 I/flutter (23212): [cloudmic] STT 403: {
+06-21 20:07:31.630 I/flutter (23212):   "error": {
+06-21 20:07:31.630 I/flutter (23212):     "code": 403,
+06-21 20:07:31.630 I/flutter (23212):     "message": "Cloud Speech-to-Text API has not been used in project 205785523997 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/speech.googleapis.com/overview?project=205785523997 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.",
+06-21 20:07:31.630 I/flutter (23212):     "status": "PERMISSION_DENIED",
+06-21 20:07:31.631 I/flutter (23212):     "details": [
+06-21 20:07:31.631 I/flutter (23212):       {
+06-21 20:07:31.631 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+06-21 20:07:31.631 I/flutter (23212):         "reason": "SERVICE_DISABLED",
+06-21 20:07:31.631 I/flutter (23212):         "domain": "googleapis.com",
+06-21 20:07:31.631 I/flutter (23212):         "metadata": {
+06-21 20:07:31.631 I/flutter (23212):           "consumer": "projects/205785523997",
+06-21 20:07:31.631 I/flutter (23212):           "containerInfo": "205785523997",
+06-21 20:07:31.631 I/flutter (23212):           "serviceTitle": "Cloud Speech-to-Text API",
+06-21 20:07:31.631 I/flutter (23212):           "service": "speech.googleapis.com",
+06-21 20:07:31.631 I/flutter (23212):           "activationUrl": "https://console.developers.google.com/apis/api/speech.googleapis.com/overview?project=205785523997"
+06-21 20:07:31.631 I/flutter (23212):         }
+06-21 20:07:31.631 I/flutter (23212):       },
+06-21 20:07:31.631 I/flutter (23212):       {
+06-21 20:07:31.631 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.LocalizedMessage",
+06-21 20:07:31.631 I/flutter (23212):         "locale": "en-US",
+06-21 20:07:31.631 I/flutter (23212):         "message": "Cloud Speech-to-Text API has not been used in project 205785523997 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/speech.googleapis.com/overview?project=205785523997 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry."
+06-21 20:07:31.631 I/flutter (23212):       },
+06-21 20:07:31.631 I/flutter (23212):       {
+06-21 20:07:31.631 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.Help",
+06-21 20:07:31.631 I/flutter (23212):         "links": [
+06-21 20:07:31.631 I/flutter (23212):           {
+06-21 20:07:31.632 I/flutter (23212):             "description": "Google developers console API activation",
+06-21 20:07:31.632 I/flutter (23212):             "url": "https://console.developers.google.com/apis/api/speech.googleapis.com/overview?project=205785523997"
+06-21 20:07:31.632 I/flutter (23212):           }
+06-21 20:07:31.632 I/flutter (23212):         ]
+06-21 20:07:31.632 I/flutter (23212):       }
+06-21 20:07:31.632 I/flutter (23212):     ]
+06-21 20:07:31.632 I/flutter (23212):   }
+06-21 20:07:31.632 I/flutter (23212): }
+06-21 20:07:31.632 I/flutter (23212): 
+06-21 20:07:31.632 I/flutter (23212): [cloudmic] recognized ""
+06-21 20:07:32.837 I/flutter (23212): [cloudmic] segment 1040ms (33280 bytes)
+06-21 20:07:33.022 I/flutter (23212): [cloudmic] STT 403: {
+06-21 20:07:33.022 I/flutter (23212):   "error": {
+06-21 20:07:33.022 I/flutter (23212):     "code": 403,
+06-21 20:07:33.022 I/flutter (23212):     "message": "Requests to this API speech.googleapis.com method google.cloud.speech.v1.Speech.Recognize are blocked.",
+06-21 20:07:33.023 I/flutter (23212):     "status": "PERMISSION_DENIED",
+06-21 20:07:33.023 I/flutter (23212):     "details": [
+06-21 20:07:33.023 I/flutter (23212):       {
+06-21 20:07:33.023 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+06-21 20:07:33.023 I/flutter (23212):         "reason": "API_KEY_SERVICE_BLOCKED",
+06-21 20:07:33.023 I/flutter (23212):         "domain": "googleapis.com",
+06-21 20:07:33.023 I/flutter (23212):         "metadata": {
+06-21 20:07:33.023 I/flutter (23212):           "consumer": "projects/205785523997",
+06-21 20:07:33.023 I/flutter (23212):           "apiName": "speech.googleapis.com",
+06-21 20:07:33.023 I/flutter (23212):           "service": "speech.googleapis.com",
+06-21 20:07:33.023 I/flutter (23212):           "methodName": "google.cloud.speech.v1.Speech.Recognize"
+06-21 20:07:33.023 I/flutter (23212):         }
+06-21 20:07:33.023 I/flutter (23212):       },
+06-21 20:07:33.023 I/flutter (23212):       {
+06-21 20:07:33.023 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.LocalizedMessage",
+06-21 20:07:33.023 I/flutter (23212):         "locale": "en-US",
+06-21 20:07:33.023 I/flutter (23212):         "message": "Requests to this API speech.googleapis.com method google.cloud.speech.v1.Speech.Recognize are blocked."
+06-21 20:07:33.023 I/flutter (23212):       }
+06-21 20:07:33.023 I/flutter (23212):     ]
+06-21 20:07:33.023 I/flutter (23212):   }
+06-21 20:07:33.023 I/flutter (23212): }
+06-21 20:07:33.023 I/flutter (23212): 
+06-21 20:07:33.023 I/flutter (23212): [cloudmic] recognized ""
+06-21 20:07:34.279 I/flutter (23212): [cloudmic] segment 1040ms (33280 bytes)
+06-21 20:07:34.481 I/flutter (23212): [cloudmic] STT 403: {
+06-21 20:07:34.481 I/flutter (23212):   "error": {
+06-21 20:07:34.481 I/flutter (23212):     "code": 403,
+06-21 20:07:34.481 I/flutter (23212):     "message": "Requests to this API speech.googleapis.com method google.cloud.speech.v1.Speech.Recognize are blocked.",
+06-21 20:07:34.481 I/flutter (23212):     "status": "PERMISSION_DENIED",
+06-21 20:07:34.481 I/flutter (23212):     "details": [
+06-21 20:07:34.481 I/flutter (23212):       {
+06-21 20:07:34.481 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+06-21 20:07:34.482 I/flutter (23212):         "reason": "API_KEY_SERVICE_BLOCKED",
+06-21 20:07:34.482 I/flutter (23212):         "domain": "googleapis.com",
+06-21 20:07:34.482 I/flutter (23212):         "metadata": {
+06-21 20:07:34.482 I/flutter (23212):           "consumer": "projects/205785523997",
+06-21 20:07:34.482 I/flutter (23212):           "methodName": "google.cloud.speech.v1.Speech.Recognize",
+06-21 20:07:34.482 I/flutter (23212):           "apiName": "speech.googleapis.com",
+06-21 20:07:34.482 I/flutter (23212):           "service": "speech.googleapis.com"
+06-21 20:07:34.482 I/flutter (23212):         }
+06-21 20:07:34.482 I/flutter (23212):       },
+06-21 20:07:34.482 I/flutter (23212):       {
+06-21 20:07:34.482 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.LocalizedMessage",
+06-21 20:07:34.482 I/flutter (23212):         "locale": "en-US",
+06-21 20:07:34.482 I/flutter (23212):         "message": "Requests to this API speech.googleapis.com method google.cloud.speech.v1.Speech.Recognize are blocked."
+06-21 20:07:34.482 I/flutter (23212):       }
+06-21 20:07:34.482 I/flutter (23212):     ]
+06-21 20:07:34.482 I/flutter (23212):   }
+06-21 20:07:34.483 I/flutter (23212): }
+06-21 20:07:34.483 I/flutter (23212): 
+06-21 20:07:34.483 I/flutter (23212): [cloudmic] recognized ""
+06-21 20:07:37.559 I/flutter (23212): [cloudmic] segment 1040ms (33280 bytes)
+06-21 20:07:37.760 I/flutter (23212): [cloudmic] STT 403: {
+06-21 20:07:37.760 I/flutter (23212):   "error": {
+06-21 20:07:37.760 I/flutter (23212):     "code": 403,
+06-21 20:07:37.760 I/flutter (23212):     "message": "Requests to this API speech.googleapis.com method google.cloud.speech.v1.Speech.Recognize are blocked.",
+06-21 20:07:37.760 I/flutter (23212):     "status": "PERMISSION_DENIED",
+06-21 20:07:37.760 I/flutter (23212):     "details": [
+06-21 20:07:37.760 I/flutter (23212):       {
+06-21 20:07:37.760 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+06-21 20:07:37.760 I/flutter (23212):         "reason": "API_KEY_SERVICE_BLOCKED",
+06-21 20:07:37.760 I/flutter (23212):         "domain": "googleapis.com",
+06-21 20:07:37.760 I/flutter (23212):         "metadata": {
+06-21 20:07:37.760 I/flutter (23212):           "apiName": "speech.googleapis.com",
+06-21 20:07:37.760 I/flutter (23212):           "methodName": "google.cloud.speech.v1.Speech.Recognize",
+06-21 20:07:37.760 I/flutter (23212):           "service": "speech.googleapis.com",
+06-21 20:07:37.760 I/flutter (23212):           "consumer": "projects/205785523997"
+06-21 20:07:37.760 I/flutter (23212):         }
+06-21 20:07:37.760 I/flutter (23212):       },
+06-21 20:07:37.760 I/flutter (23212):       {
+06-21 20:07:37.760 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.LocalizedMessage",
+06-21 20:07:37.760 I/flutter (23212):         "locale": "en-US",
+06-21 20:07:37.760 I/flutter (23212):         "message": "Requests to this API speech.googleapis.com method google.cloud.speech.v1.Speech.Recognize are blocked."
+06-21 20:07:37.761 I/flutter (23212):       }
+06-21 20:07:37.761 I/flutter (23212):     ]
+06-21 20:07:37.761 I/flutter (23212):   }
+06-21 20:07:37.761 I/flutter (23212): }
+06-21 20:07:37.761 I/flutter (23212): 
+06-21 20:07:37.761 I/flutter (23212): [cloudmic] recognized ""
+06-21 20:07:40.840 I/flutter (23212): [cloudmic] segment 1040ms (33280 bytes)
+06-21 20:07:41.043 I/flutter (23212): [cloudmic] STT 403: {
+06-21 20:07:41.043 I/flutter (23212):   "error": {
+06-21 20:07:41.043 I/flutter (23212):     "code": 403,
+06-21 20:07:41.043 I/flutter (23212):     "message": "Requests to this API speech.googleapis.com method google.cloud.speech.v1.Speech.Recognize are blocked.",
+06-21 20:07:41.043 I/flutter (23212):     "status": "PERMISSION_DENIED",
+06-21 20:07:41.044 I/flutter (23212):     "details": [
+06-21 20:07:41.044 I/flutter (23212):       {
+06-21 20:07:41.044 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+06-21 20:07:41.044 I/flutter (23212):         "reason": "API_KEY_SERVICE_BLOCKED",
+06-21 20:07:41.044 I/flutter (23212):         "domain": "googleapis.com",
+06-21 20:07:41.044 I/flutter (23212):         "metadata": {
+06-21 20:07:41.044 I/flutter (23212):           "service": "speech.googleapis.com",
+06-21 20:07:41.044 I/flutter (23212):           "consumer": "projects/205785523997",
+06-21 20:07:41.044 I/flutter (23212):           "apiName": "speech.googleapis.com",
+06-21 20:07:41.044 I/flutter (23212):           "methodName": "google.cloud.speech.v1.Speech.Recognize"
+06-21 20:07:41.044 I/flutter (23212):         }
+06-21 20:07:41.044 I/flutter (23212):       },
+06-21 20:07:41.044 I/flutter (23212):       {
+06-21 20:07:41.044 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.LocalizedMessage",
+06-21 20:07:41.044 I/flutter (23212):         "locale": "en-US",
+06-21 20:07:41.044 I/flutter (23212):         "message": "Requests to this API speech.googleapis.com method google.cloud.speech.v1.Speech.Recognize are blocked."
+06-21 20:07:41.045 I/flutter (23212):       }
+06-21 20:07:41.045 I/flutter (23212):     ]
+06-21 20:07:41.045 I/flutter (23212):   }
+06-21 20:07:41.045 I/flutter (23212): }
+06-21 20:07:41.045 I/flutter (23212): 
+06-21 20:07:41.045 I/flutter (23212): [cloudmic] recognized ""
+06-21 20:07:46.680 I/flutter (23212): [cloudmic] segment 2640ms (84480 bytes)
+06-21 20:07:46.926 I/flutter (23212): [cloudmic] STT 403: {
+06-21 20:07:46.927 I/flutter (23212):   "error": {
+06-21 20:07:46.927 I/flutter (23212):     "code": 403,
+06-21 20:07:46.927 I/flutter (23212):     "message": "Cloud Speech-to-Text API has not been used in project 205785523997 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/speech.googleapis.com/overview?project=205785523997 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.",
+06-21 20:07:46.927 I/flutter (23212):     "status": "PERMISSION_DENIED",
+06-21 20:07:46.927 I/flutter (23212):     "details": [
+06-21 20:07:46.927 I/flutter (23212):       {
+06-21 20:07:46.927 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+06-21 20:07:46.927 I/flutter (23212):         "reason": "SERVICE_DISABLED",
+06-21 20:07:46.927 I/flutter (23212):         "domain": "googleapis.com",
+06-21 20:07:46.927 I/flutter (23212):         "metadata": {
+06-21 20:07:46.927 I/flutter (23212):           "containerInfo": "205785523997",
+06-21 20:07:46.927 I/flutter (23212):           "activationUrl": "https://console.developers.google.com/apis/api/speech.googleapis.com/overview?project=205785523997",
+06-21 20:07:46.927 I/flutter (23212):           "service": "speech.googleapis.com",
+06-21 20:07:46.927 I/flutter (23212):           "consumer": "projects/205785523997",
+06-21 20:07:46.927 I/flutter (23212):           "serviceTitle": "Cloud Speech-to-Text API"
+06-21 20:07:46.927 I/flutter (23212):         }
+06-21 20:07:46.927 I/flutter (23212):       },
+06-21 20:07:46.927 I/flutter (23212):       {
+06-21 20:07:46.927 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.LocalizedMessage",
+06-21 20:07:46.928 I/flutter (23212):         "locale": "en-US",
+06-21 20:07:46.928 I/flutter (23212):         "message": "Cloud Speech-to-Text API has not been used in project 205785523997 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/speech.googleapis.com/overview?project=205785523997 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry."
+06-21 20:07:46.928 I/flutter (23212):       },
+06-21 20:07:46.928 I/flutter (23212):       {
+06-21 20:07:46.928 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.Help",
+06-21 20:07:46.928 I/flutter (23212):         "links": [
+06-21 20:07:46.928 I/flutter (23212):           {
+06-21 20:07:46.928 I/flutter (23212):             "description": "Google developers console API activation",
+06-21 20:07:46.928 I/flutter (23212):             "url": "https://console.developers.google.com/apis/api/speech.googleapis.com/overview?project=205785523997"
+06-21 20:07:46.928 I/flutter (23212):           }
+06-21 20:07:46.928 I/flutter (23212):         ]
+06-21 20:07:46.928 I/flutter (23212):       }
+06-21 20:07:46.928 I/flutter (23212):     ]
+06-21 20:07:46.928 I/flutter (23212):   }
+06-21 20:07:46.928 I/flutter (23212): }
+06-21 20:07:46.928 I/flutter (23212): 
+06-21 20:07:46.929 I/flutter (23212): [cloudmic] recognized ""
+06-21 20:07:54.040 I/flutter (23212): [cloudmic] segment 1680ms (53760 bytes)
+06-21 20:07:54.256 I/flutter (23212): [cloudmic] STT 403: {
+06-21 20:07:54.256 I/flutter (23212):   "error": {
+06-21 20:07:54.256 I/flutter (23212):     "code": 403,
+06-21 20:07:54.256 I/flutter (23212):     "message": "Requests to this API speech.googleapis.com method google.cloud.speech.v1.Speech.Recognize are blocked.",
+06-21 20:07:54.256 I/flutter (23212):     "status": "PERMISSION_DENIED",
+06-21 20:07:54.256 I/flutter (23212):     "details": [
+06-21 20:07:54.256 I/flutter (23212):       {
+06-21 20:07:54.256 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+06-21 20:07:54.256 I/flutter (23212):         "reason": "API_KEY_SERVICE_BLOCKED",
+06-21 20:07:54.256 I/flutter (23212):         "domain": "googleapis.com",
+06-21 20:07:54.256 I/flutter (23212):         "metadata": {
+06-21 20:07:54.256 I/flutter (23212):           "consumer": "projects/205785523997",
+06-21 20:07:54.256 I/flutter (23212):           "apiName": "speech.googleapis.com",
+06-21 20:07:54.256 I/flutter (23212):           "service": "speech.googleapis.com",
+06-21 20:07:54.256 I/flutter (23212):           "methodName": "google.cloud.speech.v1.Speech.Recognize"
+06-21 20:07:54.257 I/flutter (23212):         }
+06-21 20:07:54.257 I/flutter (23212):       },
+06-21 20:07:54.257 I/flutter (23212):       {
+06-21 20:07:54.257 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.LocalizedMessage",
+06-21 20:07:54.257 I/flutter (23212):         "locale": "en-US",
+06-21 20:07:54.257 I/flutter (23212):         "message": "Requests to this API speech.googleapis.com method google.cloud.speech.v1.Speech.Recognize are blocked."
+06-21 20:07:54.257 I/flutter (23212):       }
+06-21 20:07:54.257 I/flutter (23212):     ]
+06-21 20:07:54.257 I/flutter (23212):   }
+06-21 20:07:54.257 I/flutter (23212): }
+06-21 20:07:54.257 I/flutter (23212): 
+06-21 20:07:54.257 I/flutter (23212): [cloudmic] recognized ""
+06-21 20:07:55.080 I/flutter (23212): [cloudmic] segment 1120ms (35840 bytes)
+06-21 20:07:55.260 I/flutter (23212): [cloudmic] STT 403: {
+06-21 20:07:55.260 I/flutter (23212):   "error": {
+06-21 20:07:55.260 I/flutter (23212):     "code": 403,
+06-21 20:07:55.260 I/flutter (23212):     "message": "Requests to this API speech.googleapis.com method google.cloud.speech.v1.Speech.Recognize are blocked.",
+06-21 20:07:55.260 I/flutter (23212):     "status": "PERMISSION_DENIED",
+06-21 20:07:55.260 I/flutter (23212):     "details": [
+06-21 20:07:55.260 I/flutter (23212):       {
+06-21 20:07:55.260 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+06-21 20:07:55.260 I/flutter (23212):         "reason": "API_KEY_SERVICE_BLOCKED",
+06-21 20:07:55.260 I/flutter (23212):         "domain": "googleapis.com",
+06-21 20:07:55.260 I/flutter (23212):         "metadata": {
+06-21 20:07:55.260 I/flutter (23212):           "service": "speech.googleapis.com",
+06-21 20:07:55.260 I/flutter (23212):           "methodName": "google.cloud.speech.v1.Speech.Recognize",
+06-21 20:07:55.260 I/flutter (23212):           "consumer": "projects/205785523997",
+06-21 20:07:55.260 I/flutter (23212):           "apiName": "speech.googleapis.com"
+06-21 20:07:55.260 I/flutter (23212):         }
+06-21 20:07:55.260 I/flutter (23212):       },
+06-21 20:07:55.260 I/flutter (23212):       {
+06-21 20:07:55.260 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.LocalizedMessage",
+06-21 20:07:55.260 I/flutter (23212):         "locale": "en-US",
+06-21 20:07:55.261 I/flutter (23212):         "message": "Requests to this API speech.googleapis.com method google.cloud.speech.v1.Speech.Recognize are blocked."
+06-21 20:07:55.261 I/flutter (23212):       }
+06-21 20:07:55.261 I/flutter (23212):     ]
+06-21 20:07:55.261 I/flutter (23212):   }
+06-21 20:07:55.261 I/flutter (23212): }
+06-21 20:07:55.261 I/flutter (23212): 
+06-21 20:07:55.261 I/flutter (23212): [cloudmic] recognized ""
+06-21 20:07:55.879 I/flutter (23212): [cloudmic] segment 880ms (28160 bytes)
+06-21 20:07:56.045 I/flutter (23212): [cloudmic] STT 403: {
+06-21 20:07:56.046 I/flutter (23212):   "error": {
+06-21 20:07:56.046 I/flutter (23212):     "code": 403,
+06-21 20:07:56.046 I/flutter (23212):     "message": "Requests to this API speech.googleapis.com method google.cloud.speech.v1.Speech.Recognize are blocked.",
+06-21 20:07:56.046 I/flutter (23212):     "status": "PERMISSION_DENIED",
+06-21 20:07:56.046 I/flutter (23212):     "details": [
+06-21 20:07:56.046 I/flutter (23212):       {
+06-21 20:07:56.046 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+06-21 20:07:56.046 I/flutter (23212):         "reason": "API_KEY_SERVICE_BLOCKED",
+06-21 20:07:56.046 I/flutter (23212):         "domain": "googleapis.com",
+06-21 20:07:56.046 I/flutter (23212):         "metadata": {
+06-21 20:07:56.046 I/flutter (23212):           "service": "speech.googleapis.com",
+06-21 20:07:56.046 I/flutter (23212):           "apiName": "speech.googleapis.com",
+06-21 20:07:56.046 I/flutter (23212):           "methodName": "google.cloud.speech.v1.Speech.Recognize",
+06-21 20:07:56.046 I/flutter (23212):           "consumer": "projects/205785523997"
+06-21 20:07:56.046 I/flutter (23212):         }
+06-21 20:07:56.046 I/flutter (23212):       },
+06-21 20:07:56.046 I/flutter (23212):       {
+06-21 20:07:56.047 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.LocalizedMessage",
+06-21 20:07:56.047 I/flutter (23212):         "locale": "en-US",
+06-21 20:07:56.047 I/flutter (23212):         "message": "Requests to this API speech.googleapis.com method google.cloud.speech.v1.Speech.Recognize are blocked."
+06-21 20:07:56.047 I/flutter (23212):       }
+06-21 20:07:56.047 I/flutter (23212):     ]
+06-21 20:07:56.047 I/flutter (23212):   }
+06-21 20:07:56.047 I/flutter (23212): }
+06-21 20:07:56.047 I/flutter (23212): 
+06-21 20:07:56.047 I/flutter (23212): [cloudmic] recognized ""
+06-21 20:08:03.083 I/flutter (23212): [cloudmic] segment 1040ms (33280 bytes)
+06-21 20:08:03.264 I/flutter (23212): [cloudmic] STT 403: {
+06-21 20:08:03.264 I/flutter (23212):   "error": {
+06-21 20:08:03.265 I/flutter (23212):     "code": 403,
+06-21 20:08:03.265 I/flutter (23212):     "message": "Requests to this API speech.googleapis.com method google.cloud.speech.v1.Speech.Recognize are blocked.",
+06-21 20:08:03.265 I/flutter (23212):     "status": "PERMISSION_DENIED",
+06-21 20:08:03.265 I/flutter (23212):     "details": [
+06-21 20:08:03.265 I/flutter (23212):       {
+06-21 20:08:03.265 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+06-21 20:08:03.265 I/flutter (23212):         "reason": "API_KEY_SERVICE_BLOCKED",
+06-21 20:08:03.265 I/flutter (23212):         "domain": "googleapis.com",
+06-21 20:08:03.265 I/flutter (23212):         "metadata": {
+06-21 20:08:03.265 I/flutter (23212):           "consumer": "projects/205785523997",
+06-21 20:08:03.265 I/flutter (23212):           "methodName": "google.cloud.speech.v1.Speech.Recognize",
+06-21 20:08:03.265 I/flutter (23212):           "apiName": "speech.googleapis.com",
+06-21 20:08:03.265 I/flutter (23212):           "service": "speech.googleapis.com"
+06-21 20:08:03.265 I/flutter (23212):         }
+06-21 20:08:03.265 I/flutter (23212):       },
+06-21 20:08:03.265 I/flutter (23212):       {
+06-21 20:08:03.265 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.LocalizedMessage",
+06-21 20:08:03.265 I/flutter (23212):         "locale": "en-US",
+06-21 20:08:03.265 I/flutter (23212):         "message": "Requests to this API speech.googleapis.com method google.cloud.speech.v1.Speech.Recognize are blocked."
+06-21 20:08:03.265 I/flutter (23212):       }
+06-21 20:08:03.265 I/flutter (23212):     ]
+06-21 20:08:03.265 I/flutter (23212):   }
+06-21 20:08:03.265 I/flutter (23212): }
+06-21 20:08:03.265 I/flutter (23212): 
+06-21 20:08:03.266 I/flutter (23212): [cloudmic] recognized ""
+06-21 20:08:04.282 I/flutter (23212): [cloudmic] segment 1040ms (33280 bytes)
+06-21 20:08:04.487 I/flutter (23212): [cloudmic] STT 403: {
+06-21 20:08:04.487 I/flutter (23212):   "error": {
+06-21 20:08:04.487 I/flutter (23212):     "code": 403,
+06-21 20:08:04.487 I/flutter (23212):     "message": "Cloud Speech-to-Text API has not been used in project 205785523997 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/speech.googleapis.com/overview?project=205785523997 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.",
+06-21 20:08:04.487 I/flutter (23212):     "status": "PERMISSION_DENIED",
+06-21 20:08:04.488 I/flutter (23212):     "details": [
+06-21 20:08:04.488 I/flutter (23212):       {
+06-21 20:08:04.488 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+06-21 20:08:04.488 I/flutter (23212):         "reason": "SERVICE_DISABLED",
+06-21 20:08:04.488 I/flutter (23212):         "domain": "googleapis.com",
+06-21 20:08:04.488 I/flutter (23212):         "metadata": {
+06-21 20:08:04.488 I/flutter (23212):           "serviceTitle": "Cloud Speech-to-Text API",
+06-21 20:08:04.488 I/flutter (23212):           "consumer": "projects/205785523997",
+06-21 20:08:04.488 I/flutter (23212):           "service": "speech.googleapis.com",
+06-21 20:08:04.488 I/flutter (23212):           "activationUrl": "https://console.developers.google.com/apis/api/speech.googleapis.com/overview?project=205785523997",
+06-21 20:08:04.488 I/flutter (23212):           "containerInfo": "205785523997"
+06-21 20:08:04.488 I/flutter (23212):         }
+06-21 20:08:04.488 I/flutter (23212):       },
+06-21 20:08:04.488 I/flutter (23212):       {
+06-21 20:08:04.488 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.LocalizedMessage",
+06-21 20:08:04.488 I/flutter (23212):         "locale": "en-US",
+06-21 20:08:04.488 I/flutter (23212):         "message": "Cloud Speech-to-Text API has not been used in project 205785523997 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/speech.googleapis.com/overview?project=205785523997 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry."
+06-21 20:08:04.488 I/flutter (23212):       },
+06-21 20:08:04.488 I/flutter (23212):       {
+06-21 20:08:04.488 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.Help",
+06-21 20:08:04.488 I/flutter (23212):         "links": [
+06-21 20:08:04.489 I/flutter (23212):           {
+06-21 20:08:04.489 I/flutter (23212):             "description": "Google developers console API activation",
+06-21 20:08:04.489 I/flutter (23212):             "url": "https://console.developers.google.com/apis/api/speech.googleapis.com/overview?project=205785523997"
+06-21 20:08:04.489 I/flutter (23212):           }
+06-21 20:08:04.489 I/flutter (23212):         ]
+06-21 20:08:04.489 I/flutter (23212):       }
+06-21 20:08:04.489 I/flutter (23212):     ]
+06-21 20:08:04.489 I/flutter (23212):   }
+06-21 20:08:04.489 I/flutter (23212): }
+06-21 20:08:04.489 I/flutter (23212): 
+06-21 20:08:04.489 I/flutter (23212): [cloudmic] recognized ""
+06-21 20:08:05.162 I/flutter (23212): [cloudmic] segment 960ms (30720 bytes)
+06-21 20:08:05.355 I/flutter (23212): [cloudmic] STT 403: {
+06-21 20:08:05.355 I/flutter (23212):   "error": {
+06-21 20:08:05.355 I/flutter (23212):     "code": 403,
+06-21 20:08:05.355 I/flutter (23212):     "message": "Cloud Speech-to-Text API has not been used in project 205785523997 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/speech.googleapis.com/overview?project=205785523997 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.",
+06-21 20:08:05.355 I/flutter (23212):     "status": "PERMISSION_DENIED",
+06-21 20:08:05.355 I/flutter (23212):     "details": [
+06-21 20:08:05.355 I/flutter (23212):       {
+06-21 20:08:05.355 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+06-21 20:08:05.355 I/flutter (23212):         "reason": "SERVICE_DISABLED",
+06-21 20:08:05.355 I/flutter (23212):         "domain": "googleapis.com",
+06-21 20:08:05.355 I/flutter (23212):         "metadata": {
+06-21 20:08:05.355 I/flutter (23212):           "consumer": "projects/205785523997",
+06-21 20:08:05.355 I/flutter (23212):           "service": "speech.googleapis.com",
+06-21 20:08:05.356 I/flutter (23212):           "containerInfo": "205785523997",
+06-21 20:08:05.356 I/flutter (23212):           "activationUrl": "https://console.developers.google.com/apis/api/speech.googleapis.com/overview?project=205785523997",
+06-21 20:08:05.356 I/flutter (23212):           "serviceTitle": "Cloud Speech-to-Text API"
+06-21 20:08:05.356 I/flutter (23212):         }
+06-21 20:08:05.356 I/flutter (23212):       },
+06-21 20:08:05.356 I/flutter (23212):       {
+06-21 20:08:05.356 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.LocalizedMessage",
+06-21 20:08:05.356 I/flutter (23212):         "locale": "en-US",
+06-21 20:08:05.356 I/flutter (23212):         "message": "Cloud Speech-to-Text API has not been used in project 205785523997 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/speech.googleapis.com/overview?project=205785523997 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry."
+06-21 20:08:05.356 I/flutter (23212):       },
+06-21 20:08:05.356 I/flutter (23212):       {
+06-21 20:08:05.356 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.Help",
+06-21 20:08:05.356 I/flutter (23212):         "links": [
+06-21 20:08:05.356 I/flutter (23212):           {
+06-21 20:08:05.356 I/flutter (23212):             "description": "Google developers console API activation",
+06-21 20:08:05.356 I/flutter (23212):             "url": "https://console.developers.google.com/apis/api/speech.googleapis.com/overview?project=205785523997"
+06-21 20:08:05.356 I/flutter (23212):           }
+06-21 20:08:05.356 I/flutter (23212):         ]
+06-21 20:08:05.356 I/flutter (23212):       }
+06-21 20:08:05.357 I/flutter (23212):     ]
+06-21 20:08:05.357 I/flutter (23212):   }
+06-21 20:08:05.357 I/flutter (23212): }
+06-21 20:08:05.357 I/flutter (23212): 
+06-21 20:08:05.357 I/flutter (23212): [cloudmic] recognized ""
+06-21 20:08:09.721 I/flutter (23212): [cloudmic] segment 1520ms (48640 bytes)
+06-21 20:08:09.932 I/flutter (23212): [cloudmic] STT 403: {
+06-21 20:08:09.932 I/flutter (23212):   "error": {
+06-21 20:08:09.932 I/flutter (23212):     "code": 403,
+06-21 20:08:09.932 I/flutter (23212):     "message": "Cloud Speech-to-Text API has not been used in project 205785523997 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/speech.googleapis.com/overview?project=205785523997 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.",
+06-21 20:08:09.932 I/flutter (23212):     "status": "PERMISSION_DENIED",
+06-21 20:08:09.932 I/flutter (23212):     "details": [
+06-21 20:08:09.932 I/flutter (23212):       {
+06-21 20:08:09.932 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+06-21 20:08:09.932 I/flutter (23212):         "reason": "SERVICE_DISABLED",
+06-21 20:08:09.932 I/flutter (23212):         "domain": "googleapis.com",
+06-21 20:08:09.932 I/flutter (23212):         "metadata": {
+06-21 20:08:09.932 I/flutter (23212):           "activationUrl": "https://console.developers.google.com/apis/api/speech.googleapis.com/overview?project=205785523997",
+06-21 20:08:09.932 I/flutter (23212):           "serviceTitle": "Cloud Speech-to-Text API",
+06-21 20:08:09.933 I/flutter (23212):           "service": "speech.googleapis.com",
+06-21 20:08:09.933 I/flutter (23212):           "containerInfo": "205785523997",
+06-21 20:08:09.933 I/flutter (23212):           "consumer": "projects/205785523997"
+06-21 20:08:09.933 I/flutter (23212):         }
+06-21 20:08:09.933 I/flutter (23212):       },
+06-21 20:08:09.933 I/flutter (23212):       {
+06-21 20:08:09.933 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.LocalizedMessage",
+06-21 20:08:09.933 I/flutter (23212):         "locale": "en-US",
+06-21 20:08:09.933 I/flutter (23212):         "message": "Cloud Speech-to-Text API has not been used in project 205785523997 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/speech.googleapis.com/overview?project=205785523997 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry."
+06-21 20:08:09.933 I/flutter (23212):       },
+06-21 20:08:09.933 I/flutter (23212):       {
+06-21 20:08:09.933 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.Help",
+06-21 20:08:09.933 I/flutter (23212):         "links": [
+06-21 20:08:09.933 I/flutter (23212):           {
+06-21 20:08:09.933 I/flutter (23212):             "description": "Google developers console API activation",
+06-21 20:08:09.933 I/flutter (23212):             "url": "https://console.developers.google.com/apis/api/speech.googleapis.com/overview?project=205785523997"
+06-21 20:08:09.933 I/flutter (23212):           }
+06-21 20:08:09.933 I/flutter (23212):         ]
+06-21 20:08:09.933 I/flutter (23212):       }
+06-21 20:08:09.933 I/flutter (23212):     ]
+06-21 20:08:09.933 I/flutter (23212):   }
+06-21 20:08:09.933 I/flutter (23212): }
+06-21 20:08:09.933 I/flutter (23212): 
+06-21 20:08:09.934 I/flutter (23212): [cloudmic] recognized ""
+06-21 20:08:10.920 I/flutter (23212): [cloudmic] segment 1280ms (40960 bytes)
+06-21 20:08:11.148 I/flutter (23212): [cloudmic] STT 403: {
+06-21 20:08:11.148 I/flutter (23212):   "error": {
+06-21 20:08:11.148 I/flutter (23212):     "code": 403,
+06-21 20:08:11.148 I/flutter (23212):     "message": "Cloud Speech-to-Text API has not been used in project 205785523997 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/speech.googleapis.com/overview?project=205785523997 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.",
+06-21 20:08:11.148 I/flutter (23212):     "status": "PERMISSION_DENIED",
+06-21 20:08:11.148 I/flutter (23212):     "details": [
+06-21 20:08:11.148 I/flutter (23212):       {
+06-21 20:08:11.148 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+06-21 20:08:11.148 I/flutter (23212):         "reason": "SERVICE_DISABLED",
+06-21 20:08:11.148 I/flutter (23212):         "domain": "googleapis.com",
+06-21 20:08:11.148 I/flutter (23212):         "metadata": {
+06-21 20:08:11.148 I/flutter (23212):           "consumer": "projects/205785523997",
+06-21 20:08:11.148 I/flutter (23212):           "serviceTitle": "Cloud Speech-to-Text API",
+06-21 20:08:11.148 I/flutter (23212):           "service": "speech.googleapis.com",
+06-21 20:08:11.148 I/flutter (23212):           "activationUrl": "https://console.developers.google.com/apis/api/speech.googleapis.com/overview?project=205785523997",
+06-21 20:08:11.148 I/flutter (23212):           "containerInfo": "205785523997"
+06-21 20:08:11.148 I/flutter (23212):         }
+06-21 20:08:11.148 I/flutter (23212):       },
+06-21 20:08:11.148 I/flutter (23212):       {
+06-21 20:08:11.148 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.LocalizedMessage",
+06-21 20:08:11.148 I/flutter (23212):         "locale": "en-US",
+06-21 20:08:11.149 I/flutter (23212):         "message": "Cloud Speech-to-Text API has not been used in project 205785523997 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/speech.googleapis.com/overview?project=205785523997 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry."
+06-21 20:08:11.149 I/flutter (23212):       },
+06-21 20:08:11.149 I/flutter (23212):       {
+06-21 20:08:11.149 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.Help",
+06-21 20:08:11.149 I/flutter (23212):         "links": [
+06-21 20:08:11.149 I/flutter (23212):           {
+06-21 20:08:11.149 I/flutter (23212):             "description": "Google developers console API activation",
+06-21 20:08:11.149 I/flutter (23212):             "url": "https://console.developers.google.com/apis/api/speech.googleapis.com/overview?project=205785523997"
+06-21 20:08:11.149 I/flutter (23212):           }
+06-21 20:08:11.149 I/flutter (23212):         ]
+06-21 20:08:11.149 I/flutter (23212):       }
+06-21 20:08:11.149 I/flutter (23212):     ]
+06-21 20:08:11.149 I/flutter (23212):   }
+06-21 20:08:11.149 I/flutter (23212): }
+06-21 20:08:11.149 I/flutter (23212): 
+06-21 20:08:11.149 I/flutter (23212): [cloudmic] recognized ""
+06-21 20:08:15.241 I/flutter (23212): [cloudmic] segment 2960ms (94720 bytes)
+06-21 20:08:15.469 I/flutter (23212): [cloudmic] STT 403: {
+06-21 20:08:15.469 I/flutter (23212):   "error": {
+06-21 20:08:15.469 I/flutter (23212):     "code": 403,
+06-21 20:08:15.469 I/flutter (23212):     "message": "Cloud Speech-to-Text API has not been used in project 205785523997 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/speech.googleapis.com/overview?project=205785523997 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.",
+06-21 20:08:15.469 I/flutter (23212):     "status": "PERMISSION_DENIED",
+06-21 20:08:15.469 I/flutter (23212):     "details": [
+06-21 20:08:15.469 I/flutter (23212):       {
+06-21 20:08:15.470 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+06-21 20:08:15.470 I/flutter (23212):         "reason": "SERVICE_DISABLED",
+06-21 20:08:15.470 I/flutter (23212):         "domain": "googleapis.com",
+06-21 20:08:15.470 I/flutter (23212):         "metadata": {
+06-21 20:08:15.470 I/flutter (23212):           "activationUrl": "https://console.developers.google.com/apis/api/speech.googleapis.com/overview?project=205785523997",
+06-21 20:08:15.470 I/flutter (23212):           "serviceTitle": "Cloud Speech-to-Text API",
+06-21 20:08:15.470 I/flutter (23212):           "service": "speech.googleapis.com",
+06-21 20:08:15.470 I/flutter (23212):           "containerInfo": "205785523997",
+06-21 20:08:15.470 I/flutter (23212):           "consumer": "projects/205785523997"
+06-21 20:08:15.470 I/flutter (23212):         }
+06-21 20:08:15.470 I/flutter (23212):       },
+06-21 20:08:15.470 I/flutter (23212):       {
+06-21 20:08:15.470 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.LocalizedMessage",
+06-21 20:08:15.470 I/flutter (23212):         "locale": "en-US",
+06-21 20:08:15.470 I/flutter (23212):         "message": "Cloud Speech-to-Text API has not been used in project 205785523997 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/speech.googleapis.com/overview?project=205785523997 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry."
+06-21 20:08:15.470 I/flutter (23212):       },
+06-21 20:08:15.470 I/flutter (23212):       {
+06-21 20:08:15.470 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.Help",
+06-21 20:08:15.470 I/flutter (23212):         "links": [
+06-21 20:08:15.470 I/flutter (23212):           {
+06-21 20:08:15.470 I/flutter (23212):             "description": "Google developers console API activation",
+06-21 20:08:15.470 I/flutter (23212):             "url": "https://console.developers.google.com/apis/api/speech.googleapis.com/overview?project=205785523997"
+06-21 20:08:15.470 I/flutter (23212):           }
+06-21 20:08:15.471 I/flutter (23212):         ]
+06-21 20:08:15.471 I/flutter (23212):       }
+06-21 20:08:15.471 I/flutter (23212):     ]
+06-21 20:08:15.471 I/flutter (23212):   }
+06-21 20:08:15.471 I/flutter (23212): }
+06-21 20:08:15.471 I/flutter (23212): 
+06-21 20:08:15.471 I/flutter (23212): [cloudmic] recognized ""
+06-21 20:08:17.081 I/flutter (23212): [cloudmic] segment 1760ms (56320 bytes)
+06-21 20:08:17.385 I/flutter (23212): [cloudmic] STT 403: {
+06-21 20:08:17.385 I/flutter (23212):   "error": {
+06-21 20:08:17.385 I/flutter (23212):     "code": 403,
+06-21 20:08:17.385 I/flutter (23212):     "message": "Requests to this API speech.googleapis.com method google.cloud.speech.v1.Speech.Recognize are blocked.",
+06-21 20:08:17.385 I/flutter (23212):     "status": "PERMISSION_DENIED",
+06-21 20:08:17.385 I/flutter (23212):     "details": [
+06-21 20:08:17.385 I/flutter (23212):       {
+06-21 20:08:17.385 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+06-21 20:08:17.385 I/flutter (23212):         "reason": "API_KEY_SERVICE_BLOCKED",
+06-21 20:08:17.385 I/flutter (23212):         "domain": "googleapis.com",
+06-21 20:08:17.385 I/flutter (23212):         "metadata": {
+06-21 20:08:17.386 I/flutter (23212):           "methodName": "google.cloud.speech.v1.Speech.Recognize",
+06-21 20:08:17.386 I/flutter (23212):           "service": "speech.googleapis.com",
+06-21 20:08:17.386 I/flutter (23212):           "consumer": "projects/205785523997",
+06-21 20:08:17.386 I/flutter (23212):           "apiName": "speech.googleapis.com"
+06-21 20:08:17.386 I/flutter (23212):         }
+06-21 20:08:17.386 I/flutter (23212):       },
+06-21 20:08:17.386 I/flutter (23212):       {
+06-21 20:08:17.386 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.LocalizedMessage",
+06-21 20:08:17.386 I/flutter (23212):         "locale": "en-US",
+06-21 20:08:17.386 I/flutter (23212):         "message": "Requests to this API speech.googleapis.com method google.cloud.speech.v1.Speech.Recognize are blocked."
+06-21 20:08:17.386 I/flutter (23212):       }
+06-21 20:08:17.386 I/flutter (23212):     ]
+06-21 20:08:17.386 I/flutter (23212):   }
+06-21 20:08:17.386 I/flutter (23212): }
+06-21 20:08:17.386 I/flutter (23212): 
+06-21 20:08:17.386 I/flutter (23212): [cloudmic] recognized ""
+06-21 20:08:22.683 I/flutter (23212): [cloudmic] segment 2320ms (74240 bytes)
+06-21 20:08:22.905 I/flutter (23212): [cloudmic] STT 403: {
+06-21 20:08:22.905 I/flutter (23212):   "error": {
+06-21 20:08:22.905 I/flutter (23212):     "code": 403,
+06-21 20:08:22.905 I/flutter (23212):     "message": "Requests to this API speech.googleapis.com method google.cloud.speech.v1.Speech.Recognize are blocked.",
+06-21 20:08:22.905 I/flutter (23212):     "status": "PERMISSION_DENIED",
+06-21 20:08:22.905 I/flutter (23212):     "details": [
+06-21 20:08:22.905 I/flutter (23212):       {
+06-21 20:08:22.905 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+06-21 20:08:22.905 I/flutter (23212):         "reason": "API_KEY_SERVICE_BLOCKED",
+06-21 20:08:22.905 I/flutter (23212):         "domain": "googleapis.com",
+06-21 20:08:22.905 I/flutter (23212):         "metadata": {
+06-21 20:08:22.905 I/flutter (23212):           "consumer": "projects/205785523997",
+06-21 20:08:22.905 I/flutter (23212):           "methodName": "google.cloud.speech.v1.Speech.Recognize",
+06-21 20:08:22.906 I/flutter (23212):           "apiName": "speech.googleapis.com",
+06-21 20:08:22.906 I/flutter (23212):           "service": "speech.googleapis.com"
+06-21 20:08:22.906 I/flutter (23212):         }
+06-21 20:08:22.906 I/flutter (23212):       },
+06-21 20:08:22.906 I/flutter (23212):       {
+06-21 20:08:22.906 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.LocalizedMessage",
+06-21 20:08:22.906 I/flutter (23212):         "locale": "en-US",
+06-21 20:08:22.906 I/flutter (23212):         "message": "Requests to this API speech.googleapis.com method google.cloud.speech.v1.Speech.Recognize are blocked."
+06-21 20:08:22.906 I/flutter (23212):       }
+06-21 20:08:22.906 I/flutter (23212):     ]
+06-21 20:08:22.906 I/flutter (23212):   }
+06-21 20:08:22.906 I/flutter (23212): }
+06-21 20:08:22.906 I/flutter (23212): 
+06-21 20:08:22.906 I/flutter (23212): [cloudmic] recognized ""
+06-21 20:08:25.001 I/flutter (23212): [cloudmic] segment 2400ms (76800 bytes)
+06-21 20:08:25.222 I/flutter (23212): [cloudmic] STT 403: {
+06-21 20:08:25.222 I/flutter (23212):   "error": {
+06-21 20:08:25.222 I/flutter (23212):     "code": 403,
+06-21 20:08:25.222 I/flutter (23212):     "message": "Requests to this API speech.googleapis.com method google.cloud.speech.v1.Speech.Recognize are blocked.",
+06-21 20:08:25.223 I/flutter (23212):     "status": "PERMISSION_DENIED",
+06-21 20:08:25.223 I/flutter (23212):     "details": [
+06-21 20:08:25.223 I/flutter (23212):       {
+06-21 20:08:25.223 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+06-21 20:08:25.223 I/flutter (23212):         "reason": "API_KEY_SERVICE_BLOCKED",
+06-21 20:08:25.223 I/flutter (23212):         "domain": "googleapis.com",
+06-21 20:08:25.223 I/flutter (23212):         "metadata": {
+06-21 20:08:25.223 I/flutter (23212):           "service": "speech.googleapis.com",
+06-21 20:08:25.223 I/flutter (23212):           "consumer": "projects/205785523997",
+06-21 20:08:25.223 I/flutter (23212):           "apiName": "speech.googleapis.com",
+06-21 20:08:25.223 I/flutter (23212):           "methodName": "google.cloud.speech.v1.Speech.Recognize"
+06-21 20:08:25.223 I/flutter (23212):         }
+06-21 20:08:25.223 I/flutter (23212):       },
+06-21 20:08:25.223 I/flutter (23212):       {
+06-21 20:08:25.223 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.LocalizedMessage",
+06-21 20:08:25.223 I/flutter (23212):         "locale": "en-US",
+06-21 20:08:25.223 I/flutter (23212):         "message": "Requests to this API speech.googleapis.com method google.cloud.speech.v1.Speech.Recognize are blocked."
+06-21 20:08:25.223 I/flutter (23212):       }
+06-21 20:08:25.223 I/flutter (23212):     ]
+06-21 20:08:25.223 I/flutter (23212):   }
+06-21 20:08:25.223 I/flutter (23212): }
+06-21 20:08:25.223 I/flutter (23212): 
+06-21 20:08:25.224 I/flutter (23212): [cloudmic] recognized ""
+06-21 20:08:26.760 I/flutter (23212): [cloudmic] segment 1520ms (48640 bytes)
+06-21 20:08:26.970 I/flutter (23212): [cloudmic] STT 403: {
+06-21 20:08:26.971 I/flutter (23212):   "error": {
+06-21 20:08:26.971 I/flutter (23212):     "code": 403,
+06-21 20:08:26.971 I/flutter (23212):     "message": "Requests to this API speech.googleapis.com method google.cloud.speech.v1.Speech.Recognize are blocked.",
+06-21 20:08:26.971 I/flutter (23212):     "status": "PERMISSION_DENIED",
+06-21 20:08:26.971 I/flutter (23212):     "details": [
+06-21 20:08:26.971 I/flutter (23212):       {
+06-21 20:08:26.971 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+06-21 20:08:26.971 I/flutter (23212):         "reason": "API_KEY_SERVICE_BLOCKED",
+06-21 20:08:26.971 I/flutter (23212):         "domain": "googleapis.com",
+06-21 20:08:26.971 I/flutter (23212):         "metadata": {
+06-21 20:08:26.971 I/flutter (23212):           "consumer": "projects/205785523997",
+06-21 20:08:26.971 I/flutter (23212):           "apiName": "speech.googleapis.com",
+06-21 20:08:26.971 I/flutter (23212):           "service": "speech.googleapis.com",
+06-21 20:08:26.971 I/flutter (23212):           "methodName": "google.cloud.speech.v1.Speech.Recognize"
+06-21 20:08:26.971 I/flutter (23212):         }
+06-21 20:08:26.971 I/flutter (23212):       },
+06-21 20:08:26.971 I/flutter (23212):       {
+06-21 20:08:26.971 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.LocalizedMessage",
+06-21 20:08:26.971 I/flutter (23212):         "locale": "en-US",
+06-21 20:08:26.971 I/flutter (23212):         "message": "Requests to this API speech.googleapis.com method google.cloud.speech.v1.Speech.Recognize are blocked."
+06-21 20:08:26.971 I/flutter (23212):       }
+06-21 20:08:26.971 I/flutter (23212):     ]
+06-21 20:08:26.972 I/flutter (23212):   }
+06-21 20:08:26.972 I/flutter (23212): }
+06-21 20:08:26.972 I/flutter (23212): 
+06-21 20:08:26.972 I/flutter (23212): [cloudmic] recognized ""
+06-21 20:08:28.041 I/flutter (23212): [cloudmic] segment 1040ms (33280 bytes)
+06-21 20:08:28.256 I/flutter (23212): [cloudmic] STT 403: {
+06-21 20:08:28.256 I/flutter (23212):   "error": {
+06-21 20:08:28.256 I/flutter (23212):     "code": 403,
+06-21 20:08:28.256 I/flutter (23212):     "message": "Cloud Speech-to-Text API has not been used in project 205785523997 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/speech.googleapis.com/overview?project=205785523997 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.",
+06-21 20:08:28.256 I/flutter (23212):     "status": "PERMISSION_DENIED",
+06-21 20:08:28.256 I/flutter (23212):     "details": [
+06-21 20:08:28.256 I/flutter (23212):       {
+06-21 20:08:28.256 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+06-21 20:08:28.257 I/flutter (23212):         "reason": "SERVICE_DISABLED",
+06-21 20:08:28.257 I/flutter (23212):         "domain": "googleapis.com",
+06-21 20:08:28.257 I/flutter (23212):         "metadata": {
+06-21 20:08:28.257 I/flutter (23212):           "activationUrl": "https://console.developers.google.com/apis/api/speech.googleapis.com/overview?project=205785523997",
+06-21 20:08:28.257 I/flutter (23212):           "service": "speech.googleapis.com",
+06-21 20:08:28.257 I/flutter (23212):           "consumer": "projects/205785523997",
+06-21 20:08:28.257 I/flutter (23212):           "containerInfo": "205785523997",
+06-21 20:08:28.257 I/flutter (23212):           "serviceTitle": "Cloud Speech-to-Text API"
+06-21 20:08:28.257 I/flutter (23212):         }
+06-21 20:08:28.257 I/flutter (23212):       },
+06-21 20:08:28.257 I/flutter (23212):       {
+06-21 20:08:28.257 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.LocalizedMessage",
+06-21 20:08:28.257 I/flutter (23212):         "locale": "en-US",
+06-21 20:08:28.257 I/flutter (23212):         "message": "Cloud Speech-to-Text API has not been used in project 205785523997 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/speech.googleapis.com/overview?project=205785523997 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry."
+06-21 20:08:28.257 I/flutter (23212):       },
+06-21 20:08:28.257 I/flutter (23212):       {
+06-21 20:08:28.257 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.Help",
+06-21 20:08:28.257 I/flutter (23212):         "links": [
+06-21 20:08:28.257 I/flutter (23212):           {
+06-21 20:08:28.257 I/flutter (23212):             "description": "Google developers console API activation",
+06-21 20:08:28.257 I/flutter (23212):             "url": "https://console.developers.google.com/apis/api/speech.googleapis.com/overview?project=205785523997"
+06-21 20:08:28.257 I/flutter (23212):           }
+06-21 20:08:28.257 I/flutter (23212):         ]
+06-21 20:08:28.257 I/flutter (23212):       }
+06-21 20:08:28.258 I/flutter (23212):     ]
+06-21 20:08:28.258 I/flutter (23212):   }
+06-21 20:08:28.258 I/flutter (23212): }
+06-21 20:08:28.258 I/flutter (23212): 
+06-21 20:08:28.258 I/flutter (23212): [cloudmic] recognized ""
+06-21 20:10:33.801 I/flutter (23212): [cloudmic] segment 2000ms (64000 bytes)
+06-21 20:10:34.022 I/flutter (23212): [cloudmic] STT 403: {
+06-21 20:10:34.022 I/flutter (23212):   "error": {
+06-21 20:10:34.022 I/flutter (23212):     "code": 403,
+06-21 20:10:34.022 I/flutter (23212):     "message": "Requests to this API speech.googleapis.com method google.cloud.speech.v1.Speech.Recognize are blocked.",
+06-21 20:10:34.022 I/flutter (23212):     "status": "PERMISSION_DENIED",
+06-21 20:10:34.022 I/flutter (23212):     "details": [
+06-21 20:10:34.022 I/flutter (23212):       {
+06-21 20:10:34.022 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+06-21 20:10:34.022 I/flutter (23212):         "reason": "API_KEY_SERVICE_BLOCKED",
+06-21 20:10:34.022 I/flutter (23212):         "domain": "googleapis.com",
+06-21 20:10:34.022 I/flutter (23212):         "metadata": {
+06-21 20:10:34.022 I/flutter (23212):           "consumer": "projects/205785523997",
+06-21 20:10:34.023 I/flutter (23212):           "apiName": "speech.googleapis.com",
+06-21 20:10:34.023 I/flutter (23212):           "service": "speech.googleapis.com",
+06-21 20:10:34.023 I/flutter (23212):           "methodName": "google.cloud.speech.v1.Speech.Recognize"
+06-21 20:10:34.023 I/flutter (23212):         }
+06-21 20:10:34.023 I/flutter (23212):       },
+06-21 20:10:34.023 I/flutter (23212):       {
+06-21 20:10:34.023 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.LocalizedMessage",
+06-21 20:10:34.023 I/flutter (23212):         "locale": "en-US",
+06-21 20:10:34.023 I/flutter (23212):         "message": "Requests to this API speech.googleapis.com method google.cloud.speech.v1.Speech.Recognize are blocked."
+06-21 20:10:34.023 I/flutter (23212):       }
+06-21 20:10:34.023 I/flutter (23212):     ]
+06-21 20:10:34.023 I/flutter (23212):   }
+06-21 20:10:34.023 I/flutter (23212): }
+06-21 20:10:34.023 I/flutter (23212): 
+06-21 20:10:34.023 I/flutter (23212): [cloudmic] recognized ""
+06-21 20:11:16.921 I/flutter (23212): [cloudmic] segment 1040ms (33280 bytes)
+06-21 20:11:17.114 I/flutter (23212): [cloudmic] STT 403: {
+06-21 20:11:17.114 I/flutter (23212):   "error": {
+06-21 20:11:17.114 I/flutter (23212):     "code": 403,
+06-21 20:11:17.114 I/flutter (23212):     "message": "Cloud Speech-to-Text API has not been used in project 205785523997 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/speech.googleapis.com/overview?project=205785523997 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.",
+06-21 20:11:17.114 I/flutter (23212):     "status": "PERMISSION_DENIED",
+06-21 20:11:17.114 I/flutter (23212):     "details": [
+06-21 20:11:17.115 I/flutter (23212):       {
+06-21 20:11:17.115 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+06-21 20:11:17.115 I/flutter (23212):         "reason": "SERVICE_DISABLED",
+06-21 20:11:17.115 I/flutter (23212):         "domain": "googleapis.com",
+06-21 20:11:17.115 I/flutter (23212):         "metadata": {
+06-21 20:11:17.115 I/flutter (23212):           "consumer": "projects/205785523997",
+06-21 20:11:17.115 I/flutter (23212):           "containerInfo": "205785523997",
+06-21 20:11:17.115 I/flutter (23212):           "serviceTitle": "Cloud Speech-to-Text API",
+06-21 20:11:17.115 I/flutter (23212):           "service": "speech.googleapis.com",
+06-21 20:11:17.115 I/flutter (23212):           "activationUrl": "https://console.developers.google.com/apis/api/speech.googleapis.com/overview?project=205785523997"
+06-21 20:11:17.115 I/flutter (23212):         }
+06-21 20:11:17.115 I/flutter (23212):       },
+06-21 20:11:17.115 I/flutter (23212):       {
+06-21 20:11:17.115 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.LocalizedMessage",
+06-21 20:11:17.115 I/flutter (23212):         "locale": "en-US",
+06-21 20:11:17.115 I/flutter (23212):         "message": "Cloud Speech-to-Text API has not been used in project 205785523997 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/speech.googleapis.com/overview?project=205785523997 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry."
+06-21 20:11:17.115 I/flutter (23212):       },
+06-21 20:11:17.115 I/flutter (23212):       {
+06-21 20:11:17.115 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.Help",
+06-21 20:11:17.116 I/flutter (23212):         "links": [
+06-21 20:11:17.116 I/flutter (23212):           {
+06-21 20:11:17.116 I/flutter (23212):             "description": "Google developers console API activation",
+06-21 20:11:17.116 I/flutter (23212):             "url": "https://console.developers.google.com/apis/api/speech.googleapis.com/overview?project=205785523997"
+06-21 20:11:17.116 I/flutter (23212):           }
+06-21 20:11:17.116 I/flutter (23212):         ]
+06-21 20:11:17.116 I/flutter (23212):       }
+06-21 20:11:17.116 I/flutter (23212):     ]
+06-21 20:11:17.116 I/flutter (23212):   }
+06-21 20:11:17.116 I/flutter (23212): }
+06-21 20:11:17.116 I/flutter (23212): 
+06-21 20:11:17.116 I/flutter (23212): [cloudmic] recognized ""
+06-21 20:11:19.482 I/flutter (23212): [cloudmic] segment 2000ms (64000 bytes)
+06-21 20:11:19.693 I/flutter (23212): [cloudmic] STT 403: {
+06-21 20:11:19.693 I/flutter (23212):   "error": {
+06-21 20:11:19.693 I/flutter (23212):     "code": 403,
+06-21 20:11:19.693 I/flutter (23212):     "message": "Cloud Speech-to-Text API has not been used in project 205785523997 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/speech.googleapis.com/overview?project=205785523997 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.",
+06-21 20:11:19.693 I/flutter (23212):     "status": "PERMISSION_DENIED",
+06-21 20:11:19.693 I/flutter (23212):     "details": [
+06-21 20:11:19.693 I/flutter (23212):       {
+06-21 20:11:19.693 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+06-21 20:11:19.694 I/flutter (23212):         "reason": "SERVICE_DISABLED",
+06-21 20:11:19.694 I/flutter (23212):         "domain": "googleapis.com",
+06-21 20:11:19.694 I/flutter (23212):         "metadata": {
+06-21 20:11:19.694 I/flutter (23212):           "serviceTitle": "Cloud Speech-to-Text API",
+06-21 20:11:19.694 I/flutter (23212):           "activationUrl": "https://console.developers.google.com/apis/api/speech.googleapis.com/overview?project=205785523997",
+06-21 20:11:19.694 I/flutter (23212):           "containerInfo": "205785523997",
+06-21 20:11:19.694 I/flutter (23212):           "service": "speech.googleapis.com",
+06-21 20:11:19.694 I/flutter (23212):           "consumer": "projects/205785523997"
+06-21 20:11:19.694 I/flutter (23212):         }
+06-21 20:11:19.694 I/flutter (23212):       },
+06-21 20:11:19.694 I/flutter (23212):       {
+06-21 20:11:19.694 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.LocalizedMessage",
+06-21 20:11:19.694 I/flutter (23212):         "locale": "en-US",
+06-21 20:11:19.694 I/flutter (23212):         "message": "Cloud Speech-to-Text API has not been used in project 205785523997 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/speech.googleapis.com/overview?project=205785523997 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry."
+06-21 20:11:19.694 I/flutter (23212):       },
+06-21 20:11:19.694 I/flutter (23212):       {
+06-21 20:11:19.694 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.Help",
+06-21 20:11:19.694 I/flutter (23212):         "links": [
+06-21 20:11:19.694 I/flutter (23212):           {
+06-21 20:11:19.694 I/flutter (23212):             "description": "Google developers console API activation",
+06-21 20:11:19.694 I/flutter (23212):             "url": "https://console.developers.google.com/apis/api/speech.googleapis.com/overview?project=205785523997"
+06-21 20:11:19.694 I/flutter (23212):           }
+06-21 20:11:19.695 I/flutter (23212):         ]
+06-21 20:11:19.695 I/flutter (23212):       }
+06-21 20:11:19.695 I/flutter (23212):     ]
+06-21 20:11:19.695 I/flutter (23212):   }
+06-21 20:11:19.695 I/flutter (23212): }
+06-21 20:11:19.695 I/flutter (23212): 
+06-21 20:11:19.695 I/flutter (23212): [cloudmic] recognized ""
+06-21 20:11:21.161 I/flutter (23212): [cloudmic] segment 1040ms (33280 bytes)
+06-21 20:11:21.377 I/flutter (23212): [cloudmic] STT 403: {
+06-21 20:11:21.377 I/flutter (23212):   "error": {
+06-21 20:11:21.377 I/flutter (23212):     "code": 403,
+06-21 20:11:21.377 I/flutter (23212):     "message": "Requests to this API speech.googleapis.com method google.cloud.speech.v1.Speech.Recognize are blocked.",
+06-21 20:11:21.377 I/flutter (23212):     "status": "PERMISSION_DENIED",
+06-21 20:11:21.377 I/flutter (23212):     "details": [
+06-21 20:11:21.377 I/flutter (23212):       {
+06-21 20:11:21.377 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+06-21 20:11:21.377 I/flutter (23212):         "reason": "API_KEY_SERVICE_BLOCKED",
+06-21 20:11:21.377 I/flutter (23212):         "domain": "googleapis.com",
+06-21 20:11:21.377 I/flutter (23212):         "metadata": {
+06-21 20:11:21.377 I/flutter (23212):           "apiName": "speech.googleapis.com",
+06-21 20:11:21.377 I/flutter (23212):           "service": "speech.googleapis.com",
+06-21 20:11:21.377 I/flutter (23212):           "consumer": "projects/205785523997",
+06-21 20:11:21.377 I/flutter (23212):           "methodName": "google.cloud.speech.v1.Speech.Recognize"
+06-21 20:11:21.378 I/flutter (23212):         }
+06-21 20:11:21.378 I/flutter (23212):       },
+06-21 20:11:21.378 I/flutter (23212):       {
+06-21 20:11:21.378 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.LocalizedMessage",
+06-21 20:11:21.378 I/flutter (23212):         "locale": "en-US",
+06-21 20:11:21.378 I/flutter (23212):         "message": "Requests to this API speech.googleapis.com method google.cloud.speech.v1.Speech.Recognize are blocked."
+06-21 20:11:21.378 I/flutter (23212):       }
+06-21 20:11:21.378 I/flutter (23212):     ]
+06-21 20:11:21.378 I/flutter (23212):   }
+06-21 20:11:21.378 I/flutter (23212): }
+06-21 20:11:21.378 I/flutter (23212): 
+06-21 20:11:21.378 I/flutter (23212): [cloudmic] recognized ""
+06-21 20:11:22.521 I/flutter (23212): [cloudmic] segment 1440ms (46080 bytes)
+06-21 20:11:23.152 I/flutter (23212): [cloudmic] recognized ""
+06-21 20:11:24.840 I/flutter (23212): [cloudmic] segment 1920ms (61440 bytes)
+06-21 20:11:25.056 I/flutter (23212): [cloudmic] STT 403: {
+06-21 20:11:25.056 I/flutter (23212):   "error": {
+06-21 20:11:25.056 I/flutter (23212):     "code": 403,
+06-21 20:11:25.056 I/flutter (23212):     "message": "Cloud Speech-to-Text API has not been used in project 205785523997 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/speech.googleapis.com/overview?project=205785523997 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.",
+06-21 20:11:25.056 I/flutter (23212):     "status": "PERMISSION_DENIED",
+06-21 20:11:25.056 I/flutter (23212):     "details": [
+06-21 20:11:25.056 I/flutter (23212):       {
+06-21 20:11:25.056 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+06-21 20:11:25.056 I/flutter (23212):         "reason": "SERVICE_DISABLED",
+06-21 20:11:25.056 I/flutter (23212):         "domain": "googleapis.com",
+06-21 20:11:25.056 I/flutter (23212):         "metadata": {
+06-21 20:11:25.056 I/flutter (23212):           "containerInfo": "205785523997",
+06-21 20:11:25.056 I/flutter (23212):           "activationUrl": "https://console.developers.google.com/apis/api/speech.googleapis.com/overview?project=205785523997",
+06-21 20:11:25.056 I/flutter (23212):           "service": "speech.googleapis.com",
+06-21 20:11:25.056 I/flutter (23212):           "consumer": "projects/205785523997",
+06-21 20:11:25.056 I/flutter (23212):           "serviceTitle": "Cloud Speech-to-Text API"
+06-21 20:11:25.056 I/flutter (23212):         }
+06-21 20:11:25.056 I/flutter (23212):       },
+06-21 20:11:25.057 I/flutter (23212):       {
+06-21 20:11:25.057 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.LocalizedMessage",
+06-21 20:11:25.057 I/flutter (23212):         "locale": "en-US",
+06-21 20:11:25.057 I/flutter (23212):         "message": "Cloud Speech-to-Text API has not been used in project 205785523997 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/speech.googleapis.com/overview?project=205785523997 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry."
+06-21 20:11:25.057 I/flutter (23212):       },
+06-21 20:11:25.057 I/flutter (23212):       {
+06-21 20:11:25.057 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.Help",
+06-21 20:11:25.057 I/flutter (23212):         "links": [
+06-21 20:11:25.057 I/flutter (23212):           {
+06-21 20:11:25.057 I/flutter (23212):             "description": "Google developers console API activation",
+06-21 20:11:25.057 I/flutter (23212):             "url": "https://console.developers.google.com/apis/api/speech.googleapis.com/overview?project=205785523997"
+06-21 20:11:25.057 I/flutter (23212):           }
+06-21 20:11:25.057 I/flutter (23212):         ]
+06-21 20:11:25.057 I/flutter (23212):       }
+06-21 20:11:25.057 I/flutter (23212):     ]
+06-21 20:11:25.057 I/flutter (23212):   }
+06-21 20:11:25.057 I/flutter (23212): }
+06-21 20:11:25.057 I/flutter (23212): 
+06-21 20:11:25.057 I/flutter (23212): [cloudmic] recognized ""
+06-21 20:12:18.442 I/flutter (23212): [cloudmic] segment 1040ms (33280 bytes)
+06-21 20:12:18.869 I/flutter (23212): [cloudmic] STT 403: {
+06-21 20:12:18.869 I/flutter (23212):   "error": {
+06-21 20:12:18.869 I/flutter (23212):     "code": 403,
+06-21 20:12:18.869 I/flutter (23212):     "message": "Requests to this API speech.googleapis.com method google.cloud.speech.v1.Speech.Recognize are blocked.",
+06-21 20:12:18.869 I/flutter (23212):     "status": "PERMISSION_DENIED",
+06-21 20:12:18.869 I/flutter (23212):     "details": [
+06-21 20:12:18.869 I/flutter (23212):       {
+06-21 20:12:18.869 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+06-21 20:12:18.869 I/flutter (23212):         "reason": "API_KEY_SERVICE_BLOCKED",
+06-21 20:12:18.870 I/flutter (23212):         "domain": "googleapis.com",
+06-21 20:12:18.870 I/flutter (23212):         "metadata": {
+06-21 20:12:18.870 I/flutter (23212):           "consumer": "projects/205785523997",
+06-21 20:12:18.870 I/flutter (23212):           "apiName": "speech.googleapis.com",
+06-21 20:12:18.870 I/flutter (23212):           "methodName": "google.cloud.speech.v1.Speech.Recognize",
+06-21 20:12:18.870 I/flutter (23212):           "service": "speech.googleapis.com"
+06-21 20:12:18.870 I/flutter (23212):         }
+06-21 20:12:18.870 I/flutter (23212):       },
+06-21 20:12:18.870 I/flutter (23212):       {
+06-21 20:12:18.870 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.LocalizedMessage",
+06-21 20:12:18.870 I/flutter (23212):         "locale": "en-US",
+06-21 20:12:18.870 I/flutter (23212):         "message": "Requests to this API speech.googleapis.com method google.cloud.speech.v1.Speech.Recognize are blocked."
+06-21 20:12:18.870 I/flutter (23212):       }
+06-21 20:12:18.870 I/flutter (23212):     ]
+06-21 20:12:18.870 I/flutter (23212):   }
+06-21 20:12:18.870 I/flutter (23212): }
+06-21 20:12:18.870 I/flutter (23212): 
+06-21 20:12:18.870 I/flutter (23212): [cloudmic] recognized ""
+06-21 20:12:20.280 I/flutter (23212): [cloudmic] segment 1920ms (61440 bytes)
+06-21 20:12:20.490 I/flutter (23212): [cloudmic] STT 403: {
+06-21 20:12:20.490 I/flutter (23212):   "error": {
+06-21 20:12:20.490 I/flutter (23212):     "code": 403,
+06-21 20:12:20.490 I/flutter (23212):     "message": "Requests to this API speech.googleapis.com method google.cloud.speech.v1.Speech.Recognize are blocked.",
+06-21 20:12:20.490 I/flutter (23212):     "status": "PERMISSION_DENIED",
+06-21 20:12:20.490 I/flutter (23212):     "details": [
+06-21 20:12:20.490 I/flutter (23212):       {
+06-21 20:12:20.490 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+06-21 20:12:20.490 I/flutter (23212):         "reason": "API_KEY_SERVICE_BLOCKED",
+06-21 20:12:20.490 I/flutter (23212):         "domain": "googleapis.com",
+06-21 20:12:20.491 I/flutter (23212):         "metadata": {
+06-21 20:12:20.491 I/flutter (23212):           "apiName": "speech.googleapis.com",
+06-21 20:12:20.491 I/flutter (23212):           "service": "speech.googleapis.com",
+06-21 20:12:20.491 I/flutter (23212):           "consumer": "projects/205785523997",
+06-21 20:12:20.491 I/flutter (23212):           "methodName": "google.cloud.speech.v1.Speech.Recognize"
+06-21 20:12:20.491 I/flutter (23212):         }
+06-21 20:12:20.491 I/flutter (23212):       },
+06-21 20:12:20.491 I/flutter (23212):       {
+06-21 20:12:20.491 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.LocalizedMessage",
+06-21 20:12:20.491 I/flutter (23212):         "locale": "en-US",
+06-21 20:12:20.491 I/flutter (23212):         "message": "Requests to this API speech.googleapis.com method google.cloud.speech.v1.Speech.Recognize are blocked."
+06-21 20:12:20.491 I/flutter (23212):       }
+06-21 20:12:20.491 I/flutter (23212):     ]
+06-21 20:12:20.491 I/flutter (23212):   }
+06-21 20:12:20.491 I/flutter (23212): }
+06-21 20:12:20.491 I/flutter (23212): 
+06-21 20:12:20.491 I/flutter (23212): [cloudmic] recognized ""
+06-21 20:14:49.881 I/flutter (23212): [cloudmic] segment 2400ms (76800 bytes)
+06-21 20:14:50.089 I/flutter (23212): [cloudmic] STT 403: {
+06-21 20:14:50.089 I/flutter (23212):   "error": {
+06-21 20:14:50.089 I/flutter (23212):     "code": 403,
+06-21 20:14:50.089 I/flutter (23212):     "message": "Requests to this API speech.googleapis.com method google.cloud.speech.v1.Speech.Recognize are blocked.",
+06-21 20:14:50.089 I/flutter (23212):     "status": "PERMISSION_DENIED",
+06-21 20:14:50.089 I/flutter (23212):     "details": [
+06-21 20:14:50.089 I/flutter (23212):       {
+06-21 20:14:50.089 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+06-21 20:14:50.089 I/flutter (23212):         "reason": "API_KEY_SERVICE_BLOCKED",
+06-21 20:14:50.089 I/flutter (23212):         "domain": "googleapis.com",
+06-21 20:14:50.089 I/flutter (23212):         "metadata": {
+06-21 20:14:50.089 I/flutter (23212):           "apiName": "speech.googleapis.com",
+06-21 20:14:50.089 I/flutter (23212):           "methodName": "google.cloud.speech.v1.Speech.Recognize",
+06-21 20:14:50.089 I/flutter (23212):           "service": "speech.googleapis.com",
+06-21 20:14:50.090 I/flutter (23212):           "consumer": "projects/205785523997"
+06-21 20:14:50.090 I/flutter (23212):         }
+06-21 20:14:50.090 I/flutter (23212):       },
+06-21 20:14:50.090 I/flutter (23212):       {
+06-21 20:14:50.090 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.LocalizedMessage",
+06-21 20:14:50.090 I/flutter (23212):         "locale": "en-US",
+06-21 20:14:50.090 I/flutter (23212):         "message": "Requests to this API speech.googleapis.com method google.cloud.speech.v1.Speech.Recognize are blocked."
+06-21 20:14:50.090 I/flutter (23212):       }
+06-21 20:14:50.090 I/flutter (23212):     ]
+06-21 20:14:50.090 I/flutter (23212):   }
+06-21 20:14:50.090 I/flutter (23212): }
+06-21 20:14:50.090 I/flutter (23212): 
+06-21 20:14:50.090 I/flutter (23212): [cloudmic] recognized ""
+06-21 20:14:54.441 I/flutter (23212): [cloudmic] segment 1040ms (33280 bytes)
+06-21 20:14:54.738 I/flutter (23212): [cloudmic] STT 403: {
+06-21 20:14:54.738 I/flutter (23212):   "error": {
+06-21 20:14:54.738 I/flutter (23212):     "code": 403,
+06-21 20:14:54.738 I/flutter (23212):     "message": "Requests to this API speech.googleapis.com method google.cloud.speech.v1.Speech.Recognize are blocked.",
+06-21 20:14:54.738 I/flutter (23212):     "status": "PERMISSION_DENIED",
+06-21 20:14:54.738 I/flutter (23212):     "details": [
+06-21 20:14:54.738 I/flutter (23212):       {
+06-21 20:14:54.738 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+06-21 20:14:54.738 I/flutter (23212):         "reason": "API_KEY_SERVICE_BLOCKED",
+06-21 20:14:54.738 I/flutter (23212):         "domain": "googleapis.com",
+06-21 20:14:54.738 I/flutter (23212):         "metadata": {
+06-21 20:14:54.738 I/flutter (23212):           "consumer": "projects/205785523997",
+06-21 20:14:54.738 I/flutter (23212):           "service": "speech.googleapis.com",
+06-21 20:14:54.738 I/flutter (23212):           "methodName": "google.cloud.speech.v1.Speech.Recognize",
+06-21 20:14:54.739 I/flutter (23212):           "apiName": "speech.googleapis.com"
+06-21 20:14:54.739 I/flutter (23212):         }
+06-21 20:14:54.739 I/flutter (23212):       },
+06-21 20:14:54.739 I/flutter (23212):       {
+06-21 20:14:54.739 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.LocalizedMessage",
+06-21 20:14:54.739 I/flutter (23212):         "locale": "en-US",
+06-21 20:14:54.739 I/flutter (23212):         "message": "Requests to this API speech.googleapis.com method google.cloud.speech.v1.Speech.Recognize are blocked."
+06-21 20:14:54.739 I/flutter (23212):       }
+06-21 20:14:54.739 I/flutter (23212):     ]
+06-21 20:14:54.739 I/flutter (23212):   }
+06-21 20:14:54.739 I/flutter (23212): }
+06-21 20:14:54.739 I/flutter (23212): 
+06-21 20:14:54.739 I/flutter (23212): [cloudmic] recognized ""
+06-21 20:14:56.122 I/flutter (23212): [cloudmic] segment 1040ms (33280 bytes)
+06-21 20:14:56.299 I/flutter (23212): [cloudmic] STT 403: {
+06-21 20:14:56.299 I/flutter (23212):   "error": {
+06-21 20:14:56.299 I/flutter (23212):     "code": 403,
+06-21 20:14:56.299 I/flutter (23212):     "message": "Cloud Speech-to-Text API has not been used in project 205785523997 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/speech.googleapis.com/overview?project=205785523997 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.",
+06-21 20:14:56.299 I/flutter (23212):     "status": "PERMISSION_DENIED",
+06-21 20:14:56.299 I/flutter (23212):     "details": [
+06-21 20:14:56.299 I/flutter (23212):       {
+06-21 20:14:56.299 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+06-21 20:14:56.299 I/flutter (23212):         "reason": "SERVICE_DISABLED",
+06-21 20:14:56.299 I/flutter (23212):         "domain": "googleapis.com",
+06-21 20:14:56.299 I/flutter (23212):         "metadata": {
+06-21 20:14:56.299 I/flutter (23212):           "consumer": "projects/205785523997",
+06-21 20:14:56.299 I/flutter (23212):           "serviceTitle": "Cloud Speech-to-Text API",
+06-21 20:14:56.299 I/flutter (23212):           "service": "speech.googleapis.com",
+06-21 20:14:56.299 I/flutter (23212):           "activationUrl": "https://console.developers.google.com/apis/api/speech.googleapis.com/overview?project=205785523997",
+06-21 20:14:56.299 I/flutter (23212):           "containerInfo": "205785523997"
+06-21 20:14:56.299 I/flutter (23212):         }
+06-21 20:14:56.299 I/flutter (23212):       },
+06-21 20:14:56.299 I/flutter (23212):       {
+06-21 20:14:56.299 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.LocalizedMessage",
+06-21 20:14:56.299 I/flutter (23212):         "locale": "en-US",
+06-21 20:14:56.299 I/flutter (23212):         "message": "Cloud Speech-to-Text API has not been used in project 205785523997 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/speech.googleapis.com/overview?project=205785523997 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry."
+06-21 20:14:56.300 I/flutter (23212):       },
+06-21 20:14:56.300 I/flutter (23212):       {
+06-21 20:14:56.300 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.Help",
+06-21 20:14:56.300 I/flutter (23212):         "links": [
+06-21 20:14:56.300 I/flutter (23212):           {
+06-21 20:14:56.300 I/flutter (23212):             "description": "Google developers console API activation",
+06-21 20:14:56.300 I/flutter (23212):             "url": "https://console.developers.google.com/apis/api/speech.googleapis.com/overview?project=205785523997"
+06-21 20:14:56.300 I/flutter (23212):           }
+06-21 20:14:56.300 I/flutter (23212):         ]
+06-21 20:14:56.300 I/flutter (23212):       }
+06-21 20:14:56.300 I/flutter (23212):     ]
+06-21 20:14:56.300 I/flutter (23212):   }
+06-21 20:14:56.300 I/flutter (23212): }
+06-21 20:14:56.300 I/flutter (23212): 
+06-21 20:14:56.301 I/flutter (23212): [cloudmic] recognized ""
+06-21 20:15:01.082 I/flutter (23212): [cloudmic] segment 2160ms (69120 bytes)
+06-21 20:15:01.310 I/flutter (23212): [cloudmic] STT 403: {
+06-21 20:15:01.310 I/flutter (23212):   "error": {
+06-21 20:15:01.310 I/flutter (23212):     "code": 403,
+06-21 20:15:01.310 I/flutter (23212):     "message": "Requests to this API speech.googleapis.com method google.cloud.speech.v1.Speech.Recognize are blocked.",
+06-21 20:15:01.310 I/flutter (23212):     "status": "PERMISSION_DENIED",
+06-21 20:15:01.310 I/flutter (23212):     "details": [
+06-21 20:15:01.310 I/flutter (23212):       {
+06-21 20:15:01.310 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+06-21 20:15:01.310 I/flutter (23212):         "reason": "API_KEY_SERVICE_BLOCKED",
+06-21 20:15:01.310 I/flutter (23212):         "domain": "googleapis.com",
+06-21 20:15:01.310 I/flutter (23212):         "metadata": {
+06-21 20:15:01.310 I/flutter (23212):           "service": "speech.googleapis.com",
+06-21 20:15:01.310 I/flutter (23212):           "apiName": "speech.googleapis.com",
+06-21 20:15:01.311 I/flutter (23212):           "methodName": "google.cloud.speech.v1.Speech.Recognize",
+06-21 20:15:01.311 I/flutter (23212):           "consumer": "projects/205785523997"
+06-21 20:15:01.311 I/flutter (23212):         }
+06-21 20:15:01.311 I/flutter (23212):       },
+06-21 20:15:01.311 I/flutter (23212):       {
+06-21 20:15:01.311 I/flutter (23212):         "@type": "type.googleapis.com/google.rpc.LocalizedMessage",
+06-21 20:15:01.311 I/flutter (23212):         "locale": "en-US",
+06-21 20:15:01.311 I/flutter (23212):         "message": "Requests to this API speech.googleapis.com method google.cloud.speech.v1.Speech.Recognize are blocked."
+06-21 20:15:01.311 I/flutter (23212):       }
+06-21 20:15:01.311 I/flutter (23212):     ]
+06-21 20:15:01.311 I/flutter (23212):   }
+06-21 20:15:01.311 I/flutter (23212): }
+06-21 20:15:01.311 I/flutter (23212): 
+06-21 20:15:01.311 I/flutter (23212): [cloudmic] recognized ""
+06-21 20:15:25.765 I/flutter (24064): [IMPORTANT:flutter/shell/platform/android/android_context_vk_impeller.cc(62)] Using the Impeller rendering backend (Vulkan).
+06-21 20:15:25.773 I/flutter (24064): [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+06-21 20:15:25.862 I/flutter (24064): The Dart VM service is listening on http://127.0.0.1:40017/iB7y8ymulcQ=/
+06-21 20:15:27.550 I/flutter (24064): [TurnMachine] preparing engines for {en, th} …
+06-21 20:15:27.786 I/flutter (24064): [TurnMachine] prepare complete — ready.
+06-21 20:15:33.907 I/flutter (24064): [cloudmic] inputs=[SM-A426U:builtIn, JBL TUNE BUDS:bluetoothSco, SM-A426U:builtIn] forced=SM-A426U
+06-21 20:15:50.993 I/flutter (24064): [cloudmic] segment 13840ms (442880 bytes)
+06-21 20:15:51.595 I/flutter (24064): [cloudmic] STT 403: {
+06-21 20:15:51.595 I/flutter (24064):   "error": {
+06-21 20:15:51.595 I/flutter (24064):     "code": 403,
+06-21 20:15:51.595 I/flutter (24064):     "message": "Cloud Speech-to-Text API has not been used in project 205785523997 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/speech.googleapis.com/overview?project=205785523997 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.",
+06-21 20:15:51.595 I/flutter (24064):     "status": "PERMISSION_DENIED",
+06-21 20:15:51.595 I/flutter (24064):     "details": [
+06-21 20:15:51.595 I/flutter (24064):       {
+06-21 20:15:51.595 I/flutter (24064):         "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+06-21 20:15:51.595 I/flutter (24064):         "reason": "SERVICE_DISABLED",
+06-21 20:15:51.595 I/flutter (24064):         "domain": "googleapis.com",
+06-21 20:15:51.595 I/flutter (24064):         "metadata": {
+06-21 20:15:51.595 I/flutter (24064):           "serviceTitle": "Cloud Speech-to-Text API",
+06-21 20:15:51.595 I/flutter (24064):           "consumer": "projects/205785523997",
+06-21 20:15:51.595 I/flutter (24064):           "service": "speech.googleapis.com",
+06-21 20:15:51.595 I/flutter (24064):           "activationUrl": "https://console.developers.google.com/apis/api/speech.googleapis.com/overview?project=205785523997",
+06-21 20:15:51.595 I/flutter (24064):           "containerInfo": "205785523997"
+06-21 20:15:51.595 I/flutter (24064):         }
+06-21 20:15:51.595 I/flutter (24064):       },
+06-21 20:15:51.595 I/flutter (24064):       {
+06-21 20:15:51.596 I/flutter (24064):         "@type": "type.googleapis.com/google.rpc.LocalizedMessage",
+06-21 20:15:51.596 I/flutter (24064):         "locale": "en-US",
+06-21 20:15:51.596 I/flutter (24064):         "message": "Cloud Speech-to-Text API has not been used in project 205785523997 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/speech.googleapis.com/overview?project=205785523997 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry."
+06-21 20:15:51.596 I/flutter (24064):       },
+06-21 20:15:51.596 I/flutter (24064):       {
+06-21 20:15:51.596 I/flutter (24064):         "@type": "type.googleapis.com/google.rpc.Help",
+06-21 20:15:51.596 I/flutter (24064):         "links": [
+06-21 20:15:51.596 I/flutter (24064):           {
+06-21 20:15:51.596 I/flutter (24064):             "description": "Google developers console API activation",
+06-21 20:15:51.596 I/flutter (24064):             "url": "https://console.developers.google.com/apis/api/speech.googleapis.com/overview?project=205785523997"
+06-21 20:15:51.596 I/flutter (24064):           }
+06-21 20:15:51.596 I/flutter (24064):         ]
+06-21 20:15:51.596 I/flutter (24064):       }
+06-21 20:15:51.596 I/flutter (24064):     ]
+06-21 20:15:51.596 I/flutter (24064):   }
+06-21 20:15:51.596 I/flutter (24064): }
+06-21 20:15:51.596 I/flutter (24064): 
+06-21 20:15:51.596 I/flutter (24064): [cloudmic] recognized ""
+06-21 20:15:56.504 I/flutter (24064): [cloudmic] segment 5600ms (179200 bytes)
+06-21 20:15:56.725 I/flutter (24064): [cloudmic] STT 403: {
+06-21 20:15:56.725 I/flutter (24064):   "error": {
+06-21 20:15:56.725 I/flutter (24064):     "code": 403,
+06-21 20:15:56.725 I/flutter (24064):     "message": "Requests to this API speech.googleapis.com method google.cloud.speech.v1.Speech.Recognize are blocked.",
+06-21 20:15:56.725 I/flutter (24064):     "status": "PERMISSION_DENIED",
+06-21 20:15:56.725 I/flutter (24064):     "details": [
+06-21 20:15:56.725 I/flutter (24064):       {
+06-21 20:15:56.725 I/flutter (24064):         "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+06-21 20:15:56.725 I/flutter (24064):         "reason": "API_KEY_SERVICE_BLOCKED",
+06-21 20:15:56.725 I/flutter (24064):         "domain": "googleapis.com",
+06-21 20:15:56.726 I/flutter (24064):         "metadata": {
+06-21 20:15:56.726 I/flutter (24064):           "consumer": "projects/205785523997",
+06-21 20:15:56.726 I/flutter (24064):           "apiName": "speech.googleapis.com",
+06-21 20:15:56.726 I/flutter (24064):           "service": "speech.googleapis.com",
+06-21 20:15:56.726 I/flutter (24064):           "methodName": "google.cloud.speech.v1.Speech.Recognize"
+06-21 20:15:56.726 I/flutter (24064):         }
+06-21 20:15:56.726 I/flutter (24064):       },
+06-21 20:15:56.726 I/flutter (24064):       {
+06-21 20:15:56.726 I/flutter (24064):         "@type": "type.googleapis.com/google.rpc.LocalizedMessage",
+06-21 20:15:56.726 I/flutter (24064):         "locale": "en-US",
+06-21 20:15:56.726 I/flutter (24064):         "message": "Requests to this API speech.googleapis.com method google.cloud.speech.v1.Speech.Recognize are blocked."
+06-21 20:15:56.726 I/flutter (24064):       }
+06-21 20:15:56.726 I/flutter (24064):     ]
+06-21 20:15:56.726 I/flutter (24064):   }
+06-21 20:15:56.726 I/flutter (24064): }
+06-21 20:15:56.726 I/flutter (24064): 
+06-21 20:15:56.727 I/flutter (24064): [cloudmic] recognized ""
+06-21 20:15:58.586 I/flutter (24064): [cloudmic] segment 2160ms (69120 bytes)
+06-21 20:15:58.788 I/flutter (24064): [cloudmic] STT 403: {
+06-21 20:15:58.788 I/flutter (24064):   "error": {
+06-21 20:15:58.788 I/flutter (24064):     "code": 403,
+06-21 20:15:58.788 I/flutter (24064):     "message": "Requests to this API speech.googleapis.com method google.cloud.speech.v1.Speech.Recognize are blocked.",
+06-21 20:15:58.788 I/flutter (24064):     "status": "PERMISSION_DENIED",
+06-21 20:15:58.788 I/flutter (24064):     "details": [
+06-21 20:15:58.788 I/flutter (24064):       {
+06-21 20:15:58.788 I/flutter (24064):         "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+06-21 20:15:58.788 I/flutter (24064):         "reason": "API_KEY_SERVICE_BLOCKED",
+06-21 20:15:58.788 I/flutter (24064):         "domain": "googleapis.com",
+06-21 20:15:58.789 I/flutter (24064):         "metadata": {
+06-21 20:15:58.789 I/flutter (24064):           "service": "speech.googleapis.com",
+06-21 20:15:58.789 I/flutter (24064):           "methodName": "google.cloud.speech.v1.Speech.Recognize",
+06-21 20:15:58.789 I/flutter (24064):           "consumer": "projects/205785523997",
+06-21 20:15:58.789 I/flutter (24064):           "apiName": "speech.googleapis.com"
+06-21 20:15:58.789 I/flutter (24064):         }
+06-21 20:15:58.789 I/flutter (24064):       },
+06-21 20:15:58.789 I/flutter (24064):       {
+06-21 20:15:58.789 I/flutter (24064):         "@type": "type.googleapis.com/google.rpc.LocalizedMessage",
+06-21 20:15:58.789 I/flutter (24064):         "locale": "en-US",
+06-21 20:15:58.789 I/flutter (24064):         "message": "Requests to this API speech.googleapis.com method google.cloud.speech.v1.Speech.Recognize are blocked."
+06-21 20:15:58.789 I/flutter (24064):       }
+06-21 20:15:58.789 I/flutter (24064):     ]
+06-21 20:15:58.789 I/flutter (24064):   }
+06-21 20:15:58.789 I/flutter (24064): }
+06-21 20:15:58.789 I/flutter (24064): 
+06-21 20:15:58.790 I/flutter (24064): [cloudmic] recognized ""
+06-21 20:16:05.307 I/flutter (24064): [cloudmic] segment 5200ms (166400 bytes)
+06-21 20:16:05.544 I/flutter (24064): [cloudmic] STT 403: {
+06-21 20:16:05.544 I/flutter (24064):   "error": {
+06-21 20:16:05.544 I/flutter (24064):     "code": 403,
+06-21 20:16:05.544 I/flutter (24064):     "message": "Requests to this API speech.googleapis.com method google.cloud.speech.v1.Speech.Recognize are blocked.",
+06-21 20:16:05.544 I/flutter (24064):     "status": "PERMISSION_DENIED",
+06-21 20:16:05.544 I/flutter (24064):     "details": [
+06-21 20:16:05.544 I/flutter (24064):       {
+06-21 20:16:05.544 I/flutter (24064):         "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+06-21 20:16:05.544 I/flutter (24064):         "reason": "API_KEY_SERVICE_BLOCKED",
+06-21 20:16:05.544 I/flutter (24064):         "domain": "googleapis.com",
+06-21 20:16:05.544 I/flutter (24064):         "metadata": {
+06-21 20:16:05.544 I/flutter (24064):           "consumer": "projects/205785523997",
+06-21 20:16:05.544 I/flutter (24064):           "apiName": "speech.googleapis.com",
+06-21 20:16:05.544 I/flutter (24064):           "service": "speech.googleapis.com",
+06-21 20:16:05.544 I/flutter (24064):           "methodName": "google.cloud.speech.v1.Speech.Recognize"
+06-21 20:16:05.544 I/flutter (24064):         }
+06-21 20:16:05.544 I/flutter (24064):       },
+06-21 20:16:05.545 I/flutter (24064):       {
+06-21 20:16:05.545 I/flutter (24064):         "@type": "type.googleapis.com/google.rpc.LocalizedMessage",
+06-21 20:16:05.545 I/flutter (24064):         "locale": "en-US",
+06-21 20:16:05.545 I/flutter (24064):         "message": "Requests to this API speech.googleapis.com method google.cloud.speech.v1.Speech.Recognize are blocked."
+06-21 20:16:05.545 I/flutter (24064):       }
+06-21 20:16:05.545 I/flutter (24064):     ]
+06-21 20:16:05.545 I/flutter (24064):   }
+06-21 20:16:05.545 I/flutter (24064): }
+06-21 20:16:05.545 I/flutter (24064): 
+06-21 20:16:05.545 I/flutter (24064): [cloudmic] recognized ""
+06-21 20:30:02.109 I/flutter (26046): [IMPORTANT:flutter/shell/platform/android/android_context_vk_impeller.cc(62)] Using the Impeller rendering backend (Vulkan).
+06-21 20:30:02.132 I/flutter (26046): [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+06-21 20:30:02.241 I/flutter (26046): The Dart VM service is listening on http://127.0.0.1:34177/KdAnde_I0NU=/
+06-21 20:30:03.917 I/flutter (26046): [TurnMachine] preparing engines for {en, th} …
+06-21 20:30:04.127 I/flutter (26046): [TurnMachine] prepare complete — ready.
+06-21 20:30:15.222 I/flutter (26046): [ASR] stt status: listening
+06-21 20:30:27.808 I/flutter (26046): [ASR] stt status: notListening
+06-21 20:30:27.812 I/flutter (26046): [ASR] stt error: error_no_match
+06-21 20:30:49.983 I/flutter (26046): [cloudmic] inputs=[SM-A426U:builtIn, JBL TUNE BUDS:bluetoothSco, SM-A426U:builtIn] forced=SM-A426U
+06-21 20:31:05.915 I/flutter (26046): [cloudmic] segment 14000ms (448000 bytes)
+06-21 20:31:08.779 I/flutter (26046): [cloudmic] recognized "สวัสดีครับขอต้อนรับเข้าสู่ตอนที่ 2 ของอี…"

@@ -179,6 +179,7 @@ class _AmbientScreenState extends State<AmbientScreen> {
   }
 
   Future<void> _handle(String text) async {
+    final Stopwatch sw = Stopwatch()..start();
     final _Line line = _Line(text, '…');
     if (mounted) setState(() => _lines.add(line));
     _autoScroll();
@@ -197,7 +198,13 @@ class _AmbientScreenState extends State<AmbientScreen> {
       if (mounted) setState(() => line.translation = '(translation failed)');
       return;
     }
+    debugPrint('[ambient] MT ${sw.elapsedMilliseconds}ms');
     if (_readAloud && translation.isNotEmpty && _running) {
+      // Keep it LIVE: if the read-out is falling behind, drop the oldest backlog
+      // so we stay current with the source instead of lagging minutes behind.
+      while (_speakQueue.length >= 3) {
+        _speakQueue.removeAt(0);
+      }
       _speakQueue.add(translation);
       unawaited(_drainSpeak());
     }
@@ -215,10 +222,12 @@ class _AmbientScreenState extends State<AmbientScreen> {
   }
 
   Future<void> _speak(String text) async {
+    final Stopwatch sw = Stopwatch()..start();
     final Completer<void> done = Completer<void>();
     final StreamSubscription<SynthEvent> s =
         _synth.speak(text, widget.targetLang).listen(
       (SynthEvent e) {
+        if (e is SynthStarted) debugPrint('[ambient] TTS first-audio ${sw.elapsedMilliseconds}ms');
         if (e is SynthCompleted && !done.isCompleted) done.complete();
       },
       onError: (_) {

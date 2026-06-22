@@ -34,9 +34,12 @@ class CloudMicRecognizer {
   static const int _sampleRate = 16000;
   // VAD tuning (int16 PCM). Logged so it can be calibrated on real audio.
   static const double _speechRms = 550; // RMS above this = speech
-  static const int _hangMs = 700; // trailing silence that ends an utterance
-  static const int _minSpeechMs = 350; // ignore blips/clicks
-  static const int _maxSegMs = 14000; // force-cut very long utterances
+  static const int _hangMs = 450; // trailing silence that ends an utterance
+  static const int _minSpeechMs = 300; // ignore blips/clicks
+  // Force-cut for CONTINUOUS speech (no pauses) — keeps start latency low so it
+  // begins talking in your ear within a few seconds instead of waiting out a
+  // whole monologue. Tradeoff: an occasional mid-sentence cut.
+  static const int _maxSegMs = 3500;
   static const int _prerollMs = 300; // keep audio just before onset
 
   StreamController<String>? _out;
