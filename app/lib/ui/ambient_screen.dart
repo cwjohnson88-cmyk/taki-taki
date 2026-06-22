@@ -159,6 +159,23 @@ class _AmbientScreenState extends State<AmbientScreen> {
     );
   }
 
+  /// Position just past the last Thai clause-ending particle in t[.._end], or -1.
+  /// ครับ/ค่ะ/คะ reliably end spoken-Thai clauses, so they're good cut points.
+  static const List<String> _thaiClauseEnders = ['ครับ', 'ค่ะ', 'คะ'];
+  int _lastClauseEnd(String t, int end) {
+    int best = -1;
+    for (final String m in _thaiClauseEnders) {
+      final int from = end - m.length;
+      if (from < 0) continue;
+      final int idx = t.lastIndexOf(m, from);
+      if (idx >= 0) {
+        final int e = idx + m.length;
+        if (e > best) best = e;
+      }
+    }
+    return best;
+  }
+
   /// Number of leading characters [a] and [b] share.
   int _commonPrefix(String a, String b) {
     final int n = a.length < b.length ? a.length : b.length;
@@ -189,19 +206,24 @@ class _AmbientScreenState extends State<AmbientScreen> {
       // Speaker paused → commit the whole clause/sentence (accurate + clean).
       end = t.length;
     } else {
-      // Continuous speech → commit the settled prefix (text Google has stopped
-      // revising) in COHERENT chunks. Prefer a clean space break; for spaceless
-      // Thai, only commit once a phrase-length amount has settled (so it
-      // translates as a unit, not as mid-word fragments). Otherwise wait.
+      // Continuous speech → commit settled text at a NATURAL clause boundary so
+      // the translator gets a whole thought, not an arbitrary slice. Prefer a
+      // Thai clause-ending particle (ครับ/ค่ะ/คะ), then a space; only fall back
+      // to a raw cut on a very long stretch with no boundary at all.
       final int settled = _commonPrefix(t, _hist.first);
       if (settled <= _spokenLen) return;
-      final int sp = t.lastIndexOf(' ', settled);
-      if (sp > _spokenLen) {
-        end = sp; // clean word break
-      } else if (settled - _spokenLen >= 30) {
-        end = settled; // no spaces (Thai), but a whole phrase has settled
+      final int clause = _lastClauseEnd(t, settled);
+      if (clause > _spokenLen) {
+        end = clause;
       } else {
-        return; // too little settled and no clean break — wait
+        final int sp = t.lastIndexOf(' ', settled);
+        if (sp > _spokenLen) {
+          end = sp;
+        } else if (settled - _spokenLen >= 80) {
+          end = settled; // no boundary for a long stretch — commit to avoid stall
+        } else {
+          return;
+        }
       }
     }
     if (end <= _spokenLen) return;
