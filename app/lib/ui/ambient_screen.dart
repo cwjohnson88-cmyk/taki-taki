@@ -189,13 +189,14 @@ class _AmbientScreenState extends State<AmbientScreen> {
       // Speaker paused → commit the whole clause/sentence (accurate + clean).
       end = t.length;
     } else {
-      // Continuous speech → commit only the settled prefix, cut at a real space
-      // so we never slice a word. If nothing new is settled at a clean boundary,
-      // wait (a pause or Google's final will catch it).
+      // Continuous speech → commit the settled prefix (text Google has stopped
+      // revising). Prefer a space break, but commit at the settled edge even
+      // without one — Thai rarely uses spaces, and stalling on that caused long
+      // silent gaps. The settled edge is where Google's stable hypothesis ends.
       final int settled = _commonPrefix(t, _hist.first);
+      if (settled <= _spokenLen) return;
       final int sp = t.lastIndexOf(' ', settled);
-      if (sp <= _spokenLen) return;
-      end = sp;
+      end = sp > _spokenLen ? sp : settled;
     }
     if (end <= _spokenLen) return;
     final String newPart = t.substring(_spokenLen, end).trim();
