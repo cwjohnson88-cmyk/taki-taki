@@ -109,6 +109,9 @@ class StreamingMicRecognizer {
             sampleRateHertz: _sampleRate,
             languageCode: langCode,
             enableAutomaticPunctuation: true,
+            // Mask obscenities — important because misrecognized proper nouns can
+            // come out as a vulgar word and then get translated offensively.
+            profanityFilter: true,
             model: RecognitionModel.basic,
           ),
           interimResults: true,

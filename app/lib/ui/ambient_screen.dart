@@ -317,7 +317,7 @@ class _AmbientScreenState extends State<AmbientScreen> {
       if (mounted) setState(() => line.translation = '(translation failed)');
       return;
     }
-    debugPrint('[ambient] MT ${sw.elapsedMilliseconds}ms');
+    debugPrint('[ambient] tr ${sw.elapsedMilliseconds}ms "$text" -> "$translation"');
     if (_readAloud && translation.isNotEmpty && _running) {
       // Keep it LIVE: if the read-out is falling behind, drop the oldest backlog
       // so we stay current with the source instead of lagging minutes behind.
