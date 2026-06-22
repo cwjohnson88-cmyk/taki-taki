@@ -55,7 +55,10 @@ class PairedScreen extends StatefulWidget {
 
 class _PairedScreenState extends State<PairedScreen> {
   final PeerLink _link = NearbyPeerLink();
-  final SpeechRecognizer _recognizer = PlatformSpeechRecognizer();
+  // pauseFor ~1.5s so a turn ends promptly on a natural pause (hands-free auto
+  // turn-taking; tap mode still works — tap Stop or just pause).
+  final SpeechRecognizer _recognizer =
+      PlatformSpeechRecognizer(pauseFor: const Duration(milliseconds: 1500));
   late final Synthesizer _synth = HybridSynthesizer(
     GoogleCloudTts(() => widget.prefs.googleApiKey),
     OfflineSynthesizer(),
@@ -287,6 +290,16 @@ class _PairedScreenState extends State<PairedScreen> {
     _asrSub?.cancel();
     _lastPartial = '';
     if (mounted) setState(() => _listening = true);
+    // Re-arm exactly once when this session ends — whether via a final result,
+    // an error, or the (unreliable) done callback. Don't depend on onDone alone.
+    bool ended = false;
+    void endSession() {
+      if (ended) return;
+      ended = true;
+      _rearmSoon();
+    }
+
+    debugPrint('[paired] hands-free: listening (${widget.myLang})');
     _asrSub = _recognizer.start(widget.myLang).listen(
       (AsrEvent e) {
         switch (e) {
@@ -296,18 +309,23 @@ class _PairedScreenState extends State<PairedScreen> {
           case AsrFinal(:final text):
             final String t = text.trim();
             if (mounted) setState(() => _partial = '');
+            debugPrint('[paired] hands-free final: "$t"');
             if (t.isNotEmpty) unawaited(_translateAndSend(t));
+            endSession();
         }
       },
-      onError: (_) => _rearmSoon(),
-      onDone: _rearmSoon,
+      onError: (Object e) {
+        debugPrint('[paired] hands-free asr error: $e');
+        endSession();
+      },
+      onDone: endSession,
     );
   }
 
   void _rearmSoon() {
     if (mounted) setState(() => _listening = false);
     if (!_handsFree || !_loopRunning) return;
-    Timer(const Duration(milliseconds: 350), () {
+    Timer(const Duration(milliseconds: 300), () {
       if (_handsFree && _loopRunning && !_playing) _armListen();
     });
   }
