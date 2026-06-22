@@ -119,9 +119,7 @@ class _PairedScreenState extends State<PairedScreen> {
   String _hfInterim = '';
   DateTime _hfChangedAt = DateTime.fromMillisecondsSinceEpoch(0);
   Timer? _hfTicker;
-  String _lastCommit = ''; // dedupe backstop
-  DateTime _lastCommitAt = DateTime.fromMillisecondsSinceEpoch(0);
-  bool _suppressFinal = false; // pause-commit fired → ignore this utterance's final
+  int _hfSpokenLen = 0; // chars of the current (growing) utterance already sent
   final List<_Msg> _msgs = [];
   final ScrollController _scroll = ScrollController();
 
@@ -268,6 +266,7 @@ class _PairedScreenState extends State<PairedScreen> {
     if (_handsFree) {
       _playing = true;
       _hfInterim = '';
+      _hfSpokenLen = 0;
       _hfSub?.cancel();
       _streamMic.stop();
       if (mounted) {
@@ -327,6 +326,7 @@ class _PairedScreenState extends State<PairedScreen> {
 
   void _startHandsFree() {
     _hfInterim = '';
+    _hfSpokenLen = 0;
     _hfTicker?.cancel();
     _hfTicker = Timer.periodic(const Duration(milliseconds: 400), (_) => _hfTick());
     debugPrint('[paired] hands-free: streaming (${widget.myLang})');
@@ -334,35 +334,28 @@ class _PairedScreenState extends State<PairedScreen> {
       (SttPhrase p) {
         if (_playing) return; // deaf while our speaker is talking
         if (p.isFinal) {
-          final String t = p.text.trim();
-          _hfInterim = '';
-          if (mounted) setState(() => _partial = '');
-          // The pause-commit already sent this utterance — Google's (much later)
-          // final for it would otherwise make the peer speak it twice.
-          if (_suppressFinal) {
-            _suppressFinal = false;
-            return;
-          }
-          if (t.isEmpty) return;
-          // Drop low-confidence finals — usually the OTHER phone's user picked
-          // up faintly and mangled into our language (cross-talk round-trip).
-          if (p.confidence > 0 && p.confidence < 0.6) {
+          // Google may merge several of your word-pauses into one ever-growing
+          // utterance and only finalize much later. Send just the unsent tail.
+          final bool lowConf = p.confidence > 0 && p.confidence < 0.6;
+          if (lowConf) {
             debugPrint('[paired] hands-free DROP low-conf '
-                '${p.confidence.toStringAsFixed(2)}: "$t"');
-            return;
+                '${p.confidence.toStringAsFixed(2)}');
+          } else {
+            _hfSend(p.text);
           }
-          debugPrint('[paired] hands-free final: "$t"');
-          _commitUtterance(t);
+          _hfInterim = '';
+          _hfSpokenLen = 0;
+          if (mounted) setState(() => _partial = '');
         } else {
-          final String it = p.text.trim();
-          // A fresh utterance is starting → a new final is expected, don't suppress.
-          if (_hfInterim.isEmpty && it.isNotEmpty) _suppressFinal = false;
-          _hfInterim = p.text;
+          final String t = p.text;
+          // Interim shrank → a new utterance began; reset our sent marker.
+          if (t.length < _hfSpokenLen) _hfSpokenLen = 0;
+          _hfInterim = t;
           _hfChangedAt = DateTime.now();
           if (mounted) {
             setState(() {
               _listening = true;
-              _partial = p.text;
+              _partial = t;
             });
           }
         }
@@ -372,38 +365,25 @@ class _PairedScreenState extends State<PairedScreen> {
     if (mounted) setState(() => _listening = true);
   }
 
-  /// Commit a complete utterance when the speaker pauses (interim settled ~1.2s),
-  /// in case Google's own final is slow to land.
+  /// On a pause (interim stable ~1.2s), send the new tail — without clearing the
+  /// interim, since Google keeps growing the same utterance across your pauses.
   void _hfTick() {
     if (!_handsFree || _playing) return;
-    final String t = _hfInterim.trim();
-    if (t.isEmpty) return;
+    if (_hfInterim.length <= _hfSpokenLen) return; // nothing new settled
     if (DateTime.now().difference(_hfChangedAt).inMilliseconds >= 1200) {
-      _hfInterim = '';
-      if (mounted) setState(() => _partial = '');
-      _suppressFinal = true; // ignore Google's late final for this same utterance
-      debugPrint('[paired] hands-free settled: "$t"');
-      _commitUtterance(t);
+      _hfSend(_hfInterim);
     }
   }
 
-  /// Send an utterance once — dedupe the case where both Google's final and the
-  /// pause-settle timer fire for the same thing (was making the peer speak twice).
-  void _commitUtterance(String text) {
-    final String t = text.trim();
-    if (t.isEmpty) return;
-    final DateTime now = DateTime.now();
-    if (now.difference(_lastCommitAt).inMilliseconds < 3500) {
-      final String a = t.toLowerCase();
-      final String b = _lastCommit.toLowerCase();
-      if (b.isNotEmpty && (a == b || a.startsWith(b) || b.startsWith(a))) {
-        debugPrint('[paired] dedupe duplicate: "$t"');
-        return;
-      }
-    }
-    _lastCommit = t;
-    _lastCommitAt = now;
-    unawaited(_translateAndSend(t));
+  /// Send only the part of [full] we haven't already sent (tracks _hfSpokenLen),
+  /// so a growing/merged utterance never re-sends the whole thing (no repeats).
+  void _hfSend(String full) {
+    if (_hfSpokenLen > full.length) _hfSpokenLen = full.length;
+    final String newPart = full.substring(_hfSpokenLen).trim();
+    _hfSpokenLen = full.length;
+    if (newPart.isEmpty) return;
+    debugPrint('[paired] hands-free send: "$newPart"');
+    unawaited(_translateAndSend(newPart));
   }
 
   void _stopHandsFree() {
