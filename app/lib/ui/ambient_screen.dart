@@ -1,15 +1,16 @@
 /// Ambient / "Overhear" mode: listen continuously to speech around you (TV,
-/// radio, an announcement) and stream translated subtitles in near-real-time.
+/// radio, an announcement) and translate it live — as scrolling subtitles and,
+/// optionally, spoken into your earbuds.
 ///
-/// One-directional and continuous: the platform recognizer auto-ends on each
-/// pause, so we re-arm it in a loop. Each recognized chunk is translated (cloud
-/// for speed/quality, ML Kit offline) and appended to a scrolling transcript.
-/// Display-first — no TTS read-out (it would overlap the source audio and feed
-/// back into the mic).
+/// Runs a simple, robust cycle: listen for one utterance → translate → (if
+/// read-aloud) speak it → listen again. The mic is only on during the listen
+/// phase, so the spoken read-out can't feed back into it. Every await is bounded
+/// so a stuck engine can't freeze the loop.
 library;
 
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../app_prefs.dart';
@@ -41,8 +42,8 @@ class AmbientScreen extends StatefulWidget {
   });
 
   final AppPrefs prefs;
-  final String sourceLang; // the language you're hearing
-  final String targetLang; // your language
+  final String sourceLang;
+  final String targetLang;
 
   @override
   State<AmbientScreen> createState() => _AmbientScreenState();
@@ -64,9 +65,7 @@ class _AmbientScreenState extends State<AmbientScreen> {
 
   late String _source = widget.sourceLang;
   bool _running = false;
-  bool _readAloud = true; // speak the translation into the earbuds
-  bool _speaking = false; // ignore the mic while our own voice plays
-  final List<String> _speakQueue = [];
+  bool _readAloud = true;
   String _partial = '';
   final List<_Line> _lines = [];
   StreamSubscription<AsrEvent>? _sub;
@@ -83,99 +82,108 @@ class _AmbientScreenState extends State<AmbientScreen> {
 
   void _toggle() {
     if (_running) {
-      _running = false;
+      setState(() => _running = false);
       _sub?.cancel();
       _recognizer.cancel();
       _synth.stop();
-      _speakQueue.clear();
-      _speaking = false;
       setState(() => _partial = '');
     } else {
       setState(() => _running = true);
-      _listenLoop();
+      _cycle();
     }
   }
 
-  void _listenLoop() {
-    if (!_running) return;
-    _sub = _recognizer.start(_source).listen(
-      (AsrEvent e) {
-        switch (e) {
-          case AsrPartial(:final text):
-            setState(() => _partial = text);
-          case AsrFinal(:final text):
-            _onChunk(text);
-        }
-      },
-      onError: (_) => _rearm(),
-      onDone: _rearm,
-    );
+  /// listen → translate → (speak) → listen, until stopped.
+  Future<void> _cycle() async {
+    while (_running) {
+      final String heard = await _listenOnce();
+      if (!_running) break;
+      final String t = heard.trim();
+      if (t.isNotEmpty) {
+        await _handle(t);
+      }
+      // brief breath so the recognizer resets cleanly between utterances
+      await Future<void>.delayed(const Duration(milliseconds: 150));
+    }
   }
 
-  void _rearm() {
-    // The recognizer stops on each pause; restart it after a short beat so
-    // listening feels continuous.
-    if (!_running) return;
-    Future<void>.delayed(const Duration(milliseconds: 250), () {
-      if (_running) _listenLoop();
-    });
-  }
-
-  Future<void> _onChunk(String text) async {
-    final String t = text.trim();
-    if (t.isEmpty) return;
-    // While the earpiece is talking, ignore the mic — otherwise our own English
-    // read-out leaks back in and gets re-translated into nonsense.
-    if (_readAloud && _speaking) return;
-    final _Line line = _Line(t, '…');
-    setState(() {
-      _lines.add(line);
-      _partial = '';
-    });
-    _autoScroll();
+  /// One utterance; resolves with the final transcript (or '' on pause/error).
+  Future<String> _listenOnce() async {
+    final Completer<String> c = Completer<String>();
+    String result = '';
+    if (mounted) setState(() => _partial = '');
     try {
-      String translation = '';
+      _sub = _recognizer.start(_source).listen(
+        (AsrEvent e) {
+          switch (e) {
+            case AsrPartial(:final text):
+              if (mounted) setState(() => _partial = text);
+            case AsrFinal(:final text):
+              result = text;
+          }
+        },
+        onError: (Object e) {
+          debugPrint('[ambient] recognizer error: $e');
+          if (!c.isCompleted) c.complete(result);
+        },
+        onDone: () {
+          if (!c.isCompleted) c.complete(result);
+        },
+      );
+    } catch (e) {
+      debugPrint('[ambient] start failed: $e');
+      if (!c.isCompleted) c.complete('');
+    }
+    final String out = await c.future
+        .timeout(const Duration(seconds: 30), onTimeout: () => result);
+    await _sub?.cancel();
+    _sub = null;
+    debugPrint('[ambient] heard ${out.length} chars');
+    return out;
+  }
+
+  Future<void> _handle(String text) async {
+    final _Line line = _Line(text, '…');
+    if (mounted) setState(() => _lines.add(line));
+    _autoScroll();
+    String translation = '';
+    try {
       await for (final MtEvent e
-          in _translator.translate(t, _source, widget.targetLang)) {
+          in _translator.translate(text, _source, widget.targetLang)) {
         if (e is MtFinal) {
           translation = e.text;
-          if (!mounted) return;
-          setState(() => line.translation = e.text);
+          if (mounted) setState(() => line.translation = e.text);
           _autoScroll();
         }
       }
-      if (_readAloud && translation.isNotEmpty) {
-        _speakQueue.add(translation);
-        _drainSpeak();
-      }
-    } catch (_) {
+    } catch (e) {
+      debugPrint('[ambient] translate failed: $e');
       if (mounted) setState(() => line.translation = '(translation failed)');
+      return;
+    }
+    if (_readAloud && translation.isNotEmpty && _running) {
+      await _speak(translation);
     }
   }
 
-  /// Speak queued translations one at a time so they don't overlap.
-  Future<void> _drainSpeak() async {
-    if (_speaking || _speakQueue.isEmpty) return;
-    _speaking = true;
-    while (_speakQueue.isNotEmpty && _running) {
-      final String text = _speakQueue.removeAt(0);
-      final Completer<void> done = Completer<void>();
-      final StreamSubscription<SynthEvent> s =
-          _synth.speak(text, widget.targetLang).listen(
-        (SynthEvent e) {
-          if (e is SynthCompleted && !done.isCompleted) done.complete();
-        },
-        onError: (_) {
-          if (!done.isCompleted) done.complete();
-        },
-        onDone: () {
-          if (!done.isCompleted) done.complete();
-        },
-      );
-      await done.future;
-      await s.cancel();
-    }
-    _speaking = false;
+  Future<void> _speak(String text) async {
+    final Completer<void> done = Completer<void>();
+    final StreamSubscription<SynthEvent> s =
+        _synth.speak(text, widget.targetLang).listen(
+      (SynthEvent e) {
+        if (e is SynthCompleted && !done.isCompleted) done.complete();
+      },
+      onError: (_) {
+        if (!done.isCompleted) done.complete();
+      },
+      onDone: () {
+        if (!done.isCompleted) done.complete();
+      },
+    );
+    // Hard cap so a stuck player can never freeze the loop.
+    await done.future
+        .timeout(const Duration(seconds: 25), onTimeout: () {});
+    await s.cancel();
   }
 
   void _autoScroll() {
@@ -206,15 +214,7 @@ class _AmbientScreenState extends State<AmbientScreen> {
       ),
     );
     if (picked != null && picked != _source) {
-      final bool wasRunning = _running;
-      _running = false;
-      _sub?.cancel();
-      await _recognizer.cancel();
       setState(() => _source = picked);
-      if (wasRunning) {
-        setState(() => _running = true);
-        _listenLoop();
-      }
     }
   }
 
@@ -229,11 +229,7 @@ class _AmbientScreenState extends State<AmbientScreen> {
             icon: Icon(_readAloud ? Icons.headset_mic : Icons.subtitles),
             onPressed: () {
               setState(() => _readAloud = !_readAloud);
-              if (!_readAloud) {
-                _synth.stop();
-                _speakQueue.clear();
-                _speaking = false;
-              }
+              if (!_readAloud) _synth.stop();
             },
           ),
         ],
@@ -262,7 +258,8 @@ class _AmbientScreenState extends State<AmbientScreen> {
                       _running
                           ? 'Listening…'
                           : 'Tap Start, then point the phone at the source.',
-                      style: TextStyle(color: Theme.of(context).colorScheme.outline),
+                      style:
+                          TextStyle(color: Theme.of(context).colorScheme.outline),
                     ),
                   )
                 : ListView.builder(
@@ -283,7 +280,8 @@ class _AmbientScreenState extends State<AmbientScreen> {
                             Text(l.source,
                                 style: TextStyle(
                                     fontSize: 13,
-                                    color: Theme.of(context).colorScheme.outline)),
+                                    color:
+                                        Theme.of(context).colorScheme.outline)),
                           ],
                         ),
                       );
