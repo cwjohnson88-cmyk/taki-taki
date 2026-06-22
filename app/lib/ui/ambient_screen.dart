@@ -61,6 +61,15 @@ class _AmbientScreenState extends State<AmbientScreen> {
       StreamingMicRecognizer(() => widget.prefs.googleApiKey);
   StreamSubscription<SttPhrase>? _streamSub;
   bool get _useCloud => widget.prefs.googleApiKey.isNotEmpty;
+  // Incremental read-out from streaming interims: Google holds the running
+  // transcript as "interim" and only finalizes lazily, so we commit the unspoken
+  // tail ourselves when the speaker pauses (~0.9s stable) or every ~3.5s on a
+  // run-on. Keeps streaming accuracy + responsive output.
+  String _spoken = ''; // source text already read aloud for the current utterance
+  String _lastInterim = '';
+  DateTime _interimAt = DateTime.fromMillisecondsSinceEpoch(0);
+  DateTime _commitAt = DateTime.fromMillisecondsSinceEpoch(0);
+  Timer? _ticker;
   late final Translator _translator = HybridTranslator(
     GoogleCloudTranslator(() => widget.prefs.googleApiKey),
     OfflineTranslator(),
@@ -93,6 +102,7 @@ class _AmbientScreenState extends State<AmbientScreen> {
     _recognizer.cancel();
     _streamSub?.cancel();
     _streamMic.dispose();
+    _ticker?.cancel();
     _synth.stop();
     _scroll.dispose();
     super.dispose();
@@ -105,6 +115,7 @@ class _AmbientScreenState extends State<AmbientScreen> {
       _recognizer.cancel();
       _streamSub?.cancel();
       _streamMic.stop();
+      _ticker?.cancel();
       _synth.stop();
       _speakQueue.clear();
       _speaking = false;
@@ -120,21 +131,65 @@ class _AmbientScreenState extends State<AmbientScreen> {
   }
 
   /// Cloud path: phone built-in mic → Google streaming STT → translate + speak.
-  /// Interim hypotheses show live; finals trigger the read-out. Continuous and
-  /// separate from the earbud output, so it hears the source while talking to you.
+  /// Interim hypotheses show live; we commit the unspoken tail on a pause / run-on
+  /// timer (see [_tick]) plus Google's own finals. Continuous and separate from
+  /// the earbud output, so it hears the source while talking to you.
   void _startStream() {
+    _spoken = '';
+    _lastInterim = '';
+    final DateTime now = DateTime.now();
+    _interimAt = now;
+    _commitAt = now;
+    _ticker?.cancel();
+    _ticker = Timer.periodic(const Duration(milliseconds: 500), (_) => _tick());
     _streamSub = _streamMic.start(_source).listen(
       (SttPhrase p) {
+        if (!_running) return;
         if (p.isFinal) {
-          if (mounted) setState(() => _partial = '');
-          final String t = p.text.trim();
-          if (t.isNotEmpty && _running) unawaited(_handle(t));
+          _commit(p.text, isFinal: true);
         } else {
           if (mounted) setState(() => _partial = p.text);
+          if (p.text != _lastInterim) {
+            _lastInterim = p.text;
+            _interimAt = DateTime.now();
+          }
         }
       },
       onError: (Object e) => debugPrint('[ambient] stream error: $e'),
     );
+  }
+
+  /// The part of the latest interim we haven't read out yet.
+  String _tail(String full) {
+    final String f = full.trim();
+    if (f.isEmpty) return '';
+    return f.startsWith(_spoken) ? f.substring(_spoken.length).trim() : f;
+  }
+
+  /// Commit the unspoken tail when the speaker pauses (stable) or a run-on has
+  /// gone long enough — so we don't wait for Google's lazy final.
+  void _tick() {
+    if (!_running) return;
+    if (_tail(_lastInterim).isEmpty) return;
+    final DateTime now = DateTime.now();
+    final int stableMs = now.difference(_interimAt).inMilliseconds;
+    final int sinceCommitMs = now.difference(_commitAt).inMilliseconds;
+    if (stableMs >= 900 || sinceCommitMs >= 3500) {
+      _commit(_lastInterim, isFinal: false);
+    }
+  }
+
+  void _commit(String fullText, {required bool isFinal}) {
+    final String newPart = _tail(fullText);
+    if (isFinal) {
+      _spoken = '';
+      _lastInterim = '';
+      if (mounted) setState(() => _partial = '');
+    } else {
+      _spoken = fullText.trim();
+    }
+    _commitAt = DateTime.now();
+    if (newPart.isNotEmpty && _running) unawaited(_handle(newPart));
   }
 
   /// Continuous: keep listening utterance after utterance; translate + speak
