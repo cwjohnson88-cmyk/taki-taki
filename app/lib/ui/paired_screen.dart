@@ -278,7 +278,7 @@ class _PairedScreenState extends State<PairedScreen> {
     // Watchdog: never let the button stay stuck if neither a final nor a stop
     // tap ever lands (e.g. recognizer hangs).
     _talkWatchdog?.cancel();
-    _talkWatchdog = Timer(const Duration(seconds: 20), () {
+    _talkWatchdog = Timer(const Duration(seconds: 12), () {
       if (_listening && !_turnDone) {
         _recognizer.finish();
         _finishTurn(_lastPartial);

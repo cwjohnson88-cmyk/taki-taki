@@ -27,3 +27,13 @@
 06-22 11:39:04.401 I/flutter (28437): [peer] perms: {location: true, bluetoothScan: true, bluetoothAdvertise: true, bluetoothConnect: true, nearbyWifiDevices: true}
 06-22 11:39:05.690 I/flutter (28437): [peer] startAdvertising("English") -> true
 06-22 11:39:13.721 I/flutter (28437): [peer] connection result 8SQY: Status.CONNECTED
+06-22 11:51:39.982 I/flutter (28437): [peer] role=HOST name="English"
+06-22 11:51:39.993 I/flutter (28437): [peer] perms: {location: true, bluetoothScan: true, bluetoothAdvertise: true, bluetoothConnect: true, nearbyWifiDevices: true}
+06-22 11:51:41.123 I/flutter (28437): [peer] startAdvertising("English") -> true
+06-22 11:51:45.974 I/flutter (28437): [peer] connection result 443V: Status.CONNECTED
+06-22 11:53:42.536 I/flutter (28437): [ASR] stt status: listening
+06-22 11:53:48.805 I/flutter (28437): [ASR] stt status: notListening
+06-22 11:53:48.806 I/flutter (28437): [ASR] stt status: done
+06-22 11:55:11.040 I/flutter (28437): [ASR] stt status: listening
+06-22 11:55:17.666 I/flutter (28437): [ASR] stt status: notListening
+06-22 11:55:17.667 I/flutter (28437): [ASR] stt status: done

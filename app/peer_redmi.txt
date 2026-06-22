@@ -1,0 +1,38 @@
+﻿--------- beginning of main
+06-22 11:26:37.675 I/flutter (16086): [IMPORTANT:flutter/shell/platform/android/android_context_vk_impeller.cc(62)] Using the Impeller rendering backend (Vulkan).
+06-22 11:26:37.942 I/flutter (16086): The Dart VM service is listening on http://127.0.0.1:35625/tPWoWYhby1g=/
+06-22 11:26:41.435 I/flutter (16086): [TurnMachine] preparing engines for {en, th} …
+06-22 11:26:41.754 I/flutter (16086): [TurnMachine] prepare complete — ready.
+06-22 11:26:57.760 I/flutter (16086): [peer] role=JOIN name="English"
+06-22 11:26:57.792 I/flutter (16086): [peer] perms: {location: false, bluetoothScan: true, bluetoothAdvertise: true, bluetoothConnect: true, nearbyWifiDevices: true}
+06-22 11:26:57.924 I/flutter (16086): [peer] discover EXCEPTION: PlatformException(Failure, 8032: MISSING_PERMISSION_ACCESS_WIFI_STATE, null, null)
+06-22 11:30:12.727 I/flutter (17231): [IMPORTANT:flutter/shell/platform/android/android_context_vk_impeller.cc(62)] Using the Impeller rendering backend (Vulkan).
+06-22 11:30:13.260 I/flutter (17231): The Dart VM service is listening on http://127.0.0.1:44165/kfl2VDYAfEw=/
+06-22 11:30:16.441 I/flutter (17231): [TurnMachine] preparing engines for {en, th} …
+06-22 11:30:16.761 I/flutter (17231): [TurnMachine] prepare complete — ready.
+06-22 11:30:56.205 I/flutter (17231): [peer] role=JOIN name="English"
+06-22 11:30:56.238 I/flutter (17231): [peer] perms: {location: false, bluetoothScan: true, bluetoothAdvertise: true, bluetoothConnect: true, nearbyWifiDevices: true}
+06-22 11:30:56.405 I/flutter (17231): [peer] discover EXCEPTION: PlatformException(Failure, 8034: MISSING_PERMISSION_ACCESS_COARSE_LOCATION, null, null)
+06-22 11:36:07.898 I/flutter (19294): [IMPORTANT:flutter/shell/platform/android/android_context_vk_impeller.cc(62)] Using the Impeller rendering backend (Vulkan).
+06-22 11:36:08.123 I/flutter (19294): The Dart VM service is listening on http://127.0.0.1:38811/8__AACg78Tg=/
+06-22 11:36:12.214 I/flutter (19294): [TurnMachine] preparing engines for {en, th} …
+06-22 11:36:12.555 I/flutter (19294): [TurnMachine] prepare complete — ready.
+06-22 11:36:25.903 I/flutter (19294): [peer] role=HOST name="English"
+06-22 11:36:28.159 I/flutter (19294): [peer] perms: {location: true, locationWhenInUse: true, bluetoothScan: true, bluetoothAdvertise: true, bluetoothConnect: true, nearbyWifiDevices: true}
+06-22 11:36:30.433 I/flutter (19294): [peer] startAdvertising("English") -> true
+06-22 11:39:08.622 I/flutter (19294): [peer] role=JOIN name="English"
+06-22 11:39:08.632 I/flutter (19294): [peer] perms: {location: true, bluetoothScan: true, bluetoothAdvertise: true, bluetoothConnect: true, nearbyWifiDevices: true}
+06-22 11:39:08.727 I/flutter (19294): [peer] startDiscovery("English") -> true
+06-22 11:39:08.796 I/flutter (19294): [peer] FOUND English (XGDK)
+06-22 11:39:13.531 I/flutter (19294): [peer] connection result XGDK: Status.CONNECTED
+06-22 11:51:30.228 I/flutter (22043): [IMPORTANT:flutter/shell/platform/android/android_context_vk_impeller.cc(62)] Using the Impeller rendering backend (Vulkan).
+06-22 11:51:30.593 I/flutter (22043): The Dart VM service is listening on http://127.0.0.1:44183/GJRed4La8wE=/
+06-22 11:51:34.001 I/flutter (22043): [TurnMachine] preparing engines for {th, en} …
+06-22 11:51:34.330 I/flutter (22043): [TurnMachine] prepare complete — ready.
+06-22 11:51:42.784 I/flutter (22043): [peer] role=JOIN name="Thai"
+06-22 11:51:42.820 I/flutter (22043): [peer] perms: {location: true, bluetoothScan: true, bluetoothAdvertise: true, bluetoothConnect: true, nearbyWifiDevices: true}
+06-22 11:51:43.075 I/flutter (22043): [peer] startDiscovery("Thai") -> true
+06-22 11:51:43.323 I/flutter (22043): [peer] FOUND English (B0RW)
+06-22 11:51:45.774 I/flutter (22043): [peer] connection result B0RW: Status.CONNECTED
+06-22 11:54:25.679 I/flutter (22043): [ASR] stt status: listening
+06-22 11:54:29.914 I/flutter (22043): [ASR] stt status: notListening

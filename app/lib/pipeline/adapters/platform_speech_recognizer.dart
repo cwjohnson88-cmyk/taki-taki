@@ -73,27 +73,43 @@ class PlatformSpeechRecognizer implements SpeechRecognizer, Preparable {
         }
         return;
       }
-      await _stt.listen(
-        onResult: (SpeechRecognitionResult r) {
-          if (out.isClosed) return;
-          _lastWords = r.recognizedWords;
-          if (r.finalResult) {
-            _emitFinal();
-          } else {
-            out.add(AsrPartial(r.recognizedWords));
-          }
-        },
-        listenOptions: SpeechListenOptions(
-          partialResults: true,
-          localeId: _toLocaleId(sourceLang),
-          listenMode: ListenMode.dictation,
-          cancelOnError: true,
-          // onDevice:false for now — see file header TODO(privacy).
-          onDevice: false,
-          listenFor: listenFor,
-          pauseFor: pauseFor,
-        ),
-      );
+      try {
+        // A prior session may not be fully torn down when start() is called
+        // again quickly (rapid tap-to-talk). Stop it first so listen() doesn't
+        // silently no-op and hang the caller.
+        if (_stt.isListening) {
+          await _stt.stop();
+          await Future<void>.delayed(const Duration(milliseconds: 120));
+        }
+        await _stt.listen(
+          onResult: (SpeechRecognitionResult r) {
+            if (out.isClosed) return;
+            _lastWords = r.recognizedWords;
+            if (r.finalResult) {
+              _emitFinal();
+            } else {
+              out.add(AsrPartial(r.recognizedWords));
+            }
+          },
+          listenOptions: SpeechListenOptions(
+            partialResults: true,
+            localeId: _toLocaleId(sourceLang),
+            listenMode: ListenMode.dictation,
+            cancelOnError: true,
+            // onDevice:false for now — see file header TODO(privacy).
+            onDevice: false,
+            listenFor: listenFor,
+            pauseFor: pauseFor,
+          ),
+        );
+      } catch (e) {
+        // Surface a failed start so the UI recovers instead of sitting stuck.
+        debugPrint('[ASR] listen() failed: $e');
+        if (!out.isClosed) {
+          out.addError(e);
+          await out.close();
+        }
+      }
     }();
 
     return out.stream;
