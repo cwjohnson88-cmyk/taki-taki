@@ -10,11 +10,11 @@ library;
 
 import 'dart:async';
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../app_prefs.dart';
 import '../languages.dart';
+import '../pipeline/adapters/cloud_mic_recognizer.dart';
 import '../pipeline/adapters/google_cloud_translator.dart';
 import '../pipeline/adapters/google_cloud_tts.dart';
 import '../pipeline/adapters/hybrid_synthesizer.dart';
@@ -54,6 +54,12 @@ class _AmbientScreenState extends State<AmbientScreen> {
   // responsive instead of waiting for the speaker to finish a whole paragraph.
   final SpeechRecognizer _recognizer =
       PlatformSpeechRecognizer(pauseFor: const Duration(milliseconds: 700));
+  // Cloud path (when a Google key is set): captures the phone's BUILT-IN mic so
+  // earbuds stay free for output — phone listens, earbuds speak.
+  late final CloudMicRecognizer _cloudMic =
+      CloudMicRecognizer(() => widget.prefs.googleApiKey);
+  StreamSubscription<String>? _cloudSub;
+  bool get _useCloud => widget.prefs.googleApiKey.isNotEmpty;
   late final Translator _translator = HybridTranslator(
     GoogleCloudTranslator(() => widget.prefs.googleApiKey),
     OfflineTranslator(),
@@ -82,6 +88,8 @@ class _AmbientScreenState extends State<AmbientScreen> {
     _running = false;
     _sub?.cancel();
     _recognizer.cancel();
+    _cloudSub?.cancel();
+    _cloudMic.dispose();
     _synth.stop();
     _scroll.dispose();
     super.dispose();
@@ -92,14 +100,33 @@ class _AmbientScreenState extends State<AmbientScreen> {
       setState(() => _running = false);
       _sub?.cancel();
       _recognizer.cancel();
+      _cloudSub?.cancel();
+      _cloudMic.stop();
       _synth.stop();
       _speakQueue.clear();
       _speaking = false;
       setState(() => _partial = '');
     } else {
       setState(() => _running = true);
-      _cycle();
+      if (_useCloud) {
+        _startCloud();
+      } else {
+        _cycle();
+      }
     }
+  }
+
+  /// Cloud path: phone built-in mic → Google STT → translate + speak. Listening
+  /// is fully continuous (separate capture from the earbud output), so this is
+  /// the mode that supports hearing a TV/announcement while it talks to you.
+  void _startCloud() {
+    _cloudSub = _cloudMic.start(_source).listen(
+      (String text) {
+        final String t = text.trim();
+        if (t.isNotEmpty && _running) unawaited(_handle(t));
+      },
+      onError: (Object e) => debugPrint('[ambient] cloud mic error: $e'),
+    );
   }
 
   /// Continuous: keep listening utterance after utterance; translate + speak
@@ -235,7 +262,22 @@ class _AmbientScreenState extends State<AmbientScreen> {
       ),
     );
     if (picked != null && picked != _source) {
+      final bool wasRunning = _running;
+      if (wasRunning) {
+        _running = false;
+        _cloudSub?.cancel();
+        await _cloudMic.stop();
+        await _recognizer.cancel();
+      }
       setState(() => _source = picked);
+      if (wasRunning) {
+        setState(() => _running = true);
+        if (_useCloud) {
+          _startCloud();
+        } else {
+          _cycle();
+        }
+      }
     }
   }
 
@@ -277,7 +319,9 @@ class _AmbientScreenState extends State<AmbientScreen> {
                 ? Center(
                     child: Text(
                       _running
-                          ? 'Listening…'
+                          ? (_useCloud
+                              ? 'Listening on the phone mic — point the phone at the source.'
+                              : 'Listening…')
                           : 'Tap Start, then point the phone at the source.',
                       style:
                           TextStyle(color: Theme.of(context).colorScheme.outline),
