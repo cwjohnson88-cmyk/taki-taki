@@ -25,6 +25,7 @@ import 'package:record/record.dart';
 import 'package:rxdart/rxdart.dart';
 
 import '../../languages.dart';
+import '../speech_contexts.dart';
 
 /// One streaming hypothesis: [text] in the source language, [isFinal] true when
 /// Google has committed to it (time to translate + speak).
@@ -103,6 +104,10 @@ class StreamingMicRecognizer {
             EndlessStreamingService.viaApiKey(_apiKey());
         _service = service;
 
+        // Bias recognition toward known proper nouns / travel vocabulary so the
+        // show name, places, etc. aren't mis-heard.
+        final List<String> hints = speechContextsFor(lang);
+        debugPrint('[stream] ${hints.length} speech-context hints for $langCode');
         final StreamingRecognitionConfig config = StreamingRecognitionConfig(
           config: RecognitionConfig(
             encoding: AudioEncoding.LINEAR16,
@@ -112,6 +117,8 @@ class StreamingMicRecognizer {
             // Mask obscenities — important because misrecognized proper nouns can
             // come out as a vulgar word and then get translated offensively.
             profanityFilter: true,
+            speechContexts:
+                hints.isEmpty ? const [] : [SpeechContext(hints)],
             model: RecognitionModel.basic,
           ),
           interimResults: true,
