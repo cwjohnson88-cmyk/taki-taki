@@ -28,6 +28,7 @@ import '../pipeline/adapters/nearby_peer_link.dart';
 import '../pipeline/adapters/offline_synthesizer.dart';
 import '../pipeline/adapters/offline_translator.dart';
 import '../pipeline/adapters/platform_speech_recognizer.dart';
+import '../pipeline/adapters/streaming_mic_recognizer.dart';
 import '../pipeline/peer_link.dart';
 import '../pipeline/pipeline_events.dart';
 import '../pipeline/speech_recognizer.dart';
@@ -55,10 +56,13 @@ class PairedScreen extends StatefulWidget {
 
 class _PairedScreenState extends State<PairedScreen> {
   final PeerLink _link = NearbyPeerLink();
-  // pauseFor ~1.5s so a turn ends promptly on a natural pause (hands-free auto
-  // turn-taking; tap mode still works — tap Stop or just pause).
+  // Tap-to-talk uses the platform recognizer (pauseFor 1.5s auto-end).
   final SpeechRecognizer _recognizer =
       PlatformSpeechRecognizer(pauseFor: const Duration(milliseconds: 1500));
+  // Hands-free uses the cloud streaming recognizer (continuous; the platform one
+  // times out / gets throttled when re-armed in a loop).
+  late final StreamingMicRecognizer _streamMic =
+      StreamingMicRecognizer(() => widget.prefs.googleApiKey);
   late final Synthesizer _synth = HybridSynthesizer(
     GoogleCloudTts(() => widget.prefs.googleApiKey),
     OfflineSynthesizer(),
@@ -100,11 +104,15 @@ class _PairedScreenState extends State<PairedScreen> {
   String _lastPartial = ''; // newest partial, used if no final lands on Stop
   bool _turnDone = false; // exactly-once guard per talk turn
   Timer? _talkWatchdog;
-  // Hands-free (no earbuds): continuous listening + speaker output. The phone
-  // goes deaf while it speaks an incoming translation, so it never hears itself.
+  // Hands-free (no earbuds): continuous CLOUD streaming + speaker output. The
+  // phone goes deaf while it speaks an incoming translation, so it never hears
+  // itself; cross-talk is filtered because each phone recognizes only its lang.
   bool _handsFree = false;
   bool _playing = false; // currently speaking an incoming message out loud
-  bool _loopRunning = false;
+  StreamSubscription<SttPhrase>? _hfSub;
+  String _hfInterim = '';
+  DateTime _hfChangedAt = DateTime.fromMillisecondsSinceEpoch(0);
+  Timer? _hfTicker;
   final List<_Msg> _msgs = [];
   final ScrollController _scroll = ScrollController();
 
@@ -121,8 +129,10 @@ class _PairedScreenState extends State<PairedScreen> {
 
   @override
   void dispose() {
-    _loopRunning = false;
     _handsFree = false;
+    _hfTicker?.cancel();
+    _hfSub?.cancel();
+    _streamMic.dispose();
     _talkWatchdog?.cancel();
     _asrSub?.cancel();
     _recognizer.cancel();
@@ -243,18 +253,28 @@ class _PairedScreenState extends State<PairedScreen> {
   }
 
   /// Speak an incoming translation out loud (my language, their gender's voice).
-  /// In hands-free mode, go deaf while it plays so the mic can't hear the speaker.
+  /// In hands-free mode, MUTE the mic while it plays (stop the stream) so the
+  /// phone can't hear its own speaker, then resume listening when done.
   void _speakIncoming(String translation, Gender g) {
     if (_handsFree) {
       _playing = true;
-      _asrSub?.cancel();
-      _recognizer.cancel();
-      if (mounted) setState(() => _partial = '');
+      _hfInterim = '';
+      _hfSub?.cancel();
+      _streamMic.stop();
+      if (mounted) {
+        setState(() {
+          _listening = false;
+          _partial = '';
+        });
+      }
     }
     void resume() {
-      if (!_handsFree) return;
+      if (!_handsFree || _playing == false) {
+        _playing = false;
+        return;
+      }
       _playing = false;
-      _armListen();
+      _startHandsFree();
     }
 
     _synth.speak(translation, widget.myLang, voiceGender: genderToString(g)).listen(
@@ -266,68 +286,83 @@ class _PairedScreenState extends State<PairedScreen> {
     );
   }
 
-  // ---- hands-free continuous loop ----
+  // ---- hands-free: continuous CLOUD streaming (the platform recognizer can't
+  // do continuous — it times out in ~2s and Android throttles restarts). ----
 
   void _setHandsFree(bool on) {
+    if (on && widget.prefs.googleApiKey.isEmpty) {
+      setState(() => _status = 'Hands-free needs a Google API key (Settings).');
+      return;
+    }
     setState(() => _handsFree = on);
     if (on) {
       _talkWatchdog?.cancel();
-      _listening = false;
-      _loopRunning = true;
-      _armListen();
-    } else {
-      _loopRunning = false;
       _asrSub?.cancel();
       _recognizer.cancel();
-      setState(() => _partial = '');
+      _listening = false;
+      _startHandsFree();
+    } else {
+      _stopHandsFree();
     }
   }
 
-  /// Listen for one utterance; on the natural pause (final) translate + send,
-  /// then re-arm — unless we're currently speaking an incoming message.
-  void _armListen() {
-    if (!_handsFree || !_loopRunning || _playing || !mounted) return;
-    _asrSub?.cancel();
-    _lastPartial = '';
-    if (mounted) setState(() => _listening = true);
-    // Re-arm exactly once when this session ends — whether via a final result,
-    // an error, or the (unreliable) done callback. Don't depend on onDone alone.
-    bool ended = false;
-    void endSession() {
-      if (ended) return;
-      ended = true;
-      _rearmSoon();
-    }
-
-    debugPrint('[paired] hands-free: listening (${widget.myLang})');
-    _asrSub = _recognizer.start(widget.myLang).listen(
-      (AsrEvent e) {
-        switch (e) {
-          case AsrPartial(:final text):
-            _lastPartial = text;
-            if (mounted) setState(() => _partial = text);
-          case AsrFinal(:final text):
-            final String t = text.trim();
-            if (mounted) setState(() => _partial = '');
+  void _startHandsFree() {
+    _hfInterim = '';
+    _hfTicker?.cancel();
+    _hfTicker = Timer.periodic(const Duration(milliseconds: 400), (_) => _hfTick());
+    debugPrint('[paired] hands-free: streaming (${widget.myLang})');
+    _hfSub = _streamMic.start(widget.myLang).listen(
+      (SttPhrase p) {
+        if (_playing) return; // deaf while our speaker is talking
+        if (p.isFinal) {
+          final String t = p.text.trim();
+          _hfInterim = '';
+          if (mounted) setState(() => _partial = '');
+          if (t.isNotEmpty) {
             debugPrint('[paired] hands-free final: "$t"');
-            if (t.isNotEmpty) unawaited(_translateAndSend(t));
-            endSession();
+            unawaited(_translateAndSend(t));
+          }
+        } else {
+          _hfInterim = p.text;
+          _hfChangedAt = DateTime.now();
+          if (mounted) {
+            setState(() {
+              _listening = true;
+              _partial = p.text;
+            });
+          }
         }
       },
-      onError: (Object e) {
-        debugPrint('[paired] hands-free asr error: $e');
-        endSession();
-      },
-      onDone: endSession,
+      onError: (Object e) => debugPrint('[paired] hands-free stream error: $e'),
     );
+    if (mounted) setState(() => _listening = true);
   }
 
-  void _rearmSoon() {
-    if (mounted) setState(() => _listening = false);
-    if (!_handsFree || !_loopRunning) return;
-    Timer(const Duration(milliseconds: 300), () {
-      if (_handsFree && _loopRunning && !_playing) _armListen();
-    });
+  /// Commit a complete utterance when the speaker pauses (interim settled ~1.2s),
+  /// in case Google's own final is slow to land.
+  void _hfTick() {
+    if (!_handsFree || _playing) return;
+    final String t = _hfInterim.trim();
+    if (t.isEmpty) return;
+    if (DateTime.now().difference(_hfChangedAt).inMilliseconds >= 1200) {
+      _hfInterim = '';
+      if (mounted) setState(() => _partial = '');
+      debugPrint('[paired] hands-free settled: "$t"');
+      unawaited(_translateAndSend(t));
+    }
+  }
+
+  void _stopHandsFree() {
+    _hfTicker?.cancel();
+    _hfSub?.cancel();
+    _streamMic.stop();
+    _hfInterim = '';
+    if (mounted) {
+      setState(() {
+        _listening = false;
+        _partial = '';
+      });
+    }
   }
 
   // ---- talking ----

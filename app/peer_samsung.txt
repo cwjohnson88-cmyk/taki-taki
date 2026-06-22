@@ -1,81 +1,20 @@
 ﻿--------- beginning of main
-06-22 11:26:36.765 I/flutter (25399): [IMPORTANT:flutter/shell/platform/android/android_context_vk_impeller.cc(62)] Using the Impeller rendering backend (Vulkan).
-06-22 11:26:36.809 I/flutter (25399): [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
-06-22 11:26:36.864 I/flutter (25399): The Dart VM service is listening on http://127.0.0.1:38703/3v9r_-xg514=/
-06-22 11:26:39.548 I/flutter (25399): [TurnMachine] preparing engines for {en, th} …
-06-22 11:26:39.905 I/flutter (25399): [TurnMachine] prepare complete — ready.
-06-22 11:26:53.439 I/flutter (25399): [peer] role=HOST name="English"
-06-22 11:26:53.462 I/flutter (25399): [peer] perms: {location: false, bluetoothScan: true, bluetoothAdvertise: true, bluetoothConnect: true, nearbyWifiDevices: true}
-06-22 11:26:53.637 I/flutter (25399): [peer] advertise EXCEPTION: PlatformException(Failure, 8032: MISSING_PERMISSION_ACCESS_WIFI_STATE, null, null)
-06-22 11:30:11.644 I/flutter (27186): [IMPORTANT:flutter/shell/platform/android/android_context_vk_impeller.cc(62)] Using the Impeller rendering backend (Vulkan).
-06-22 11:30:11.651 I/flutter (27186): [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
-06-22 11:30:11.712 I/flutter (27186): The Dart VM service is listening on http://127.0.0.1:35901/69L2biAjRIc=/
-06-22 11:30:14.207 I/flutter (27186): [TurnMachine] preparing engines for {en, th} …
-06-22 11:30:14.491 I/flutter (27186): [TurnMachine] prepare complete — ready.
-06-22 11:30:50.914 I/flutter (27186): [peer] role=HOST name="English"
-06-22 11:30:50.935 I/flutter (27186): [peer] perms: {location: false, bluetoothScan: true, bluetoothAdvertise: true, bluetoothConnect: true, nearbyWifiDevices: true}
-06-22 11:30:52.676 I/flutter (27186): [peer] startAdvertising("English") -> true
-06-22 11:36:08.224 I/flutter (28437): [IMPORTANT:flutter/shell/platform/android/android_context_vk_impeller.cc(62)] Using the Impeller rendering backend (Vulkan).
-06-22 11:36:08.231 I/flutter (28437): [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
-06-22 11:36:08.321 I/flutter (28437): The Dart VM service is listening on http://127.0.0.1:34349/rZXMR8uNvVI=/
-06-22 11:36:10.845 I/flutter (28437): [TurnMachine] preparing engines for {en, th} …
-06-22 11:36:11.200 I/flutter (28437): [TurnMachine] prepare complete — ready.
-06-22 11:36:17.210 I/flutter (28437): [peer] role=HOST name="English"
-06-22 11:36:21.758 I/flutter (28437): [peer] perms: {location: true, locationWhenInUse: true, bluetoothScan: true, bluetoothAdvertise: true, bluetoothConnect: true, nearbyWifiDevices: true}
-06-22 11:36:23.441 I/flutter (28437): [peer] startAdvertising("English") -> true
-06-22 11:39:04.389 I/flutter (28437): [peer] role=HOST name="English"
-06-22 11:39:04.401 I/flutter (28437): [peer] perms: {location: true, bluetoothScan: true, bluetoothAdvertise: true, bluetoothConnect: true, nearbyWifiDevices: true}
-06-22 11:39:05.690 I/flutter (28437): [peer] startAdvertising("English") -> true
-06-22 11:39:13.721 I/flutter (28437): [peer] connection result 8SQY: Status.CONNECTED
-06-22 11:51:39.982 I/flutter (28437): [peer] role=HOST name="English"
-06-22 11:51:39.993 I/flutter (28437): [peer] perms: {location: true, bluetoothScan: true, bluetoothAdvertise: true, bluetoothConnect: true, nearbyWifiDevices: true}
-06-22 11:51:41.123 I/flutter (28437): [peer] startAdvertising("English") -> true
-06-22 11:51:45.974 I/flutter (28437): [peer] connection result 443V: Status.CONNECTED
-06-22 11:53:42.536 I/flutter (28437): [ASR] stt status: listening
-06-22 11:53:48.805 I/flutter (28437): [ASR] stt status: notListening
-06-22 11:53:48.806 I/flutter (28437): [ASR] stt status: done
-06-22 11:55:11.040 I/flutter (28437): [ASR] stt status: listening
-06-22 11:55:17.666 I/flutter (28437): [ASR] stt status: notListening
-06-22 11:55:17.667 I/flutter (28437): [ASR] stt status: done
-06-22 12:01:14.181 I/flutter ( 2922): [IMPORTANT:flutter/shell/platform/android/android_context_vk_impeller.cc(62)] Using the Impeller rendering backend (Vulkan).
-06-22 12:01:14.235 I/flutter ( 2922): The Dart VM service is listening on http://127.0.0.1:40587/9Xr7WPyRFRY=/
-06-22 12:01:14.241 I/flutter ( 2922): [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
-06-22 12:01:16.757 I/flutter ( 2922): [TurnMachine] preparing engines for {en, th} …
-06-22 12:01:17.079 I/flutter ( 2922): [TurnMachine] prepare complete — ready.
-06-22 12:01:38.473 I/flutter ( 2922): [peer] role=HOST name="English"
-06-22 12:01:38.493 I/flutter ( 2922): [peer] perms: {location: true, bluetoothScan: true, bluetoothAdvertise: true, bluetoothConnect: true, nearbyWifiDevices: true}
-06-22 12:01:40.041 I/flutter ( 2922): [peer] startAdvertising("English") -> true
-06-22 12:01:45.593 I/flutter ( 2922): [peer] connection result 7LMR: Status.CONNECTED
-06-22 12:02:15.015 I/flutter ( 2922): [ASR] stt status: listening
-06-22 12:02:19.586 I/flutter ( 2922): [ASR] stt status: notListening
-06-22 12:02:19.601 I/flutter ( 2922): [ASR] stt status: done
-06-22 12:03:12.501 I/flutter ( 2922): [peer] role=HOST name="English"
-06-22 12:03:12.513 I/flutter ( 2922): [peer] perms: {location: true, bluetoothScan: true, bluetoothAdvertise: true, bluetoothConnect: true, nearbyWifiDevices: true}
-06-22 12:03:13.638 I/flutter ( 2922): [peer] startAdvertising("English") -> true
-06-22 12:03:18.329 I/flutter ( 2922): [peer] connection result Z7YP: Status.CONNECTED
-06-22 12:03:34.940 I/flutter ( 2922): [ASR] stt status: listening
-06-22 12:03:39.404 I/flutter ( 2922): [ASR] stt status: notListening
-06-22 12:05:15.912 I/flutter ( 2922): [ASR] stt status: listening
-06-22 12:05:20.455 I/flutter ( 2922): [ASR] stt status: notListening
-06-22 12:05:20.466 I/flutter ( 2922): [ASR] stt status: done
-06-22 12:08:05.774 I/flutter ( 2922): [ASR] stt status: listening
-06-22 12:08:10.428 I/flutter ( 2922): [ASR] stt status: notListening
-06-22 12:08:10.435 I/flutter ( 2922): [ASR] stt status: done
-06-22 12:09:04.239 I/flutter ( 6079): The Dart VM service is listening on http://127.0.0.1:45667/WQHxCH2ROr8=/
-06-22 12:09:04.242 I/flutter ( 6079): [IMPORTANT:flutter/shell/platform/android/android_context_vk_impeller.cc(62)] Using the Impeller rendering backend (Vulkan).
-06-22 12:09:04.250 I/flutter ( 6079): [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
-06-22 12:09:06.772 I/flutter ( 6079): [TurnMachine] preparing engines for {en, th} …
-06-22 12:09:07.074 I/flutter ( 6079): [TurnMachine] prepare complete — ready.
-06-22 12:09:24.778 I/flutter ( 6079): [peer] role=HOST name="English"
-06-22 12:09:24.802 I/flutter ( 6079): [peer] perms: {location: true, bluetoothScan: true, bluetoothAdvertise: true, bluetoothConnect: true, nearbyWifiDevices: true}
-06-22 12:09:26.246 I/flutter ( 6079): [peer] startAdvertising("English") -> true
-06-22 12:09:28.568 I/flutter ( 6079): [peer] connection result 9MTM: Status.CONNECTED
-06-22 12:09:48.338 I/flutter ( 6079): [ASR] stt status: listening
-06-22 12:09:52.123 I/flutter ( 6079): [ASR] stt status: notListening
-06-22 12:09:52.134 I/flutter ( 6079): [ASR] stt status: done
-06-22 12:10:06.619 I/flutter ( 6079): [ASR] stt status: listening
-06-22 12:10:10.533 I/flutter ( 6079): [ASR] stt status: notListening
-06-22 12:10:10.539 I/flutter ( 6079): [ASR] stt status: done
-06-22 12:11:10.849 I/flutter ( 6079): [ASR] stt status: listening
-06-22 12:11:14.901 I/flutter ( 6079): [ASR] stt status: notListening
-06-22 12:11:14.913 I/flutter ( 6079): [ASR] stt status: done
+06-22 12:39:30.912 I/flutter (12188): [IMPORTANT:flutter/shell/platform/android/android_context_vk_impeller.cc(62)] Using the Impeller rendering backend (Vulkan).
+06-22 12:39:30.922 I/flutter (12188): [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+06-22 12:39:30.979 I/flutter (12188): The Dart VM service is listening on http://127.0.0.1:45081/cVWznJobEHg=/
+06-22 12:39:33.610 I/flutter (12188): [TurnMachine] preparing engines for {en, th} …
+06-22 12:39:34.074 I/flutter (12188): [TurnMachine] prepare complete — ready.
+06-22 12:39:43.173 I/flutter (12188): [peer] role=HOST name="English"
+06-22 12:39:43.193 I/flutter (12188): [peer] perms: {location: true, bluetoothScan: true, bluetoothAdvertise: true, bluetoothConnect: true, nearbyWifiDevices: true}
+06-22 12:39:44.678 I/flutter (12188): [peer] startAdvertising("English") -> true
+06-22 12:39:50.922 I/flutter (12188): [peer] connection result X6T0: Status.CONNECTED
+06-22 12:40:03.737 I/flutter (12188): [paired] hands-free: listening (en)
+06-22 12:40:03.777 I/flutter (12188): [ASR] stt status: listening
+06-22 12:40:05.311 I/flutter (12188): [ASR] stt status: notListening
+06-22 12:40:05.313 I/flutter (12188): [ASR] stt status: done
+06-22 12:40:05.404 I/flutter (12188): [ASR] stt error: error_speech_timeout
+06-22 12:40:25.320 I/flutter (12188): [paired] hands-free: listening (en)
+06-22 12:40:25.331 I/flutter (12188): [ASR] stt status: listening
+06-22 12:40:26.855 I/flutter (12188): [ASR] stt status: notListening
+06-22 12:40:26.855 I/flutter (12188): [ASR] stt status: done
+06-22 12:40:26.942 I/flutter (12188): [ASR] stt error: error_speech_timeout
