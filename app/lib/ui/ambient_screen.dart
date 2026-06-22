@@ -67,9 +67,8 @@ class _AmbientScreenState extends State<AmbientScreen> {
   // run-on. Keeps streaming accuracy + responsive output.
   int _spokenLen = 0; // chars of the current utterance already read aloud (monotonic)
   String _lastInterim = ''; // newest interim hypothesis
-  String _prevTick = ''; // interim as of the previous tick (to detect stability)
+  final List<String> _hist = []; // recent interims (~2s window) to judge stability
   DateTime _interimAt = DateTime.fromMillisecondsSinceEpoch(0);
-  DateTime _commitAt = DateTime.fromMillisecondsSinceEpoch(0);
   Timer? _ticker;
   late final Translator _translator = HybridTranslator(
     GoogleCloudTranslator(() => widget.prefs.googleApiKey),
@@ -138,10 +137,8 @@ class _AmbientScreenState extends State<AmbientScreen> {
   void _startStream() {
     _spokenLen = 0;
     _lastInterim = '';
-    _prevTick = '';
-    final DateTime now = DateTime.now();
-    _interimAt = now;
-    _commitAt = now;
+    _hist.clear();
+    _interimAt = DateTime.now();
     _ticker?.cancel();
     _ticker = Timer.periodic(const Duration(milliseconds: 400), (_) => _tick());
     _streamSub = _streamMic.start(_source).listen(
@@ -172,10 +169,9 @@ class _AmbientScreenState extends State<AmbientScreen> {
     return i;
   }
 
-  /// Read out only NEW characters (beyond [_spokenLen], which only ever grows) —
-  /// so when Google rewrites earlier words or reflows spacing, we never re-speak
-  /// what we already said. Commit a whole clause on a pause, or the stable prefix
-  /// on a long run-on.
+  /// Accurate flow: read out only text that has stayed SETTLED for ~2s (Google
+  /// has stopped revising it) — at word boundaries — plus a whole clause on a
+  /// pause. [_spokenLen] only ever grows, so revisions never cause a repeat.
   void _tick() {
     if (!_running) return;
     final String t = _lastInterim;
@@ -183,33 +179,29 @@ class _AmbientScreenState extends State<AmbientScreen> {
     if (_spokenLen > t.length) _spokenLen = t.length; // interim shrank; align, don't un-speak
     final DateTime now = DateTime.now();
 
-    int end;
+    // ~2s window of interims; the prefix unchanged across it is settled/accurate.
+    _hist.add(t);
+    if (_hist.length > 5) _hist.removeAt(0); // 5 * ~400ms ≈ 2s
+
     final int stableMs = now.difference(_interimAt).inMilliseconds;
+    int end;
     if (stableMs >= 800) {
-      // Speaker paused → commit the whole clause/sentence (best for translation).
+      // Speaker paused → commit the whole clause/sentence (accurate + clean).
       end = t.length;
-    } else if (now.difference(_commitAt).inMilliseconds >= 6000) {
-      // Long run-on with no pause: commit the stable prefix, but ONLY up to a
-      // real space so we never slice a word in half. If there's no clean break
-      // yet, wait (a pause or Google's final will catch it).
-      final int stable = _commonPrefix(t, _prevTick);
-      final int sp = t.lastIndexOf(' ', stable);
-      if (sp <= _spokenLen) {
-        _prevTick = t;
-        return;
-      }
-      end = sp;
     } else {
-      _prevTick = t;
-      return;
+      // Continuous speech → commit only the settled prefix, cut at a real space
+      // so we never slice a word. If nothing new is settled at a clean boundary,
+      // wait (a pause or Google's final will catch it).
+      final int settled = _commonPrefix(t, _hist.first);
+      final int sp = t.lastIndexOf(' ', settled);
+      if (sp <= _spokenLen) return;
+      end = sp;
     }
-    _prevTick = t;
     if (end <= _spokenLen) return;
     final String newPart = t.substring(_spokenLen, end).trim();
     _spokenLen = end;
-    _commitAt = now;
     if (newPart.isEmpty) return;
-    debugPrint('[ambient] commit ${stableMs >= 1000 ? 'pause' : 'runon'} "${newPart.length > 40 ? '${newPart.substring(0, 40)}…' : newPart}"');
+    debugPrint('[ambient] commit ${stableMs >= 800 ? 'pause' : 'settled'} "${newPart.length > 40 ? '${newPart.substring(0, 40)}…' : newPart}"');
     unawaited(_handle(newPart));
   }
 
@@ -221,8 +213,7 @@ class _AmbientScreenState extends State<AmbientScreen> {
         _spokenLen < t.length ? t.substring(_spokenLen).trim() : '';
     _spokenLen = 0;
     _lastInterim = '';
-    _prevTick = '';
-    _commitAt = DateTime.now();
+    _hist.clear();
     if (mounted) setState(() => _partial = '');
     debugPrint('[ambient] FINAL-commit "${newPart.length > 40 ? '${newPart.substring(0, 40)}…' : newPart}"');
     if (newPart.isNotEmpty && _running) unawaited(_handle(newPart));
