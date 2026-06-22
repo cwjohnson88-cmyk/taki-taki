@@ -190,13 +190,19 @@ class _AmbientScreenState extends State<AmbientScreen> {
       end = t.length;
     } else {
       // Continuous speech → commit the settled prefix (text Google has stopped
-      // revising). Prefer a space break, but commit at the settled edge even
-      // without one — Thai rarely uses spaces, and stalling on that caused long
-      // silent gaps. The settled edge is where Google's stable hypothesis ends.
+      // revising) in COHERENT chunks. Prefer a clean space break; for spaceless
+      // Thai, only commit once a phrase-length amount has settled (so it
+      // translates as a unit, not as mid-word fragments). Otherwise wait.
       final int settled = _commonPrefix(t, _hist.first);
       if (settled <= _spokenLen) return;
       final int sp = t.lastIndexOf(' ', settled);
-      end = sp > _spokenLen ? sp : settled;
+      if (sp > _spokenLen) {
+        end = sp; // clean word break
+      } else if (settled - _spokenLen >= 30) {
+        end = settled; // no spaces (Thai), but a whole phrase has settled
+      } else {
+        return; // too little settled and no clean break — wait
+      }
     }
     if (end <= _spokenLen) return;
     final String newPart = t.substring(_spokenLen, end).trim();
