@@ -116,6 +116,8 @@ class _PairedScreenState extends State<PairedScreen> {
   String _hfInterim = '';
   DateTime _hfChangedAt = DateTime.fromMillisecondsSinceEpoch(0);
   Timer? _hfTicker;
+  String _lastCommit = ''; // dedupe: final + settle can fire for one utterance
+  DateTime _lastCommitAt = DateTime.fromMillisecondsSinceEpoch(0);
   final List<_Msg> _msgs = [];
   final ScrollController _scroll = ScrollController();
 
@@ -258,7 +260,7 @@ class _PairedScreenState extends State<PairedScreen> {
   /// Speak an incoming translation out loud (my language, their gender's voice).
   /// In hands-free mode, MUTE the mic while it plays (stop the stream) so the
   /// phone can't hear its own speaker, then resume listening when done.
-  void _speakIncoming(String translation, Gender g) {
+  Future<void> _speakIncoming(String translation, Gender g) async {
     if (_handsFree) {
       _playing = true;
       _hfInterim = '';
@@ -270,6 +272,10 @@ class _PairedScreenState extends State<PairedScreen> {
           _partial = '';
         });
       }
+      // Re-check earbuds each time so unplugging mid-call switches the output
+      // back to the earpiece (not the loudspeaker).
+      final bool earbuds = await _streamMic.hasBluetoothMic();
+      await _cloudTts.setEarpiece(!earbuds);
     }
     void resume() {
       if (!_handsFree || _playing == false) {
@@ -336,7 +342,7 @@ class _PairedScreenState extends State<PairedScreen> {
             return;
           }
           debugPrint('[paired] hands-free final: "$t"');
-          unawaited(_translateAndSend(t));
+          _commitUtterance(t);
         } else {
           _hfInterim = p.text;
           _hfChangedAt = DateTime.now();
@@ -363,8 +369,27 @@ class _PairedScreenState extends State<PairedScreen> {
       _hfInterim = '';
       if (mounted) setState(() => _partial = '');
       debugPrint('[paired] hands-free settled: "$t"');
-      unawaited(_translateAndSend(t));
+      _commitUtterance(t);
     }
+  }
+
+  /// Send an utterance once — dedupe the case where both Google's final and the
+  /// pause-settle timer fire for the same thing (was making the peer speak twice).
+  void _commitUtterance(String text) {
+    final String t = text.trim();
+    if (t.isEmpty) return;
+    final DateTime now = DateTime.now();
+    if (now.difference(_lastCommitAt).inMilliseconds < 3500) {
+      final String a = t.toLowerCase();
+      final String b = _lastCommit.toLowerCase();
+      if (b.isNotEmpty && (a == b || a.startsWith(b) || b.startsWith(a))) {
+        debugPrint('[paired] dedupe duplicate: "$t"');
+        return;
+      }
+    }
+    _lastCommit = t;
+    _lastCommitAt = now;
+    unawaited(_translateAndSend(t));
   }
 
   void _stopHandsFree() {
