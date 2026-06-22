@@ -18,6 +18,7 @@ import '../turn/turn_machine.dart';
 import '../turn/turn_state.dart';
 import 'ambient_screen.dart';
 import 'ocr_screen.dart';
+import 'paired_screen.dart';
 import 'settings_screen.dart';
 import 'teaching_screen.dart';
 
@@ -77,6 +78,18 @@ class _TakeTurnsScreenState extends State<TakeTurnsScreen> {
                   prefs: widget.prefs,
                   sourceLang: machine.theirLang,
                   targetLang: machine.myLang,
+                ),
+              ),
+            ),
+          ),
+          IconButton(
+            tooltip: 'Paired (two phones)',
+            icon: const Icon(Icons.devices),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => PairedScreen(
+                  prefs: widget.prefs,
+                  myLang: machine.myLang,
                 ),
               ),
             ),
