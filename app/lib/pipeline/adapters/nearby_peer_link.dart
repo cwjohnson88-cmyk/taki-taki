@@ -32,7 +32,7 @@ class NearbyPeerLink implements PeerLink {
   @override
   Future<void> advertise(String myName) async {
     try {
-      await _nearby.startAdvertising(
+      final bool ok = await _nearby.startAdvertising(
         myName,
         _strategy,
         serviceId: _serviceId,
@@ -40,8 +40,9 @@ class NearbyPeerLink implements PeerLink {
         onConnectionResult: _onConnectionResult,
         onDisconnected: _onDisconnected,
       );
-      debugPrint('[peer] advertising as "$myName"');
+      debugPrint('[peer] startAdvertising("$myName") -> $ok');
     } catch (e) {
+      debugPrint('[peer] advertise EXCEPTION: $e');
       _emit(PeerError('advertise failed: $e'));
     }
   }
@@ -49,20 +50,21 @@ class NearbyPeerLink implements PeerLink {
   @override
   Future<void> discover(String myName) async {
     try {
-      await _nearby.startDiscovery(
+      final bool ok = await _nearby.startDiscovery(
         myName,
         _strategy,
         serviceId: _serviceId,
         onEndpointFound: (String id, String name, String serviceId) {
-          debugPrint('[peer] found $name ($id)');
+          debugPrint('[peer] FOUND $name ($id)');
           _emit(PeerFound(Peer(id, name)));
         },
         onEndpointLost: (String? id) {
           if (id != null) _emit(PeerLost(id));
         },
       );
-      debugPrint('[peer] discovering as "$myName"');
+      debugPrint('[peer] startDiscovery("$myName") -> $ok');
     } catch (e) {
+      debugPrint('[peer] discover EXCEPTION: $e');
       _emit(PeerError('discover failed: $e'));
     }
   }

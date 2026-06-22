@@ -128,6 +128,7 @@ class _PairedScreenState extends State<PairedScreen> {
       Permission.location,
     ];
     final Map<Permission, PermissionStatus> r = await needed.request();
+    debugPrint('[peer] perms: ${r.map((k, v) => MapEntry(k.toString().split('.').last, v.isGranted))}');
     // location is the only hard requirement on older Androids; the BT/wifi ones
     // may report "denied" on versions where they don't apply.
     final bool ok = (r[Permission.location]?.isGranted ?? false) ||
@@ -137,6 +138,7 @@ class _PairedScreenState extends State<PairedScreen> {
   }
 
   Future<void> _host() async {
+    debugPrint('[peer] role=HOST name="$_myName"');
     if (!await _ensurePermissions()) return;
     setState(() {
       _stage = _Stage.hosting;
@@ -146,6 +148,7 @@ class _PairedScreenState extends State<PairedScreen> {
   }
 
   Future<void> _join() async {
+    debugPrint('[peer] role=JOIN name="$_myName"');
     if (!await _ensurePermissions()) return;
     setState(() {
       _stage = _Stage.joining;
