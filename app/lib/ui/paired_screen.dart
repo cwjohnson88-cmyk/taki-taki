@@ -120,6 +120,10 @@ class _PairedScreenState extends State<PairedScreen> {
   DateTime _hfChangedAt = DateTime.fromMillisecondsSinceEpoch(0);
   Timer? _hfTicker;
   int _hfSpokenLen = 0; // chars of the current (growing) utterance already sent
+  // "Partner is talking" — a heartbeat each side sends while its user speaks.
+  DateTime _lastTalkSent = DateTime.fromMillisecondsSinceEpoch(0);
+  bool _partnerTalking = false;
+  Timer? _partnerTalkClear;
   final List<_Msg> _msgs = [];
   final ScrollController _scroll = ScrollController();
 
@@ -137,6 +141,7 @@ class _PairedScreenState extends State<PairedScreen> {
   @override
   void dispose() {
     _handsFree = false;
+    _partnerTalkClear?.cancel();
     _hfTicker?.cancel();
     _hfSub?.cancel();
     _streamMic.dispose();
@@ -249,12 +254,27 @@ class _PairedScreenState extends State<PairedScreen> {
       });
       return;
     }
+    if (m['talk'] == 1) {
+      // Partner is speaking — show the indicator; auto-clear if no heartbeat
+      // arrives for a bit (they stopped).
+      _partnerTalkClear?.cancel();
+      if (mounted) setState(() => _partnerTalking = true);
+      _partnerTalkClear = Timer(const Duration(milliseconds: 2500), () {
+        if (mounted) setState(() => _partnerTalking = false);
+      });
+      return;
+    }
     // A spoken message: 'o' = their language (original), 't' = my language.
     final String original = (m['o'] as String?) ?? '';
     final String translation = (m['t'] as String?) ?? '';
     final Gender g = genderFromString((m['g'] as String?) ?? 'male');
     if (translation.isEmpty) return;
-    setState(() => _msgs.add(_Msg(false, original, translation)));
+    // Their sentence arrived → they're no longer "talking".
+    _partnerTalkClear?.cancel();
+    setState(() {
+      _partnerTalking = false;
+      _msgs.add(_Msg(false, original, translation));
+    });
     _autoScroll();
     _speakIncoming(translation, g);
   }
@@ -352,6 +372,7 @@ class _PairedScreenState extends State<PairedScreen> {
           if (t.length < _hfSpokenLen) _hfSpokenLen = 0;
           _hfInterim = t;
           _hfChangedAt = DateTime.now();
+          if (t.trim().isNotEmpty) _heartbeatTalking();
           if (mounted) {
             setState(() {
               _listening = true;
@@ -427,6 +448,7 @@ class _PairedScreenState extends State<PairedScreen> {
         switch (e) {
           case AsrPartial(:final text):
             _lastPartial = text;
+            if (text.trim().isNotEmpty) _heartbeatTalking();
             if (mounted) setState(() => _partial = text);
           case AsrFinal(:final text):
             _finishTurn(text);
@@ -495,6 +517,17 @@ class _PairedScreenState extends State<PairedScreen> {
   }
 
   Uint8List _bytes(String s) => Uint8List.fromList(utf8.encode(s));
+
+  /// Tell the peer "I'm talking" — throttled to a heartbeat (~1.5s) so it can
+  /// show a "Partner is talking…" indicator while I form my sentence.
+  void _heartbeatTalking() {
+    final String? id = _peerId;
+    if (id == null) return;
+    final DateTime now = DateTime.now();
+    if (now.difference(_lastTalkSent).inMilliseconds < 1500) return;
+    _lastTalkSent = now;
+    _link.send(id, _bytes(jsonEncode({'talk': 1})));
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -593,6 +626,29 @@ class _PairedScreenState extends State<PairedScreen> {
   Widget _conversationView() {
     return Column(
       children: [
+        AnimatedContainer(
+          duration: const Duration(milliseconds: 200),
+          height: _partnerTalking ? 36 : 0,
+          alignment: Alignment.center,
+          child: _partnerTalking
+              ? Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const SizedBox(
+                        width: 14,
+                        height: 14,
+                        child: CircularProgressIndicator(strokeWidth: 2)),
+                    const SizedBox(width: 10),
+                    Text(
+                      '${_peerName.isEmpty ? 'Partner' : _peerName} is talking…',
+                      style: TextStyle(
+                          color: Theme.of(context).colorScheme.primary,
+                          fontWeight: FontWeight.w600),
+                    ),
+                  ],
+                )
+              : const SizedBox.shrink(),
+        ),
         Expanded(
           child: _msgs.isEmpty
               ? Center(
