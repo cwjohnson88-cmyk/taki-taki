@@ -94,6 +94,9 @@ class _PairedScreenState extends State<PairedScreen> {
   String _peerLang = '';
   bool _listening = false;
   String _partial = '';
+  String _lastPartial = ''; // newest partial, used if no final lands on Stop
+  bool _turnDone = false; // exactly-once guard per talk turn
+  Timer? _talkWatchdog;
   final List<_Msg> _msgs = [];
   final ScrollController _scroll = ScrollController();
 
@@ -110,6 +113,7 @@ class _PairedScreenState extends State<PairedScreen> {
 
   @override
   void dispose() {
+    _talkWatchdog?.cancel();
     _asrSub?.cancel();
     _recognizer.cancel();
     _linkSub?.cancel();
@@ -235,9 +239,21 @@ class _PairedScreenState extends State<PairedScreen> {
 
   void _toggleTalk() {
     if (_listening) {
+      // User taps Stop: unstick the UI immediately — do NOT wait on the
+      // recognizer's final/done (which didn't fire reliably on some phones).
+      setState(() => _listening = false);
       _recognizer.finish();
+      // If a final doesn't arrive shortly, use the last partial so the turn
+      // still goes through.
+      final String fallback = _lastPartial;
+      Timer(const Duration(milliseconds: 1200), () {
+        if (!_turnDone) _finishTurn(fallback);
+      });
       return;
     }
+    _asrSub?.cancel();
+    _lastPartial = '';
+    _turnDone = false;
     setState(() {
       _listening = true;
       _partial = '';
@@ -246,21 +262,45 @@ class _PairedScreenState extends State<PairedScreen> {
       (AsrEvent e) {
         switch (e) {
           case AsrPartial(:final text):
+            _lastPartial = text;
             if (mounted) setState(() => _partial = text);
           case AsrFinal(:final text):
-            _onMyFinal(text);
+            _finishTurn(text);
         }
       },
-      onError: (_) => setState(() => _listening = false),
-      onDone: () => setState(() => _listening = false),
+      onError: (_) {
+        if (mounted) setState(() => _listening = false);
+      },
+      onDone: () {
+        if (mounted) setState(() => _listening = false);
+      },
     );
+    // Watchdog: never let the button stay stuck if neither a final nor a stop
+    // tap ever lands (e.g. recognizer hangs).
+    _talkWatchdog?.cancel();
+    _talkWatchdog = Timer(const Duration(seconds: 20), () {
+      if (_listening && !_turnDone) {
+        _recognizer.finish();
+        _finishTurn(_lastPartial);
+      }
+    });
   }
 
-  Future<void> _onMyFinal(String text) async {
-    setState(() {
-      _listening = false;
-      _partial = '';
-    });
+  /// Exactly-once end-of-turn: reset the UI, then translate + send.
+  void _finishTurn(String text) {
+    if (_turnDone) return;
+    _turnDone = true;
+    _talkWatchdog?.cancel();
+    if (mounted) {
+      setState(() {
+        _listening = false;
+        _partial = '';
+      });
+    }
+    unawaited(_translateAndSend(text));
+  }
+
+  Future<void> _translateAndSend(String text) async {
     final String t = text.trim();
     if (t.isEmpty || _peerLang.isEmpty || _peerId == null) return;
     String translation = '';
@@ -393,7 +433,7 @@ class _PairedScreenState extends State<PairedScreen> {
           child: _msgs.isEmpty
               ? Center(
                   child: Text(
-                      'Connected. Hold the button and speak — your partner hears it in ${_peerLang.isEmpty ? 'their language' : languageName(_peerLang)}.',
+                      'Connected. Tap the button, speak, tap Stop — your partner hears it in ${_peerLang.isEmpty ? 'their language' : languageName(_peerLang)}.',
                       textAlign: TextAlign.center,
                       style: TextStyle(color: Theme.of(context).colorScheme.outline)),
                 )
@@ -449,7 +489,7 @@ class _PairedScreenState extends State<PairedScreen> {
               backgroundColor: _listening ? Colors.red : null,
             ),
             icon: Icon(_listening ? Icons.stop : Icons.mic),
-            label: Text(_listening ? 'Stop' : 'Hold to talk'),
+            label: Text(_listening ? 'Stop' : 'Tap to talk'),
           ),
         ),
       ],

@@ -15,3 +15,15 @@
 06-22 11:30:50.914 I/flutter (27186): [peer] role=HOST name="English"
 06-22 11:30:50.935 I/flutter (27186): [peer] perms: {location: false, bluetoothScan: true, bluetoothAdvertise: true, bluetoothConnect: true, nearbyWifiDevices: true}
 06-22 11:30:52.676 I/flutter (27186): [peer] startAdvertising("English") -> true
+06-22 11:36:08.224 I/flutter (28437): [IMPORTANT:flutter/shell/platform/android/android_context_vk_impeller.cc(62)] Using the Impeller rendering backend (Vulkan).
+06-22 11:36:08.231 I/flutter (28437): [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+06-22 11:36:08.321 I/flutter (28437): The Dart VM service is listening on http://127.0.0.1:34349/rZXMR8uNvVI=/
+06-22 11:36:10.845 I/flutter (28437): [TurnMachine] preparing engines for {en, th} …
+06-22 11:36:11.200 I/flutter (28437): [TurnMachine] prepare complete — ready.
+06-22 11:36:17.210 I/flutter (28437): [peer] role=HOST name="English"
+06-22 11:36:21.758 I/flutter (28437): [peer] perms: {location: true, locationWhenInUse: true, bluetoothScan: true, bluetoothAdvertise: true, bluetoothConnect: true, nearbyWifiDevices: true}
+06-22 11:36:23.441 I/flutter (28437): [peer] startAdvertising("English") -> true
+06-22 11:39:04.389 I/flutter (28437): [peer] role=HOST name="English"
+06-22 11:39:04.401 I/flutter (28437): [peer] perms: {location: true, bluetoothScan: true, bluetoothAdvertise: true, bluetoothConnect: true, nearbyWifiDevices: true}
+06-22 11:39:05.690 I/flutter (28437): [peer] startAdvertising("English") -> true
+06-22 11:39:13.721 I/flutter (28437): [peer] connection result 8SQY: Status.CONNECTED
