@@ -28,11 +28,14 @@ import '../../languages.dart';
 import '../speech_contexts.dart';
 
 /// One streaming hypothesis: [text] in the source language, [isFinal] true when
-/// Google has committed to it (time to translate + speak).
+/// Google has committed to it (time to translate + speak). [confidence] (0..1)
+/// is only meaningful on finals — low values often mean cross-language/garbage
+/// audio (e.g. the other phone's user heard faintly), useful to filter out.
 class SttPhrase {
-  const SttPhrase(this.text, this.isFinal);
+  const SttPhrase(this.text, this.isFinal, {this.confidence = 0});
   final String text;
   final bool isFinal;
+  final double confidence;
 }
 
 class StreamingMicRecognizer {
@@ -135,11 +138,16 @@ class StreamingMicRecognizer {
                 .join(' ')
                 .trim();
             final bool isFinal = results.first.isFinal as bool;
+            double conf = 0;
+            try {
+              conf = (results.first.alternatives.first.confidence as num)
+                  .toDouble();
+            } catch (_) {}
             if (text.isNotEmpty && !out.isClosed) {
               if (isFinal) {
-                debugPrint('[stream] FINAL "${text.length > 50 ? '${text.substring(0, 50)}…' : text}"');
+                debugPrint('[stream] FINAL conf=${conf.toStringAsFixed(2)} "${text.length > 50 ? '${text.substring(0, 50)}…' : text}"');
               }
-              out.add(SttPhrase(text, isFinal));
+              out.add(SttPhrase(text, isFinal, confidence: conf));
             }
           },
           onError: (Object e) => debugPrint('[stream] recognize error: $e'),

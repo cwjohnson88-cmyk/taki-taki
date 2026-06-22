@@ -318,10 +318,16 @@ class _PairedScreenState extends State<PairedScreen> {
           final String t = p.text.trim();
           _hfInterim = '';
           if (mounted) setState(() => _partial = '');
-          if (t.isNotEmpty) {
-            debugPrint('[paired] hands-free final: "$t"');
-            unawaited(_translateAndSend(t));
+          if (t.isEmpty) return;
+          // Drop low-confidence finals — usually the OTHER phone's user picked
+          // up faintly and mangled into our language (cross-talk round-trip).
+          if (p.confidence > 0 && p.confidence < 0.6) {
+            debugPrint('[paired] hands-free DROP low-conf '
+                '${p.confidence.toStringAsFixed(2)}: "$t"');
+            return;
           }
+          debugPrint('[paired] hands-free final: "$t"');
+          unawaited(_translateAndSend(t));
         } else {
           _hfInterim = p.text;
           _hfChangedAt = DateTime.now();
