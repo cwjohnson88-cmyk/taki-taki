@@ -66,7 +66,8 @@ class _AmbientScreenState extends State<AmbientScreen> {
   // tail ourselves when the speaker pauses (~0.9s stable) or every ~3.5s on a
   // run-on. Keeps streaming accuracy + responsive output.
   String _spoken = ''; // source text already read aloud for the current utterance
-  String _lastInterim = '';
+  String _lastInterim = ''; // newest interim hypothesis
+  String _prevTick = ''; // interim as of the previous tick (to detect stability)
   DateTime _interimAt = DateTime.fromMillisecondsSinceEpoch(0);
   DateTime _commitAt = DateTime.fromMillisecondsSinceEpoch(0);
   Timer? _ticker;
@@ -137,20 +138,22 @@ class _AmbientScreenState extends State<AmbientScreen> {
   void _startStream() {
     _spoken = '';
     _lastInterim = '';
+    _prevTick = '';
     final DateTime now = DateTime.now();
     _interimAt = now;
     _commitAt = now;
     _ticker?.cancel();
-    _ticker = Timer.periodic(const Duration(milliseconds: 500), (_) => _tick());
+    _ticker = Timer.periodic(const Duration(milliseconds: 400), (_) => _tick());
     _streamSub = _streamMic.start(_source).listen(
       (SttPhrase p) {
         if (!_running) return;
         if (p.isFinal) {
-          _commit(p.text, isFinal: true);
+          _commitFinal(p.text);
         } else {
           if (mounted) setState(() => _partial = p.text);
-          if (p.text != _lastInterim) {
-            _lastInterim = p.text;
+          final String t = p.text.trim();
+          if (t != _lastInterim) {
+            _lastInterim = t;
             _interimAt = DateTime.now();
           }
         }
@@ -159,36 +162,63 @@ class _AmbientScreenState extends State<AmbientScreen> {
     );
   }
 
-  /// The part of the latest interim we haven't read out yet.
-  String _tail(String full) {
-    final String f = full.trim();
-    if (f.isEmpty) return '';
-    return f.startsWith(_spoken) ? f.substring(_spoken.length).trim() : f;
+  /// Number of leading characters [a] and [b] share.
+  int _commonPrefix(String a, String b) {
+    final int n = a.length < b.length ? a.length : b.length;
+    int i = 0;
+    while (i < n && a.codeUnitAt(i) == b.codeUnitAt(i)) {
+      i++;
+    }
+    return i;
   }
 
-  /// Commit the unspoken tail when the speaker pauses (stable) or a run-on has
-  /// gone long enough — so we don't wait for Google's lazy final.
+  /// Read out only text that has gone STABLE — never the still-revising tail —
+  /// so Google rewriting its hypothesis can't make us repeat ourselves.
   void _tick() {
     if (!_running) return;
-    if (_tail(_lastInterim).isEmpty) return;
+    final String t = _lastInterim;
+    if (t.isEmpty) return;
     final DateTime now = DateTime.now();
-    final int stableMs = now.difference(_interimAt).inMilliseconds;
-    final int sinceCommitMs = now.difference(_commitAt).inMilliseconds;
-    if (stableMs >= 900 || sinceCommitMs >= 3500) {
-      _commit(_lastInterim, isFinal: false);
+
+    // If a revision reached back into what we already spoke, re-sync our marker
+    // WITHOUT re-speaking it.
+    if (!t.startsWith(_spoken)) {
+      _spoken = t.substring(0, _commonPrefix(t, _spoken));
+      _prevTick = t;
+      return;
     }
+
+    int end;
+    final int stableMs = now.difference(_interimAt).inMilliseconds;
+    if (stableMs >= 900) {
+      end = t.length; // speaker paused / hypothesis settled → commit it all
+    } else if (now.difference(_commitAt).inMilliseconds >= 1500) {
+      end = _commonPrefix(t, _prevTick); // run-on → only the part stable since last tick
+    } else {
+      _prevTick = t;
+      return;
+    }
+    _prevTick = t;
+    if (end <= _spoken.length) return;
+    final String newPart = t.substring(_spoken.length, end).trim();
+    if (newPart.isEmpty) return;
+    _spoken = t.substring(0, end);
+    _commitAt = now;
+    unawaited(_handle(newPart));
   }
 
-  void _commit(String fullText, {required bool isFinal}) {
-    final String newPart = _tail(fullText);
-    if (isFinal) {
-      _spoken = '';
-      _lastInterim = '';
-      if (mounted) setState(() => _partial = '');
-    } else {
-      _spoken = fullText.trim();
-    }
+  /// Google committed an utterance: speak any not-yet-spoken tail, then reset for
+  /// the next utterance.
+  void _commitFinal(String fullText) {
+    final String t = fullText.trim();
+    final String newPart = t.startsWith(_spoken)
+        ? t.substring(_spoken.length).trim()
+        : t.substring(_commonPrefix(t, _spoken)).trim();
+    _spoken = '';
+    _lastInterim = '';
+    _prevTick = '';
     _commitAt = DateTime.now();
+    if (mounted) setState(() => _partial = '');
     if (newPart.isNotEmpty && _running) unawaited(_handle(newPart));
   }
 
