@@ -65,7 +65,7 @@ class _AmbientScreenState extends State<AmbientScreen> {
   // transcript as "interim" and only finalizes lazily, so we commit the unspoken
   // tail ourselves when the speaker pauses (~0.9s stable) or every ~3.5s on a
   // run-on. Keeps streaming accuracy + responsive output.
-  String _spoken = ''; // source text already read aloud for the current utterance
+  int _spokenLen = 0; // chars of the current utterance already read aloud (monotonic)
   String _lastInterim = ''; // newest interim hypothesis
   String _prevTick = ''; // interim as of the previous tick (to detect stability)
   DateTime _interimAt = DateTime.fromMillisecondsSinceEpoch(0);
@@ -136,7 +136,7 @@ class _AmbientScreenState extends State<AmbientScreen> {
   /// timer (see [_tick]) plus Google's own finals. Continuous and separate from
   /// the earbud output, so it hears the source while talking to you.
   void _startStream() {
-    _spoken = '';
+    _spokenLen = 0;
     _lastInterim = '';
     _prevTick = '';
     final DateTime now = DateTime.now();
@@ -172,21 +172,16 @@ class _AmbientScreenState extends State<AmbientScreen> {
     return i;
   }
 
-  /// Read out only text that has gone STABLE — never the still-revising tail —
-  /// so Google rewriting its hypothesis can't make us repeat ourselves.
+  /// Read out only NEW characters (beyond [_spokenLen], which only ever grows) —
+  /// so when Google rewrites earlier words or reflows spacing, we never re-speak
+  /// what we already said. Commit a whole clause on a pause, or the stable prefix
+  /// on a long run-on.
   void _tick() {
     if (!_running) return;
     final String t = _lastInterim;
     if (t.isEmpty) return;
+    if (_spokenLen > t.length) _spokenLen = t.length; // interim shrank; align, don't un-speak
     final DateTime now = DateTime.now();
-
-    // If a revision reached back into what we already spoke, re-sync our marker
-    // WITHOUT re-speaking it.
-    if (!t.startsWith(_spoken)) {
-      _spoken = t.substring(0, _commonPrefix(t, _spoken));
-      _prevTick = t;
-      return;
-    }
 
     int end;
     final int stableMs = now.difference(_interimAt).inMilliseconds;
@@ -195,20 +190,21 @@ class _AmbientScreenState extends State<AmbientScreen> {
       end = t.length;
     } else if (now.difference(_commitAt).inMilliseconds >= 6000) {
       // Genuinely long run-on with no pause: commit the part stable since last
-      // tick, but cut at a word boundary so we don't translate a half-word.
+      // tick, cut at a word boundary so we don't translate a half-word.
       end = _commonPrefix(t, _prevTick);
       final int sp = t.lastIndexOf(' ', end);
-      if (sp > _spoken.length) end = sp;
+      if (sp > _spokenLen) end = sp;
     } else {
       _prevTick = t;
       return;
     }
     _prevTick = t;
-    if (end <= _spoken.length) return;
-    final String newPart = t.substring(_spoken.length, end).trim();
-    if (newPart.isEmpty) return;
-    _spoken = t.substring(0, end);
+    if (end <= _spokenLen) return;
+    final String newPart = t.substring(_spokenLen, end).trim();
+    _spokenLen = end;
     _commitAt = now;
+    if (newPart.isEmpty) return;
+    debugPrint('[ambient] commit ${stableMs >= 1000 ? 'pause' : 'runon'} "${newPart.length > 40 ? '${newPart.substring(0, 40)}…' : newPart}"');
     unawaited(_handle(newPart));
   }
 
@@ -216,14 +212,14 @@ class _AmbientScreenState extends State<AmbientScreen> {
   /// the next utterance.
   void _commitFinal(String fullText) {
     final String t = fullText.trim();
-    final String newPart = t.startsWith(_spoken)
-        ? t.substring(_spoken.length).trim()
-        : t.substring(_commonPrefix(t, _spoken)).trim();
-    _spoken = '';
+    final String newPart =
+        _spokenLen < t.length ? t.substring(_spokenLen).trim() : '';
+    _spokenLen = 0;
     _lastInterim = '';
     _prevTick = '';
     _commitAt = DateTime.now();
     if (mounted) setState(() => _partial = '');
+    debugPrint('[ambient] FINAL-commit "${newPart.length > 40 ? '${newPart.substring(0, 40)}…' : newPart}"');
     if (newPart.isNotEmpty && _running) unawaited(_handle(newPart));
   }
 

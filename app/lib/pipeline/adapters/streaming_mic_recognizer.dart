@@ -126,6 +126,9 @@ class StreamingMicRecognizer {
                 .trim();
             final bool isFinal = results.first.isFinal as bool;
             if (text.isNotEmpty && !out.isClosed) {
+              if (isFinal) {
+                debugPrint('[stream] FINAL "${text.length > 50 ? '${text.substring(0, 50)}…' : text}"');
+              }
               out.add(SttPhrase(text, isFinal));
             }
           },
