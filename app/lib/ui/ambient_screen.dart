@@ -190,10 +190,15 @@ class _AmbientScreenState extends State<AmbientScreen> {
 
     int end;
     final int stableMs = now.difference(_interimAt).inMilliseconds;
-    if (stableMs >= 900) {
-      end = t.length; // speaker paused / hypothesis settled → commit it all
-    } else if (now.difference(_commitAt).inMilliseconds >= 1500) {
-      end = _commonPrefix(t, _prevTick); // run-on → only the part stable since last tick
+    if (stableMs >= 1000) {
+      // Speaker paused → commit the whole clause/sentence (best for translation).
+      end = t.length;
+    } else if (now.difference(_commitAt).inMilliseconds >= 6000) {
+      // Genuinely long run-on with no pause: commit the part stable since last
+      // tick, but cut at a word boundary so we don't translate a half-word.
+      end = _commonPrefix(t, _prevTick);
+      final int sp = t.lastIndexOf(' ', end);
+      if (sp > _spoken.length) end = sp;
     } else {
       _prevTick = t;
       return;
