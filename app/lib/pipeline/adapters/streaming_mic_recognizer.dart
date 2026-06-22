@@ -1,0 +1,172 @@
+/// STREAMING mic recognizer for ambient mode — phone built-in mic → Google Cloud
+/// Speech-to-Text *streaming* (gRPC, real-time).
+///
+/// Upgrade over the chunked [CloudMicRecognizer]: instead of recording a slice,
+/// guessing where it ends, and POSTing it (which clips word/sentence boundaries),
+/// this opens a continuous gRPC stream. Google transcribes as the audio flows and
+/// returns interim hypotheses plus a clean `isFinal` result per utterance — no
+/// cut-point guessing, whole-sentence context, better accuracy.
+///
+/// Same mic discipline as the chunked path: phone built-in mic, `manageBluetooth:
+/// false` (refuse the earbud SCO mic), `AudioInterruptionMode.none` (don't pause
+/// when our read-out plays). [EndlessStreamingService] auto-reconnects around
+/// Google's ~5-minute per-stream limit so it can listen indefinitely.
+///
+/// Auth: tries the user's API key (gRPC `x-goog-api-key`). All vendor specifics
+/// stay in this file.
+library;
+
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:google_speech/endless_streaming_service.dart';
+import 'package:google_speech/google_speech.dart';
+import 'package:record/record.dart';
+import 'package:rxdart/rxdart.dart';
+
+import '../../languages.dart';
+
+/// One streaming hypothesis: [text] in the source language, [isFinal] true when
+/// Google has committed to it (time to translate + speak).
+class SttPhrase {
+  const SttPhrase(this.text, this.isFinal);
+  final String text;
+  final bool isFinal;
+}
+
+class StreamingMicRecognizer {
+  StreamingMicRecognizer(this._apiKey);
+
+  final String Function() _apiKey;
+  final AudioRecorder _recorder = AudioRecorder();
+
+  static const int _sampleRate = 16000;
+
+  EndlessStreamingService? _service;
+  BehaviorSubject<List<int>>? _audio;
+  StreamController<SttPhrase>? _out;
+  StreamSubscription<Uint8List>? _micSub;
+  StreamSubscription<dynamic>? _respSub;
+
+  Stream<SttPhrase> start(String lang) {
+    final StreamController<SttPhrase> out = StreamController<SttPhrase>();
+    _out = out;
+    final String langCode = languageFor(lang).sttLocale.replaceAll('_', '-');
+    () async {
+      try {
+        if (!await _recorder.hasPermission()) {
+          if (!out.isClosed) {
+            out.addError(StateError('Microphone permission not granted'));
+            await out.close();
+          }
+          return;
+        }
+        InputDevice? mic;
+        try {
+          final List<InputDevice> devices = await _recorder.listInputDevices();
+          for (final InputDevice d in devices) {
+            if (d.type == InputDeviceType.builtIn) {
+              mic = d;
+              break;
+            }
+          }
+          debugPrint('[stream] inputs=${devices.map((d) => '${d.label}:${d.type.name}').toList()} '
+              'forced=${mic?.label ?? 'default'}');
+        } catch (e) {
+          debugPrint('[stream] listInputDevices failed: $e');
+        }
+
+        final Stream<Uint8List> pcm = await _recorder.startStream(
+          RecordConfig(
+            encoder: AudioEncoder.pcm16bits,
+            sampleRate: _sampleRate,
+            numChannels: 1,
+            device: mic,
+            androidConfig: const AndroidRecordConfig(manageBluetooth: false),
+            audioInterruption: AudioInterruptionMode.none,
+          ),
+        );
+
+        // BehaviorSubject is broadcast + replays the last chunk, so the service's
+        // periodic stream restart doesn't drop audio at the boundary.
+        final BehaviorSubject<List<int>> audio = BehaviorSubject<List<int>>();
+        _audio = audio;
+        _micSub = pcm.listen(
+          (Uint8List d) {
+            if (!audio.isClosed) audio.add(d);
+          },
+          onError: (Object e) => debugPrint('[stream] mic error: $e'),
+          cancelOnError: false,
+        );
+
+        final EndlessStreamingService service =
+            EndlessStreamingService.viaApiKey(_apiKey());
+        _service = service;
+
+        final StreamingRecognitionConfig config = StreamingRecognitionConfig(
+          config: RecognitionConfig(
+            encoding: AudioEncoding.LINEAR16,
+            sampleRateHertz: _sampleRate,
+            languageCode: langCode,
+            enableAutomaticPunctuation: true,
+            model: RecognitionModel.basic,
+          ),
+          interimResults: true,
+        );
+
+        _respSub = service.endlessStream.listen(
+          (dynamic data) {
+            final List<dynamic> results = (data.results as List<dynamic>)
+                .where((dynamic e) => (e.alternatives as List).isNotEmpty)
+                .toList();
+            if (results.isEmpty) return;
+            final String text = results
+                .map((dynamic e) => e.alternatives.first.transcript as String)
+                .join(' ')
+                .trim();
+            final bool isFinal = results.first.isFinal as bool;
+            if (text.isNotEmpty && !out.isClosed) {
+              out.add(SttPhrase(text, isFinal));
+            }
+          },
+          onError: (Object e) => debugPrint('[stream] recognize error: $e'),
+        );
+
+        service.endlessStreamingRecognize(config, audio,
+            restartTime: const Duration(minutes: 4));
+        debugPrint('[stream] streaming started ($langCode)');
+      } catch (e) {
+        debugPrint('[stream] start failed: $e');
+        if (!out.isClosed) {
+          out.addError(e);
+          await out.close();
+        }
+      }
+    }();
+    return out.stream;
+  }
+
+  Future<void> stop() async {
+    await _micSub?.cancel();
+    _micSub = null;
+    try {
+      await _recorder.stop();
+    } catch (_) {}
+    await _respSub?.cancel();
+    _respSub = null;
+    try {
+      _service?.dispose();
+    } catch (_) {}
+    _service = null;
+    await _audio?.close();
+    _audio = null;
+    final StreamController<SttPhrase>? out = _out;
+    _out = null;
+    if (out != null && !out.isClosed) await out.close();
+  }
+
+  Future<void> dispose() async {
+    await stop();
+    await _recorder.dispose();
+  }
+}

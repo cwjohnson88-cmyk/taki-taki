@@ -26,6 +26,9 @@ dependencies:
   image_cropper: ^12.2.1
   http: ^1.6.0
   audioplayers: ^6.7.1
+  # Real-time streaming STT (gRPC) for ambient mode.
+  google_speech: ^5.2.1
+  rxdart: ^0.27.7 # BehaviorSubject feeds the streaming audio (re-listenable on restart)
 dev_dependencies:
   flutter_test:
     sdk: flutter

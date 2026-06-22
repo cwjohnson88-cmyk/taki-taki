@@ -14,7 +14,6 @@ import 'package:flutter/material.dart';
 
 import '../app_prefs.dart';
 import '../languages.dart';
-import '../pipeline/adapters/cloud_mic_recognizer.dart';
 import '../pipeline/adapters/google_cloud_translator.dart';
 import '../pipeline/adapters/google_cloud_tts.dart';
 import '../pipeline/adapters/hybrid_synthesizer.dart';
@@ -22,6 +21,7 @@ import '../pipeline/adapters/hybrid_translator.dart';
 import '../pipeline/adapters/offline_synthesizer.dart';
 import '../pipeline/adapters/offline_translator.dart';
 import '../pipeline/adapters/platform_speech_recognizer.dart';
+import '../pipeline/adapters/streaming_mic_recognizer.dart';
 import '../pipeline/pipeline_events.dart';
 import '../pipeline/speech_recognizer.dart';
 import '../pipeline/synthesizer.dart';
@@ -54,11 +54,12 @@ class _AmbientScreenState extends State<AmbientScreen> {
   // responsive instead of waiting for the speaker to finish a whole paragraph.
   final SpeechRecognizer _recognizer =
       PlatformSpeechRecognizer(pauseFor: const Duration(milliseconds: 700));
-  // Cloud path (when a Google key is set): captures the phone's BUILT-IN mic so
-  // earbuds stay free for output — phone listens, earbuds speak.
-  late final CloudMicRecognizer _cloudMic =
-      CloudMicRecognizer(() => widget.prefs.googleApiKey);
-  StreamSubscription<String>? _cloudSub;
+  // Cloud path (when a Google key is set): real-time gRPC streaming from the
+  // phone's BUILT-IN mic so earbuds stay free for output — phone listens,
+  // earbuds speak.
+  late final StreamingMicRecognizer _streamMic =
+      StreamingMicRecognizer(() => widget.prefs.googleApiKey);
+  StreamSubscription<SttPhrase>? _streamSub;
   bool get _useCloud => widget.prefs.googleApiKey.isNotEmpty;
   late final Translator _translator = HybridTranslator(
     GoogleCloudTranslator(() => widget.prefs.googleApiKey),
@@ -90,8 +91,8 @@ class _AmbientScreenState extends State<AmbientScreen> {
     _running = false;
     _sub?.cancel();
     _recognizer.cancel();
-    _cloudSub?.cancel();
-    _cloudMic.dispose();
+    _streamSub?.cancel();
+    _streamMic.dispose();
     _synth.stop();
     _scroll.dispose();
     super.dispose();
@@ -102,8 +103,8 @@ class _AmbientScreenState extends State<AmbientScreen> {
       setState(() => _running = false);
       _sub?.cancel();
       _recognizer.cancel();
-      _cloudSub?.cancel();
-      _cloudMic.stop();
+      _streamSub?.cancel();
+      _streamMic.stop();
       _synth.stop();
       _speakQueue.clear();
       _speaking = false;
@@ -111,23 +112,28 @@ class _AmbientScreenState extends State<AmbientScreen> {
     } else {
       setState(() => _running = true);
       if (_useCloud) {
-        _startCloud();
+        _startStream();
       } else {
         _cycle();
       }
     }
   }
 
-  /// Cloud path: phone built-in mic → Google STT → translate + speak. Listening
-  /// is fully continuous (separate capture from the earbud output), so this is
-  /// the mode that supports hearing a TV/announcement while it talks to you.
-  void _startCloud() {
-    _cloudSub = _cloudMic.start(_source).listen(
-      (String text) {
-        final String t = text.trim();
-        if (t.isNotEmpty && _running) unawaited(_handle(t));
+  /// Cloud path: phone built-in mic → Google streaming STT → translate + speak.
+  /// Interim hypotheses show live; finals trigger the read-out. Continuous and
+  /// separate from the earbud output, so it hears the source while talking to you.
+  void _startStream() {
+    _streamSub = _streamMic.start(_source).listen(
+      (SttPhrase p) {
+        if (p.isFinal) {
+          if (mounted) setState(() => _partial = '');
+          final String t = p.text.trim();
+          if (t.isNotEmpty && _running) unawaited(_handle(t));
+        } else {
+          if (mounted) setState(() => _partial = p.text);
+        }
       },
-      onError: (Object e) => debugPrint('[ambient] cloud mic error: $e'),
+      onError: (Object e) => debugPrint('[ambient] stream error: $e'),
     );
   }
 
@@ -276,15 +282,15 @@ class _AmbientScreenState extends State<AmbientScreen> {
       final bool wasRunning = _running;
       if (wasRunning) {
         _running = false;
-        _cloudSub?.cancel();
-        await _cloudMic.stop();
+        _streamSub?.cancel();
+        await _streamMic.stop();
         await _recognizer.cancel();
       }
       setState(() => _source = picked);
       if (wasRunning) {
         setState(() => _running = true);
         if (_useCloud) {
-          _startCloud();
+          _startStream();
         } else {
           _cycle();
         }
