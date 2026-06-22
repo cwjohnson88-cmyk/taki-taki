@@ -1633,3 +1633,57 @@
 06-21 21:28:07.100 E/flutter ( 4162): #10     _microtaskLoop (dart:async/schedule_microtask.dart:40:35)
 06-21 21:28:07.100 E/flutter ( 4162): #11     _startMicrotaskLoop (dart:async/schedule_microtask.dart:49:5)
 06-21 21:28:07.100 E/flutter ( 4162): 
+06-21 21:33:51.723 I/flutter ( 8242): [IMPORTANT:flutter/shell/platform/android/android_context_vk_impeller.cc(62)] Using the Impeller rendering backend (Vulkan).
+06-21 21:33:51.755 I/flutter ( 8242): [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+06-21 21:33:51.790 I/flutter ( 8242): The Dart VM service is listening on http://127.0.0.1:41839/oSZ_ydi441Y=/
+06-21 21:33:54.303 I/flutter ( 8242): [TurnMachine] preparing engines for {en, th} …
+06-21 21:33:54.586 I/flutter ( 8242): [TurnMachine] prepare complete — ready.
+06-21 21:33:59.958 I/flutter ( 8242): [stream] inputs=[SM-A426U:builtIn, JBL TUNE BUDS:bluetoothSco, SM-A426U:builtIn] forced=SM-A426U
+06-21 21:34:00.116 I/flutter ( 8242): [stream] streaming started (th-TH)
+06-21 21:34:05.935 I/flutter ( 8242): [ambient] commit runon "สวัสดีครับขอต้อนรับเข้าสู่ตอน"
+06-21 21:34:06.563 I/flutter ( 8242): [ambient] MT 626ms
+06-21 21:34:07.455 I/flutter ( 8242): [ambient] TTS first-audio 891ms
+06-21 21:34:12.281 I/flutter ( 8242): [ambient] commit runon "ที่ 2"
+06-21 21:34:12.557 I/flutter ( 8242): [ambient] MT 275ms
+06-21 21:34:12.897 I/flutter ( 8242): [ambient] TTS first-audio 339ms
+06-21 21:34:18.680 I/flutter ( 8242): [ambient] commit runon "ของอีที่ไทยนะครับตอนนี้เราอยู่ที่สวนสันต…"
+06-21 21:34:19.038 I/flutter ( 8242): [ambient] MT 357ms
+06-21 21:34:20.028 I/flutter ( 8242): [ambient] TTS first-audio 990ms
+06-21 21:34:24.684 I/flutter ( 8242): [ambient] commit runon "เวลาลาพักร้อนได้นานๆแล้วลาพักร้อนได้เมื่…"
+06-21 21:34:24.976 I/flutter ( 8242): [ambient] MT 291ms
+06-21 21:34:27.483 I/flutter ( 8242): [ambient] commit pause "ทยที่สุดไปดูกันเลยครับ"
+06-21 21:34:27.727 I/flutter ( 8242): [ambient] MT 244ms
+06-21 21:34:28.635 I/flutter ( 8242): [stream] FINAL "สวัสดีครับขอต้อนรับเข้าสู่ตอนที่ 2 ของปีที่ไทยนะคร…"
+06-21 21:34:28.640 I/flutter ( 8242): [ambient] FINAL-commit ""
+06-21 21:34:32.893 I/flutter ( 8242): [ambient] TTS first-audio 582ms
+06-21 21:34:39.592 I/flutter ( 8242): [ambient] TTS first-audio 413ms
+06-21 21:34:54.279 I/flutter ( 8242): [ambient] commit runon "ok"
+06-21 21:34:54.504 I/flutter ( 8242): [ambient] MT 224ms
+06-21 21:34:54.982 I/flutter ( 8242): [ambient] TTS first-audio 477ms
+06-21 21:35:07.228 E/flutter ( 8242): [ERROR:flutter/runtime/dart_vm_initializer.cc(40)] Unhandled Exception: Bad state: Cannot add new events after calling close
+06-21 21:35:07.228 E/flutter ( 8242): #0      _BroadcastStreamController.add (dart:async/broadcast_stream_controller.dart:256:24)
+06-21 21:35:07.228 E/flutter ( 8242): #1      Subject._add (package:rxdart/src/subjects/subject.dart:151:17)
+06-21 21:35:07.228 E/flutter ( 8242): #2      Subject.add (package:rxdart/src/subjects/subject.dart:141:5)
+06-21 21:35:07.228 E/flutter ( 8242): #3      EndlessStreamingService._startStream.<anonymous closure> (package:google_speech/endless_streaming_service.dart:155:22)
+06-21 21:35:07.228 E/flutter ( 8242): #4      _RootZone.runUnaryGuarded (dart:async/zone.dart:891:10)
+06-21 21:35:07.228 E/flutter ( 8242): #5      _BufferingStreamSubscription._sendData (dart:async/stream_impl.dart:381:11)
+06-21 21:35:07.228 E/flutter ( 8242): #6      _DelayedData.perform (dart:async/stream_impl.dart:573:14)
+06-21 21:35:07.228 E/flutter ( 8242): #7      _PendingEvents.handleNext (dart:async/stream_impl.dart:678:11)
+06-21 21:35:07.228 E/flutter ( 8242): #8      _PendingEvents.schedule.<anonymous closure> (dart:async/stream_impl.dart:649:7)
+06-21 21:35:07.228 E/flutter ( 8242): #9      _microtaskLoop (dart:async/schedule_microtask.dart:40:35)
+06-21 21:35:07.228 E/flutter ( 8242): #10     _startMicrotaskLoop (dart:async/schedule_microtask.dart:49:5)
+06-21 21:35:07.228 E/flutter ( 8242): 
+06-21 21:35:07.246 E/flutter ( 8242): [ERROR:flutter/runtime/dart_vm_initializer.cc(40)] Unhandled Exception: Bad state: Cannot add new events after calling close
+06-21 21:35:07.246 E/flutter ( 8242): #0      _BroadcastStreamController.addError (dart:async/broadcast_stream_controller.dart:261:24)
+06-21 21:35:07.246 E/flutter ( 8242): #1      Subject._addError (package:rxdart/src/subjects/subject.dart:95:17)
+06-21 21:35:07.246 E/flutter ( 8242): #2      Subject.addError (package:rxdart/src/subjects/subject.dart:85:5)
+06-21 21:35:07.246 E/flutter ( 8242): #3      EndlessStreamingService._startStream.<anonymous closure> (package:google_speech/endless_streaming_service.dart:157:22)
+06-21 21:35:07.246 E/flutter ( 8242): #4      _RootZone.runUnaryGuarded (dart:async/zone.dart:891:10)
+06-21 21:35:07.246 E/flutter ( 8242): #5      _BufferingStreamSubscription._sendError.sendError (dart:async/stream_impl.dart:402:15)
+06-21 21:35:07.246 E/flutter ( 8242): #6      _BufferingStreamSubscription._sendError (dart:async/stream_impl.dart:418:7)
+06-21 21:35:07.246 E/flutter ( 8242): #7      _DelayedError.perform (dart:async/stream_impl.dart:584:14)
+06-21 21:35:07.246 E/flutter ( 8242): #8      _PendingEvents.handleNext (dart:async/stream_impl.dart:678:11)
+06-21 21:35:07.246 E/flutter ( 8242): #9      _PendingEvents.schedule.<anonymous closure> (dart:async/stream_impl.dart:649:7)
+06-21 21:35:07.246 E/flutter ( 8242): #10     _microtaskLoop (dart:async/schedule_microtask.dart:40:35)
+06-21 21:35:07.246 E/flutter ( 8242): #11     _startMicrotaskLoop (dart:async/schedule_microtask.dart:49:5)
+06-21 21:35:07.246 E/flutter ( 8242): 
