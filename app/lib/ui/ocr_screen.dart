@@ -123,40 +123,8 @@ class _OcrScreenState extends State<OcrScreen> {
   Future<void> _pickReadingLanguage() async {
     final List<AppLanguage> readable =
         kSupportedLanguages.where((l) => isOcrSupported(l.code)).toList();
-    final String? picked = await showModalBottomSheet<String>(
-      context: context,
-      backgroundColor: K.navy,
-      showDragHandle: true,
-      builder: (ctx) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Padding(
-              padding: EdgeInsets.fromLTRB(16, 0, 16, 8),
-              child: Text('Language in the photo',
-                  style: TextStyle(color: K.gold, fontSize: 16)),
-            ),
-            Flexible(
-              child: ListView(
-                shrinkWrap: true,
-                children: [
-                  for (final AppLanguage l in readable)
-                    ListTile(
-                      title:
-                          Text(l.name, style: const TextStyle(color: K.cream)),
-                      trailing: l.code == _ocrLang
-                          ? const Icon(Icons.check, color: K.gold)
-                          : null,
-                      onTap: () => Navigator.pop(ctx, l.code),
-                    ),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
+    final String? picked = await kLanguageSheet(context,
+        current: _ocrLang, options: readable, title: 'Language in the photo');
     if (picked != null) setState(() => _ocrLang = picked);
   }
 
@@ -280,14 +248,14 @@ class _Panel extends StatelessWidget {
         children: [
           Text(label,
               style: TextStyle(
-                  color: mine ? const Color(0xFFD8C79A) : K.creamMuted,
-                  fontSize: 12,
+                  color: mine ? const Color(0xFFE3D4A6) : K.creamMuted,
+                  fontSize: 14,
                   fontWeight: FontWeight.w600)),
           const SizedBox(height: 6),
           SelectableText(text,
               style: TextStyle(
                   color: mine ? K.cream : K.navy,
-                  fontSize: mine ? 19 : 16,
+                  fontSize: mine ? 20 : 17,
                   fontWeight: FontWeight.w600)),
         ],
       ),

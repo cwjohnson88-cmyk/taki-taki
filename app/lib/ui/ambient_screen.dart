@@ -385,26 +385,8 @@ class _AmbientScreenState extends State<AmbientScreen> {
   }
 
   Future<void> _pickSource() async {
-    final String? picked = await showModalBottomSheet<String>(
-      context: context,
-      backgroundColor: K.navy,
-      showDragHandle: true,
-      builder: (ctx) => SafeArea(
-        child: ListView(
-          shrinkWrap: true,
-          children: [
-            for (final AppLanguage l in kSupportedLanguages)
-              ListTile(
-                title: Text(l.name, style: const TextStyle(color: K.cream)),
-                trailing: l.code == _source
-                    ? const Icon(Icons.check, color: K.gold)
-                    : null,
-                onTap: () => Navigator.pop(ctx, l.code),
-              ),
-          ],
-        ),
-      ),
-    );
+    final String? picked = await kLanguageSheet(context,
+        current: _source, title: 'Language you are hearing');
     if (picked != null && picked != _source) {
       final bool wasRunning = _running;
       if (wasRunning) {
@@ -522,13 +504,13 @@ class _AmbientScreenState extends State<AmbientScreen> {
                             Text(l.translation,
                                 style: const TextStyle(
                                     color: K.navy,
-                                    fontSize: 17,
+                                    fontSize: 18,
                                     fontWeight: FontWeight.w600)),
                             if (l.source.isNotEmpty) ...[
                               const SizedBox(height: 3),
                               Text(l.source,
                                   style: const TextStyle(
-                                      fontSize: 13, color: K.creamMuted)),
+                                      fontSize: 15, color: K.creamMuted)),
                             ],
                           ],
                         ),

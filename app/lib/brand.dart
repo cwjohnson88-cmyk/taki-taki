@@ -7,6 +7,8 @@ library;
 
 import 'package:flutter/material.dart';
 
+import 'languages.dart';
+
 /// Kalam palette.
 abstract final class K {
   static const Color navy = Color(0xFF1C2E4A); // background
@@ -49,6 +51,61 @@ ThemeData kalamTheme() {
       displayColor: K.cream,
     ),
     progressIndicatorTheme: const ProgressIndicatorThemeData(color: K.gold),
+    bottomSheetTheme: const BottomSheetThemeData(
+      backgroundColor: K.navy,
+      dragHandleColor: K.gold, // the little grab bar at the top, in gold
+    ),
+  );
+}
+
+/// The shared language-picker sheet used EVERYWHERE a language is chosen — gold
+/// drag handle, the selected language in gold, larger legible rows.
+Future<String?> kLanguageSheet(
+  BuildContext context, {
+  required String current,
+  List<AppLanguage>? options,
+  String? title,
+}) {
+  final List<AppLanguage> list = options ?? kSupportedLanguages;
+  return showModalBottomSheet<String>(
+    context: context,
+    backgroundColor: K.navy,
+    showDragHandle: true,
+    builder: (ctx) => SafeArea(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (title != null)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 6),
+              child: Text(title,
+                  style: const TextStyle(color: K.gold, fontSize: 16)),
+            ),
+          Flexible(
+            child: ListView(
+              shrinkWrap: true,
+              children: [
+                for (final AppLanguage l in list)
+                  ListTile(
+                    title: Text(l.name,
+                        style: TextStyle(
+                            color: l.code == current ? K.gold : K.cream,
+                            fontSize: 19,
+                            fontWeight: l.code == current
+                                ? FontWeight.w600
+                                : FontWeight.w400)),
+                    trailing: l.code == current
+                        ? const Icon(Icons.check, color: K.gold)
+                        : null,
+                    onTap: () => Navigator.pop(ctx, l.code),
+                  ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    ),
   );
 }
 
@@ -332,14 +389,14 @@ class KBubble extends StatelessWidget {
             Text(primary,
                 style: TextStyle(
                     color: mine ? K.cream : K.navy,
-                    fontSize: 16,
+                    fontSize: 18,
                     fontWeight: FontWeight.w600)),
             if (secondary.isNotEmpty) ...[
               const SizedBox(height: 3),
               Text(secondary,
                   style: TextStyle(
-                      color: mine ? const Color(0xFFD8C79A) : K.creamMuted,
-                      fontSize: 13)),
+                      color: mine ? const Color(0xFFE3D4A6) : K.creamMuted,
+                      fontSize: 15)),
             ],
           ],
         ),

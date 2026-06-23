@@ -36,26 +36,8 @@ class HomeHubScreen extends StatelessWidget {
   }
 
   Future<void> _pickLanguage(BuildContext context, {required bool mine}) async {
-    final String? code = await showModalBottomSheet<String>(
-      context: context,
-      backgroundColor: K.navy,
-      showDragHandle: true,
-      builder: (ctx) => SafeArea(
-        child: ListView(
-          shrinkWrap: true,
-          children: [
-            for (final AppLanguage l in kSupportedLanguages)
-              ListTile(
-                title: Text(l.name, style: const TextStyle(color: K.cream)),
-                trailing: (mine ? machine.myLang : machine.theirLang) == l.code
-                    ? const Icon(Icons.check, color: K.gold)
-                    : null,
-                onTap: () => Navigator.pop(ctx, l.code),
-              ),
-          ],
-        ),
-      ),
-    );
+    final String? code = await kLanguageSheet(context,
+        current: mine ? machine.myLang : machine.theirLang);
     if (code == null) return;
     if (mine) {
       await machine.setMyLang(code);

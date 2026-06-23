@@ -559,29 +559,53 @@ class _PairedScreenState extends State<PairedScreen> {
     );
   }
 
+  Widget _circleButton(IconData icon, String label, VoidCallback onTap) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        InkWell(
+          onTap: onTap,
+          customBorder: const CircleBorder(),
+          child: Container(
+            width: 132,
+            height: 132,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: K.cream,
+              border: Border.all(color: K.gold, width: K.tileBorder),
+            ),
+            child: Icon(icon, color: K.blue, size: 52),
+          ),
+        ),
+        const SizedBox(height: 10),
+        Text(label,
+            style: const TextStyle(
+                color: K.cream, fontSize: 18, fontWeight: FontWeight.w600)),
+      ],
+    );
+  }
+
   Widget _roleView() {
     return Padding(
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
       child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
         children: [
           const Text('Connect two phones to talk.\nBoth phones need Bluetooth on.',
               textAlign: TextAlign.center,
               style: TextStyle(color: K.navyMuted, fontSize: 15)),
-          const SizedBox(height: 28),
-          KActionButton(
-              icon: Icons.wifi_tethering, label: 'Host', onTap: _host),
-          const SizedBox(height: 12),
-          KActionButton(icon: Icons.search, label: 'Join', onTap: _join),
-          const SizedBox(height: 14),
+          const Spacer(),
+          _circleButton(Icons.wifi_tethering, 'Host', _host),
+          const Spacer(flex: 2), // wide gap so the two are never mis-tapped
+          _circleButton(Icons.search, 'Join', _join),
+          const Spacer(),
           const Text('One phone taps Host, the other taps Join.',
               textAlign: TextAlign.center,
-              style: TextStyle(color: K.navyMuted, fontSize: 13)),
+              style: TextStyle(color: K.navyMuted, fontSize: 14)),
           if (_status.isNotEmpty) ...[
-            const SizedBox(height: 16),
+            const SizedBox(height: 12),
             Text(_status,
                 textAlign: TextAlign.center,
-                style: const TextStyle(color: K.stop)),
+                style: const TextStyle(color: K.stop, fontSize: 14)),
           ],
         ],
       ),

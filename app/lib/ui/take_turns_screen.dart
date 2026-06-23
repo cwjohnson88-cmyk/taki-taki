@@ -145,39 +145,8 @@ Future<void> _pickLanguage(
   required String current,
   required void Function(String) onPick,
 }) async {
-  final String? selected = await showModalBottomSheet<String>(
-    context: context,
-    backgroundColor: K.navy,
-    showDragHandle: true,
-    builder: (ctx) => SafeArea(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-            child: Text(title,
-                style: const TextStyle(color: K.gold, fontSize: 16)),
-          ),
-          Flexible(
-            child: ListView(
-              shrinkWrap: true,
-              children: [
-                for (final AppLanguage lang in kSupportedLanguages)
-                  ListTile(
-                    title: Text(lang.name, style: const TextStyle(color: K.cream)),
-                    trailing: lang.code == current
-                        ? const Icon(Icons.check, color: K.gold)
-                        : null,
-                    onTap: () => Navigator.pop(ctx, lang.code),
-                  ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    ),
-  );
+  final String? selected =
+      await kLanguageSheet(context, current: current, title: title);
   if (selected != null) onPick(selected);
 }
 
@@ -248,8 +217,8 @@ class _Pane extends StatelessWidget {
         children: [
           Text(label,
               style: TextStyle(
-                  color: mine ? const Color(0xFFD8C79A) : K.creamMuted,
-                  fontSize: 12,
+                  color: mine ? const Color(0xFFE3D4A6) : K.creamMuted,
+                  fontSize: 14,
                   fontWeight: FontWeight.w600)),
           const SizedBox(height: 6),
           Expanded(
@@ -257,7 +226,7 @@ class _Pane extends StatelessWidget {
               child: Text(text.isEmpty ? '…' : text,
                   style: TextStyle(
                       color: mine ? K.cream : K.navy,
-                      fontSize: 19,
+                      fontSize: 20,
                       fontWeight: FontWeight.w600)),
             ),
           ),
