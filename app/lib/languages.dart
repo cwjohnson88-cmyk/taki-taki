@@ -35,6 +35,7 @@ const Set<OcrScript> kMlKitScripts = {
 /// here only after bundling its `<lang>.traineddata` and confirming it runs.
 const Set<OcrScript> kBundledTesseractScripts = {
   OcrScript.thai,
+  OcrScript.cyrillic, // Russian (rus.traineddata)
 };
 
 class AppLanguage {
