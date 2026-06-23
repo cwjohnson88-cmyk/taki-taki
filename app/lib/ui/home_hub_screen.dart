@@ -30,29 +30,57 @@ const Widget _phoneLinkIcon = Row(
   ],
 );
 
-/// Two round speech bubbles facing each other (the right one mirror-flipped),
-/// spaced apart — like two sides of a conversation.
-Widget get _talkIcon => SizedBox(
-      width: 74,
-      height: 62,
-      child: Stack(
-        clipBehavior: Clip.none,
-        children: [
-          const Positioned(
-              left: 0,
-              top: 0,
-              child: Icon(Icons.chat_bubble, color: K.blue, size: 42)),
-          Positioned(
-            right: 0,
-            bottom: 0,
-            child: Transform.flip(
-              flipX: true,
-              child: const Icon(Icons.chat_bubble, color: K.blue, size: 34),
-            ),
-          ),
-        ],
-      ),
-    );
+/// A circular speech bubble with a tail (comic style). [tailRight] mirrors it.
+class _BubblePainter extends CustomPainter {
+  const _BubblePainter({required this.tailRight});
+  final bool tailRight;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final Paint p = Paint()
+      ..color = K.blue
+      ..isAntiAlias = true;
+    final double d = size.width;
+    final double r = d * 0.44;
+    final Offset c = Offset(d / 2, d * 0.44);
+    canvas.drawCircle(c, r, p);
+    final double s = tailRight ? 1.0 : -1.0;
+    final Path tail = Path()
+      ..moveTo(c.dx + s * r * 0.10, c.dy + r * 0.70)
+      ..lineTo(c.dx + s * r * 0.95, d * 0.99)
+      ..lineTo(c.dx + s * r * 0.68, c.dy + r * 0.45)
+      ..close();
+    canvas.drawPath(tail, p);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
+
+/// Two circular speech bubbles facing each other, spaced apart — a conversation.
+const Widget _talkIcon = SizedBox(
+  width: 78,
+  height: 66,
+  child: Stack(
+    clipBehavior: Clip.none,
+    children: [
+      Positioned(
+          left: 0,
+          top: 0,
+          child: SizedBox(
+              width: 46,
+              height: 46,
+              child: CustomPaint(painter: _BubblePainter(tailRight: false)))),
+      Positioned(
+          right: 0,
+          bottom: 0,
+          child: SizedBox(
+              width: 40,
+              height: 40,
+              child: CustomPaint(painter: _BubblePainter(tailRight: true)))),
+    ],
+  ),
+);
 
 class HomeHubScreen extends StatelessWidget {
   const HomeHubScreen({
@@ -96,7 +124,8 @@ class HomeHubScreen extends StatelessWidget {
                   fontWeight: FontWeight.w600,
                   letterSpacing: 1)),
           trailing: InkWell(
-            onTap: () => _push(context, SettingsScreen(prefs: prefs)),
+            onTap: () =>
+                _push(context, SettingsScreen(prefs: prefs, machine: machine)),
             borderRadius: BorderRadius.circular(22),
             child: const Icon(Icons.settings, color: K.gold, size: 26),
           ),

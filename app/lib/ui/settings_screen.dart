@@ -1,15 +1,22 @@
-/// Settings — your gender, the cloud translation keys, and (later) your owned
-/// languages + purchases. Styled to the Kalam look.
+/// Settings — your gender + language, cloud keys, your languages, and the Kalam
+/// store (upgrade + Buddy-Pass gifting via QR). Purchases are scaffolded for now
+/// (no payment backend yet); the layout + Buddy-Pass QR flow are real.
 library;
 
 import 'package:flutter/material.dart';
+import 'package:qr_flutter/qr_flutter.dart';
 
 import '../app_prefs.dart';
 import '../brand.dart';
+import '../languages.dart';
+import '../turn/turn_machine.dart';
 
 class SettingsScreen extends StatefulWidget {
-  const SettingsScreen({super.key, required this.prefs});
+  const SettingsScreen({super.key, required this.prefs, this.machine});
   final AppPrefs prefs;
+
+  /// Optional — lets "I speak" change the live session language.
+  final TurnMachine? machine;
 
   @override
   State<SettingsScreen> createState() => _SettingsScreenState();
@@ -23,6 +30,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
   late String _gender = widget.prefs.ownerGender;
   bool _obscure = true;
 
+  String get _myLang =>
+      widget.machine?.myLang ?? widget.prefs.myLang ?? 'en';
+
   @override
   void dispose() {
     _key.dispose();
@@ -30,14 +40,31 @@ class _SettingsScreenState extends State<SettingsScreen> {
     super.dispose();
   }
 
-  Future<void> _save() async {
+  Future<void> _saveKeys() async {
     await widget.prefs.setGoogleApiKey(_key.text);
     await widget.prefs.setGeminiApiKey(_gemini.text);
     await widget.prefs.setOwnerGender(_gender);
     if (!mounted) return;
     ScaffoldMessenger.of(context)
         .showSnackBar(const SnackBar(content: Text('Saved')));
-    Navigator.of(context).pop();
+  }
+
+  Future<void> _pickMyLang() async {
+    final String? code =
+        await kLanguageSheet(context, current: _myLang, title: 'You speak');
+    if (code == null) return;
+    await widget.machine?.setMyLang(code);
+    if (mounted) setState(() {});
+  }
+
+  void _soon() {
+    ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Coming soon — store not live yet.')));
+  }
+
+  void _buddyPass() {
+    Navigator.of(context)
+        .push(MaterialPageRoute<void>(builder: (_) => const BuddyPassScreen()));
   }
 
   @override
@@ -49,7 +76,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          _label('Your gender'),
+          _label('You'),
           _hint('Used so you speak with the correct forms (Thai ครับ / ค่ะ).'),
           const SizedBox(height: 10),
           Row(
@@ -59,6 +86,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
               _genderButton('female', 'Female  ค่ะ', Icons.female),
             ],
           ),
+          const SizedBox(height: 12),
+          _row(Icons.record_voice_over, 'I speak', languageName(_myLang),
+              _pickMyLang),
           const SizedBox(height: 26),
           _label('Cloud translation'),
           _hint(cloudOn
@@ -68,12 +98,22 @@ class _SettingsScreenState extends State<SettingsScreen> {
           _field(_key, 'Google Cloud API key'),
           const SizedBox(height: 14),
           _field(_gemini, 'Gemini API key (optional)'),
-          const SizedBox(height: 28),
-          KActionButton(icon: Icons.check, label: 'Save', onTap: _save),
+          const SizedBox(height: 14),
+          KActionButton(icon: Icons.check, label: 'Save keys', onTap: _saveKeys),
           const SizedBox(height: 26),
-          _label('Languages & upgrades'),
-          _hint('Your installed languages and purchases will live here.'),
-          const SizedBox(height: 8),
+          _label('Languages'),
+          _hint('All languages are included and work offline once prepared.'),
+          const SizedBox(height: 10),
+          _row(Icons.translate, 'Get more languages', 'Browse', _soon),
+          const SizedBox(height: 26),
+          _label('Kalam store'),
+          const SizedBox(height: 10),
+          _storeCard(Icons.workspace_premium, 'Upgrade to Full',
+              'Unlock every feature, no limits', _soon),
+          const SizedBox(height: 12),
+          _storeCard(Icons.qr_code_2, 'Gift a Buddy-Pass',
+              'Give someone a 7-day full pass by QR', _buddyPass),
+          const SizedBox(height: 16),
         ],
       ),
     );
@@ -81,11 +121,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   Widget _label(String text) => Text(text,
       style: const TextStyle(
-          color: K.cream, fontSize: 17, fontWeight: FontWeight.w600));
+          color: K.cream, fontSize: 18, fontWeight: FontWeight.w600));
 
   Widget _hint(String text) => Padding(
         padding: const EdgeInsets.only(top: 4),
-        child: Text(text, style: const TextStyle(color: K.navyMuted, fontSize: 13)),
+        child:
+            Text(text, style: const TextStyle(color: K.navyMuted, fontSize: 14)),
       );
 
   Widget _genderButton(String value, String label, IconData icon) {
@@ -109,10 +150,79 @@ class _SettingsScreenState extends State<SettingsScreen> {
               Text(label,
                   style: TextStyle(
                       color: active ? K.cream : K.navy,
-                      fontSize: 15,
+                      fontSize: 16,
                       fontWeight: FontWeight.w600)),
             ],
           ),
+        ),
+      ),
+    );
+  }
+
+  /// A tappable cream row: icon + title + trailing value + chevron.
+  Widget _row(IconData icon, String title, String value, VoidCallback onTap) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(K.rBox),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+        decoration: BoxDecoration(
+          color: K.cream,
+          borderRadius: BorderRadius.circular(K.rBox),
+          border: Border.all(color: K.gold, width: K.boxBorder),
+        ),
+        child: Row(
+          children: [
+            Icon(icon, color: K.blue, size: 24),
+            const SizedBox(width: 12),
+            Text(title,
+                style: const TextStyle(
+                    color: K.navy, fontSize: 16, fontWeight: FontWeight.w600)),
+            const Spacer(),
+            Text(value,
+                style: const TextStyle(color: K.creamMuted, fontSize: 15)),
+            const Icon(Icons.chevron_right, color: K.gold, size: 22),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// A bigger store card: icon + title + subtitle.
+  Widget _storeCard(
+      IconData icon, String title, String subtitle, VoidCallback onTap) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(K.rTile),
+      child: Container(
+        padding: const EdgeInsets.all(15),
+        decoration: BoxDecoration(
+          color: K.cream,
+          borderRadius: BorderRadius.circular(K.rTile),
+          border: Border.all(color: K.gold, width: K.pillBorder),
+        ),
+        child: Row(
+          children: [
+            Icon(icon, color: K.blue, size: 32),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(title,
+                      style: const TextStyle(
+                          color: K.navy,
+                          fontSize: 17,
+                          fontWeight: FontWeight.w600)),
+                  const SizedBox(height: 2),
+                  Text(subtitle,
+                      style:
+                          const TextStyle(color: K.creamMuted, fontSize: 14)),
+                ],
+              ),
+            ),
+            const Icon(Icons.chevron_right, color: K.gold, size: 24),
+          ],
         ),
       ),
     );
@@ -141,6 +251,88 @@ class _SettingsScreenState extends State<SettingsScreen> {
               color: K.gold),
           onPressed: () => setState(() => _obscure = !_obscure),
         ),
+      ),
+    );
+  }
+}
+
+/// Buddy-Pass — gift a temporary full pass. Generates a QR the recipient scans
+/// in the free app. Payment is a preview placeholder for now.
+class BuddyPassScreen extends StatefulWidget {
+  const BuddyPassScreen({super.key});
+
+  @override
+  State<BuddyPassScreen> createState() => _BuddyPassScreenState();
+}
+
+class _BuddyPassScreenState extends State<BuddyPassScreen> {
+  bool _bought = false;
+  late final String _token =
+      'KALAM-PASS-7D-${DateTime.now().millisecondsSinceEpoch.toRadixString(36).toUpperCase()}';
+
+  @override
+  Widget build(BuildContext context) {
+    return KFrame(
+      title: 'Buddy-Pass',
+      onBack: () => Navigator.of(context).pop(),
+      body: ListView(
+        padding: const EdgeInsets.all(18),
+        children: [
+          const Text(
+              'Met someone you want to talk to? Gift them a 7-day full pass. '
+              'They install the free Kalam app and scan your code — then you can '
+              'both communicate right away.',
+              style: TextStyle(color: K.cream, fontSize: 16, height: 1.5)),
+          const SizedBox(height: 22),
+          if (!_bought) ...[
+            KActionButton(
+              icon: Icons.card_giftcard,
+              label: 'Buy a 7-day pass',
+              onTap: () => setState(() => _bought = true),
+            ),
+            const SizedBox(height: 12),
+            const Center(
+              child: Text('Payment coming soon — this is a preview.',
+                  style: TextStyle(color: K.navyMuted, fontSize: 13)),
+            ),
+          ] else ...[
+            Center(
+              child: Container(
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: K.cream,
+                  borderRadius: BorderRadius.circular(K.rTile),
+                  border: Border.all(color: K.gold, width: K.tileBorder),
+                ),
+                child: Column(
+                  children: [
+                    QrImageView(
+                      data: _token,
+                      version: QrVersions.auto,
+                      size: 210,
+                      backgroundColor: K.cream,
+                      eyeStyle: const QrEyeStyle(
+                          eyeShape: QrEyeShape.square, color: K.navy),
+                      dataModuleStyle: const QrDataModuleStyle(
+                          dataModuleShape: QrDataModuleShape.square,
+                          color: K.navy),
+                    ),
+                    const SizedBox(height: 10),
+                    Text(_token,
+                        style: const TextStyle(
+                            color: K.creamMuted, fontSize: 12)),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 18),
+            const Text(
+                'Have your friend open Kalam and scan this. Their 7-day full '
+                'access starts when they scan.',
+                textAlign: TextAlign.center,
+                style: TextStyle(color: K.cream, fontSize: 15, height: 1.5)),
+          ],
+        ],
       ),
     );
   }

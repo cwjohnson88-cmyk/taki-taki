@@ -31,6 +31,8 @@ dependencies:
   rxdart: ^0.27.7 # BehaviorSubject feeds the streaming audio (re-listenable on restart)
   # Offline phone-to-phone link for paired conversation mode (Bluetooth/Wi-Fi Direct).
   nearby_connections: ^4.2.0
+  # Buddy-Pass: generate a QR code to gift a temporary pass.
+  qr_flutter: ^4.1.0
 dev_dependencies:
   flutter_test:
     sdk: flutter
