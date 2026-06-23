@@ -29,6 +29,7 @@ import '../pipeline/preparable.dart';
 import '../pipeline/speech_recognizer.dart';
 import '../pipeline/synthesizer.dart';
 import '../pipeline/translator.dart';
+import '../safety/profanity.dart';
 import 'turn_state.dart';
 
 class TurnMachine extends ChangeNotifier {
@@ -268,11 +269,19 @@ class TurnMachine extends ChangeNotifier {
       return;
     }
 
+    final Turn turn = _turn!;
+
+    // Outgoing content filter: never transmit explicit words YOU said to the
+    // other person (Quick Chat). Incoming speech (theirs→mine) is left intact so
+    // you understand what was said. Learn is never filtered.
+    if (turn.direction == TurnDirection.mineToTheirs) {
+      text = maskProfanity(text, turn.sourceLang);
+    }
+
     sourceText = text;
 
     // If the OTHER person just spoke Thai, detect their gender from their own
     // markers (ค่ะ/ฉัน → female, ครับ/ผม → male). Manual override wins.
-    final Turn turn = _turn!;
     if (turn.direction == TurnDirection.theirsToMine &&
         languageFor(turn.sourceLang).mtCode == 'th' &&
         !_partnerGenderManual) {

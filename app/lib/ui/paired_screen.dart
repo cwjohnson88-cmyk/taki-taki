@@ -35,6 +35,7 @@ import '../pipeline/pipeline_events.dart';
 import '../pipeline/speech_recognizer.dart';
 import '../pipeline/synthesizer.dart';
 import '../pipeline/translator.dart';
+import '../safety/profanity.dart';
 import '../saved/saved_store.dart';
 
 enum _Stage { role, hosting, joining, connected }
@@ -510,7 +511,9 @@ class _PairedScreenState extends State<PairedScreen> {
   }
 
   Future<void> _translateAndSend(String text) async {
-    final String t = text.trim();
+    // Content filter: never transmit explicit words to your partner (you can
+    // still study them in Learn). Applied to what YOU said, before translation.
+    final String t = maskProfanity(text.trim(), widget.myLang);
     if (t.isEmpty || _peerLang.isEmpty || _peerId == null) return;
     String translation = '';
     try {
