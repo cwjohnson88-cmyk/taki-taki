@@ -1,26 +1,19 @@
-/// Take-turns UI shell (take-turns spec §5). Wires the [TurnMachine] to:
-///   - a tap-to-talk control tied to the current direction
-///   - a dual live transcript (recognized source + translated target)
-///   - a direction indicator ("who's speaking which language")
-///   - a recording indicator (COMPLIANCE — visible whenever the mic captures)
-///
-/// Shell only: no styling polish, no real audio. Stubs throw if invoked — that is
-/// expected until a vendor is wired (ask first).
+/// Talk (take-turns) — two people share one phone, tapping turns. Styled to the
+/// Kalam look. Wires the [TurnMachine] to: a language switcher, a live dual
+/// transcript (heard + translation), a recording indicator (COMPLIANCE — visible
+/// whenever the mic captures), a guest-gender toggle, and per-direction talk
+/// buttons. Owner gender + other modes live elsewhere (Settings / the hub).
 library;
 
 import 'package:flutter/material.dart';
 
 import '../app_prefs.dart';
+import '../brand.dart';
 import '../languages.dart';
 import '../phrasebook/phrasebook.dart';
 import '../phrasebook/thai_gender.dart';
 import '../turn/turn_machine.dart';
 import '../turn/turn_state.dart';
-import 'ambient_screen.dart';
-import 'ocr_screen.dart';
-import 'paired_screen.dart';
-import 'settings_screen.dart';
-import 'teaching_screen.dart';
 
 class TakeTurnsScreen extends StatefulWidget {
   const TakeTurnsScreen({
@@ -41,271 +34,116 @@ class TakeTurnsScreen extends StatefulWidget {
 class _TakeTurnsScreenState extends State<TakeTurnsScreen> {
   TurnMachine get machine => widget.machine;
 
-  Future<void> _toggleGender() async {
-    final String next =
-        widget.prefs.ownerGender == 'male' ? 'female' : 'male';
-    await widget.prefs.setOwnerGender(next);
-    if (mounted) setState(() {});
-  }
-
   @override
   void initState() {
     super.initState();
-    // Warm up on-device models before the first turn (shows "preparing").
     WidgetsBinding.instance.addPostFrameCallback((_) => machine.prepareSession());
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Take Turns'),
-        actions: [
-          TextButton.icon(
-            onPressed: _toggleGender,
-            icon: Icon(widget.prefs.ownerGender == 'female'
-                ? Icons.female
-                : Icons.male),
-            label: Text(widget.prefs.ownerGender == 'female' ? 'ค่ะ' : 'ครับ'),
-            style: TextButton.styleFrom(foregroundColor: Colors.white),
-          ),
-          IconButton(
-            tooltip: 'Listen / overhear',
-            icon: const Icon(Icons.hearing),
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (_) => AmbientScreen(
-                  prefs: widget.prefs,
-                  sourceLang: machine.theirLang,
-                  targetLang: machine.myLang,
-                ),
-              ),
-            ),
-          ),
-          IconButton(
-            tooltip: 'Paired (two phones)',
-            icon: const Icon(Icons.devices),
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (_) => PairedScreen(
-                  prefs: widget.prefs,
-                  myLang: machine.myLang,
-                ),
-              ),
-            ),
-          ),
-          IconButton(
-            tooltip: 'Learn / practice',
-            icon: const Icon(Icons.school),
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (_) => TeachingScreen(
-                  prefs: widget.prefs,
-                  phrasebook: widget.phrasebook,
-                  myLang: machine.myLang,
-                  theirLang: machine.theirLang,
-                ),
-              ),
-            ),
-          ),
-          IconButton(
-            tooltip: 'Camera translate',
-            icon: const Icon(Icons.camera_alt),
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (_) => OcrScreen(
-                  myLang: machine.myLang,
-                  theirLang: machine.theirLang,
-                ),
-              ),
-            ),
-          ),
-          IconButton(
-            tooltip: 'Settings',
-            icon: const Icon(Icons.settings),
-            onPressed: () async {
-              await Navigator.of(context).push(MaterialPageRoute<void>(
-                builder: (_) => SettingsScreen(prefs: widget.prefs),
-              ));
-              if (mounted) setState(() {}); // reflect gender/key changes
-            },
-          ),
-        ],
-      ),
-      body: ListenableBuilder(
-        listenable: machine,
-        builder: (context, _) {
-          if (machine.state == TurnState.preparing) {
-            return const _PreparingView();
-          }
-          return Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                _DirectionBar(machine: machine),
-                const SizedBox(height: 4),
-                _PartnerGenderChip(machine: machine),
-                const SizedBox(height: 8),
-                _RecordingIndicator(isRecording: machine.isRecording),
-                const SizedBox(height: 16),
-                Expanded(
-                  child: _DualTranscript(
-                    sourceLabel: languageName(
-                        machine.currentTurn?.sourceLang ?? machine.myLang),
-                    targetLabel: languageName(
-                        machine.currentTurn?.targetLang ?? machine.theirLang),
-                    sourceText: machine.sourceText,
-                    targetText: machine.targetText,
-                  ),
-                ),
-                if (machine.errorMessage != null)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 8),
-                    child: Text(
-                      machine.errorMessage!,
-                      style: TextStyle(color: Theme.of(context).colorScheme.error),
+    return ListenableBuilder(
+      listenable: machine,
+      builder: (context, _) {
+        final bool idle = machine.state == TurnState.idle;
+        return KFrame(
+          title: 'Talk',
+          onBack: () => Navigator.of(context).pop(),
+          trailing: _GuestGender(machine: machine),
+          body: machine.state == TurnState.preparing
+              ? const _PreparingView()
+              : Column(
+                  children: [
+                    KLangBar(
+                      left: languageName(machine.myLang),
+                      right: languageName(machine.theirLang),
+                      onTapLeft: idle
+                          ? () => _pickLanguage(context,
+                              title: 'Your language',
+                              current: machine.myLang,
+                              onPick: machine.setMyLang)
+                          : null,
+                      onTapRight: idle
+                          ? () => _pickLanguage(context,
+                              title: 'Their language',
+                              current: machine.theirLang,
+                              onPick: machine.setTheirLang)
+                          : null,
+                      onSwap: idle ? machine.swapLanguages : null,
                     ),
-                  ),
-                _StatePill(state: machine.state),
-                const SizedBox(height: 12),
-                _TalkButtons(machine: machine),
-              ],
-            ),
-          );
-        },
-      ),
+                    _RecordingIndicator(isRecording: machine.isRecording),
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(14, 4, 14, 4),
+                        child: _DualTranscript(
+                          sourceLabel: languageName(
+                              machine.currentTurn?.sourceLang ?? machine.myLang),
+                          targetLabel: languageName(
+                              machine.currentTurn?.targetLang ?? machine.theirLang),
+                          sourceText: machine.sourceText,
+                          targetText: machine.targetText,
+                        ),
+                      ),
+                    ),
+                    if (machine.errorMessage != null)
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+                        child: Text(machine.errorMessage!,
+                            style: const TextStyle(color: K.stop)),
+                      ),
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(14, 6, 14, 14),
+                      child: _TalkButtons(machine: machine),
+                    ),
+                  ],
+                ),
+        );
+      },
     );
   }
 }
 
-/// Live "who am I talking with" indicator. Auto-detected from the other person's
-/// Thai gender markers; tap to override (unknown → male → female → unknown).
-class _PartnerGenderChip extends StatelessWidget {
-  const _PartnerGenderChip({required this.machine});
+/// Guest (partner) gender toggle for the header corner — man | woman. Owner's
+/// gender lives in Settings; this sets who you're talking TO for a quick encounter.
+class _GuestGender extends StatelessWidget {
+  const _GuestGender({required this.machine});
   final TurnMachine machine;
 
   @override
   Widget build(BuildContext context) {
-    final Gender? g = machine.partnerGender;
-    final IconData icon = g == Gender.female
-        ? Icons.female
-        : g == Gender.male
-            ? Icons.male
-            : Icons.person_outline;
-    final String who = g == Gender.female
-        ? 'a woman'
-        : g == Gender.male
-            ? 'a man'
-            : 'unknown';
-    final String tag = g == null
-        ? ' — tap to set'
-        : machine.partnerGenderAuto
-            ? ' (detected)'
-            : ' (manual)';
-    return Center(
-      child: ActionChip(
-        avatar: Icon(icon, size: 18),
-        label: Text('Talking with: $who$tag'),
-        onPressed: machine.cyclePartnerGender,
-        visualDensity: VisualDensity.compact,
-      ),
-    );
-  }
-}
+    Widget seg(Gender g, IconData icon) {
+      final bool active = machine.partnerGender == g;
+      return InkWell(
+        onTap: () => machine.setPartnerGender(g),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 4),
+          color: active ? K.gold : K.navy,
+          child: Icon(icon,
+              size: 18, color: active ? K.navy : K.navyMuted),
+        ),
+      );
+    }
 
-/// Shown during one-time on-device model setup (first launch).
-class _PreparingView extends StatelessWidget {
-  const _PreparingView();
-
-  @override
-  Widget build(BuildContext context) {
-    return const Center(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          CircularProgressIndicator(),
-          SizedBox(height: 16),
-          Text('Preparing offline languages…'),
-          SizedBox(height: 4),
-          Text(
-            'One-time download. Works offline afterward.',
-            style: TextStyle(fontSize: 12, color: Colors.grey),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-/// Direction indicator with tappable language pickers + one-tap swap (spec §4, §5).
-class _DirectionBar extends StatelessWidget {
-  const _DirectionBar({required this.machine});
-  final TurnMachine machine;
-
-  @override
-  Widget build(BuildContext context) {
-    final bool idle = machine.state == TurnState.idle;
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    return Column(
+      mainAxisSize: MainAxisSize.min,
       children: [
-        _LangChip(
-          label: 'You',
-          code: machine.myLang,
-          onTap: idle
-              ? () => _pickLanguage(context,
-                  title: 'Your language',
-                  current: machine.myLang,
-                  onPick: machine.setMyLang)
-              : null,
-        ),
-        IconButton(
-          tooltip: 'Swap languages',
-          icon: const Icon(Icons.swap_horiz),
-          onPressed: idle ? machine.swapLanguages : null,
-        ),
-        _LangChip(
-          label: 'Them',
-          code: machine.theirLang,
-          onTap: idle
-              ? () => _pickLanguage(context,
-                  title: 'Their language',
-                  current: machine.theirLang,
-                  onPick: machine.setTheirLang)
-              : null,
+        const Text('GUEST',
+            style: TextStyle(color: K.gold, fontSize: 9, letterSpacing: 0.5)),
+        const SizedBox(height: 2),
+        ClipRRect(
+          borderRadius: BorderRadius.circular(10),
+          child: Container(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(10),
+              border: Border.all(color: K.gold, width: 2),
+            ),
+            child: Row(mainAxisSize: MainAxisSize.min, children: [
+              seg(Gender.male, Icons.male),
+              seg(Gender.female, Icons.female),
+            ]),
+          ),
         ),
       ],
-    );
-  }
-}
-
-class _LangChip extends StatelessWidget {
-  const _LangChip({required this.label, required this.code, this.onTap});
-  final String label;
-  final String code;
-  final VoidCallback? onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Expanded(
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(8),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
-          child: Column(
-            children: [
-              Text(label, style: Theme.of(context).textTheme.labelSmall),
-              const SizedBox(height: 2),
-              Text(
-                languageName(code),
-                textAlign: TextAlign.center,
-                style: const TextStyle(fontWeight: FontWeight.bold),
-              ),
-            ],
-          ),
-        ),
-      ),
     );
   }
 }
@@ -319,6 +157,7 @@ Future<void> _pickLanguage(
 }) async {
   final String? selected = await showModalBottomSheet<String>(
     context: context,
+    backgroundColor: K.navy,
     showDragHandle: true,
     builder: (ctx) => SafeArea(
       child: Column(
@@ -327,7 +166,8 @@ Future<void> _pickLanguage(
         children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-            child: Text(title, style: Theme.of(ctx).textTheme.titleMedium),
+            child: Text(title,
+                style: const TextStyle(color: K.gold, fontSize: 16)),
           ),
           Flexible(
             child: ListView(
@@ -335,9 +175,9 @@ Future<void> _pickLanguage(
               children: [
                 for (final AppLanguage lang in kSupportedLanguages)
                   ListTile(
-                    title: Text(lang.name),
+                    title: Text(lang.name, style: const TextStyle(color: K.cream)),
                     trailing: lang.code == current
-                        ? const Icon(Icons.check)
+                        ? const Icon(Icons.check, color: K.gold)
                         : null,
                     onTap: () => Navigator.pop(ctx, lang.code),
                   ),
@@ -351,21 +191,24 @@ Future<void> _pickLanguage(
   if (selected != null) onPick(selected);
 }
 
-/// COMPLIANCE: must be visible whenever the mic is capturing (spec §5/§7).
+/// COMPLIANCE: visible whenever the mic is capturing.
 class _RecordingIndicator extends StatelessWidget {
   const _RecordingIndicator({required this.isRecording});
   final bool isRecording;
 
   @override
   Widget build(BuildContext context) {
-    if (!isRecording) return const SizedBox(height: 20);
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: const [
-        Icon(Icons.fiber_manual_record, color: Colors.red, size: 14),
-        SizedBox(width: 6),
-        Text('Recording', style: TextStyle(color: Colors.red)),
-      ],
+    if (!isRecording) return const SizedBox(height: 22);
+    return const Padding(
+      padding: EdgeInsets.symmetric(vertical: 3),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(Icons.fiber_manual_record, color: K.stop, size: 13),
+          SizedBox(width: 6),
+          Text('Recording', style: TextStyle(color: K.stop, fontSize: 13)),
+        ],
+      ),
     );
   }
 }
@@ -386,55 +229,55 @@ class _DualTranscript extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Expanded(child: _Pane(label: 'Heard ($sourceLabel)', text: sourceText)),
+        Expanded(child: _Pane(label: 'Heard · $sourceLabel', text: sourceText, mine: true)),
         const SizedBox(height: 12),
-        Expanded(child: _Pane(label: 'Translation ($targetLabel)', text: targetText)),
+        Expanded(child: _Pane(label: 'Translation · $targetLabel', text: targetText, mine: false)),
       ],
     );
   }
 }
 
 class _Pane extends StatelessWidget {
-  const _Pane({required this.label, required this.text});
+  const _Pane({required this.label, required this.text, required this.mine});
   final String label;
   final String text;
+  final bool mine;
 
   @override
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(12),
+      padding: const EdgeInsets.all(13),
       decoration: BoxDecoration(
-        border: Border.all(color: Theme.of(context).dividerColor),
-        borderRadius: BorderRadius.circular(8),
+        color: mine ? K.blue : K.cream,
+        borderRadius: BorderRadius.circular(K.rBox),
+        border: Border.all(color: K.gold, width: K.boxBorder),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(label, style: Theme.of(context).textTheme.labelMedium),
+          Text(label,
+              style: TextStyle(
+                  color: mine ? const Color(0xFFD8C79A) : K.creamMuted,
+                  fontSize: 12,
+                  fontWeight: FontWeight.w600)),
           const SizedBox(height: 6),
-          Text(text.isEmpty ? '…' : text),
+          Expanded(
+            child: SingleChildScrollView(
+              child: Text(text.isEmpty ? '…' : text,
+                  style: TextStyle(
+                      color: mine ? K.cream : K.navy,
+                      fontSize: 19,
+                      fontWeight: FontWeight.w600)),
+            ),
+          ),
         ],
       ),
     );
   }
 }
 
-class _StatePill extends StatelessWidget {
-  const _StatePill({required this.state});
-  final TurnState state;
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Chip(label: Text(state.name.toUpperCase())),
-    );
-  }
-}
-
-/// Two talk buttons (explicit per-turn direction — spec §4 default).
-/// Hold-to-talk would call startTurn on press-down and endTurn on release; this
-/// shell uses tap to start / tap to end for simplicity.
+/// Two talk buttons (per-direction). Capturing → a single Stop button.
 class _TalkButtons extends StatelessWidget {
   const _TalkButtons({required this.machine});
   final TurnMachine machine;
@@ -445,33 +288,58 @@ class _TalkButtons extends StatelessWidget {
     final bool capturing = machine.state == TurnState.capturing;
 
     if (capturing) {
-      return FilledButton.icon(
-        onPressed: machine.endTurn,
-        icon: const Icon(Icons.stop),
-        label: const Text('Stop & translate'),
+      return KActionButton(
+        icon: Icons.stop,
+        iconColor: K.stop,
+        label: 'Stop & translate',
+        onTap: machine.endTurn,
       );
     }
 
     return Row(
       children: [
         Expanded(
-          child: FilledButton(
-            onPressed: idle
+          child: KActionButton(
+            icon: Icons.mic,
+            label: languageName(machine.myLang),
+            onTap: idle
                 ? () => machine.startTurn(TurnDirection.mineToTheirs)
                 : null,
-            child: Text('Talk (${languageName(machine.myLang)})'),
           ),
         ),
         const SizedBox(width: 12),
         Expanded(
-          child: FilledButton(
-            onPressed: idle
+          child: KActionButton(
+            icon: Icons.mic,
+            label: languageName(machine.theirLang),
+            onTap: idle
                 ? () => machine.startTurn(TurnDirection.theirsToMine)
                 : null,
-            child: Text('Talk (${languageName(machine.theirLang)})'),
           ),
         ),
       ],
+    );
+  }
+}
+
+/// Shown during one-time on-device model setup.
+class _PreparingView extends StatelessWidget {
+  const _PreparingView();
+
+  @override
+  Widget build(BuildContext context) {
+    return const Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          CircularProgressIndicator(color: K.gold),
+          SizedBox(height: 16),
+          Text('Preparing offline languages…', style: TextStyle(color: K.cream)),
+          SizedBox(height: 4),
+          Text('One-time download. Works offline afterward.',
+              style: TextStyle(fontSize: 12, color: K.navyMuted)),
+        ],
+      ),
     );
   }
 }

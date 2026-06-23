@@ -67,6 +67,19 @@ class TurnMachine extends ChangeNotifier {
   bool _partnerGenderManual = false;
   bool get partnerGenderAuto => !_partnerGenderManual;
 
+  /// Set the partner's gender explicitly (manual override) — for a two-option
+  /// guest toggle. Tapping the active one again clears back to auto-detect.
+  void setPartnerGender(Gender g) {
+    if (partnerGender == g && _partnerGenderManual) {
+      partnerGender = null;
+      _partnerGenderManual = false;
+    } else {
+      partnerGender = g;
+      _partnerGenderManual = true;
+    }
+    notifyListeners();
+  }
+
   /// Tap-cycle: unknown(auto) → male → female → unknown(auto).
   void cyclePartnerGender() {
     if (partnerGender == null) {
