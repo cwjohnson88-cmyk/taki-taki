@@ -21,6 +21,7 @@ import '../pipeline/speech_recognizer.dart';
 import '../pipeline/synthesizer.dart';
 import '../saved/saved_store.dart';
 import '../teaching/teacher.dart';
+import 'practice_screen.dart';
 
 class TeachingScreen extends StatefulWidget {
   const TeachingScreen({
@@ -190,13 +191,19 @@ class _TeachingScreenState extends State<TeachingScreen> {
     _play();
   }
 
-  void _play() {
+  void _play({bool slow = false}) {
     final TeachingResult? r = _result;
     if (r == null || r.translation.isEmpty) return;
     _tts.stop();
     _tts
-        .speak(r.translation, _theirLang, voiceGender: genderToString(_gender))
+        .speak(r.translation, _theirLang,
+            voiceGender: genderToString(_gender), rate: slow ? 0.6 : 1.0)
         .listen((_) {}, onError: (_) {});
+  }
+
+  void _openPractice() {
+    Navigator.of(context).push(MaterialPageRoute<void>(
+        builder: (_) => PracticeScreen(prefs: widget.prefs)));
   }
 
   Future<void> _pickLang({required bool mine}) async {
@@ -285,38 +292,68 @@ class _TeachingScreenState extends State<TeachingScreen> {
                       : _result != null
                           ? _Lesson(heard: _heard, result: _result!)
                           : Center(
-                              child: Text(
-                                  _heard.isEmpty
-                                      ? 'Tap "Say a phrase" and speak in ${languageName(_myLang)}.'
-                                      : 'You said: $_heard',
-                                  textAlign: TextAlign.center,
-                                  style: const TextStyle(
-                                      color: K.navyMuted, fontSize: 15)),
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Padding(
+                                    padding:
+                                        const EdgeInsets.symmetric(horizontal: 20),
+                                    child: Text(
+                                        _heard.isEmpty
+                                            ? 'Tap "Say a phrase" and speak in ${languageName(_myLang)}.'
+                                            : 'You said: $_heard',
+                                        textAlign: TextAlign.center,
+                                        style: const TextStyle(
+                                            color: K.navyMuted,
+                                            fontSize: 16,
+                                            height: 1.4)),
+                                  ),
+                                  if (_heard.isEmpty) ...[
+                                    const SizedBox(height: 24),
+                                    SizedBox(
+                                      width: 240,
+                                      child: KActionButton(
+                                        icon: Icons.school,
+                                        label: 'Practice saved phrases',
+                                        thick: false,
+                                        onTap: _openPractice,
+                                      ),
+                                    ),
+                                  ],
+                                ],
+                              ),
                             ),
             ),
             const SizedBox(height: 10),
-            Row(
-              children: [
-                Expanded(
-                  flex: 2,
-                  child: KActionButton(
-                    icon: Icons.volume_up,
-                    label: 'Hear it',
-                    thick: false,
-                    onTap: _result != null ? _play : null,
+            if (_result != null) ...[
+              Row(
+                children: [
+                  Expanded(
+                    child: KActionButton(
+                      icon: Icons.volume_up,
+                      label: 'Hear it',
+                      thick: false,
+                      onTap: () => _play(),
+                    ),
                   ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  flex: 3,
-                  child: KActionButton(
-                    icon: _listening ? Icons.stop : Icons.mic,
-                    iconColor: _listening ? K.stop : K.blue,
-                    label: _listening ? 'Stop' : 'Say a phrase',
-                    onTap: _toggleListen,
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: KActionButton(
+                      icon: Icons.slow_motion_video,
+                      label: 'Slower',
+                      thick: false,
+                      onTap: () => _play(slow: true),
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
+              const SizedBox(height: 10),
+            ],
+            KActionButton(
+              icon: _listening ? Icons.stop : Icons.mic,
+              iconColor: _listening ? K.stop : K.blue,
+              label: _listening ? 'Stop' : 'Say a phrase',
+              onTap: _toggleListen,
             ),
           ],
         ),

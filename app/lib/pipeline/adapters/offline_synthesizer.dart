@@ -71,13 +71,15 @@ class OfflineSynthesizer implements Synthesizer, Preparable {
 
   @override
   Stream<SynthEvent> speak(String text, LangCode targetLang,
-      {String? voiceGender}) {
+      {String? voiceGender, double rate = 1.0}) {
     final StreamController<SynthEvent> out = StreamController<SynthEvent>();
     _active = out;
     () async {
       try {
         final String locale = _toLocale(targetLang);
         await _tts.setLanguage(locale);
+        // flutter_tts ~0.5 is the platform-normal speed on Android; scale by rate.
+        await _tts.setSpeechRate((0.5 * rate).clamp(0.1, 1.0));
         // Pick a real gender-matched voice when the device HAS one (natural).
         // We do NOT pitch-shift a single voice to fake gender — it sounds
         // scratchy/unnatural. Real gendered voices need installed voice data or

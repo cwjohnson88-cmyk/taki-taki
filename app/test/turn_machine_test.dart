@@ -50,7 +50,8 @@ class FakeTranslator implements Translator {
 class FakeSynth implements Synthesizer {
   bool stopped = false;
   @override
-  Stream<SynthEvent> speak(String text, LangCode t, {String? voiceGender}) async* {
+  Stream<SynthEvent> speak(String text, LangCode t,
+      {String? voiceGender, double rate = 1.0}) async* {
     yield const SynthStarted();
     yield const SynthCompleted();
   }

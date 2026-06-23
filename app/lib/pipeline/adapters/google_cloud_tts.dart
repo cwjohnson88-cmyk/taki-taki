@@ -43,7 +43,7 @@ class GoogleCloudTts implements Synthesizer {
 
   @override
   Stream<SynthEvent> speak(String text, LangCode targetLang,
-      {String? voiceGender}) {
+      {String? voiceGender, double rate = 1.0}) {
     final StreamController<SynthEvent> out = StreamController<SynthEvent>();
     () async {
       try {
@@ -59,7 +59,7 @@ class GoogleCloudTts implements Synthesizer {
         }
 
         final _Voice voice = await _pickVoice(targetLang, voiceGender, key);
-        final Uint8List audio = await _synthesize(text, voice, key);
+        final Uint8List audio = await _synthesize(text, voice, key, rate);
 
         // Play from a temp WAV file — far more reliable than streaming bytes
         // (which crackled on Android).
@@ -112,7 +112,8 @@ class GoogleCloudTts implements Synthesizer {
     await _player.stop();
   }
 
-  Future<Uint8List> _synthesize(String text, _Voice v, String key) async {
+  Future<Uint8List> _synthesize(
+      String text, _Voice v, String key, double rate) async {
     final http.Response resp = await http
         .post(
           Uri.parse(
@@ -125,6 +126,7 @@ class GoogleCloudTts implements Synthesizer {
             'audioConfig': {
               'audioEncoding': 'LINEAR16',
               'sampleRateHertz': 24000,
+              'speakingRate': rate.clamp(0.25, 4.0),
             },
           }),
         )

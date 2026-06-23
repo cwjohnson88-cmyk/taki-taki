@@ -19,8 +19,10 @@ abstract interface class Synthesizer {
   /// [voiceGender] ('male'/'female') requests a matching voice — the original
   /// speaker's gender, so the listener hears a man's or woman's voice as
   /// appropriate. Best-effort (depends on installed voices).
+  /// [rate] scales speaking speed (1.0 = normal, <1.0 = slower) — used by
+  /// Practice/Learn to play a phrase slowly for mimicking. Best-effort per engine.
   Stream<SynthEvent> speak(String text, LangCode targetLang,
-      {String? voiceGender});
+      {String? voiceGender, double rate = 1.0});
 
   /// Stop playback immediately (barge-in / cancel). Idempotent.
   Future<void> stop();

@@ -11,6 +11,7 @@ import '../pipeline/adapters/hybrid_synthesizer.dart';
 import '../pipeline/adapters/offline_synthesizer.dart';
 import '../pipeline/synthesizer.dart';
 import '../saved/saved_store.dart';
+import 'practice_screen.dart';
 
 class SavedScreen extends StatefulWidget {
   const SavedScreen({super.key, required this.prefs});
@@ -130,10 +131,25 @@ class _SavedScreenState extends State<SavedScreen> {
       return _empty(Icons.lightbulb_outline,
           'No saved phrases yet.\nOn the Learn page, tap the bookmark to save a phrase to study.');
     }
-    return ListView.builder(
-      padding: const EdgeInsets.fromLTRB(12, 8, 12, 16),
-      itemCount: phrases.length,
-      itemBuilder: (context, i) => _phraseCard(phrases[i], i),
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(12, 8, 12, 4),
+          child: KActionButton(
+            icon: Icons.school,
+            label: 'Practice these phrases',
+            onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(
+                builder: (_) => PracticeScreen(prefs: widget.prefs))),
+          ),
+        ),
+        Expanded(
+          child: ListView.builder(
+            padding: const EdgeInsets.fromLTRB(12, 6, 12, 16),
+            itemCount: phrases.length,
+            itemBuilder: (context, i) => _phraseCard(phrases[i], i),
+          ),
+        ),
+      ],
     );
   }
 

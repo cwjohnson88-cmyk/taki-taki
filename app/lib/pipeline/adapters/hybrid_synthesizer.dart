@@ -17,12 +17,12 @@ class HybridSynthesizer implements Synthesizer {
 
   @override
   Stream<SynthEvent> speak(String text, LangCode targetLang,
-      {String? voiceGender}) async* {
+      {String? voiceGender, double rate = 1.0}) async* {
     if (_cloudEnabled()) {
       bool started = false;
       try {
-        await for (final SynthEvent e
-            in _cloud.speak(text, targetLang, voiceGender: voiceGender)) {
+        await for (final SynthEvent e in _cloud.speak(text, targetLang,
+            voiceGender: voiceGender, rate: rate)) {
           if (e is SynthStarted) started = true;
           yield e;
         }
@@ -36,7 +36,7 @@ class HybridSynthesizer implements Synthesizer {
         }
       }
     }
-    yield* _device.speak(text, targetLang, voiceGender: voiceGender);
+    yield* _device.speak(text, targetLang, voiceGender: voiceGender, rate: rate);
   }
 
   @override
