@@ -30,22 +30,29 @@ const Widget _phoneLinkIcon = Row(
   ],
 );
 
-/// Two round speech bubbles, spaced apart (comic style).
-const Widget _talkIcon = SizedBox(
-  width: 74,
-  height: 62,
-  child: Stack(
-    clipBehavior: Clip.none,
-    children: [
-      Positioned(
-          left: 0, top: 0, child: Icon(Icons.chat_bubble, color: K.blue, size: 42)),
-      Positioned(
-          right: 0,
-          bottom: 0,
-          child: Icon(Icons.chat_bubble, color: K.blue, size: 34)),
-    ],
-  ),
-);
+/// Two round speech bubbles facing each other (the right one mirror-flipped),
+/// spaced apart — like two sides of a conversation.
+Widget get _talkIcon => SizedBox(
+      width: 74,
+      height: 62,
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          const Positioned(
+              left: 0,
+              top: 0,
+              child: Icon(Icons.chat_bubble, color: K.blue, size: 42)),
+          Positioned(
+            right: 0,
+            bottom: 0,
+            child: Transform.flip(
+              flipX: true,
+              child: const Icon(Icons.chat_bubble, color: K.blue, size: 34),
+            ),
+          ),
+        ],
+      ),
+    );
 
 class HomeHubScreen extends StatelessWidget {
   const HomeHubScreen({
@@ -146,7 +153,7 @@ class HomeHubScreen extends StatelessWidget {
                               theirLang: machine.theirLang)),
                     ),
                     KTile(
-                      icon: const Icon(Icons.school, color: K.blue, size: 60),
+                      icon: const Icon(Icons.lightbulb, color: K.blue, size: 58),
                       label: 'Learn',
                       onTap: () => _push(
                           context,
@@ -157,7 +164,7 @@ class HomeHubScreen extends StatelessWidget {
                               theirLang: machine.theirLang)),
                     ),
                     KTile(
-                      icon: const Icon(Icons.menu_book, color: K.blue, size: 58),
+                      icon: const Icon(Icons.save, color: K.blue, size: 56),
                       label: 'Saved',
                       onTap: () => _push(context, const SavedScreen()),
                     ),
