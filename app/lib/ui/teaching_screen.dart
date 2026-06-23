@@ -3,6 +3,8 @@
 /// and hear it spoken in your own gender's voice so you can mimic it.
 library;
 
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../app_prefs.dart';
@@ -50,9 +52,15 @@ class _TeachingScreenState extends State<TeachingScreen> {
     widget.phrasebook,
   );
 
+  late String _myLang = widget.myLang;
+  late String _theirLang = widget.theirLang;
   bool _listening = false;
   bool _thinking = false;
   String _heard = '';
+  String _lastPartial = '';
+  bool _turnDone = false;
+  StreamSubscription<AsrEvent>? _asrSub;
+  Timer? _watchdog;
   TeachingResult? _result;
   String? _error;
 
@@ -60,44 +68,89 @@ class _TeachingScreenState extends State<TeachingScreen> {
 
   @override
   void dispose() {
+    _watchdog?.cancel();
+    _asrSub?.cancel();
     _recognizer.cancel();
     _tts.stop();
     super.dispose();
   }
 
-  Future<void> _listen() async {
+  void _toggleListen() {
+    if (_listening) {
+      _stop();
+    } else {
+      _listen();
+    }
+  }
+
+  void _listen() {
+    _turnDone = false;
+    _lastPartial = '';
     setState(() {
       _listening = true;
       _heard = '';
       _result = null;
       _error = null;
     });
-    _recognizer.start(widget.myLang).listen((AsrEvent e) {
-      switch (e) {
-        case AsrPartial(:final text):
-          setState(() => _heard = text);
-        case AsrFinal(:final text):
-          _onHeard(text);
+    _asrSub = _recognizer.start(_myLang).listen(
+      (AsrEvent e) {
+        switch (e) {
+          case AsrPartial(:final text):
+            _lastPartial = text;
+            if (mounted) setState(() => _heard = text);
+          case AsrFinal(:final text):
+            _finish(text);
+        }
+      },
+      onError: (Object e) {
+        if (mounted) {
+          setState(() {
+            _listening = false;
+            _error = 'Could not hear you: $e';
+          });
+        }
+      },
+      onDone: () => _finish(_lastPartial),
+    );
+    // Safety: never leave the button stuck "listening".
+    _watchdog?.cancel();
+    _watchdog = Timer(const Duration(seconds: 15), () {
+      if (_listening && !_turnDone) {
+        _recognizer.finish();
+        _finish(_lastPartial);
       }
-    }, onError: (Object e) {
-      setState(() {
-        _listening = false;
-        _error = 'Could not hear you: $e';
-      });
     });
   }
 
-  Future<void> _stopListen() => _recognizer.finish();
-
-  Future<void> _onHeard(String text) async {
-    setState(() {
-      _listening = false;
-      _heard = text;
-      _thinking = text.trim().isNotEmpty;
+  /// Stop tapped: reset the UI immediately and finalize whatever was heard.
+  void _stop() {
+    setState(() => _listening = false);
+    _recognizer.finish();
+    final String fallback = _lastPartial;
+    Timer(const Duration(milliseconds: 1200), () {
+      if (!_turnDone) _finish(fallback);
     });
-    if (text.trim().isEmpty) return;
+  }
+
+  void _finish(String text) {
+    if (_turnDone) return;
+    _turnDone = true;
+    _watchdog?.cancel();
+    _asrSub?.cancel();
+    final String t = text.trim();
+    if (mounted) {
+      setState(() {
+        _listening = false;
+        _heard = t;
+        _thinking = t.isNotEmpty;
+      });
+    }
+    if (t.isNotEmpty) unawaited(_teachIt(t));
+  }
+
+  Future<void> _teachIt(String text) async {
     final TeachingResult r =
-        await _teacher.teach(text, widget.myLang, widget.theirLang, _gender);
+        await _teacher.teach(text, _myLang, _theirLang, _gender);
     if (!mounted) return;
     setState(() {
       _thinking = false;
@@ -111,9 +164,26 @@ class _TeachingScreenState extends State<TeachingScreen> {
     if (r == null || r.translation.isEmpty) return;
     _tts.stop();
     _tts
-        .speak(r.translation, widget.theirLang,
-            voiceGender: genderToString(_gender))
+        .speak(r.translation, _theirLang, voiceGender: genderToString(_gender))
         .listen((_) {}, onError: (_) {});
+  }
+
+  Future<void> _pickLang({required bool mine}) async {
+    final String? code = await kLanguageSheet(context,
+        current: mine ? _myLang : _theirLang,
+        title: mine ? 'You speak' : 'You want to learn');
+    if (code == null) return;
+    setState(() {
+      if (mine) {
+        _myLang = code;
+        if (_theirLang == code) _theirLang = widget.theirLang;
+      } else {
+        _theirLang = code;
+        if (_myLang == code) _myLang = widget.myLang;
+      }
+      _result = null;
+      _heard = '';
+    });
   }
 
   @override
@@ -128,25 +198,42 @@ class _TeachingScreenState extends State<TeachingScreen> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Container(
-              padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 14),
               decoration: BoxDecoration(
                 color: K.cream,
                 borderRadius: BorderRadius.circular(K.rPill),
                 border: Border.all(color: K.gold, width: K.pillBorder),
               ),
               child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Text('Say ${languageName(widget.myLang)}',
-                      style: const TextStyle(
-                          color: K.navy, fontSize: 16, fontWeight: FontWeight.w600)),
-                  const Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 10),
-                    child: Icon(Icons.arrow_forward, color: K.gold, size: 18),
+                  Expanded(
+                    child: InkWell(
+                      onTap: () => _pickLang(mine: true),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 13),
+                        child: Text('Say ${languageName(_myLang)}',
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(
+                                color: K.navy,
+                                fontSize: 17,
+                                fontWeight: FontWeight.w600)),
+                      ),
+                    ),
                   ),
-                  Text('Learn ${languageName(widget.theirLang)}',
-                      style: const TextStyle(
-                          color: K.navy, fontSize: 16, fontWeight: FontWeight.w600)),
+                  const Icon(Icons.arrow_forward, color: K.gold, size: 20),
+                  Expanded(
+                    child: InkWell(
+                      onTap: () => _pickLang(mine: false),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 13),
+                        child: Text('Learn ${languageName(_theirLang)}',
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(
+                                color: K.navy,
+                                fontSize: 17,
+                                fontWeight: FontWeight.w600)),
+                      ),
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -164,7 +251,7 @@ class _TeachingScreenState extends State<TeachingScreen> {
                           : Center(
                               child: Text(
                                   _heard.isEmpty
-                                      ? 'Tap "Say a phrase" and speak in ${languageName(widget.myLang)}.'
+                                      ? 'Tap "Say a phrase" and speak in ${languageName(_myLang)}.'
                                       : 'You said: $_heard',
                                   textAlign: TextAlign.center,
                                   style: const TextStyle(
@@ -190,7 +277,7 @@ class _TeachingScreenState extends State<TeachingScreen> {
                     icon: _listening ? Icons.stop : Icons.mic,
                     iconColor: _listening ? K.stop : K.blue,
                     label: _listening ? 'Stop' : 'Say a phrase',
-                    onTap: _listening ? _stopListen : _listen,
+                    onTap: _toggleListen,
                   ),
                 ),
               ],

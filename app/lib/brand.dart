@@ -134,7 +134,7 @@ class KFrame extends StatelessWidget {
       backgroundColor: K.navy,
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.all(6),
+          padding: const EdgeInsets.fromLTRB(7, 12, 7, 7),
           child: Container(
             decoration: BoxDecoration(
               color: K.navy,
@@ -156,7 +156,7 @@ class KFrame extends StatelessWidget {
 
   Widget _header(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+      padding: const EdgeInsets.fromLTRB(12, 18, 12, 18),
       decoration: const BoxDecoration(
         border: Border(
             bottom: BorderSide(color: K.gold, width: K.frameBorder)),
@@ -164,13 +164,16 @@ class KFrame extends StatelessWidget {
       child: Row(
         children: [
           SizedBox(
-            width: 44,
+            width: 50,
             child: onBack == null
                 ? const SizedBox.shrink()
                 : InkWell(
                     onTap: onBack,
-                    borderRadius: BorderRadius.circular(22),
-                    child: const Icon(Icons.chevron_left, color: K.gold, size: 30),
+                    borderRadius: BorderRadius.circular(24),
+                    child: const Padding(
+                      padding: EdgeInsets.symmetric(vertical: 4),
+                      child: Icon(Icons.chevron_left, color: K.gold, size: 34),
+                    ),
                   ),
           ),
           Expanded(
@@ -179,13 +182,13 @@ class KFrame extends StatelessWidget {
                   Text(title,
                       style: const TextStyle(
                           color: K.cream,
-                          fontSize: 20,
+                          fontSize: 23,
                           fontWeight: FontWeight.w600,
                           letterSpacing: 0.5)),
             ),
           ),
           SizedBox(
-            width: 44,
+            width: 50,
             child: Align(
                 alignment: Alignment.centerRight,
                 child: trailing ?? const SizedBox.shrink()),
@@ -216,7 +219,7 @@ class KLangBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.fromLTRB(14, 14, 14, 6),
+      margin: const EdgeInsets.fromLTRB(8, 14, 8, 6),
       decoration: BoxDecoration(
         color: K.cream,
         borderRadius: BorderRadius.circular(K.rPill),
@@ -228,11 +231,11 @@ class KLangBar extends StatelessWidget {
             child: InkWell(
               onTap: onTapLeft,
               child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 13),
+                padding: const EdgeInsets.symmetric(vertical: 15),
                 child: Text(left,
                     textAlign: TextAlign.center,
                     style: const TextStyle(
-                        color: K.navy, fontSize: 18, fontWeight: FontWeight.w600)),
+                        color: K.navy, fontSize: 20, fontWeight: FontWeight.w600)),
               ),
             ),
           ),
@@ -240,19 +243,19 @@ class KLangBar extends StatelessWidget {
             onTap: onSwap,
             borderRadius: BorderRadius.circular(20),
             child: const Padding(
-              padding: EdgeInsets.all(4),
-              child: Icon(Icons.swap_horiz, color: K.gold, size: 24),
+              padding: EdgeInsets.all(6),
+              child: Icon(Icons.swap_horiz, color: K.gold, size: 26),
             ),
           ),
           Expanded(
             child: InkWell(
               onTap: onTapRight,
               child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 13),
+                padding: const EdgeInsets.symmetric(vertical: 15),
                 child: Text(right,
                     textAlign: TextAlign.center,
                     style: const TextStyle(
-                        color: K.navy, fontSize: 18, fontWeight: FontWeight.w600)),
+                        color: K.navy, fontSize: 20, fontWeight: FontWeight.w600)),
               ),
             ),
           ),
@@ -262,11 +265,11 @@ class KLangBar extends StatelessWidget {
   }
 }
 
-/// A big color-coded hub tile: large icon, label near the bottom.
+/// A big color-coded hub tile: large icon (any widget), label near the bottom.
 class KTile extends StatelessWidget {
   const KTile(
       {super.key, required this.icon, required this.label, required this.onTap});
-  final IconData icon;
+  final Widget icon;
   final String label;
   final VoidCallback onTap;
 
@@ -281,13 +284,13 @@ class KTile extends StatelessWidget {
           borderRadius: BorderRadius.circular(K.rTile),
           border: Border.all(color: K.gold, width: K.tileBorder),
         ),
-        padding: const EdgeInsets.fromLTRB(10, 16, 10, 12),
+        padding: const EdgeInsets.fromLTRB(10, 16, 10, 13),
         child: Column(
           children: [
-            Expanded(child: Center(child: Icon(icon, color: K.blue, size: 52))),
+            Expanded(child: Center(child: icon)),
             Text(label,
                 style: const TextStyle(
-                    color: K.navy, fontSize: 16, fontWeight: FontWeight.w600)),
+                    color: K.navy, fontSize: 18, fontWeight: FontWeight.w600)),
           ],
         ),
       ),
@@ -330,17 +333,17 @@ class KActionButton extends StatelessWidget {
             border: Border.all(
                 color: K.gold, width: thick ? K.tileBorder : K.pillBorder),
           ),
-          padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 12),
+          padding: const EdgeInsets.symmetric(vertical: 17, horizontal: 12),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(icon, color: iconColor, size: 30),
+              Icon(icon, color: iconColor, size: 33),
               const SizedBox(width: 10),
               Flexible(
                 child: Text(label,
                     style: TextStyle(
                         color: foreground,
-                        fontSize: 17,
+                        fontSize: 19,
                         fontWeight: FontWeight.w600)),
               ),
             ],
@@ -389,14 +392,14 @@ class KBubble extends StatelessWidget {
             Text(primary,
                 style: TextStyle(
                     color: mine ? K.cream : K.navy,
-                    fontSize: 18,
+                    fontSize: 19,
                     fontWeight: FontWeight.w600)),
             if (secondary.isNotEmpty) ...[
               const SizedBox(height: 3),
               Text(secondary,
                   style: TextStyle(
                       color: mine ? const Color(0xFFE3D4A6) : K.creamMuted,
-                      fontSize: 15)),
+                      fontSize: 16)),
             ],
           ],
         ),

@@ -18,6 +18,35 @@ import 'settings_screen.dart';
 import 'take_turns_screen.dart';
 import 'teaching_screen.dart';
 
+/// Two phones with a chain link between them.
+const Widget _phoneLinkIcon = Row(
+  mainAxisSize: MainAxisSize.min,
+  children: [
+    Icon(Icons.smartphone, color: K.blue, size: 46),
+    SizedBox(width: 1),
+    Icon(Icons.link, color: K.blue, size: 24),
+    SizedBox(width: 1),
+    Icon(Icons.smartphone, color: K.blue, size: 46),
+  ],
+);
+
+/// Two round speech bubbles, spaced apart (comic style).
+const Widget _talkIcon = SizedBox(
+  width: 74,
+  height: 62,
+  child: Stack(
+    clipBehavior: Clip.none,
+    children: [
+      Positioned(
+          left: 0, top: 0, child: Icon(Icons.chat_bubble, color: K.blue, size: 42)),
+      Positioned(
+          right: 0,
+          bottom: 0,
+          child: Icon(Icons.chat_bubble, color: K.blue, size: 34)),
+    ],
+  ),
+);
+
 class HomeHubScreen extends StatelessWidget {
   const HomeHubScreen({
     super.key,
@@ -75,14 +104,14 @@ class HomeHubScreen extends StatelessWidget {
               ),
               Expanded(
                 child: GridView.count(
-                  padding: const EdgeInsets.fromLTRB(14, 6, 14, 14),
+                  padding: const EdgeInsets.fromLTRB(12, 16, 12, 14),
                   crossAxisCount: 2,
-                  mainAxisSpacing: 12,
-                  crossAxisSpacing: 12,
+                  mainAxisSpacing: 14,
+                  crossAxisSpacing: 14,
                   childAspectRatio: 1.0,
                   children: [
                     KTile(
-                      icon: Icons.forum,
+                      icon: _talkIcon,
                       label: 'Talk',
                       onTap: () => _push(
                           context,
@@ -92,13 +121,13 @@ class HomeHubScreen extends StatelessWidget {
                               phrasebook: phrasebook)),
                     ),
                     KTile(
-                      icon: Icons.phonelink,
+                      icon: _phoneLinkIcon,
                       label: 'Phone Link',
                       onTap: () => _push(context,
                           PairedScreen(prefs: prefs, myLang: machine.myLang)),
                     ),
                     KTile(
-                      icon: Icons.hearing,
+                      icon: const Icon(Icons.hearing, color: K.blue, size: 60),
                       label: 'Listen',
                       onTap: () => _push(
                           context,
@@ -108,7 +137,7 @@ class HomeHubScreen extends StatelessWidget {
                               targetLang: machine.myLang)),
                     ),
                     KTile(
-                      icon: Icons.photo_camera,
+                      icon: const Icon(Icons.photo_camera, color: K.blue, size: 60),
                       label: 'Camera',
                       onTap: () => _push(
                           context,
@@ -117,7 +146,7 @@ class HomeHubScreen extends StatelessWidget {
                               theirLang: machine.theirLang)),
                     ),
                     KTile(
-                      icon: Icons.school,
+                      icon: const Icon(Icons.school, color: K.blue, size: 60),
                       label: 'Learn',
                       onTap: () => _push(
                           context,
@@ -128,7 +157,7 @@ class HomeHubScreen extends StatelessWidget {
                               theirLang: machine.theirLang)),
                     ),
                     KTile(
-                      icon: Icons.menu_book,
+                      icon: const Icon(Icons.menu_book, color: K.blue, size: 58),
                       label: 'Saved',
                       onTap: () => _push(context, const SavedScreen()),
                     ),
