@@ -246,6 +246,42 @@ class _TeachingScreenState extends State<TeachingScreen> {
         builder: (_) => PracticeScreen(prefs: widget.prefs)));
   }
 
+  /// A compact playback button: icon stacked over a single-line label, so the
+  /// words always read cleanly (no awkward wrapping) in a tight 3-up row.
+  Widget _playBtn(IconData icon, String label, VoidCallback onTap,
+      {Color iconColor = K.blue}) {
+    return Expanded(
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(K.rBox),
+        child: Container(
+          padding: const EdgeInsets.symmetric(vertical: 11, horizontal: 4),
+          decoration: BoxDecoration(
+            color: K.cream,
+            borderRadius: BorderRadius.circular(K.rBox),
+            border: Border.all(color: K.gold, width: K.pillBorder),
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(icon, color: iconColor, size: 26),
+              const SizedBox(height: 5),
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(label,
+                    maxLines: 1,
+                    style: const TextStyle(
+                        color: K.navy,
+                        fontSize: 15,
+                        fontWeight: FontWeight.w600)),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   Future<void> _pickLang({required bool mine}) async {
     final String? code = await kLanguageSheet(context,
         current: mine ? _myLang : _theirLang,
@@ -368,34 +404,18 @@ class _TeachingScreenState extends State<TeachingScreen> {
             if (_result != null) ...[
               Row(
                 children: [
-                  Expanded(
-                    child: KActionButton(
-                      icon: Icons.volume_up,
-                      label: 'Hear it',
-                      thick: false,
-                      onTap: () => _play(),
-                    ),
-                  ),
+                  _playBtn(Icons.volume_up, 'Hear it', () => _play()),
                   const SizedBox(width: 10),
-                  Expanded(
-                    child: KActionButton(
-                      icon: Icons.slow_motion_video,
-                      label: 'Slow ${_speeds[_speedIdx].$2}',
-                      thick: false,
-                      onTap: _cycleSpeed,
-                    ),
-                  ),
+                  _playBtn(Icons.slow_motion_video,
+                      'Slow ${_speeds[_speedIdx].$2}', _cycleSpeed),
                   const SizedBox(width: 10),
-                  Expanded(
-                    child: KActionButton(
-                      icon: Icons.format_list_numbered,
-                      label: _breakingDown ? 'Stop' : 'Break',
-                      iconColor: _breakingDown ? K.stop : K.blue,
-                      thick: false,
-                      onTap: _breakingDown
-                          ? () => setState(() => _breakingDown = false)
-                          : _breakDown,
-                    ),
+                  _playBtn(
+                    _breakingDown ? Icons.stop : Icons.format_list_numbered,
+                    _breakingDown ? 'Stop' : 'Break it up',
+                    _breakingDown
+                        ? () => setState(() => _breakingDown = false)
+                        : _breakDown,
+                    iconColor: _breakingDown ? K.stop : K.blue,
                   ),
                 ],
               ),
