@@ -39,6 +39,8 @@ class _OcrScreenState extends State<OcrScreen> {
   late String _ocrLang = isOcrSupported(widget.theirLang)
       ? widget.theirLang
       : 'en'; // fall back to a readable language
+  // Language the translation is shown in (defaults to the owner's language).
+  late String _displayLang = widget.myLang;
   String? _imagePath;
   String _recognized = '';
   String _translated = '';
@@ -109,12 +111,12 @@ class _OcrScreenState extends State<OcrScreen> {
 
   Future<String> _translate(String text) async {
     // Same translation language on both sides → nothing to translate.
-    if (languageFor(_ocrLang).mtCode == languageFor(widget.myLang).mtCode) {
+    if (languageFor(_ocrLang).mtCode == languageFor(_displayLang).mtCode) {
       return text;
     }
     String out = '';
     await for (final MtEvent e
-        in _translator.translate(text, _ocrLang, widget.myLang)) {
+        in _translator.translate(text, _ocrLang, _displayLang)) {
       if (e is MtFinal) out = e.text;
     }
     return out;
@@ -125,7 +127,36 @@ class _OcrScreenState extends State<OcrScreen> {
         kSupportedLanguages.where((l) => isOcrSupported(l.code)).toList();
     final String? picked = await kLanguageSheet(context,
         current: _ocrLang, options: readable, title: 'Language in the photo');
-    if (picked != null) setState(() => _ocrLang = picked);
+    if (picked == null) return;
+    setState(() {
+      _ocrLang = picked;
+      if (_displayLang == picked) _displayLang = widget.myLang;
+    });
+    if (_recognized.isNotEmpty) _retranslate();
+  }
+
+  Future<void> _pickDisplayLanguage() async {
+    final String? picked = await kLanguageSheet(context,
+        current: _displayLang, title: 'Show translation in');
+    if (picked == null) return;
+    setState(() {
+      _displayLang = picked;
+      if (_ocrLang == picked && isOcrSupported(widget.theirLang)) {
+        _ocrLang = widget.theirLang;
+      }
+    });
+    if (_recognized.isNotEmpty) _retranslate();
+  }
+
+  /// Re-translate the already-recognized text when the display language changes.
+  Future<void> _retranslate() async {
+    setState(() => _busy = true);
+    final String translated = await _translate(_recognized);
+    if (!mounted) return;
+    setState(() {
+      _translated = translated;
+      _busy = false;
+    });
   }
 
   @override
@@ -143,31 +174,60 @@ class _OcrScreenState extends State<OcrScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            InkWell(
-              onTap: _busy ? null : _pickReadingLanguage,
-              borderRadius: BorderRadius.circular(K.rPill),
-              child: Container(
-                padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 14),
-                decoration: BoxDecoration(
-                  color: K.cream,
-                  borderRadius: BorderRadius.circular(K.rPill),
-                  border: Border.all(color: K.gold, width: K.pillBorder),
-                ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    const Icon(Icons.translate, color: K.blue, size: 20),
-                    const SizedBox(width: 8),
-                    Flexible(
-                      child: Text(
-                          '${languageName(_ocrLang)}  →  ${languageName(widget.myLang)}',
-                          style: const TextStyle(
-                              color: K.navy,
-                              fontSize: 16,
-                              fontWeight: FontWeight.w600)),
+            Container(
+              decoration: BoxDecoration(
+                color: K.cream,
+                borderRadius: BorderRadius.circular(K.rPill),
+                border: Border.all(color: K.gold, width: K.pillBorder),
+              ),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: InkWell(
+                      onTap: _busy ? null : _pickReadingLanguage,
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 12),
+                        child: Column(
+                          children: [
+                            const Text('Photo',
+                                style: TextStyle(
+                                    color: K.creamMuted, fontSize: 12)),
+                            const SizedBox(height: 2),
+                            Text(languageName(_ocrLang),
+                                textAlign: TextAlign.center,
+                                style: const TextStyle(
+                                    color: K.navy,
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w600)),
+                          ],
+                        ),
+                      ),
                     ),
-                  ],
-                ),
+                  ),
+                  const Icon(Icons.arrow_forward, color: K.gold, size: 20),
+                  Expanded(
+                    child: InkWell(
+                      onTap: _busy ? null : _pickDisplayLanguage,
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 12),
+                        child: Column(
+                          children: [
+                            const Text('Show in',
+                                style: TextStyle(
+                                    color: K.creamMuted, fontSize: 12)),
+                            const SizedBox(height: 2),
+                            Text(languageName(_displayLang),
+                                textAlign: TextAlign.center,
+                                style: const TextStyle(
+                                    color: K.navy,
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w600)),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
             if (!isOcrSupported(widget.theirLang))
@@ -207,7 +267,7 @@ class _OcrScreenState extends State<OcrScreen> {
                     _Panel(label: languageName(_ocrLang), text: _recognized, mine: false),
                     const SizedBox(height: 10),
                     _Panel(
-                        label: languageName(widget.myLang),
+                        label: languageName(_displayLang),
                         text: _translated.isEmpty ? '…' : _translated,
                         mine: true),
                   ],

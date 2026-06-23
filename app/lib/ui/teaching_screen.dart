@@ -67,6 +67,7 @@ class _TeachingScreenState extends State<TeachingScreen> {
   String? _error;
   SavedStore? _saved;
   bool _bookmarked = false;
+  bool _breakingDown = false;
 
   Gender get _gender => genderFromString(widget.prefs.ownerGender);
 
@@ -191,14 +192,53 @@ class _TeachingScreenState extends State<TeachingScreen> {
     _play();
   }
 
-  void _play({bool slow = false}) {
+  void _play({double rate = 1.0}) {
     final TeachingResult? r = _result;
     if (r == null || r.translation.isEmpty) return;
+    _breakingDown = false;
     _tts.stop();
     _tts
         .speak(r.translation, _theirLang,
-            voiceGender: genderToString(_gender), rate: slow ? 0.6 : 1.0)
+            voiceGender: genderToString(_gender), rate: rate)
         .listen((_) {}, onError: (_) {});
+  }
+
+  /// Tap-cycle the playback speed (1× → ¾× → ½× → ⅓× → 1×) and play at it.
+  static const List<(double, String)> _speeds = [
+    (1.0, '1×'),
+    (0.75, '¾×'),
+    (0.5, '½×'),
+    (0.35, '⅓×'),
+  ];
+  int _speedIdx = 2; // start at ½× for the "slower" tap
+
+  void _cycleSpeed() {
+    setState(() => _speedIdx = (_speedIdx + 1) % _speeds.length);
+    _play(rate: _speeds[_speedIdx].$1);
+  }
+
+  /// Speak the phrase broken into pieces — word-by-word where the language uses
+  /// spaces, otherwise syllable-ish (grapheme clusters), with a gap between each.
+  Future<void> _breakDown() async {
+    final TeachingResult? r = _result;
+    if (r == null || r.translation.isEmpty) return;
+    final String t = r.translation.trim();
+    final List<String> chunks = t.contains(RegExp(r'\s'))
+        ? t.split(RegExp(r'\s+'))
+        : t.characters.toList();
+    _tts.stop();
+    setState(() => _breakingDown = true);
+    for (final String c in chunks) {
+      if (!mounted || !_breakingDown) break;
+      try {
+        await _tts
+            .speak(c, _theirLang,
+                voiceGender: genderToString(_gender), rate: 0.7)
+            .drain<void>();
+      } catch (_) {}
+      await Future<void>.delayed(const Duration(milliseconds: 280));
+    }
+    if (mounted) setState(() => _breakingDown = false);
   }
 
   void _openPractice() {
@@ -336,13 +376,25 @@ class _TeachingScreenState extends State<TeachingScreen> {
                       onTap: () => _play(),
                     ),
                   ),
-                  const SizedBox(width: 12),
+                  const SizedBox(width: 10),
                   Expanded(
                     child: KActionButton(
                       icon: Icons.slow_motion_video,
-                      label: 'Slower',
+                      label: 'Slow ${_speeds[_speedIdx].$2}',
                       thick: false,
-                      onTap: () => _play(slow: true),
+                      onTap: _cycleSpeed,
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: KActionButton(
+                      icon: Icons.format_list_numbered,
+                      label: _breakingDown ? 'Stop' : 'Break',
+                      iconColor: _breakingDown ? K.stop : K.blue,
+                      thick: false,
+                      onTap: _breakingDown
+                          ? () => setState(() => _breakingDown = false)
+                          : _breakDown,
                     ),
                   ),
                 ],
