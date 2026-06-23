@@ -125,7 +125,7 @@ class HomeHubScreen extends StatelessWidget {
                   children: [
                     KTile(
                       icon: kBubblesIcon(size: 80),
-                      label: 'Talk',
+                      label: 'Quick Chat',
                       onTap: () => _push(
                           context,
                           TakeTurnsScreen(

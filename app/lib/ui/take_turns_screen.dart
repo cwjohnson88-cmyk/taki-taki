@@ -47,7 +47,7 @@ class _TakeTurnsScreenState extends State<TakeTurnsScreen> {
       builder: (context, _) {
         final bool idle = machine.state == TurnState.idle;
         return KFrame(
-          title: 'Talk',
+          title: 'Quick Chat',
           onBack: () => Navigator.of(context).pop(),
           trailing: _GuestGender(machine: machine),
           body: machine.state == TurnState.preparing
@@ -82,6 +82,11 @@ class _TakeTurnsScreenState extends State<TakeTurnsScreen> {
                               machine.currentTurn?.targetLang ?? machine.theirLang),
                           sourceText: machine.sourceText,
                           targetText: machine.targetText,
+                          onReplaySource: () => machine.replay(machine.sourceText,
+                              machine.currentTurn?.sourceLang ?? machine.myLang),
+                          onReplayTarget: () => machine.replay(machine.targetText,
+                              machine.currentTurn?.targetLang ??
+                                  machine.theirLang),
                         ),
                       ),
                     ),
@@ -178,59 +183,93 @@ class _DualTranscript extends StatelessWidget {
     required this.targetLabel,
     required this.sourceText,
     required this.targetText,
+    this.onReplaySource,
+    this.onReplayTarget,
   });
   final String sourceLabel;
   final String targetLabel;
   final String sourceText;
   final String targetText;
+  final VoidCallback? onReplaySource;
+  final VoidCallback? onReplayTarget;
 
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Expanded(child: _Pane(label: 'Heard · $sourceLabel', text: sourceText, mine: true)),
+        Expanded(
+            child: _Pane(
+                label: 'Heard · $sourceLabel',
+                text: sourceText,
+                mine: true,
+                onReplay: onReplaySource)),
         const SizedBox(height: 12),
-        Expanded(child: _Pane(label: 'Translation · $targetLabel', text: targetText, mine: false)),
+        Expanded(
+            child: _Pane(
+                label: 'Translation · $targetLabel',
+                text: targetText,
+                mine: false,
+                onReplay: onReplayTarget)),
       ],
     );
   }
 }
 
 class _Pane extends StatelessWidget {
-  const _Pane({required this.label, required this.text, required this.mine});
+  const _Pane(
+      {required this.label,
+      required this.text,
+      required this.mine,
+      this.onReplay});
   final String label;
   final String text;
   final bool mine;
+  final VoidCallback? onReplay;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(13),
-      decoration: BoxDecoration(
-        color: mine ? K.blue : K.cream,
-        borderRadius: BorderRadius.circular(K.rBox),
-        border: Border.all(color: K.gold, width: K.boxBorder),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(label,
-              style: TextStyle(
-                  color: mine ? const Color(0xFFE3D4A6) : K.creamMuted,
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600)),
-          const SizedBox(height: 6),
-          Expanded(
-            child: SingleChildScrollView(
-              child: Text(text.isEmpty ? '…' : text,
-                  style: TextStyle(
-                      color: mine ? K.cream : K.navy,
-                      fontSize: 20,
-                      fontWeight: FontWeight.w600)),
+    final bool canReplay = onReplay != null && text.isNotEmpty;
+    return InkWell(
+      onTap: canReplay ? onReplay : null,
+      borderRadius: BorderRadius.circular(K.rBox),
+      child: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.all(13),
+        decoration: BoxDecoration(
+          color: mine ? K.blue : K.cream,
+          borderRadius: BorderRadius.circular(K.rBox),
+          border: Border.all(color: K.gold, width: K.boxBorder),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: Text(label,
+                      style: TextStyle(
+                          color:
+                              mine ? const Color(0xFFE3D4A6) : K.creamMuted,
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600)),
+                ),
+                if (canReplay)
+                  Icon(Icons.volume_up,
+                      color: mine ? const Color(0xFFE3D4A6) : K.blue, size: 20),
+              ],
             ),
-          ),
-        ],
+            const SizedBox(height: 6),
+            Expanded(
+              child: SingleChildScrollView(
+                child: Text(text.isEmpty ? '…' : text,
+                    style: TextStyle(
+                        color: mine ? K.cream : K.navy,
+                        fontSize: 20,
+                        fontWeight: FontWeight.w600)),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -260,7 +299,7 @@ class _TalkButtons extends StatelessWidget {
         Expanded(
           child: KActionButton(
             icon: Icons.mic,
-            label: languageName(machine.myLang),
+            label: languageNativeName(machine.myLang),
             onTap: idle
                 ? () => machine.startTurn(TurnDirection.mineToTheirs)
                 : null,
@@ -270,7 +309,7 @@ class _TalkButtons extends StatelessWidget {
         Expanded(
           child: KActionButton(
             icon: Icons.mic,
-            label: languageName(machine.theirLang),
+            label: languageNativeName(machine.theirLang),
             onTap: idle
                 ? () => machine.startTurn(TurnDirection.theirsToMine)
                 : null,

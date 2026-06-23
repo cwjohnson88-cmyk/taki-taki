@@ -181,6 +181,27 @@ class TurnMachine extends ChangeNotifier {
     await _recognizer.finish();
   }
 
+  /// Replay arbitrary [text] in [lang] — tap a transcript bubble to hear it
+  /// again. Only when idle, so it can't collide with a live turn.
+  Future<void> replay(String text, LangCode lang) async {
+    if (_state != TurnState.idle || text.trim().isEmpty) return;
+    try {
+      await _audio.acquirePlayback();
+    } catch (_) {
+      return;
+    }
+    _enter(TurnState.speaking);
+    _ttsSub = _synthesizer.speak(text, lang).listen(
+      (SynthEvent e) {
+        if (e is SynthCompleted) _finish();
+      },
+      onError: (Object e) => _finish(),
+      onDone: () {
+        if (_state == TurnState.speaking) _finish();
+      },
+    );
+  }
+
   /// Cancel everything and return to IDLE (spec §6).
   Future<void> cancel() async {
     await _teardown();

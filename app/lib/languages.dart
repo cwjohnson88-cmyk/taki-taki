@@ -41,6 +41,7 @@ class AppLanguage {
   const AppLanguage({
     required this.code,
     required this.name,
+    required this.nativeName,
     required this.mtCode,
     required this.ttsLocale,
     required this.sttLocale,
@@ -49,7 +50,13 @@ class AppLanguage {
 
   /// Vendor-neutral pipeline LangCode (unique across the list).
   final String code;
+
+  /// English display name (e.g. "Thai").
   final String name;
+
+  /// The language's own name in its own script (e.g. "ไทย", "Русский") — shown
+  /// on the guest's talk button so they recognize it.
+  final String nativeName;
 
   /// ML Kit translation base code (regional variants share one).
   final String mtCode;
@@ -65,21 +72,21 @@ class AppLanguage {
 }
 
 const List<AppLanguage> kSupportedLanguages = [
-  AppLanguage(code: 'ar', name: 'Arabic', mtCode: 'ar', ttsLocale: 'ar-SA', sttLocale: 'ar_SA', ocrScript: OcrScript.arabic),
-  AppLanguage(code: 'zh', name: 'Chinese', mtCode: 'zh', ttsLocale: 'zh-CN', sttLocale: 'zh_CN', ocrScript: OcrScript.chinese),
-  AppLanguage(code: 'nl', name: 'Dutch', mtCode: 'nl', ttsLocale: 'nl-NL', sttLocale: 'nl_NL', ocrScript: OcrScript.latin),
-  AppLanguage(code: 'en', name: 'English', mtCode: 'en', ttsLocale: 'en-US', sttLocale: 'en_US', ocrScript: OcrScript.latin),
-  AppLanguage(code: 'fr', name: 'French', mtCode: 'fr', ttsLocale: 'fr-FR', sttLocale: 'fr_FR', ocrScript: OcrScript.latin),
-  AppLanguage(code: 'de', name: 'German', mtCode: 'de', ttsLocale: 'de-DE', sttLocale: 'de_DE', ocrScript: OcrScript.latin),
-  AppLanguage(code: 'hi', name: 'Hindi', mtCode: 'hi', ttsLocale: 'hi-IN', sttLocale: 'hi_IN', ocrScript: OcrScript.devanagari),
-  AppLanguage(code: 'it', name: 'Italian', mtCode: 'it', ttsLocale: 'it-IT', sttLocale: 'it_IT', ocrScript: OcrScript.latin),
-  AppLanguage(code: 'ja', name: 'Japanese', mtCode: 'ja', ttsLocale: 'ja-JP', sttLocale: 'ja_JP', ocrScript: OcrScript.japanese),
-  AppLanguage(code: 'ko', name: 'Korean', mtCode: 'ko', ttsLocale: 'ko-KR', sttLocale: 'ko_KR', ocrScript: OcrScript.korean),
-  AppLanguage(code: 'pt', name: 'Portuguese', mtCode: 'pt', ttsLocale: 'pt-BR', sttLocale: 'pt_BR', ocrScript: OcrScript.latin),
-  AppLanguage(code: 'ru', name: 'Russian', mtCode: 'ru', ttsLocale: 'ru-RU', sttLocale: 'ru_RU', ocrScript: OcrScript.cyrillic),
-  AppLanguage(code: 'es', name: 'Spanish (Spain)', mtCode: 'es', ttsLocale: 'es-ES', sttLocale: 'es_ES', ocrScript: OcrScript.latin),
-  AppLanguage(code: 'es-MX', name: 'Spanish (Latin America)', mtCode: 'es', ttsLocale: 'es-MX', sttLocale: 'es_MX', ocrScript: OcrScript.latin),
-  AppLanguage(code: 'th', name: 'Thai', mtCode: 'th', ttsLocale: 'th-TH', sttLocale: 'th_TH', ocrScript: OcrScript.thai),
+  AppLanguage(code: 'ar', name: 'Arabic', nativeName: 'العربية', mtCode: 'ar', ttsLocale: 'ar-SA', sttLocale: 'ar_SA', ocrScript: OcrScript.arabic),
+  AppLanguage(code: 'zh', name: 'Chinese', nativeName: '中文', mtCode: 'zh', ttsLocale: 'zh-CN', sttLocale: 'zh_CN', ocrScript: OcrScript.chinese),
+  AppLanguage(code: 'nl', name: 'Dutch', nativeName: 'Nederlands', mtCode: 'nl', ttsLocale: 'nl-NL', sttLocale: 'nl_NL', ocrScript: OcrScript.latin),
+  AppLanguage(code: 'en', name: 'English', nativeName: 'English', mtCode: 'en', ttsLocale: 'en-US', sttLocale: 'en_US', ocrScript: OcrScript.latin),
+  AppLanguage(code: 'fr', name: 'French', nativeName: 'Français', mtCode: 'fr', ttsLocale: 'fr-FR', sttLocale: 'fr_FR', ocrScript: OcrScript.latin),
+  AppLanguage(code: 'de', name: 'German', nativeName: 'Deutsch', mtCode: 'de', ttsLocale: 'de-DE', sttLocale: 'de_DE', ocrScript: OcrScript.latin),
+  AppLanguage(code: 'hi', name: 'Hindi', nativeName: 'हिन्दी', mtCode: 'hi', ttsLocale: 'hi-IN', sttLocale: 'hi_IN', ocrScript: OcrScript.devanagari),
+  AppLanguage(code: 'it', name: 'Italian', nativeName: 'Italiano', mtCode: 'it', ttsLocale: 'it-IT', sttLocale: 'it_IT', ocrScript: OcrScript.latin),
+  AppLanguage(code: 'ja', name: 'Japanese', nativeName: '日本語', mtCode: 'ja', ttsLocale: 'ja-JP', sttLocale: 'ja_JP', ocrScript: OcrScript.japanese),
+  AppLanguage(code: 'ko', name: 'Korean', nativeName: '한국어', mtCode: 'ko', ttsLocale: 'ko-KR', sttLocale: 'ko_KR', ocrScript: OcrScript.korean),
+  AppLanguage(code: 'pt', name: 'Portuguese', nativeName: 'Português', mtCode: 'pt', ttsLocale: 'pt-BR', sttLocale: 'pt_BR', ocrScript: OcrScript.latin),
+  AppLanguage(code: 'ru', name: 'Russian', nativeName: 'Русский', mtCode: 'ru', ttsLocale: 'ru-RU', sttLocale: 'ru_RU', ocrScript: OcrScript.cyrillic),
+  AppLanguage(code: 'es', name: 'Spanish (Spain)', nativeName: 'Español', mtCode: 'es', ttsLocale: 'es-ES', sttLocale: 'es_ES', ocrScript: OcrScript.latin),
+  AppLanguage(code: 'es-MX', name: 'Spanish (Latin America)', nativeName: 'Español', mtCode: 'es', ttsLocale: 'es-MX', sttLocale: 'es_MX', ocrScript: OcrScript.latin),
+  AppLanguage(code: 'th', name: 'Thai', nativeName: 'ไทย', mtCode: 'th', ttsLocale: 'th-TH', sttLocale: 'th_TH', ocrScript: OcrScript.thai),
 ];
 
 /// Look up a language by [code]. Falls back to a best-effort latin entry for
@@ -91,6 +98,7 @@ AppLanguage languageFor(String code) {
   return AppLanguage(
     code: code,
     name: code,
+    nativeName: code,
     mtCode: code.split('-').first,
     ttsLocale: code,
     sttLocale: code.replaceAll('-', '_'),
@@ -100,6 +108,9 @@ AppLanguage languageFor(String code) {
 
 /// Display name for a [code], falling back to the code itself if unknown.
 String languageName(String code) => languageFor(code).name;
+
+/// The language's own native name (e.g. "ไทย"), for labels the other person reads.
+String languageNativeName(String code) => languageFor(code).nativeName;
 
 /// Whether we can OCR this language on-device today (ML Kit script or a bundled
 /// Tesseract script).
