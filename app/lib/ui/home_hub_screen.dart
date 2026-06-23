@@ -18,30 +18,39 @@ import 'settings_screen.dart';
 import 'take_turns_screen.dart';
 import 'teaching_screen.dart';
 
-/// A phone silhouette: tall blue body with a cream "home" dot at the bottom.
+/// A phone silhouette: white (cream) screen, blue border, thicker blue bars top
+/// and bottom, with a cream "home" dot centered in the bottom blue footer.
 class _PhoneShape extends StatelessWidget {
   const _PhoneShape();
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 36,
-      height: 62,
+      width: 38,
+      height: 64,
       decoration: BoxDecoration(
-        color: K.blue,
+        color: K.cream,
         borderRadius: BorderRadius.circular(9),
+        border: Border.all(color: K.blue, width: 3),
       ),
-      child: const Align(
-        alignment: Alignment.bottomCenter,
-        child: Padding(
-          padding: EdgeInsets.only(bottom: 5),
-          child: SizedBox(
-            width: 7,
-            height: 7,
-            child: DecoratedBox(
-                decoration:
-                    BoxDecoration(color: K.cream, shape: BoxShape.circle)),
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const SizedBox(height: 9, child: ColoredBox(color: K.blue)),
+          const Spacer(),
+          Container(
+            height: 14,
+            color: K.blue,
+            alignment: Alignment.center,
+            child: const SizedBox(
+              width: 7,
+              height: 7,
+              child: DecoratedBox(
+                  decoration:
+                      BoxDecoration(color: K.cream, shape: BoxShape.circle)),
+            ),
           ),
-        ),
+        ],
       ),
     );
   }
@@ -140,6 +149,15 @@ class HomeHubScreen extends StatelessWidget {
                           PairedScreen(prefs: prefs, myLang: machine.myLang)),
                     ),
                     KTile(
+                      icon: const Icon(Icons.photo_camera, color: K.blue, size: 60),
+                      label: 'Camera',
+                      onTap: () => _push(
+                          context,
+                          OcrScreen(
+                              myLang: machine.myLang,
+                              theirLang: machine.theirLang)),
+                    ),
+                    KTile(
                       icon: const Icon(Icons.hearing, color: K.blue, size: 60),
                       label: 'Listen',
                       onTap: () => _push(
@@ -148,15 +166,6 @@ class HomeHubScreen extends StatelessWidget {
                               prefs: prefs,
                               sourceLang: machine.theirLang,
                               targetLang: machine.myLang)),
-                    ),
-                    KTile(
-                      icon: const Icon(Icons.photo_camera, color: K.blue, size: 60),
-                      label: 'Camera',
-                      onTap: () => _push(
-                          context,
-                          OcrScreen(
-                              myLang: machine.myLang,
-                              theirLang: machine.theirLang)),
                     ),
                     KTile(
                       icon: const Icon(Icons.lightbulb_outline,
@@ -171,7 +180,8 @@ class HomeHubScreen extends StatelessWidget {
                               theirLang: machine.theirLang)),
                     ),
                     KTile(
-                      icon: const Icon(Icons.bookmarks, color: K.blue, size: 54),
+                      icon: const Icon(Icons.bookmarks_outlined,
+                          color: K.blue, size: 56),
                       label: 'Saved',
                       onTap: () => _push(context, SavedScreen(prefs: prefs)),
                     ),

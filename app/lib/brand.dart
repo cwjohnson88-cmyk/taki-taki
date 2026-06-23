@@ -133,9 +133,10 @@ class KFrame extends StatelessWidget {
     return Scaffold(
       backgroundColor: K.navy,
       body: SafeArea(
-        // Gold "mat" surrounding the frame — everything outside the border is gold.
+        // White "mat" surrounding the frame, so the gold border reads against it:
+        // navy inside → gold border → white outside.
         child: Container(
-          color: K.gold,
+          color: K.cream,
           padding: const EdgeInsets.fromLTRB(7, 10, 7, 7),
           child: Container(
             decoration: BoxDecoration(
