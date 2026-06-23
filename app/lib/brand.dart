@@ -133,8 +133,10 @@ class KFrame extends StatelessWidget {
     return Scaffold(
       backgroundColor: K.navy,
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(7, 12, 7, 7),
+        // Gold "mat" surrounding the frame — everything outside the border is gold.
+        child: Container(
+          color: K.gold,
+          padding: const EdgeInsets.fromLTRB(7, 10, 7, 7),
           child: Container(
             decoration: BoxDecoration(
               color: K.navy,
@@ -298,7 +300,9 @@ class KTile extends StatelessWidget {
   }
 }
 
-/// An OVAL comic speech bubble (wider than tall) with a tail toward the speaker.
+/// A HOLLOW oval comic speech bubble — cream (white) inside, [color] outline,
+/// with a tail toward the speaker. Body + tail are merged into one path so the
+/// outline is clean (no seam where the tail meets the body).
 class KBubblePainter extends CustomPainter {
   const KBubblePainter(this.color, {required this.tailRight});
   final Color color;
@@ -306,21 +310,31 @@ class KBubblePainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final Paint p = Paint()
-      ..color = color
-      ..isAntiAlias = true;
     final double w = size.width;
     final double h = size.height;
     final double bodyH = h * 0.80; // leave room for the tail below
-    canvas.drawOval(Rect.fromLTWH(0, 0, w, bodyH), p);
     final double s = tailRight ? 1.0 : -1.0;
     final double cx = w / 2;
+
+    final Path body = Path()..addOval(Rect.fromLTWH(0, 0, w, bodyH));
     final Path tail = Path()
       ..moveTo(cx + s * w * 0.04, bodyH * 0.86)
       ..lineTo(cx + s * w * 0.46, h)
       ..lineTo(cx + s * w * 0.30, bodyH * 0.70)
       ..close();
-    canvas.drawPath(tail, p);
+    final Path bubble = Path.combine(PathOperation.union, body, tail);
+
+    final Paint fill = Paint()
+      ..color = K.cream
+      ..isAntiAlias = true;
+    final Paint stroke = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = (w * 0.08).clamp(2.0, 6.0)
+      ..strokeJoin = StrokeJoin.round
+      ..isAntiAlias = true;
+    canvas.drawPath(bubble, fill);
+    canvas.drawPath(bubble, stroke);
   }
 
   @override

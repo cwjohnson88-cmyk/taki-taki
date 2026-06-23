@@ -18,15 +18,44 @@ import 'settings_screen.dart';
 import 'take_turns_screen.dart';
 import 'teaching_screen.dart';
 
-/// Two phones with a chain link between them.
+/// A phone silhouette: tall blue body with a cream "home" dot at the bottom.
+class _PhoneShape extends StatelessWidget {
+  const _PhoneShape();
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 36,
+      height: 62,
+      decoration: BoxDecoration(
+        color: K.blue,
+        borderRadius: BorderRadius.circular(9),
+      ),
+      child: const Align(
+        alignment: Alignment.bottomCenter,
+        child: Padding(
+          padding: EdgeInsets.only(bottom: 5),
+          child: SizedBox(
+            width: 7,
+            height: 7,
+            child: DecoratedBox(
+                decoration:
+                    BoxDecoration(color: K.cream, shape: BoxShape.circle)),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Two (taller) phones with a chain link between them.
 const Widget _phoneLinkIcon = Row(
   mainAxisSize: MainAxisSize.min,
   children: [
-    Icon(Icons.smartphone, color: K.blue, size: 46),
-    SizedBox(width: 1),
-    Icon(Icons.link, color: K.blue, size: 24),
-    SizedBox(width: 1),
-    Icon(Icons.smartphone, color: K.blue, size: 46),
+    _PhoneShape(),
+    SizedBox(width: 3),
+    Icon(Icons.link, color: K.blue, size: 26),
+    SizedBox(width: 3),
+    _PhoneShape(),
   ],
 );
 
@@ -130,7 +159,8 @@ class HomeHubScreen extends StatelessWidget {
                               theirLang: machine.theirLang)),
                     ),
                     KTile(
-                      icon: const Icon(Icons.lightbulb, color: K.blue, size: 58),
+                      icon: const Icon(Icons.lightbulb_outline,
+                          color: K.blue, size: 60),
                       label: 'Learn',
                       onTap: () => _push(
                           context,
@@ -141,7 +171,7 @@ class HomeHubScreen extends StatelessWidget {
                               theirLang: machine.theirLang)),
                     ),
                     KTile(
-                      icon: const Icon(Icons.save, color: K.blue, size: 56),
+                      icon: const Icon(Icons.bookmarks, color: K.blue, size: 54),
                       label: 'Saved',
                       onTap: () => _push(context, SavedScreen(prefs: prefs)),
                     ),
