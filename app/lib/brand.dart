@@ -1,0 +1,368 @@
+/// Kalam brand system — the single source of truth for the navy / gold / cream
+/// look (Practical Path palette). Colors, metrics, theme, and the reusable
+/// building blocks (frame, header, language bar, tiles, buttons, bubbles) so
+/// every screen stays consistent. Design tenets: big color-coded targets, clear
+/// icons, calm/elegant/professional, rounded-soft, legible for older eyes.
+library;
+
+import 'package:flutter/material.dart';
+
+/// Kalam palette.
+abstract final class K {
+  static const Color navy = Color(0xFF1C2E4A); // background
+  static const Color navyPanel = Color(0xFF233A5E); // raised navy panels
+  static const Color gold = Color(0xFFC9A24A); // borders + accents
+  static const Color cream = Color(0xFFF4EEDF); // tiles / cards / text on navy
+  static const Color blue = Color(0xFF2C5AA0); // icons + "me" bubbles
+  static const Color creamMuted = Color(0xFF6B7689); // muted text on cream
+  static const Color navyMuted = Color(0xFF8A97AD); // muted text on navy
+  static const Color stop = Color(0xFF993C1D); // stop / destructive
+
+  // Border widths (thick outer frame, crisp thin inner boxes).
+  static const double frameBorder = 4;
+  static const double tileBorder = 4;
+  static const double pillBorder = 3;
+  static const double boxBorder = 2;
+
+  // Corner radii.
+  static const double rFrame = 26;
+  static const double rTile = 18;
+  static const double rPill = 14;
+  static const double rBox = 16;
+
+  static const String fontName = 'Talk';
+}
+
+/// App-wide theme.
+ThemeData kalamTheme() {
+  final base = ThemeData(brightness: Brightness.dark, useMaterial3: true);
+  return base.copyWith(
+    scaffoldBackgroundColor: K.navy,
+    colorScheme: const ColorScheme.dark(
+      surface: K.navy,
+      primary: K.blue,
+      secondary: K.gold,
+      onSurface: K.cream,
+    ),
+    textTheme: base.textTheme.apply(
+      bodyColor: K.cream,
+      displayColor: K.cream,
+    ),
+    progressIndicatorTheme: const ProgressIndicatorThemeData(color: K.gold),
+  );
+}
+
+/// The framed screen: navy background with the bold gold border, a gold-divided
+/// header on top, and the page body below. [trailing] sits in the header's right
+/// corner; [onBack] shows a back chevron (null on the home hub).
+class KFrame extends StatelessWidget {
+  const KFrame({
+    super.key,
+    required this.title,
+    required this.body,
+    this.onBack,
+    this.trailing,
+    this.titleWidget,
+  });
+
+  final String title;
+  final Widget body;
+  final VoidCallback? onBack;
+  final Widget? trailing;
+  final Widget? titleWidget;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: K.navy,
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(6),
+          child: Container(
+            decoration: BoxDecoration(
+              color: K.navy,
+              borderRadius: BorderRadius.circular(K.rFrame),
+              border: Border.all(color: K.gold, width: K.frameBorder),
+            ),
+            clipBehavior: Clip.antiAlias,
+            child: Column(
+              children: [
+                _header(context),
+                Expanded(child: body),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _header(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+      decoration: const BoxDecoration(
+        border: Border(
+            bottom: BorderSide(color: K.gold, width: K.frameBorder)),
+      ),
+      child: Row(
+        children: [
+          SizedBox(
+            width: 44,
+            child: onBack == null
+                ? const SizedBox.shrink()
+                : InkWell(
+                    onTap: onBack,
+                    borderRadius: BorderRadius.circular(22),
+                    child: const Icon(Icons.chevron_left, color: K.gold, size: 30),
+                  ),
+          ),
+          Expanded(
+            child: Center(
+              child: titleWidget ??
+                  Text(title,
+                      style: const TextStyle(
+                          color: K.cream,
+                          fontSize: 20,
+                          fontWeight: FontWeight.w600,
+                          letterSpacing: 0.5)),
+            ),
+          ),
+          SizedBox(
+            width: 44,
+            child: Align(
+                alignment: Alignment.centerRight,
+                child: trailing ?? const SizedBox.shrink()),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// The cream language-switcher pill: "English ⇄ ไทย", each side tappable.
+class KLangBar extends StatelessWidget {
+  const KLangBar({
+    super.key,
+    required this.left,
+    required this.right,
+    this.onTapLeft,
+    this.onTapRight,
+    this.onSwap,
+  });
+
+  final String left;
+  final String right;
+  final VoidCallback? onTapLeft;
+  final VoidCallback? onTapRight;
+  final VoidCallback? onSwap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      margin: const EdgeInsets.fromLTRB(14, 14, 14, 6),
+      decoration: BoxDecoration(
+        color: K.cream,
+        borderRadius: BorderRadius.circular(K.rPill),
+        border: Border.all(color: K.gold, width: K.pillBorder),
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: InkWell(
+              onTap: onTapLeft,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 13),
+                child: Text(left,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                        color: K.navy, fontSize: 18, fontWeight: FontWeight.w600)),
+              ),
+            ),
+          ),
+          InkWell(
+            onTap: onSwap,
+            borderRadius: BorderRadius.circular(20),
+            child: const Padding(
+              padding: EdgeInsets.all(4),
+              child: Icon(Icons.swap_horiz, color: K.gold, size: 24),
+            ),
+          ),
+          Expanded(
+            child: InkWell(
+              onTap: onTapRight,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 13),
+                child: Text(right,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                        color: K.navy, fontSize: 18, fontWeight: FontWeight.w600)),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// A big color-coded hub tile: large icon, label near the bottom.
+class KTile extends StatelessWidget {
+  const KTile(
+      {super.key, required this.icon, required this.label, required this.onTap});
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(K.rTile),
+      child: Container(
+        decoration: BoxDecoration(
+          color: K.cream,
+          borderRadius: BorderRadius.circular(K.rTile),
+          border: Border.all(color: K.gold, width: K.tileBorder),
+        ),
+        padding: const EdgeInsets.fromLTRB(10, 16, 10, 12),
+        child: Column(
+          children: [
+            Expanded(child: Center(child: Icon(icon, color: K.blue, size: 52))),
+            Text(label,
+                style: const TextStyle(
+                    color: K.navy, fontSize: 16, fontWeight: FontWeight.w600)),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// A big cream action button (gold-bordered): icon + label. Width-filling.
+class KActionButton extends StatelessWidget {
+  const KActionButton({
+    super.key,
+    required this.icon,
+    required this.label,
+    required this.onTap,
+    this.iconColor = K.blue,
+    this.thick = true,
+    this.background = K.cream,
+    this.foreground = K.navy,
+  });
+
+  final IconData icon;
+  final String label;
+  final VoidCallback? onTap;
+  final Color iconColor;
+  final bool thick;
+  final Color background;
+  final Color foreground;
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(K.rTile),
+      child: Opacity(
+        opacity: onTap == null ? 0.5 : 1,
+        child: Container(
+          decoration: BoxDecoration(
+            color: background,
+            borderRadius: BorderRadius.circular(K.rTile),
+            border: Border.all(
+                color: K.gold, width: thick ? K.tileBorder : K.pillBorder),
+          ),
+          padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 12),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(icon, color: iconColor, size: 30),
+              const SizedBox(width: 10),
+              Flexible(
+                child: Text(label,
+                    style: TextStyle(
+                        color: foreground,
+                        fontSize: 17,
+                        fontWeight: FontWeight.w600)),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// A chat bubble. [mine] = solid navy-blue (right); else cream/gold (left). Both
+/// gold-bordered. Shows the big [primary] line and small [secondary] underneath.
+class KBubble extends StatelessWidget {
+  const KBubble(
+      {super.key,
+      required this.mine,
+      required this.primary,
+      required this.secondary});
+  final bool mine;
+  final String primary;
+  final String secondary;
+
+  @override
+  Widget build(BuildContext context) {
+    final radius = BorderRadius.only(
+      topLeft: Radius.circular(mine ? K.rBox : 4),
+      topRight: Radius.circular(mine ? 4 : K.rBox),
+      bottomLeft: const Radius.circular(K.rBox),
+      bottomRight: const Radius.circular(K.rBox),
+    );
+    return Align(
+      alignment: mine ? Alignment.centerRight : Alignment.centerLeft,
+      child: Container(
+        margin: const EdgeInsets.symmetric(vertical: 5),
+        constraints: BoxConstraints(
+            maxWidth: MediaQuery.of(context).size.width * 0.74),
+        decoration: BoxDecoration(
+          color: mine ? K.blue : K.cream,
+          borderRadius: radius,
+          border: Border.all(color: K.gold, width: K.boxBorder),
+        ),
+        padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 10),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(primary,
+                style: TextStyle(
+                    color: mine ? K.cream : K.navy,
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600)),
+            if (secondary.isNotEmpty) ...[
+              const SizedBox(height: 3),
+              Text(secondary,
+                  style: TextStyle(
+                      color: mine ? const Color(0xFFD8C79A) : K.creamMuted,
+                      fontSize: 13)),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// A small status banner on navy (thin gold border) — e.g. "… is talking".
+class KStatusBanner extends StatelessWidget {
+  const KStatusBanner({super.key, required this.child});
+  final Widget child;
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      margin: const EdgeInsets.fromLTRB(14, 0, 14, 10),
+      padding: const EdgeInsets.all(8),
+      decoration: BoxDecoration(
+        color: K.navyPanel,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: K.gold, width: K.boxBorder),
+      ),
+      child: Center(child: child),
+    );
+  }
+}

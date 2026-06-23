@@ -23,9 +23,10 @@ import 'pipeline/adapters/offline_synthesizer.dart';
 import 'pipeline/adapters/offline_translator.dart';
 import 'pipeline/adapters/phrasebook_translator.dart';
 import 'pipeline/adapters/platform_speech_recognizer.dart';
+import 'brand.dart';
 import 'turn/turn_machine.dart';
 import 'ui/first_run_screen.dart';
-import 'ui/take_turns_screen.dart';
+import 'ui/home_hub_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -117,11 +118,12 @@ class _TranslationAppState extends State<TranslationApp> {
   Widget build(BuildContext context) {
     final TurnMachine? machine = _machine;
     return MaterialApp(
-      title: 'Translation App',
-      theme: ThemeData(useMaterial3: true, colorSchemeSeed: Colors.indigo),
+      title: 'Kalam',
+      debugShowCheckedModeBanner: false,
+      theme: kalamTheme(),
       home: machine == null
           ? FirstRunScreen(onPicked: _onFirstRunPicked)
-          : TakeTurnsScreen(
+          : HomeHubScreen(
               machine: machine,
               prefs: widget.prefs,
               phrasebook: widget.phrasebook,
