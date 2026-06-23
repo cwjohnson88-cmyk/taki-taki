@@ -30,60 +30,6 @@ const Widget _phoneLinkIcon = Row(
   ],
 );
 
-/// An OVAL comic speech bubble (wider than tall) with a tail pointing toward the
-/// speaker. [tailRight] mirrors it for the right-hand bubble.
-class _BubblePainter extends CustomPainter {
-  const _BubblePainter({required this.tailRight});
-  final bool tailRight;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final Paint p = Paint()
-      ..color = K.blue
-      ..isAntiAlias = true;
-    final double w = size.width;
-    final double h = size.height;
-    final double bodyH = h * 0.80; // leave room for the tail below
-    canvas.drawOval(Rect.fromLTWH(0, 0, w, bodyH), p);
-    final double s = tailRight ? 1.0 : -1.0;
-    final double cx = w / 2;
-    final Path tail = Path()
-      ..moveTo(cx + s * w * 0.04, bodyH * 0.86)
-      ..lineTo(cx + s * w * 0.46, h) // apex at the bottom, outward
-      ..lineTo(cx + s * w * 0.30, bodyH * 0.70)
-      ..close();
-    canvas.drawPath(tail, p);
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
-}
-
-/// Two OVAL speech bubbles facing each other, spaced apart — a conversation.
-const Widget _talkIcon = SizedBox(
-  width: 82,
-  height: 64,
-  child: Stack(
-    clipBehavior: Clip.none,
-    children: [
-      Positioned(
-          left: 0,
-          top: 0,
-          child: SizedBox(
-              width: 54,
-              height: 42,
-              child: CustomPaint(painter: _BubblePainter(tailRight: false)))),
-      Positioned(
-          right: 0,
-          bottom: 0,
-          child: SizedBox(
-              width: 48,
-              height: 38,
-              child: CustomPaint(painter: _BubblePainter(tailRight: true)))),
-    ],
-  ),
-);
-
 class HomeHubScreen extends StatelessWidget {
   const HomeHubScreen({
     super.key,
@@ -149,7 +95,7 @@ class HomeHubScreen extends StatelessWidget {
                   childAspectRatio: 1.0,
                   children: [
                     KTile(
-                      icon: _talkIcon,
+                      icon: kBubblesIcon(size: 80),
                       label: 'Talk',
                       onTap: () => _push(
                           context,

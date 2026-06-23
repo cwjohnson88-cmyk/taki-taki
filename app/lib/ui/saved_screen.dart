@@ -209,8 +209,23 @@ class _SavedScreenState extends State<SavedScreen> {
 
   Widget _convosList(List<Map<String, dynamic>> convos) {
     if (convos.isEmpty) {
-      return _empty(Icons.forum_outlined,
-          'No saved conversations yet.\nIn Phone Link or Listen, tap the bookmark to save a transcript.');
+      return Center(
+        child: Padding(
+          padding: const EdgeInsets.all(28),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              kBubblesIcon(size: 64, color: K.navyMuted),
+              const SizedBox(height: 16),
+              const Text(
+                  'No saved conversations yet.\nIn Phone Link or Listen, tap "Save transcript" to keep one.',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                      color: K.navyMuted, fontSize: 16, height: 1.5)),
+            ],
+          ),
+        ),
+      );
     }
     return ListView.builder(
       padding: const EdgeInsets.fromLTRB(12, 8, 12, 16),
@@ -236,7 +251,7 @@ class _SavedScreenState extends State<SavedScreen> {
         ),
         child: Row(
           children: [
-            const Icon(Icons.forum, color: K.blue, size: 30),
+            kBubblesIcon(size: 34),
             const SizedBox(width: 14),
             Expanded(
               child: Column(

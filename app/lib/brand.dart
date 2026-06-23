@@ -298,6 +298,70 @@ class KTile extends StatelessWidget {
   }
 }
 
+/// An OVAL comic speech bubble (wider than tall) with a tail toward the speaker.
+class KBubblePainter extends CustomPainter {
+  const KBubblePainter(this.color, {required this.tailRight});
+  final Color color;
+  final bool tailRight;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final Paint p = Paint()
+      ..color = color
+      ..isAntiAlias = true;
+    final double w = size.width;
+    final double h = size.height;
+    final double bodyH = h * 0.80; // leave room for the tail below
+    canvas.drawOval(Rect.fromLTWH(0, 0, w, bodyH), p);
+    final double s = tailRight ? 1.0 : -1.0;
+    final double cx = w / 2;
+    final Path tail = Path()
+      ..moveTo(cx + s * w * 0.04, bodyH * 0.86)
+      ..lineTo(cx + s * w * 0.46, h)
+      ..lineTo(cx + s * w * 0.30, bodyH * 0.70)
+      ..close();
+    canvas.drawPath(tail, p);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
+
+/// Two oval speech bubbles facing each other with a GAP between them — a
+/// conversation. [size] is the overall width. Reused by the Talk tile + Saved.
+Widget kBubblesIcon({double size = 74, Color color = K.blue}) {
+  final double w = size;
+  final double h = size * 0.95;
+  return SizedBox(
+    width: w,
+    height: h,
+    child: Stack(
+      clipBehavior: Clip.none,
+      children: [
+        Positioned(
+          left: 0,
+          top: 0,
+          child: SizedBox(
+            width: w * 0.55,
+            height: h * 0.50,
+            child:
+                CustomPaint(painter: KBubblePainter(color, tailRight: false)),
+          ),
+        ),
+        Positioned(
+          right: 0,
+          bottom: 0,
+          child: SizedBox(
+            width: w * 0.49,
+            height: h * 0.45,
+            child: CustomPaint(painter: KBubblePainter(color, tailRight: true)),
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
 /// A big cream action button (gold-bordered): icon + label. Width-filling.
 class KActionButton extends StatelessWidget {
   const KActionButton({
