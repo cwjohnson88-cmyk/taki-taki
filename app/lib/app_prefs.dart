@@ -12,6 +12,8 @@ class AppPrefs {
 
   static const String _kMyLang = 'my_lang';
   static const String _kTheirLang = 'their_lang';
+  static const String _kNativeLang = 'native_lang';
+  static const String _kCountry = 'country';
   static const String _kGender = 'owner_gender';
   static const String _kGoogleKey = 'google_api_key';
   static const String _kGeminiKey = 'gemini_api_key';
@@ -29,6 +31,17 @@ class AppPrefs {
 
   String? get myLang => _prefs.getString(_kMyLang);
   String get theirLang => _prefs.getString(_kTheirLang) ?? defaultTheirLang;
+
+  /// The user's HOME language — the app always reopens in this regardless of any
+  /// in-session swaps. Set on first run and in Settings ("I speak").
+  String? get nativeLang => _prefs.getString(_kNativeLang);
+  Future<void> setNativeLang(String code) =>
+      _prefs.setString(_kNativeLang, code);
+
+  /// The country the user is currently in (display name) — its primary language
+  /// becomes the other side, so the app opens ready to communicate there.
+  String get country => _prefs.getString(_kCountry) ?? '';
+  Future<void> setCountry(String c) => _prefs.setString(_kCountry, c);
 
   /// 'male' | 'female' — the owner's gender, for correct Thai pronouns/particles.
   String get ownerGender => _prefs.getString(_kGender) ?? 'male';

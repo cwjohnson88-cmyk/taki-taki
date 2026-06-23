@@ -56,7 +56,9 @@ class _TranslationAppState extends State<TranslationApp> {
   void initState() {
     super.initState();
     if (widget.prefs.hasOwnerLang) {
-      _machine = _buildMachine(widget.prefs.myLang!, widget.prefs.theirLang);
+      // ALWAYS reopen in the chosen native language (in-session swaps don't stick).
+      final String my = widget.prefs.nativeLang ?? widget.prefs.myLang!;
+      _machine = _buildMachine(my, widget.prefs.theirLang);
     }
   }
 
@@ -108,6 +110,7 @@ class _TranslationAppState extends State<TranslationApp> {
   Future<void> _onFirstRunPicked(String code, String gender) async {
     // Owner picks their language + gender; the other side defaults to Thai.
     await widget.prefs.setLanguages(code, AppPrefs.defaultTheirLang);
+    await widget.prefs.setNativeLang(code); // the stable home language
     await widget.prefs.setOwnerGender(gender);
     setState(() {
       _machine = _buildMachine(code, AppPrefs.defaultTheirLang);

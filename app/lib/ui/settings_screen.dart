@@ -54,6 +54,49 @@ class _SettingsScreenState extends State<SettingsScreen> {
         await kLanguageSheet(context, current: _myLang, title: 'You speak');
     if (code == null) return;
     await widget.machine?.setMyLang(code);
+    await widget.prefs.setNativeLang(code); // the app always reopens in this
+    if (mounted) setState(() {});
+  }
+
+  Future<void> _pickCountry() async {
+    final ({String name, String lang})? picked =
+        await showModalBottomSheet<({String name, String lang})>(
+      context: context,
+      builder: (ctx) => SafeArea(
+        child: ListView(
+          shrinkWrap: true,
+          children: [
+            const Padding(
+              padding: EdgeInsets.fromLTRB(20, 16, 20, 8),
+              child: Text('Country you are in',
+                  style: TextStyle(
+                      color: K.gold, fontSize: 16, fontWeight: FontWeight.w600)),
+            ),
+            for (final ({String name, String lang}) c in kCountries)
+              ListTile(
+                title: Text(c.name,
+                    style: TextStyle(
+                        color: widget.prefs.country == c.name
+                            ? K.gold
+                            : K.cream,
+                        fontSize: 18,
+                        fontWeight: widget.prefs.country == c.name
+                            ? FontWeight.w600
+                            : FontWeight.w400)),
+                subtitle: Text(languageName(c.lang),
+                    style: const TextStyle(color: K.navyMuted, fontSize: 13)),
+                trailing: widget.prefs.country == c.name
+                    ? const Icon(Icons.check, color: K.gold)
+                    : null,
+                onTap: () => Navigator.of(ctx).pop(c),
+              ),
+          ],
+        ),
+      ),
+    );
+    if (picked == null) return;
+    await widget.prefs.setCountry(picked.name);
+    await widget.machine?.setTheirLang(picked.lang);
     if (mounted) setState(() {});
   }
 
@@ -89,6 +132,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
           const SizedBox(height: 12),
           _row(Icons.record_voice_over, 'I speak', languageName(_myLang),
               _pickMyLang),
+          const SizedBox(height: 12),
+          _row(
+              Icons.public,
+              'Country I am in',
+              widget.prefs.country.isEmpty ? 'Choose' : widget.prefs.country,
+              _pickCountry),
           const SizedBox(height: 26),
           _label('Cloud translation'),
           _hint(cloudOn
