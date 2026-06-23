@@ -33,6 +33,9 @@ dependencies:
   nearby_connections: ^4.2.0
   # Buddy-Pass: generate a QR code to gift a temporary pass.
   qr_flutter: ^4.1.0
+  # Keep the paired connection + mic + audio alive when the app is backgrounded
+  # (switch to Maps/Photos and keep talking) via an Android foreground service.
+  flutter_foreground_task: ^8.17.0
 dev_dependencies:
   flutter_test:
     sdk: flutter

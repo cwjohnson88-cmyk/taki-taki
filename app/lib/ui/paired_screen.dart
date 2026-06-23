@@ -37,6 +37,7 @@ import '../pipeline/synthesizer.dart';
 import '../pipeline/translator.dart';
 import '../safety/profanity.dart';
 import '../saved/saved_store.dart';
+import '../services/background_link.dart';
 
 enum _Stage { role, hosting, joining, connected }
 
@@ -176,6 +177,7 @@ class _PairedScreenState extends State<PairedScreen> {
     _link.stop();
     _synth.stop();
     _scroll.dispose();
+    BackgroundLink.stop(); // leaving Phone Link ends the background service
     super.dispose();
   }
 
@@ -235,7 +237,10 @@ class _PairedScreenState extends State<PairedScreen> {
           _status = '';
         });
         _sendHandshake();
+        // Keep the link alive when the app is backgrounded (open Maps/Photos).
+        BackgroundLink.start(peer.name);
       case PeerDisconnected():
+        BackgroundLink.stop();
         setState(() {
           _stage = _Stage.role;
           _status = 'Disconnected.';
