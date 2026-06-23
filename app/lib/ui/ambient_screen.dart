@@ -27,6 +27,7 @@ import '../pipeline/pipeline_events.dart';
 import '../pipeline/speech_recognizer.dart';
 import '../pipeline/synthesizer.dart';
 import '../pipeline/translator.dart';
+import '../saved/saved_store.dart';
 
 class _Line {
   _Line(this.source, this.translation);
@@ -90,6 +91,26 @@ class _AmbientScreenState extends State<AmbientScreen> {
   bool _readAloud = true;
   String _partial = '';
   final List<_Line> _lines = [];
+  SavedStore? _saved;
+
+  Future<void> _saveTranscript() async {
+    if (_lines.isEmpty) return;
+    _saved ??= await SavedStore.load();
+    await _saved!.addConversation(<String, dynamic>{
+      'title': 'Listen · ${languageName(_source)}',
+      'at': DateTime.now().millisecondsSinceEpoch,
+      'lines': _lines
+          .map((l) => <String, dynamic>{
+                'mine': false,
+                'primary': l.translation,
+                'secondary': l.source,
+              })
+          .toList(),
+    });
+    if (!mounted) return;
+    ScaffoldMessenger.of(context)
+        .showSnackBar(const SnackBar(content: Text('Transcript saved')));
+  }
   StreamSubscription<AsrEvent>? _sub;
   // Speaking runs concurrently with listening (full-duplex): phone mic listens,
   // earbuds speak — physically separated, so no feedback.
@@ -453,6 +474,23 @@ class _AmbientScreenState extends State<AmbientScreen> {
               ),
             ),
           ),
+          if (_lines.isNotEmpty)
+            Align(
+              alignment: Alignment.centerRight,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(14, 0, 8, 0),
+                child: TextButton.icon(
+                  onPressed: _saveTranscript,
+                  icon: const Icon(Icons.bookmark_add_outlined,
+                      color: K.gold, size: 20),
+                  label: const Text('Save transcript',
+                      style: TextStyle(
+                          color: K.gold,
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600)),
+                ),
+              ),
+            ),
           if (_partial.isNotEmpty)
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),

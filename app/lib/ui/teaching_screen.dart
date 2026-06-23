@@ -19,6 +19,7 @@ import '../pipeline/adapters/platform_speech_recognizer.dart';
 import '../pipeline/pipeline_events.dart';
 import '../pipeline/speech_recognizer.dart';
 import '../pipeline/synthesizer.dart';
+import '../saved/saved_store.dart';
 import '../teaching/teacher.dart';
 
 class TeachingScreen extends StatefulWidget {
@@ -63,8 +64,37 @@ class _TeachingScreenState extends State<TeachingScreen> {
   Timer? _watchdog;
   TeachingResult? _result;
   String? _error;
+  SavedStore? _saved;
+  bool _bookmarked = false;
 
   Gender get _gender => genderFromString(widget.prefs.ownerGender);
+
+  @override
+  void initState() {
+    super.initState();
+    SavedStore.load().then((s) {
+      if (mounted) _saved = s;
+    });
+  }
+
+  Future<void> _bookmark() async {
+    final TeachingResult? r = _result;
+    if (r == null || r.translation.isEmpty) return;
+    _saved ??= await SavedStore.load();
+    await _saved!.addPhrase(<String, dynamic>{
+      'prompt': _heard,
+      'translation': r.translation,
+      'pronunciation': r.pronunciation,
+      'tip': r.tip,
+      'src': _myLang,
+      'tgt': _theirLang,
+      'at': DateTime.now().millisecondsSinceEpoch,
+    });
+    if (!mounted) return;
+    setState(() => _bookmarked = true);
+    ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Saved to your study phrases')));
+  }
 
   @override
   void dispose() {
@@ -155,6 +185,7 @@ class _TeachingScreenState extends State<TeachingScreen> {
     setState(() {
       _thinking = false;
       _result = r;
+      _bookmarked = false;
     });
     _play();
   }
@@ -191,7 +222,12 @@ class _TeachingScreenState extends State<TeachingScreen> {
     return KFrame(
       title: 'Learn',
       onBack: () => Navigator.of(context).pop(),
-      trailing: const Icon(Icons.bookmark_border, color: K.gold, size: 24),
+      trailing: InkWell(
+        onTap: _result == null ? null : _bookmark,
+        borderRadius: BorderRadius.circular(22),
+        child: Icon(_bookmarked ? Icons.bookmark : Icons.bookmark_border,
+            color: _result == null ? K.navyMuted : K.gold, size: 26),
+      ),
       body: Padding(
         padding: const EdgeInsets.all(14),
         child: Column(

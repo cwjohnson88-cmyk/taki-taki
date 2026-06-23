@@ -35,6 +35,7 @@ import '../pipeline/pipeline_events.dart';
 import '../pipeline/speech_recognizer.dart';
 import '../pipeline/synthesizer.dart';
 import '../pipeline/translator.dart';
+import '../saved/saved_store.dart';
 
 enum _Stage { role, hosting, joining, connected }
 
@@ -127,6 +128,27 @@ class _PairedScreenState extends State<PairedScreen> {
   Timer? _partnerTalkClear;
   final List<_Msg> _msgs = [];
   final ScrollController _scroll = ScrollController();
+  SavedStore? _saved;
+
+  Future<void> _saveTranscript() async {
+    if (_msgs.isEmpty) return;
+    _saved ??= await SavedStore.load();
+    await _saved!.addConversation(<String, dynamic>{
+      'title':
+          'Phone Link · ${_peerName.isEmpty ? languageName(_peerLang) : _peerName}',
+      'at': DateTime.now().millisecondsSinceEpoch,
+      'lines': _msgs
+          .map((m) => <String, dynamic>{
+                'mine': m.mine,
+                'primary': m.translation,
+                'secondary': m.original,
+              })
+          .toList(),
+    });
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Transcript saved')));
+  }
 
   String get _myName {
     final String l = languageName(widget.myLang);
@@ -729,6 +751,23 @@ class _PairedScreenState extends State<PairedScreen> {
                     style: const TextStyle(
                         color: K.cream, fontSize: 14, fontWeight: FontWeight.w600)),
               ],
+            ),
+          ),
+        if (_msgs.isNotEmpty)
+          Align(
+            alignment: Alignment.centerRight,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(14, 2, 8, 0),
+              child: TextButton.icon(
+                onPressed: _saveTranscript,
+                icon: const Icon(Icons.bookmark_add_outlined,
+                    color: K.gold, size: 20),
+                label: const Text('Save transcript',
+                    style: TextStyle(
+                        color: K.gold,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600)),
+              ),
             ),
           ),
         Expanded(

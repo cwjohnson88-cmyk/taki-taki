@@ -1,92 +1,300 @@
-/// Saved — transcripts, things to remember, and study phrases. Placeholder for
-/// now (the full feature: persisted conversation transcripts, practice mode, a
-/// study list, and personalized recognition — is a later build). Styled to the
-/// Kalam look so the hub navigation is complete.
+/// Saved — your study PHRASES (bookmarked from Learn) and CONVERSATION
+/// transcripts (saved from Phone Link / Listen). On-device only.
 library;
 
 import 'package:flutter/material.dart';
 
+import '../app_prefs.dart';
 import '../brand.dart';
+import '../pipeline/adapters/google_cloud_tts.dart';
+import '../pipeline/adapters/hybrid_synthesizer.dart';
+import '../pipeline/adapters/offline_synthesizer.dart';
+import '../pipeline/synthesizer.dart';
+import '../saved/saved_store.dart';
 
 class SavedScreen extends StatefulWidget {
-  const SavedScreen({super.key});
+  const SavedScreen({super.key, required this.prefs});
+  final AppPrefs prefs;
 
   @override
   State<SavedScreen> createState() => _SavedScreenState();
 }
 
 class _SavedScreenState extends State<SavedScreen> {
-  int _tab = 0; // 0 = conversations, 1 = phrases
+  late final Synthesizer _tts = HybridSynthesizer(
+    GoogleCloudTts(() => widget.prefs.googleApiKey),
+    OfflineSynthesizer(),
+    () => widget.prefs.googleApiKey.isNotEmpty,
+  );
+
+  SavedStore? _store;
+  int _tab = 0; // 0 = phrases, 1 = conversations
+
+  @override
+  void initState() {
+    super.initState();
+    SavedStore.load().then((s) {
+      if (mounted) setState(() => _store = s);
+    });
+  }
+
+  @override
+  void dispose() {
+    _tts.stop();
+    super.dispose();
+  }
+
+  void _play(String text, String lang) {
+    if (text.isEmpty) return;
+    _tts.stop();
+    _tts
+        .speak(text, lang, voiceGender: widget.prefs.ownerGender)
+        .listen((_) {}, onError: (_) {});
+  }
 
   @override
   Widget build(BuildContext context) {
+    final SavedStore? store = _store;
+    final List<Map<String, dynamic>> phrases = store?.phrases ?? [];
+    final List<Map<String, dynamic>> convos = store?.conversations ?? [];
     return KFrame(
       title: 'Saved',
       onBack: () => Navigator.of(context).pop(),
-      trailing: const Icon(Icons.search, color: K.gold, size: 24),
       body: Column(
         children: [
-          Container(
-            margin: const EdgeInsets.fromLTRB(14, 14, 14, 6),
-            padding: const EdgeInsets.all(4),
-            decoration: BoxDecoration(
-              color: K.cream,
-              borderRadius: BorderRadius.circular(K.rPill),
-              border: Border.all(color: K.gold, width: K.pillBorder),
-            ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(12, 12, 12, 6),
             child: Row(
               children: [
-                _segment('Conversations', 0),
-                _segment('Phrases', 1),
+                _segment('Phrases', 0, phrases.length),
+                const SizedBox(width: 10),
+                _segment('Conversations', 1, convos.length),
               ],
             ),
           ),
           Expanded(
-            child: Center(
-              child: Padding(
-                padding: const EdgeInsets.all(28),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(_tab == 0 ? Icons.menu_book : Icons.bookmark_border,
-                        color: K.gold, size: 56),
-                    const SizedBox(height: 14),
-                    Text(
-                      _tab == 0
-                          ? 'Your saved conversations will appear here.'
-                          : 'Phrases you save to study will appear here.',
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(color: K.navyMuted, fontSize: 15),
-                    ),
-                  ],
-                ),
-              ),
-            ),
+            child: store == null
+                ? const Center(child: CircularProgressIndicator(color: K.gold))
+                : _tab == 0
+                    ? _phrasesList(phrases)
+                    : _convosList(convos),
           ),
         ],
       ),
     );
   }
 
-  Widget _segment(String label, int index) {
+  Widget _segment(String label, int index, int count) {
     final bool active = _tab == index;
     return Expanded(
       child: InkWell(
         onTap: () => setState(() => _tab = index),
-        borderRadius: BorderRadius.circular(9),
+        borderRadius: BorderRadius.circular(K.rPill),
         child: Container(
-          padding: const EdgeInsets.symmetric(vertical: 9),
+          padding: const EdgeInsets.symmetric(vertical: 12),
+          alignment: Alignment.center,
           decoration: BoxDecoration(
-            color: active ? K.navy : Colors.transparent,
-            borderRadius: BorderRadius.circular(9),
+            color: active ? K.blue : K.cream,
+            borderRadius: BorderRadius.circular(K.rPill),
+            border: Border.all(color: K.gold, width: K.pillBorder),
           ),
-          child: Text(label,
-              textAlign: TextAlign.center,
+          child: Text('$label${count > 0 ? '  ($count)' : ''}',
               style: TextStyle(
-                  color: active ? K.cream : K.creamMuted,
-                  fontSize: 14,
+                  color: active ? K.cream : K.navy,
+                  fontSize: 16,
                   fontWeight: FontWeight.w600)),
         ),
+      ),
+    );
+  }
+
+  Widget _empty(IconData icon, String text) => Center(
+        child: Padding(
+          padding: const EdgeInsets.all(28),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(icon, color: K.navyMuted, size: 54),
+              const SizedBox(height: 14),
+              Text(text,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                      color: K.navyMuted, fontSize: 16, height: 1.5)),
+            ],
+          ),
+        ),
+      );
+
+  Widget _phrasesList(List<Map<String, dynamic>> phrases) {
+    if (phrases.isEmpty) {
+      return _empty(Icons.lightbulb_outline,
+          'No saved phrases yet.\nOn the Learn page, tap the bookmark to save a phrase to study.');
+    }
+    return ListView.builder(
+      padding: const EdgeInsets.fromLTRB(12, 8, 12, 16),
+      itemCount: phrases.length,
+      itemBuilder: (context, i) => _phraseCard(phrases[i], i),
+    );
+  }
+
+  Widget _phraseCard(Map<String, dynamic> p, int index) {
+    final String translation = (p['translation'] ?? '') as String;
+    final String pron = (p['pronunciation'] ?? '') as String;
+    final String prompt = (p['prompt'] ?? '') as String;
+    final String tgt = (p['tgt'] ?? 'en') as String;
+    return Container(
+      margin: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.fromLTRB(15, 13, 8, 13),
+      decoration: BoxDecoration(
+        color: K.cream,
+        borderRadius: BorderRadius.circular(K.rTile),
+        border: Border.all(color: K.gold, width: K.pillBorder),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (prompt.isNotEmpty)
+                  Text(prompt,
+                      style: const TextStyle(
+                          color: K.creamMuted, fontSize: 14)),
+                if (prompt.isNotEmpty) const SizedBox(height: 3),
+                Text(translation,
+                    style: const TextStyle(
+                        color: K.navy,
+                        fontSize: 21,
+                        fontWeight: FontWeight.w600)),
+                if (pron.isNotEmpty) ...[
+                  const SizedBox(height: 6),
+                  Container(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFEADFBF),
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Text(pron,
+                        style: const TextStyle(
+                            color: K.blue,
+                            fontSize: 15,
+                            fontWeight: FontWeight.w600)),
+                  ),
+                ],
+              ],
+            ),
+          ),
+          Column(
+            children: [
+              IconButton(
+                icon: const Icon(Icons.volume_up, color: K.blue, size: 28),
+                onPressed: () => _play(translation, tgt),
+              ),
+              IconButton(
+                icon: const Icon(Icons.delete_outline,
+                    color: K.creamMuted, size: 24),
+                onPressed: () async {
+                  await _store?.removePhrase(index);
+                  if (mounted) setState(() {});
+                },
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _convosList(List<Map<String, dynamic>> convos) {
+    if (convos.isEmpty) {
+      return _empty(Icons.forum_outlined,
+          'No saved conversations yet.\nIn Phone Link or Listen, tap the bookmark to save a transcript.');
+    }
+    return ListView.builder(
+      padding: const EdgeInsets.fromLTRB(12, 8, 12, 16),
+      itemCount: convos.length,
+      itemBuilder: (context, i) => _convoCard(convos[i], i),
+    );
+  }
+
+  Widget _convoCard(Map<String, dynamic> c, int index) {
+    final String title = (c['title'] ?? 'Conversation') as String;
+    final List<dynamic> lines = (c['lines'] ?? <dynamic>[]) as List<dynamic>;
+    return InkWell(
+      onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(
+          builder: (_) => _ConversationView(title: title, lines: lines))),
+      borderRadius: BorderRadius.circular(K.rTile),
+      child: Container(
+        margin: const EdgeInsets.only(bottom: 12),
+        padding: const EdgeInsets.fromLTRB(15, 14, 8, 14),
+        decoration: BoxDecoration(
+          color: K.cream,
+          borderRadius: BorderRadius.circular(K.rTile),
+          border: Border.all(color: K.gold, width: K.pillBorder),
+        ),
+        child: Row(
+          children: [
+            const Icon(Icons.forum, color: K.blue, size: 30),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(title,
+                      style: const TextStyle(
+                          color: K.navy,
+                          fontSize: 17,
+                          fontWeight: FontWeight.w600)),
+                  const SizedBox(height: 2),
+                  Text('${lines.length} lines',
+                      style:
+                          const TextStyle(color: K.creamMuted, fontSize: 14)),
+                ],
+              ),
+            ),
+            IconButton(
+              icon: const Icon(Icons.delete_outline,
+                  color: K.creamMuted, size: 24),
+              onPressed: () async {
+                await _store?.removeConversation(index);
+                if (mounted) setState(() {});
+              },
+            ),
+            const Icon(Icons.chevron_right, color: K.gold, size: 24),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Read-only transcript of a saved conversation.
+class _ConversationView extends StatelessWidget {
+  const _ConversationView({required this.title, required this.lines});
+  final String title;
+  final List<dynamic> lines;
+
+  @override
+  Widget build(BuildContext context) {
+    return KFrame(
+      title: title,
+      onBack: () => Navigator.of(context).pop(),
+      body: ListView.builder(
+        padding: const EdgeInsets.all(14),
+        itemCount: lines.length,
+        itemBuilder: (context, i) {
+          final Map<String, dynamic> line =
+              (lines[i] as Map).cast<String, dynamic>();
+          final bool mine = (line['mine'] ?? false) as bool;
+          final String primary = (line['primary'] ?? '') as String;
+          final String secondary = (line['secondary'] ?? '') as String;
+          return Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: KBubble(primary: primary, secondary: secondary, mine: mine),
+          );
+        },
       ),
     );
   }
