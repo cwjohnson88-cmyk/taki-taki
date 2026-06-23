@@ -1,10 +1,11 @@
-/// Settings: the Google Cloud Translation API key (enables the cloud hybrid for
-/// high-quality online translation) + the owner's gender.
+/// Settings — your gender, the cloud translation keys, and (later) your owned
+/// languages + purchases. Styled to the Kalam look.
 library;
 
 import 'package:flutter/material.dart';
 
 import '../app_prefs.dart';
+import '../brand.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key, required this.prefs});
@@ -42,74 +43,104 @@ class _SettingsScreenState extends State<SettingsScreen> {
   @override
   Widget build(BuildContext context) {
     final bool cloudOn = widget.prefs.googleApiKey.isNotEmpty;
-    return Scaffold(
-      appBar: AppBar(title: const Text('Settings')),
+    return KFrame(
+      title: 'Settings',
+      onBack: () => Navigator.of(context).pop(),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          Text('Translation quality',
-              style: Theme.of(context).textTheme.titleMedium),
-          const SizedBox(height: 4),
-          Text(
-            cloudOn
-                ? 'Cloud translation is ON — high-quality online, ML Kit offline.'
-                : 'Cloud translation is OFF — using on-device ML Kit only. Add a '
-                    'Google Cloud Translation API key for much better Thai online.',
-            style: TextStyle(color: Theme.of(context).colorScheme.outline),
-          ),
-          const SizedBox(height: 12),
-          TextField(
-            controller: _key,
-            obscureText: _obscure,
-            decoration: InputDecoration(
-              labelText: 'Google Cloud Translation API key',
-              border: const OutlineInputBorder(),
-              suffixIcon: IconButton(
-                icon: Icon(_obscure ? Icons.visibility : Icons.visibility_off),
-                onPressed: () => setState(() => _obscure = !_obscure),
-              ),
-            ),
-          ),
-          const SizedBox(height: 20),
-          Text('Gender-aware translation (Gemini)',
-              style: Theme.of(context).textTheme.titleMedium),
-          const SizedBox(height: 4),
-          Text(
-            'Optional. With a free Gemini API key, free-form translations use the '
-            'correct gendered forms for you AND the person you\'re talking to '
-            '(e.g. Spanish cansado/cansada) — not just the phrasebook.',
-            style: TextStyle(color: Theme.of(context).colorScheme.outline),
-          ),
-          const SizedBox(height: 12),
-          TextField(
-            controller: _gemini,
-            obscureText: _obscure,
-            decoration: const InputDecoration(
-              labelText: 'Gemini API key (optional)',
-              border: OutlineInputBorder(),
-            ),
-          ),
-          const SizedBox(height: 24),
-          Text('Your gender (for correct Thai)',
-              style: Theme.of(context).textTheme.titleMedium),
-          const SizedBox(height: 8),
-          SegmentedButton<String>(
-            segments: const [
-              ButtonSegment(value: 'male', label: Text('Male (ครับ)')),
-              ButtonSegment(value: 'female', label: Text('Female (ค่ะ)')),
+          _label('Your gender'),
+          _hint('Used so you speak with the correct forms (Thai ครับ / ค่ะ).'),
+          const SizedBox(height: 10),
+          Row(
+            children: [
+              _genderButton('male', 'Male  ครับ', Icons.male),
+              const SizedBox(width: 12),
+              _genderButton('female', 'Female  ค่ะ', Icons.female),
             ],
-            selected: {_gender},
-            onSelectionChanged: (s) => setState(() => _gender = s.first),
           ),
+          const SizedBox(height: 26),
+          _label('Cloud translation'),
+          _hint(cloudOn
+              ? 'Cloud is ON — high-quality online, on-device offline.'
+              : 'Add a Google key for much better online translation + voices.'),
+          const SizedBox(height: 12),
+          _field(_key, 'Google Cloud API key'),
+          const SizedBox(height: 14),
+          _field(_gemini, 'Gemini API key (optional)'),
           const SizedBox(height: 28),
-          FilledButton(
-            onPressed: _save,
-            child: const Padding(
-              padding: EdgeInsets.symmetric(vertical: 10),
-              child: Text('Save'),
-            ),
-          ),
+          KActionButton(icon: Icons.check, label: 'Save', onTap: _save),
+          const SizedBox(height: 26),
+          _label('Languages & upgrades'),
+          _hint('Your installed languages and purchases will live here.'),
+          const SizedBox(height: 8),
         ],
+      ),
+    );
+  }
+
+  Widget _label(String text) => Text(text,
+      style: const TextStyle(
+          color: K.cream, fontSize: 17, fontWeight: FontWeight.w600));
+
+  Widget _hint(String text) => Padding(
+        padding: const EdgeInsets.only(top: 4),
+        child: Text(text, style: const TextStyle(color: K.navyMuted, fontSize: 13)),
+      );
+
+  Widget _genderButton(String value, String label, IconData icon) {
+    final bool active = _gender == value;
+    return Expanded(
+      child: InkWell(
+        onTap: () => setState(() => _gender = value),
+        borderRadius: BorderRadius.circular(K.rTile),
+        child: Container(
+          padding: const EdgeInsets.symmetric(vertical: 16),
+          decoration: BoxDecoration(
+            color: active ? K.blue : K.cream,
+            borderRadius: BorderRadius.circular(K.rTile),
+            border: Border.all(color: K.gold, width: K.tileBorder),
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(icon, color: active ? K.cream : K.blue, size: 24),
+              const SizedBox(width: 8),
+              Text(label,
+                  style: TextStyle(
+                      color: active ? K.cream : K.navy,
+                      fontSize: 15,
+                      fontWeight: FontWeight.w600)),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _field(TextEditingController controller, String label) {
+    return TextField(
+      controller: controller,
+      obscureText: _obscure,
+      style: const TextStyle(color: K.cream),
+      decoration: InputDecoration(
+        labelText: label,
+        labelStyle: const TextStyle(color: K.navyMuted),
+        filled: true,
+        fillColor: K.navyPanel,
+        enabledBorder: OutlineInputBorder(
+          borderSide: const BorderSide(color: K.gold, width: 2),
+          borderRadius: BorderRadius.circular(12),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderSide: const BorderSide(color: K.gold, width: 2.5),
+          borderRadius: BorderRadius.circular(12),
+        ),
+        suffixIcon: IconButton(
+          icon: Icon(_obscure ? Icons.visibility : Icons.visibility_off,
+              color: K.gold),
+          onPressed: () => setState(() => _obscure = !_obscure),
+        ),
       ),
     );
   }

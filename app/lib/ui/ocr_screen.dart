@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
 
+import '../brand.dart';
 import '../languages.dart';
 import '../pipeline/adapters/mlkit_text_recognizer.dart';
 import '../pipeline/adapters/offline_translator.dart';
@@ -124,6 +125,7 @@ class _OcrScreenState extends State<OcrScreen> {
         kSupportedLanguages.where((l) => isOcrSupported(l.code)).toList();
     final String? picked = await showModalBottomSheet<String>(
       context: context,
+      backgroundColor: K.navy,
       showDragHandle: true,
       builder: (ctx) => SafeArea(
         child: Column(
@@ -132,7 +134,8 @@ class _OcrScreenState extends State<OcrScreen> {
           children: [
             const Padding(
               padding: EdgeInsets.fromLTRB(16, 0, 16, 8),
-              child: Text('Language in the photo'),
+              child: Text('Language in the photo',
+                  style: TextStyle(color: K.gold, fontSize: 16)),
             ),
             Flexible(
               child: ListView(
@@ -140,9 +143,11 @@ class _OcrScreenState extends State<OcrScreen> {
                 children: [
                   for (final AppLanguage l in readable)
                     ListTile(
-                      title: Text(l.name),
-                      trailing:
-                          l.code == _ocrLang ? const Icon(Icons.check) : null,
+                      title:
+                          Text(l.name, style: const TextStyle(color: K.cream)),
+                      trailing: l.code == _ocrLang
+                          ? const Icon(Icons.check, color: K.gold)
+                          : null,
                       onTap: () => Navigator.pop(ctx, l.code),
                     ),
                 ],
@@ -157,86 +162,95 @@ class _OcrScreenState extends State<OcrScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Camera translate')),
+    return KFrame(
+      title: 'Camera',
+      onBack: () => Navigator.of(context).pop(),
+      trailing: InkWell(
+        onTap: _busy ? null : () => _capture(ImageSource.gallery),
+        borderRadius: BorderRadius.circular(20),
+        child: const Icon(Icons.photo_library, color: K.gold, size: 24),
+      ),
       body: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(14),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            if (!isOcrSupported(widget.theirLang))
-              Padding(
-                padding: const EdgeInsets.only(bottom: 8),
-                child: Text(
-                  'Camera OCR for ${languageName(widget.theirLang)} is coming soon. '
-                  'You can still read other languages below.',
-                  style: TextStyle(color: Theme.of(context).colorScheme.primary),
+            InkWell(
+              onTap: _busy ? null : _pickReadingLanguage,
+              borderRadius: BorderRadius.circular(K.rPill),
+              child: Container(
+                padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 14),
+                decoration: BoxDecoration(
+                  color: K.cream,
+                  borderRadius: BorderRadius.circular(K.rPill),
+                  border: Border.all(color: K.gold, width: K.pillBorder),
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const Icon(Icons.translate, color: K.blue, size: 20),
+                    const SizedBox(width: 8),
+                    Flexible(
+                      child: Text(
+                          '${languageName(_ocrLang)}  →  ${languageName(widget.myLang)}',
+                          style: const TextStyle(
+                              color: K.navy,
+                              fontSize: 16,
+                              fontWeight: FontWeight.w600)),
+                    ),
+                  ],
                 ),
               ),
-            OutlinedButton.icon(
-              onPressed: _busy ? null : _pickReadingLanguage,
-              icon: const Icon(Icons.translate),
-              label: Text(
-                  'Reading: ${languageName(_ocrLang)}  →  ${languageName(widget.myLang)}'),
             ),
-            const SizedBox(height: 12),
-            Row(
-              children: [
-                Expanded(
-                  child: FilledButton.icon(
-                    onPressed:
-                        _busy ? null : () => _capture(ImageSource.camera),
-                    icon: const Icon(Icons.camera_alt),
-                    label: const Text('Camera'),
-                  ),
+            if (!isOcrSupported(widget.theirLang))
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Text(
+                  'Camera reading for ${languageName(widget.theirLang)} is coming soon — you can still read other languages.',
+                  style: const TextStyle(color: K.gold, fontSize: 13),
                 ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: OutlinedButton.icon(
-                    onPressed:
-                        _busy ? null : () => _capture(ImageSource.gallery),
-                    icon: const Icon(Icons.photo_library),
-                    label: const Text('Gallery'),
-                  ),
-                ),
-              ],
-            ),
+              ),
             const SizedBox(height: 12),
             if (_imagePath != null)
-              ConstrainedBox(
-                constraints: const BoxConstraints(maxHeight: 180),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(8),
-                  child: Image.file(File(_imagePath!), fit: BoxFit.contain),
+              Container(
+                constraints: const BoxConstraints(maxHeight: 170),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(K.rBox),
+                  border: Border.all(color: K.gold, width: K.pillBorder),
                 ),
+                clipBehavior: Clip.antiAlias,
+                child: Image.file(File(_imagePath!), fit: BoxFit.contain),
               ),
             if (_busy)
               const Padding(
                 padding: EdgeInsets.all(24),
-                child: Center(child: CircularProgressIndicator()),
+                child: Center(child: CircularProgressIndicator(color: K.gold)),
               ),
             if (_error != null)
               Padding(
                 padding: const EdgeInsets.only(top: 12),
-                child: Text(_error!,
-                    style:
-                        TextStyle(color: Theme.of(context).colorScheme.error)),
+                child: Text(_error!, style: const TextStyle(color: K.stop)),
               ),
             Expanded(
               child: ListView(
                 children: [
                   if (_recognized.isNotEmpty) ...[
                     const SizedBox(height: 12),
+                    _Panel(label: languageName(_ocrLang), text: _recognized, mine: false),
+                    const SizedBox(height: 10),
                     _Panel(
-                        label: 'Recognized (${languageName(_ocrLang)})',
-                        text: _recognized),
-                    const SizedBox(height: 12),
-                    _Panel(
-                        label: 'Translation (${languageName(widget.myLang)})',
-                        text: _translated.isEmpty ? '…' : _translated),
+                        label: languageName(widget.myLang),
+                        text: _translated.isEmpty ? '…' : _translated,
+                        mine: true),
                   ],
                 ],
               ),
+            ),
+            const SizedBox(height: 10),
+            KActionButton(
+              icon: Icons.camera_alt,
+              label: 'Take photo',
+              onTap: _busy ? null : () => _capture(ImageSource.camera),
             ),
           ],
         ),
@@ -246,25 +260,35 @@ class _OcrScreenState extends State<OcrScreen> {
 }
 
 class _Panel extends StatelessWidget {
-  const _Panel({required this.label, required this.text});
+  const _Panel({required this.label, required this.text, required this.mine});
   final String label;
   final String text;
+  final bool mine;
 
   @override
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(12),
+      padding: const EdgeInsets.all(13),
       decoration: BoxDecoration(
-        border: Border.all(color: Theme.of(context).dividerColor),
-        borderRadius: BorderRadius.circular(8),
+        color: mine ? K.blue : K.cream,
+        borderRadius: BorderRadius.circular(K.rBox),
+        border: Border.all(color: K.gold, width: K.boxBorder),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(label, style: Theme.of(context).textTheme.labelMedium),
+          Text(label,
+              style: TextStyle(
+                  color: mine ? const Color(0xFFD8C79A) : K.creamMuted,
+                  fontSize: 12,
+                  fontWeight: FontWeight.w600)),
           const SizedBox(height: 6),
-          SelectableText(text),
+          SelectableText(text,
+              style: TextStyle(
+                  color: mine ? K.cream : K.navy,
+                  fontSize: mine ? 19 : 16,
+                  fontWeight: FontWeight.w600)),
         ],
       ),
     );

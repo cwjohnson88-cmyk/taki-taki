@@ -6,6 +6,7 @@ library;
 import 'package:flutter/material.dart';
 
 import '../app_prefs.dart';
+import '../brand.dart';
 import '../languages.dart';
 import '../phrasebook/phrasebook.dart';
 import '../phrasebook/thai_gender.dart';
@@ -117,49 +118,83 @@ class _TeachingScreenState extends State<TeachingScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-          title: Text('Learn ${languageName(widget.theirLang)}')),
+    return KFrame(
+      title: 'Learn',
+      onBack: () => Navigator.of(context).pop(),
+      trailing: const Icon(Icons.bookmark_border, color: K.gold, size: 24),
       body: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(14),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(
-              'Say it in ${languageName(widget.myLang)} → learn to say it in '
-              '${languageName(widget.theirLang)}',
-              textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.bodyMedium,
-            ),
-            const SizedBox(height: 16),
-            FilledButton.icon(
-              onPressed: _listening ? _stopListen : _listen,
-              icon: Icon(_listening ? Icons.stop : Icons.mic),
-              label: Text(_listening ? 'Stop' : 'Listen'),
-              style: FilledButton.styleFrom(
-                  minimumSize: const Size.fromHeight(56)),
-            ),
-            if (_heard.isNotEmpty) ...[
-              const SizedBox(height: 16),
-              Text('You said: $_heard',
-                  style: Theme.of(context).textTheme.bodyLarge),
-            ],
-            if (_thinking)
-              const Padding(
-                padding: EdgeInsets.all(24),
-                child: Center(child: CircularProgressIndicator()),
+            Container(
+              padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 14),
+              decoration: BoxDecoration(
+                color: K.cream,
+                borderRadius: BorderRadius.circular(K.rPill),
+                border: Border.all(color: K.gold, width: K.pillBorder),
               ),
-            if (_error != null)
-              Padding(
-                padding: const EdgeInsets.only(top: 12),
-                child: Text(_error!,
-                    style:
-                        TextStyle(color: Theme.of(context).colorScheme.error)),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text('Say ${languageName(widget.myLang)}',
+                      style: const TextStyle(
+                          color: K.navy, fontSize: 16, fontWeight: FontWeight.w600)),
+                  const Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 10),
+                    child: Icon(Icons.arrow_forward, color: K.gold, size: 18),
+                  ),
+                  Text('Learn ${languageName(widget.theirLang)}',
+                      style: const TextStyle(
+                          color: K.navy, fontSize: 16, fontWeight: FontWeight.w600)),
+                ],
               ),
-            if (_result != null) ...[
-              const SizedBox(height: 16),
-              Expanded(child: _Lesson(result: _result!, onPlay: _play)),
-            ],
+            ),
+            const SizedBox(height: 12),
+            Expanded(
+              child: _thinking
+                  ? const Center(child: CircularProgressIndicator(color: K.gold))
+                  : _error != null
+                      ? Center(
+                          child: Text(_error!,
+                              textAlign: TextAlign.center,
+                              style: const TextStyle(color: K.stop)))
+                      : _result != null
+                          ? _Lesson(heard: _heard, result: _result!)
+                          : Center(
+                              child: Text(
+                                  _heard.isEmpty
+                                      ? 'Tap "Say a phrase" and speak in ${languageName(widget.myLang)}.'
+                                      : 'You said: $_heard',
+                                  textAlign: TextAlign.center,
+                                  style: const TextStyle(
+                                      color: K.navyMuted, fontSize: 15)),
+                            ),
+            ),
+            const SizedBox(height: 10),
+            Row(
+              children: [
+                Expanded(
+                  flex: 2,
+                  child: KActionButton(
+                    icon: Icons.volume_up,
+                    label: 'Hear it',
+                    thick: false,
+                    onTap: _result != null ? _play : null,
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  flex: 3,
+                  child: KActionButton(
+                    icon: _listening ? Icons.stop : Icons.mic,
+                    iconColor: _listening ? K.stop : K.blue,
+                    label: _listening ? 'Stop' : 'Say a phrase',
+                    onTap: _listening ? _stopListen : _listen,
+                  ),
+                ),
+              ],
+            ),
           ],
         ),
       ),
@@ -168,61 +203,81 @@ class _TeachingScreenState extends State<TeachingScreen> {
 }
 
 class _Lesson extends StatelessWidget {
-  const _Lesson({required this.result, required this.onPlay});
+  const _Lesson({required this.heard, required this.result});
+  final String heard;
   final TeachingResult result;
-  final VoidCallback onPlay;
 
   @override
   Widget build(BuildContext context) {
+    final String tag = result.source == 'phrasebook'
+        ? 'verified'
+        : result.source == 'gemini'
+            ? 'AI guide'
+            : 'translation';
     return ListView(
       children: [
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                SelectableText(
-                  result.translation,
-                  style: const TextStyle(
-                      fontSize: 28, fontWeight: FontWeight.bold),
+        Container(
+          decoration: BoxDecoration(
+            color: K.cream,
+            borderRadius: BorderRadius.circular(K.rBox),
+            border: Border.all(color: K.gold, width: K.boxBorder),
+          ),
+          padding: const EdgeInsets.all(15),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if (heard.isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: Text(heard,
+                      style: const TextStyle(color: K.creamMuted, fontSize: 13)),
                 ),
-                if (result.pronunciation.isNotEmpty) ...[
-                  const SizedBox(height: 10),
-                  Text('Pronunciation',
-                      style: Theme.of(context).textTheme.labelMedium),
-                  SelectableText(
-                    result.pronunciation,
-                    style: const TextStyle(
-                        fontSize: 18, fontStyle: FontStyle.italic),
+              SelectableText(result.translation,
+                  style: const TextStyle(
+                      color: K.navy, fontSize: 23, fontWeight: FontWeight.w600)),
+              if (result.pronunciation.isNotEmpty) ...[
+                const SizedBox(height: 10),
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(10),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFEADFBF),
+                    borderRadius: BorderRadius.circular(10),
                   ),
-                ],
-                if (result.tip.isNotEmpty) ...[
-                  const SizedBox(height: 10),
-                  Text('Tip', style: Theme.of(context).textTheme.labelMedium),
-                  Text(result.tip),
-                ],
-                const SizedBox(height: 12),
+                  child: SelectableText(result.pronunciation,
+                      style: const TextStyle(
+                          color: K.blue, fontSize: 16, fontWeight: FontWeight.w600)),
+                ),
+              ],
+              if (result.tip.isNotEmpty) ...[
+                const SizedBox(height: 10),
                 Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    FilledButton.tonalIcon(
-                      onPressed: onPlay,
-                      icon: const Icon(Icons.volume_up),
-                      label: const Text('Play again'),
-                    ),
-                    const Spacer(),
-                    Chip(
-                      label: Text(result.source == 'phrasebook'
-                          ? 'verified'
-                          : result.source == 'gemini'
-                              ? 'AI guide'
-                              : 'translation'),
-                      visualDensity: VisualDensity.compact,
+                    const Icon(Icons.lightbulb_outline, color: K.gold, size: 17),
+                    const SizedBox(width: 7),
+                    Expanded(
+                      child: Text(result.tip,
+                          style: const TextStyle(
+                              color: K.navy, fontSize: 13, height: 1.5)),
                     ),
                   ],
                 ),
               ],
-            ),
+              const SizedBox(height: 10),
+              Align(
+                alignment: Alignment.centerRight,
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                  decoration: BoxDecoration(
+                    color: K.navy,
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: Text(tag,
+                      style: const TextStyle(color: K.gold, fontSize: 11)),
+                ),
+              ),
+            ],
           ),
         ),
       ],

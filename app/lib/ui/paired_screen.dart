@@ -16,6 +16,7 @@ import 'package:flutter/material.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import '../app_prefs.dart';
+import '../brand.dart';
 import '../languages.dart';
 import '../phrasebook/thai_gender.dart';
 import '../pipeline/adapters/gemini_translator.dart';
@@ -531,224 +532,261 @@ class _PairedScreenState extends State<PairedScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(_stage == _Stage.connected
-            ? 'Talking with ${_peerName.isEmpty ? 'partner' : _peerName}'
-            : 'Paired conversation'),
-      ),
-      body: Padding(
-        padding: const EdgeInsets.all(16),
-        child: switch (_stage) {
-          _Stage.role => _roleView(),
-          _Stage.hosting => _waitingView('Hosting'),
-          _Stage.joining => _joiningView(),
-          _Stage.connected => _conversationView(),
-        },
-      ),
+    return KFrame(
+      title: 'Phone Link',
+      onBack: () => Navigator.of(context).pop(),
+      trailing: _stage == _Stage.connected
+          ? Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                    width: 9,
+                    height: 9,
+                    decoration: const BoxDecoration(
+                        color: Color(0xFF5DCAA5), shape: BoxShape.circle)),
+                const SizedBox(width: 5),
+                Text(_peerName.isEmpty ? 'Linked' : _peerName,
+                    style: const TextStyle(color: K.gold, fontSize: 13)),
+              ],
+            )
+          : null,
+      body: switch (_stage) {
+        _Stage.role => _roleView(),
+        _Stage.hosting => _waitingView(),
+        _Stage.joining => _joiningView(),
+        _Stage.connected => _conversationView(),
+      },
     );
   }
 
   Widget _roleView() {
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        Text('Connect two phones to talk hands-free.\nBoth phones need Bluetooth on.',
-            textAlign: TextAlign.center,
-            style: TextStyle(color: Theme.of(context).colorScheme.outline)),
-        const SizedBox(height: 28),
-        FilledButton.icon(
-          onPressed: _host,
-          icon: const Icon(Icons.wifi_tethering),
-          label: const Text('Host'),
-        ),
-        const SizedBox(height: 12),
-        OutlinedButton.icon(
-          onPressed: _join,
-          icon: const Icon(Icons.search),
-          label: const Text('Join'),
-        ),
-        const SizedBox(height: 12),
-        const Text('One phone taps Host, the other taps Join.',
-            textAlign: TextAlign.center),
-        if (_status.isNotEmpty) ...[
-          const SizedBox(height: 16),
-          Text(_status, style: const TextStyle(color: Colors.redAccent)),
+    return Padding(
+      padding: const EdgeInsets.all(20),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          const Text('Connect two phones to talk.\nBoth phones need Bluetooth on.',
+              textAlign: TextAlign.center,
+              style: TextStyle(color: K.navyMuted, fontSize: 15)),
+          const SizedBox(height: 28),
+          KActionButton(
+              icon: Icons.wifi_tethering, label: 'Host', onTap: _host),
+          const SizedBox(height: 12),
+          KActionButton(icon: Icons.search, label: 'Join', onTap: _join),
+          const SizedBox(height: 14),
+          const Text('One phone taps Host, the other taps Join.',
+              textAlign: TextAlign.center,
+              style: TextStyle(color: K.navyMuted, fontSize: 13)),
+          if (_status.isNotEmpty) ...[
+            const SizedBox(height: 16),
+            Text(_status,
+                textAlign: TextAlign.center,
+                style: const TextStyle(color: K.stop)),
+          ],
         ],
-      ],
+      ),
     );
   }
 
-  Widget _waitingView(String title) {
+  Widget _waitingView() {
     return Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          const CircularProgressIndicator(),
+          const CircularProgressIndicator(color: K.gold),
           const SizedBox(height: 16),
-          Text(_status),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 24),
+            child: Text(_status,
+                textAlign: TextAlign.center,
+                style: const TextStyle(color: K.cream)),
+          ),
         ],
       ),
     );
   }
 
   Widget _joiningView() {
-    return Column(
-      children: [
-        Row(children: [
-          const SizedBox(
-              width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2)),
-          const SizedBox(width: 12),
-          Expanded(child: Text(_status)),
-        ]),
-        const SizedBox(height: 16),
-        Expanded(
-          child: _found.isEmpty
-              ? const Center(child: Text('No phones found yet…'))
-              : ListView(
-                  children: [
-                    for (final Peer p in _found)
-                      Card(
-                        child: ListTile(
-                          leading: const Icon(Icons.smartphone),
-                          title: Text(p.name),
-                          trailing: const Icon(Icons.link),
+    return Padding(
+      padding: const EdgeInsets.all(14),
+      child: Column(
+        children: [
+          Row(children: [
+            const SizedBox(
+                width: 18,
+                height: 18,
+                child: CircularProgressIndicator(strokeWidth: 2, color: K.gold)),
+            const SizedBox(width: 12),
+            Expanded(
+                child: Text(_status, style: const TextStyle(color: K.cream))),
+          ]),
+          const SizedBox(height: 16),
+          Expanded(
+            child: _found.isEmpty
+                ? const Center(
+                    child: Text('No phones found yet…',
+                        style: TextStyle(color: K.navyMuted)))
+                : ListView(
+                    children: [
+                      for (final Peer p in _found)
+                        InkWell(
                           onTap: () => _connectTo(p),
+                          borderRadius: BorderRadius.circular(K.rBox),
+                          child: Container(
+                            margin: const EdgeInsets.only(bottom: 10),
+                            padding: const EdgeInsets.all(14),
+                            decoration: BoxDecoration(
+                              color: K.cream,
+                              borderRadius: BorderRadius.circular(K.rBox),
+                              border: Border.all(color: K.gold, width: K.boxBorder),
+                            ),
+                            child: Row(children: [
+                              const Icon(Icons.smartphone, color: K.blue),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                  child: Text(p.name,
+                                      style: const TextStyle(
+                                          color: K.navy,
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.w600))),
+                              const Icon(Icons.link, color: K.gold),
+                            ]),
+                          ),
                         ),
-                      ),
-                  ],
-                ),
-        ),
-      ],
+                    ],
+                  ),
+          ),
+        ],
+      ),
     );
   }
 
   Widget _conversationView() {
     return Column(
       children: [
-        AnimatedContainer(
-          duration: const Duration(milliseconds: 200),
-          height: _partnerTalking ? 36 : 0,
-          alignment: Alignment.center,
-          child: _partnerTalking
-              ? Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const SizedBox(
-                        width: 14,
-                        height: 14,
-                        child: CircularProgressIndicator(strokeWidth: 2)),
-                    const SizedBox(width: 10),
-                    Text(
-                      '${_peerName.isEmpty ? 'Partner' : _peerName} is talking…',
-                      style: TextStyle(
-                          color: Theme.of(context).colorScheme.primary,
-                          fontWeight: FontWeight.w600),
-                    ),
-                  ],
-                )
-              : const SizedBox.shrink(),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(14, 14, 14, 6),
+          child: Container(
+            decoration: BoxDecoration(
+              color: K.cream,
+              borderRadius: BorderRadius.circular(K.rPill),
+              border: Border.all(color: K.gold, width: K.pillBorder),
+            ),
+            padding: const EdgeInsets.fromLTRB(14, 6, 8, 6),
+            child: Row(
+              children: [
+                const Icon(Icons.headphones, color: K.blue, size: 24),
+                const SizedBox(width: 9),
+                const Text('Hands-free',
+                    style: TextStyle(
+                        color: K.navy, fontSize: 16, fontWeight: FontWeight.w600)),
+                const Spacer(),
+                Switch(
+                  value: _handsFree,
+                  activeThumbColor: K.cream,
+                  activeTrackColor: K.blue,
+                  onChanged: _peerLang.isEmpty ? null : _setHandsFree,
+                ),
+              ],
+            ),
+          ),
         ),
+        if (_partnerTalking)
+          KStatusBanner(
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const SizedBox(
+                    width: 13,
+                    height: 13,
+                    child: CircularProgressIndicator(strokeWidth: 2, color: K.gold)),
+                const SizedBox(width: 9),
+                Text('${_peerName.isEmpty ? 'Partner' : _peerName} is talking…',
+                    style: const TextStyle(
+                        color: K.cream, fontSize: 14, fontWeight: FontWeight.w600)),
+              ],
+            ),
+          ),
         Expanded(
           child: _msgs.isEmpty
               ? Center(
-                  child: Text(
-                      'Connected. Tap the button, speak, tap Stop — your partner hears it in ${_peerLang.isEmpty ? 'their language' : languageName(_peerLang)}.',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(color: Theme.of(context).colorScheme.outline)),
+                  child: Padding(
+                    padding: const EdgeInsets.all(28),
+                    child: Text(
+                        'Connected. Your partner hears you in ${_peerLang.isEmpty ? 'their language' : languageName(_peerLang)}.',
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(color: K.navyMuted, fontSize: 15)),
+                  ),
                 )
               : ListView.builder(
                   controller: _scroll,
+                  padding: const EdgeInsets.symmetric(horizontal: 14),
                   itemCount: _msgs.length,
                   itemBuilder: (_, i) {
                     final _Msg m = _msgs[i];
-                    return Align(
-                      alignment: m.mine ? Alignment.centerRight : Alignment.centerLeft,
-                      child: Container(
-                        margin: const EdgeInsets.symmetric(vertical: 4),
-                        padding: const EdgeInsets.all(10),
-                        constraints: BoxConstraints(
-                            maxWidth: MediaQuery.of(context).size.width * 0.78),
-                        decoration: BoxDecoration(
-                          color: m.mine
-                              ? Theme.of(context).colorScheme.primaryContainer
-                              : Theme.of(context).colorScheme.surfaceContainerHighest,
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(m.mine ? m.translation : m.translation,
-                                style: const TextStyle(
-                                    fontSize: 17, fontWeight: FontWeight.w600)),
-                            const SizedBox(height: 2),
-                            Text(m.mine ? m.original : m.original,
-                                style: TextStyle(
-                                    fontSize: 13,
-                                    color: Theme.of(context).colorScheme.outline)),
-                          ],
-                        ),
-                      ),
-                    );
+                    return KBubble(
+                        mine: m.mine,
+                        primary: m.translation,
+                        secondary: m.original);
                   },
                 ),
         ),
         if (_partial.isNotEmpty)
           Padding(
-            padding: const EdgeInsets.symmetric(vertical: 6),
-            child: Text('🎙  $_partial',
-                style: TextStyle(color: Theme.of(context).colorScheme.outline)),
-          ),
-        SwitchListTile(
-          contentPadding: EdgeInsets.zero,
-          title: const Text('Hands-free (no earbuds)'),
-          subtitle: const Text('Listens continuously, speaks out loud'),
-          value: _handsFree,
-          onChanged: _peerLang.isEmpty ? null : _setHandsFree,
-        ),
-        const SizedBox(height: 4),
-        if (_handsFree)
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.symmetric(vertical: 16),
-            decoration: BoxDecoration(
-              color: _playing
-                  ? Theme.of(context).colorScheme.tertiaryContainer
-                  : _listening
-                      ? Theme.of(context).colorScheme.primaryContainer
-                      : Theme.of(context).colorScheme.surfaceContainerHighest,
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Icon(_playing
-                    ? Icons.volume_up
-                    : _listening
-                        ? Icons.mic
-                        : Icons.hourglass_empty),
-                const SizedBox(width: 8),
-                Text(_playing
-                    ? 'Speaking…'
-                    : _listening
-                        ? 'Listening — just talk'
-                        : '…'),
-              ],
-            ),
-          )
-        else
-          SizedBox(
-            width: double.infinity,
-            child: FilledButton.icon(
-              onPressed: _peerLang.isEmpty ? null : _toggleTalk,
-              style: FilledButton.styleFrom(
-                padding: const EdgeInsets.symmetric(vertical: 18),
-                backgroundColor: _listening ? Colors.red : null,
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
+            child: Row(children: [
+              const Icon(Icons.mic, color: K.gold, size: 16),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Text(_partial,
+                    style: const TextStyle(
+                        color: K.navyMuted, fontStyle: FontStyle.italic, fontSize: 14)),
               ),
-              icon: Icon(_listening ? Icons.stop : Icons.mic),
-              label: Text(_listening ? 'Stop' : 'Tap to talk'),
-            ),
+            ]),
           ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(14, 6, 14, 14),
+          child: _handsFree
+              ? Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.symmetric(vertical: 16),
+                  decoration: BoxDecoration(
+                    color: K.cream,
+                    borderRadius: BorderRadius.circular(K.rTile),
+                    border: Border.all(color: K.gold, width: K.boxBorder),
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(
+                          _playing
+                              ? Icons.volume_up
+                              : _listening
+                                  ? Icons.mic
+                                  : Icons.hourglass_empty,
+                          color: _playing ? K.gold : K.blue,
+                          size: 26),
+                      const SizedBox(width: 10),
+                      Text(
+                          _playing
+                              ? 'Speaking…'
+                              : _listening
+                                  ? 'Listening — just talk'
+                                  : 'Ready',
+                          style: const TextStyle(
+                              color: K.navy,
+                              fontSize: 17,
+                              fontWeight: FontWeight.w600)),
+                    ],
+                  ),
+                )
+              : KActionButton(
+                  icon: _listening ? Icons.stop : Icons.mic,
+                  iconColor: _listening ? K.stop : K.blue,
+                  label: _listening ? 'Stop' : 'Tap to talk',
+                  onTap: _peerLang.isEmpty ? null : _toggleTalk,
+                ),
+        ),
       ],
     );
   }

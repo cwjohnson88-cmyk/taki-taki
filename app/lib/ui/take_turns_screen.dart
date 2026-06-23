@@ -111,36 +111,26 @@ class _GuestGender extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Widget seg(Gender g, IconData icon) {
-      final bool active = machine.partnerGender == g;
-      return InkWell(
-        onTap: () => machine.setPartnerGender(g),
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 4),
-          color: active ? K.gold : K.navy,
-          child: Icon(icon,
-              size: 18, color: active ? K.navy : K.navyMuted),
-        ),
-      );
-    }
-
+    final bool female = machine.partnerGender == Gender.female;
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
         const Text('GUEST',
             style: TextStyle(color: K.gold, fontSize: 9, letterSpacing: 0.5)),
         const SizedBox(height: 2),
-        ClipRRect(
+        InkWell(
+          onTap: () => machine
+              .setPartnerGender(female ? Gender.male : Gender.female),
           borderRadius: BorderRadius.circular(10),
           child: Container(
+            padding: const EdgeInsets.all(6),
             decoration: BoxDecoration(
+              color: K.gold,
               borderRadius: BorderRadius.circular(10),
               border: Border.all(color: K.gold, width: 2),
             ),
-            child: Row(mainAxisSize: MainAxisSize.min, children: [
-              seg(Gender.male, Icons.male),
-              seg(Gender.female, Icons.female),
-            ]),
+            child: Icon(female ? Icons.female : Icons.male,
+                size: 24, color: K.blue),
           ),
         ),
       ],

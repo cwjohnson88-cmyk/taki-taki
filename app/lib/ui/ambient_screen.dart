@@ -13,6 +13,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../app_prefs.dart';
+import '../brand.dart';
 import '../languages.dart';
 import '../pipeline/adapters/google_cloud_translator.dart';
 import '../pipeline/adapters/google_cloud_tts.dart';
@@ -386,6 +387,7 @@ class _AmbientScreenState extends State<AmbientScreen> {
   Future<void> _pickSource() async {
     final String? picked = await showModalBottomSheet<String>(
       context: context,
+      backgroundColor: K.navy,
       showDragHandle: true,
       builder: (ctx) => SafeArea(
         child: ListView(
@@ -393,8 +395,10 @@ class _AmbientScreenState extends State<AmbientScreen> {
           children: [
             for (final AppLanguage l in kSupportedLanguages)
               ListTile(
-                title: Text(l.name),
-                trailing: l.code == _source ? const Icon(Icons.check) : null,
+                title: Text(l.name, style: const TextStyle(color: K.cream)),
+                trailing: l.code == _source
+                    ? const Icon(Icons.check, color: K.gold)
+                    : null,
                 onTap: () => Navigator.pop(ctx, l.code),
               ),
           ],
@@ -423,82 +427,125 @@ class _AmbientScreenState extends State<AmbientScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Listen / overhear'),
-        actions: [
-          IconButton(
-            tooltip: _readAloud ? 'Speaking in earbuds' : 'Subtitles only',
-            icon: Icon(_readAloud ? Icons.headset_mic : Icons.subtitles),
-            onPressed: () {
-              setState(() => _readAloud = !_readAloud);
-              if (!_readAloud) _synth.stop();
-            },
-          ),
-        ],
+    return KFrame(
+      title: 'Listen',
+      onBack: () => Navigator.of(context).pop(),
+      trailing: InkWell(
+        onTap: () {
+          setState(() => _readAloud = !_readAloud);
+          if (!_readAloud) _synth.stop();
+        },
+        borderRadius: BorderRadius.circular(20),
+        child: Icon(_readAloud ? Icons.headset_mic : Icons.subtitles,
+            color: K.gold, size: 25),
       ),
       body: Column(
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-            child: OutlinedButton.icon(
-              onPressed: _pickSource,
-              icon: const Icon(Icons.hearing),
-              label: Text(
-                  'Hearing: ${languageName(_source)}  →  ${languageName(widget.targetLang)}'),
+            padding: const EdgeInsets.fromLTRB(14, 14, 14, 6),
+            child: InkWell(
+              onTap: _pickSource,
+              borderRadius: BorderRadius.circular(K.rPill),
+              child: Container(
+                padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 14),
+                decoration: BoxDecoration(
+                  color: K.cream,
+                  borderRadius: BorderRadius.circular(K.rPill),
+                  border: Border.all(color: K.gold, width: K.pillBorder),
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const Icon(Icons.hearing, color: K.blue, size: 20),
+                    const SizedBox(width: 8),
+                    Flexible(
+                      child: Text(
+                          'Hearing ${languageName(_source)}  →  ${languageName(widget.targetLang)}',
+                          style: const TextStyle(
+                              color: K.navy,
+                              fontSize: 16,
+                              fontWeight: FontWeight.w600)),
+                    ),
+                  ],
+                ),
+              ),
             ),
           ),
           if (_partial.isNotEmpty)
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-              child: Text('🎙  $_partial',
-                  style: TextStyle(color: Theme.of(context).colorScheme.outline)),
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+              child: Row(
+                children: [
+                  const Icon(Icons.mic, color: K.gold, size: 16),
+                  const SizedBox(width: 6),
+                  Expanded(
+                    child: Text(_partial,
+                        style: const TextStyle(
+                            color: K.navyMuted,
+                            fontStyle: FontStyle.italic,
+                            fontSize: 14)),
+                  ),
+                ],
+              ),
             ),
           Expanded(
             child: _lines.isEmpty
                 ? Center(
-                    child: Text(
-                      _running
-                          ? (_useCloud
-                              ? 'Listening on the phone mic — point the phone at the source.'
-                              : 'Listening…')
-                          : 'Tap Start, then point the phone at the source.',
-                      style:
-                          TextStyle(color: Theme.of(context).colorScheme.outline),
+                    child: Padding(
+                      padding: const EdgeInsets.all(28),
+                      child: Text(
+                        _running
+                            ? 'Listening — point the phone at the source.'
+                            : 'Tap Start, then point the phone at the source.',
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(color: K.navyMuted, fontSize: 15),
+                      ),
                     ),
                   )
                 : ListView.builder(
                     controller: _scroll,
-                    padding: const EdgeInsets.all(16),
+                    padding: const EdgeInsets.fromLTRB(14, 4, 14, 4),
                     itemCount: _lines.length,
                     itemBuilder: (_, i) {
                       final _Line l = _lines[i];
-                      return Padding(
-                        padding: const EdgeInsets.only(bottom: 14),
+                      return Container(
+                        margin: const EdgeInsets.only(bottom: 9),
+                        padding: const EdgeInsets.all(13),
+                        decoration: BoxDecoration(
+                          color: K.cream,
+                          borderRadius: BorderRadius.circular(K.rBox),
+                          border: Border.all(color: K.gold, width: K.boxBorder),
+                        ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(l.translation,
                                 style: const TextStyle(
-                                    fontSize: 20, fontWeight: FontWeight.w600)),
-                            const SizedBox(height: 2),
-                            Text(l.source,
-                                style: TextStyle(
-                                    fontSize: 13,
-                                    color:
-                                        Theme.of(context).colorScheme.outline)),
+                                    color: K.navy,
+                                    fontSize: 17,
+                                    fontWeight: FontWeight.w600)),
+                            if (l.source.isNotEmpty) ...[
+                              const SizedBox(height: 3),
+                              Text(l.source,
+                                  style: const TextStyle(
+                                      fontSize: 13, color: K.creamMuted)),
+                            ],
                           ],
                         ),
                       );
                     },
                   ),
           ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(14, 6, 14, 14),
+            child: KActionButton(
+              icon: _running ? Icons.stop : Icons.hearing,
+              iconColor: _running ? K.stop : K.blue,
+              label: _running ? 'Stop' : 'Start',
+              onTap: _toggle,
+            ),
+          ),
         ],
-      ),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: _toggle,
-        icon: Icon(_running ? Icons.stop : Icons.hearing),
-        label: Text(_running ? 'Stop' : 'Start'),
       ),
     );
   }
