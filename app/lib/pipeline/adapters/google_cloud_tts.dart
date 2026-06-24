@@ -114,6 +114,21 @@ class GoogleCloudTts implements Synthesizer {
     );
   }
 
+  /// Force the phone LOUDSPEAKER ([loudspeaker] = true — for someone listening
+  /// without earbuds) vs the system default ([loudspeaker] = false → earbuds/A2DP
+  /// when connected). Used by Split Talk to send each turn to the right person.
+  Future<void> setLoudspeaker(bool loudspeaker) async {
+    _ctxSet = true;
+    await _player.setAudioContext(
+      AudioContextConfig(
+        route: loudspeaker
+            ? AudioContextConfigRoute.speaker
+            : AudioContextConfigRoute.system,
+        focus: AudioContextConfigFocus.gain,
+      ).build(),
+    );
+  }
+
   @override
   Future<void> stop() async {
     await _completeSub?.cancel();
