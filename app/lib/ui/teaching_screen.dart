@@ -357,6 +357,16 @@ class _TeachingScreenState extends State<TeachingScreen> {
     );
   }
 
+  void _swapLangs() {
+    setState(() {
+      final String tmp = _myLang;
+      _myLang = _theirLang;
+      _theirLang = tmp;
+      _result = null;
+      _heard = '';
+    });
+  }
+
   Future<void> _pickLang({required bool mine}) async {
     final String? code = await kLanguageSheet(context,
         current: mine ? _myLang : _theirLang,
@@ -413,7 +423,14 @@ class _TeachingScreenState extends State<TeachingScreen> {
                       ),
                     ),
                   ),
-                  const Icon(Icons.arrow_forward, color: K.gold, size: 20),
+                  InkWell(
+                    onTap: _listening ? null : _swapLangs,
+                    borderRadius: BorderRadius.circular(20),
+                    child: const Padding(
+                      padding: EdgeInsets.all(6),
+                      child: Icon(Icons.swap_horiz, color: K.gold, size: 26),
+                    ),
+                  ),
                   Expanded(
                     child: InkWell(
                       onTap: () => _pickLang(mine: false),

@@ -343,6 +343,31 @@ class _AmbientScreenState extends State<AmbientScreen> {
     });
   }
 
+  /// Swap "Hearing" and "Into" (the arrow between them). The source language
+  /// drives recognition, so restart the capture if it's running.
+  Future<void> _swapLangs() async {
+    final bool wasRunning = _running;
+    if (wasRunning) {
+      _running = false;
+      _streamSub?.cancel();
+      await _streamMic.stop();
+      await _recognizer.cancel();
+    }
+    setState(() {
+      final String tmp = _source;
+      _source = _target;
+      _target = tmp;
+    });
+    if (wasRunning) {
+      setState(() => _running = true);
+      if (_useCloud) {
+        _startStream();
+      } else {
+        _cycle();
+      }
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return KFrame(
@@ -391,7 +416,14 @@ class _AmbientScreenState extends State<AmbientScreen> {
                       ),
                     ),
                   ),
-                  const Icon(Icons.arrow_forward, color: K.gold, size: 20),
+                  InkWell(
+                    onTap: _swapLangs,
+                    borderRadius: BorderRadius.circular(20),
+                    child: const Padding(
+                      padding: EdgeInsets.all(6),
+                      child: Icon(Icons.swap_horiz, color: K.gold, size: 26),
+                    ),
+                  ),
                   Expanded(
                     child: InkWell(
                       onTap: _pickTarget,

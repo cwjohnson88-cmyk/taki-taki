@@ -148,6 +148,26 @@ class _OcrScreenState extends State<OcrScreen> {
     if (_recognized.isNotEmpty) _retranslate();
   }
 
+  /// Swap the photo language and the show-in language (the arrow between them).
+  void _swapLangs() {
+    // The photo side must be a language the camera can actually read.
+    if (!isOcrSupported(_displayLang)) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text(
+              'Camera can\'t read ${languageName(_displayLang)} yet.')));
+      return;
+    }
+    setState(() {
+      final String tmp = _ocrLang;
+      _ocrLang = _displayLang;
+      _displayLang = tmp;
+      // The old photo is in the old language — clear it so you re-shoot.
+      _recognized = '';
+      _translated = '';
+      _error = null;
+    });
+  }
+
   /// Re-translate the already-recognized text when the display language changes.
   Future<void> _retranslate() async {
     setState(() => _busy = true);
@@ -204,7 +224,14 @@ class _OcrScreenState extends State<OcrScreen> {
                       ),
                     ),
                   ),
-                  const Icon(Icons.arrow_forward, color: K.gold, size: 20),
+                  InkWell(
+                    onTap: _busy ? null : _swapLangs,
+                    borderRadius: BorderRadius.circular(20),
+                    child: const Padding(
+                      padding: EdgeInsets.all(6),
+                      child: Icon(Icons.swap_horiz, color: K.gold, size: 26),
+                    ),
+                  ),
                   Expanded(
                     child: InkWell(
                       onTap: _busy ? null : _pickDisplayLanguage,
