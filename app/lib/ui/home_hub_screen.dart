@@ -127,13 +127,25 @@ class HomeHubScreen extends StatelessWidget {
                 onSwap: machine.swapLanguages,
               ),
               Expanded(
-                child: GridView.count(
-                  padding: const EdgeInsets.fromLTRB(12, 16, 12, 14),
-                  crossAxisCount: 2,
-                  mainAxisSpacing: 14,
-                  crossAxisSpacing: 14,
-                  childAspectRatio: 1.0,
-                  children: [
+                child: LayoutBuilder(
+                  builder: (context, constraints) {
+                    // Size the tiles so all four rows fit in the frame — no scroll.
+                    const int cols = 2;
+                    const int rows = 4;
+                    const double pad = 12;
+                    const double gap = 12;
+                    final double tileW =
+                        (constraints.maxWidth - pad * 2 - gap * (cols - 1)) / cols;
+                    final double tileH =
+                        (constraints.maxHeight - pad * 2 - gap * (rows - 1)) / rows;
+                    return GridView.count(
+                      physics: const NeverScrollableScrollPhysics(),
+                      padding: const EdgeInsets.all(pad),
+                      crossAxisCount: cols,
+                      mainAxisSpacing: gap,
+                      crossAxisSpacing: gap,
+                      childAspectRatio: tileH <= 0 ? 1.0 : tileW / tileH,
+                      children: [
                     KTile(
                       icon: kBubblesIcon(size: 80),
                       label: 'Quick Chat',
@@ -203,7 +215,9 @@ class HomeHubScreen extends StatelessWidget {
                       label: 'Saved',
                       onTap: () => _push(context, SavedScreen(prefs: prefs)),
                     ),
-                  ],
+                      ],
+                    );
+                  },
                 ),
               ),
             ],

@@ -19,6 +19,7 @@ abstract final class K {
   static const Color creamMuted = Color(0xFF6B7689); // muted text on cream
   static const Color navyMuted = Color(0xFF8A97AD); // muted text on navy
   static const Color stop = Color(0xFF993C1D); // stop / destructive
+  static const Color black = Color(0xFF000000); // mat outside the gold frame
 
   // Border widths (thick outer frame, crisp thin inner boxes).
   static const double frameBorder = 4;
@@ -131,12 +132,12 @@ class KFrame extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: K.navy,
+      backgroundColor: K.black,
       body: SafeArea(
-        // White "mat" surrounding the frame, so the gold border reads against it:
-        // navy inside → gold border → white outside.
+        // Black "mat" surrounding the frame, so the gold border reads against it:
+        // navy inside → gold border → black outside.
         child: Container(
-          color: K.cream,
+          color: K.black,
           padding: const EdgeInsets.fromLTRB(7, 10, 7, 7),
           child: Container(
             decoration: BoxDecoration(
@@ -287,11 +288,19 @@ class KTile extends StatelessWidget {
           borderRadius: BorderRadius.circular(K.rTile),
           border: Border.all(color: K.gold, width: K.tileBorder),
         ),
-        padding: const EdgeInsets.fromLTRB(10, 16, 10, 13),
+        padding: const EdgeInsets.fromLTRB(10, 12, 10, 10),
         child: Column(
           children: [
-            Expanded(child: Center(child: icon)),
+            // Scale the icon to whatever space the (now smaller) tile gives it.
+            Expanded(
+              child: Center(
+                child: FittedBox(fit: BoxFit.contain, child: icon),
+              ),
+            ),
+            const SizedBox(height: 6),
             Text(label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
                     color: K.navy, fontSize: 18, fontWeight: FontWeight.w600)),
           ],

@@ -74,6 +74,7 @@ class _MessageScreenState extends State<MessageScreen> {
     () => widget.prefs.googleApiKey.isNotEmpty,
   );
   SavedStore? _saved;
+  Timer? _debounce;
 
   @override
   void initState() {
@@ -90,6 +91,7 @@ class _MessageScreenState extends State<MessageScreen> {
 
   @override
   void dispose() {
+    _debounce?.cancel();
     _input.dispose();
     _synth.stop();
     super.dispose();
@@ -99,16 +101,23 @@ class _MessageScreenState extends State<MessageScreen> {
     final ClipboardData? data = await Clipboard.getData(Clipboard.kTextPlain);
     final String t = data?.text ?? '';
     if (t.isEmpty) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Clipboard is empty')));
-      }
+      _snack('Nothing to paste — copy a message first.');
       return;
     }
-    setState(() {
-      _input.text = t;
-      _result = '';
-    });
+    _input.text = t;
+    setState(() => _result = '');
+    unawaited(_translate()); // auto-translate on paste
+  }
+
+  /// Auto-translate shortly after typing stops (no Translate button).
+  void _onInputChanged(String v) {
+    _debounce?.cancel();
+    setState(() {}); // refresh the paste/clear icons
+    if (v.trim().isEmpty) {
+      setState(() => _result = '');
+      return;
+    }
+    _debounce = Timer(const Duration(milliseconds: 700), () => _translate());
   }
 
   Future<void> _pickLang({required bool from}) async {
@@ -192,7 +201,6 @@ class _MessageScreenState extends State<MessageScreen> {
   Future<void> _translate() async {
     final String text = _input.text.trim();
     if (text.isEmpty || _translating) return;
-    FocusScope.of(context).unfocus();
     setState(() {
       _translating = true;
       _result = '';
@@ -269,148 +277,161 @@ class _MessageScreenState extends State<MessageScreen> {
     }
   }
 
+  Widget _boxIcon(IconData icon, String label, VoidCallback? onTap,
+      {Color color = K.blue}) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(10),
+      child: Opacity(
+        opacity: onTap == null ? 0.4 : 1,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(icon, color: color, size: 26),
+              Text(label,
+                  style: TextStyle(
+                      color: color, fontSize: 11, fontWeight: FontWeight.w600)),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return KFrame(
       title: 'Message',
       onBack: () => Navigator.of(context).pop(),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(14, 10, 14, 24),
-        children: [
-          KLangBar(
-            left: languageName(_from),
-            right: languageName(_into),
-            onTapLeft: () => _pickLang(from: true),
-            onTapRight: () => _pickLang(from: false),
-            onSwap: () => setState(() {
-              final String t = _from;
-              _from = _into;
-              _into = t;
-              _result = '';
-            }),
-          ),
-          const SizedBox(height: 6),
-          // Translate a received voice message (audio file).
-          KActionButton(
-            icon: _transcribing ? Icons.hourglass_top : Icons.mic,
-            iconColor: K.blue,
-            label: _transcribing ? 'Transcribing…' : 'Voice message',
-            onTap: _transcribing ? null : _pickVoice,
-          ),
-          const SizedBox(height: 6),
-          Text('— or paste / type below —',
-              textAlign: TextAlign.center,
-              style: const TextStyle(color: K.creamMuted, fontSize: 13)),
-          const SizedBox(height: 6),
-          // Input box.
-          Container(
-            decoration: BoxDecoration(
-              color: K.cream,
-              borderRadius: BorderRadius.circular(K.rBox),
-              border: Border.all(color: K.gold, width: K.boxBorder),
+      body: Padding(
+        padding: const EdgeInsets.fromLTRB(12, 6, 12, 12),
+        child: Column(
+          children: [
+            KLangBar(
+              left: languageName(_from),
+              right: languageName(_into),
+              onTapLeft: () => _pickLang(from: true),
+              onTapRight: () => _pickLang(from: false),
+              onSwap: () => setState(() {
+                final String t = _from;
+                _from = _into;
+                _into = t;
+                _result = '';
+              }),
             ),
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+            const SizedBox(height: 8),
+            // Their message goes in here.
+            Expanded(child: _inputBox()),
+            const SizedBox(height: 10),
+            // The translation appears here automatically.
+            Expanded(child: _resultBox()),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _inputBox() {
+    final bool hasText = _input.text.isNotEmpty;
+    return Container(
+      decoration: BoxDecoration(
+        color: K.cream,
+        borderRadius: BorderRadius.circular(K.rBox),
+        border: Border.all(color: K.gold, width: K.boxBorder),
+      ),
+      padding: const EdgeInsets.fromLTRB(14, 10, 8, 4),
+      child: Column(
+        children: [
+          Expanded(
             child: TextField(
               controller: _input,
-              maxLines: 6,
-              minLines: 4,
+              expands: true,
+              maxLines: null,
+              minLines: null,
+              textAlignVertical: TextAlignVertical.top,
+              keyboardType: TextInputType.multiline,
               style: const TextStyle(
-                  color: K.navy, fontSize: 18, height: 1.4),
+                  color: K.navy,
+                  fontSize: 23,
+                  height: 1.35,
+                  fontWeight: FontWeight.w500),
               decoration: const InputDecoration(
                 border: InputBorder.none,
-                hintText: 'Paste or type the message here…',
-                hintStyle: TextStyle(color: K.creamMuted, fontSize: 17),
+                isCollapsed: true,
+                hintText: 'Tap to type — or paste a message',
+                hintStyle: TextStyle(color: K.creamMuted, fontSize: 19),
               ),
-              onChanged: (_) {
-                if (_result.isNotEmpty) setState(() => _result = '');
-              },
+              onChanged: _onInputChanged,
             ),
           ),
-          const SizedBox(height: 10),
           Row(
             children: [
-              Expanded(
-                child: KActionButton(
-                  icon: Icons.content_paste,
-                  label: 'Paste',
-                  thick: false,
-                  onTap: _pasteFromClipboard,
-                ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: KActionButton(
-                  icon: Icons.clear,
-                  label: 'Clear',
-                  thick: false,
-                  onTap: _input.text.isEmpty
-                      ? null
-                      : () => setState(() {
-                            _input.clear();
-                            _result = '';
-                          }),
-                ),
-              ),
+              _boxIcon(Icons.content_paste, 'Paste', _pasteFromClipboard),
+              _boxIcon(_transcribing ? Icons.hourglass_top : Icons.mic, 'Voice',
+                  _transcribing ? null : _pickVoice),
+              const Spacer(),
+              if (hasText)
+                _boxIcon(Icons.clear, 'Clear', () {
+                  _debounce?.cancel();
+                  _input.clear();
+                  setState(() => _result = '');
+                }, color: K.creamMuted),
             ],
           ),
-          const SizedBox(height: 10),
-          KActionButton(
-            icon: _translating ? Icons.hourglass_top : Icons.translate,
-            iconColor: K.blue,
-            label: _translating ? 'Translating…' : 'Translate',
-            onTap: _translating ? null : _translate,
-          ),
-          if (_result.isNotEmpty) ...[
-            const SizedBox(height: 16),
-            Container(
-              width: double.infinity,
-              decoration: BoxDecoration(
-                color: K.cream,
-                borderRadius: BorderRadius.circular(K.rBox),
-                border: Border.all(color: K.gold, width: K.boxBorder),
-              ),
-              padding: const EdgeInsets.all(15),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(languageName(_into).toUpperCase(),
-                      style: const TextStyle(
-                          color: K.gold,
-                          fontSize: 12,
-                          fontWeight: FontWeight.w700,
-                          letterSpacing: 0.5)),
-                  const SizedBox(height: 6),
-                  SelectableText(_result,
-                      style: const TextStyle(
-                          color: K.navy,
-                          fontSize: 21,
-                          height: 1.35,
-                          fontWeight: FontWeight.w600)),
-                ],
-              ),
-            ),
-            const SizedBox(height: 10),
-            Row(
-              children: [
-                Expanded(
-                  child: KActionButton(
-                    icon: _speaking ? Icons.volume_up : Icons.volume_up_outlined,
-                    label: _speaking ? 'Reading…' : 'Read aloud',
-                    onTap: _speaking ? null : _readAloud,
-                  ),
-                ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: KActionButton(
-                    icon: Icons.bookmark_add_outlined,
-                    label: 'Save',
-                    thick: false,
-                    onTap: _save,
-                  ),
-                ),
+        ],
+      ),
+    );
+  }
+
+  Widget _resultBox() {
+    return Container(
+      width: double.infinity,
+      decoration: BoxDecoration(
+        color: K.cream,
+        borderRadius: BorderRadius.circular(K.rBox),
+        border: Border.all(color: K.gold, width: K.boxBorder),
+      ),
+      padding: const EdgeInsets.fromLTRB(14, 10, 8, 6),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Text(languageName(_into).toUpperCase(),
+                  style: const TextStyle(
+                      color: K.gold,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: 0.5)),
+              const Spacer(),
+              if (_result.isNotEmpty) ...[
+                _boxIcon(
+                    _speaking ? Icons.volume_up : Icons.volume_up_outlined,
+                    'Hear',
+                    _speaking ? null : _readAloud),
+                _boxIcon(Icons.bookmark_add_outlined, 'Save', _save),
               ],
+            ],
+          ),
+          const SizedBox(height: 4),
+          Expanded(
+            child: SingleChildScrollView(
+              child: _translating
+                  ? const Text('Translating…',
+                      style: TextStyle(color: K.creamMuted, fontSize: 18))
+                  : _result.isEmpty
+                      ? const Text('The translation will appear here.',
+                          style: TextStyle(color: K.creamMuted, fontSize: 18))
+                      : SelectableText(_result,
+                          style: const TextStyle(
+                              color: K.navy,
+                              fontSize: 25,
+                              height: 1.35,
+                              fontWeight: FontWeight.w600)),
             ),
-          ],
+          ),
         ],
       ),
     );
