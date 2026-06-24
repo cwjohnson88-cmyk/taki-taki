@@ -85,17 +85,23 @@ class Teacher {
   Future<TeachingResult?> _gemini(
       String text, LangCode src, LangCode tgt, Gender gender) async {
     final String g = gender == Gender.female ? 'female' : 'male';
-    final String thaiRule = gender == Gender.female
-        ? 'For Thai: use ฉัน (chán) for "I/me" and end with ค่ะ (kâ) for '
-            'statements / คะ (ká) for questions. Never use ผม or ครับ.'
-        : 'For Thai: use ผม (pǒm) for "I/me" and end with ครับ (kráp). Never '
-            'use ฉัน, ค่ะ or คะ.';
+    final bool toThai = languageFor(tgt).mtCode == 'th';
+    // Only inject the Thai particle rule when the TARGET is Thai — otherwise it
+    // pollutes the prompt and the model can output Thai for, say, Russian.
+    final String genderRule = toThai
+        ? (gender == Gender.female
+            ? 'Use ฉัน (chán) for "I/me" and end with ค่ะ (kâ) for statements / '
+                'คะ (ká) for questions. Never use ผม or ครับ.'
+            : 'Use ผม (pǒm) for "I/me" and end with ครับ (kráp). Never use ฉัน, '
+                'ค่ะ or คะ.')
+        : 'Where the language marks gender, use forms correct for a $g speaker.';
+    final String tgtName = languageName(tgt);
     final String prompt =
-        'The user speaks ${languageName(src)} and wants to learn to say this '
-        'in ${languageName(tgt)}. The learner is $g — use the correct gendered '
-        'forms for a $g speaker. $thaiRule Give the natural translation, a '
+        'Translate the text below from ${languageName(src)} into $tgtName. '
+        'The "translation" field MUST be written in $tgtName and no other '
+        'language. The learner is $g. $genderRule Also give a '
         'romanization/pronunciation guide (include tone marks if the language '
-        'is tonal), and one short pronunciation tip. Respond ONLY as compact '
+        'is tonal) and one short pronunciation tip. Respond ONLY as compact '
         'JSON with keys "translation", "pronunciation", "tip".\n\nText: $text';
     try {
       final http.Response resp = await http
