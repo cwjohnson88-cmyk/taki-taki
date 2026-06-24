@@ -144,6 +144,17 @@ String? appCodeForStt(String bcp47) {
   return null;
 }
 
+/// Best app language code for a Google MT code (e.g. 'es' -> 'es', 'zh-CN' ->
+/// 'zh'). Matches on mtCode; null if none match.
+String? appCodeForMt(String googleCode) {
+  final String g = googleCode.toLowerCase();
+  final String norm = (g == 'zh-cn' || g == 'zh-tw') ? 'zh' : g.split('-').first;
+  for (final AppLanguage l in kSupportedLanguages) {
+    if (l.mtCode.toLowerCase() == norm) return l.code;
+  }
+  return null;
+}
+
 /// Display name for a [code], falling back to the code itself if unknown.
 String languageName(String code) => languageFor(code).name;
 

@@ -37,6 +37,7 @@ dependencies:
   # (switch to Maps/Photos and keep talking) via an Android foreground service.
   flutter_foreground_task: ^8.17.0
   file_picker: 8.1.7
+  receive_sharing_intent: ^1.8.1
 dev_dependencies:
   flutter_test:
     sdk: flutter

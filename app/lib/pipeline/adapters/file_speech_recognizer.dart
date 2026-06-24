@@ -114,8 +114,29 @@ class FileSpeechRecognizer {
       case 'wav':
         return (encoding: 'LINEAR16', sampleRate: _wavRate(b) ?? 16000);
       default:
+        // Shared temp files can lack a usable extension — sniff the header.
+        if (_starts(b, const <int>[0x4F, 0x67, 0x67, 0x53])) {
+          return (encoding: 'OGG_OPUS', sampleRate: _opusRate(b) ?? 48000); // OggS
+        }
+        if (_starts(b, const <int>[0x52, 0x49, 0x46, 0x46])) {
+          return (encoding: 'LINEAR16', sampleRate: _wavRate(b) ?? 16000); // RIFF
+        }
+        if (_starts(b, const <int>[0x66, 0x4C, 0x61, 0x43])) {
+          return (encoding: 'FLAC', sampleRate: 0); // fLaC
+        }
+        if (_starts(b, const <int>[0x23, 0x21, 0x41, 0x4D, 0x52])) {
+          return (encoding: 'AMR', sampleRate: 8000); // #!AMR
+        }
         return null; // m4a/aac/mp4/3gp/mp3 — not directly readable by STT
     }
+  }
+
+  bool _starts(Uint8List b, List<int> magic) {
+    if (b.length < magic.length) return false;
+    for (int i = 0; i < magic.length; i++) {
+      if (b[i] != magic[i]) return false;
+    }
+    return true;
   }
 
   /// Read the original input sample rate from an Opus stream's `OpusHead` packet

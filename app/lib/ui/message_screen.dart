@@ -31,10 +31,18 @@ class MessageScreen extends StatefulWidget {
     required this.prefs,
     required this.myLang,
     required this.theirLang,
+    this.initialText,
+    this.initialAudioPath,
   });
   final AppPrefs prefs;
   final String myLang;
   final String theirLang;
+
+  /// Text shared into the app from another app (auto-translated on open).
+  final String? initialText;
+
+  /// Audio file shared in (a voice note) — transcribed + translated on open.
+  final String? initialAudioPath;
 
   @override
   State<MessageScreen> createState() => _MessageScreenState();
@@ -51,6 +59,8 @@ class _MessageScreenState extends State<MessageScreen> {
 
   late final FileSpeechRecognizer _fileStt =
       FileSpeechRecognizer(() => widget.prefs.googleApiKey);
+  late final GoogleCloudTranslator _cloudMt =
+      GoogleCloudTranslator(() => widget.prefs.googleApiKey);
 
   late final Translator _translator = HybridTranslator(
     GoogleCloudTranslator(() => widget.prefs.googleApiKey),
@@ -64,6 +74,19 @@ class _MessageScreenState extends State<MessageScreen> {
     () => widget.prefs.googleApiKey.isNotEmpty,
   );
   SavedStore? _saved;
+
+  @override
+  void initState() {
+    super.initState();
+    final String? t = widget.initialText;
+    final String? a = widget.initialAudioPath;
+    if (t != null && t.trim().isNotEmpty) {
+      _input.text = t;
+      WidgetsBinding.instance.addPostFrameCallback((_) => _translate());
+    } else if (a != null && a.isNotEmpty) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _transcribePath(a));
+    }
+  }
 
   @override
   void dispose() {
@@ -121,6 +144,17 @@ class _MessageScreenState extends State<MessageScreen> {
         await FilePicker.platform.pickFiles(type: FileType.audio);
     final String? path = picked?.files.single.path;
     if (path == null) return;
+    await _transcribePath(path);
+  }
+
+  /// Transcribe an audio file at [path] (from the picker or a share), drop the
+  /// text in, snap From to the heard language, and translate.
+  Future<void> _transcribePath(String path) async {
+    if (widget.prefs.googleApiKey.isEmpty) {
+      _snack('Voice-message translation needs the cloud (paid) version.');
+      return;
+    }
+    if (_transcribing) return;
     setState(() {
       _transcribing = true;
       _result = '';
@@ -165,11 +199,30 @@ class _MessageScreenState extends State<MessageScreen> {
     });
     String out = '';
     try {
-      await for (final MtEvent e in _translator.translate(text, _from, _into)) {
-        if (e is MtFinal) out = e.text;
+      if (widget.prefs.googleApiKey.isNotEmpty) {
+        // Online: let Google auto-detect the source (a received message's
+        // language is usually unknown) and snap the From label to it.
+        final ({String text, String detectedSource}) r =
+            await _cloudMt.translateAuto(text, _into);
+        out = r.text;
+        final String? detected = appCodeForMt(r.detectedSource);
+        if (detected != null && detected != _into) _from = detected;
+      } else {
+        await for (final MtEvent e
+            in _translator.translate(text, _from, _into)) {
+          if (e is MtFinal) out = e.text;
+        }
       }
     } catch (_) {
-      out = '';
+      // Fall back to the explicit From language via the hybrid translator.
+      try {
+        await for (final MtEvent e
+            in _translator.translate(text, _from, _into)) {
+          if (e is MtFinal) out = e.text;
+        }
+      } catch (_) {
+        out = '';
+      }
     }
     if (!mounted) return;
     setState(() {

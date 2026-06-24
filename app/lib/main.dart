@@ -6,7 +6,10 @@
 /// changes; the connectivity auto-switch later selects per turn (tier spec §2).
 library;
 
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:receive_sharing_intent/receive_sharing_intent.dart';
 
 import 'app_prefs.dart';
 import 'audio/audio_route.dart';
@@ -27,6 +30,7 @@ import 'brand.dart';
 import 'turn/turn_machine.dart';
 import 'ui/first_run_screen.dart';
 import 'ui/home_hub_screen.dart';
+import 'ui/message_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -51,6 +55,8 @@ class TranslationApp extends StatefulWidget {
 
 class _TranslationAppState extends State<TranslationApp> {
   TurnMachine? _machine;
+  final GlobalKey<NavigatorState> _navKey = GlobalKey<NavigatorState>();
+  StreamSubscription<List<SharedMediaFile>>? _shareSub;
 
   @override
   void initState() {
@@ -60,6 +66,48 @@ class _TranslationAppState extends State<TranslationApp> {
       final String my = widget.prefs.nativeLang ?? widget.prefs.myLang!;
       _machine = _buildMachine(my, widget.prefs.theirLang);
     }
+    _initShareHandling();
+  }
+
+  @override
+  void dispose() {
+    _shareSub?.cancel();
+    super.dispose();
+  }
+
+  /// Receive a voice note or text shared into the app from WhatsApp/Messenger/etc.
+  /// and open the Message screen to translate it (cold launch + while running).
+  void _initShareHandling() {
+    ReceiveSharingIntent.instance.getInitialMedia().then(
+      (List<SharedMediaFile> media) {
+        _handleShared(media);
+        ReceiveSharingIntent.instance.reset();
+      },
+    );
+    _shareSub = ReceiveSharingIntent.instance
+        .getMediaStream()
+        .listen(_handleShared, onError: (_) {});
+  }
+
+  void _handleShared(List<SharedMediaFile> media) {
+    if (media.isEmpty || _machine == null) return;
+    final SharedMediaFile f = media.first;
+    final String my = widget.prefs.nativeLang ?? widget.prefs.myLang!;
+    final bool isText =
+        f.type == SharedMediaType.text || f.type == SharedMediaType.url;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _navKey.currentState?.push(
+        MaterialPageRoute<void>(
+          builder: (_) => MessageScreen(
+            prefs: widget.prefs,
+            myLang: my,
+            theirLang: _machine!.theirLang,
+            initialText: isText ? f.path : null,
+            initialAudioPath: isText ? null : f.path,
+          ),
+        ),
+      );
+    });
   }
 
   TurnMachine _buildMachine(String my, String their) {
@@ -124,6 +172,7 @@ class _TranslationAppState extends State<TranslationApp> {
     return MaterialApp(
       title: 'Kalam',
       debugShowCheckedModeBanner: false,
+      navigatorKey: _navKey,
       theme: kalamTheme(),
       home: machine == null
           ? FirstRunScreen(onPicked: _onFirstRunPicked)

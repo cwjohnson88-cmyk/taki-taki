@@ -53,6 +53,36 @@ class GoogleCloudTranslator implements Translator {
     yield MtFinal(_unescape(out));
   }
 
+  /// Translate with Google AUTO-DETECTING the source language (for pasted/shared
+  /// messages whose language you don't know). Returns the translation plus the
+  /// detected source as a Google code (e.g. 'es', 'ru', 'zh-CN').
+  Future<({String text, String detectedSource})> translateAuto(
+      String text, LangCode targetLang) async {
+    final String key = _apiKey();
+    if (key.isEmpty) throw StateError('Google API key not set');
+    final http.Response resp = await http
+        .post(Uri.parse('$_endpoint?key=$key'), body: {
+          'q': text,
+          'target': _googleCode(targetLang),
+          'format': 'text',
+        })
+        .timeout(const Duration(seconds: 8));
+    if (resp.statusCode != 200) {
+      throw http.ClientException(
+          'Google Translate ${resp.statusCode}: ${resp.body}');
+    }
+    final Map<String, dynamic> body =
+        jsonDecode(resp.body) as Map<String, dynamic>;
+    final Map<String, dynamic> first =
+        ((body['data'] as Map<String, dynamic>)['translations']
+            as List<dynamic>)
+            .first as Map<String, dynamic>;
+    return (
+      text: _unescape(first['translatedText'] as String),
+      detectedSource: (first['detectedSourceLanguage'] as String?) ?? '',
+    );
+  }
+
   /// Map our LangCode to a Google language code (Google wants zh-CN for Chinese;
   /// regional Spanish maps to the base 'es').
   String _googleCode(LangCode code) {
