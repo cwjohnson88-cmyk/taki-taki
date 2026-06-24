@@ -1,9 +1,9 @@
 /// Offline phone-to-phone transport via Google Nearby Connections (Bluetooth +
 /// Wi-Fi Direct). Implements [PeerLink]. No internet, no server.
 ///
-/// Strategy: P2P_POINT_TO_POINT — a single high-bandwidth link between two
-/// devices, which is exactly paired conversation mode. Connections auto-accept
-/// (no PIN dialog) for a smooth two-tap pairing. All `nearby_connections` types
+/// Strategy is configurable: P2P_POINT_TO_POINT (1:1 paired conversation) or
+/// P2P_STAR (1:many — a seminar host broadcasting to listeners). Connections
+/// auto-accept (no PIN dialog) for smooth pairing. All `nearby_connections` types
 /// stay in this file.
 library;
 
@@ -15,8 +15,25 @@ import 'package:nearby_connections/nearby_connections.dart';
 import '../peer_link.dart';
 
 class NearbyPeerLink implements PeerLink {
-  static const String _serviceId = 'co.translationapp.paired';
-  static const Strategy _strategy = Strategy.P2P_POINT_TO_POINT;
+  NearbyPeerLink._(this._strategy, this._serviceId,
+      {this.keepAdvertising = false});
+
+  /// 1:1 paired conversation (two phones, each hears the other).
+  factory NearbyPeerLink.paired() =>
+      NearbyPeerLink._(Strategy.P2P_POINT_TO_POINT, 'co.translationapp.paired');
+
+  /// Seminar HOST — one-to-many broadcast; keeps advertising for more listeners.
+  factory NearbyPeerLink.seminarHost() => NearbyPeerLink._(
+      Strategy.P2P_STAR, 'co.translationapp.seminar',
+      keepAdvertising: true);
+
+  /// Seminar LISTENER — discovers + connects to a host.
+  factory NearbyPeerLink.seminarListener() =>
+      NearbyPeerLink._(Strategy.P2P_STAR, 'co.translationapp.seminar');
+
+  final String _serviceId;
+  final Strategy _strategy;
+  final bool keepAdvertising;
 
   final Nearby _nearby = Nearby();
   final StreamController<PeerEvent> _out = StreamController<PeerEvent>.broadcast();
@@ -103,7 +120,8 @@ class NearbyPeerLink implements PeerLink {
     debugPrint('[peer] connection result $id: $status');
     if (status == Status.CONNECTED) {
       _connected.add(id);
-      _nearby.stopAdvertising();
+      // A star host keeps advertising so more listeners can still join.
+      if (!keepAdvertising) _nearby.stopAdvertising();
       _emit(PeerConnected(Peer(id, id)));
     } else {
       _emit(PeerError('connection $status'));

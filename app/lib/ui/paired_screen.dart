@@ -59,7 +59,7 @@ class PairedScreen extends StatefulWidget {
 }
 
 class _PairedScreenState extends State<PairedScreen> {
-  final PeerLink _link = NearbyPeerLink();
+  final PeerLink _link = NearbyPeerLink.paired();
   // Tap-to-talk uses the platform recognizer (pauseFor 1.5s auto-end).
   final SpeechRecognizer _recognizer =
       PlatformSpeechRecognizer(pauseFor: const Duration(milliseconds: 1500));

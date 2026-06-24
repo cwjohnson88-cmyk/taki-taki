@@ -14,6 +14,7 @@ import 'ambient_screen.dart';
 import 'ocr_screen.dart';
 import 'paired_screen.dart';
 import 'saved_screen.dart';
+import 'seminar_screen.dart';
 import 'settings_screen.dart';
 import 'take_turns_screen.dart';
 import 'teaching_screen.dart';
@@ -147,6 +148,12 @@ class HomeHubScreen extends StatelessWidget {
                       label: 'Phone Link',
                       onTap: () => _push(context,
                           PairedScreen(prefs: prefs, myLang: machine.myLang)),
+                    ),
+                    KTile(
+                      icon: const Icon(Icons.campaign, color: K.blue, size: 64),
+                      label: 'Seminar',
+                      onTap: () => _push(context,
+                          SeminarScreen(prefs: prefs, myLang: machine.myLang)),
                     ),
                     KTile(
                       icon: const Icon(Icons.photo_camera, color: K.blue, size: 60),
