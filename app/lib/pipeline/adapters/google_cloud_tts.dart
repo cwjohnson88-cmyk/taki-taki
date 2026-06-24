@@ -27,6 +27,14 @@ class _Voice {
   final String gender; // MALE / FEMALE / NEUTRAL
 }
 
+/// A synthesized phrase plus the exact start time (in the audio's own timeline,
+/// seconds) of each highlight unit — for accurate karaoke highlighting.
+class MarkedSpeech {
+  const MarkedSpeech(this.path, this.startSec);
+  final String path;
+  final List<double> startSec;
+}
+
 class GoogleCloudTts implements Synthesizer {
   /// [mixWithOthers] = play WITHOUT requesting audio focus (AndroidAudioFocus.none).
   /// Needed in ambient mode so the read-out doesn't interrupt the mic capture
@@ -123,6 +131,159 @@ class GoogleCloudTts implements Synthesizer {
             : AudioContextConfigFocus.gain,
       ).build(),
     );
+  }
+
+  /// Synthesize [units] with an SSML `<mark>` before each, on the v1beta1 endpoint
+  /// with a timepoint-capable voice (Neural2/Wavenet/Standard — Chirp3-HD returns
+  /// NO timepoints), so we learn the EXACT start time of every unit for karaoke
+  /// highlighting. Writes a temp WAV and returns its path + per-unit start seconds.
+  /// Returns null on no-key / unsupported / failure so the caller can fall back.
+  Future<MarkedSpeech?> prepareMarked(List<String> units, LangCode lang,
+      {String? voiceGender, double rate = 1.0}) async {
+    try {
+      final String key = _apiKey();
+      if (key.isEmpty || units.isEmpty) return null;
+      final _Voice? v = await _pickMarkableVoice(lang, voiceGender, key);
+      if (v == null) return null;
+      // Thai/Chinese/etc. are written without spaces; rejoin units accordingly so
+      // the spoken text matches the original phrase. Marks are non-audible.
+      final String mt = languageFor(lang).mtCode;
+      final bool perChar =
+          mt == 'zh' || mt == 'ja' || mt == 'th' || mt == 'ko';
+      final String sep = perChar ? '' : ' ';
+      final StringBuffer ssml = StringBuffer('<speak>');
+      for (int i = 0; i < units.length; i++) {
+        ssml.write('<mark name="m$i"/>');
+        ssml.write(_ssmlEscape(units[i]));
+        ssml.write(sep);
+      }
+      ssml.write('</speak>');
+      final http.Response resp = await http
+          .post(
+            Uri.parse(
+                'https://texttospeech.googleapis.com/v1beta1/text:synthesize?key=$key'),
+            headers: {'Content-Type': 'application/json; charset=utf-8'},
+            body: utf8.encode(jsonEncode({
+              'input': {'ssml': ssml.toString()},
+              'voice': {'languageCode': v.languageCode, 'name': v.name},
+              'audioConfig': {
+                'audioEncoding': 'LINEAR16',
+                'sampleRateHertz': 24000,
+                'speakingRate': rate.clamp(0.25, 4.0),
+              },
+              'enableTimePointing': ['SSML_MARK'],
+            })),
+          )
+          .timeout(const Duration(seconds: 12));
+      if (resp.statusCode != 200) {
+        debugPrint('[markedTTS] ${resp.statusCode}: ${resp.body}');
+        return null;
+      }
+      final Map<String, dynamic> body =
+          jsonDecode(resp.body) as Map<String, dynamic>;
+      final String? b64 = body['audioContent'] as String?;
+      if (b64 == null) return null;
+      Uint8List audio = base64Decode(b64);
+      final double g = gain?.call() ?? 1.0;
+      if (g > 1.0) audio = _amplifyWav(audio, g);
+      final Map<String, double> byName = <String, double>{};
+      for (final dynamic tp
+          in (body['timepoints'] as List<dynamic>?) ?? const <dynamic>[]) {
+        final Map<String, dynamic> m = tp as Map<String, dynamic>;
+        byName[m['markName'] as String] =
+            ((m['timeSeconds'] ?? 0) as num).toDouble();
+      }
+      double last = 0;
+      final List<double> starts = <double>[];
+      for (int i = 0; i < units.length; i++) {
+        last = byName['m$i'] ?? last;
+        starts.add(last);
+      }
+      final Directory dir = await getTemporaryDirectory();
+      final File f = File('${dir.path}/cloud_tts_marked.wav');
+      await f.writeAsBytes(audio, flush: true);
+      return MarkedSpeech(f.path, starts);
+    } catch (e) {
+      debugPrint('[markedTTS] $e');
+      return null;
+    }
+  }
+
+  /// Play an already-prepared file (e.g. from [prepareMarked]), emitting the same
+  /// lifecycle events as [speak].
+  Stream<SynthEvent> playFile(String path) {
+    final StreamController<SynthEvent> out = StreamController<SynthEvent>();
+    () async {
+      try {
+        await _player.setVolume(1.0);
+        await _completeSub?.cancel();
+        await _posSub?.cancel();
+        await _durSub?.cancel();
+        _total = Duration.zero;
+        _completeSub = _player.onPlayerComplete.listen((_) {
+          if (!out.isClosed) {
+            out.add(const SynthCompleted());
+            out.close();
+          }
+        });
+        _durSub = _player.onDurationChanged.listen((Duration d) => _total = d);
+        _posSub = _player.onPositionChanged.listen((Duration p) {
+          if (!out.isClosed) out.add(SynthProgress(p, _total));
+        });
+        await _player.stop();
+        await _player.play(DeviceFileSource(path));
+        if (!out.isClosed) out.add(const SynthStarted());
+      } catch (e) {
+        debugPrint('[markedTTS play] $e');
+        if (!out.isClosed) {
+          out.addError(e);
+          await out.close();
+        }
+      }
+    }();
+    return out.stream;
+  }
+
+  String _ssmlEscape(String s) => s
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;');
+
+  /// Pick the best TIMEPOINT-capable voice (Neural2 > Wavenet > Standard) for
+  /// [code]/[gender]. Chirp3-HD and Studio are excluded (no SSML-mark timepoints).
+  Future<_Voice?> _pickMarkableVoice(
+      LangCode code, String? gender, String key) async {
+    final String mt = languageFor(code).mtCode;
+    final String ttsLocale = languageFor(code).ttsLocale.toLowerCase();
+    final List<_Voice> voices = await _loadVoices(mt, key);
+    int rank(String name) {
+      final String n = name.toLowerCase();
+      if (n.contains('neural2')) return 0;
+      if (n.contains('wavenet')) return 1;
+      if (n.contains('standard')) return 2;
+      return 9;
+    }
+
+    final String? want = gender == 'female'
+        ? 'FEMALE'
+        : gender == 'male'
+            ? 'MALE'
+            : null;
+    List<_Voice> cands = voices
+        .where((v) => rank(v.name) < 9 && (want == null || v.gender == want))
+        .toList();
+    if (cands.isEmpty) {
+      cands = voices.where((v) => rank(v.name) < 9).toList();
+    }
+    if (cands.isEmpty) return null;
+    cands.sort((a, b) {
+      final int ar = a.languageCode.toLowerCase() == ttsLocale ? 0 : 1;
+      final int br = b.languageCode.toLowerCase() == ttsLocale ? 0 : 1;
+      if (ar != br) return ar.compareTo(br);
+      return rank(a.name).compareTo(rank(b.name));
+    });
+    return cands.first;
   }
 
   @override

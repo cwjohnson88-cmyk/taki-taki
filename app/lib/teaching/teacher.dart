@@ -125,6 +125,21 @@ class Teacher {
                 'temperature': 0.2,
                 'responseMimeType': 'application/json',
               },
+              // Learning is uncensored: translate ANY word accurately, including
+              // profanity/explicit terms. (Live conversation stays masked, but
+              // that's done elsewhere — Quick Chat / Phone Link — not here.)
+              'safetySettings': [
+                {'category': 'HARM_CATEGORY_HARASSMENT', 'threshold': 'BLOCK_NONE'},
+                {'category': 'HARM_CATEGORY_HATE_SPEECH', 'threshold': 'BLOCK_NONE'},
+                {
+                  'category': 'HARM_CATEGORY_SEXUALLY_EXPLICIT',
+                  'threshold': 'BLOCK_NONE'
+                },
+                {
+                  'category': 'HARM_CATEGORY_DANGEROUS_CONTENT',
+                  'threshold': 'BLOCK_NONE'
+                },
+              ],
             }),
           )
           .timeout(const Duration(seconds: 15));

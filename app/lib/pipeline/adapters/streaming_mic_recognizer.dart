@@ -48,16 +48,21 @@ class StreamingMicRecognizer {
   /// RMS is treated as silence, so only close/direct speech is recognized
   /// (shrinks pickup range to reject the other person across the table). NOT
   /// applied to the earbud mic (already near-field). 0 = no gate.
+  /// [profanityFilter]: mask obscenities in the transcript. True for live
+  /// conversation (don't offend the other person); FALSE for Learn, where the
+  /// point is to learn any word accurately.
   StreamingMicRecognizer(
     this._apiKey, {
     this.allowBluetoothMic = false,
     this.gateRms = 0,
+    this.profanityFilter = true,
   });
 
   final String Function() _apiKey;
   // Mutable so a screen can switch mic source at runtime (restart to apply).
   bool allowBluetoothMic;
   final double gateRms;
+  final bool profanityFilter;
   final AudioRecorder _recorder = AudioRecorder();
 
   // Loudness-gate state (built-in mic only). Hangover keeps the gate open
@@ -197,9 +202,9 @@ class StreamingMicRecognizer {
             sampleRateHertz: _sampleRate,
             languageCode: langCode,
             enableAutomaticPunctuation: true,
-            // Mask obscenities — important because misrecognized proper nouns can
-            // come out as a vulgar word and then get translated offensively.
-            profanityFilter: true,
+            // Mask obscenities for live conversation (a misrecognized proper noun
+            // can come out vulgar and get translated offensively); off for Learn.
+            profanityFilter: profanityFilter,
             speechContexts:
                 hints.isEmpty ? const [] : [SpeechContext(hints)],
             model: RecognitionModel.basic,

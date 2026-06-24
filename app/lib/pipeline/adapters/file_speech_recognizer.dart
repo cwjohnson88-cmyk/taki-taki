@@ -63,6 +63,8 @@ class FileSpeechRecognizer {
       'languageCode': primaryLanguage,
       if (altLanguages.isNotEmpty) 'alternativeLanguageCodes': altLanguages,
       'enableAutomaticPunctuation': true,
+      // A received message is translated accurately, profanity and all — no mask.
+      'profanityFilter': false,
     };
     final http.Response r = await http.post(
       Uri.parse('https://speech.googleapis.com/v1/speech:recognize?key=$key'),

@@ -47,8 +47,38 @@ class SpeechHighlightController extends ChangeNotifier {
   double _anchorClock = 0; // _clock ms at the last sync
   double _totalMs = 1; // audio duration (estimate, then real)
   int _active = -1; // -1 = idle
+  List<double> _marks = const <double>[]; // exact unit start times (seconds)
 
   int get activeIndex => _active;
+
+  /// Highlight from EXACT per-unit start times [startSec] (Google TTS timepoints),
+  /// driven by a real-time clock from playback start. Call on SynthStarted.
+  void startMarked(List<double> startSec) {
+    stop();
+    _marks = startSec;
+    _clock
+      ..reset()
+      ..start();
+    _active = 0;
+    notifyListeners();
+    _ticker = Timer.periodic(const Duration(milliseconds: 40), (_) => _tickMarked());
+  }
+
+  void _tickMarked() {
+    final double t = _clock.elapsedMilliseconds / 1000.0;
+    int idx = _active;
+    for (int i = _active + 1; i < _marks.length; i++) {
+      if (_marks[i] <= t) {
+        idx = i;
+      } else {
+        break;
+      }
+    }
+    if (idx != _active) {
+      _active = idx;
+      notifyListeners();
+    }
+  }
 
   /// Begin following the audio for a phrase split into [units].
   void startProgress(List<String> units, {double rate = 1.0}) {

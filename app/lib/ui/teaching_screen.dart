@@ -16,6 +16,7 @@ import '../pipeline/adapters/google_cloud_tts.dart';
 import '../pipeline/adapters/hybrid_synthesizer.dart';
 import '../pipeline/adapters/offline_synthesizer.dart';
 import '../pipeline/adapters/platform_speech_recognizer.dart';
+import '../pipeline/adapters/streaming_mic_recognizer.dart';
 import '../pipeline/pipeline_events.dart';
 import '../pipeline/speech_recognizer.dart';
 import '../pipeline/synthesizer.dart';
@@ -44,9 +45,18 @@ class TeachingScreen extends StatefulWidget {
 
 class _TeachingScreenState extends State<TeachingScreen> {
   final SpeechRecognizer _recognizer = PlatformSpeechRecognizer();
+  // Cloud recognizer for Learn (uncensored — learn any word, profanity included).
+  // Used when a Google key is set; falls back to the platform recognizer offline.
+  late final StreamingMicRecognizer _streamMic = StreamingMicRecognizer(
+      () => widget.prefs.googleApiKey,
+      profanityFilter: false);
+  StreamSubscription<SttPhrase>? _streamSub;
+  bool get _useCloudAsr => widget.prefs.googleApiKey.isNotEmpty;
+  late final GoogleCloudTts _cloudTts = GoogleCloudTts(
+      () => widget.prefs.googleApiKey,
+      gain: () => widget.prefs.volumeBoost);
   late final Synthesizer _tts = HybridSynthesizer(
-    GoogleCloudTts(() => widget.prefs.googleApiKey,
-        gain: () => widget.prefs.volumeBoost),
+    _cloudTts,
     OfflineSynthesizer(),
     () => widget.prefs.googleApiKey.isNotEmpty,
   );
@@ -105,7 +115,9 @@ class _TeachingScreenState extends State<TeachingScreen> {
   void dispose() {
     _watchdog?.cancel();
     _asrSub?.cancel();
+    _streamSub?.cancel();
     _recognizer.cancel();
+    _streamMic.dispose();
     _tts.stop();
     _hi.dispose();
     super.dispose();
@@ -128,26 +140,49 @@ class _TeachingScreenState extends State<TeachingScreen> {
       _result = null;
       _error = null;
     });
-    _asrSub = _recognizer.start(_myLang).listen(
-      (AsrEvent e) {
-        switch (e) {
-          case AsrPartial(:final text):
-            _lastPartial = text;
-            if (mounted) setState(() => _heard = text);
-          case AsrFinal(:final text):
-            _finish(text);
-        }
-      },
-      onError: (Object e) {
-        if (mounted) {
-          setState(() {
-            _listening = false;
-            _error = 'Could not hear you: $e';
-          });
-        }
-      },
-      onDone: () => _finish(_lastPartial),
-    );
+    if (_useCloudAsr) {
+      // Cloud STT with the profanity filter OFF — Learn must hear any word.
+      _streamSub = _streamMic.start(_myLang).listen(
+        (SttPhrase p) {
+          if (!_listening) return;
+          _lastPartial = p.text;
+          if (p.isFinal) {
+            if (p.text.trim().isNotEmpty) _finish(p.text);
+          } else if (mounted) {
+            setState(() => _heard = p.text);
+          }
+        },
+        onError: (Object e) {
+          if (mounted) {
+            setState(() {
+              _listening = false;
+              _error = 'Could not hear you: $e';
+            });
+          }
+        },
+      );
+    } else {
+      _asrSub = _recognizer.start(_myLang).listen(
+        (AsrEvent e) {
+          switch (e) {
+            case AsrPartial(:final text):
+              _lastPartial = text;
+              if (mounted) setState(() => _heard = text);
+            case AsrFinal(:final text):
+              _finish(text);
+          }
+        },
+        onError: (Object e) {
+          if (mounted) {
+            setState(() {
+              _listening = false;
+              _error = 'Could not hear you: $e';
+            });
+          }
+        },
+        onDone: () => _finish(_lastPartial),
+      );
+    }
     // Safety: never leave the button stuck "listening".
     _watchdog?.cancel();
     _watchdog = Timer(const Duration(seconds: 15), () {
@@ -161,7 +196,11 @@ class _TeachingScreenState extends State<TeachingScreen> {
   /// Stop tapped: reset the UI immediately and finalize whatever was heard.
   void _stop() {
     setState(() => _listening = false);
-    _recognizer.finish();
+    if (_useCloudAsr) {
+      _streamMic.stop();
+    } else {
+      _recognizer.finish();
+    }
     final String fallback = _lastPartial;
     Timer(const Duration(milliseconds: 1200), () {
       if (!_turnDone) _finish(fallback);
@@ -173,6 +212,8 @@ class _TeachingScreenState extends State<TeachingScreen> {
     _turnDone = true;
     _watchdog?.cancel();
     _asrSub?.cancel();
+    _streamSub?.cancel();
+    _streamMic.stop();
     final String t = text.trim();
     if (mounted) {
       setState(() {
@@ -196,19 +237,35 @@ class _TeachingScreenState extends State<TeachingScreen> {
     _play();
   }
 
-  void _play({double? rate}) {
+  Future<void> _play({double? rate}) async {
     final TeachingResult? r = _result;
     if (r == null || r.translation.isEmpty) return;
     _breakingDown = false;
     final double rt = rate ?? _speeds[_speedIdx].$1;
-    _tts.stop();
-    // Light up each syllable as it's spoken.
     final List<String> units = syllabify(r.translation, _theirLang);
-    _hi.startProgress(units, rate: rt);
-    _tts
-        .speak(r.translation, _theirLang,
-            voiceGender: genderToString(_gender), rate: rt)
-        .listen(_hi.onEvent, onError: (_) => _hi.stop(), onDone: _hi.stop);
+    _tts.stop();
+    _hi.stop();
+    // Exact karaoke highlight: synthesize with timepoints, then drive the
+    // highlight off the real per-word timings. Falls back to the estimate if the
+    // marked path is unavailable (no key / offline).
+    final MarkedSpeech? marked = await _cloudTts.prepareMarked(units, _theirLang,
+        voiceGender: genderToString(_gender), rate: rt);
+    if (!mounted) return;
+    if (marked != null) {
+      _cloudTts.playFile(marked.path).listen((SynthEvent e) {
+        if (e is SynthStarted) {
+          _hi.startMarked(marked.startSec);
+        } else if (e is SynthCompleted) {
+          _hi.stop();
+        }
+      }, onError: (_) => _hi.stop());
+    } else {
+      _hi.startProgress(units, rate: rt);
+      _tts
+          .speak(r.translation, _theirLang,
+              voiceGender: genderToString(_gender), rate: rt)
+          .listen(_hi.onEvent, onError: (_) => _hi.stop(), onDone: _hi.stop);
+    }
   }
 
   /// Tap-cycle the playback speed (1× → ¾× → ½× → ⅓×). Only SETS the speed — it

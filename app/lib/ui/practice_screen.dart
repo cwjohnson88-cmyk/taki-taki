@@ -31,9 +31,11 @@ class PracticeScreen extends StatefulWidget {
 }
 
 class _PracticeScreenState extends State<PracticeScreen> {
+  late final GoogleCloudTts _cloudTts = GoogleCloudTts(
+      () => widget.prefs.googleApiKey,
+      gain: () => widget.prefs.volumeBoost);
   late final Synthesizer _tts = HybridSynthesizer(
-    GoogleCloudTts(() => widget.prefs.googleApiKey,
-        gain: () => widget.prefs.volumeBoost),
+    _cloudTts,
     OfflineSynthesizer(),
     () => widget.prefs.googleApiKey.isNotEmpty,
   );
@@ -100,19 +102,33 @@ class _PracticeScreenState extends State<PracticeScreen> {
 
   String _gender() => widget.prefs.ownerGender;
 
-  void _play({double? rate}) {
+  Future<void> _play({double? rate}) async {
     final Map<String, dynamic>? c = _current;
     if (c == null) return;
     final String text = (c['translation'] ?? '') as String;
     if (text.isEmpty) return;
     final String tgt = (c['tgt'] ?? 'en') as String;
     final double rt = rate ?? _speeds[_speedIdx].$1;
-    _tts.stop();
     final List<String> units = syllabify(text, tgt);
-    _hi.startProgress(units, rate: rt);
-    _tts
-        .speak(text, tgt, voiceGender: _gender(), rate: rt)
-        .listen(_hi.onEvent, onError: (_) => _hi.stop(), onDone: _hi.stop);
+    _tts.stop();
+    _hi.stop();
+    final MarkedSpeech? marked = await _cloudTts.prepareMarked(units, tgt,
+        voiceGender: _gender(), rate: rt);
+    if (!mounted) return;
+    if (marked != null) {
+      _cloudTts.playFile(marked.path).listen((SynthEvent e) {
+        if (e is SynthStarted) {
+          _hi.startMarked(marked.startSec);
+        } else if (e is SynthCompleted) {
+          _hi.stop();
+        }
+      }, onError: (_) => _hi.stop());
+    } else {
+      _hi.startProgress(units, rate: rt);
+      _tts
+          .speak(text, tgt, voiceGender: _gender(), rate: rt)
+          .listen(_hi.onEvent, onError: (_) => _hi.stop(), onDone: _hi.stop);
+    }
   }
 
   void _cycleSpeed() {
