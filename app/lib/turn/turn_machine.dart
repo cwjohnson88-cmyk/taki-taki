@@ -102,6 +102,9 @@ class TurnMachine extends ChangeNotifier {
   TurnState get state => _state;
 
   Turn? _turn;
+  // Gender of whoever spoke the most recent turn — so replaying its bubbles uses
+  // the SAME voice as the live read (not the default first voice).
+  Gender? _lastSpeaker;
   Turn? get currentTurn => _turn;
 
   /// Live recognized (source) text for the current turn.
@@ -192,7 +195,10 @@ class TurnMachine extends ChangeNotifier {
       return;
     }
     _enter(TurnState.speaking);
-    _ttsSub = _synthesizer.speak(text, lang).listen(
+    // Same voice gender as the live read of this turn.
+    final String? voiceGender =
+        _lastSpeaker == null ? null : genderToString(_lastSpeaker!);
+    _ttsSub = _synthesizer.speak(text, lang, voiceGender: voiceGender).listen(
       (SynthEvent e) {
         if (e is SynthCompleted) _finish();
       },
@@ -342,6 +348,7 @@ class TurnMachine extends ChangeNotifier {
     final Gender? speaker = turn.direction == TurnDirection.mineToTheirs
         ? ownerGender?.call()
         : partnerGender;
+    _lastSpeaker = speaker; // remembered for replay
     final String? voiceGender = speaker == null ? null : genderToString(speaker);
     _ttsSub =
         _synthesizer.speak(text, turn.targetLang, voiceGender: voiceGender).listen(
