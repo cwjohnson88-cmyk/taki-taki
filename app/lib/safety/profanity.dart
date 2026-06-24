@@ -29,14 +29,27 @@ const Map<String, Set<String>> _profanity = {
 /// Words made of letters (incl. accents/apostrophes) — used to test each token.
 final RegExp _word = RegExp(r"[A-Za-zÀ-ÿ']+");
 
-/// Replace any explicit whole word in [text] with an em-dash, so the slur is
-/// never translated or spoken. [code] is any language code (regional variants
-/// resolve through the ML Kit base code). No-op for languages with no list.
+/// Any token that contains an asterisk (the device recognizer pre-masks profanity
+/// as "f***"/"s***"). Collapsed to an em-dash so Google Translate can't rebuild
+/// the slur in the other language.
+final RegExp _starMasked = RegExp(r'\S*\*+\S*');
+
+/// Replace any explicit word in [text] with an em-dash, so the slur is never
+/// translated or spoken — BOTH the displayed source and the translated output
+/// stay clean. Catches list words AND already-asterisked tokens from the
+/// recognizer. [code] resolves regional variants through the ML Kit base code.
 String maskProfanity(String text, String code) {
+  if (text.isEmpty) return text;
+  // 1) Recognizer pre-masks (e.g. "f***") → em-dash, BEFORE translation, or
+  //    Google rebuilds the profanity in the target language.
+  String out = text.replaceAll(_starMasked, '—');
+  // 2) Our own word list (when the recognizer gave the raw word).
   final Set<String>? list = _profanity[languageFor(code).mtCode];
-  if (list == null || text.isEmpty) return text;
-  return text.replaceAllMapped(
-      _word, (m) => list.contains(m[0]!.toLowerCase()) ? '—' : m[0]!);
+  if (list != null) {
+    out = out.replaceAllMapped(
+        _word, (m) => list.contains(m[0]!.toLowerCase()) ? '—' : m[0]!);
+  }
+  return out;
 }
 
 /// Whether [text] contains an explicit word in [code]'s list.
