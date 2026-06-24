@@ -1,12 +1,11 @@
-/// Listen / "Overhear" mode: listen to speech around you (a phrase someone says,
-/// an announcement) and translate it — one clean bubble per utterance, and
-/// optionally spoken into your earbuds.
+/// Ambient / "Overhear" mode: listen continuously to speech around you (TV,
+/// radio, an announcement) and translate it live — as scrolling subtitles and,
+/// optionally, spoken into your earbuds.
 ///
-/// Robust one-utterance cycle: listen for ONE utterance → translate → (if
-/// read-aloud) speak it → listen again. Exactly one bubble is shown per thing
-/// said; the recognizer ends each utterance on a short pause, and empty/silence
-/// results add nothing. The mic is only on during the listen phase (half-duplex),
-/// so the spoken read-out can't feed back in and produce gibberish.
+/// Runs a simple, robust cycle: listen for one utterance → translate → (if
+/// read-aloud) speak it → listen again. The mic is only on during the listen
+/// phase, so the spoken read-out can't feed back into it. Every await is bounded
+/// so a stuck engine can't freeze the loop.
 library;
 
 import 'dart:async';
@@ -23,6 +22,7 @@ import '../pipeline/adapters/hybrid_translator.dart';
 import '../pipeline/adapters/offline_synthesizer.dart';
 import '../pipeline/adapters/offline_translator.dart';
 import '../pipeline/adapters/platform_speech_recognizer.dart';
+import '../pipeline/adapters/streaming_mic_recognizer.dart';
 import '../pipeline/pipeline_events.dart';
 import '../pipeline/speech_recognizer.dart';
 import '../pipeline/synthesizer.dart';
@@ -52,18 +52,34 @@ class AmbientScreen extends StatefulWidget {
 }
 
 class _AmbientScreenState extends State<AmbientScreen> {
-  // One utterance at a time: the recognizer finalizes on a short pause, so each
-  // thing said becomes exactly one line. (Cloud translation/voices still apply.)
+  // Short pause threshold → finalize on sentence-level pauses so it stays
+  // responsive instead of waiting for the speaker to finish a whole paragraph.
   final SpeechRecognizer _recognizer =
       PlatformSpeechRecognizer(pauseFor: const Duration(milliseconds: 700));
-  StreamSubscription<AsrEvent>? _sub;
+  // Cloud path (when a Google key is set): real-time gRPC streaming from the
+  // phone's BUILT-IN mic so earbuds stay free for output — phone listens,
+  // earbuds speak.
+  late final StreamingMicRecognizer _streamMic =
+      StreamingMicRecognizer(() => widget.prefs.googleApiKey);
+  StreamSubscription<SttPhrase>? _streamSub;
+  bool get _useCloud => widget.prefs.googleApiKey.isNotEmpty;
+  // Incremental read-out from streaming interims: Google holds the running
+  // transcript as "interim" and only finalizes lazily, so we commit the unspoken
+  // tail ourselves when the speaker pauses (~0.9s stable) or every ~3.5s on a
+  // run-on. Keeps streaming accuracy + responsive output.
+  int _spokenLen = 0; // chars of the current utterance already committed (monotonic)
+  String _lastInterim = ''; // newest interim hypothesis
+  DateTime _interimAt = DateTime.fromMillisecondsSinceEpoch(0);
+  Timer? _ticker;
   late final Translator _translator = HybridTranslator(
     GoogleCloudTranslator(() => widget.prefs.googleApiKey),
     OfflineTranslator(),
     (_) => widget.prefs.googleApiKey.isNotEmpty,
   );
   late final Synthesizer _synth = HybridSynthesizer(
-    GoogleCloudTts(() => widget.prefs.googleApiKey),
+    // mixWithOthers: don't grab audio focus, so the read-out doesn't pause the
+    // concurrent phone-mic capture.
+    GoogleCloudTts(() => widget.prefs.googleApiKey, mixWithOthers: true),
     OfflineSynthesizer(),
     () => widget.prefs.googleApiKey.isNotEmpty,
   );
@@ -94,12 +110,20 @@ class _AmbientScreenState extends State<AmbientScreen> {
     ScaffoldMessenger.of(context)
         .showSnackBar(const SnackBar(content: Text('Transcript saved')));
   }
+  StreamSubscription<AsrEvent>? _sub;
+  // Speaking runs concurrently with listening (full-duplex): phone mic listens,
+  // earbuds speak — physically separated, so no feedback.
+  final List<String> _speakQueue = [];
+  bool _speaking = false;
 
   @override
   void dispose() {
     _running = false;
     _sub?.cancel();
     _recognizer.cancel();
+    _streamSub?.cancel();
+    _streamMic.dispose();
+    _ticker?.cancel();
     _synth.stop();
     _scroll.dispose();
     super.dispose();
@@ -110,23 +134,96 @@ class _AmbientScreenState extends State<AmbientScreen> {
       setState(() => _running = false);
       _sub?.cancel();
       _recognizer.cancel();
+      _streamSub?.cancel();
+      _streamMic.stop();
+      _ticker?.cancel();
       _synth.stop();
+      _speakQueue.clear();
+      _speaking = false;
       setState(() => _partial = '');
     } else {
       setState(() => _running = true);
-      _cycle();
+      if (_useCloud) {
+        _startStream();
+      } else {
+        _cycle();
+      }
     }
   }
 
-  /// Listen → translate → (read-aloud) speak → listen again. One bubble per
-  /// utterance; the read-out is awaited so the mic is off while we speak.
+  /// Cloud path: phone built-in mic → Google streaming STT → translate + speak.
+  /// Interim hypotheses show live; we commit the unspoken tail on a pause / run-on
+  /// timer (see [_tick]) plus Google's own finals. Continuous and separate from
+  /// the earbud output, so it hears the source while talking to you.
+  void _startStream() {
+    _spokenLen = 0;
+    _lastInterim = '';
+    _interimAt = DateTime.now();
+    _ticker?.cancel();
+    _ticker = Timer.periodic(const Duration(milliseconds: 400), (_) => _tick());
+    _streamSub = _streamMic.start(_source).listen(
+      (SttPhrase p) {
+        if (!_running) return;
+        if (p.isFinal) {
+          _commitFinal(p.text);
+        } else {
+          if (mounted) setState(() => _partial = p.text);
+          final String t = p.text.trim();
+          if (t != _lastInterim) {
+            _lastInterim = t;
+            _interimAt = DateTime.now();
+          }
+        }
+      },
+      onError: (Object e) => debugPrint('[ambient] stream error: $e'),
+    );
+  }
+
+  /// ONE bubble per utterance: only commit when the speaker has PAUSED (~0.9s of
+  /// no change in the interim). No mid-sentence chunking — that split a single
+  /// phrase into many bubbles. [_spokenLen] only grows, so a revised interim
+  /// never double-commits.
+  void _tick() {
+    if (!_running) return;
+    // Don't commit while WE are reading a translation aloud — otherwise our own
+    // read-out (on the phone speaker) gets transcribed and added as a junk bubble.
+    if (_speaking) return;
+    final String t = _lastInterim;
+    if (t.isEmpty) return;
+    if (_spokenLen > t.length) _spokenLen = t.length; // interim shrank; align
+    final int stableMs = DateTime.now().difference(_interimAt).inMilliseconds;
+    if (stableMs < 900) return; // wait for a real pause = end of one utterance
+    if (t.length <= _spokenLen) return;
+    final String newPart = t.substring(_spokenLen).trim();
+    _spokenLen = t.length;
+    if (newPart.isEmpty) return;
+    debugPrint('[ambient] commit "${newPart.length > 40 ? '${newPart.substring(0, 40)}…' : newPart}"');
+    unawaited(_handle(newPart));
+  }
+
+  /// Google finalized an utterance: commit any not-yet-committed tail as ONE
+  /// bubble, then reset for the next utterance.
+  void _commitFinal(String fullText) {
+    final String t = fullText.trim();
+    final String newPart =
+        _spokenLen < t.length ? t.substring(_spokenLen).trim() : '';
+    _spokenLen = 0;
+    _lastInterim = '';
+    if (mounted) setState(() => _partial = '');
+    if (_speaking) return; // don't commit our own read-out echo
+    debugPrint('[ambient] FINAL-commit "${newPart.length > 40 ? '${newPart.substring(0, 40)}…' : newPart}"');
+    if (newPart.isNotEmpty && _running) unawaited(_handle(newPart));
+  }
+
+  /// Continuous: keep listening utterance after utterance; translate + speak
+  /// happen concurrently (fire-and-forget) so the mic never stops.
   Future<void> _cycle() async {
     while (_running) {
       final String heard = await _listenOnce();
       if (!_running) break;
       final String t = heard.trim();
       if (t.isNotEmpty) {
-        await _handle(t);
+        unawaited(_handle(t)); // don't block listening on translate/speak
       }
       await Future<void>.delayed(const Duration(milliseconds: 150));
     }
@@ -148,7 +245,7 @@ class _AmbientScreenState extends State<AmbientScreen> {
           }
         },
         onError: (Object e) {
-          debugPrint('[listen] recognizer error: $e');
+          debugPrint('[ambient] recognizer error: $e');
           if (!c.isCompleted) c.complete(result);
         },
         onDone: () {
@@ -156,19 +253,17 @@ class _AmbientScreenState extends State<AmbientScreen> {
         },
       );
     } catch (e) {
-      debugPrint('[listen] start failed: $e');
+      debugPrint('[ambient] start failed: $e');
       if (!c.isCompleted) c.complete('');
     }
     final String out = await c.future
         .timeout(const Duration(seconds: 30), onTimeout: () => result);
     await _sub?.cancel();
     _sub = null;
-    if (mounted) setState(() => _partial = '');
+    debugPrint('[ambient] heard ${out.length} chars');
     return out;
   }
 
-  /// Add ONE line for this utterance, translate it in place, then (if read-aloud)
-  /// speak it — awaited, so listening doesn't resume until the read-out is done.
   Future<void> _handle(String text) async {
     final Stopwatch sw = Stopwatch()..start();
     final _Line line = _Line(text, '…');
@@ -185,21 +280,43 @@ class _AmbientScreenState extends State<AmbientScreen> {
         }
       }
     } catch (e) {
-      debugPrint('[listen] translate failed: $e');
+      debugPrint('[ambient] translate failed: $e');
       if (mounted) setState(() => line.translation = '(translation failed)');
       return;
     }
-    debugPrint('[listen] tr ${sw.elapsedMilliseconds}ms "$text" -> "$translation"');
+    debugPrint('[ambient] tr ${sw.elapsedMilliseconds}ms "$text" -> "$translation"');
     if (_readAloud && translation.isNotEmpty && _running) {
-      await _speak(translation);
+      // Keep it LIVE: if the read-out is falling behind, drop the oldest backlog
+      // so we stay current with the source instead of lagging minutes behind.
+      while (_speakQueue.length >= 3) {
+        _speakQueue.removeAt(0);
+      }
+      _speakQueue.add(translation);
+      unawaited(_drainSpeak());
     }
   }
 
+  /// Speak queued translations one at a time (so they don't overlap each other),
+  /// concurrently with ongoing listening.
+  Future<void> _drainSpeak() async {
+    if (_speaking) return;
+    _speaking = true;
+    while (_speakQueue.isNotEmpty && _running) {
+      await _speak(_speakQueue.removeAt(0));
+    }
+    // Discard whatever the mic transcribed WHILE we were reading aloud (our own
+    // echo) so it isn't committed as a junk bubble once we stop speaking.
+    _spokenLen = _lastInterim.length;
+    _speaking = false;
+  }
+
   Future<void> _speak(String text) async {
+    final Stopwatch sw = Stopwatch()..start();
     final Completer<void> done = Completer<void>();
     final StreamSubscription<SynthEvent> s =
         _synth.speak(text, widget.targetLang).listen(
       (SynthEvent e) {
+        if (e is SynthStarted) debugPrint('[ambient] TTS first-audio ${sw.elapsedMilliseconds}ms');
         if (e is SynthCompleted && !done.isCompleted) done.complete();
       },
       onError: (_) {
@@ -210,7 +327,8 @@ class _AmbientScreenState extends State<AmbientScreen> {
       },
     );
     // Hard cap so a stuck player can never freeze the loop.
-    await done.future.timeout(const Duration(seconds: 25), onTimeout: () {});
+    await done.future
+        .timeout(const Duration(seconds: 25), onTimeout: () {});
     await s.cancel();
   }
 
@@ -230,12 +348,18 @@ class _AmbientScreenState extends State<AmbientScreen> {
       final bool wasRunning = _running;
       if (wasRunning) {
         _running = false;
+        _streamSub?.cancel();
+        await _streamMic.stop();
         await _recognizer.cancel();
       }
       setState(() => _source = picked);
       if (wasRunning) {
         setState(() => _running = true);
-        _cycle();
+        if (_useCloud) {
+          _startStream();
+        } else {
+          _cycle();
+        }
       }
     }
   }
