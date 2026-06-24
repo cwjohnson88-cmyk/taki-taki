@@ -62,7 +62,9 @@ class _AmbientScreenState extends State<AmbientScreen> {
   // quieter SCO). No loudness gate (gateRms 0) so ambient sound is picked up fully.
   late final StreamingMicRecognizer _streamMic = StreamingMicRecognizer(
       () => widget.prefs.googleApiKey,
-      allowBluetoothMic: widget.prefs.listenEarbudMic);
+      allowBluetoothMic: widget.prefs.listenEarbudMic,
+      // Listen is for understanding what's said — show it accurately, no masking.
+      profanityFilter: false);
   late bool _earbudMic = widget.prefs.listenEarbudMic;
   StreamSubscription<SttPhrase>? _streamSub;
   bool get _useCloud => widget.prefs.googleApiKey.isNotEmpty;
