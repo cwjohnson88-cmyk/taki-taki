@@ -120,6 +120,9 @@ class _AmbientScreenState extends State<AmbientScreen> {
   // earbuds speak — physically separated, so no feedback.
   final List<String> _speakQueue = [];
   bool _speaking = false;
+  // True while reading aloud IF the read-out goes to earbuds (A2DP) — then the
+  // phone mic can't hear it, so we keep capturing through the read-out (no loss).
+  bool _earbudsOut = false;
 
   @override
   void dispose() {
@@ -228,9 +231,10 @@ class _AmbientScreenState extends State<AmbientScreen> {
   /// [_spokenLen] only grows, marking exactly where we left off.
   void _tick() {
     if (!_running) return;
-    // Don't commit while WE are reading a translation aloud — otherwise our own
-    // read-out (on the phone speaker) gets transcribed and added as a junk bubble.
-    if (_speaking) return;
+    // Pause committing only while reading aloud OUT THE SPEAKER (the mic would
+    // transcribe our own voice). With earbuds for output, the mic can't hear the
+    // read-out, so we keep capturing through it and lose nothing.
+    if (_speaking && !_earbudsOut) return;
     final String t = _lastInterim;
     if (t.isEmpty) return;
     if (_spokenLen > t.length) _spokenLen = t.length; // interim shrank; align
@@ -278,7 +282,7 @@ class _AmbientScreenState extends State<AmbientScreen> {
     _spokenLen = 0;
     _lastInterim = '';
     if (mounted) setState(() => _partial = '');
-    if (_speaking) return; // don't commit our own read-out echo
+    if (_speaking && !_earbudsOut) return; // don't commit our speaker read-out echo
     debugPrint('[ambient] FINAL-commit "${newPart.length > 40 ? '${newPart.substring(0, 40)}…' : newPart}"');
     if (newPart.isNotEmpty && _running) unawaited(_handle(newPart));
   }
@@ -369,13 +373,20 @@ class _AmbientScreenState extends State<AmbientScreen> {
   Future<void> _drainSpeak() async {
     if (_speaking) return;
     _speaking = true;
+    // Read-out goes to earbuds (inaudible to the phone mic) when earbuds are
+    // connected and we're on the phone mic. Then we DON'T need to mute capture or
+    // discard anything — the source keeps feeding the bubbles through the read-out.
+    _earbudsOut = !_earbudMic && await _streamMic.hasBluetoothMic();
     while (_speakQueue.isNotEmpty && _running) {
       await _speak(_speakQueue.removeAt(0));
     }
-    // Discard whatever the mic transcribed WHILE we were reading aloud (our own
-    // echo) so it isn't committed as a junk bubble once we stop speaking.
-    _spokenLen = _lastInterim.length;
+    if (!_earbudsOut) {
+      // Speaker output: discard what the mic heard during the read-out (our own
+      // echo) so it isn't transcribed. (Earbud output loses nothing.)
+      _spokenLen = _lastInterim.length;
+    }
     _speaking = false;
+    _earbudsOut = false;
   }
 
   Future<void> _speak(String text) async {
