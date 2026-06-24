@@ -66,14 +66,6 @@ class _AmbientScreenState extends State<AmbientScreen> {
   late bool _earbudMic = widget.prefs.listenEarbudMic;
   StreamSubscription<SttPhrase>? _streamSub;
   bool get _useCloud => widget.prefs.googleApiKey.isNotEmpty;
-  // Incremental read-out from streaming interims: Google holds the running
-  // transcript as "interim" and only finalizes lazily, so we commit the unspoken
-  // tail ourselves when the speaker pauses (~0.9s stable) or every ~3.5s on a
-  // run-on. Keeps streaming accuracy + responsive output.
-  int _spokenLen = 0; // chars of the current utterance already committed (monotonic)
-  String _lastInterim = ''; // newest interim hypothesis
-  DateTime _interimAt = DateTime.fromMillisecondsSinceEpoch(0);
-  Timer? _ticker;
   late final Translator _translator = HybridTranslator(
     GoogleCloudTranslator(() => widget.prefs.googleApiKey),
     OfflineTranslator(),
@@ -128,7 +120,6 @@ class _AmbientScreenState extends State<AmbientScreen> {
     _recognizer.cancel();
     _streamSub?.cancel();
     _streamMic.dispose();
-    _ticker?.cancel();
     _synth.stop();
     _scroll.dispose();
     super.dispose();
@@ -141,7 +132,6 @@ class _AmbientScreenState extends State<AmbientScreen> {
       _recognizer.cancel();
       _streamSub?.cancel();
       _streamMic.stop();
-      _ticker?.cancel();
       _synth.stop();
       _speakQueue.clear();
       _speaking = false;
@@ -171,139 +161,25 @@ class _AmbientScreenState extends State<AmbientScreen> {
   }
 
   /// Cloud path: phone built-in mic → Google streaming STT → translate + speak.
-  /// Interim hypotheses show live; we commit the unspoken tail on a pause / run-on
-  /// timer (see [_tick]) plus Google's own finals. Continuous and separate from
-  /// the earbud output, so it hears the source while talking to you.
+  /// The live line shows Google's in-progress interim; we commit ONE bubble per
+  /// Google FINAL — each final is a complete, stable utterance. We deliberately do
+  /// NOT chunk the interim ourselves: Google revises it constantly (it's not
+  /// append-only), so any offset-based chunking duplicated or dropped text. Finals
+  /// never overlap, so this captures the whole dialogue, in order, no loss/repeats.
   void _startStream() {
-    _spokenLen = 0;
-    _lastInterim = '';
-    _interimAt = DateTime.now();
-    _ticker?.cancel();
-    _ticker = Timer.periodic(const Duration(milliseconds: 400), (_) => _tick());
     _streamSub = _streamMic.start(_source).listen(
       (SttPhrase p) {
         if (!_running) return;
         if (p.isFinal) {
-          _commitFinal(p.text);
-        } else {
+          if (mounted) setState(() => _partial = '');
           final String t = p.text.trim();
-          if (t != _lastInterim) {
-            // New utterance? If our committed position is past where the new
-            // interim diverges from the previous one, the recognizer reset to a
-            // fresh utterance — start over so we capture it from the BEGINNING
-            // instead of skipping it (which dropped whole lines).
-            if (_spokenLen > _commonPrefixLen(t, _lastInterim)) _spokenLen = 0;
-            _lastInterim = t;
-            _interimAt = DateTime.now();
-          }
-          // Show only what's NOT yet in a bubble, so committed words visibly move
-          // into bubbles and the live tail never looks like it "disappeared".
-          if (mounted) {
-            setState(() =>
-                _partial = t.length > _spokenLen ? t.substring(_spokenLen) : '');
-          }
+          if (t.isNotEmpty) unawaited(_handle(t));
+        } else if (mounted) {
+          setState(() => _partial = p.text);
         }
       },
       onError: (Object e) => debugPrint('[ambient] stream error: $e'),
     );
-  }
-
-  // Run-on flush: once the uncommitted tail passes this many chars while the
-  // speaker is STILL going, commit a settled chunk instead of waiting for a pause
-  // — so a long monologue is captured in flowing pieces and nothing is lost.
-  static const int _runOnChars = 160;
-  // Leave the newest chars uncommitted on a run-on flush — they may still be
-  // revised by the recognizer.
-  static const int _tailGuard = 15;
-
-  /// Last natural cut in t(from..limit]: just after a sentence end, else after a
-  /// space; -1 if none (space-less scripts → caller raw-cuts).
-  int _lastBoundary(String t, int from, int limit) {
-    const String enders = '.!?。！？…';
-    for (int i = limit - 1; i > from; i--) {
-      if (enders.contains(t[i])) return i + 1;
-    }
-    final int sp = t.lastIndexOf(' ', limit - 1);
-    return sp > from ? sp + 1 : -1;
-  }
-
-  /// Leading characters two strings share — tells a continued utterance (long
-  /// shared prefix) from a fresh one (short/zero) when the interim changes.
-  int _commonPrefixLen(String a, String b) {
-    final int n = a.length < b.length ? a.length : b.length;
-    int i = 0;
-    while (i < n && a.codeUnitAt(i) == b.codeUnitAt(i)) {
-      i++;
-    }
-    return i;
-  }
-
-  bool _isThaiCombining(int cu) =>
-      cu == 0x0E31 ||
-      (cu >= 0x0E34 && cu <= 0x0E3A) ||
-      (cu >= 0x0E47 && cu <= 0x0E4E);
-
-  /// Commit logic. On a PAUSE (~0.9s stable) → commit the rest of the utterance as
-  /// one clean bubble. During a long RUN-ON (still talking, lots of new text) →
-  /// flush a settled chunk at a natural boundary so it keeps up and loses nothing.
-  /// [_spokenLen] only grows, marking exactly where we left off.
-  void _tick() {
-    if (!_running) return;
-    final String t = _lastInterim;
-    if (t.isEmpty) return;
-    if (_spokenLen > t.length) _spokenLen = t.length; // interim shrank; align
-    if (t.length <= _spokenLen) return;
-    final int stableMs = DateTime.now().difference(_interimAt).inMilliseconds;
-    final int pending = t.length - _spokenLen;
-
-    int end;
-    if (stableMs >= 900) {
-      end = t.length; // paused → end of an utterance, commit the rest
-    } else if (pending >= _runOnChars) {
-      // Still talking, but a lot has piled up — flush a settled chunk now.
-      final int limit = t.length - _tailGuard;
-      if (limit <= _spokenLen) return;
-      int cut = _lastBoundary(t, _spokenLen, limit);
-      if (cut <= _spokenLen) {
-        // No boundary in a long settled stretch (e.g. Thai/Chinese, no spaces) —
-        // cut anyway so the monologue keeps flowing.
-        cut = limit;
-      }
-      while (cut > _spokenLen &&
-          cut < t.length &&
-          _isThaiCombining(t.codeUnitAt(cut))) {
-        cut--;
-      }
-      if (cut <= _spokenLen) return;
-      end = cut;
-    } else {
-      return; // short and still talking → wait for the pause (one clean bubble)
-    }
-    final String newPart = t.substring(_spokenLen, end).trim();
-    _spokenLen = end;
-    // Live line now shows only the still-uncommitted tail (the part just sent
-    // moved into a bubble) — so nothing on screen is "lost".
-    if (mounted) {
-      setState(() =>
-          _partial = t.length > _spokenLen ? t.substring(_spokenLen) : '');
-    }
-    if (newPart.isEmpty) return;
-    debugPrint('[ambient] commit ${stableMs >= 900 ? 'pause' : 'runon'} '
-        '"${newPart.length > 40 ? '${newPart.substring(0, 40)}…' : newPart}"');
-    unawaited(_handle(newPart));
-  }
-
-  /// Google finalized an utterance: commit any not-yet-committed tail as ONE
-  /// bubble, then reset for the next utterance.
-  void _commitFinal(String fullText) {
-    final String t = fullText.trim();
-    final String newPart =
-        _spokenLen < t.length ? t.substring(_spokenLen).trim() : '';
-    _spokenLen = 0;
-    _lastInterim = '';
-    if (mounted) setState(() => _partial = '');
-    debugPrint('[ambient] FINAL-commit "${newPart.length > 40 ? '${newPart.substring(0, 40)}…' : newPart}"');
-    if (newPart.isNotEmpty && _running) unawaited(_handle(newPart));
   }
 
   /// Continuous: keep listening utterance after utterance; translate + speak
