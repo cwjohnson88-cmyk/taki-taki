@@ -140,8 +140,9 @@ class GoogleCloudTts implements Synthesizer {
   }
 
   /// Choose a voice for [code] matching [gender], preferring the right region
-  /// and cheaper voice tiers, only falling back to premium (Chirp3) when that's
-  /// the only gendered option (e.g. Thai male).
+  /// and the CLEAREST voice tier — Chirp3-HD (Google's newest, highest-fidelity,
+  /// best tonal detail for Thai/Chinese) first, down to Standard last. Audio
+  /// clarity is a core learning feature; cloud TTS is a paid-tier cost anyway.
   Future<_Voice> _pickVoice(
       LangCode code, String? gender, String key) async {
     final String mt = languageFor(code).mtCode;
@@ -158,13 +159,16 @@ class GoogleCloudTts implements Synthesizer {
         voices.where((v) => want == null || v.gender == want).toList();
     if (cands.isEmpty) cands = voices;
 
+    // Lower = clearer/newer. Chirp3-HD first (crispest, best tone reproduction),
+    // then Studio, Neural2, WaveNet, and Standard (oldest/least clear) last.
     int tierRank(String name) {
       final String n = name.toLowerCase();
-      if (n.contains('neural2')) return 0;
-      if (n.contains('wavenet')) return 1;
-      if (n.contains('standard')) return 2;
-      if (n.contains('chirp3')) return 3;
-      return 4; // studio / other premium
+      if (n.contains('chirp3')) return 0;
+      if (n.contains('studio')) return 1;
+      if (n.contains('neural2')) return 2;
+      if (n.contains('wavenet')) return 3;
+      if (n.contains('standard')) return 4;
+      return 5;
     }
 
     cands.sort((a, b) {
