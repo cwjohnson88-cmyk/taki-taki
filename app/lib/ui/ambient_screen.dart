@@ -90,6 +90,7 @@ class _AmbientScreenState extends State<AmbientScreen> {
   final ScrollController _scroll = ScrollController();
 
   late String _source = widget.sourceLang;
+  late String _target = widget.targetLang; // language to translate INTO
   bool _running = false;
   bool _readAloud = true;
   String _partial = '';
@@ -290,7 +291,7 @@ class _AmbientScreenState extends State<AmbientScreen> {
     String translation = '';
     try {
       await for (final MtEvent e
-          in _translator.translate(text, _source, widget.targetLang)) {
+          in _translator.translate(text, _source, _target)) {
         if (e is MtFinal) {
           translation = e.text;
           if (mounted) setState(() => line.translation = e.text);
@@ -332,7 +333,7 @@ class _AmbientScreenState extends State<AmbientScreen> {
     final Stopwatch sw = Stopwatch()..start();
     final Completer<void> done = Completer<void>();
     final StreamSubscription<SynthEvent> s =
-        _synth.speak(text, widget.targetLang).listen(
+        _synth.speak(text, _target).listen(
       (SynthEvent e) {
         if (e is SynthStarted) debugPrint('[ambient] TTS first-audio ${sw.elapsedMilliseconds}ms');
         if (e is SynthCompleted && !done.isCompleted) done.complete();
@@ -370,7 +371,10 @@ class _AmbientScreenState extends State<AmbientScreen> {
         await _streamMic.stop();
         await _recognizer.cancel();
       }
-      setState(() => _source = picked);
+      setState(() {
+        _source = picked;
+        if (_target == picked) _target = widget.targetLang; // keep distinct
+      });
       if (wasRunning) {
         setState(() => _running = true);
         if (_useCloud) {
@@ -380,6 +384,18 @@ class _AmbientScreenState extends State<AmbientScreen> {
         }
       }
     }
+  }
+
+  /// Pick the language to translate INTO (the displayed/spoken side). No capture
+  /// restart needed — only the translator/voice target changes.
+  Future<void> _pickTarget() async {
+    final String? picked = await kLanguageSheet(context,
+        current: _target, title: 'Translate into');
+    if (picked == null || picked == _target) return;
+    setState(() {
+      _target = picked;
+      if (_source == picked) _source = widget.sourceLang; // keep distinct
+    });
   }
 
   @override
@@ -400,31 +416,60 @@ class _AmbientScreenState extends State<AmbientScreen> {
         children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(14, 14, 14, 6),
-            child: InkWell(
-              onTap: _pickSource,
-              borderRadius: BorderRadius.circular(K.rPill),
-              child: Container(
-                padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 14),
-                decoration: BoxDecoration(
-                  color: K.cream,
-                  borderRadius: BorderRadius.circular(K.rPill),
-                  border: Border.all(color: K.gold, width: K.pillBorder),
-                ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    const Icon(Icons.hearing, color: K.blue, size: 20),
-                    const SizedBox(width: 8),
-                    Flexible(
-                      child: Text(
-                          'Hearing ${languageName(_source)}  →  ${languageName(widget.targetLang)}',
-                          style: const TextStyle(
-                              color: K.navy,
-                              fontSize: 16,
-                              fontWeight: FontWeight.w600)),
+            child: Container(
+              decoration: BoxDecoration(
+                color: K.cream,
+                borderRadius: BorderRadius.circular(K.rPill),
+                border: Border.all(color: K.gold, width: K.pillBorder),
+              ),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: InkWell(
+                      onTap: _pickSource,
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 10),
+                        child: Column(
+                          children: [
+                            const Text('Hearing',
+                                style: TextStyle(
+                                    color: K.creamMuted, fontSize: 12)),
+                            const SizedBox(height: 2),
+                            Text(languageName(_source),
+                                textAlign: TextAlign.center,
+                                style: const TextStyle(
+                                    color: K.navy,
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w600)),
+                          ],
+                        ),
+                      ),
                     ),
-                  ],
-                ),
+                  ),
+                  const Icon(Icons.arrow_forward, color: K.gold, size: 20),
+                  Expanded(
+                    child: InkWell(
+                      onTap: _pickTarget,
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 10),
+                        child: Column(
+                          children: [
+                            const Text('Into',
+                                style: TextStyle(
+                                    color: K.creamMuted, fontSize: 12)),
+                            const SizedBox(height: 2),
+                            Text(languageName(_target),
+                                textAlign: TextAlign.center,
+                                style: const TextStyle(
+                                    color: K.navy,
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w600)),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
           ),
