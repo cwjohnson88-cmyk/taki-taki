@@ -135,7 +135,7 @@ class _GuestGender extends StatelessWidget {
               border: Border.all(color: K.gold, width: 2),
             ),
             child: Icon(female ? Icons.female : Icons.male,
-                size: 24, color: K.blue),
+                size: 34, color: K.blue),
           ),
         ),
       ],

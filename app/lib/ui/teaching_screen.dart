@@ -307,9 +307,9 @@ class _TeachingScreenState extends State<TeachingScreen> {
       onBack: () => Navigator.of(context).pop(),
       trailing: InkWell(
         onTap: _result == null ? null : _bookmark,
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: BorderRadius.circular(24),
         child: Icon(_bookmarked ? Icons.bookmark : Icons.bookmark_border,
-            color: _result == null ? K.navyMuted : K.gold, size: 26),
+            color: _result == null ? K.navyMuted : K.gold, size: 44),
       ),
       body: Padding(
         padding: const EdgeInsets.all(14),

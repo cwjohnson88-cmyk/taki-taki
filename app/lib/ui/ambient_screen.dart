@@ -438,9 +438,9 @@ class _AmbientScreenState extends State<AmbientScreen> {
           setState(() => _readAloud = !_readAloud);
           if (!_readAloud) _synth.stop();
         },
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(24),
         child: Icon(_readAloud ? Icons.headset_mic : Icons.subtitles,
-            color: K.gold, size: 25),
+            color: K.gold, size: 44),
       ),
       body: Column(
         children: [
@@ -482,11 +482,11 @@ class _AmbientScreenState extends State<AmbientScreen> {
                 child: TextButton.icon(
                   onPressed: _saveTranscript,
                   icon: const Icon(Icons.bookmark_add_outlined,
-                      color: K.gold, size: 20),
+                      color: K.gold, size: 26),
                   label: const Text('Save transcript',
                       style: TextStyle(
                           color: K.gold,
-                          fontSize: 14,
+                          fontSize: 17,
                           fontWeight: FontWeight.w600)),
                 ),
               ),

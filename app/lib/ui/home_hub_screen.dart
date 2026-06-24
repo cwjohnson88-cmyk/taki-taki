@@ -112,8 +112,8 @@ class HomeHubScreen extends StatelessWidget {
           trailing: InkWell(
             onTap: () =>
                 _push(context, SettingsScreen(prefs: prefs, machine: machine)),
-            borderRadius: BorderRadius.circular(22),
-            child: const Icon(Icons.settings, color: K.gold, size: 26),
+            borderRadius: BorderRadius.circular(24),
+            child: const Icon(Icons.settings, color: K.gold, size: 44),
           ),
           body: Column(
             children: [

@@ -166,8 +166,8 @@ class _OcrScreenState extends State<OcrScreen> {
       onBack: () => Navigator.of(context).pop(),
       trailing: InkWell(
         onTap: _busy ? null : () => _capture(ImageSource.gallery),
-        borderRadius: BorderRadius.circular(20),
-        child: const Icon(Icons.photo_library, color: K.gold, size: 24),
+        borderRadius: BorderRadius.circular(24),
+        child: const Icon(Icons.photo_library, color: K.gold, size: 44),
       ),
       body: Padding(
         padding: const EdgeInsets.all(14),

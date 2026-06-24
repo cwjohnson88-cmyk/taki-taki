@@ -167,15 +167,15 @@ class KFrame extends StatelessWidget {
       child: Row(
         children: [
           SizedBox(
-            width: 50,
+            width: 56,
             child: onBack == null
                 ? const SizedBox.shrink()
                 : InkWell(
                     onTap: onBack,
-                    borderRadius: BorderRadius.circular(24),
+                    borderRadius: BorderRadius.circular(26),
                     child: const Padding(
-                      padding: EdgeInsets.symmetric(vertical: 4),
-                      child: Icon(Icons.chevron_left, color: K.gold, size: 34),
+                      padding: EdgeInsets.symmetric(vertical: 2),
+                      child: Icon(Icons.chevron_left, color: K.gold, size: 48),
                     ),
                   ),
           ),
@@ -191,7 +191,7 @@ class KFrame extends StatelessWidget {
             ),
           ),
           SizedBox(
-            width: 50,
+            width: 56,
             child: Align(
                 alignment: Alignment.centerRight,
                 child: trailing ?? const SizedBox.shrink()),

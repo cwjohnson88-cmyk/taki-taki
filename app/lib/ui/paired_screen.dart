@@ -769,11 +769,11 @@ class _PairedScreenState extends State<PairedScreen> {
               child: TextButton.icon(
                 onPressed: _saveTranscript,
                 icon: const Icon(Icons.bookmark_add_outlined,
-                    color: K.gold, size: 20),
+                    color: K.gold, size: 26),
                 label: const Text('Save transcript',
                     style: TextStyle(
                         color: K.gold,
-                        fontSize: 14,
+                        fontSize: 17,
                         fontWeight: FontWeight.w600)),
               ),
             ),
