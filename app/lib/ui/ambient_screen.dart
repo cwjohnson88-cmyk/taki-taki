@@ -168,12 +168,38 @@ class _AmbientScreenState extends State<AmbientScreen> {
   /// NOT chunk the interim ourselves: Google revises it constantly (it's not
   /// append-only), so any offset-based chunking duplicated or dropped text. Finals
   /// never overlap, so this captures the whole dialogue, in order, no loss/repeats.
+  /// Up to 3 alternative languages (Google's auto-detect limit) the speech might
+  /// be in — the listener's own language + the most common, minus the current one.
+  List<String> _autoCandidates() {
+    const List<String> order = <String>[
+      'en', 'es', 'ru', 'th', 'zh', 'ja', 'ar', 'hi', 'fr', 'pt', 'de', 'ko'
+    ];
+    final Set<String> seen = <String>{languageFor(_source).mtCode};
+    final List<String> out = <String>[];
+    for (final String code in <String>[_target, ...order]) {
+      final String mt = languageFor(code).mtCode;
+      if (seen.contains(mt)) continue;
+      seen.add(mt);
+      out.add(languageFor(code).sttLocale.replaceAll('_', '-'));
+      if (out.length >= 3) break;
+    }
+    return out;
+  }
+
   void _startStream() {
+    // Auto-detect the spoken language: if Google hears a different one, the
+    // "Hearing" label switches to it automatically.
+    _streamMic.autoLanguages = _autoCandidates();
     _streamSub = _streamMic.start(_source).listen(
       (SttPhrase p) {
         if (!_running) return;
         if (p.isFinal) {
           if (mounted) setState(() => _partial = '');
+          final String? detected =
+              p.languageCode.isEmpty ? null : appCodeForStt(p.languageCode);
+          if (detected != null && detected != _source && mounted) {
+            setState(() => _source = detected); // _handle uses _source below
+          }
           final String t = p.text.trim();
           if (t.isNotEmpty) unawaited(_handle(t));
         } else if (mounted) {
@@ -403,9 +429,17 @@ class _AmbientScreenState extends State<AmbientScreen> {
                         padding: const EdgeInsets.symmetric(vertical: 10),
                         child: Column(
                           children: [
-                            const Text('Hearing',
-                                style: TextStyle(
-                                    color: K.creamMuted, fontSize: 12)),
+                            const Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Icon(Icons.auto_awesome,
+                                    color: K.gold, size: 11),
+                                SizedBox(width: 3),
+                                Text('Hearing (auto)',
+                                    style: TextStyle(
+                                        color: K.creamMuted, fontSize: 12)),
+                              ],
+                            ),
                             const SizedBox(height: 2),
                             Text(languageName(_source),
                                 textAlign: TextAlign.center,
