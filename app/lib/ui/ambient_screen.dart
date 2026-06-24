@@ -198,10 +198,34 @@ class _AmbientScreenState extends State<AmbientScreen> {
     );
   }
 
-  /// ONE bubble per utterance: only commit when the speaker has PAUSED (~0.9s of
-  /// no change in the interim). No mid-sentence chunking — that split a single
-  /// phrase into many bubbles. [_spokenLen] only grows, so a revised interim
-  /// never double-commits.
+  // Run-on flush: once the uncommitted tail passes this many chars while the
+  // speaker is STILL going, commit a settled chunk instead of waiting for a pause
+  // — so a long monologue is captured in flowing pieces and nothing is lost.
+  static const int _runOnChars = 160;
+  // Leave the newest chars uncommitted on a run-on flush — they may still be
+  // revised by the recognizer.
+  static const int _tailGuard = 15;
+
+  /// Last natural cut in t(from..limit]: just after a sentence end, else after a
+  /// space; -1 if none (space-less scripts → caller raw-cuts).
+  int _lastBoundary(String t, int from, int limit) {
+    const String enders = '.!?。！？…';
+    for (int i = limit - 1; i > from; i--) {
+      if (enders.contains(t[i])) return i + 1;
+    }
+    final int sp = t.lastIndexOf(' ', limit - 1);
+    return sp > from ? sp + 1 : -1;
+  }
+
+  bool _isThaiCombining(int cu) =>
+      cu == 0x0E31 ||
+      (cu >= 0x0E34 && cu <= 0x0E3A) ||
+      (cu >= 0x0E47 && cu <= 0x0E4E);
+
+  /// Commit logic. On a PAUSE (~0.9s stable) → commit the rest of the utterance as
+  /// one clean bubble. During a long RUN-ON (still talking, lots of new text) →
+  /// flush a settled chunk at a natural boundary so it keeps up and loses nothing.
+  /// [_spokenLen] only grows, marking exactly where we left off.
   void _tick() {
     if (!_running) return;
     // Don't commit while WE are reading a translation aloud — otherwise our own
@@ -210,13 +234,38 @@ class _AmbientScreenState extends State<AmbientScreen> {
     final String t = _lastInterim;
     if (t.isEmpty) return;
     if (_spokenLen > t.length) _spokenLen = t.length; // interim shrank; align
-    final int stableMs = DateTime.now().difference(_interimAt).inMilliseconds;
-    if (stableMs < 900) return; // wait for a real pause = end of one utterance
     if (t.length <= _spokenLen) return;
-    final String newPart = t.substring(_spokenLen).trim();
-    _spokenLen = t.length;
+    final int stableMs = DateTime.now().difference(_interimAt).inMilliseconds;
+    final int pending = t.length - _spokenLen;
+
+    int end;
+    if (stableMs >= 900) {
+      end = t.length; // paused → end of an utterance, commit the rest
+    } else if (pending >= _runOnChars) {
+      // Still talking, but a lot has piled up — flush a settled chunk now.
+      final int limit = t.length - _tailGuard;
+      if (limit <= _spokenLen) return;
+      int cut = _lastBoundary(t, _spokenLen, limit);
+      if (cut <= _spokenLen) {
+        // No boundary in a long settled stretch (e.g. Thai/Chinese, no spaces) —
+        // cut anyway so the monologue keeps flowing.
+        cut = limit;
+      }
+      while (cut > _spokenLen &&
+          cut < t.length &&
+          _isThaiCombining(t.codeUnitAt(cut))) {
+        cut--;
+      }
+      if (cut <= _spokenLen) return;
+      end = cut;
+    } else {
+      return; // short and still talking → wait for the pause (one clean bubble)
+    }
+    final String newPart = t.substring(_spokenLen, end).trim();
+    _spokenLen = end;
     if (newPart.isEmpty) return;
-    debugPrint('[ambient] commit "${newPart.length > 40 ? '${newPart.substring(0, 40)}…' : newPart}"');
+    debugPrint('[ambient] commit ${stableMs >= 900 ? 'pause' : 'runon'} '
+        '"${newPart.length > 40 ? '${newPart.substring(0, 40)}…' : newPart}"');
     unawaited(_handle(newPart));
   }
 
