@@ -100,11 +100,6 @@ class _PracticeScreenState extends State<PracticeScreen> {
 
   String _gender() => widget.prefs.ownerGender;
 
-  bool _perCharLang(String lang) {
-    final String mt = languageFor(lang).mtCode;
-    return mt == 'zh' || mt == 'ja' || mt == 'th' || mt == 'ko';
-  }
-
   void _play({double? rate}) {
     final Map<String, dynamic>? c = _current;
     if (c == null) return;
@@ -114,7 +109,7 @@ class _PracticeScreenState extends State<PracticeScreen> {
     final double rt = rate ?? _speeds[_speedIdx].$1;
     _tts.stop();
     final List<String> units = syllabify(text, tgt);
-    _hi.start(units.length, rate: rt, perChar: _perCharLang(tgt));
+    _hi.startProgress(units, rate: rt);
     _tts
         .speak(text, tgt, voiceGender: _gender(), rate: rt)
         .listen(_hi.onEvent, onError: (_) => _hi.stop(), onDone: _hi.stop);

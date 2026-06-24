@@ -204,17 +204,11 @@ class _TeachingScreenState extends State<TeachingScreen> {
     _tts.stop();
     // Light up each syllable as it's spoken.
     final List<String> units = syllabify(r.translation, _theirLang);
-    _hi.start(units.length,
-        rate: rt, perChar: _perCharLang(_theirLang));
+    _hi.startProgress(units, rate: rt);
     _tts
         .speak(r.translation, _theirLang,
             voiceGender: genderToString(_gender), rate: rt)
         .listen(_hi.onEvent, onError: (_) => _hi.stop(), onDone: _hi.stop);
-  }
-
-  bool _perCharLang(String lang) {
-    final String mt = languageFor(lang).mtCode;
-    return mt == 'zh' || mt == 'ja' || mt == 'th' || mt == 'ko';
   }
 
   /// Tap-cycle the playback speed (1× → ¾× → ½× → ⅓×). Only SETS the speed — it
@@ -236,23 +230,22 @@ class _TeachingScreenState extends State<TeachingScreen> {
   Future<void> _breakDown() async {
     final TeachingResult? r = _result;
     if (r == null || r.translation.isEmpty) return;
-    final String t = r.translation.trim();
-    final List<String> chunks = t.contains(RegExp(r'\s'))
-        ? t.split(RegExp(r'\s+'))
-        : t.characters.toList();
+    // Same units the highlight uses, so each lights up as it's spoken.
+    final List<String> units = syllabify(r.translation.trim(), _theirLang);
     _tts.stop();
-    _hi.stop();
     setState(() => _breakingDown = true);
-    for (final String c in chunks) {
+    for (int i = 0; i < units.length; i++) {
       if (!mounted || !_breakingDown) break;
+      _hi.setActiveIndex(i);
       try {
         await _tts
-            .speak(c, _theirLang,
+            .speak(units[i], _theirLang,
                 voiceGender: genderToString(_gender), rate: 0.7)
             .drain<void>();
       } catch (_) {}
       await Future<void>.delayed(const Duration(milliseconds: 280));
     }
+    _hi.stop();
     if (mounted) setState(() => _breakingDown = false);
   }
 

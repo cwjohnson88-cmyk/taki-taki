@@ -17,7 +17,7 @@ const Color _kHi = Color(0xFFEAD9A0);
 
 /// Whether this language is written without spaces, so each grapheme is roughly
 /// one syllable (Chinese/Japanese/Thai/Korean). Otherwise we highlight per word.
-bool _perChar(String lang) {
+bool perCharLang(String lang) {
   final String mt = languageFor(lang).mtCode;
   return mt == 'zh' || mt == 'ja' || mt == 'th' || mt == 'ko';
 }
@@ -25,65 +25,111 @@ bool _perChar(String lang) {
 /// Split [text] into highlight units: per grapheme for space-less scripts,
 /// per word otherwise.
 List<String> syllabify(String text, String lang) {
-  if (_perChar(lang)) {
+  if (perCharLang(lang)) {
     return text.characters.where((String c) => c.trim().isNotEmpty).toList();
   }
   return text.split(RegExp(r'\s+')).where((String w) => w.isNotEmpty).toList();
 }
 
-/// Drives the highlight as TTS plays. Estimates timing (so it animates even
-/// offline / before real progress arrives) and re-syncs to the true audio
-/// position whenever the cloud TTS reports it via [SynthProgress].
+/// Drives which syllable is highlighted as the TTS plays.
+///
+/// Smoothness: a real-time [Stopwatch] interpolates the playback position
+/// between the (coarse, ~200ms) audio-position reports, and the highlight only
+/// ever moves FORWARD — so it never jitters backward when a correction lands.
+/// The cloud TTS's [SynthProgress] gives the true position/duration; a slow
+/// estimate covers the first ~200ms (and offline) without racing ahead.
 class SpeechHighlightController extends ChangeNotifier {
-  Timer? _timer;
-  double _estTotalMs = 0;
-  double _elapsedMs = 0;
-  double _progress = -1; // -1 = idle (no highlight)
+  final Stopwatch _clock = Stopwatch();
+  Timer? _ticker;
+  List<int> _weights = const <int>[]; // grapheme count per unit
+  int _totalChars = 1;
+  double _anchorMs = 0; // audio position at the last sync
+  double _anchorClock = 0; // _clock ms at the last sync
+  double _totalMs = 1; // audio duration (estimate, then real)
+  int _active = -1; // -1 = idle
 
-  /// 0..1 through the phrase, or -1 when idle.
-  double get progress => _progress;
+  int get activeIndex => _active;
 
-  /// Begin highlighting a phrase of [units] syllables at [rate] (1.0 = normal).
-  void start(int units, {double rate = 1.0, bool perChar = false}) {
+  /// Begin following the audio for a phrase split into [units].
+  void startProgress(List<String> units, {double rate = 1.0}) {
     stop();
+    _weights = units.map((String u) => u.characters.length).toList();
+    _totalChars = _weights.fold<int>(0, (int a, int b) => a + b);
+    if (_totalChars <= 0) _totalChars = 1;
     final double r = rate <= 0 ? 1.0 : rate;
-    final double per = perChar ? 380 : 300; // rough ms per unit at 1×
-    _estTotalMs = (units * per) / r;
-    if (_estTotalMs < 400) _estTotalMs = 400;
-    _elapsedMs = 0;
-    _progress = 0;
+    // Slow bias: this only fills the gap until the real audio position arrives,
+    // so erring slow keeps the highlight from racing ahead and snapping back.
+    _totalMs = (units.length * 460) / r;
+    if (_totalMs < 400) _totalMs = 400;
+    _anchorMs = 0;
+    _anchorClock = 0;
+    _clock
+      ..reset()
+      ..start();
+    _active = 0;
     notifyListeners();
-    _timer = Timer.periodic(const Duration(milliseconds: 60), (_) {
-      _elapsedMs += 60;
-      _progress = (_elapsedMs / _estTotalMs).clamp(0.0, 1.0);
-      notifyListeners();
-    });
+    _ticker = Timer.periodic(const Duration(milliseconds: 40), (_) => _tick());
   }
 
-  /// Feed TTS lifecycle events in to keep the highlight honest.
+  void _tick() {
+    final double predicted =
+        _anchorMs + (_clock.elapsedMilliseconds - _anchorClock);
+    final double progress = (predicted / _totalMs).clamp(0.0, 1.0);
+    final int idx = _indexFor(progress);
+    if (idx > _active) {
+      _active = idx; // forward-only — no backward jitter
+      notifyListeners();
+    }
+  }
+
+  int _indexFor(double progress) {
+    if (_weights.isEmpty) return -1;
+    final double target = progress * _totalChars;
+    double acc = 0;
+    for (int i = 0; i < _weights.length; i++) {
+      acc += _weights[i];
+      if (target < acc) return i;
+    }
+    return _weights.length - 1;
+  }
+
+  /// Feed TTS lifecycle events to re-anchor to the true audio position.
   void onEvent(SynthEvent e) {
     if (e is SynthProgress && e.duration.inMilliseconds > 0) {
-      _estTotalMs = e.duration.inMilliseconds.toDouble();
-      _elapsedMs = e.position.inMilliseconds.toDouble(); // re-sync to real audio
-      _progress = (_elapsedMs / _estTotalMs).clamp(0.0, 1.0);
-      notifyListeners();
+      _totalMs = e.duration.inMilliseconds.toDouble();
+      _anchorMs = e.position.inMilliseconds.toDouble();
+      _anchorClock = _clock.elapsedMilliseconds.toDouble();
     } else if (e is SynthCompleted) {
       stop();
     }
   }
 
+  /// Directly highlight one unit — for Break-it-up, which speaks one at a time.
+  void setActiveIndex(int i) {
+    _ticker?.cancel();
+    _ticker = null;
+    _clock.stop();
+    if (_active != i) {
+      _active = i;
+      notifyListeners();
+    }
+  }
+
   void stop() {
-    _timer?.cancel();
-    _timer = null;
-    if (_progress != -1) {
-      _progress = -1;
+    _ticker?.cancel();
+    _ticker = null;
+    _clock
+      ..stop()
+      ..reset();
+    if (_active != -1) {
+      _active = -1;
       notifyListeners();
     }
   }
 
   @override
   void dispose() {
-    _timer?.cancel();
+    _ticker?.cancel();
     super.dispose();
   }
 }
@@ -108,28 +154,14 @@ class SpokenText extends StatelessWidget {
   final Color color;
   final WrapAlignment align;
 
-  int _activeIndex(List<String> units, double progress) {
-    if (progress < 0) return -1;
-    final int total =
-        units.fold<int>(0, (int a, String s) => a + s.characters.length);
-    if (total == 0) return -1;
-    final double target = progress * total;
-    double acc = 0;
-    for (int i = 0; i < units.length; i++) {
-      acc += units[i].characters.length;
-      if (target < acc) return i;
-    }
-    return units.length - 1;
-  }
-
   @override
   Widget build(BuildContext context) {
     final List<String> units = syllabify(text, lang);
-    final bool perChar = _perChar(lang);
+    final bool perChar = perCharLang(lang);
     return AnimatedBuilder(
       animation: controller,
       builder: (BuildContext context, _) {
-        final int active = _activeIndex(units, controller.progress);
+        final int active = controller.activeIndex;
         return Wrap(
           alignment: align,
           spacing: perChar ? 1 : 7,
@@ -137,7 +169,7 @@ class SpokenText extends StatelessWidget {
           children: <Widget>[
             for (int i = 0; i < units.length; i++)
               AnimatedContainer(
-                duration: const Duration(milliseconds: 110),
+                duration: const Duration(milliseconds: 90),
                 padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 1),
                 decoration: BoxDecoration(
                   color: i == active ? _kHi : Colors.transparent,

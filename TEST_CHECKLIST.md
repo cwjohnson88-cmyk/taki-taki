@@ -46,6 +46,24 @@ One host speaks; listeners hear/read it in their own language + can save notes.
 
 ---
 
+---
+
+## Round 2 (UI batch — built 2026-06-24)
+✅ verified by me on device · ⬜ needs your eyes (couldn't automate)
+
+- 9.  ✅ Home tiles shrunk so all 8 fit with NO scrolling; black background outside the gold frame.
+- 10. ✅ Message page redesigned — two big boxes (message in / translation below),
+       AUTO-translates (no Translate button), tiny Paste/Voice/Clear icons in the box corner.
+- 11. ⬜ **Learn — syllable highlight (NEW):** say a phrase, then tap **Hear it**. As it speaks,
+       each syllable should light up gold with an underline that slides along (per-character for
+       Thai/Chinese, per-word for English/Russian/Spanish). *I couldn't test this without speaking
+       a phrase — please watch it.* Best seen with Thai or Chinese.
+- 12. ⬜ **Learn — speed control:** the **Speed** button now ONLY changes the speed (1×→¾×→½×→⅓×);
+       it should NOT play. Only **Hear it** plays, at the speed you set.
+- 13. ⬜ **Practice (Learn → "Practice saved phrases"):** save a phrase from Learn first (bookmark),
+       then Practice it → Reveal. The answer should look like the Learn card (clean buttons, not
+       the old stacked ones) and the syllables should highlight when it speaks, same as Learn.
+
 ### Notes
 - Voice transcription + cloud translation use the paid/cloud path (your cost rule).
   Paste/type can run free/offline.
