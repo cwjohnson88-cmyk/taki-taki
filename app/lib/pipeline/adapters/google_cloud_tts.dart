@@ -281,7 +281,9 @@ class GoogleCloudTts implements Synthesizer {
       final int ar = a.languageCode.toLowerCase() == ttsLocale ? 0 : 1;
       final int br = b.languageCode.toLowerCase() == ttsLocale ? 0 : 1;
       if (ar != br) return ar.compareTo(br);
-      return rank(a.name).compareTo(rank(b.name));
+      final int rr = rank(a.name).compareTo(rank(b.name));
+      if (rr != 0) return rr;
+      return a.name.compareTo(b.name); // lock to one voice (see _pickVoice)
     });
     return cands.first;
   }
@@ -392,7 +394,11 @@ class GoogleCloudTts implements Synthesizer {
       final int ar = a.languageCode.toLowerCase() == ttsLocale ? 0 : 1;
       final int br = b.languageCode.toLowerCase() == ttsLocale ? 0 : 1;
       if (ar != br) return ar.compareTo(br);
-      return tierRank(a.name).compareTo(tierRank(b.name));
+      final int tr = tierRank(a.name).compareTo(tierRank(b.name));
+      if (tr != 0) return tr;
+      // Lock to ONE voice per language+gender: stable by name, so it never
+      // flip-flops between voices of the same tier across taps / app runs.
+      return a.name.compareTo(b.name);
     });
     return cands.first;
   }

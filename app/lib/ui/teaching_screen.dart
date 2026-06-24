@@ -295,10 +295,20 @@ class _TeachingScreenState extends State<TeachingScreen> {
       if (!mounted || !_breakingDown) break;
       _hi.setActiveIndex(i);
       try {
-        await _tts
-            .speak(units[i], _theirLang,
-                voiceGender: genderToString(_gender), rate: 0.7)
-            .drain<void>();
+        // Use the SAME voice as "Hear it" (the marked path) so the speaker doesn't
+        // change between buttons.
+        final MarkedSpeech? m = await _cloudTts.prepareMarked(
+            <String>[units[i]], _theirLang,
+            voiceGender: genderToString(_gender), rate: 0.7);
+        if (!mounted || !_breakingDown) break;
+        if (m != null) {
+          await _cloudTts.playFile(m.path).drain<void>();
+        } else {
+          await _tts
+              .speak(units[i], _theirLang,
+                  voiceGender: genderToString(_gender), rate: 0.7)
+              .drain<void>();
+        }
       } catch (_) {}
       await Future<void>.delayed(const Duration(milliseconds: 280));
     }
