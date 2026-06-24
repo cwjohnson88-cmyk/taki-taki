@@ -318,15 +318,22 @@ class TurnMachine extends ChangeNotifier {
         .translate(translateText, turn.sourceLang, turn.targetLang)
         .listen(
       (MtEvent e) {
+        // Target-side filter: a benign source can translate to a swear in the
+        // other language (e.g. an insult that only exists there). Strip it from
+        // what THEY hear — only on your-side turns; their speech to you is intact.
+        String filter(String t) => turn.direction == TurnDirection.mineToTheirs
+            ? stripProfanity(t, turn.targetLang)
+            : t;
         switch (e) {
           case MtPartial(:final text):
-            targetText = text;
+            targetText = filter(text);
             notifyListeners();
           case MtFinal(:final text):
             debugPrint('[latency] MT done at ${_stageClock.elapsedMilliseconds}ms');
-            targetText = text;
+            final String out = filter(text);
+            targetText = out;
             notifyListeners();
-            _speak(text);
+            _speak(out);
         }
       },
       onError: (Object e) => _fail('Translation failed: $e'),

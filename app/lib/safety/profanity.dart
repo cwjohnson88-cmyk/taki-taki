@@ -24,10 +24,28 @@ const Map<String, Set<String>> _profanity = {
     'pendejo', 'verga', 'chinga', 'chingar', 'culero', 'gilipollas', 'maricón',
     'maricon', 'pinche', 'zorra', 'carajo',
   },
+  'ru': {
+    'блять', 'блядь', 'бля', 'хуй', 'хуя', 'хую', 'пизда', 'пизду', 'пизде',
+    'пиздец', 'ебать', 'ебал', 'еби', 'ёбаный', 'ебаный', 'гребаный',
+    'грёбаный', 'сука', 'суки', 'мудак', 'гондон', 'залупа', 'нахуй', 'похуй',
+    'дерьмо', 'говно', 'мразь', 'ублюдок', 'хер',
+  },
+  // Thai has no spaces, so these are matched as substrings — only distinctive,
+  // multi-character swears (short ones like หี would hit innocent words like
+  // หีบ "box"). Ambiguous สัตว์ ("animal") is intentionally NOT here.
+  'th': {
+    'เหี้ย', 'เชี่ย', 'ควย', 'เย็ด', 'ดอกทอง', 'กระหรี่', 'ชาติหมา', 'ระยำ',
+    'สัส', 'แตด',
+  },
 };
 
-/// Words made of letters (incl. accents/apostrophes) — used to test each token.
-final RegExp _word = RegExp(r"[A-Za-zÀ-ÿ']+");
+/// Languages written without spaces between words — matched by substring instead
+/// of by whole-word token (Thai/Chinese/Japanese).
+bool _substringLang(String mt) => mt == 'th' || mt == 'zh' || mt == 'ja';
+
+/// Words made of letters (Latin incl. accents, or Cyrillic) — to test each token
+/// in space-delimited languages.
+final RegExp _word = RegExp(r"[A-Za-zÀ-ÿА-Яа-яЁё']+");
 
 /// Any token that contains an asterisk (the device recognizer pre-masks profanity
 /// as "f***"/"s***"). Collapsed to an em-dash so Google Translate can't rebuild
@@ -39,8 +57,16 @@ final RegExp _starMasked = RegExp(r'\S*\*+\S*');
 /// like "f***", so they're left as-is. No-op for languages with no list.
 String maskProfanityDisplay(String text, String code) {
   if (text.isEmpty) return text;
-  final Set<String>? list = _profanity[languageFor(code).mtCode];
+  final String mt = languageFor(code).mtCode;
+  final Set<String>? list = _profanity[mt];
   if (list == null) return text;
+  if (_substringLang(mt)) {
+    String out = text;
+    for (final String w in list) {
+      if (w.isNotEmpty) out = out.replaceAll(w, w[0] + '*' * (w.length - 1));
+    }
+    return out;
+  }
   return text.replaceAllMapped(_word, (m) {
     final String w = m[0]!;
     if (!list.contains(w.toLowerCase())) return w;
@@ -55,10 +81,17 @@ String maskProfanityDisplay(String text, String code) {
 String stripProfanity(String text, String code) {
   if (text.isEmpty) return text;
   String out = text.replaceAll(_starMasked, ' ');
-  final Set<String>? list = _profanity[languageFor(code).mtCode];
+  final String mt = languageFor(code).mtCode;
+  final Set<String>? list = _profanity[mt];
   if (list != null) {
-    out = out.replaceAllMapped(
-        _word, (m) => list.contains(m[0]!.toLowerCase()) ? ' ' : m[0]!);
+    if (_substringLang(mt)) {
+      for (final String w in list) {
+        out = out.replaceAll(w, ' ');
+      }
+    } else {
+      out = out.replaceAllMapped(
+          _word, (m) => list.contains(m[0]!.toLowerCase()) ? ' ' : m[0]!);
+    }
   }
   return out
       .replaceAllMapped(RegExp(r'\s+([,.!?;:])'), (m) => m[1]!)

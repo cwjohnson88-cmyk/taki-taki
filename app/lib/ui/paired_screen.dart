@@ -542,6 +542,9 @@ class _PairedScreenState extends State<PairedScreen> {
         if (e is MtFinal) translation = e.text;
       }
     } catch (_) {}
+    // Target-side filter: a clean source can translate to a swear in the peer's
+    // language — strip it so they're not offended.
+    translation = stripProfanity(translation, _peerLang);
     if (translation.isEmpty) return;
     setState(() => _msgs.add(_Msg(true, myDisplay, translation)));
     _autoScroll();
