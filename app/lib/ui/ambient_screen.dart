@@ -474,25 +474,33 @@ class _AmbientScreenState extends State<AmbientScreen> {
             ),
           ),
           Center(
-            child: InkWell(
-              onTap: _toggleMicSource,
-              borderRadius: BorderRadius.circular(10),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(_earbudMic ? Icons.headset_mic : Icons.smartphone,
-                        color: K.gold, size: 17),
-                    const SizedBox(width: 6),
-                    Text(_earbudMic ? 'Earbud mic' : 'Phone mic',
-                        style: const TextStyle(
-                            color: K.gold,
-                            fontSize: 13,
-                            fontWeight: FontWeight.w600)),
-                    const SizedBox(width: 4),
-                    const Icon(Icons.swap_horiz, color: K.navyMuted, size: 15),
-                  ],
+            child: Padding(
+              padding: const EdgeInsets.only(top: 4, bottom: 2),
+              child: InkWell(
+                onTap: _toggleMicSource,
+                borderRadius: BorderRadius.circular(K.rPill),
+                child: Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 18, vertical: 9),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(K.rPill),
+                    border: Border.all(color: K.gold, width: K.boxBorder),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(_earbudMic ? Icons.headset_mic : Icons.smartphone,
+                          color: K.gold, size: 26),
+                      const SizedBox(width: 9),
+                      Text(_earbudMic ? 'Earbud mic' : 'Phone mic',
+                          style: const TextStyle(
+                              color: K.gold,
+                              fontSize: 18,
+                              fontWeight: FontWeight.w700)),
+                      const SizedBox(width: 9),
+                      const Icon(Icons.swap_horiz, color: K.navyMuted, size: 22),
+                    ],
+                  ),
                 ),
               ),
             ),
