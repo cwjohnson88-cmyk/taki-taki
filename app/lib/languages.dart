@@ -168,6 +168,11 @@ bool isOcrSupported(String code) {
   return kMlKitScripts.contains(s) || kBundledTesseractScripts.contains(s);
 }
 
+/// Whether LIVE camera OCR works on-device (ML Kit only — Tesseract is too slow
+/// for real time, so Thai/Cyrillic/Arabic fall back to the photo flow / cloud).
+bool isLiveOcrSupported(String code) =>
+    kMlKitScripts.contains(languageFor(code).ocrScript);
+
 /// Languages whose gender is *grammatical agreement* (scattered across the
 /// sentence) — these need the LLM to gender free-form output correctly. Thai is
 /// NOT here: its gender is a fixed particle swap handled offline. Others use no
