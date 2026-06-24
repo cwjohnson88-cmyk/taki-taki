@@ -56,11 +56,13 @@ class _AmbientScreenState extends State<AmbientScreen> {
   // responsive instead of waiting for the speaker to finish a whole paragraph.
   final SpeechRecognizer _recognizer =
       PlatformSpeechRecognizer(pauseFor: const Duration(milliseconds: 700));
-  // Cloud path (when a Google key is set): real-time gRPC streaming from the
-  // phone's BUILT-IN mic so earbuds stay free for output — phone listens,
-  // earbuds speak.
-  late final StreamingMicRecognizer _streamMic =
-      StreamingMicRecognizer(() => widget.prefs.googleApiKey);
+  // Cloud path (when a Google key is set): real-time gRPC streaming — same engine
+  // and pickup as Phone Link. allowBluetoothMic: use the EARBUD mic when earbuds
+  // are in (great room/TV pickup, as proven in Phone Link), else the built-in mic.
+  // No loudness gate (gateRms 0) so distant/ambient sound is picked up fully.
+  late final StreamingMicRecognizer _streamMic = StreamingMicRecognizer(
+      () => widget.prefs.googleApiKey,
+      allowBluetoothMic: true);
   StreamSubscription<SttPhrase>? _streamSub;
   bool get _useCloud => widget.prefs.googleApiKey.isNotEmpty;
   // Incremental read-out from streaming interims: Google holds the running
