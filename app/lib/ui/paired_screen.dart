@@ -111,8 +111,7 @@ class _PairedScreenState extends State<PairedScreen> {
   String _peerLang = '';
   bool _listening = false;
   String _partial = '';
-  String _lastPartial = ''; // newest partial, used if no final lands on Stop
-  bool _turnDone = false; // exactly-once guard per talk turn
+  String _lastPartial = ''; // newest partial — sent on release
   Timer? _talkWatchdog;
   // Hands-free (no earbuds): continuous CLOUD streaming + speaker output. The
   // phone goes deaf while it speaks an incoming translation, so it never hears
@@ -449,70 +448,77 @@ class _PairedScreenState extends State<PairedScreen> {
     }
   }
 
-  // ---- talking ----
+  // ---- hold-to-talk (push-to-talk) ----
+  // Record ONLY while the button is held; release ends the turn and sends. This
+  // lets both people talk at once (each holds their own button, conversations can
+  // overlap), and it avoids the silence-cutoff that was ending turns instantly —
+  // especially on the Thai side, where the device recognizer can't run.
 
-  void _toggleTalk() {
-    if (_listening) {
-      // User taps Stop: unstick the UI immediately — do NOT wait on the
-      // recognizer's final/done (which didn't fire reliably on some phones).
-      setState(() => _listening = false);
-      _recognizer.finish();
-      // If a final doesn't arrive shortly, use the last partial so the turn
-      // still goes through.
-      final String fallback = _lastPartial;
-      Timer(const Duration(milliseconds: 1200), () {
-        if (!_turnDone) _finishTurn(fallback);
-      });
-      return;
-    }
+  bool get _cloudMic => widget.prefs.googleApiKey.isNotEmpty;
+
+  void _startHold() {
+    if (_listening || _peerLang.isEmpty) return;
     _asrSub?.cancel();
+    _hfSub?.cancel();
     _lastPartial = '';
-    _turnDone = false;
     setState(() {
       _listening = true;
       _partial = '';
     });
-    _asrSub = _recognizer.start(widget.myLang).listen(
-      (AsrEvent e) {
-        switch (e) {
-          case AsrPartial(:final text):
-            _lastPartial = text;
-            if (text.trim().isNotEmpty) _heartbeatTalking();
-            if (mounted) setState(() => _partial = text);
-          case AsrFinal(:final text):
-            _finishTurn(text);
-        }
-      },
-      onError: (_) {
-        if (mounted) setState(() => _listening = false);
-      },
-      onDone: () {
-        if (mounted) setState(() => _listening = false);
-      },
-    );
-    // Watchdog: never let the button stay stuck if neither a final nor a stop
-    // tap ever lands (e.g. recognizer hangs).
+    if (_cloudMic) {
+      // Cloud streaming mic: continuous, covers every language (incl. Thai), and
+      // never auto-cuts on a pause — perfect for "record while held".
+      _hfSub = _streamMic.start(widget.myLang).listen(
+        (SttPhrase p) {
+          _lastPartial = p.text;
+          if (p.text.trim().isNotEmpty) _heartbeatTalking();
+          if (mounted) setState(() => _partial = p.text);
+        },
+        onError: (Object e) => debugPrint('[paired] hold mic error: $e'),
+      );
+    } else {
+      // Offline fallback: the device recognizer (no cloud key).
+      _asrSub = _recognizer.start(widget.myLang).listen(
+        (AsrEvent e) {
+          switch (e) {
+            case AsrPartial(:final text):
+              _lastPartial = text;
+              if (text.trim().isNotEmpty) _heartbeatTalking();
+              if (mounted) setState(() => _partial = text);
+            case AsrFinal(:final text):
+              if (text.trim().isNotEmpty) _lastPartial = text;
+          }
+        },
+        onError: (_) {},
+      );
+    }
+    // Safety: a held button shouldn't record forever (stuck finger / glitch).
     _talkWatchdog?.cancel();
-    _talkWatchdog = Timer(const Duration(seconds: 12), () {
-      if (_listening && !_turnDone) {
-        _recognizer.finish();
-        _finishTurn(_lastPartial);
-      }
+    _talkWatchdog = Timer(const Duration(seconds: 30), () {
+      if (_listening) _endHold();
     });
   }
 
-  /// Exactly-once end-of-turn: reset the UI, then translate + send.
-  void _finishTurn(String text) {
-    if (_turnDone) return;
-    _turnDone = true;
+  /// Released the button: stop recording, then translate + send what was heard.
+  Future<void> _endHold() async {
+    if (!_listening) return; // guard against double-fire (watchdog + release)
     _talkWatchdog?.cancel();
-    if (mounted) {
-      setState(() {
-        _listening = false;
-        _partial = '';
-      });
+    setState(() {
+      _listening = false;
+      _partial = '';
+    });
+    if (_cloudMic) {
+      await _hfSub?.cancel();
+      _hfSub = null;
+      await _streamMic.stop();
+    } else {
+      await _asrSub?.cancel();
+      _asrSub = null;
+      await _recognizer.cancel();
     }
-    unawaited(_translateAndSend(text));
+    final String text = _lastPartial.trim();
+    _lastPartial = '';
+    if (text.isNotEmpty) unawaited(_translateAndSend(text));
   }
 
   Future<void> _translateAndSend(String text) async {
@@ -851,11 +857,38 @@ class _PairedScreenState extends State<PairedScreen> {
                     ],
                   ),
                 )
-              : KActionButton(
-                  icon: _listening ? Icons.stop : Icons.mic,
-                  iconColor: _listening ? K.stop : K.blue,
-                  label: _listening ? 'Stop' : 'Tap to talk',
-                  onTap: _peerLang.isEmpty ? null : _toggleTalk,
+              : Opacity(
+                  opacity: _peerLang.isEmpty ? 0.5 : 1.0,
+                  child: Listener(
+                    onPointerDown: (_) => _startHold(),
+                    onPointerUp: (_) => _endHold(),
+                    onPointerCancel: (_) => _endHold(),
+                    child: Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.symmetric(vertical: 17),
+                      decoration: BoxDecoration(
+                        color: _listening ? K.blue : K.cream,
+                        borderRadius: BorderRadius.circular(K.rTile),
+                        border: Border.all(color: K.gold, width: K.tileBorder),
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Icon(_listening ? Icons.mic : Icons.mic_none,
+                              color: _listening ? K.cream : K.blue, size: 33),
+                          const SizedBox(width: 10),
+                          Text(
+                              _listening
+                                  ? 'Recording — release to send'
+                                  : 'Hold to talk',
+                              style: TextStyle(
+                                  color: _listening ? K.cream : K.navy,
+                                  fontSize: 19,
+                                  fontWeight: FontWeight.w600)),
+                        ],
+                      ),
+                    ),
+                  ),
                 ),
         ),
       ],
