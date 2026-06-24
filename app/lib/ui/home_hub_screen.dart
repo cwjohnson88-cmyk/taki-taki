@@ -15,7 +15,6 @@ import 'ocr_screen.dart';
 import 'paired_screen.dart';
 import 'saved_screen.dart';
 import 'settings_screen.dart';
-import 'split_talk_screen.dart';
 import 'take_turns_screen.dart';
 import 'teaching_screen.dart';
 
@@ -148,23 +147,6 @@ class HomeHubScreen extends StatelessWidget {
                       label: 'Phone Link',
                       onTap: () => _push(context,
                           PairedScreen(prefs: prefs, myLang: machine.myLang)),
-                    ),
-                    KTile(
-                      icon: const Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(Icons.headset_mic, color: K.blue, size: 44),
-                          SizedBox(width: 5),
-                          Icon(Icons.smartphone, color: K.blue, size: 40),
-                        ],
-                      ),
-                      label: 'Split Talk',
-                      onTap: () => _push(
-                          context,
-                          SplitTalkScreen(
-                              prefs: prefs,
-                              myLang: machine.myLang,
-                              theirLang: machine.theirLang)),
                     ),
                     KTile(
                       icon: const Icon(Icons.photo_camera, color: K.blue, size: 60),
