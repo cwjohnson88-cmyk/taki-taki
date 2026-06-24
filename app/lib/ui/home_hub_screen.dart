@@ -11,6 +11,7 @@ import '../languages.dart';
 import '../phrasebook/phrasebook.dart';
 import '../turn/turn_machine.dart';
 import 'ambient_screen.dart';
+import 'message_screen.dart';
 import 'ocr_screen.dart';
 import 'paired_screen.dart';
 import 'saved_screen.dart';
@@ -183,6 +184,16 @@ class HomeHubScreen extends StatelessWidget {
                           TeachingScreen(
                               prefs: prefs,
                               phrasebook: phrasebook,
+                              myLang: machine.myLang,
+                              theirLang: machine.theirLang)),
+                    ),
+                    KTile(
+                      icon: const Icon(Icons.translate, color: K.blue, size: 60),
+                      label: 'Message',
+                      onTap: () => _push(
+                          context,
+                          MessageScreen(
+                              prefs: prefs,
                               myLang: machine.myLang,
                               theirLang: machine.theirLang)),
                     ),
