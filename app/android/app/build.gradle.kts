@@ -6,7 +6,9 @@ plugins {
 
 android {
     namespace = "co.translationapp.translation_app"
-    compileSdk = flutter.compileSdkVersion
+    // Pinned (was flutter.compileSdkVersion) — modern plugins like
+    // flutter_plugin_android_lifecycle require API 36+.
+    compileSdk = 36
     ndkVersion = flutter.ndkVersion
 
     compileOptions {

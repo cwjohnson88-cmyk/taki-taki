@@ -6,12 +6,14 @@ library;
 
 import 'dart:async';
 
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../app_prefs.dart';
 import '../brand.dart';
 import '../languages.dart';
+import '../pipeline/adapters/file_speech_recognizer.dart';
 import '../pipeline/adapters/google_cloud_translator.dart';
 import '../pipeline/adapters/google_cloud_tts.dart';
 import '../pipeline/adapters/hybrid_synthesizer.dart';
@@ -45,6 +47,10 @@ class _MessageScreenState extends State<MessageScreen> {
   String _result = '';
   bool _translating = false;
   bool _speaking = false;
+  bool _transcribing = false;
+
+  late final FileSpeechRecognizer _fileStt =
+      FileSpeechRecognizer(() => widget.prefs.googleApiKey);
 
   late final Translator _translator = HybridTranslator(
     GoogleCloudTranslator(() => widget.prefs.googleApiKey),
@@ -95,6 +101,58 @@ class _MessageScreenState extends State<MessageScreen> {
       }
       _result = '';
     });
+  }
+
+  void _snack(String msg) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(msg)));
+  }
+
+  /// Pick a received voice message (WhatsApp/Telegram/voicemail audio file),
+  /// transcribe it, drop the text in, and translate.
+  Future<void> _pickVoice() async {
+    if (widget.prefs.googleApiKey.isEmpty) {
+      _snack('Voice-message translation needs the cloud (paid) version.');
+      return;
+    }
+    if (_transcribing) return;
+    final FilePickerResult? picked =
+        await FilePicker.platform.pickFiles(type: FileType.audio);
+    final String? path = picked?.files.single.path;
+    if (path == null) return;
+    setState(() {
+      _transcribing = true;
+      _result = '';
+      _input.clear();
+    });
+    try {
+      final FileTranscription t = await _fileStt.transcribe(
+        path,
+        primaryLanguage: languageFor(_from).sttLocale.replaceAll('_', '-'),
+        altLanguages: <String>[
+          languageFor(_into).sttLocale.replaceAll('_', '-'),
+        ],
+      );
+      // Snap the From language to whatever Google heard.
+      final String? detected = appCodeForStt(t.languageCode);
+      if (detected != null && detected != _into) _from = detected;
+      _input.text = t.text;
+      if (t.text.isEmpty) {
+        _snack('Couldn\'t hear any speech in that clip.');
+        setState(() {});
+      } else {
+        setState(() {});
+        await _translate();
+      }
+    } on UnsupportedAudioFormat {
+      _snack('That audio type isn\'t supported yet. Tip: play it on speaker '
+          'and use Listen.');
+    } catch (e) {
+      _snack('Couldn\'t transcribe that clip.');
+    } finally {
+      if (mounted) setState(() => _transcribing = false);
+    }
   }
 
   Future<void> _translate() async {
@@ -178,6 +236,18 @@ class _MessageScreenState extends State<MessageScreen> {
               _result = '';
             }),
           ),
+          const SizedBox(height: 6),
+          // Translate a received voice message (audio file).
+          KActionButton(
+            icon: _transcribing ? Icons.hourglass_top : Icons.mic,
+            iconColor: K.blue,
+            label: _transcribing ? 'Transcribing…' : 'Voice message',
+            onTap: _transcribing ? null : _pickVoice,
+          ),
+          const SizedBox(height: 6),
+          Text('— or paste / type below —',
+              textAlign: TextAlign.center,
+              style: const TextStyle(color: K.creamMuted, fontSize: 13)),
           const SizedBox(height: 6),
           // Input box.
           Container(

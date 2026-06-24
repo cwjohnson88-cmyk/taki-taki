@@ -129,6 +129,21 @@ AppLanguage languageFor(String code) {
   );
 }
 
+/// Best app language code for a BCP-47 STT code Google returns (e.g. 'ru-RU' ->
+/// 'ru', 'es-419' -> 'es-MX'). Exact sttLocale match first, then primary subtag.
+/// Null if nothing matches.
+String? appCodeForStt(String bcp47) {
+  final String norm = bcp47.replaceAll('-', '_').toLowerCase();
+  for (final AppLanguage l in kSupportedLanguages) {
+    if (l.sttLocale.toLowerCase() == norm) return l.code;
+  }
+  final String primary = norm.split('_').first;
+  for (final AppLanguage l in kSupportedLanguages) {
+    if (l.sttLocale.toLowerCase().split('_').first == primary) return l.code;
+  }
+  return null;
+}
+
 /// Display name for a [code], falling back to the code itself if unknown.
 String languageName(String code) => languageFor(code).name;
 
