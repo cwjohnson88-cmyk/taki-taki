@@ -524,22 +524,30 @@ class _PairedScreenState extends State<PairedScreen> {
   }
 
   Future<void> _translateAndSend(String text) async {
-    // Content filter: never transmit explicit words to your partner (you can
-    // still study them in Learn). Applied to what YOU said, before translation.
-    final String t = maskProfanity(text.trim(), widget.myLang);
-    if (t.isEmpty || _peerLang.isEmpty || _peerId == null) return;
+    final String raw = text.trim();
+    if (raw.isEmpty || _peerLang.isEmpty || _peerId == null) return;
+    // Content filter: YOU see a slur you said as "f***" (so you notice); your
+    // partner gets it REMOVED entirely — no original, no translation, no hint.
+    final String myDisplay = maskProfanityDisplay(raw, widget.myLang);
+    final String forPeer = stripProfanity(raw, widget.myLang);
+    if (forPeer.trim().isEmpty) {
+      setState(() => _msgs.add(_Msg(true, myDisplay, '')));
+      _autoScroll();
+      return; // said only a slur → send the partner nothing
+    }
     String translation = '';
     try {
       await for (final MtEvent e
-          in _translator.translate(t, widget.myLang, _peerLang)) {
+          in _translator.translate(forPeer, widget.myLang, _peerLang)) {
         if (e is MtFinal) translation = e.text;
       }
     } catch (_) {}
     if (translation.isEmpty) return;
-    setState(() => _msgs.add(_Msg(true, t, translation)));
+    setState(() => _msgs.add(_Msg(true, myDisplay, translation)));
     _autoScroll();
+    // Peer receives the STRIPPED original + clean translation.
     final String msg = jsonEncode({
-      'o': t,
+      'o': forPeer,
       't': translation,
       'g': genderToString(_myGender),
     });

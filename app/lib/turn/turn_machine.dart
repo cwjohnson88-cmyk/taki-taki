@@ -271,14 +271,16 @@ class TurnMachine extends ChangeNotifier {
 
     final Turn turn = _turn!;
 
-    // Outgoing content filter: never transmit explicit words YOU said to the
-    // other person (Quick Chat). Incoming speech (theirs→mine) is left intact so
-    // you understand what was said. Learn is never filtered.
+    // Outgoing content filter (Quick Chat). YOU see a slur you said as "f***" so
+    // you notice; the other person gets it REMOVED entirely (no hint). Incoming
+    // speech (theirs→mine) is left intact so you understand it; Learn isn't filtered.
+    String translateText = text;
     if (turn.direction == TurnDirection.mineToTheirs) {
-      text = maskProfanity(text, turn.sourceLang);
+      sourceText = maskProfanityDisplay(text, turn.sourceLang); // my side
+      translateText = stripProfanity(text, turn.sourceLang); // their side
+    } else {
+      sourceText = text;
     }
-
-    sourceText = text;
 
     // If the OTHER person just spoke Thai, detect their gender from their own
     // markers (ค่ะ/ฉัน → female, ครับ/ผม → male). Manual override wins.
@@ -294,12 +296,21 @@ class TurnMachine extends ChangeNotifier {
       _fail("Didn't catch that — try again.");
       return;
     }
+    // You said only an explicit word: show it masked on your side, but send the
+    // other person nothing at all.
+    if (translateText.trim().isEmpty) {
+      targetText = '';
+      notifyListeners();
+      await _finish();
+      return;
+    }
 
     _stageClock
       ..reset()
       ..start();
-    _mtSub =
-        _translator.translate(text, turn.sourceLang, turn.targetLang).listen(
+    _mtSub = _translator
+        .translate(translateText, turn.sourceLang, turn.targetLang)
+        .listen(
       (MtEvent e) {
         switch (e) {
           case MtPartial(:final text):

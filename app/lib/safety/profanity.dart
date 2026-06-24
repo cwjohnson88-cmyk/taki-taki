@@ -34,16 +34,42 @@ final RegExp _word = RegExp(r"[A-Za-zÀ-ÿ']+");
 /// the slur in the other language.
 final RegExp _starMasked = RegExp(r'\S*\*+\S*');
 
-/// Replace any explicit word in [text] with an em-dash, so the slur is never
-/// translated or spoken — BOTH the displayed source and the translated output
-/// stay clean. Catches list words AND already-asterisked tokens from the
-/// recognizer. [code] resolves regional variants through the ML Kit base code.
+/// MY-SIDE display: show an explicit word as first-letter + asterisks (e.g.
+/// "fuck" → "f***") so YOU notice you said it. Recognizer pre-masks already look
+/// like "f***", so they're left as-is. No-op for languages with no list.
+String maskProfanityDisplay(String text, String code) {
+  if (text.isEmpty) return text;
+  final Set<String>? list = _profanity[languageFor(code).mtCode];
+  if (list == null) return text;
+  return text.replaceAllMapped(_word, (m) {
+    final String w = m[0]!;
+    if (!list.contains(w.toLowerCase())) return w;
+    return w[0] + '*' * (w.length - 1);
+  });
+}
+
+/// THEIR-SIDE: REMOVE the explicit word entirely (recognizer pre-masks like
+/// "f***" AND list words) so NOTHING — not even a masked hint — reaches the other
+/// person, then tidy the spacing/punctuation. Run this BEFORE translation, or
+/// Google rebuilds the slur in the target language.
+String stripProfanity(String text, String code) {
+  if (text.isEmpty) return text;
+  String out = text.replaceAll(_starMasked, ' ');
+  final Set<String>? list = _profanity[languageFor(code).mtCode];
+  if (list != null) {
+    out = out.replaceAllMapped(
+        _word, (m) => list.contains(m[0]!.toLowerCase()) ? ' ' : m[0]!);
+  }
+  return out
+      .replaceAllMapped(RegExp(r'\s+([,.!?;:])'), (m) => m[1]!)
+      .replaceAll(RegExp(r'\s{2,}'), ' ')
+      .trim();
+}
+
+/// Generic em-dash masker (kept for tests / non-conversation callers).
 String maskProfanity(String text, String code) {
   if (text.isEmpty) return text;
-  // 1) Recognizer pre-masks (e.g. "f***") → em-dash, BEFORE translation, or
-  //    Google rebuilds the profanity in the target language.
   String out = text.replaceAll(_starMasked, '—');
-  // 2) Our own word list (when the recognizer gave the raw word).
   final Set<String>? list = _profanity[languageFor(code).mtCode];
   if (list != null) {
     out = out.replaceAllMapped(
