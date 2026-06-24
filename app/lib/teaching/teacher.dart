@@ -8,6 +8,7 @@ library;
 
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
 import '../languages.dart';
@@ -104,10 +105,13 @@ class Teacher {
         'is tonal) and one short pronunciation tip. Respond ONLY as compact '
         'JSON with keys "translation", "pronunciation", "tip".\n\nText: $text';
     try {
+      // gemini-2.5-flash, not -flash-lite: the lite model frequently returns
+      // 429/503 (quota/overload) on the free tier, which silently dropped the
+      // pronunciation guide and fell back to plain Google translation.
       final http.Response resp = await http
           .post(
             Uri.parse(
-                'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent?key=${_geminiKey()}'),
+                'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${_geminiKey()}'),
             headers: {'Content-Type': 'application/json'},
             body: jsonEncode({
               'contents': [
@@ -123,8 +127,12 @@ class Teacher {
               },
             }),
           )
-          .timeout(const Duration(seconds: 12));
-      if (resp.statusCode != 200) return null;
+          .timeout(const Duration(seconds: 15));
+      if (resp.statusCode != 200) {
+        debugPrint('[teacher] Gemini ${resp.statusCode}: '
+            '${resp.body.length > 200 ? resp.body.substring(0, 200) : resp.body}');
+        return null;
+      }
       final Map<String, dynamic> body =
           jsonDecode(resp.body) as Map<String, dynamic>;
       final String raw = (((body['candidates'] as List).first
@@ -137,7 +145,8 @@ class Teacher {
         tip: (j['tip'] ?? '').toString(),
         source: 'gemini',
       );
-    } catch (_) {
+    } catch (e) {
+      debugPrint('[teacher] Gemini call failed: $e');
       return null;
     }
   }
