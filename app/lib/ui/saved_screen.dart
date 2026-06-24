@@ -23,7 +23,8 @@ class SavedScreen extends StatefulWidget {
 
 class _SavedScreenState extends State<SavedScreen> {
   late final Synthesizer _tts = HybridSynthesizer(
-    GoogleCloudTts(() => widget.prefs.googleApiKey),
+    GoogleCloudTts(() => widget.prefs.googleApiKey,
+        gain: () => widget.prefs.volumeBoost),
     OfflineSynthesizer(),
     () => widget.prefs.googleApiKey.isNotEmpty,
   );

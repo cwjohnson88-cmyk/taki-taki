@@ -31,7 +31,8 @@ class PracticeScreen extends StatefulWidget {
 
 class _PracticeScreenState extends State<PracticeScreen> {
   late final Synthesizer _tts = HybridSynthesizer(
-    GoogleCloudTts(() => widget.prefs.googleApiKey),
+    GoogleCloudTts(() => widget.prefs.googleApiKey,
+        gain: () => widget.prefs.volumeBoost),
     OfflineSynthesizer(),
     () => widget.prefs.googleApiKey.isNotEmpty,
   );

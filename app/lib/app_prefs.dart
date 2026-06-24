@@ -17,6 +17,7 @@ class AppPrefs {
   static const String _kGender = 'owner_gender';
   static const String _kGoogleKey = 'google_api_key';
   static const String _kGeminiKey = 'gemini_api_key';
+  static const String _kVolumeBoost = 'volume_boost';
 
   /// Default for the OTHER side until the user changes it.
   static const String defaultTheirLang = 'th';
@@ -57,6 +58,12 @@ class AppPrefs {
   String get geminiApiKey => _prefs.getString(_kGeminiKey) ?? '';
   Future<void> setGeminiApiKey(String k) =>
       _prefs.setString(_kGeminiKey, k.trim());
+
+  /// Spoken-output volume boost (software gain on cloud TTS): 1.0 = normal, up to
+  /// ~2.5x for hard-of-hearing users, noisy places, or quiet Bluetooth routes.
+  double get volumeBoost => _prefs.getDouble(_kVolumeBoost) ?? 1.0;
+  Future<void> setVolumeBoost(double v) =>
+      _prefs.setDouble(_kVolumeBoost, v.clamp(1.0, 3.0));
 
   Future<void> setMyLang(String code) => _prefs.setString(_kMyLang, code);
   Future<void> setTheirLang(String code) => _prefs.setString(_kTheirLang, code);

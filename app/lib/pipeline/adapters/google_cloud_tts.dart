@@ -32,10 +32,15 @@ class GoogleCloudTts implements Synthesizer {
   /// Needed in ambient mode so the read-out doesn't interrupt the mic capture
   /// that's recording at the same time. Default false (take-turns is half-duplex
   /// and wants normal focus).
-  GoogleCloudTts(this._apiKey, {this.mixWithOthers = false});
+  /// [gain] (≥1.0) is an optional software volume boost applied to the LINEAR16
+  /// PCM before playback — louder on any phone/route (incl. the quiet Bluetooth
+  /// SCO call stream where the media-volume slider has no effect).
+  GoogleCloudTts(this._apiKey,
+      {this.mixWithOthers = false, this.gain});
 
   final String Function() _apiKey;
   final bool mixWithOthers;
+  final double Function()? gain;
   final AudioPlayer _player = AudioPlayer();
   final Map<String, List<_Voice>> _voicesByLang = {}; // mtCode -> voices
   StreamSubscription<void>? _completeSub;
@@ -59,10 +64,14 @@ class GoogleCloudTts implements Synthesizer {
         }
 
         final _Voice voice = await _pickVoice(targetLang, voiceGender, key);
-        final Uint8List audio = await _synthesize(text, voice, key, rate);
+        Uint8List audio = await _synthesize(text, voice, key, rate);
+
+        final double g = gain?.call() ?? 1.0;
+        if (g > 1.0) audio = _amplifyWav(audio, g);
 
         // Play from a temp WAV file — far more reliable than streaming bytes
         // (which crackled on Android).
+        await _player.setVolume(1.0);
         final Directory dir = await getTemporaryDirectory();
         final File f = File('${dir.path}/cloud_tts.wav');
         await f.writeAsBytes(audio, flush: true);
@@ -110,6 +119,38 @@ class GoogleCloudTts implements Synthesizer {
     await _completeSub?.cancel();
     _completeSub = null;
     await _player.stop();
+  }
+
+  /// Boost the 16-bit PCM in a LINEAR16 WAV by [gain] with hard clipping. Mutates
+  /// and returns the same buffer. Scans for the 'data' chunk so it's robust to
+  /// header size.
+  Uint8List _amplifyWav(Uint8List wav, double gain) {
+    if (wav.length < 44) return wav;
+    final ByteData bd = ByteData.sublistView(wav);
+    int pos = 12; // past "RIFF"<size>"WAVE"
+    int dataStart = 44;
+    int dataEnd = wav.length;
+    while (pos + 8 <= wav.length) {
+      final String id = String.fromCharCodes(wav, pos, pos + 4);
+      final int size = bd.getUint32(pos + 4, Endian.little);
+      if (id == 'data') {
+        dataStart = pos + 8;
+        dataEnd =
+            (dataStart + size <= wav.length) ? dataStart + size : wav.length;
+        break;
+      }
+      pos += 8 + size + (size.isOdd ? 1 : 0);
+    }
+    for (int i = dataStart; i + 1 < dataEnd; i += 2) {
+      int s = (bd.getInt16(i, Endian.little) * gain).round();
+      if (s > 32767) {
+        s = 32767;
+      } else if (s < -32768) {
+        s = -32768;
+      }
+      bd.setInt16(i, s, Endian.little);
+    }
+    return wav;
   }
 
   Future<Uint8List> _synthesize(

@@ -44,7 +44,8 @@ class TeachingScreen extends StatefulWidget {
 class _TeachingScreenState extends State<TeachingScreen> {
   final SpeechRecognizer _recognizer = PlatformSpeechRecognizer();
   late final Synthesizer _tts = HybridSynthesizer(
-    GoogleCloudTts(() => widget.prefs.googleApiKey),
+    GoogleCloudTts(() => widget.prefs.googleApiKey,
+        gain: () => widget.prefs.volumeBoost),
     OfflineSynthesizer(),
     () => widget.prefs.googleApiKey.isNotEmpty,
   );

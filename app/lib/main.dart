@@ -95,7 +95,8 @@ class _TranslationAppState extends State<TranslationApp> {
       // Real cloud voices (natural male/female per language) when a Google key is
       // set; device TTS otherwise / offline.
       HybridSynthesizer(
-        GoogleCloudTts(() => widget.prefs.googleApiKey),
+        GoogleCloudTts(() => widget.prefs.googleApiKey,
+            gain: () => widget.prefs.volumeBoost),
         OfflineSynthesizer(),
         () => widget.prefs.googleApiKey.isNotEmpty,
       ),

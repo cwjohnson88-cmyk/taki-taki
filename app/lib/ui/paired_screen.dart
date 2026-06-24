@@ -72,7 +72,9 @@ class _PairedScreenState extends State<PairedScreen> {
       // Loudness gate on the phone mic (no earbuds): only close/direct speech is
       // recognized, so the other person across the table isn't picked up.
       gateRms: 900);
-  late final GoogleCloudTts _cloudTts = GoogleCloudTts(() => widget.prefs.googleApiKey);
+  late final GoogleCloudTts _cloudTts = GoogleCloudTts(
+      () => widget.prefs.googleApiKey,
+      gain: () => widget.prefs.volumeBoost);
   late final Synthesizer _synth = HybridSynthesizer(
     _cloudTts,
     OfflineSynthesizer(),
@@ -721,6 +723,44 @@ class _PairedScreenState extends State<PairedScreen> {
     );
   }
 
+  /// Discrete output-volume boost dropdown (helps the hard-of-hearing, noisy
+  /// places, or quiet Bluetooth routes). Software gain on the spoken translation.
+  Widget _volumeMenu() {
+    const List<({String label, double v})> levels = [
+      (label: 'Normal', v: 1.0),
+      (label: 'Loud', v: 1.5),
+      (label: 'Louder', v: 2.0),
+      (label: 'Max', v: 2.5),
+    ];
+    final double cur = widget.prefs.volumeBoost;
+    bool isCur(double v) => (cur - v).abs() < 0.01;
+    return PopupMenuButton<double>(
+      tooltip: 'Output volume',
+      color: K.navyPanel,
+      icon: Icon(cur > 1.0 ? Icons.volume_up : Icons.volume_down_alt,
+          color: K.blue, size: 26),
+      onSelected: (double v) async {
+        await widget.prefs.setVolumeBoost(v);
+        if (mounted) setState(() {});
+      },
+      itemBuilder: (_) => [
+        for (final ({String label, double v}) l in levels)
+          PopupMenuItem<double>(
+            value: l.v,
+            child: Row(
+              children: [
+                Icon(isCur(l.v) ? Icons.check : Icons.volume_up,
+                    color: isCur(l.v) ? K.gold : K.creamMuted, size: 20),
+                const SizedBox(width: 10),
+                Text('${l.label}${l.v > 1.0 ? '  ${l.v}×' : ''}',
+                    style: const TextStyle(color: K.cream, fontSize: 16)),
+              ],
+            ),
+          ),
+      ],
+    );
+  }
+
   Widget _conversationView() {
     return Column(
       children: [
@@ -741,6 +781,7 @@ class _PairedScreenState extends State<PairedScreen> {
                     style: TextStyle(
                         color: K.navy, fontSize: 16, fontWeight: FontWeight.w600)),
                 const Spacer(),
+                _volumeMenu(),
                 Switch(
                   value: _handsFree,
                   activeThumbColor: K.cream,
