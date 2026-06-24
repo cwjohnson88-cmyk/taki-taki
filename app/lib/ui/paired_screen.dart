@@ -568,11 +568,51 @@ class _PairedScreenState extends State<PairedScreen> {
     _link.send(id, _bytes(jsonEncode({'talk': 1})));
   }
 
+  /// Confirm before leaving a live conversation, so an accidental Back press
+  /// can't drop the connection. (To multitask, the user presses Home — the
+  /// foreground service keeps the link alive in the background.)
+  Future<void> _confirmLeave() async {
+    final bool? leave = await showDialog<bool>(
+      context: context,
+      builder: (BuildContext ctx) => AlertDialog(
+        backgroundColor: K.navyPanel,
+        title: const Text('Leave the conversation?',
+            style: TextStyle(color: K.cream, fontWeight: FontWeight.w600)),
+        content: const Text(
+            'This disconnects from the other phone.\n\nTo keep talking while you '
+            'use another app (Maps, Photos…), press the HOME button instead — the '
+            'connection stays alive in the background.',
+            style: TextStyle(color: K.navyMuted, height: 1.4)),
+        actions: [
+          TextButton(
+              onPressed: () => Navigator.pop(ctx, false),
+              child: const Text('Stay',
+                  style: TextStyle(
+                      color: K.gold, fontWeight: FontWeight.w600))),
+          TextButton(
+              onPressed: () => Navigator.pop(ctx, true),
+              child: const Text('Disconnect',
+                  style: TextStyle(
+                      color: K.stop, fontWeight: FontWeight.w600))),
+        ],
+      ),
+    );
+    if (leave == true && mounted) {
+      Navigator.of(context).pop(); // dispose() stops the link + bg service
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    return KFrame(
+    final bool connected = _stage == _Stage.connected;
+    return PopScope(
+      canPop: !connected,
+      onPopInvokedWithResult: (bool didPop, Object? result) {
+        if (!didPop) _confirmLeave();
+      },
+      child: KFrame(
       title: 'Phone Link',
-      onBack: () => Navigator.of(context).pop(),
+      onBack: connected ? _confirmLeave : () => Navigator.of(context).pop(),
       trailing: _stage == _Stage.connected
           ? Row(
               mainAxisSize: MainAxisSize.min,
@@ -594,6 +634,7 @@ class _PairedScreenState extends State<PairedScreen> {
         _Stage.joining => _joiningView(),
         _Stage.connected => _conversationView(),
       },
+      ),
     );
   }
 
