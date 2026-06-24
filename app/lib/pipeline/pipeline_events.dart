@@ -85,6 +85,15 @@ final class SynthStarted extends SynthEvent {
   const SynthStarted();
 }
 
+/// Playback position update (for karaoke-style syllable highlighting). Only the
+/// cloud TTS — which plays the audio itself — emits these; on-device engines
+/// don't, so consumers must tolerate their absence (estimate instead).
+final class SynthProgress extends SynthEvent {
+  const SynthProgress(this.position, this.duration);
+  final Duration position;
+  final Duration duration;
+}
+
 /// Playback finished normally.
 final class SynthCompleted extends SynthEvent {
   const SynthCompleted();

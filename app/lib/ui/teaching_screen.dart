@@ -22,6 +22,7 @@ import '../pipeline/synthesizer.dart';
 import '../saved/saved_store.dart';
 import '../teaching/teacher.dart';
 import 'practice_screen.dart';
+import 'spoken_text.dart';
 
 class TeachingScreen extends StatefulWidget {
   const TeachingScreen({
@@ -69,6 +70,7 @@ class _TeachingScreenState extends State<TeachingScreen> {
   SavedStore? _saved;
   bool _bookmarked = false;
   bool _breakingDown = false;
+  final SpeechHighlightController _hi = SpeechHighlightController();
 
   Gender get _gender => genderFromString(widget.prefs.ownerGender);
 
@@ -105,6 +107,7 @@ class _TeachingScreenState extends State<TeachingScreen> {
     _asrSub?.cancel();
     _recognizer.cancel();
     _tts.stop();
+    _hi.dispose();
     super.dispose();
   }
 
@@ -193,29 +196,39 @@ class _TeachingScreenState extends State<TeachingScreen> {
     _play();
   }
 
-  void _play({double rate = 1.0}) {
+  void _play({double? rate}) {
     final TeachingResult? r = _result;
     if (r == null || r.translation.isEmpty) return;
     _breakingDown = false;
+    final double rt = rate ?? _speeds[_speedIdx].$1;
     _tts.stop();
+    // Light up each syllable as it's spoken.
+    final List<String> units = syllabify(r.translation, _theirLang);
+    _hi.start(units.length,
+        rate: rt, perChar: _perCharLang(_theirLang));
     _tts
         .speak(r.translation, _theirLang,
-            voiceGender: genderToString(_gender), rate: rate)
-        .listen((_) {}, onError: (_) {});
+            voiceGender: genderToString(_gender), rate: rt)
+        .listen(_hi.onEvent, onError: (_) => _hi.stop(), onDone: _hi.stop);
   }
 
-  /// Tap-cycle the playback speed (1× → ¾× → ½× → ⅓× → 1×) and play at it.
+  bool _perCharLang(String lang) {
+    final String mt = languageFor(lang).mtCode;
+    return mt == 'zh' || mt == 'ja' || mt == 'th' || mt == 'ko';
+  }
+
+  /// Tap-cycle the playback speed (1× → ¾× → ½× → ⅓×). Only SETS the speed — it
+  /// does NOT play; the next "Hear it" tap plays at the chosen speed.
   static const List<(double, String)> _speeds = [
     (1.0, '1×'),
     (0.75, '¾×'),
     (0.5, '½×'),
     (0.35, '⅓×'),
   ];
-  int _speedIdx = 2; // start at ½× for the "slower" tap
+  int _speedIdx = 0; // start at normal speed
 
   void _cycleSpeed() {
     setState(() => _speedIdx = (_speedIdx + 1) % _speeds.length);
-    _play(rate: _speeds[_speedIdx].$1);
   }
 
   /// Speak the phrase broken into pieces — word-by-word where the language uses
@@ -228,6 +241,7 @@ class _TeachingScreenState extends State<TeachingScreen> {
         ? t.split(RegExp(r'\s+'))
         : t.characters.toList();
     _tts.stop();
+    _hi.stop();
     setState(() => _breakingDown = true);
     for (final String c in chunks) {
       if (!mounted || !_breakingDown) break;
@@ -367,7 +381,11 @@ class _TeachingScreenState extends State<TeachingScreen> {
                               textAlign: TextAlign.center,
                               style: const TextStyle(color: K.stop)))
                       : _result != null
-                          ? _Lesson(heard: _heard, result: _result!)
+                          ? _Lesson(
+                              heard: _heard,
+                              result: _result!,
+                              controller: _hi,
+                              lang: _theirLang)
                           : Center(
                               child: Column(
                                 mainAxisSize: MainAxisSize.min,
@@ -408,7 +426,7 @@ class _TeachingScreenState extends State<TeachingScreen> {
                   _playBtn(Icons.volume_up, 'Hear it', () => _play()),
                   const SizedBox(width: 10),
                   _playBtn(Icons.slow_motion_video,
-                      'Slow ${_speeds[_speedIdx].$2}', _cycleSpeed),
+                      'Speed ${_speeds[_speedIdx].$2}', _cycleSpeed),
                   const SizedBox(width: 10),
                   _playBtn(
                     _breakingDown ? Icons.stop : Icons.format_list_numbered,
@@ -436,9 +454,16 @@ class _TeachingScreenState extends State<TeachingScreen> {
 }
 
 class _Lesson extends StatelessWidget {
-  const _Lesson({required this.heard, required this.result});
+  const _Lesson({
+    required this.heard,
+    required this.result,
+    required this.controller,
+    required this.lang,
+  });
   final String heard;
   final TeachingResult result;
+  final SpeechHighlightController controller;
+  final String lang;
 
   @override
   Widget build(BuildContext context) {
@@ -465,9 +490,11 @@ class _Lesson extends StatelessWidget {
                   child: Text(heard,
                       style: const TextStyle(color: K.creamMuted, fontSize: 13)),
                 ),
-              SelectableText(result.translation,
-                  style: const TextStyle(
-                      color: K.navy, fontSize: 23, fontWeight: FontWeight.w600)),
+              SpokenText(
+                  text: result.translation,
+                  lang: lang,
+                  controller: controller,
+                  fontSize: 26),
               if (result.pronunciation.isNotEmpty) ...[
                 const SizedBox(height: 10),
                 Container(

@@ -20,6 +20,7 @@ import '../pipeline/pipeline_events.dart';
 import '../pipeline/speech_recognizer.dart';
 import '../pipeline/synthesizer.dart';
 import '../saved/saved_store.dart';
+import 'spoken_text.dart';
 
 class PracticeScreen extends StatefulWidget {
   const PracticeScreen({super.key, required this.prefs});
@@ -43,6 +44,15 @@ class _PracticeScreenState extends State<PracticeScreen> {
   int _gotItCount = 0;
   final List<Map<String, dynamic>> _queue = [];
   bool _revealed = false;
+
+  final SpeechHighlightController _hi = SpeechHighlightController();
+  static const List<(double, String)> _speeds = [
+    (1.0, '1×'),
+    (0.75, '¾×'),
+    (0.5, '½×'),
+    (0.35, '⅓×'),
+  ];
+  int _speedIdx = 0;
 
   // Say-it self-check.
   bool _listening = false;
@@ -84,21 +94,34 @@ class _PracticeScreenState extends State<PracticeScreen> {
     _asrSub?.cancel();
     _recognizer.cancel();
     _tts.stop();
+    _hi.dispose();
     super.dispose();
   }
 
   String _gender() => widget.prefs.ownerGender;
 
-  void _play({bool slow = false}) {
+  bool _perCharLang(String lang) {
+    final String mt = languageFor(lang).mtCode;
+    return mt == 'zh' || mt == 'ja' || mt == 'th' || mt == 'ko';
+  }
+
+  void _play({double? rate}) {
     final Map<String, dynamic>? c = _current;
     if (c == null) return;
     final String text = (c['translation'] ?? '') as String;
     if (text.isEmpty) return;
+    final String tgt = (c['tgt'] ?? 'en') as String;
+    final double rt = rate ?? _speeds[_speedIdx].$1;
     _tts.stop();
+    final List<String> units = syllabify(text, tgt);
+    _hi.start(units.length, rate: rt, perChar: _perCharLang(tgt));
     _tts
-        .speak(text, (c['tgt'] ?? 'en') as String,
-            voiceGender: _gender(), rate: slow ? 0.6 : 1.0)
-        .listen((_) {}, onError: (_) {});
+        .speak(text, tgt, voiceGender: _gender(), rate: rt)
+        .listen(_hi.onEvent, onError: (_) => _hi.stop(), onDone: _hi.stop);
+  }
+
+  void _cycleSpeed() {
+    setState(() => _speedIdx = (_speedIdx + 1) % _speeds.length);
   }
 
   void _reveal() {
@@ -108,6 +131,7 @@ class _PracticeScreenState extends State<PracticeScreen> {
 
   void _next({required bool gotIt}) {
     _stopSayNow();
+    _hi.stop();
     setState(() {
       final Map<String, dynamic> c = _queue.removeAt(0);
       if (gotIt) {
@@ -316,7 +340,7 @@ class _PracticeScreenState extends State<PracticeScreen> {
           const SizedBox(height: 16),
           Expanded(
             child: _revealed
-                ? _answer(translation, pron, tip)
+                ? _answer(translation, pron, tip, tgt)
                 : Center(
                     child: Text('Say it in your head, then reveal.',
                         style: const TextStyle(
@@ -331,29 +355,26 @@ class _PracticeScreenState extends State<PracticeScreen> {
             Row(
               children: [
                 Expanded(
-                  child: KActionButton(
+                  child: KPlayButton(
                     icon: Icons.volume_up,
                     label: 'Hear it',
-                    thick: false,
                     onTap: () => _play(),
                   ),
                 ),
                 const SizedBox(width: 10),
                 Expanded(
-                  child: KActionButton(
+                  child: KPlayButton(
                     icon: Icons.slow_motion_video,
-                    label: 'Slower',
-                    thick: false,
-                    onTap: () => _play(slow: true),
+                    label: 'Speed ${_speeds[_speedIdx].$2}',
+                    onTap: _cycleSpeed,
                   ),
                 ),
                 const SizedBox(width: 10),
                 Expanded(
-                  child: KActionButton(
+                  child: KPlayButton(
                     icon: _listening ? Icons.stop : Icons.mic,
                     iconColor: _listening ? K.stop : K.blue,
                     label: _listening ? 'Stop' : 'Say it',
-                    thick: false,
                     onTap: _toggleSay,
                   ),
                 ),
@@ -387,48 +408,62 @@ class _PracticeScreenState extends State<PracticeScreen> {
     );
   }
 
-  Widget _answer(String translation, String pron, String tip) {
+  Widget _answer(String translation, String pron, String tip, String tgt) {
     final String said = _said.trim();
     final bool? ok = said.isEmpty ? null : _matches(said, translation);
     return ListView(
       children: [
-        Text(translation,
-            textAlign: TextAlign.center,
-            style: const TextStyle(
-                color: K.cream, fontSize: 30, fontWeight: FontWeight.w700)),
-        if (pron.isNotEmpty) ...[
-          const SizedBox(height: 12),
-          Center(
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-              decoration: BoxDecoration(
-                color: K.navyPanel,
-                borderRadius: BorderRadius.circular(10),
-                border: Border.all(color: K.gold, width: K.boxBorder),
-              ),
-              child: Text(pron,
-                  style: const TextStyle(
-                      color: K.gold,
-                      fontSize: 18,
-                      fontWeight: FontWeight.w600)),
-            ),
+        // Learn-style lesson card: highlighted translation, pronunciation, tip.
+        Container(
+          decoration: BoxDecoration(
+            color: K.cream,
+            borderRadius: BorderRadius.circular(K.rBox),
+            border: Border.all(color: K.gold, width: K.boxBorder),
           ),
-        ],
-        if (tip.isNotEmpty) ...[
-          const SizedBox(height: 14),
-          Row(
+          padding: const EdgeInsets.all(15),
+          child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Icon(Icons.lightbulb, color: K.gold, size: 18),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(tip,
-                    style: const TextStyle(
-                        color: K.navyMuted, fontSize: 15, height: 1.4)),
-              ),
+              SpokenText(
+                  text: translation,
+                  lang: tgt,
+                  controller: _hi,
+                  fontSize: 26),
+              if (pron.isNotEmpty) ...[
+                const SizedBox(height: 10),
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(10),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFEADFBF),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: SelectableText(pron,
+                      style: const TextStyle(
+                          color: K.blue,
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600)),
+                ),
+              ],
+              if (tip.isNotEmpty) ...[
+                const SizedBox(height: 10),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Icon(Icons.lightbulb_outline,
+                        color: K.gold, size: 17),
+                    const SizedBox(width: 7),
+                    Expanded(
+                      child: Text(tip,
+                          style: const TextStyle(
+                              color: K.navy, fontSize: 13, height: 1.5)),
+                    ),
+                  ],
+                ),
+              ],
             ],
           ),
-        ],
+        ),
         if (said.isNotEmpty) ...[
           const SizedBox(height: 18),
           Container(

@@ -442,6 +442,53 @@ class KActionButton extends StatelessWidget {
   }
 }
 
+/// A compact playback button: icon stacked over a single-line label (FittedBox so
+/// it never wraps awkwardly). Wrap in Expanded for an even row. Used by Learn and
+/// Practice so their controls match.
+class KPlayButton extends StatelessWidget {
+  const KPlayButton({
+    super.key,
+    required this.icon,
+    required this.label,
+    required this.onTap,
+    this.iconColor = K.blue,
+  });
+  final IconData icon;
+  final String label;
+  final VoidCallback? onTap;
+  final Color iconColor;
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(K.rBox),
+      child: Container(
+        padding: const EdgeInsets.symmetric(vertical: 11, horizontal: 4),
+        decoration: BoxDecoration(
+          color: K.cream,
+          borderRadius: BorderRadius.circular(K.rBox),
+          border: Border.all(color: K.gold, width: K.pillBorder),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icon, color: iconColor, size: 26),
+            const SizedBox(height: 5),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(label,
+                  maxLines: 1,
+                  style: const TextStyle(
+                      color: K.navy, fontSize: 15, fontWeight: FontWeight.w600)),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 /// A chat bubble. [mine] = solid navy-blue (right); else cream/gold (left). Both
 /// gold-bordered. Shows the big [primary] line and small [secondary] underneath.
 class KBubble extends StatelessWidget {

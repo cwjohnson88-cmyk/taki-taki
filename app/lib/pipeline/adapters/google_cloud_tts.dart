@@ -44,6 +44,9 @@ class GoogleCloudTts implements Synthesizer {
   final AudioPlayer _player = AudioPlayer();
   final Map<String, List<_Voice>> _voicesByLang = {}; // mtCode -> voices
   StreamSubscription<void>? _completeSub;
+  StreamSubscription<Duration>? _posSub;
+  StreamSubscription<Duration>? _durSub;
+  Duration _total = Duration.zero;
   bool _ctxSet = false;
 
   @override
@@ -77,11 +80,19 @@ class GoogleCloudTts implements Synthesizer {
         await f.writeAsBytes(audio, flush: true);
 
         await _completeSub?.cancel();
+        await _posSub?.cancel();
+        await _durSub?.cancel();
+        _total = Duration.zero;
         _completeSub = _player.onPlayerComplete.listen((_) {
           if (!out.isClosed) {
             out.add(const SynthCompleted());
             out.close();
           }
+        });
+        // Position/duration updates drive syllable highlighting in Learn/Practice.
+        _durSub = _player.onDurationChanged.listen((Duration d) => _total = d);
+        _posSub = _player.onPositionChanged.listen((Duration p) {
+          if (!out.isClosed) out.add(SynthProgress(p, _total));
         });
         await _player.stop();
         await _player.play(DeviceFileSource(f.path));
@@ -118,6 +129,10 @@ class GoogleCloudTts implements Synthesizer {
   Future<void> stop() async {
     await _completeSub?.cancel();
     _completeSub = null;
+    await _posSub?.cancel();
+    _posSub = null;
+    await _durSub?.cancel();
+    _durSub = null;
     await _player.stop();
   }
 
