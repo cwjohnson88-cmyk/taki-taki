@@ -186,11 +186,21 @@ class _AmbientScreenState extends State<AmbientScreen> {
         if (p.isFinal) {
           _commitFinal(p.text);
         } else {
-          if (mounted) setState(() => _partial = p.text);
           final String t = p.text.trim();
           if (t != _lastInterim) {
+            // New utterance? If our committed position is past where the new
+            // interim diverges from the previous one, the recognizer reset to a
+            // fresh utterance — start over so we capture it from the BEGINNING
+            // instead of skipping it (which dropped whole lines).
+            if (_spokenLen > _commonPrefixLen(t, _lastInterim)) _spokenLen = 0;
             _lastInterim = t;
             _interimAt = DateTime.now();
+          }
+          // Show only what's NOT yet in a bubble, so committed words visibly move
+          // into bubbles and the live tail never looks like it "disappeared".
+          if (mounted) {
+            setState(() =>
+                _partial = t.length > _spokenLen ? t.substring(_spokenLen) : '');
           }
         }
       },
@@ -215,6 +225,17 @@ class _AmbientScreenState extends State<AmbientScreen> {
     }
     final int sp = t.lastIndexOf(' ', limit - 1);
     return sp > from ? sp + 1 : -1;
+  }
+
+  /// Leading characters two strings share — tells a continued utterance (long
+  /// shared prefix) from a fresh one (short/zero) when the interim changes.
+  int _commonPrefixLen(String a, String b) {
+    final int n = a.length < b.length ? a.length : b.length;
+    int i = 0;
+    while (i < n && a.codeUnitAt(i) == b.codeUnitAt(i)) {
+      i++;
+    }
+    return i;
   }
 
   bool _isThaiCombining(int cu) =>
@@ -260,6 +281,12 @@ class _AmbientScreenState extends State<AmbientScreen> {
     }
     final String newPart = t.substring(_spokenLen, end).trim();
     _spokenLen = end;
+    // Live line now shows only the still-uncommitted tail (the part just sent
+    // moved into a bubble) — so nothing on screen is "lost".
+    if (mounted) {
+      setState(() =>
+          _partial = t.length > _spokenLen ? t.substring(_spokenLen) : '');
+    }
     if (newPart.isEmpty) return;
     debugPrint('[ambient] commit ${stableMs >= 900 ? 'pause' : 'runon'} '
         '"${newPart.length > 40 ? '${newPart.substring(0, 40)}…' : newPart}"');
