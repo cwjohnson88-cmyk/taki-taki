@@ -57,12 +57,13 @@ class _AmbientScreenState extends State<AmbientScreen> {
   final SpeechRecognizer _recognizer =
       PlatformSpeechRecognizer(pauseFor: const Duration(milliseconds: 700));
   // Cloud path (when a Google key is set): real-time gRPC streaming — same engine
-  // and pickup as Phone Link. allowBluetoothMic: use the EARBUD mic when earbuds
-  // are in (great room/TV pickup, as proven in Phone Link), else the built-in mic.
-  // No loudness gate (gateRms 0) so distant/ambient sound is picked up fully.
+  // and pickup as Phone Link. Mic source is user-toggleable: phone built-in mic
+  // (default — earbuds stay in loud A2DP output) OR the earbud mic (pocketable,
+  // quieter SCO). No loudness gate (gateRms 0) so ambient sound is picked up fully.
   late final StreamingMicRecognizer _streamMic = StreamingMicRecognizer(
       () => widget.prefs.googleApiKey,
-      allowBluetoothMic: true);
+      allowBluetoothMic: widget.prefs.listenEarbudMic);
+  late bool _earbudMic = widget.prefs.listenEarbudMic;
   StreamSubscription<SttPhrase>? _streamSub;
   bool get _useCloud => widget.prefs.googleApiKey.isNotEmpty;
   // Incremental read-out from streaming interims: Google holds the running
@@ -151,6 +152,20 @@ class _AmbientScreenState extends State<AmbientScreen> {
       } else {
         _cycle();
       }
+    }
+  }
+
+  /// Switch mic source: phone built-in mic (loud A2DP earbud output) ⇄ earbud mic
+  /// (pocketable, quieter SCO). Restarts capture if running so it takes effect.
+  Future<void> _toggleMicSource() async {
+    final bool next = !_earbudMic;
+    setState(() => _earbudMic = next);
+    await widget.prefs.setListenEarbudMic(next);
+    _streamMic.allowBluetoothMic = next;
+    if (_running && _useCloud) {
+      _streamSub?.cancel();
+      await _streamMic.stop();
+      if (_running) _startStream();
     }
   }
 
@@ -408,6 +423,30 @@ class _AmbientScreenState extends State<AmbientScreen> {
                               fontSize: 16,
                               fontWeight: FontWeight.w600)),
                     ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          Center(
+            child: InkWell(
+              onTap: _toggleMicSource,
+              borderRadius: BorderRadius.circular(10),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(_earbudMic ? Icons.headset_mic : Icons.smartphone,
+                        color: K.gold, size: 17),
+                    const SizedBox(width: 6),
+                    Text(_earbudMic ? 'Earbud mic' : 'Phone mic',
+                        style: const TextStyle(
+                            color: K.gold,
+                            fontSize: 13,
+                            fontWeight: FontWeight.w600)),
+                    const SizedBox(width: 4),
+                    const Icon(Icons.swap_horiz, color: K.navyMuted, size: 15),
                   ],
                 ),
               ),

@@ -55,7 +55,8 @@ class StreamingMicRecognizer {
   });
 
   final String Function() _apiKey;
-  final bool allowBluetoothMic;
+  // Mutable so a screen can switch mic source at runtime (restart to apply).
+  bool allowBluetoothMic;
   final double gateRms;
   final AudioRecorder _recorder = AudioRecorder();
 

@@ -18,6 +18,7 @@ class AppPrefs {
   static const String _kGoogleKey = 'google_api_key';
   static const String _kGeminiKey = 'gemini_api_key';
   static const String _kVolumeBoost = 'volume_boost';
+  static const String _kListenEarbudMic = 'listen_earbud_mic';
 
   /// Default for the OTHER side until the user changes it.
   static const String defaultTheirLang = 'th';
@@ -64,6 +65,12 @@ class AppPrefs {
   double get volumeBoost => _prefs.getDouble(_kVolumeBoost) ?? 1.0;
   Future<void> setVolumeBoost(double v) =>
       _prefs.setDouble(_kVolumeBoost, v.clamp(1.0, 3.0));
+
+  /// Listen mic source: false (default) = phone's built-in mic (earbuds stay in
+  /// loud A2DP output); true = earbud mic (phone can be pocketed, quieter SCO).
+  bool get listenEarbudMic => _prefs.getBool(_kListenEarbudMic) ?? false;
+  Future<void> setListenEarbudMic(bool v) =>
+      _prefs.setBool(_kListenEarbudMic, v);
 
   Future<void> setMyLang(String code) => _prefs.setString(_kMyLang, code);
   Future<void> setTheirLang(String code) => _prefs.setString(_kTheirLang, code);
