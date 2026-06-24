@@ -16,6 +16,7 @@ import '../pipeline/adapters/google_cloud_tts.dart';
 import '../pipeline/adapters/hybrid_synthesizer.dart';
 import '../pipeline/adapters/offline_synthesizer.dart';
 import '../pipeline/adapters/platform_speech_recognizer.dart';
+import '../pipeline/adapters/streaming_mic_recognizer.dart';
 import '../pipeline/pipeline_events.dart';
 import '../pipeline/speech_recognizer.dart';
 import '../pipeline/synthesizer.dart';
@@ -40,6 +41,13 @@ class _PracticeScreenState extends State<PracticeScreen> {
     () => widget.prefs.googleApiKey.isNotEmpty,
   );
   final SpeechRecognizer _recognizer = PlatformSpeechRecognizer();
+  // Uncensored cloud recognizer for the "Say it" self-check (so you see exactly
+  // what you said, profanity included) when a key is set; platform otherwise.
+  late final StreamingMicRecognizer _streamMic = StreamingMicRecognizer(
+      () => widget.prefs.googleApiKey,
+      profanityFilter: false);
+  StreamSubscription<SttPhrase>? _streamSub;
+  bool get _useCloudAsr => widget.prefs.googleApiKey.isNotEmpty;
 
   bool _loading = true;
   int _total = 0;
@@ -94,7 +102,9 @@ class _PracticeScreenState extends State<PracticeScreen> {
   void dispose() {
     _watchdog?.cancel();
     _asrSub?.cancel();
+    _streamSub?.cancel();
     _recognizer.cancel();
+    _streamMic.dispose();
     _tts.stop();
     _hi.dispose();
     super.dispose();
@@ -167,21 +177,39 @@ class _PracticeScreenState extends State<PracticeScreen> {
       _listening = true;
       _said = '';
     });
-    _asrSub = _recognizer.start((c['tgt'] ?? 'en') as String).listen(
-      (AsrEvent e) {
-        switch (e) {
-          case AsrPartial(:final text):
-            _lastPartial = text;
-            if (mounted) setState(() => _said = text);
-          case AsrFinal(:final text):
-            _finishSay(text);
-        }
-      },
-      onError: (Object e) {
-        if (mounted) setState(() => _listening = false);
-      },
-      onDone: () => _finishSay(_lastPartial),
-    );
+    final String lang = (c['tgt'] ?? 'en') as String;
+    if (_useCloudAsr) {
+      _streamSub = _streamMic.start(lang).listen(
+        (SttPhrase p) {
+          if (!_listening) return;
+          _lastPartial = p.text;
+          if (p.isFinal) {
+            if (p.text.trim().isNotEmpty) _finishSay(p.text);
+          } else if (mounted) {
+            setState(() => _said = p.text);
+          }
+        },
+        onError: (Object e) {
+          if (mounted) setState(() => _listening = false);
+        },
+      );
+    } else {
+      _asrSub = _recognizer.start(lang).listen(
+        (AsrEvent e) {
+          switch (e) {
+            case AsrPartial(:final text):
+              _lastPartial = text;
+              if (mounted) setState(() => _said = text);
+            case AsrFinal(:final text):
+              _finishSay(text);
+          }
+        },
+        onError: (Object e) {
+          if (mounted) setState(() => _listening = false);
+        },
+        onDone: () => _finishSay(_lastPartial),
+      );
+    }
     _watchdog?.cancel();
     _watchdog = Timer(const Duration(seconds: 12), () {
       if (_listening && !_turnDone) {
@@ -193,7 +221,11 @@ class _PracticeScreenState extends State<PracticeScreen> {
 
   void _stopSay() {
     setState(() => _listening = false);
-    _recognizer.finish();
+    if (_useCloudAsr) {
+      _streamMic.stop();
+    } else {
+      _recognizer.finish();
+    }
     final String fallback = _lastPartial;
     Timer(const Duration(milliseconds: 1200), () {
       if (!_turnDone) _finishSay(fallback);
@@ -204,6 +236,8 @@ class _PracticeScreenState extends State<PracticeScreen> {
     _turnDone = true;
     _watchdog?.cancel();
     _asrSub?.cancel();
+    _streamSub?.cancel();
+    _streamMic.stop();
     _recognizer.cancel();
     if (_listening && mounted) setState(() => _listening = false);
   }
@@ -213,6 +247,8 @@ class _PracticeScreenState extends State<PracticeScreen> {
     _turnDone = true;
     _watchdog?.cancel();
     _asrSub?.cancel();
+    _streamSub?.cancel();
+    _streamMic.stop();
     if (mounted) {
       setState(() {
         _listening = false;
