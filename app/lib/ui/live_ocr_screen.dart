@@ -59,9 +59,11 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
   bool _disposed = false;
   String? _error;
   List<OcrBlock> _blocks = const <OcrBlock>[];
-  Size _imgSize = Size.zero;
   int _rotation = 90;
-  int _blockRot = 90; // rotation the current blocks' coordinates assume
+  // Fixed preview size (upright), set once from the camera at init — the preview
+  // is rendered from THIS, never from a per-frame OCR result, so it stays full
+  // screen and steady. OCR boxes share this same upright space.
+  double _puw = 0, _puh = 0;
   DateTime _lastOcr = DateTime.fromMillisecondsSinceEpoch(0);
   String _shownSig = ''; // signature of the reading currently on screen
   bool _frozen = false; // snapped — preview + overlay held still
@@ -108,12 +110,13 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
       }
       _cam = cam;
       _rotation = back.sensorOrientation;
-      // Seed the preview size from the camera right away (before any OCR frame),
-      // so the preview fills the screen immediately instead of starting tiny.
+      // Lock the preview size from the camera right away (upright). Everything
+      // renders from this fixed size, so the preview never resizes.
       final Size? ps = cam.value.previewSize;
       if (ps != null) {
-        _imgSize = ps; // raw (landscape) frame size
-        _blockRot = back.sensorOrientation;
+        final bool swap = _rotation == 90 || _rotation == 270;
+        _puw = swap ? ps.height : ps.width;
+        _puh = swap ? ps.width : ps.height;
       }
       await cam.startImageStream(_onFrame);
       if (mounted) setState(() => _error = null);
@@ -138,14 +141,12 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
       try {
         final Plane plane = image.planes.first;
         OcrFrame frame;
-        int blockRot;
         if (cloud) {
           // NV21 → upright JPEG (in an isolate so the preview stays smooth).
           final FrameJpeg jpeg = await compute(
               nv21ToUprightJpeg,
               FrameArgs(plane.bytes, image.width, image.height, _rotation));
           frame = await _vision.recognize(jpeg.bytes, _from);
-          blockRot = 0; // JPEG already upright → boxes are upright
         } else {
           frame = await _rec.recognizeBlocks(
             bytes: plane.bytes,
@@ -155,19 +156,17 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
             bytesPerRow: plane.bytesPerRow,
             langCode: _from,
           );
-          blockRot = _rotation;
         }
         if (!mounted) return;
         // Hold the current reading if the new one is essentially the same text —
         // this keeps the translation from changing while you hover over a sign.
+        // (Note: an empty cloud result = no text/timeout; ignore it so a transient
+        // miss doesn't blank the overlay.)
+        if (frame.blocks.isEmpty && _blocks.isNotEmpty && cloud) return;
         final String sig = frame.blocks.map((OcrBlock b) => b.text).join('|');
         if (_blocks.isNotEmpty && _similar(sig, _shownSig)) return;
         _shownSig = sig;
-        setState(() {
-          _blocks = frame.blocks;
-          _imgSize = frame.imageSize;
-          _blockRot = blockRot;
-        });
+        setState(() => _blocks = frame.blocks);
         for (final OcrBlock b in frame.blocks) {
           if (!_tr.containsKey(b.text)) unawaited(_translateBlock(b.text));
         }
@@ -363,9 +362,8 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
   /// Camera preview filling the view (cover) with the translations positioned on
   /// top of each detected block of text.
   Widget _previewWithOverlay(Size view) {
-    final bool swap = _blockRot == 90 || _blockRot == 270;
-    final double uw = swap ? _imgSize.height : _imgSize.width; // upright width
-    final double uh = swap ? _imgSize.width : _imgSize.height; // upright height
+    final double uw = _puw; // fixed upright width (from the camera, set at init)
+    final double uh = _puh; // fixed upright height
     final bool haveImg = uw > 0 && uh > 0;
     final double scale =
         haveImg ? math.max(view.width / uw, view.height / uh) : 1;
@@ -444,12 +442,14 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
               icon: const Icon(Icons.chevron_left, color: K.gold, size: 38),
               onPressed: () => Navigator.of(context).pop(),
             ),
-            Expanded(child: _langTab('Reading', _from, _pickFrom)),
+            // Same left/right order as the home language bar (your language on
+            // the left, the language you're reading on the right).
+            Expanded(child: _langTab('Show in', _into, _pickInto)),
             IconButton(
               icon: const Icon(Icons.swap_horiz, color: K.gold, size: 28),
               onPressed: _swap,
             ),
-            Expanded(child: _langTab('Show in', _into, _pickInto)),
+            Expanded(child: _langTab('Reading', _from, _pickFrom)),
             const SizedBox(width: 6),
           ],
         ),
