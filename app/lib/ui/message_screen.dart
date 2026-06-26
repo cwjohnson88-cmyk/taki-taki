@@ -131,8 +131,9 @@ class _MessageScreenState extends State<MessageScreen> {
       } else {
         _into = code;
       }
-      _result = '';
     });
+    // Re-translate the message into the new language instead of blanking it.
+    if (_input.text.trim().isNotEmpty) unawaited(_translate());
   }
 
   void _snack(String msg) {
@@ -259,6 +260,12 @@ class _MessageScreenState extends State<MessageScreen> {
     if (mounted) setState(() => _speaking = false);
   }
 
+  void _copy() {
+    if (_result.isEmpty) return;
+    Clipboard.setData(ClipboardData(text: _result));
+    _snack('Translation copied');
+  }
+
   Future<void> _save() async {
     if (_result.isEmpty) return;
     _saved ??= await SavedStore.load();
@@ -314,12 +321,16 @@ class _MessageScreenState extends State<MessageScreen> {
               right: languageName(_into),
               onTapLeft: () => _pickLang(from: true),
               onTapRight: () => _pickLang(from: false),
-              onSwap: () => setState(() {
-                final String t = _from;
-                _from = _into;
-                _into = t;
-                _result = '';
-              }),
+              onSwap: () {
+                setState(() {
+                  final String t = _from;
+                  _from = _into;
+                  _into = t;
+                });
+                // Keep the bottom box: re-translate the message into the new
+                // language (e.g. flip to type your language → theirs to send).
+                if (_input.text.trim().isNotEmpty) unawaited(_translate());
+              },
             ),
             const SizedBox(height: 8),
             // Their message goes in here.
@@ -407,6 +418,7 @@ class _MessageScreenState extends State<MessageScreen> {
                       letterSpacing: 0.5)),
               const Spacer(),
               if (_result.isNotEmpty) ...[
+                _boxIcon(Icons.copy, 'Copy', _copy),
                 _boxIcon(
                     _speaking ? Icons.volume_up : Icons.volume_up_outlined,
                     'Hear',

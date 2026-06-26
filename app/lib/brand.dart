@@ -14,7 +14,7 @@ abstract final class K {
   static const Color navy = Color(0xFF1C2E4A); // background
   static const Color navyPanel = Color(0xFF233A5E); // raised navy panels
   static const Color gold = Color(0xFFC9A24A); // borders + accents
-  static const Color cream = Color(0xFFF4EEDF); // tiles / cards / text on navy
+  static const Color cream = Color(0xFFEEE6CC); // tiles / cards (warmer cream)
   static const Color blue = Color(0xFF2C5AA0); // icons + "me" bubbles
   static const Color creamMuted = Color(0xFF6B7689); // muted text on cream
   static const Color navyMuted = Color(0xFF8A97AD); // muted text on navy

@@ -114,6 +114,9 @@ class _AmbientScreenState extends State<AmbientScreen> {
   // earbuds speak — physically separated, so no feedback.
   final List<String> _speakQueue = [];
   bool _speaking = false;
+  // While reading aloud (+ a short tail), ignore the mic so we don't pick up and
+  // re-translate our own voice (echo) — especially with language auto-detect on.
+  DateTime _muteUntil = DateTime.fromMillisecondsSinceEpoch(0);
 
   @override
   void dispose() {
@@ -193,6 +196,9 @@ class _AmbientScreenState extends State<AmbientScreen> {
     _streamSub = _streamMic.start(_source).listen(
       (SttPhrase p) {
         if (!_running) return;
+        // Drop anything heard while we're reading aloud (+ tail) — that's our own
+        // voice echoing back, not new speech.
+        if (_speaking || DateTime.now().isBefore(_muteUntil)) return;
         if (p.isFinal) {
           if (mounted) setState(() => _partial = '');
           final String? detected =
@@ -214,6 +220,11 @@ class _AmbientScreenState extends State<AmbientScreen> {
   /// happen concurrently (fire-and-forget) so the mic never stops.
   Future<void> _cycle() async {
     while (_running) {
+      // Don't listen while reading aloud (+ tail) — avoids hearing our own voice.
+      if (_speaking || DateTime.now().isBefore(_muteUntil)) {
+        await Future<void>.delayed(const Duration(milliseconds: 150));
+        continue;
+      }
       final String heard = await _listenOnce();
       if (!_running) break;
       final String t = heard.trim();
@@ -300,6 +311,9 @@ class _AmbientScreenState extends State<AmbientScreen> {
       await _speak(_speakQueue.removeAt(0));
     }
     _speaking = false;
+    // Keep ignoring the mic briefly so the speaker's tail / recognizer lag doesn't
+    // sneak the read-out back in.
+    _muteUntil = DateTime.now().add(const Duration(milliseconds: 800));
   }
 
   Future<void> _speak(String text) async {

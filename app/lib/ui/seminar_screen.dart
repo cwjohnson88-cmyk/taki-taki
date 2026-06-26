@@ -83,6 +83,7 @@ class _SeminarScreenState extends State<SeminarScreen> {
   SavedStore? _saved;
   final List<String> _speakQueue = [];
   bool _draining = false;
+  String _hostGender = 'male'; // the host's voice gender, from the broadcast
 
   // ---- shared ----
   String _partial = '';
@@ -196,8 +197,9 @@ class _SeminarScreenState extends State<SeminarScreen> {
   void _broadcast(String text) {
     setState(() => _lines.add(_Line(text, ''))); // host sees its own transcript
     _autoScroll();
-    final Uint8List bytes = Uint8List.fromList(
-        utf8.encode(jsonEncode(<String, String>{'t': text, 's': _lang})));
+    // Include the host's gender so each listener speaks it in the right voice.
+    final Uint8List bytes = Uint8List.fromList(utf8.encode(jsonEncode(
+        <String, String>{'t': text, 's': _lang, 'g': widget.prefs.ownerGender})));
     for (final String id in _listeners) {
       _link?.send(id, bytes);
     }
@@ -261,6 +263,7 @@ class _SeminarScreenState extends State<SeminarScreen> {
     }
     final String text = (msg['t'] ?? '') as String;
     final String src = (msg['s'] ?? 'en') as String;
+    _hostGender = (msg['g'] ?? _hostGender) as String; // host's voice
     if (text.trim().isEmpty) return;
 
     final _Line line = _Line(text, '…');
@@ -301,7 +304,8 @@ class _SeminarScreenState extends State<SeminarScreen> {
       }
       final String t = _speakQueue.removeAt(0);
       final Completer<void> c = Completer<void>();
-      final StreamSubscription<SynthEvent> s = _synth.speak(t, _lang).listen(
+      final StreamSubscription<SynthEvent> s =
+          _synth.speak(t, _lang, voiceGender: _hostGender).listen(
         (SynthEvent e) {
           if (e is SynthCompleted && !c.isCompleted) c.complete();
         },

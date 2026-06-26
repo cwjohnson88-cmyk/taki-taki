@@ -64,6 +64,43 @@ One host speaks; listeners hear/read it in their own language + can save notes.
        then Practice it → Reveal. The answer should look like the Learn card (clean buttons, not
        the old stacked ones) and the syllables should highlight when it speaks, same as Learn.
 
+---
+
+## Round 3 (latest — built 2026-06-24/25)
+✅ verified by me on device · ⬜ needs your eyes (voice / 2nd phone / real-world)
+
+**Learn & Practice**
+- 14. ⬜ **Learn highlight is now EXACT** (real word timings, not a guess): say a phrase → **Hear it**.
+       Each syllable should light up on time — no skipping ahead, no racing. Best seen with Thai/Chinese.
+- 15. ⬜ **Break it up** now highlights each piece as it speaks.
+- 16. ⬜ **No more voice flip-flop:** Hear it and Break it up use the SAME voice now; tapping over and
+       over stays the same speaker (was changing male/female).
+- 17. ⬜ **Speed button only sets speed** (1×→¾×→½×→⅓×); only **Hear it** plays.
+- 18. ⬜ **Practice "Say it"** shows your spoken words uncensored (was masking).
+
+**Quick Chat & Phone Link (live conversation — stays clean for the other person)**
+- 19. ⬜ **Replay voice:** tap a bubble to replay → plays in the correct gender voice (was always female).
+- 20. ⬜ **Accidental bad word:** YOU see it as "f***", but the other person gets it **removed entirely**
+       (clean translation, no trace). Try saying one and check the other phone.
+
+**Uncensored where it should be (NOT masked)**
+- 21. ⬜ **Learn / Practice "Say it" / Listen / Message** show your words + translations in full,
+       profanity included.
+
+**Listen**
+- 22. ⬜ **Auto-detect language:** speak a couple different languages at it — the "✨ Hearing (auto)"
+       label should switch on its own (covers the set language + 3 common ones: en/es/ru + your set one).
+
+**Camera**
+- 23. ⬜ **Live translate (point & read):** Camera → set Photo to a Latin language (e.g. Spanish) →
+       **Live translate** → point at a label; the translation appears live in the bottom panel.
+       (Thai/Russian show a "use photo" message — those are the future cloud/paid path.)
+
+**Already verified by me (sanity-check only)**
+- 24. ✅ Language **swap arrow** on Camera / Learn / Listen (one tap flips the two languages).
+- 25. ✅ **Message** — paste/type auto-translates (no button), voice-file transcribe, share-in, auto-detect.
+- 26. ✅ Tiles fit без scroll, black background, the redesigned Message two-box layout.
+
 ### Notes
 - Voice transcription + cloud translation use the paid/cloud path (your cost rule).
   Paste/type can run free/offline.
