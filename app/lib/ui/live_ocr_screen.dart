@@ -1,10 +1,12 @@
 /// Live Camera translate — point the phone at a sign/label/package and the
-/// translation appears continuously, no photo or cropping. On-device + FREE (ML
-/// Kit text recognition + offline translation) for Latin/Chinese/Japanese/Korean.
-/// Thai/Cyrillic aren't real-time on-device → use the photo flow (Camera) instead.
+/// translation appears **over the words themselves** (no photo, no box), so you
+/// see it in place. On-device + FREE (ML Kit text recognition + offline
+/// translation) for Latin/Chinese/Japanese/Korean. Thai/Cyrillic aren't real-time
+/// on-device → use the photo flow (Camera) instead.
 library;
 
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
@@ -35,16 +37,16 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
   final LiveTextRecognizer _rec = LiveTextRecognizer();
   final OfflineTranslator _translator = OfflineTranslator();
 
-  late String _from = widget.theirLang; // the language ON the package
+  late String _from = widget.theirLang; // the language ON the sign
   late String _into = widget.myLang; // show the translation in my language
 
-  bool _busy = false; // an OCR frame is being processed
-  bool _translating = false;
-  String? _pending; // newest text awaiting translation
-  String _recognized = '';
-  String _translated = '';
-  String? _error;
+  bool _busy = false;
   bool _disposed = false;
+  String? _error;
+  List<OcrBlock> _blocks = const <OcrBlock>[];
+  Size _imgSize = Size.zero;
+  int _rotation = 90;
+  final Map<String, String> _tr = <String, String>{}; // block text → translation
 
   @override
   void initState() {
@@ -73,7 +75,7 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
         back,
         ResolutionPreset.high,
         enableAudio: false,
-        imageFormatGroup: ImageFormatGroup.nv21, // single-plane, ML Kit-ready
+        imageFormatGroup: ImageFormatGroup.nv21,
       );
       await cam.initialize();
       if (_disposed) {
@@ -81,6 +83,7 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
         return;
       }
       _cam = cam;
+      _rotation = back.sensorOrientation;
       await cam.startImageStream(_onFrame);
       if (mounted) setState(() => _error = null);
     } catch (e) {
@@ -94,23 +97,23 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
     () async {
       try {
         final Plane plane = image.planes.first;
-        final String text = await _rec.recognize(
+        final OcrFrame frame = await _rec.recognizeBlocks(
           bytes: plane.bytes,
           width: image.width,
           height: image.height,
-          rotationDeg: _cam!.description.sensorOrientation,
+          rotationDeg: _rotation,
           bytesPerRow: plane.bytesPerRow,
           langCode: _from,
         );
-        final String trimmed = text.trim();
-        if (mounted && trimmed != _recognized) {
-          setState(() => _recognized = trimmed);
-          if (trimmed.isEmpty) {
-            setState(() => _translated = '');
-          } else {
-            unawaited(_translate(trimmed));
-          }
+        if (!mounted) return;
+        setState(() {
+          _blocks = frame.blocks;
+          _imgSize = frame.imageSize;
+        });
+        for (final OcrBlock b in frame.blocks) {
+          if (!_tr.containsKey(b.text)) unawaited(_translateBlock(b.text));
         }
+        if (_tr.length > 300) _tr.clear(); // keep the cache bounded
       } catch (e) {
         debugPrint('[liveOcr] $e');
       } finally {
@@ -119,32 +122,25 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
     }();
   }
 
-  Future<void> _translate(String text) async {
+  Future<void> _translateBlock(String text) async {
+    _tr[text] = ''; // in-progress (don't re-fire)
     if (languageFor(_from).mtCode == languageFor(_into).mtCode) {
-      if (mounted) setState(() => _translated = text);
+      _tr[text] = text;
+      if (mounted) setState(() {});
       return;
     }
-    if (_translating) {
-      _pending = text;
-      return;
-    }
-    _translating = true;
     String out = '';
     try {
       await for (final MtEvent e in _translator.translate(text, _from, _into)) {
         if (e is MtFinal) out = e.text;
       }
     } catch (_) {}
-    if (mounted) setState(() => _translated = out);
-    _translating = false;
-    final String? p = _pending;
-    _pending = null;
-    if (p != null && p != text) unawaited(_translate(p));
+    _tr[text] = out;
+    if (mounted) setState(() {});
   }
 
   Future<void> _swap() async {
     if (!isLiveOcrSupported(_into)) {
-      // Can't read the new "from" language live.
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
             content: Text(
@@ -156,8 +152,8 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
       final String t = _from;
       _from = _into;
       _into = t;
-      _recognized = '';
-      _translated = '';
+      _blocks = const <OcrBlock>[];
+      _tr.clear();
     });
   }
 
@@ -197,11 +193,88 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
                 : Stack(
                     fit: StackFit.expand,
                     children: [
-                      Center(child: CameraPreview(_cam!)),
+                      ClipRect(
+                        child: LayoutBuilder(
+                          builder: (BuildContext ctx, BoxConstraints c) {
+                            return _previewWithOverlay(
+                                Size(c.maxWidth, c.maxHeight));
+                          },
+                        ),
+                      ),
                       _topBar(),
-                      _resultPanel(),
+                      if (_blocks.isEmpty) _hint(),
                     ],
                   ),
+      ),
+    );
+  }
+
+  /// Camera preview filling the view (cover) with the translations positioned on
+  /// top of each detected block of text.
+  Widget _previewWithOverlay(Size view) {
+    final bool swap = _rotation == 90 || _rotation == 270;
+    final double uw = swap ? _imgSize.height : _imgSize.width; // upright width
+    final double uh = swap ? _imgSize.width : _imgSize.height; // upright height
+    final bool haveImg = uw > 0 && uh > 0;
+    final double scale =
+        haveImg ? math.max(view.width / uw, view.height / uh) : 1;
+    final double dispW = uw * scale;
+    final double dispH = uh * scale;
+    final double dx = (dispW - view.width) / 2;
+    final double dy = (dispH - view.height) / 2;
+
+    Rect mapBox(Rect b) => Rect.fromLTRB(
+          b.left * scale - dx,
+          b.top * scale - dy,
+          b.right * scale - dx,
+          b.bottom * scale - dy,
+        );
+
+    return Stack(
+      children: <Widget>[
+        // Preview, scaled to cover the view (excess cropped by the ClipRect).
+        Positioned(
+          left: -dx,
+          top: -dy,
+          width: haveImg ? dispW : view.width,
+          height: haveImg ? dispH : view.height,
+          child: haveImg
+              ? FittedBox(
+                  fit: BoxFit.fill,
+                  child: SizedBox(
+                      width: uw, height: uh, child: CameraPreview(_cam!)),
+                )
+              : CameraPreview(_cam!),
+        ),
+        if (haveImg)
+          for (final OcrBlock blk in _blocks)
+            _overlayLabel(mapBox(blk.box), _tr[blk.text] ?? ''),
+      ],
+    );
+  }
+
+  Widget _overlayLabel(Rect r, String text) {
+    if (text.isEmpty) return const SizedBox.shrink();
+    return Positioned(
+      left: r.left,
+      top: r.top,
+      width: r.width.clamp(40, 2000),
+      height: r.height.clamp(16, 2000),
+      child: Container(
+        alignment: Alignment.center,
+        padding: const EdgeInsets.symmetric(horizontal: 3),
+        decoration: BoxDecoration(
+          color: const Color(0xE6101A2E), // near-opaque navy
+          borderRadius: BorderRadius.circular(4),
+        ),
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(text,
+              style: const TextStyle(
+                  color: Color(0xFFF7F2E2),
+                  fontWeight: FontWeight.w700,
+                  height: 1.05)),
+        ),
       ),
     );
   }
@@ -238,43 +311,20 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
     );
   }
 
-  Widget _resultPanel() {
-    return Positioned(
-      left: 10,
-      right: 10,
-      bottom: 14,
-      child: Container(
-        constraints: const BoxConstraints(minHeight: 70),
-        padding: const EdgeInsets.all(14),
-        decoration: BoxDecoration(
-          color: const Color(0xF2F4EEDF), // cream ~95% opaque
-          borderRadius: BorderRadius.circular(K.rBox),
-          border: Border.all(color: K.gold, width: K.tileBorder),
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            if (_translated.isEmpty && _recognized.isEmpty)
-              const Text('Point the camera at the text…',
-                  style: TextStyle(color: K.creamMuted, fontSize: 17))
-            else ...[
-              Text(_translated.isEmpty ? '…' : _translated,
-                  style: const TextStyle(
-                      color: K.navy,
-                      fontSize: 22,
-                      height: 1.3,
-                      fontWeight: FontWeight.w700)),
-              if (_recognized.isNotEmpty) ...[
-                const SizedBox(height: 6),
-                Text(_recognized,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                        color: K.creamMuted, fontSize: 14)),
-              ],
-            ],
-          ],
+  Widget _hint() {
+    return const Positioned(
+      left: 0,
+      right: 0,
+      bottom: 40,
+      child: Center(
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 30),
+          child: Text('Point the camera at the text…',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 17,
+                  backgroundColor: Colors.black54)),
         ),
       ),
     );

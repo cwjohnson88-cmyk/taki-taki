@@ -2,10 +2,11 @@
 /// run on raw camera frames instead of a saved file. Free, on-device, real-time.
 /// Supports Latin / Chinese / Japanese / Korean / Devanagari (NOT Thai/Cyrillic —
 /// those are too slow on-device and use the photo flow / cloud). All ML Kit types
-/// stay in this file; callers pass plain bytes + metadata.
+/// stay in this file; callers pass plain bytes + metadata and get back plain
+/// text/boxes.
 library;
 
-import 'dart:ui' show Size;
+import 'dart:ui' show Rect, Size;
 
 import 'package:flutter/foundation.dart';
 import 'package:google_mlkit_text_recognition/google_mlkit_text_recognition.dart'
@@ -13,12 +14,27 @@ import 'package:google_mlkit_text_recognition/google_mlkit_text_recognition.dart
 
 import '../../languages.dart';
 
+/// One recognized block of text with its position in the frame (for overlaying
+/// the translation right on top of the words).
+class OcrBlock {
+  const OcrBlock(this.text, this.box);
+  final String text;
+  final Rect box; // in the frame's (rotation-corrected) coordinate space
+}
+
+/// All blocks in a frame + the frame's raw (sensor-orientation) size, so the UI
+/// can map boxes onto the on-screen preview.
+class OcrFrame {
+  const OcrFrame(this.blocks, this.imageSize);
+  final List<OcrBlock> blocks;
+  final Size imageSize;
+}
+
 class LiveTextRecognizer {
   final Map<mlkit.TextRecognitionScript, mlkit.TextRecognizer> _byScript = {};
 
-  /// Recognize text in one camera frame ([bytes] = NV21 on Android). [rotationDeg]
-  /// is the camera sensor orientation (0/90/180/270). [langCode] selects the
-  /// script. Returns the recognized text (may be empty).
+  /// Recognize text in one camera frame ([bytes] = NV21 on Android). Returns just
+  /// the full text (no positions).
   Future<String> recognize({
     required Uint8List bytes,
     required int width,
@@ -27,6 +43,32 @@ class LiveTextRecognizer {
     required int bytesPerRow,
     required String langCode,
   }) async {
+    final mlkit.RecognizedText r = await _process(
+        bytes, width, height, rotationDeg, bytesPerRow, langCode);
+    return r.text;
+  }
+
+  /// Recognize text + per-block positions, for overlaying translations.
+  Future<OcrFrame> recognizeBlocks({
+    required Uint8List bytes,
+    required int width,
+    required int height,
+    required int rotationDeg,
+    required int bytesPerRow,
+    required String langCode,
+  }) async {
+    final mlkit.RecognizedText r = await _process(
+        bytes, width, height, rotationDeg, bytesPerRow, langCode);
+    final List<OcrBlock> blocks = <OcrBlock>[];
+    for (final mlkit.TextBlock b in r.blocks) {
+      final String t = b.text.trim();
+      if (t.isNotEmpty) blocks.add(OcrBlock(t, b.boundingBox));
+    }
+    return OcrFrame(blocks, Size(width.toDouble(), height.toDouble()));
+  }
+
+  Future<mlkit.RecognizedText> _process(Uint8List bytes, int width, int height,
+      int rotationDeg, int bytesPerRow, String langCode) {
     final mlkit.TextRecognitionScript script =
         _script(languageFor(langCode).ocrScript);
     final mlkit.TextRecognizer rec = _byScript.putIfAbsent(
@@ -43,8 +85,7 @@ class LiveTextRecognizer {
         bytesPerRow: bytesPerRow,
       ),
     );
-    final mlkit.RecognizedText result = await rec.processImage(input);
-    return result.text;
+    return rec.processImage(input);
   }
 
   mlkit.TextRecognitionScript _script(OcrScript s) => switch (s) {
