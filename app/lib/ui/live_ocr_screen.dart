@@ -105,6 +105,13 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
       }
       _cam = cam;
       _rotation = back.sensorOrientation;
+      // Seed the preview size from the camera right away (before any OCR frame),
+      // so the preview fills the screen immediately instead of starting tiny.
+      final Size? ps = cam.value.previewSize;
+      if (ps != null) {
+        _imgSize = ps; // raw (landscape) frame size
+        _blockRot = back.sensorOrientation;
+      }
       await cam.startImageStream(_onFrame);
       if (mounted) setState(() => _error = null);
     } catch (e) {
