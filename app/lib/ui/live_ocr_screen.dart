@@ -23,6 +23,7 @@ import '../pipeline/adapters/live_text_recognizer.dart';
 import '../pipeline/adapters/offline_translator.dart';
 import '../pipeline/pipeline_events.dart';
 import '../pipeline/translator.dart';
+import 'ocr_screen.dart';
 
 class LiveOcrScreen extends StatefulWidget {
   const LiveOcrScreen({
@@ -61,7 +62,9 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
   Size _imgSize = Size.zero;
   int _rotation = 90;
   int _blockRot = 90; // rotation the current blocks' coordinates assume
-  DateTime _lastCloud = DateTime.fromMillisecondsSinceEpoch(0);
+  DateTime _lastOcr = DateTime.fromMillisecondsSinceEpoch(0);
+  String _shownSig = ''; // signature of the reading currently on screen
+  bool _frozen = false; // snapped — preview + overlay held still
   final Map<String, String> _tr = <String, String>{}; // block text → translation
 
   /// Can we read this language live? ML Kit scripts on-device (free), or anything
@@ -120,21 +123,23 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
   }
 
   void _onFrame(CameraImage image) {
-    if (_busy || _disposed || _cam == null || !_canRead(_from)) return;
-    final bool cloud = !isLiveOcrSupported(_from); // Thai/Cyrillic/Arabic → Vision
-    if (cloud) {
-      if (widget.apiKey.isEmpty) return;
-      // Throttle cloud calls (cost + latency) — once every ~1.3s.
-      if (DateTime.now().difference(_lastCloud).inMilliseconds < 1300) return;
+    if (_busy || _disposed || _frozen || _cam == null || !_canRead(_from)) {
+      return;
     }
+    final bool cloud = !isLiveOcrSupported(_from); // Thai/Cyrillic/Arabic → Vision
+    if (cloud && widget.apiKey.isEmpty) return;
+    // Throttle so the overlay holds still instead of re-reading every frame
+    // (cloud is also a per-call cost). This is what stops the rapid flicker.
+    final int gap = cloud ? 1300 : 650;
+    if (DateTime.now().difference(_lastOcr).inMilliseconds < gap) return;
     _busy = true;
+    _lastOcr = DateTime.now();
     () async {
       try {
         final Plane plane = image.planes.first;
         OcrFrame frame;
         int blockRot;
         if (cloud) {
-          _lastCloud = DateTime.now();
           // NV21 → upright JPEG (in an isolate so the preview stays smooth).
           final FrameJpeg jpeg = await compute(
               nv21ToUprightJpeg,
@@ -153,6 +158,11 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
           blockRot = _rotation;
         }
         if (!mounted) return;
+        // Hold the current reading if the new one is essentially the same text —
+        // this keeps the translation from changing while you hover over a sign.
+        final String sig = frame.blocks.map((OcrBlock b) => b.text).join('|');
+        if (_blocks.isNotEmpty && _similar(sig, _shownSig)) return;
+        _shownSig = sig;
         setState(() {
           _blocks = frame.blocks;
           _imgSize = frame.imageSize;
@@ -168,6 +178,26 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
         _busy = false;
       }
     }();
+  }
+
+  /// Two readings are "the same scene" when their characters mostly overlap, so
+  /// OCR noise frame-to-frame doesn't redraw (and re-translate) the overlay.
+  static bool _similar(String a, String b) {
+    final String na = a.toLowerCase().replaceAll(RegExp(r'\s+'), '');
+    final String nb = b.toLowerCase().replaceAll(RegExp(r'\s+'), '');
+    if (na == nb) return true;
+    if (na.isEmpty || nb.isEmpty) return false;
+    final Map<int, int> fa = <int, int>{};
+    for (final int c in na.codeUnits) {
+      fa[c] = (fa[c] ?? 0) + 1;
+    }
+    int common = 0;
+    final Map<int, int> fb = <int, int>{};
+    for (final int c in nb.codeUnits) {
+      fb[c] = (fb[c] ?? 0) + 1;
+      if (fb[c]! <= (fa[c] ?? 0)) common++;
+    }
+    return 2 * common / (na.length + nb.length) > 0.85;
   }
 
   Future<void> _translateBlock(String text) async {
@@ -196,13 +226,85 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
       }
       return;
     }
+    await _resumeIfFrozen();
     setState(() {
       final String t = _from;
       _from = _into;
       _into = t;
       _blocks = const <OcrBlock>[];
       _tr.clear();
+      _shownSig = '';
     });
+  }
+
+  /// Snap: freeze the picture + translation so you can read it without it
+  /// changing. Tap again to go back to live scanning.
+  Future<void> _toggleFreeze() async {
+    final CameraController? cam = _cam;
+    if (cam == null) return;
+    try {
+      if (_frozen) {
+        await cam.resumePreview();
+      } else {
+        await cam.pausePreview();
+      }
+    } catch (_) {}
+    if (mounted) setState(() => _frozen = !_frozen);
+  }
+
+  Future<void> _resumeIfFrozen() async {
+    if (!_frozen) return;
+    try {
+      await _cam?.resumePreview();
+    } catch (_) {}
+    if (mounted) setState(() => _frozen = false);
+  }
+
+  Future<void> _pickFrom() async {
+    await _resumeIfFrozen();
+    if (!mounted) return;
+    final String? code = await kLanguageSheet(context,
+        current: _from, title: 'Language to read');
+    if (code == null || code == _from) return;
+    if (!_canRead(code)) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+            content: Text(
+                'Live reading isn\'t available for ${languageName(code)} — add a Google key in Settings, or use a photo.')));
+      }
+      return;
+    }
+    setState(() {
+      _from = code;
+      _blocks = const <OcrBlock>[];
+      _tr.clear();
+      _shownSig = '';
+    });
+  }
+
+  Future<void> _pickInto() async {
+    await _resumeIfFrozen();
+    if (!mounted) return;
+    final String? code = await kLanguageSheet(context,
+        current: _into, title: 'Show translation in');
+    if (code == null || code == _into) return;
+    setState(() {
+      _into = code;
+      _tr.clear();
+      _shownSig = '';
+    });
+    for (final OcrBlock b in _blocks) {
+      unawaited(_translateBlock(b.text));
+    }
+  }
+
+  Future<void> _openPhoto() async {
+    await _resumeIfFrozen();
+    if (!mounted) return;
+    await Navigator.of(context).push(MaterialPageRoute<void>(
+      builder: (_) =>
+          OcrScreen(myLang: _into, theirLang: _from, apiKey: widget.apiKey),
+    ));
   }
 
   @override
@@ -250,7 +352,8 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
                         ),
                       ),
                       _topBar(),
-                      if (_blocks.isEmpty) _hint(),
+                      if (_blocks.isEmpty && !_frozen) _hint(),
+                      _bottomBar(),
                     ],
                   ),
       ),
@@ -333,26 +436,100 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
       left: 0,
       right: 0,
       child: Container(
-        padding: const EdgeInsets.fromLTRB(6, 6, 10, 8),
+        padding: const EdgeInsets.fromLTRB(2, 4, 6, 8),
         color: Colors.black54,
         child: Row(
           children: [
             IconButton(
-              icon: const Icon(Icons.chevron_left, color: K.gold, size: 40),
+              icon: const Icon(Icons.chevron_left, color: K.gold, size: 38),
               onPressed: () => Navigator.of(context).pop(),
             ),
-            Expanded(
-              child: Text('${languageName(_from)}  →  ${languageName(_into)}',
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(
-                      color: K.cream,
-                      fontSize: 18,
-                      fontWeight: FontWeight.w600)),
-            ),
+            Expanded(child: _langTab('Reading', _from, _pickFrom)),
             IconButton(
-              icon: const Icon(Icons.swap_horiz, color: K.gold, size: 30),
+              icon: const Icon(Icons.swap_horiz, color: K.gold, size: 28),
               onPressed: _swap,
             ),
+            Expanded(child: _langTab('Show in', _into, _pickInto)),
+            const SizedBox(width: 6),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _langTab(String label, String code, VoidCallback onTap) {
+    return InkWell(
+      onTap: onTap,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(label,
+              style: const TextStyle(color: K.gold, fontSize: 11)),
+          const SizedBox(height: 1),
+          Text(languageName(code),
+              textAlign: TextAlign.center,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(
+                  color: K.cream, fontSize: 17, fontWeight: FontWeight.w600)),
+        ],
+      ),
+    );
+  }
+
+  Widget _bottomBar() {
+    return Positioned(
+      bottom: 0,
+      left: 0,
+      right: 0,
+      child: Container(
+        padding: const EdgeInsets.fromLTRB(20, 12, 20, 22),
+        color: Colors.black54,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            // Crop & read a still photo — the careful read for hard text.
+            _smallAction(Icons.crop, 'Photo', _openPhoto),
+            // Shutter — freeze the picture + translation so you can read it.
+            GestureDetector(
+              onTap: _toggleFreeze,
+              child: Container(
+                width: 70,
+                height: 70,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: _frozen ? K.gold : Colors.transparent,
+                  border: Border.all(color: K.cream, width: 4),
+                ),
+                child: Icon(_frozen ? Icons.play_arrow : Icons.camera,
+                    color: _frozen ? K.navy : K.cream, size: 34),
+              ),
+            ),
+            // Balance the row (and label what the shutter does).
+            SizedBox(
+              width: 56,
+              child: Text(_frozen ? 'Resume' : 'Snap',
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(color: K.cream, fontSize: 13)),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _smallAction(IconData icon, String label, VoidCallback onTap) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(12),
+      child: Padding(
+        padding: const EdgeInsets.all(4),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icon, color: K.cream, size: 30),
+            const SizedBox(height: 2),
+            Text(label, style: const TextStyle(color: K.cream, fontSize: 13)),
           ],
         ),
       ),
@@ -363,7 +540,7 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
     return const Positioned(
       left: 0,
       right: 0,
-      bottom: 40,
+      bottom: 130,
       child: Center(
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: 30),

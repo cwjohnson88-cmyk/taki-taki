@@ -16,7 +16,6 @@ import '../pipeline/adapters/routing_text_recognizer.dart';
 import '../pipeline/adapters/tesseract_text_recognizer.dart';
 import '../pipeline/image_text_recognizer.dart';
 import '../pipeline/pipeline_events.dart';
-import 'live_ocr_screen.dart';
 
 class OcrScreen extends StatefulWidget {
   const OcrScreen({
@@ -267,19 +266,6 @@ class _OcrScreenState extends State<OcrScreen> {
               ),
             ),
             const SizedBox(height: 10),
-            // Live: point at the text and read it continuously (no photo).
-            KActionButton(
-              icon: Icons.center_focus_strong,
-              label: 'Live translate (point & read)',
-              onTap: _busy
-                  ? null
-                  : () => Navigator.of(context).push(MaterialPageRoute<void>(
-                        builder: (_) => LiveOcrScreen(
-                            myLang: _displayLang,
-                            theirLang: _ocrLang,
-                            apiKey: widget.apiKey),
-                      )),
-            ),
             if (!isOcrSupported(widget.theirLang))
               Padding(
                 padding: const EdgeInsets.only(top: 8),

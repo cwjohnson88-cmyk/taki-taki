@@ -11,8 +11,8 @@ import '../languages.dart';
 import '../phrasebook/phrasebook.dart';
 import '../turn/turn_machine.dart';
 import 'ambient_screen.dart';
+import 'live_ocr_screen.dart';
 import 'message_screen.dart';
-import 'ocr_screen.dart';
 import 'paired_screen.dart';
 import 'saved_screen.dart';
 import 'seminar_screen.dart';
@@ -173,7 +173,7 @@ class HomeHubScreen extends StatelessWidget {
                       label: 'Camera',
                       onTap: () => _push(
                           context,
-                          OcrScreen(
+                          LiveOcrScreen(
                               myLang: machine.myLang,
                               theirLang: machine.theirLang,
                               apiKey: prefs.googleApiKey)),
