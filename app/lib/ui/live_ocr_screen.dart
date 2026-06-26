@@ -25,6 +25,9 @@ import '../pipeline/pipeline_events.dart';
 import '../pipeline/translator.dart';
 import 'ocr_screen.dart';
 
+/// Temporary: log the OCR reading + where each label lands, for live tuning.
+const bool _kDbgOverlay = true;
+
 class LiveOcrScreen extends StatefulWidget {
   const LiveOcrScreen({
     super.key,
@@ -66,6 +69,7 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
   double _puw = 0, _puh = 0;
   DateTime _lastOcr = DateTime.fromMillisecondsSinceEpoch(0);
   String _shownSig = ''; // signature of the reading currently on screen
+  String _loggedSig = ''; // last reading we logged (diagnostics)
   bool _frozen = false; // snapped — preview + overlay held still
   final Map<String, String> _tr = <String, String>{}; // block text → translation
 
@@ -158,16 +162,20 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
           );
         }
         if (!mounted) return;
+        // Keep only blocks actually in the language you're reading — drop text
+        // that's already in your own language (e.g. English signage while reading
+        // Thai) instead of pointlessly translating it onto itself.
+        final List<OcrBlock> blocks = _onlySourceLanguage(frame.blocks);
         // Hold the current reading if the new one is essentially the same text —
         // this keeps the translation from changing while you hover over a sign.
-        // (Note: an empty cloud result = no text/timeout; ignore it so a transient
-        // miss doesn't blank the overlay.)
-        if (frame.blocks.isEmpty && _blocks.isNotEmpty && cloud) return;
-        final String sig = frame.blocks.map((OcrBlock b) => b.text).join('|');
+        // (An empty cloud result = no text/timeout; ignore it so a transient miss
+        // doesn't blank the overlay.)
+        if (blocks.isEmpty && _blocks.isNotEmpty && cloud) return;
+        final String sig = blocks.map((OcrBlock b) => b.text).join('|');
         if (_blocks.isNotEmpty && _similar(sig, _shownSig)) return;
         _shownSig = sig;
-        setState(() => _blocks = frame.blocks);
-        for (final OcrBlock b in frame.blocks) {
+        setState(() => _blocks = blocks);
+        for (final OcrBlock b in blocks) {
           if (!_tr.containsKey(b.text)) unawaited(_translateBlock(b.text));
         }
         if (_tr.length > 300) _tr.clear(); // keep the cache bounded
@@ -177,6 +185,19 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
         _busy = false;
       }
     }();
+  }
+
+  /// In a mixed-language view, keep only the blocks written in the language being
+  /// read, so text already in your own language isn't translated onto itself. If
+  /// the two languages share a script (e.g. Spanish → English) we can't tell them
+  /// apart, so keep everything.
+  List<OcrBlock> _onlySourceLanguage(List<OcrBlock> blocks) {
+    final OcrScript src = languageFor(_from).ocrScript;
+    final OcrScript tgt = languageFor(_into).ocrScript;
+    if (src == tgt) return blocks;
+    return blocks
+        .where((OcrBlock b) => textInScript(b.text, src))
+        .toList(growable: false);
   }
 
   /// Two readings are "the same scene" when their characters mostly overlap, so
@@ -206,9 +227,20 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
       if (mounted) setState(() {});
       return;
     }
+    // Reading a non-Latin language: strip any Latin run (romanization / other-
+    // language text lumped into the same block) so the translator gets clean
+    // source text. Digits and punctuation are kept.
+    String input = text;
+    if (languageFor(_from).ocrScript != OcrScript.latin) {
+      final String stripped = text
+          .replaceAll(RegExp(r'[A-Za-z]+'), ' ')
+          .replaceAll(RegExp(r'\s+'), ' ')
+          .trim();
+      if (stripped.isNotEmpty) input = stripped;
+    }
     String out = '';
     try {
-      await for (final MtEvent e in _translator.translate(text, _from, _into)) {
+      await for (final MtEvent e in _translator.translate(input, _from, _into)) {
         if (e is MtFinal) out = e.text;
       }
     } catch (_) {}
@@ -378,6 +410,20 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
           b.right * scale - dx,
           b.bottom * scale - dy,
         );
+
+    if (_kDbgOverlay && _shownSig != _loggedSig) {
+      _loggedSig = _shownSig;
+      debugPrint('[ocrdbg] view=${view.width.toInt()}x${view.height.toInt()} '
+          'up=${uw.toInt()}x${uh.toInt()} scale=${scale.toStringAsFixed(3)} '
+          'dx=${dx.toInt()} dy=${dy.toInt()} blocks=${_blocks.length}');
+      for (final OcrBlock blk in _blocks) {
+        final Rect r = mapBox(blk.box);
+        debugPrint('[ocrdbg]  "${blk.text}" -> "${_tr[blk.text] ?? '…'}" '
+            'box=${blk.box.left.toInt()},${blk.box.top.toInt()},'
+            '${blk.box.right.toInt()},${blk.box.bottom.toInt()} '
+            'screen=${r.left.toInt()},${r.top.toInt()},${r.right.toInt()},${r.bottom.toInt()}');
+      }
+    }
 
     return Stack(
       children: <Widget>[

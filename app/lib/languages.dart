@@ -173,6 +173,24 @@ bool isOcrSupported(String code) {
 bool isLiveOcrSupported(String code) =>
     kMlKitScripts.contains(languageFor(code).ocrScript);
 
+/// Does [text] contain any character written in [script]? Used to tell, in a
+/// mixed-language camera view, which blocks are actually in the language you're
+/// reading (vs. text that's already in your own language and shouldn't be
+/// re-translated).
+bool textInScript(String text, OcrScript script) {
+  final RegExp re = switch (script) {
+    OcrScript.thai => RegExp(r'[฀-๿]'),
+    OcrScript.cyrillic => RegExp(r'[Ѐ-ӿ]'),
+    OcrScript.arabic => RegExp(r'[؀-ۿ]'),
+    OcrScript.devanagari => RegExp(r'[ऀ-ॿ]'),
+    OcrScript.chinese => RegExp(r'[一-鿿]'),
+    OcrScript.japanese => RegExp(r'[぀-ヿ一-鿿]'),
+    OcrScript.korean => RegExp(r'[가-힯ᄀ-ᇿ]'),
+    OcrScript.latin => RegExp(r'[A-Za-z]'),
+  };
+  return re.hasMatch(text);
+}
+
 /// Languages whose gender is *grammatical agreement* (scattered across the
 /// sentence) — these need the LLM to gender free-form output correctly. Thai is
 /// NOT here: its gender is a fixed particle swap handled offline. Others use no
