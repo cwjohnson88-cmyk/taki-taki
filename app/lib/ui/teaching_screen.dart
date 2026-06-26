@@ -245,27 +245,32 @@ class _TeachingScreenState extends State<TeachingScreen> {
     final List<String> units = syllabify(r.translation, _theirLang);
     _tts.stop();
     _hi.stop();
-    // Exact karaoke highlight: synthesize with timepoints, then drive the
-    // highlight off the real per-word timings. Falls back to the estimate if the
-    // marked path is unavailable (no key / offline).
-    final MarkedSpeech? marked = await _cloudTts.prepareMarked(units, _theirLang,
-        voiceGender: genderToString(_gender), rate: rt);
-    if (!mounted) return;
-    if (marked != null) {
-      _cloudTts.playFile(marked.path).listen((SynthEvent e) {
-        if (e is SynthStarted) {
-          _hi.startMarked(marked.startSec);
-        } else if (e is SynthCompleted) {
-          _hi.stop();
-        }
-      }, onError: (_) => _hi.stop());
-    } else {
-      _hi.startProgress(units, rate: rt);
-      _tts
-          .speak(r.translation, _theirLang,
-              voiceGender: genderToString(_gender), rate: rt)
-          .listen(_hi.onEvent, onError: (_) => _hi.stop(), onDone: _hi.stop);
+    // Word-separated languages (German, etc.): EXACT timepoint highlight — marks
+    // fall on natural word gaps so the audio is fine. Per-character languages
+    // (Thai/CJK): marks between every glyph make Google read letter-by-letter, so
+    // use NATURAL synthesis + an estimated highlight instead.
+    if (!perCharLang(_theirLang)) {
+      final MarkedSpeech? marked = await _cloudTts.prepareMarked(
+          units, _theirLang,
+          voiceGender: genderToString(_gender), rate: rt);
+      if (!mounted) return;
+      if (marked != null) {
+        _cloudTts.playFile(marked.path).listen((SynthEvent e) {
+          if (e is SynthStarted) {
+            _hi.startMarked(marked.startSec);
+          } else if (e is SynthCompleted) {
+            _hi.stop();
+          }
+        }, onError: (_) => _hi.stop());
+        return;
+      }
     }
+    if (!mounted) return;
+    _hi.startProgress(units, rate: rt);
+    _tts
+        .speak(r.translation, _theirLang,
+            voiceGender: genderToString(_gender), rate: rt)
+        .listen(_hi.onEvent, onError: (_) => _hi.stop(), onDone: _hi.stop);
   }
 
   /// Tap-cycle the playback speed (1× → ¾× → ½× → ⅓×). Only SETS the speed — it
@@ -291,16 +296,19 @@ class _TeachingScreenState extends State<TeachingScreen> {
     final List<String> units = syllabify(r.translation.trim(), _theirLang);
     _tts.stop();
     setState(() => _breakingDown = true);
+    final bool perChar = perCharLang(_theirLang);
     for (int i = 0; i < units.length; i++) {
       if (!mounted || !_breakingDown) break;
       _hi.setActiveIndex(i);
       try {
-        // Use the SAME voice as "Hear it" (the marked path) so the speaker doesn't
-        // change between buttons.
-        final MarkedSpeech? m = await _cloudTts.prepareMarked(
-            <String>[units[i]], _theirLang,
-            voiceGender: genderToString(_gender), rate: 0.7);
-        if (!mounted || !_breakingDown) break;
+        // Word langs: marked voice (matches "Hear it"). Per-char langs: natural
+        // synthesis (marks would read letter-by-letter).
+        MarkedSpeech? m;
+        if (!perChar) {
+          m = await _cloudTts.prepareMarked(<String>[units[i]], _theirLang,
+              voiceGender: genderToString(_gender), rate: 0.7);
+          if (!mounted || !_breakingDown) break;
+        }
         if (m != null) {
           await _cloudTts.playFile(m.path).drain<void>();
         } else {

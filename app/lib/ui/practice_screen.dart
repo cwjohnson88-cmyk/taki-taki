@@ -122,23 +122,28 @@ class _PracticeScreenState extends State<PracticeScreen> {
     final List<String> units = syllabify(text, tgt);
     _tts.stop();
     _hi.stop();
-    final MarkedSpeech? marked = await _cloudTts.prepareMarked(units, tgt,
-        voiceGender: _gender(), rate: rt);
-    if (!mounted) return;
-    if (marked != null) {
-      _cloudTts.playFile(marked.path).listen((SynthEvent e) {
-        if (e is SynthStarted) {
-          _hi.startMarked(marked.startSec);
-        } else if (e is SynthCompleted) {
-          _hi.stop();
-        }
-      }, onError: (_) => _hi.stop());
-    } else {
-      _hi.startProgress(units, rate: rt);
-      _tts
-          .speak(text, tgt, voiceGender: _gender(), rate: rt)
-          .listen(_hi.onEvent, onError: (_) => _hi.stop(), onDone: _hi.stop);
+    // Per-character languages (Thai/CJK) read letter-by-letter with marks → use
+    // natural synthesis + estimate; word langs get the exact timepoint highlight.
+    if (!perCharLang(tgt)) {
+      final MarkedSpeech? marked = await _cloudTts.prepareMarked(units, tgt,
+          voiceGender: _gender(), rate: rt);
+      if (!mounted) return;
+      if (marked != null) {
+        _cloudTts.playFile(marked.path).listen((SynthEvent e) {
+          if (e is SynthStarted) {
+            _hi.startMarked(marked.startSec);
+          } else if (e is SynthCompleted) {
+            _hi.stop();
+          }
+        }, onError: (_) => _hi.stop());
+        return;
+      }
     }
+    if (!mounted) return;
+    _hi.startProgress(units, rate: rt);
+    _tts
+        .speak(text, tgt, voiceGender: _gender(), rate: rt)
+        .listen(_hi.onEvent, onError: (_) => _hi.stop(), onDone: _hi.stop);
   }
 
   void _cycleSpeed() {
