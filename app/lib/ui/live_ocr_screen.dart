@@ -6,11 +6,14 @@
 library;
 
 import 'dart:async';
+import 'dart:io';
 import 'dart:math' as math;
+import 'dart:typed_data';
 
 import 'package:camera/camera.dart';
 import 'package:flutter/foundation.dart' show compute;
 import 'package:flutter/material.dart';
+import 'package:gal/gal.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import '../brand.dart';
@@ -20,10 +23,13 @@ import '../pipeline/adapters/frame_to_jpeg.dart';
 import '../pipeline/adapters/google_cloud_translator.dart';
 import '../pipeline/adapters/hybrid_translator.dart';
 import '../pipeline/adapters/live_text_recognizer.dart';
+import '../pipeline/adapters/mlkit_text_recognizer.dart';
 import '../pipeline/adapters/offline_translator.dart';
+import '../pipeline/adapters/routing_text_recognizer.dart';
+import '../pipeline/adapters/tesseract_text_recognizer.dart';
+import '../pipeline/image_text_recognizer.dart';
 import '../pipeline/pipeline_events.dart';
 import '../pipeline/translator.dart';
-import 'ocr_screen.dart';
 
 /// Temporary: log the OCR reading + where each label lands, for live tuning.
 const bool _kDbgOverlay = true;
@@ -47,6 +53,10 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
     with WidgetsBindingObserver {
   CameraController? _cam;
   final LiveTextRecognizer _rec = LiveTextRecognizer();
+  // On-device recognizer for a captured still (works offline): ML Kit for
+  // Latin/CJK, Tesseract for Thai.
+  final ImageTextRecognizer _stillRec =
+      RoutingTextRecognizer(MlKitTextRecognizer(), TesseractTextRecognizer());
   late final CloudVisionOcr _vision = CloudVisionOcr(() => widget.apiKey);
   final OfflineTranslator _offline = OfflineTranslator();
   late final Translator _translator = HybridTranslator(
@@ -70,8 +80,13 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
   DateTime _lastOcr = DateTime.fromMillisecondsSinceEpoch(0);
   String _shownSig = ''; // signature of the reading currently on screen
   String _loggedSig = ''; // last reading we logged (diagnostics)
-  bool _frozen = false; // snapped — preview + overlay held still
   final Map<String, String> _tr = <String, String>{}; // block text → translation
+  // Captured-still state: when _photoPath != null we show the frozen photo +
+  // its translation instead of the live view.
+  String? _photoPath;
+  String _photoText = '';
+  String _photoTrans = '';
+  bool _capturing = false;
 
   /// Can we read this language live? ML Kit scripts on-device (free), or anything
   /// when a cloud key is set (Vision — paid).
@@ -130,7 +145,12 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
   }
 
   void _onFrame(CameraImage image) {
-    if (_busy || _disposed || _frozen || _cam == null || !_canRead(_from)) {
+    if (_busy ||
+        _disposed ||
+        _photoPath != null ||
+        _capturing ||
+        _cam == null ||
+        !_canRead(_from)) {
       return;
     }
     final bool cloud = !isLiveOcrSupported(_from); // Thai/Cyrillic/Arabic → Vision
@@ -257,7 +277,7 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
       }
       return;
     }
-    await _resumeIfFrozen();
+    await _resumeLive();
     setState(() {
       final String t = _from;
       _from = _into;
@@ -268,31 +288,87 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
     });
   }
 
-  /// Snap: freeze the picture + translation so you can read it without it
-  /// changing. Tap again to go back to live scanning.
-  Future<void> _toggleFreeze() async {
+  /// Take a real photo: capture, save to the gallery, recognize + translate it
+  /// (cloud Vision when online, on-device when offline), all on this page.
+  Future<void> _capture() async {
     final CameraController? cam = _cam;
-    if (cam == null) return;
+    if (cam == null || _capturing || _photoPath != null) return;
+    setState(() => _capturing = true);
     try {
-      if (_frozen) {
-        await cam.resumePreview();
-      } else {
-        await cam.pausePreview();
+      try {
+        await cam.stopImageStream();
+      } catch (_) {}
+      final XFile shot = await cam.takePicture();
+      // Auto-save to the phone's gallery (don't fail the flow if it can't).
+      unawaited(_saveToGallery(shot.path));
+
+      // Recognize: prefer cloud Vision online (best for Thai etc.); fall back to
+      // on-device (works fully offline).
+      String recognized = '';
+      if (!isLiveOcrSupported(_from) && widget.apiKey.isNotEmpty) {
+        try {
+          final Uint8List bytes = await File(shot.path).readAsBytes();
+          final OcrFrame frame = await _vision.recognize(bytes, _from);
+          recognized = _onlySourceLanguage(frame.blocks)
+              .map((OcrBlock b) => b.text)
+              .join('\n');
+        } catch (_) {}
       }
-    } catch (_) {}
-    if (mounted) setState(() => _frozen = !_frozen);
+      if (recognized.trim().isEmpty) {
+        try {
+          recognized = (await _stillRec.recognize(shot.path, _from)).trim();
+        } catch (_) {}
+      }
+      if (!mounted) return;
+      setState(() {
+        _photoPath = shot.path;
+        _photoText = recognized;
+        _photoTrans = '';
+      });
+      if (recognized.isNotEmpty) {
+        final String t = await _translateStill(recognized);
+        if (mounted && _photoPath == shot.path) {
+          setState(() => _photoTrans = t);
+        }
+      }
+    } catch (e) {
+      debugPrint('[capture] $e');
+      await _resumeLive(); // capture failed → back to live
+    } finally {
+      if (mounted) setState(() => _capturing = false);
+    }
   }
 
-  Future<void> _resumeIfFrozen() async {
-    if (!_frozen) return;
+  Future<void> _saveToGallery(String path) async {
     try {
-      await _cam?.resumePreview();
-    } catch (_) {}
-    if (mounted) setState(() => _frozen = false);
+      if (!await Gal.hasAccess()) await Gal.requestAccess();
+      await Gal.putImage(path, album: 'Kalam');
+    } catch (e) {
+      debugPrint('[save] $e');
+    }
+  }
+
+  /// Discard the captured photo and go back to live scanning.
+  Future<void> _resumeLive() async {
+    final CameraController? cam = _cam;
+    if (mounted) {
+      setState(() {
+        _photoPath = null;
+        _photoText = '';
+        _photoTrans = '';
+        _blocks = const <OcrBlock>[];
+        _shownSig = '';
+      });
+    }
+    if (cam != null && cam.value.isInitialized && !cam.value.isStreamingImages) {
+      try {
+        await cam.startImageStream(_onFrame);
+      } catch (_) {}
+    }
   }
 
   Future<void> _pickFrom() async {
-    await _resumeIfFrozen();
+    if (_photoPath != null) await _resumeLive();
     if (!mounted) return;
     final String? code = await kLanguageSheet(context,
         current: _from, title: 'Language to read');
@@ -314,7 +390,7 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
   }
 
   Future<void> _pickInto() async {
-    await _resumeIfFrozen();
+    if (_photoPath != null) await _resumeLive();
     if (!mounted) return;
     final String? code = await kLanguageSheet(context,
         current: _into, title: 'Show translation in');
@@ -329,13 +405,25 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
     }
   }
 
-  Future<void> _openPhoto() async {
-    await _resumeIfFrozen();
-    if (!mounted) return;
-    await Navigator.of(context).push(MaterialPageRoute<void>(
-      builder: (_) =>
-          OcrScreen(myLang: _into, theirLang: _from, apiKey: widget.apiKey),
-    ));
+  /// Translate a whole captured-still reading (strips romanization like the live
+  /// path does) and return the result.
+  Future<String> _translateStill(String text) async {
+    if (languageFor(_from).mtCode == languageFor(_into).mtCode) return text;
+    String input = text;
+    if (languageFor(_from).ocrScript != OcrScript.latin) {
+      final String stripped = text
+          .replaceAll(RegExp(r'[A-Za-z]+'), ' ')
+          .replaceAll(RegExp(r'\s+'), ' ')
+          .trim();
+      if (stripped.isNotEmpty) input = stripped;
+    }
+    String out = '';
+    try {
+      await for (final MtEvent e in _translator.translate(input, _from, _into)) {
+        if (e is MtFinal) out = e.text;
+      }
+    } catch (_) {}
+    return out;
   }
 
   @override
@@ -357,6 +445,7 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
     WidgetsBinding.instance.removeObserver(this);
     _cam?.dispose();
     _rec.close();
+    _stillRec.close();
     _offline.dispose();
     super.dispose();
   }
@@ -371,23 +460,96 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
             : (_cam == null || !_cam!.value.isInitialized)
                 ? const Center(
                     child: CircularProgressIndicator(color: K.gold))
-                : Stack(
-                    fit: StackFit.expand,
-                    children: [
-                      ClipRect(
-                        child: LayoutBuilder(
-                          builder: (BuildContext ctx, BoxConstraints c) {
-                            return _previewWithOverlay(
-                                Size(c.maxWidth, c.maxHeight));
-                          },
-                        ),
+                : _photoPath != null
+                    ? _capturedView()
+                    : Stack(
+                        fit: StackFit.expand,
+                        children: [
+                          ClipRect(
+                            child: LayoutBuilder(
+                              builder: (BuildContext ctx, BoxConstraints c) {
+                                return _previewWithOverlay(
+                                    Size(c.maxWidth, c.maxHeight));
+                              },
+                            ),
+                          ),
+                          _topBar(),
+                          if (_blocks.isEmpty) _hint(),
+                          _bottomBar(),
+                          if (_capturing)
+                            const Positioned.fill(
+                              child: ColoredBox(
+                                color: Color(0x66000000),
+                                child: Center(
+                                    child: CircularProgressIndicator(
+                                        color: K.gold)),
+                              ),
+                            ),
+                        ],
                       ),
-                      _topBar(),
-                      if (_blocks.isEmpty && !_frozen) _hint(),
-                      _bottomBar(),
-                    ],
-                  ),
       ),
+    );
+  }
+
+  /// The captured still: frozen photo filling the screen + a translation panel.
+  Widget _capturedView() {
+    return Stack(
+      fit: StackFit.expand,
+      children: <Widget>[
+        Positioned.fill(
+          child: Image.file(File(_photoPath!), fit: BoxFit.cover),
+        ),
+        _topBar(),
+        Positioned(
+          left: 0,
+          right: 0,
+          bottom: 0,
+          child: Container(
+            constraints: const BoxConstraints(maxHeight: 320),
+            padding: const EdgeInsets.fromLTRB(16, 14, 16, 20),
+            color: const Color(0xE6101A2E),
+            child: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  if (_photoText.isEmpty)
+                    const Text('No text found — try again, closer.',
+                        style: TextStyle(color: K.gold, fontSize: 15))
+                  else ...<Widget>[
+                    Text(_photoText,
+                        style: const TextStyle(
+                            color: Color(0xFFC9D2E0), fontSize: 15)),
+                    const SizedBox(height: 8),
+                    Text(_photoTrans.isEmpty ? 'Translating…' : _photoTrans,
+                        style: const TextStyle(
+                            color: K.cream,
+                            fontSize: 21,
+                            fontWeight: FontWeight.w700)),
+                  ],
+                  const SizedBox(height: 14),
+                  GestureDetector(
+                    onTap: _resumeLive,
+                    child: Container(
+                      alignment: Alignment.center,
+                      padding: const EdgeInsets.symmetric(vertical: 12),
+                      decoration: BoxDecoration(
+                        color: K.gold,
+                        borderRadius: BorderRadius.circular(K.rPill),
+                      ),
+                      child: const Text('Retake',
+                          style: TextStyle(
+                              color: K.navy,
+                              fontSize: 17,
+                              fontWeight: FontWeight.w700)),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ],
     );
   }
 
@@ -531,52 +693,20 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
       child: Container(
         padding: const EdgeInsets.fromLTRB(20, 12, 20, 22),
         color: Colors.black54,
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            // Crop & read a still photo — the careful read for hard text.
-            _smallAction(Icons.crop, 'Photo', _openPhoto),
-            // Shutter — freeze the picture + translation so you can read it.
-            GestureDetector(
-              onTap: _toggleFreeze,
-              child: Container(
-                width: 70,
-                height: 70,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: _frozen ? K.gold : Colors.transparent,
-                  border: Border.all(color: K.cream, width: 4),
-                ),
-                child: Icon(_frozen ? Icons.play_arrow : Icons.camera,
-                    color: _frozen ? K.navy : K.cream, size: 34),
-              ),
+        alignment: Alignment.center,
+        // Shutter — take a real photo (saved + translated, online or offline).
+        child: GestureDetector(
+          onTap: _capturing ? null : _capture,
+          child: Container(
+            width: 74,
+            height: 74,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: Colors.white24,
+              border: Border.all(color: K.cream, width: 4),
             ),
-            // Balance the row (and label what the shutter does).
-            SizedBox(
-              width: 56,
-              child: Text(_frozen ? 'Resume' : 'Snap',
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(color: K.cream, fontSize: 13)),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _smallAction(IconData icon, String label, VoidCallback onTap) {
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(12),
-      child: Padding(
-        padding: const EdgeInsets.all(4),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(icon, color: K.cream, size: 30),
-            const SizedBox(height: 2),
-            Text(label, style: const TextStyle(color: K.cream, fontSize: 13)),
-          ],
+            child: const Icon(Icons.camera_alt, color: K.cream, size: 34),
+          ),
         ),
       ),
     );

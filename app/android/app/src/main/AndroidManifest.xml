@@ -5,6 +5,8 @@
     <uses-permission android:name="android.permission.INTERNET"/>
     <!-- Live Camera translate (continuous on-device OCR of the viewfinder). -->
     <uses-permission android:name="android.permission.CAMERA"/>
+    <!-- Saving captured photos to the gallery (gal) needs no extra permission on
+         API 29+ (MediaStore); the camera plugin already covers WRITE on <=28. -->
     <!-- Paired conversation mode: offline phone-to-phone link via Nearby
          Connections (Bluetooth + Wi-Fi Direct). -->
     <!-- No maxSdkVersion: Nearby's Wi-Fi Direct (P2P_POINT_TO_POINT) needs these
