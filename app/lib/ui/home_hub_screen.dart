@@ -175,7 +175,8 @@ class HomeHubScreen extends StatelessWidget {
                           context,
                           OcrScreen(
                               myLang: machine.myLang,
-                              theirLang: machine.theirLang)),
+                              theirLang: machine.theirLang,
+                              apiKey: prefs.googleApiKey)),
                     ),
                     KTile(
                       icon: const Icon(Icons.hearing, color: K.blue, size: 60),

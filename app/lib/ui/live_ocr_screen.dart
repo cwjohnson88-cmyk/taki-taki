@@ -9,23 +9,31 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:camera/camera.dart';
+import 'package:flutter/foundation.dart' show compute;
 import 'package:flutter/material.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import '../brand.dart';
 import '../languages.dart';
+import '../pipeline/adapters/cloud_vision_ocr.dart';
+import '../pipeline/adapters/frame_to_jpeg.dart';
+import '../pipeline/adapters/google_cloud_translator.dart';
+import '../pipeline/adapters/hybrid_translator.dart';
 import '../pipeline/adapters/live_text_recognizer.dart';
 import '../pipeline/adapters/offline_translator.dart';
 import '../pipeline/pipeline_events.dart';
+import '../pipeline/translator.dart';
 
 class LiveOcrScreen extends StatefulWidget {
   const LiveOcrScreen({
     super.key,
     required this.myLang,
     required this.theirLang,
+    required this.apiKey,
   });
   final String myLang;
   final String theirLang;
+  final String apiKey;
 
   @override
   State<LiveOcrScreen> createState() => _LiveOcrScreenState();
@@ -35,7 +43,13 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
     with WidgetsBindingObserver {
   CameraController? _cam;
   final LiveTextRecognizer _rec = LiveTextRecognizer();
-  final OfflineTranslator _translator = OfflineTranslator();
+  late final CloudVisionOcr _vision = CloudVisionOcr(() => widget.apiKey);
+  final OfflineTranslator _offline = OfflineTranslator();
+  late final Translator _translator = HybridTranslator(
+    GoogleCloudTranslator(() => widget.apiKey),
+    _offline,
+    (_) => widget.apiKey.isNotEmpty,
+  );
 
   late String _from = widget.theirLang; // the language ON the sign
   late String _into = widget.myLang; // show the translation in my language
@@ -46,7 +60,14 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
   List<OcrBlock> _blocks = const <OcrBlock>[];
   Size _imgSize = Size.zero;
   int _rotation = 90;
+  int _blockRot = 90; // rotation the current blocks' coordinates assume
+  DateTime _lastCloud = DateTime.fromMillisecondsSinceEpoch(0);
   final Map<String, String> _tr = <String, String>{}; // block text → translation
+
+  /// Can we read this language live? ML Kit scripts on-device (free), or anything
+  /// when a cloud key is set (Vision — paid).
+  bool _canRead(String lang) =>
+      isLiveOcrSupported(lang) || widget.apiKey.isNotEmpty;
 
   @override
   void initState() {
@@ -56,7 +77,7 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
   }
 
   Future<void> _start() async {
-    if (!isLiveOcrSupported(_from)) {
+    if (!_canRead(_from)) {
       setState(() => _error = 'live-unsupported');
       return;
     }
@@ -92,23 +113,43 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
   }
 
   void _onFrame(CameraImage image) {
-    if (_busy || _disposed || _cam == null || !isLiveOcrSupported(_from)) return;
+    if (_busy || _disposed || _cam == null || !_canRead(_from)) return;
+    final bool cloud = !isLiveOcrSupported(_from); // Thai/Cyrillic/Arabic → Vision
+    if (cloud) {
+      if (widget.apiKey.isEmpty) return;
+      // Throttle cloud calls (cost + latency) — once every ~1.3s.
+      if (DateTime.now().difference(_lastCloud).inMilliseconds < 1300) return;
+    }
     _busy = true;
     () async {
       try {
         final Plane plane = image.planes.first;
-        final OcrFrame frame = await _rec.recognizeBlocks(
-          bytes: plane.bytes,
-          width: image.width,
-          height: image.height,
-          rotationDeg: _rotation,
-          bytesPerRow: plane.bytesPerRow,
-          langCode: _from,
-        );
+        OcrFrame frame;
+        int blockRot;
+        if (cloud) {
+          _lastCloud = DateTime.now();
+          // NV21 → upright JPEG (in an isolate so the preview stays smooth).
+          final FrameJpeg jpeg = await compute(
+              nv21ToUprightJpeg,
+              FrameArgs(plane.bytes, image.width, image.height, _rotation));
+          frame = await _vision.recognize(jpeg.bytes, _from);
+          blockRot = 0; // JPEG already upright → boxes are upright
+        } else {
+          frame = await _rec.recognizeBlocks(
+            bytes: plane.bytes,
+            width: image.width,
+            height: image.height,
+            rotationDeg: _rotation,
+            bytesPerRow: plane.bytesPerRow,
+            langCode: _from,
+          );
+          blockRot = _rotation;
+        }
         if (!mounted) return;
         setState(() {
           _blocks = frame.blocks;
           _imgSize = frame.imageSize;
+          _blockRot = blockRot;
         });
         for (final OcrBlock b in frame.blocks) {
           if (!_tr.containsKey(b.text)) unawaited(_translateBlock(b.text));
@@ -140,7 +181,7 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
   }
 
   Future<void> _swap() async {
-    if (!isLiveOcrSupported(_into)) {
+    if (!_canRead(_into)) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
             content: Text(
@@ -176,7 +217,7 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
     WidgetsBinding.instance.removeObserver(this);
     _cam?.dispose();
     _rec.close();
-    _translator.dispose();
+    _offline.dispose();
     super.dispose();
   }
 
@@ -212,7 +253,7 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
   /// Camera preview filling the view (cover) with the translations positioned on
   /// top of each detected block of text.
   Widget _previewWithOverlay(Size view) {
-    final bool swap = _rotation == 90 || _rotation == 270;
+    final bool swap = _blockRot == 90 || _blockRot == 270;
     final double uw = swap ? _imgSize.height : _imgSize.width; // upright width
     final double uh = swap ? _imgSize.width : _imgSize.height; // upright height
     final bool haveImg = uw > 0 && uh > 0;
@@ -333,7 +374,7 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
   Widget _errorView(String code) {
     final String msg = switch (code) {
       'live-unsupported' =>
-        'Live reading isn\'t available for ${languageName(_from)} yet.\n\nUse Camera (take a photo) for ${languageName(_from)}.',
+        'Live reading for ${languageName(_from)} needs the cloud (paid) version.\n\nAdd a Google key in Settings, or use Camera (photo).',
       'no-permission' =>
         'Camera permission is needed for live translate.\nEnable it in Settings.',
       _ => 'Could not start the camera.',

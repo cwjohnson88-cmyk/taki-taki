@@ -19,13 +19,21 @@ import '../pipeline/pipeline_events.dart';
 import 'live_ocr_screen.dart';
 
 class OcrScreen extends StatefulWidget {
-  const OcrScreen({super.key, required this.myLang, required this.theirLang});
+  const OcrScreen({
+    super.key,
+    required this.myLang,
+    required this.theirLang,
+    this.apiKey = '',
+  });
 
   /// The owner's language — OCR output is translated INTO this.
   final String myLang;
 
   /// Default language to read (the foreign side).
   final String theirLang;
+
+  /// Google API key — enables live reading of Thai/Cyrillic via Cloud Vision.
+  final String apiKey;
 
   @override
   State<OcrScreen> createState() => _OcrScreenState();
@@ -267,7 +275,9 @@ class _OcrScreenState extends State<OcrScreen> {
                   ? null
                   : () => Navigator.of(context).push(MaterialPageRoute<void>(
                         builder: (_) => LiveOcrScreen(
-                            myLang: _displayLang, theirLang: _ocrLang),
+                            myLang: _displayLang,
+                            theirLang: _ocrLang,
+                            apiKey: widget.apiKey),
                       )),
             ),
             if (!isOcrSupported(widget.theirLang))
