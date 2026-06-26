@@ -307,20 +307,26 @@ class _AmbientScreenState extends State<AmbientScreen> {
   Future<void> _drainSpeak() async {
     if (_speaking) return;
     _speaking = true;
+    _streamMic.muted = true; // feed the recognizer silence while we talk
     while (_speakQueue.isNotEmpty && _running) {
       await _speak(_speakQueue.removeAt(0));
     }
     _speaking = false;
     // Keep ignoring the mic briefly so the speaker's tail / recognizer lag doesn't
-    // sneak the read-out back in.
-    _muteUntil = DateTime.now().add(const Duration(milliseconds: 800));
+    // sneak the read-out back in, then resume real audio.
+    _muteUntil = DateTime.now().add(const Duration(milliseconds: 900));
+    Future<void>.delayed(const Duration(milliseconds: 900), () {
+      if (!_speaking) _streamMic.muted = false;
+    });
   }
 
   Future<void> _speak(String text) async {
     final Stopwatch sw = Stopwatch()..start();
     final Completer<void> done = Completer<void>();
     final StreamSubscription<SynthEvent> s =
-        _synth.speak(text, _target).listen(
+        _synth
+            .speak(text, _target, voiceGender: widget.prefs.ownerGender)
+            .listen(
       (SynthEvent e) {
         if (e is SynthStarted) debugPrint('[ambient] TTS first-audio ${sw.elapsedMilliseconds}ms');
         if (e is SynthCompleted && !done.isCompleted) done.complete();

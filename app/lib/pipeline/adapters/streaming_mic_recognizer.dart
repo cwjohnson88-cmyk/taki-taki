@@ -67,6 +67,10 @@ class StreamingMicRecognizer {
   final String Function() _apiKey;
   // Mutable so a screen can switch mic source at runtime (restart to apply).
   bool allowBluetoothMic;
+  // When true, feed SILENCE to the recognizer instead of the mic — so a read-out
+  // playing through the speaker isn't heard + re-translated (Listen echo). The
+  // stream stays alive (no reconnect); just nothing is recognized while muted.
+  bool muted = false;
   final double gateRms;
   final bool profanityFilter;
   // When non-empty, auto-detect the spoken language among these BCP-47 codes
@@ -192,7 +196,8 @@ class StreamingMicRecognizer {
         _micSub = pcm.listen(
           (Uint8List d) {
             if (audio.isClosed) return;
-            audio.add(_gateActive ? _gate(d) : d);
+            audio.add(
+                muted ? Uint8List(d.length) : (_gateActive ? _gate(d) : d));
           },
           onError: (Object e) => debugPrint('[stream] mic error: $e'),
           cancelOnError: false,
