@@ -34,8 +34,11 @@ import '../pipeline/pipeline_events.dart';
 import '../pipeline/translator.dart';
 import '../saved/saved_store.dart';
 
-/// Temporary: log the OCR reading + where each label lands, for live tuning.
-const bool _kDbgOverlay = true;
+/// Master switch for camera diagnostic logging ([ocrdbg] overlay placement +
+/// [capture] raw/cleaned/translated dumps). Flip to `true` when tuning the camera
+/// again, then `flutter logcat`/`adb logcat -s flutter:V` to watch what it reads.
+/// Keep `false` for release-clean builds.
+const bool _kDbgOverlay = false;
 
 class LiveOcrScreen extends StatefulWidget {
   const LiveOcrScreen({
@@ -422,8 +425,10 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
           final OcrFrame frame = await _vision.recognize(bytes, _from);
           if (auto) {
             effSource = appCodeForMt(frame.detectedLang ?? '') ?? '';
-            debugPrint('[capture] detected=${frame.detectedLang} -> '
-                '${effSource.isEmpty ? "(unsupported)" : effSource}');
+            if (_kDbgOverlay) {
+              debugPrint('[capture] detected=${frame.detectedLang} -> '
+                  '${effSource.isEmpty ? "(unsupported)" : effSource}');
+            }
           }
           // Drop low-confidence blocks (misread logos/graphics).
           recognized = frame.blocks
@@ -444,12 +449,16 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
       }
       // Keep only the language being read (skip if auto-detect found nothing
       // supported — we can't know its script).
-      debugPrint('[capture] vision=$usedVision eff=$effSource '
-          'raw="${recognized.replaceAll('\n', ' / ')}"');
+      if (_kDbgOverlay) {
+        debugPrint('[capture] vision=$usedVision eff=$effSource '
+            'raw="${recognized.replaceAll('\n', ' / ')}"');
+      }
       final String cleaned = effSource.isEmpty
           ? recognized
           : await _onlySourceText(recognized, effSource);
-      debugPrint('[capture] cleaned="${cleaned.replaceAll('\n', ' / ')}"');
+      if (_kDbgOverlay) {
+        debugPrint('[capture] cleaned="${cleaned.replaceAll('\n', ' / ')}"');
+      }
       if (!mounted) return;
       setState(() {
         _photoPath = shot.path;
@@ -466,7 +475,10 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
       String translation = '';
       if (cleaned.isNotEmpty && effSource.isNotEmpty) {
         translation = await _translateStill(cleaned, effSource);
-        debugPrint('[capture] translated="${translation.replaceAll('\n', ' / ')}"');
+        if (_kDbgOverlay) {
+          debugPrint(
+              '[capture] translated="${translation.replaceAll('\n', ' / ')}"');
+        }
         if (mounted && _photoPath == shot.path) {
           setState(() => _photoTrans = translation);
         }
