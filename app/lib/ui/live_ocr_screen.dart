@@ -362,13 +362,14 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
       } catch (_) {}
       final XFile shot = await cam.takePicture();
 
-      // Recognize: prefer cloud Vision online (best for Thai/auto-detect); fall
-      // back to on-device (works fully offline).
+      // Recognize: prefer cloud Vision online for EVERY language — it's one shot,
+      // highest quality, and gives clean per-language blocks for the filter.
+      // On-device is only the offline fallback.
       final bool auto = _from == 'auto';
       String recognized = '';
       String effSource = auto ? '' : _from; // the actual language being read
       bool usedVision = false;
-      if ((auto || !isLiveOcrSupported(_from)) && widget.apiKey.isNotEmpty) {
+      if (widget.apiKey.isNotEmpty) {
         try {
           final Uint8List bytes = await File(shot.path).readAsBytes();
           final OcrFrame frame = await _vision.recognize(bytes, _from);
@@ -396,11 +397,12 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
       }
       // Keep only the language being read (skip if auto-detect found nothing
       // supported — we can't know its script).
+      debugPrint('[capture] vision=$usedVision eff=$effSource '
+          'raw="${recognized.replaceAll('\n', ' / ')}"');
       final String cleaned = effSource.isEmpty
           ? recognized
           : await _onlySourceText(recognized, effSource);
-      debugPrint('[capture] vision=$usedVision eff=$effSource '
-          'cleaned="${cleaned.replaceAll('\n', ' / ')}"');
+      debugPrint('[capture] cleaned="${cleaned.replaceAll('\n', ' / ')}"');
       if (!mounted) return;
       setState(() {
         _photoPath = shot.path;
