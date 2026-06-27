@@ -202,7 +202,12 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
         // translation stays still and readable (esp. small print). Only the very
         // first reading can be empty (→ nothing shown yet).
         if (blocks.isEmpty) return;
-        final String sig = blocks.map((OcrBlock b) => b.text).join('|');
+        // Signature from the real-text blocks only (ignore numbers, which blink
+        // in and out and would otherwise look like a new reading).
+        final String sig = blocks
+            .where((OcrBlock b) => _letterCount(b.text) >= 2)
+            .map((OcrBlock b) => b.text)
+            .join('|');
         // Already showing this scene → hold it perfectly still.
         if (_blocks.isNotEmpty && _similar(sig, _shownSig)) {
           _candidateSig = '';
@@ -257,9 +262,12 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
     return _langMatches(await _langId.of(textPart), want);
   }
 
-  /// Keep only the language you picked, and clean each block down to just that
-  /// language's words — so every language is as clean/steady as Spanish even
-  /// when Vision groups multiple languages into one block.
+  // Letters (any script) left after removing spaces, digits and punctuation.
+  static final RegExp _nonLetter = RegExp(r'[\s0-9!-/:-@\[-`{-~–—•·।]');
+  int _letterCount(String s) => s.replaceAll(_nonLetter, '').length;
+
+  /// Keep only the language you picked, cleaned down to that language's words;
+  /// drop single-char junk; keep real numbers for display.
   Future<List<OcrBlock>> _onlySourceLanguage(List<OcrBlock> blocks) async {
     final OcrScript src = languageFor(_from).ocrScript;
     final String want = languageFor(_from).mtCode;
@@ -267,6 +275,15 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
     for (final OcrBlock b in blocks) {
       final String cleaned = _sourceWordsOnly(b.text, src).trim();
       if (cleaned.isEmpty) continue;
+      final int letters = _letterCount(cleaned);
+      if (letters == 0) {
+        // pure number — keep a real one for display (doesn't affect the lock)
+        if (RegExp(r'\d').allMatches(cleaned).length >= 4) {
+          kept.add(OcrBlock(cleaned, b.box));
+        }
+        continue;
+      }
+      if (letters < 2) continue; // single-char junk ("十", "向")
       if (await _confidentLang(cleaned, want)) {
         kept.add(OcrBlock(cleaned, b.box));
       }
@@ -289,6 +306,12 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
     for (final String line in text.split('\n')) {
       final String kept = _sourceWordsOnly(line, src).trim();
       if (kept.isEmpty) continue;
+      final int letters = _letterCount(kept);
+      if (letters == 0) {
+        if (RegExp(r'\d').allMatches(kept).length >= 4) lines.add(kept);
+        continue;
+      }
+      if (letters < 2) continue;
       if (await _confidentLang(kept, want)) lines.add(kept);
     }
     final String out = lines.join('\n').trim();
@@ -312,7 +335,10 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
       fb[c] = (fb[c] ?? 0) + 1;
       if (fb[c]! <= (fa[c] ?? 0)) common++;
     }
-    return 2 * common / (na.length + nb.length) > 0.85;
+    // 0.6: hold through minor OCR wobble (truncation, punctuation, a garbled
+    // word). Different languages/signs share almost no characters, so a real
+    // scene change still falls well below this.
+    return 2 * common / (na.length + nb.length) > 0.6;
   }
 
   Future<void> _translateBlock(String text) async {
