@@ -17,9 +17,10 @@ import '../../languages.dart';
 /// One recognized block of text with its position in the frame (for overlaying
 /// the translation right on top of the words).
 class OcrBlock {
-  const OcrBlock(this.text, this.box);
+  const OcrBlock(this.text, this.box, {this.confidence = 1.0});
   final String text;
   final Rect box; // in the frame's (rotation-corrected) coordinate space
+  final double confidence; // 0..1 (1.0 when the engine doesn't report one)
 }
 
 /// All blocks in a frame + the frame's raw (sensor-orientation) size, so the UI

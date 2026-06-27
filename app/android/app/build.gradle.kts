@@ -45,3 +45,13 @@ kotlin {
 flutter {
     source = "../.."
 }
+
+dependencies {
+    // ML Kit text-recognition bundles only the Latin model by default; the
+    // other scripts must be added explicitly or recognizing them crashes the
+    // app natively (NoClassDefFoundError). These cover our CJK + Hindi langs.
+    implementation("com.google.mlkit:text-recognition-chinese:16.0.1")
+    implementation("com.google.mlkit:text-recognition-japanese:16.0.1")
+    implementation("com.google.mlkit:text-recognition-korean:16.0.1")
+    implementation("com.google.mlkit:text-recognition-devanagari:16.0.1")
+}

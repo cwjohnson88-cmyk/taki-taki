@@ -86,6 +86,7 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
   String? _photoPath;
   String _photoText = '';
   String _photoTrans = '';
+  String _saveStatus = '';
   bool _capturing = false;
 
   /// Can we read this language live? ML Kit scripts on-device (free), or anything
@@ -138,6 +139,7 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
         _puh = swap ? ps.width : ps.height;
       }
       await cam.startImageStream(_onFrame);
+      await _enableAutoFocus(cam);
       if (mounted) setState(() => _error = null);
     } catch (e) {
       if (mounted) setState(() => _error = 'camera-failed: $e');
@@ -208,16 +210,30 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
   }
 
   /// In a mixed-language view, keep only the blocks written in the language being
-  /// read, so text already in your own language isn't translated onto itself. If
-  /// the two languages share a script (e.g. Spanish → English) we can't tell them
-  /// apart, so keep everything.
+  /// read — drop everything else (other languages, your own language, garbage in
+  /// other scripts). Same-script languages (e.g. Spanish vs English) can't be told
+  /// apart, so those still pass.
   List<OcrBlock> _onlySourceLanguage(List<OcrBlock> blocks) {
     final OcrScript src = languageFor(_from).ocrScript;
-    final OcrScript tgt = languageFor(_into).ocrScript;
-    if (src == tgt) return blocks;
     return blocks
         .where((OcrBlock b) => textInScript(b.text, src))
         .toList(growable: false);
+  }
+
+  /// Keep only the words written in the language being read (drops other-language
+  /// text the camera also caught). Numbers are kept.
+  String _onlySourceText(String text) {
+    final OcrScript src = languageFor(_from).ocrScript;
+    final List<String> lines = <String>[];
+    for (final String line in text.split('\n')) {
+      final Iterable<String> words = line.split(RegExp(r'\s+')).where(
+          (String w) =>
+              w.isNotEmpty &&
+              (textInScript(w, src) || RegExp(r'\d').hasMatch(w)));
+      if (words.isNotEmpty) lines.add(words.join(' '));
+    }
+    final String out = lines.join('\n').trim();
+    return out.isEmpty ? text : out;
   }
 
   /// Two readings are "the same scene" when their characters mostly overlap, so
@@ -293,40 +309,61 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
   Future<void> _capture() async {
     final CameraController? cam = _cam;
     if (cam == null || _capturing || _photoPath != null) return;
-    setState(() => _capturing = true);
+    setState(() {
+      _capturing = true;
+      _saveStatus = '';
+    });
     try {
       try {
         await cam.stopImageStream();
       } catch (_) {}
       final XFile shot = await cam.takePicture();
-      // Auto-save to the phone's gallery (don't fail the flow if it can't).
-      unawaited(_saveToGallery(shot.path));
 
       // Recognize: prefer cloud Vision online (best for Thai etc.); fall back to
       // on-device (works fully offline).
       String recognized = '';
+      bool usedVision = false;
       if (!isLiveOcrSupported(_from) && widget.apiKey.isNotEmpty) {
         try {
           final Uint8List bytes = await File(shot.path).readAsBytes();
           final OcrFrame frame = await _vision.recognize(bytes, _from);
-          recognized = _onlySourceLanguage(frame.blocks)
+          for (final OcrBlock b in frame.blocks) {
+            debugPrint('[capture] blk conf=${b.confidence.toStringAsFixed(2)} '
+                '"${b.text.replaceAll('\n', ' ')}"');
+          }
+          // Drop low-confidence blocks (misread logos/graphics).
+          recognized = frame.blocks
+              .where((OcrBlock b) => b.confidence >= 0.5)
               .map((OcrBlock b) => b.text)
               .join('\n');
-        } catch (_) {}
+          usedVision = recognized.trim().isNotEmpty;
+        } catch (e) {
+          debugPrint('[capture] vision failed: $e');
+        }
       }
       if (recognized.trim().isEmpty) {
         try {
           recognized = (await _stillRec.recognize(shot.path, _from)).trim();
-        } catch (_) {}
+        } catch (e) {
+          debugPrint('[capture] on-device failed: $e');
+        }
       }
+      // Keep only the language being read.
+      final String cleaned = _onlySourceText(recognized);
+      debugPrint('[capture] vision=$usedVision '
+          'raw="${recognized.replaceAll('\n', ' / ')}"');
+      debugPrint('[capture] cleaned="${cleaned.replaceAll('\n', ' / ')}"');
       if (!mounted) return;
       setState(() {
         _photoPath = shot.path;
-        _photoText = recognized;
+        _photoText = cleaned;
         _photoTrans = '';
       });
-      if (recognized.isNotEmpty) {
-        final String t = await _translateStill(recognized);
+      // Save to the gallery (status shown in the panel).
+      unawaited(_trySave(shot.path));
+      if (cleaned.isNotEmpty) {
+        final String t = await _translateStill(cleaned);
+        debugPrint('[capture] translated="${t.replaceAll('\n', ' / ')}"');
         if (mounted && _photoPath == shot.path) {
           setState(() => _photoTrans = t);
         }
@@ -339,12 +376,23 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
     }
   }
 
-  Future<void> _saveToGallery(String path) async {
+  Future<void> _trySave(String path) async {
+    bool ok = false;
     try {
-      if (!await Gal.hasAccess()) await Gal.requestAccess();
       await Gal.putImage(path, album: 'Kalam');
-    } catch (e) {
-      debugPrint('[save] $e');
+      ok = true;
+    } catch (e1) {
+      debugPrint('[save] first attempt: $e1');
+      try {
+        await Gal.requestAccess();
+        await Gal.putImage(path, album: 'Kalam');
+        ok = true;
+      } catch (e2) {
+        debugPrint('[save] retry: $e2');
+      }
+    }
+    if (mounted) {
+      setState(() => _saveStatus = ok ? 'Saved to Photos ✓' : 'Save failed');
     }
   }
 
@@ -356,6 +404,7 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
         _photoPath = null;
         _photoText = '';
         _photoTrans = '';
+        _saveStatus = '';
         _blocks = const <OcrBlock>[];
         _shownSig = '';
       });
@@ -364,7 +413,19 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
       try {
         await cam.startImageStream(_onFrame);
       } catch (_) {}
+      await _enableAutoFocus(cam);
     }
+  }
+
+  /// Restore continuous autofocus + auto-exposure. takePicture() locks focus, so
+  /// without this the resumed preview stays stuck on the captured focus (blurry).
+  Future<void> _enableAutoFocus(CameraController cam) async {
+    try {
+      await cam.setFocusMode(FocusMode.auto);
+    } catch (_) {}
+    try {
+      await cam.setExposureMode(ExposureMode.auto);
+    } catch (_) {}
   }
 
   Future<void> _pickFrom() async {
@@ -527,22 +588,36 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
                             fontSize: 21,
                             fontWeight: FontWeight.w700)),
                   ],
+                  if (_saveStatus.isNotEmpty) ...<Widget>[
+                    const SizedBox(height: 10),
+                    Text(_saveStatus,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                            color: _saveStatus.contains('✓')
+                                ? const Color(0xFF8FD18A)
+                                : K.gold,
+                            fontSize: 13)),
+                  ],
                   const SizedBox(height: 14),
-                  GestureDetector(
-                    onTap: _resumeLive,
-                    child: Container(
-                      alignment: Alignment.center,
-                      padding: const EdgeInsets.symmetric(vertical: 12),
-                      decoration: BoxDecoration(
-                        color: K.gold,
-                        borderRadius: BorderRadius.circular(K.rPill),
+                  Row(
+                    children: <Widget>[
+                      Expanded(
+                        child: _photoButton(
+                          label: _saveStatus.contains('✓')
+                              ? 'Saved ✓'
+                              : 'Save to Photos',
+                          filled: false,
+                          onTap: _saveStatus.contains('✓')
+                              ? null
+                              : () => _trySave(_photoPath!),
+                        ),
                       ),
-                      child: const Text('Retake',
-                          style: TextStyle(
-                              color: K.navy,
-                              fontSize: 17,
-                              fontWeight: FontWeight.w700)),
-                    ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: _photoButton(
+                            label: 'Retake', filled: true, onTap: _resumeLive),
+                      ),
+                    ],
                   ),
                 ],
               ),
@@ -550,6 +625,29 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
           ),
         ),
       ],
+    );
+  }
+
+  Widget _photoButton(
+      {required String label,
+      required bool filled,
+      required VoidCallback? onTap}) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        alignment: Alignment.center,
+        padding: const EdgeInsets.symmetric(vertical: 12),
+        decoration: BoxDecoration(
+          color: filled ? K.gold : Colors.transparent,
+          borderRadius: BorderRadius.circular(K.rPill),
+          border: Border.all(color: K.gold, width: 2),
+        ),
+        child: Text(label,
+            style: TextStyle(
+                color: filled ? K.navy : K.cream,
+                fontSize: 16,
+                fontWeight: FontWeight.w700)),
+      ),
     );
   }
 

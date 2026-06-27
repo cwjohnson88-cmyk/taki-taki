@@ -67,7 +67,10 @@ class CloudVisionOcr {
       final Map<String, dynamic> blk = b as Map<String, dynamic>;
       final String text = _blockText(blk).trim();
       final Rect? box = _box(blk['boundingBox'] as Map<String, dynamic>?);
-      if (text.isNotEmpty && box != null) blocks.add(OcrBlock(text, box));
+      final double conf = ((blk['confidence'] ?? 1.0) as num).toDouble();
+      if (text.isNotEmpty && box != null) {
+        blocks.add(OcrBlock(text, box, confidence: conf));
+      }
     }
     return OcrFrame(blocks, Size(w, h));
   }
