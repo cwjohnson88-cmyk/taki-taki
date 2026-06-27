@@ -230,19 +230,25 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
     }();
   }
 
-  /// In a mixed-language view, keep only the blocks written in the language being
-  /// read. Non-Latin scripts are told apart by alphabet (free); Latin languages
-  /// (Spanish vs English) are told apart with on-device language ID.
+  /// Whether language-ID result [id] is the language we want (base codes, so
+  /// e.g. 'zh-Hant' matches 'zh').
+  static bool _langMatches(String? id, String want) {
+    if (id == null) return false;
+    return id.toLowerCase().split('-').first ==
+        want.toLowerCase().split('-').first;
+  }
+
+  /// In a mixed-language view, keep only the blocks the camera is confident are
+  /// the language you picked: right alphabet AND on-device language ID agrees.
+  /// Applies to every language, so they're all as clean as Spanish.
   Future<List<OcrBlock>> _onlySourceLanguage(List<OcrBlock> blocks) async {
     final OcrScript src = languageFor(_from).ocrScript;
-    final List<OcrBlock> byScript =
-        blocks.where((OcrBlock b) => textInScript(b.text, src)).toList();
-    if (src != OcrScript.latin) return byScript;
     final String want = languageFor(_from).mtCode;
     final List<OcrBlock> kept = <OcrBlock>[];
-    for (final OcrBlock b in byScript) {
+    for (final OcrBlock b in blocks) {
+      if (!textInScript(b.text, src)) continue; // wrong alphabet → out
       final String? id = await _langId.of(b.text);
-      if (id == want) kept.add(b); // strict: only the language you picked
+      if (_langMatches(id, want)) kept.add(b);
     }
     return kept;
   }
@@ -257,7 +263,6 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
   /// different language (Spanish vs English).
   Future<String> _onlySourceText(String text, String srcCode) async {
     final OcrScript src = languageFor(srcCode).ocrScript;
-    final bool latin = src == OcrScript.latin;
     final String want = languageFor(srcCode).mtCode;
     final List<String> lines = <String>[];
     for (final String line in text.split('\n')) {
@@ -267,14 +272,12 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
               w.isNotEmpty && (textInScript(w, src) || _isNumber(w)))
           .toList();
       if (words.isEmpty) continue;
-      if (latin) {
-        // Language-check only the non-number text; keep number-only lines as-is.
-        final String textPart =
-            words.where((String w) => !_isNumber(w)).join(' ').trim();
-        if (textPart.isNotEmpty) {
-          final String? id = await _langId.of(textPart);
-          if (id != want) continue; // strict: only the language you picked
-        }
+      // Language-check the non-number text; keep number-only lines as-is.
+      final String textPart =
+          words.where((String w) => !_isNumber(w)).join(' ').trim();
+      if (textPart.isNotEmpty) {
+        final String? id = await _langId.of(textPart);
+        if (!_langMatches(id, want)) continue; // not confidently ours → drop
       }
       lines.add(words.join(' '));
     }
