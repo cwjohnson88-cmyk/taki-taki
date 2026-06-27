@@ -102,12 +102,6 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
       ? widget.apiKey.isNotEmpty
       : (isLiveOcrSupported(lang) || widget.apiKey.isNotEmpty);
 
-  bool _isCjk(String lang) {
-    final OcrScript s = languageFor(lang).ocrScript;
-    return s == OcrScript.chinese ||
-        s == OcrScript.japanese ||
-        s == OcrScript.korean;
-  }
 
   @override
   void initState() {
@@ -172,12 +166,13 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
       return;
     }
     final bool isMlKit = isLiveOcrSupported(_from);
-    // Use cloud Vision for Thai/Cyrillic/Arabic AND for CJK — ML Kit's per-script
-    // models turn other CJK scripts into garbage Han (Korean read as nonsense
-    // Chinese); Vision detects the script correctly. Needs a key; without one,
-    // fall back to ML Kit.
-    final bool cloud =
-        (!isMlKit || _isCjk(_from)) && widget.apiKey.isNotEmpty;
+    final bool isLatin = languageFor(_from).ocrScript == OcrScript.latin;
+    // Every NON-Latin script reads through cloud Vision (accurate script
+    // detection). ML Kit's per-script models garble other scripts (e.g. Korean
+    // read as nonsense Chinese, Russian as Latin look-alikes). Latin languages
+    // stay on free, fast ML Kit + language ID (proven with Spanish). Vision needs
+    // a key; without one, fall back to ML Kit where it exists.
+    final bool cloud = !isLatin && widget.apiKey.isNotEmpty;
     if (!isMlKit && !cloud) return; // can't read this language without a key
     // Throttle so the overlay holds still instead of re-reading every frame
     // (cloud is also a per-call cost). This is what stops the rapid flicker.
