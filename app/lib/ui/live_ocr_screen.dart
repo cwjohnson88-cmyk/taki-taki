@@ -23,6 +23,7 @@ import '../pipeline/adapters/cloud_vision_ocr.dart';
 import '../pipeline/adapters/frame_to_jpeg.dart';
 import '../pipeline/adapters/google_cloud_translator.dart';
 import '../pipeline/adapters/hybrid_translator.dart';
+import '../pipeline/adapters/language_id.dart';
 import '../pipeline/adapters/live_text_recognizer.dart';
 import '../pipeline/adapters/mlkit_text_recognizer.dart';
 import '../pipeline/adapters/offline_translator.dart';
@@ -59,6 +60,7 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
   // Latin/CJK, Tesseract for Thai.
   final ImageTextRecognizer _stillRec =
       RoutingTextRecognizer(MlKitTextRecognizer(), TesseractTextRecognizer());
+  final LanguageId _langId = LanguageId();
   late final CloudVisionOcr _vision = CloudVisionOcr(() => widget.apiKey);
   final OfflineTranslator _offline = OfflineTranslator();
   late final Translator _translator = HybridTranslator(
@@ -194,7 +196,8 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
         // Keep only blocks actually in the language you're reading — drop text
         // that's already in your own language (e.g. English signage while reading
         // Thai) instead of pointlessly translating it onto itself.
-        final List<OcrBlock> blocks = _onlySourceLanguage(frame.blocks);
+        final List<OcrBlock> blocks = await _onlySourceLanguage(frame.blocks);
+        if (!mounted) return;
         // Never drop a good reading on an empty/weak frame — hold it so the
         // translation stays still and readable (esp. small print). Only the very
         // first reading can be empty (→ nothing shown yet).
@@ -228,14 +231,20 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
   }
 
   /// In a mixed-language view, keep only the blocks written in the language being
-  /// read — drop everything else (other languages, your own language, garbage in
-  /// other scripts). Same-script languages (e.g. Spanish vs English) can't be told
-  /// apart, so those still pass.
-  List<OcrBlock> _onlySourceLanguage(List<OcrBlock> blocks) {
+  /// read. Non-Latin scripts are told apart by alphabet (free); Latin languages
+  /// (Spanish vs English) are told apart with on-device language ID.
+  Future<List<OcrBlock>> _onlySourceLanguage(List<OcrBlock> blocks) async {
     final OcrScript src = languageFor(_from).ocrScript;
-    return blocks
-        .where((OcrBlock b) => textInScript(b.text, src))
-        .toList(growable: false);
+    final List<OcrBlock> byScript =
+        blocks.where((OcrBlock b) => textInScript(b.text, src)).toList();
+    if (src != OcrScript.latin) return byScript;
+    final String want = languageFor(_from).mtCode;
+    final List<OcrBlock> kept = <OcrBlock>[];
+    for (final OcrBlock b in byScript) {
+      final String? id = await _langId.of(b.text);
+      if (id == null || id == want) kept.add(b); // keep ours + the uncertain
+    }
+    return kept;
   }
 
   // A real number (phone/price/etc): digits + number punctuation, ≥4 digits.
@@ -243,15 +252,27 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
   static bool _isNumber(String w) =>
       _numberWord.hasMatch(w) && RegExp(r'\d').allMatches(w).length >= 4;
 
-  /// Keep only the words written in [srcCode]'s script + genuine numbers (drops
-  /// other-language text and stray-digit junk the camera also caught).
-  String _onlySourceText(String text, String srcCode) {
+  /// Keep only the text in [srcCode]'s language: source-script words + genuine
+  /// numbers, and for Latin languages, drop lines that language ID says are a
+  /// different language (Spanish vs English).
+  Future<String> _onlySourceText(String text, String srcCode) async {
     final OcrScript src = languageFor(srcCode).ocrScript;
+    final bool latin = src == OcrScript.latin;
+    final String want = languageFor(srcCode).mtCode;
     final List<String> lines = <String>[];
     for (final String line in text.split('\n')) {
-      final Iterable<String> words = line.split(RegExp(r'\s+')).where(
-          (String w) => w.isNotEmpty && (textInScript(w, src) || _isNumber(w)));
-      if (words.isNotEmpty) lines.add(words.join(' '));
+      final List<String> words = line
+          .split(RegExp(r'\s+'))
+          .where((String w) =>
+              w.isNotEmpty && (textInScript(w, src) || _isNumber(w)))
+          .toList();
+      if (words.isEmpty) continue;
+      final String kept = words.join(' ');
+      if (latin) {
+        final String? id = await _langId.of(kept);
+        if (id != null && id != want) continue; // a different language → drop
+      }
+      lines.add(kept);
     }
     final String out = lines.join('\n').trim();
     return out.isEmpty ? text : out;
@@ -375,8 +396,9 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
       }
       // Keep only the language being read (skip if auto-detect found nothing
       // supported — we can't know its script).
-      final String cleaned =
-          effSource.isEmpty ? recognized : _onlySourceText(recognized, effSource);
+      final String cleaned = effSource.isEmpty
+          ? recognized
+          : await _onlySourceText(recognized, effSource);
       debugPrint('[capture] vision=$usedVision eff=$effSource '
           'cleaned="${cleaned.replaceAll('\n', ' / ')}"');
       if (!mounted) return;
@@ -600,6 +622,7 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
     _cam?.dispose();
     _rec.close();
     _stillRec.close();
+    _langId.close();
     _offline.dispose();
     super.dispose();
   }
