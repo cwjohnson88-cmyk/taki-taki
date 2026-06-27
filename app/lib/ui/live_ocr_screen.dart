@@ -102,6 +102,13 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
       ? widget.apiKey.isNotEmpty
       : (isLiveOcrSupported(lang) || widget.apiKey.isNotEmpty);
 
+  bool _isCjk(String lang) {
+    final OcrScript s = languageFor(lang).ocrScript;
+    return s == OcrScript.chinese ||
+        s == OcrScript.japanese ||
+        s == OcrScript.korean;
+  }
+
   @override
   void initState() {
     super.initState();
@@ -164,8 +171,14 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
         !_canRead(_from)) {
       return;
     }
-    final bool cloud = !isLiveOcrSupported(_from); // Thai/Cyrillic/Arabic → Vision
-    if (cloud && widget.apiKey.isEmpty) return;
+    final bool isMlKit = isLiveOcrSupported(_from);
+    // Use cloud Vision for Thai/Cyrillic/Arabic AND for CJK — ML Kit's per-script
+    // models turn other CJK scripts into garbage Han (Korean read as nonsense
+    // Chinese); Vision detects the script correctly. Needs a key; without one,
+    // fall back to ML Kit.
+    final bool cloud =
+        (!isMlKit || _isCjk(_from)) && widget.apiKey.isNotEmpty;
+    if (!isMlKit && !cloud) return; // can't read this language without a key
     // Throttle so the overlay holds still instead of re-reading every frame
     // (cloud is also a per-call cost). This is what stops the rapid flicker.
     final int gap = cloud ? 1300 : 650;
