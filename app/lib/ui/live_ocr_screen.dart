@@ -242,7 +242,7 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
     final List<OcrBlock> kept = <OcrBlock>[];
     for (final OcrBlock b in byScript) {
       final String? id = await _langId.of(b.text);
-      if (id == null || id == want) kept.add(b); // keep ours + the uncertain
+      if (id == want) kept.add(b); // strict: only the language you picked
     }
     return kept;
   }
@@ -267,12 +267,16 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
               w.isNotEmpty && (textInScript(w, src) || _isNumber(w)))
           .toList();
       if (words.isEmpty) continue;
-      final String kept = words.join(' ');
       if (latin) {
-        final String? id = await _langId.of(kept);
-        if (id != null && id != want) continue; // a different language → drop
+        // Language-check only the non-number text; keep number-only lines as-is.
+        final String textPart =
+            words.where((String w) => !_isNumber(w)).join(' ').trim();
+        if (textPart.isNotEmpty) {
+          final String? id = await _langId.of(textPart);
+          if (id != want) continue; // strict: only the language you picked
+        }
       }
-      lines.add(kept);
+      lines.add(words.join(' '));
     }
     final String out = lines.join('\n').trim();
     return out.isEmpty ? text : out;
