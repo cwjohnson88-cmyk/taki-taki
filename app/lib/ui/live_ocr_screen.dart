@@ -127,7 +127,7 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
       );
       final CameraController cam = CameraController(
         back,
-        ResolutionPreset.high,
+        ResolutionPreset.veryHigh, // sharper preview for small characters
         enableAudio: false,
         imageFormatGroup: ImageFormatGroup.nv21,
       );
@@ -276,14 +276,9 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
       final String cleaned = _sourceWordsOnly(b.text, src).trim();
       if (cleaned.isEmpty) continue;
       final int letters = _letterCount(cleaned);
-      if (letters == 0) {
-        // pure number — keep a real one for display (doesn't affect the lock)
-        if (RegExp(r'\d').allMatches(cleaned).length >= 4) {
-          kept.add(OcrBlock(cleaned, b.box));
-        }
-        continue;
-      }
-      if (letters < 2) continue; // single-char junk ("十", "向")
+      // Live overlay: skip number-only blocks (redundant — you can read the
+      // digits off the sign — and the source of the gibberish-number noise).
+      if (letters < 2) continue;
       if (await _confidentLang(cleaned, want)) {
         kept.add(OcrBlock(cleaned, b.box));
       }
@@ -570,14 +565,18 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
       await cam.setExposurePoint(p);
     } catch (_) {}
     try {
+      await cam.setFocusMode(FocusMode.auto); // let it focus on the point…
       await cam.setFocusPoint(p);
-    } catch (_) {}
-    try {
-      await cam.setFocusMode(FocusMode.auto);
     } catch (_) {}
     if (!mounted) return;
     setState(() => _focusRing = pos);
-    Future<void>.delayed(const Duration(milliseconds: 1000), () {
+    // …then lock it so it stays sharp there instead of hunting.
+    Future<void>.delayed(const Duration(milliseconds: 700), () async {
+      try {
+        await _cam?.setFocusMode(FocusMode.locked);
+      } catch (_) {}
+    });
+    Future<void>.delayed(const Duration(milliseconds: 1100), () {
       if (mounted) setState(() => _focusRing = null);
     });
   }
