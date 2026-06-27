@@ -61,12 +61,15 @@ class LiveTextRecognizer {
   }) async {
     final mlkit.RecognizedText r = await _process(
         bytes, width, height, rotationDeg, bytesPerRow, langCode);
-    final List<OcrBlock> blocks = <OcrBlock>[];
+    // One OcrBlock per LINE (tight box) so the translation sits on its own line.
+    final List<OcrBlock> lines = <OcrBlock>[];
     for (final mlkit.TextBlock b in r.blocks) {
-      final String t = b.text.trim();
-      if (t.isNotEmpty) blocks.add(OcrBlock(t, b.boundingBox));
+      for (final mlkit.TextLine l in b.lines) {
+        final String t = l.text.trim();
+        if (t.isNotEmpty) lines.add(OcrBlock(t, l.boundingBox));
+      }
     }
-    return OcrFrame(blocks, Size(width.toDouble(), height.toDouble()));
+    return OcrFrame(lines, Size(width.toDouble(), height.toDouble()));
   }
 
   Future<mlkit.RecognizedText> _process(Uint8List bytes, int width, int height,

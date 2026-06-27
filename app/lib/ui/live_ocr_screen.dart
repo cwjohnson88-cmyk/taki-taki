@@ -127,7 +127,7 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
       );
       final CameraController cam = CameraController(
         back,
-        ResolutionPreset.veryHigh, // sharper preview for small characters
+        ResolutionPreset.high,
         enableAudio: false,
         imageFormatGroup: ImageFormatGroup.nv21,
       );
@@ -565,18 +565,12 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
       await cam.setExposurePoint(p);
     } catch (_) {}
     try {
-      await cam.setFocusMode(FocusMode.auto); // let it focus on the point…
+      await cam.setFocusMode(FocusMode.auto);
       await cam.setFocusPoint(p);
     } catch (_) {}
     if (!mounted) return;
     setState(() => _focusRing = pos);
-    // …then lock it so it stays sharp there instead of hunting.
-    Future<void>.delayed(const Duration(milliseconds: 700), () async {
-      try {
-        await _cam?.setFocusMode(FocusMode.locked);
-      } catch (_) {}
-    });
-    Future<void>.delayed(const Duration(milliseconds: 1100), () {
+    Future<void>.delayed(const Duration(milliseconds: 1000), () {
       if (mounted) setState(() => _focusRing = null);
     });
   }

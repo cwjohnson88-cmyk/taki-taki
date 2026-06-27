@@ -66,17 +66,65 @@ class CloudVisionOcr {
     final double w = ((page['width'] ?? 0) as num).toDouble();
     final double h = ((page['height'] ?? 0) as num).toDouble();
     final String? detected = _topDetectedLanguage(page);
-    final List<OcrBlock> blocks = <OcrBlock>[];
+    // Emit one OcrBlock per LINE (tight box), so a translation can sit right on
+    // top of the line it's translating.
+    final List<OcrBlock> lines = <OcrBlock>[];
     for (final dynamic b in (page['blocks'] as List<dynamic>?) ?? const <dynamic>[]) {
-      final Map<String, dynamic> blk = b as Map<String, dynamic>;
-      final String text = _blockText(blk).trim();
-      final Rect? box = _box(blk['boundingBox'] as Map<String, dynamic>?);
-      final double conf = ((blk['confidence'] ?? 1.0) as num).toDouble();
-      if (text.isNotEmpty && box != null) {
-        blocks.add(OcrBlock(text, box, confidence: conf));
+      for (final dynamic p in ((b as Map<String, dynamic>)['paragraphs']
+              as List<dynamic>?) ??
+          const <dynamic>[]) {
+        _emitLines(p as Map<String, dynamic>, lines);
       }
     }
-    return OcrFrame(blocks, Size(w, h), detectedLang: detected);
+    return OcrFrame(lines, Size(w, h), detectedLang: detected);
+  }
+
+  /// Walk a paragraph's words/symbols, splitting into lines at line breaks; each
+  /// line becomes an OcrBlock with the union box of its words.
+  void _emitLines(Map<String, dynamic> para, List<OcrBlock> out) {
+    final StringBuffer sb = StringBuffer();
+    double minX = 1e9, minY = 1e9, maxX = -1e9, maxY = -1e9;
+    bool has = false;
+    void flush() {
+      final String t = sb.toString().trim();
+      if (t.isNotEmpty && has) {
+        out.add(OcrBlock(t, Rect.fromLTRB(minX, minY, maxX, maxY)));
+      }
+      sb.clear();
+      minX = 1e9;
+      minY = 1e9;
+      maxX = -1e9;
+      maxY = -1e9;
+      has = false;
+    }
+
+    for (final dynamic wd
+        in (para['words'] as List<dynamic>?) ?? const <dynamic>[]) {
+      final Map<String, dynamic> word = wd as Map<String, dynamic>;
+      final Rect? wb = _box(word['boundingBox'] as Map<String, dynamic>?);
+      String brk = '';
+      for (final dynamic s
+          in (word['symbols'] as List<dynamic>?) ?? const <dynamic>[]) {
+        final Map<String, dynamic> sym = s as Map<String, dynamic>;
+        sb.write(sym['text'] ?? '');
+        brk = (((sym['property'] as Map<String, dynamic>?)?['detectedBreak']
+                as Map<String, dynamic>?)?['type'] ??
+            '') as String;
+      }
+      if (wb != null) {
+        has = true;
+        if (wb.left < minX) minX = wb.left;
+        if (wb.top < minY) minY = wb.top;
+        if (wb.right > maxX) maxX = wb.right;
+        if (wb.bottom > maxY) maxY = wb.bottom;
+      }
+      if (brk == 'LINE_BREAK' || brk == 'EOL_SURE_SPACE') {
+        flush();
+      } else {
+        sb.write(' ');
+      }
+    }
+    flush();
   }
 
   /// The most-confident language Vision detected for the page (auto-detect).
@@ -96,29 +144,6 @@ class CloudVisionOcr {
       }
     }
     return best;
-  }
-
-  String _blockText(Map<String, dynamic> blk) {
-    final StringBuffer sb = StringBuffer();
-    for (final dynamic p
-        in (blk['paragraphs'] as List<dynamic>?) ?? const <dynamic>[]) {
-      for (final dynamic wd
-          in ((p as Map<String, dynamic>)['words'] as List<dynamic>?) ??
-              const <dynamic>[]) {
-        for (final dynamic s
-            in ((wd as Map<String, dynamic>)['symbols'] as List<dynamic>?) ??
-                const <dynamic>[]) {
-          sb.write((s as Map<String, dynamic>)['text'] ?? '');
-          final dynamic br =
-              ((s['property'] as Map<String, dynamic>?)?['detectedBreak']
-                  as Map<String, dynamic>?)?['type'];
-          if (br == 'SPACE' || br == 'EOL_SURE_SPACE' || br == 'LINE_BREAK') {
-            sb.write(' ');
-          }
-        }
-      }
-    }
-    return sb.toString();
   }
 
   Rect? _box(Map<String, dynamic>? bb) {
