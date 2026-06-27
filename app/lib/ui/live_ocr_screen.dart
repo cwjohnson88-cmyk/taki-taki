@@ -90,12 +90,14 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
   String _photoText = '';
   String _photoTrans = '';
   String _saveStatus = '';
+  String _detectedName = ''; // auto-detect: the language Vision identified
   bool _capturing = false;
 
   /// Can we read this language live? ML Kit scripts on-device (free), or anything
-  /// when a cloud key is set (Vision — paid).
-  bool _canRead(String lang) =>
-      isLiveOcrSupported(lang) || widget.apiKey.isNotEmpty;
+  /// when a cloud key is set (Vision — paid). Auto-detect needs the cloud.
+  bool _canRead(String lang) => lang == 'auto'
+      ? widget.apiKey.isNotEmpty
+      : (isLiveOcrSupported(lang) || widget.apiKey.isNotEmpty);
 
   @override
   void initState() {
@@ -152,6 +154,7 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
   void _onFrame(CameraImage image) {
     if (_busy ||
         _disposed ||
+        _from == 'auto' || // auto-detect runs on the shutter, not live
         _photoPath != null ||
         _capturing ||
         _cam == null ||
@@ -234,10 +237,10 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
         .toList(growable: false);
   }
 
-  /// Keep only the words written in the language being read (drops other-language
-  /// text the camera also caught). Numbers are kept.
-  String _onlySourceText(String text) {
-    final OcrScript src = languageFor(_from).ocrScript;
+  /// Keep only the words written in [srcCode]'s script (drops other-language text
+  /// the camera also caught). Numbers are kept.
+  String _onlySourceText(String text, String srcCode) {
+    final OcrScript src = languageFor(srcCode).ocrScript;
     final List<String> lines = <String>[];
     for (final String line in text.split('\n')) {
       final Iterable<String> words = line.split(RegExp(r'\s+')).where(
@@ -299,6 +302,7 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
   }
 
   Future<void> _swap() async {
+    if (_from == 'auto') return; // nothing to swap in auto-detect
     if (!_canRead(_into)) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
@@ -333,17 +337,20 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
       } catch (_) {}
       final XFile shot = await cam.takePicture();
 
-      // Recognize: prefer cloud Vision online (best for Thai etc.); fall back to
-      // on-device (works fully offline).
+      // Recognize: prefer cloud Vision online (best for Thai/auto-detect); fall
+      // back to on-device (works fully offline).
+      final bool auto = _from == 'auto';
       String recognized = '';
+      String effSource = auto ? '' : _from; // the actual language being read
       bool usedVision = false;
-      if (!isLiveOcrSupported(_from) && widget.apiKey.isNotEmpty) {
+      if ((auto || !isLiveOcrSupported(_from)) && widget.apiKey.isNotEmpty) {
         try {
           final Uint8List bytes = await File(shot.path).readAsBytes();
           final OcrFrame frame = await _vision.recognize(bytes, _from);
-          for (final OcrBlock b in frame.blocks) {
-            debugPrint('[capture] blk conf=${b.confidence.toStringAsFixed(2)} '
-                '"${b.text.replaceAll('\n', ' ')}"');
+          if (auto) {
+            effSource = appCodeForMt(frame.detectedLang ?? '') ?? '';
+            debugPrint('[capture] detected=${frame.detectedLang} -> '
+                '${effSource.isEmpty ? "(unsupported)" : effSource}');
           }
           // Drop low-confidence blocks (misread logos/graphics).
           recognized = frame.blocks
@@ -355,36 +362,43 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
           debugPrint('[capture] vision failed: $e');
         }
       }
-      if (recognized.trim().isEmpty) {
+      if (recognized.trim().isEmpty && !auto) {
         try {
           recognized = (await _stillRec.recognize(shot.path, _from)).trim();
         } catch (e) {
           debugPrint('[capture] on-device failed: $e');
         }
       }
-      // Keep only the language being read.
-      final String cleaned = _onlySourceText(recognized);
-      debugPrint('[capture] vision=$usedVision '
-          'raw="${recognized.replaceAll('\n', ' / ')}"');
-      debugPrint('[capture] cleaned="${cleaned.replaceAll('\n', ' / ')}"');
+      // Keep only the language being read (skip if auto-detect found nothing
+      // supported — we can't know its script).
+      final String cleaned =
+          effSource.isEmpty ? recognized : _onlySourceText(recognized, effSource);
+      debugPrint('[capture] vision=$usedVision eff=$effSource '
+          'cleaned="${cleaned.replaceAll('\n', ' / ')}"');
       if (!mounted) return;
       setState(() {
         _photoPath = shot.path;
         _photoText = cleaned;
         _photoTrans = '';
+        _detectedName = !auto
+            ? ''
+            : effSource.isEmpty
+                ? 'Unknown language'
+                : languageName(effSource);
       });
       // Save to the gallery (status shown in the panel).
       unawaited(_trySave(shot.path));
       String translation = '';
-      if (cleaned.isNotEmpty) {
-        translation = await _translateStill(cleaned);
+      if (cleaned.isNotEmpty && effSource.isNotEmpty) {
+        translation = await _translateStill(cleaned, effSource);
         debugPrint('[capture] translated="${translation.replaceAll('\n', ' / ')}"');
         if (mounted && _photoPath == shot.path) {
           setState(() => _photoTrans = translation);
         }
       }
       // Keep it in the app's Saved → Photos too, with the translation on it.
-      unawaited(_saveToApp(shot.path, cleaned, translation));
+      unawaited(
+          _saveToApp(shot.path, cleaned, translation, effSource.isEmpty ? _from : effSource));
     } catch (e) {
       debugPrint('[capture] $e');
       await _resumeLive(); // capture failed → back to live
@@ -415,8 +429,8 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
 
   /// Keep a copy inside the app (Saved → Photos) with its translation, so it can
   /// be pulled up later without digging through the gallery.
-  Future<void> _saveToApp(
-      String srcPath, String recognized, String translation) async {
+  Future<void> _saveToApp(String srcPath, String recognized, String translation,
+      String srcCode) async {
     try {
       final Directory docs = await getApplicationDocumentsDirectory();
       final Directory dir = Directory('${docs.path}/kalam_photos');
@@ -429,7 +443,7 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
         'path': dest,
         'recognized': recognized,
         'translation': translation,
-        'src': _from,
+        'src': srcCode,
         'tgt': _into,
         'at': now,
       });
@@ -447,8 +461,10 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
         _photoText = '';
         _photoTrans = '';
         _saveStatus = '';
+        _detectedName = '';
         _blocks = const <OcrBlock>[];
         _shownSig = '';
+        _candidateSig = '';
       });
     }
     if (cam != null && cam.value.isInitialized && !cam.value.isStreamingImages) {
@@ -474,7 +490,11 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
     if (_photoPath != null) await _resumeLive();
     if (!mounted) return;
     final String? code = await kLanguageSheet(context,
-        current: _from, title: 'Language to read');
+        current: _from,
+        title: 'Language to read',
+        extraTop: const <MapEntry<String, String>>[
+          MapEntry<String, String>('auto', '🌐  Auto-detect language')
+        ]);
     if (code == null || code == _from) return;
     if (!_canRead(code)) {
       if (mounted) {
@@ -508,12 +528,13 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
     }
   }
 
-  /// Translate a whole captured-still reading (strips romanization like the live
-  /// path does) and return the result.
-  Future<String> _translateStill(String text) async {
-    if (languageFor(_from).mtCode == languageFor(_into).mtCode) return text;
+  /// Translate a whole captured-still reading from [srcCode] (strips romanization
+  /// like the live path) and return the result.
+  Future<String> _translateStill(String text, String srcCode) async {
+    if (srcCode.isEmpty) return '';
+    if (languageFor(srcCode).mtCode == languageFor(_into).mtCode) return text;
     String input = text;
-    if (languageFor(_from).ocrScript != OcrScript.latin) {
+    if (languageFor(srcCode).ocrScript != OcrScript.latin) {
       final String stripped = text
           .replaceAll(RegExp(r'[A-Za-z]+'), ' ')
           .replaceAll(RegExp(r'\s+'), ' ')
@@ -522,7 +543,8 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
     }
     String out = '';
     try {
-      await for (final MtEvent e in _translator.translate(input, _from, _into)) {
+      await for (final MtEvent e
+          in _translator.translate(input, srcCode, _into)) {
         if (e is MtFinal) out = e.text;
       }
     } catch (_) {}
@@ -616,6 +638,14 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 mainAxisSize: MainAxisSize.min,
                 children: <Widget>[
+                  if (_detectedName.isNotEmpty) ...<Widget>[
+                    Text('Detected: $_detectedName',
+                        style: const TextStyle(
+                            color: K.gold,
+                            fontSize: 14,
+                            fontWeight: FontWeight.w700)),
+                    const SizedBox(height: 8),
+                  ],
                   if (_photoText.isEmpty)
                     const Text('No text found — try again, closer.',
                         style: TextStyle(color: K.gold, fontSize: 15))
@@ -624,7 +654,12 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
                         style: const TextStyle(
                             color: Color(0xFFC9D2E0), fontSize: 15)),
                     const SizedBox(height: 8),
-                    Text(_photoTrans.isEmpty ? 'Translating…' : _photoTrans,
+                    Text(
+                        _photoTrans.isNotEmpty
+                            ? _photoTrans
+                            : _detectedName == 'Unknown language'
+                                ? '(language not supported yet)'
+                                : 'Translating…',
                         style: const TextStyle(
                             color: K.cream,
                             fontSize: 21,
@@ -774,12 +809,16 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
             ),
             // Same left/right order as the home language bar (your language on
             // the left, the language you're reading on the right).
-            Expanded(child: _langTab('Show in', _into, _pickInto)),
+            Expanded(child: _langTab('Show in', languageName(_into), _pickInto)),
             IconButton(
               icon: const Icon(Icons.swap_horiz, color: K.gold, size: 28),
               onPressed: _swap,
             ),
-            Expanded(child: _langTab('Reading', _from, _pickFrom)),
+            Expanded(
+                child: _langTab(
+                    'Reading',
+                    _from == 'auto' ? 'Auto-detect' : languageName(_from),
+                    _pickFrom)),
             const SizedBox(width: 6),
           ],
         ),
@@ -787,7 +826,7 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
     );
   }
 
-  Widget _langTab(String label, String code, VoidCallback onTap) {
+  Widget _langTab(String label, String value, VoidCallback onTap) {
     return InkWell(
       onTap: onTap,
       child: Column(
@@ -796,7 +835,7 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
           Text(label,
               style: const TextStyle(color: K.gold, fontSize: 11)),
           const SizedBox(height: 1),
-          Text(languageName(code),
+          Text(value,
               textAlign: TextAlign.center,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
@@ -835,16 +874,19 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
   }
 
   Widget _hint() {
-    return const Positioned(
+    final String msg = _from == 'auto'
+        ? 'Auto-detect — fill the frame with the text and tap the shutter.'
+        : 'Point the camera at the text…';
+    return Positioned(
       left: 0,
       right: 0,
       bottom: 130,
       child: Center(
         child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 30),
-          child: Text('Point the camera at the text…',
+          padding: const EdgeInsets.symmetric(horizontal: 30),
+          child: Text(msg,
               textAlign: TextAlign.center,
-              style: TextStyle(
+              style: const TextStyle(
                   color: Colors.white,
                   fontSize: 17,
                   backgroundColor: Colors.black54)),

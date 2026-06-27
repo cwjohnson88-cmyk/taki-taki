@@ -21,6 +21,7 @@ class CloudVisionOcr {
   Future<OcrFrame> recognize(Uint8List jpeg, String langCode) async {
     final String key = _apiKey();
     if (key.isEmpty) return const OcrFrame(<OcrBlock>[], Size.zero);
+    final bool auto = langCode == 'auto';
     final String body = jsonEncode(<String, dynamic>{
       'requests': <dynamic>[
         <String, dynamic>{
@@ -28,9 +29,11 @@ class CloudVisionOcr {
           'features': <dynamic>[
             <String, String>{'type': 'TEXT_DETECTION'}
           ],
-          'imageContext': <String, dynamic>{
-            'languageHints': <String>[languageFor(langCode).mtCode],
-          },
+          // No hint in auto-detect mode — let Vision identify the language.
+          if (!auto)
+            'imageContext': <String, dynamic>{
+              'languageHints': <String>[languageFor(langCode).mtCode],
+            },
         }
       ],
     });
@@ -62,6 +65,7 @@ class CloudVisionOcr {
     final Map<String, dynamic> page = pages.first as Map<String, dynamic>;
     final double w = ((page['width'] ?? 0) as num).toDouble();
     final double h = ((page['height'] ?? 0) as num).toDouble();
+    final String? detected = _topDetectedLanguage(page);
     final List<OcrBlock> blocks = <OcrBlock>[];
     for (final dynamic b in (page['blocks'] as List<dynamic>?) ?? const <dynamic>[]) {
       final Map<String, dynamic> blk = b as Map<String, dynamic>;
@@ -72,7 +76,26 @@ class CloudVisionOcr {
         blocks.add(OcrBlock(text, box, confidence: conf));
       }
     }
-    return OcrFrame(blocks, Size(w, h));
+    return OcrFrame(blocks, Size(w, h), detectedLang: detected);
+  }
+
+  /// The most-confident language Vision detected for the page (auto-detect).
+  String? _topDetectedLanguage(Map<String, dynamic> page) {
+    final List<dynamic>? langs = (page['property']
+        as Map<String, dynamic>?)?['detectedLanguages'] as List<dynamic>?;
+    if (langs == null || langs.isEmpty) return null;
+    String? best;
+    double bestConf = -1;
+    for (final dynamic l in langs) {
+      final Map<String, dynamic> m = l as Map<String, dynamic>;
+      final double c = ((m['confidence'] ?? 0) as num).toDouble();
+      final String? code = m['languageCode'] as String?;
+      if (code != null && code != 'und' && c > bestConf) {
+        bestConf = c;
+        best = code;
+      }
+    }
+    return best;
   }
 
   String _blockText(Map<String, dynamic> blk) {

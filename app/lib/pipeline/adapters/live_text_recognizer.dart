@@ -26,9 +26,10 @@ class OcrBlock {
 /// All blocks in a frame + the frame's raw (sensor-orientation) size, so the UI
 /// can map boxes onto the on-screen preview.
 class OcrFrame {
-  const OcrFrame(this.blocks, this.imageSize);
+  const OcrFrame(this.blocks, this.imageSize, {this.detectedLang});
   final List<OcrBlock> blocks;
   final Size imageSize;
+  final String? detectedLang; // Vision's detected language code (auto-detect)
 }
 
 class LiveTextRecognizer {

@@ -66,6 +66,7 @@ Future<String?> kLanguageSheet(
   required String current,
   List<AppLanguage>? options,
   String? title,
+  List<MapEntry<String, String>>? extraTop,
 }) {
   final List<AppLanguage> list = options ?? kSupportedLanguages;
   return showModalBottomSheet<String>(
@@ -87,6 +88,21 @@ Future<String?> kLanguageSheet(
             child: ListView(
               shrinkWrap: true,
               children: [
+                if (extraTop != null)
+                  for (final MapEntry<String, String> e in extraTop)
+                    ListTile(
+                      title: Text(e.value,
+                          style: TextStyle(
+                              color: e.key == current ? K.gold : K.cream,
+                              fontSize: 19,
+                              fontWeight: e.key == current
+                                  ? FontWeight.w600
+                                  : FontWeight.w400)),
+                      trailing: e.key == current
+                          ? const Icon(Icons.check, color: K.gold)
+                          : null,
+                      onTap: () => Navigator.pop(ctx, e.key),
+                    ),
                 for (final AppLanguage l in list)
                   ListTile(
                     title: Text(l.name,
