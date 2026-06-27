@@ -92,6 +92,7 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
   String _saveStatus = '';
   String _detectedName = ''; // auto-detect: the language Vision identified
   bool _capturing = false;
+  Offset? _focusRing; // where the user tapped to focus (brief indicator)
 
   /// Can we read this language live? ML Kit scripts on-device (free), or anything
   /// when a cloud key is set (Vision — paid). Auto-detect needs the cloud.
@@ -237,16 +238,19 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
         .toList(growable: false);
   }
 
-  /// Keep only the words written in [srcCode]'s script (drops other-language text
-  /// the camera also caught). Numbers are kept.
+  // A real number (phone/price/etc): digits + number punctuation, ≥4 digits.
+  static final RegExp _numberWord = RegExp(r'^[0-9][0-9\-+().,/:]*$');
+  static bool _isNumber(String w) =>
+      _numberWord.hasMatch(w) && RegExp(r'\d').allMatches(w).length >= 4;
+
+  /// Keep only the words written in [srcCode]'s script + genuine numbers (drops
+  /// other-language text and stray-digit junk the camera also caught).
   String _onlySourceText(String text, String srcCode) {
     final OcrScript src = languageFor(srcCode).ocrScript;
     final List<String> lines = <String>[];
     for (final String line in text.split('\n')) {
       final Iterable<String> words = line.split(RegExp(r'\s+')).where(
-          (String w) =>
-              w.isNotEmpty &&
-              (textInScript(w, src) || RegExp(r'\d').hasMatch(w)));
+          (String w) => w.isNotEmpty && (textInScript(w, src) || _isNumber(w)));
       if (words.isNotEmpty) lines.add(words.join(' '));
     }
     final String out = lines.join('\n').trim();
@@ -486,6 +490,31 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
     } catch (_) {}
   }
 
+  /// Tap-to-focus: focus + meter exposure on the tapped point, then keep
+  /// autofocusing from there. Helps when continuous AF won't lock on a sign.
+  Future<void> _focusAt(Offset pos, Size view) async {
+    final CameraController? cam = _cam;
+    if (cam == null || !cam.value.isInitialized || _photoPath != null) return;
+    final Offset p = Offset(
+      (pos.dx / view.width).clamp(0.0, 1.0),
+      (pos.dy / view.height).clamp(0.0, 1.0),
+    );
+    try {
+      await cam.setExposurePoint(p);
+    } catch (_) {}
+    try {
+      await cam.setFocusPoint(p);
+    } catch (_) {}
+    try {
+      await cam.setFocusMode(FocusMode.auto);
+    } catch (_) {}
+    if (!mounted) return;
+    setState(() => _focusRing = pos);
+    Future<void>.delayed(const Duration(milliseconds: 1000), () {
+      if (mounted) setState(() => _focusRing = null);
+    });
+  }
+
   Future<void> _pickFrom() async {
     if (_photoPath != null) await _resumeLive();
     if (!mounted) return;
@@ -593,11 +622,31 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
                           ClipRect(
                             child: LayoutBuilder(
                               builder: (BuildContext ctx, BoxConstraints c) {
-                                return _previewWithOverlay(
-                                    Size(c.maxWidth, c.maxHeight));
+                                final Size view = Size(c.maxWidth, c.maxHeight);
+                                return GestureDetector(
+                                  behavior: HitTestBehavior.opaque,
+                                  onTapDown: (TapDownDetails d) =>
+                                      _focusAt(d.localPosition, view),
+                                  child: _previewWithOverlay(view),
+                                );
                               },
                             ),
                           ),
+                          if (_focusRing != null)
+                            Positioned(
+                              left: _focusRing!.dx - 26,
+                              top: _focusRing!.dy - 26,
+                              child: IgnorePointer(
+                                child: Container(
+                                  width: 52,
+                                  height: 52,
+                                  decoration: BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    border: Border.all(color: K.gold, width: 2.5),
+                                  ),
+                                ),
+                              ),
+                            ),
                           _topBar(),
                           if (_blocks.isEmpty) _hint(),
                           _bottomBar(),
