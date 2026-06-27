@@ -2,10 +2,13 @@
 /// transcripts (saved from Phone Link / Listen). On-device only.
 library;
 
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 
 import '../app_prefs.dart';
 import '../brand.dart';
+import '../languages.dart';
 import '../pipeline/adapters/google_cloud_tts.dart';
 import '../pipeline/adapters/hybrid_synthesizer.dart';
 import '../pipeline/adapters/offline_synthesizer.dart';
@@ -59,18 +62,21 @@ class _SavedScreenState extends State<SavedScreen> {
     final SavedStore? store = _store;
     final List<Map<String, dynamic>> phrases = store?.phrases ?? [];
     final List<Map<String, dynamic>> convos = store?.conversations ?? [];
+    final List<Map<String, dynamic>> pics = store?.photos ?? [];
     return KFrame(
       title: 'Saved',
       onBack: () => Navigator.of(context).pop(),
       body: Column(
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(12, 12, 12, 6),
+            padding: const EdgeInsets.fromLTRB(10, 12, 10, 6),
             child: Row(
               children: [
                 _segment('Phrases', 0, phrases.length),
-                const SizedBox(width: 10),
-                _segment('Conversations', 1, convos.length),
+                const SizedBox(width: 8),
+                _segment('Chats', 1, convos.length),
+                const SizedBox(width: 8),
+                _segment('Photos', 2, pics.length),
               ],
             ),
           ),
@@ -79,7 +85,9 @@ class _SavedScreenState extends State<SavedScreen> {
                 ? const Center(child: CircularProgressIndicator(color: K.gold))
                 : _tab == 0
                     ? _phrasesList(phrases)
-                    : _convosList(convos),
+                    : _tab == 1
+                        ? _convosList(convos)
+                        : _photosList(pics),
           ),
         ],
       ),
@@ -100,10 +108,12 @@ class _SavedScreenState extends State<SavedScreen> {
             borderRadius: BorderRadius.circular(K.rPill),
             border: Border.all(color: K.gold, width: K.pillBorder),
           ),
-          child: Text('$label${count > 0 ? '  ($count)' : ''}',
+          child: Text('$label${count > 0 ? ' ($count)' : ''}',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
               style: TextStyle(
                   color: active ? K.cream : K.navy,
-                  fontSize: 16,
+                  fontSize: 15,
                   fontWeight: FontWeight.w600)),
         ),
       ),
@@ -297,6 +307,136 @@ class _SavedScreenState extends State<SavedScreen> {
             const Icon(Icons.chevron_right, color: K.gold, size: 24),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _photosList(List<Map<String, dynamic>> pics) {
+    if (pics.isEmpty) {
+      return _empty(Icons.photo_camera_back_outlined,
+          'No saved photos yet.\nIn Camera, take a picture — it\'s saved here with its translation.');
+    }
+    return ListView.builder(
+      padding: const EdgeInsets.fromLTRB(12, 8, 12, 16),
+      itemCount: pics.length,
+      itemBuilder: (context, i) => _photoCard(pics[i], i),
+    );
+  }
+
+  Widget _photoCard(Map<String, dynamic> p, int index) {
+    final String path = (p['path'] ?? '') as String;
+    final String translation = (p['translation'] ?? '') as String;
+    final File f = File(path);
+    return InkWell(
+      onTap: () => Navigator.of(context).push(
+          MaterialPageRoute<void>(builder: (_) => _PhotoView(data: p))),
+      borderRadius: BorderRadius.circular(K.rTile),
+      child: Container(
+        margin: const EdgeInsets.only(bottom: 12),
+        padding: const EdgeInsets.all(8),
+        decoration: BoxDecoration(
+          color: K.cream,
+          borderRadius: BorderRadius.circular(K.rTile),
+          border: Border.all(color: K.gold, width: K.pillBorder),
+        ),
+        child: Row(
+          children: [
+            ClipRRect(
+              borderRadius: BorderRadius.circular(8),
+              child: f.existsSync()
+                  ? Image.file(f, width: 70, height: 70, fit: BoxFit.cover)
+                  : Container(
+                      width: 70,
+                      height: 70,
+                      color: K.navyMuted,
+                      child: const Icon(Icons.broken_image, color: K.cream)),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Text(
+                  translation.isEmpty ? '(no text found)' : translation,
+                  maxLines: 3,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                      color: K.navy,
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600)),
+            ),
+            IconButton(
+              icon: const Icon(Icons.delete_outline,
+                  color: K.creamMuted, size: 24),
+              onPressed: () async {
+                await _store?.removePhoto(index);
+                if (mounted) setState(() {});
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Full view of a saved photo + its recognized text and translation.
+class _PhotoView extends StatelessWidget {
+  const _PhotoView({required this.data});
+  final Map<String, dynamic> data;
+
+  @override
+  Widget build(BuildContext context) {
+    final String path = (data['path'] ?? '') as String;
+    final String recognized = (data['recognized'] ?? '') as String;
+    final String translation = (data['translation'] ?? '') as String;
+    final String src = (data['src'] ?? '') as String;
+    final String tgt = (data['tgt'] ?? '') as String;
+    final File f = File(path);
+    return KFrame(
+      title: 'Photo',
+      onBack: () => Navigator.of(context).pop(),
+      body: ListView(
+        padding: const EdgeInsets.all(14),
+        children: [
+          if (f.existsSync())
+            ClipRRect(
+              borderRadius: BorderRadius.circular(K.rBox),
+              child: Image.file(f),
+            ),
+          const SizedBox(height: 14),
+          if (recognized.isNotEmpty) ...[
+            _panel(src.isEmpty ? 'Text' : languageName(src), recognized, false),
+            const SizedBox(height: 10),
+          ],
+          _panel(tgt.isEmpty ? 'Translation' : languageName(tgt),
+              translation.isEmpty ? '(no text found)' : translation, true),
+        ],
+      ),
+    );
+  }
+
+  Widget _panel(String label, String text, bool mine) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(13),
+      decoration: BoxDecoration(
+        color: mine ? K.blue : K.cream,
+        borderRadius: BorderRadius.circular(K.rBox),
+        border: Border.all(color: K.gold, width: K.boxBorder),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(label,
+              style: TextStyle(
+                  color: mine ? const Color(0xFFE3D4A6) : K.creamMuted,
+                  fontSize: 14,
+                  fontWeight: FontWeight.w600)),
+          const SizedBox(height: 6),
+          SelectableText(text,
+              style: TextStyle(
+                  color: mine ? K.cream : K.navy,
+                  fontSize: mine ? 20 : 17,
+                  fontWeight: FontWeight.w600)),
+        ],
       ),
     );
   }

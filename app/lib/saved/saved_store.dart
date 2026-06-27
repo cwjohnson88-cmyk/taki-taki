@@ -4,6 +4,7 @@
 library;
 
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -13,12 +14,14 @@ class SavedStore {
 
   static const String _kPhrases = 'saved_phrases';
   static const String _kConvos = 'saved_convos';
+  static const String _kPhotos = 'saved_photos';
 
   static Future<SavedStore> load() async =>
       SavedStore._(await SharedPreferences.getInstance());
 
   List<Map<String, dynamic>> get phrases => _read(_kPhrases);
   List<Map<String, dynamic>> get conversations => _read(_kConvos);
+  List<Map<String, dynamic>> get photos => _read(_kPhotos);
 
   List<Map<String, dynamic>> _read(String key) {
     final String? s = _prefs.getString(key);
@@ -67,5 +70,28 @@ class SavedStore {
     if (index < 0 || index >= list.length) return;
     list.removeAt(index);
     await _write(_kConvos, list);
+  }
+
+  /// Save a captured photo + its translation:
+  /// {path, recognized, translation, src, tgt, at}.
+  Future<void> addPhoto(Map<String, dynamic> p) async {
+    final List<Map<String, dynamic>> list = photos;
+    list.insert(0, p);
+    await _write(_kPhotos, list);
+  }
+
+  Future<void> removePhoto(int index) async {
+    final List<Map<String, dynamic>> list = photos;
+    if (index < 0 || index >= list.length) return;
+    // Best-effort delete the image file too.
+    try {
+      final String? path = list[index]['path'] as String?;
+      if (path != null) {
+        final File f = File(path);
+        if (f.existsSync()) f.deleteSync();
+      }
+    } catch (_) {}
+    list.removeAt(index);
+    await _write(_kPhotos, list);
   }
 }

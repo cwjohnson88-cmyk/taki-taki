@@ -14,6 +14,7 @@ import 'package:camera/camera.dart';
 import 'package:flutter/foundation.dart' show compute;
 import 'package:flutter/material.dart';
 import 'package:gal/gal.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import '../brand.dart';
@@ -30,6 +31,7 @@ import '../pipeline/adapters/tesseract_text_recognizer.dart';
 import '../pipeline/image_text_recognizer.dart';
 import '../pipeline/pipeline_events.dart';
 import '../pipeline/translator.dart';
+import '../saved/saved_store.dart';
 
 /// Temporary: log the OCR reading + where each label lands, for live tuning.
 const bool _kDbgOverlay = true;
@@ -79,6 +81,7 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
   double _puw = 0, _puh = 0;
   DateTime _lastOcr = DateTime.fromMillisecondsSinceEpoch(0);
   String _shownSig = ''; // signature of the reading currently on screen
+  String _candidateSig = ''; // a different reading awaiting confirmation
   String _loggedSig = ''; // last reading we logged (diagnostics)
   final Map<String, String> _tr = <String, String>{}; // block text → translation
   // Captured-still state: when _photoPath != null we show the frozen photo +
@@ -188,13 +191,24 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
         // that's already in your own language (e.g. English signage while reading
         // Thai) instead of pointlessly translating it onto itself.
         final List<OcrBlock> blocks = _onlySourceLanguage(frame.blocks);
-        // Hold the current reading if the new one is essentially the same text —
-        // this keeps the translation from changing while you hover over a sign.
-        // (An empty cloud result = no text/timeout; ignore it so a transient miss
-        // doesn't blank the overlay.)
-        if (blocks.isEmpty && _blocks.isNotEmpty && cloud) return;
+        // Never drop a good reading on an empty/weak frame — hold it so the
+        // translation stays still and readable (esp. small print). Only the very
+        // first reading can be empty (→ nothing shown yet).
+        if (blocks.isEmpty) return;
         final String sig = blocks.map((OcrBlock b) => b.text).join('|');
-        if (_blocks.isNotEmpty && _similar(sig, _shownSig)) return;
+        // Already showing this scene → hold it perfectly still.
+        if (_blocks.isNotEmpty && _similar(sig, _shownSig)) {
+          _candidateSig = '';
+          return;
+        }
+        // A different reading must appear in two consecutive frames before we
+        // swap — kills the flashing caused by one-off OCR noise.
+        if (_blocks.isNotEmpty &&
+            !(_candidateSig.isNotEmpty && _similar(sig, _candidateSig))) {
+          _candidateSig = sig;
+          return;
+        }
+        _candidateSig = '';
         _shownSig = sig;
         setState(() => _blocks = blocks);
         for (final OcrBlock b in blocks) {
@@ -361,13 +375,16 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
       });
       // Save to the gallery (status shown in the panel).
       unawaited(_trySave(shot.path));
+      String translation = '';
       if (cleaned.isNotEmpty) {
-        final String t = await _translateStill(cleaned);
-        debugPrint('[capture] translated="${t.replaceAll('\n', ' / ')}"');
+        translation = await _translateStill(cleaned);
+        debugPrint('[capture] translated="${translation.replaceAll('\n', ' / ')}"');
         if (mounted && _photoPath == shot.path) {
-          setState(() => _photoTrans = t);
+          setState(() => _photoTrans = translation);
         }
       }
+      // Keep it in the app's Saved → Photos too, with the translation on it.
+      unawaited(_saveToApp(shot.path, cleaned, translation));
     } catch (e) {
       debugPrint('[capture] $e');
       await _resumeLive(); // capture failed → back to live
@@ -393,6 +410,31 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
     }
     if (mounted) {
       setState(() => _saveStatus = ok ? 'Saved to Photos ✓' : 'Save failed');
+    }
+  }
+
+  /// Keep a copy inside the app (Saved → Photos) with its translation, so it can
+  /// be pulled up later without digging through the gallery.
+  Future<void> _saveToApp(
+      String srcPath, String recognized, String translation) async {
+    try {
+      final Directory docs = await getApplicationDocumentsDirectory();
+      final Directory dir = Directory('${docs.path}/kalam_photos');
+      if (!dir.existsSync()) dir.createSync(recursive: true);
+      final int now = DateTime.now().millisecondsSinceEpoch;
+      final String dest = '${dir.path}/photo_$now.jpg';
+      await File(srcPath).copy(dest);
+      final SavedStore store = await SavedStore.load();
+      await store.addPhoto(<String, dynamic>{
+        'path': dest,
+        'recognized': recognized,
+        'translation': translation,
+        'src': _from,
+        'tgt': _into,
+        'at': now,
+      });
+    } catch (e) {
+      debugPrint('[saveApp] $e');
     }
   }
 
@@ -599,26 +641,8 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
                             fontSize: 13)),
                   ],
                   const SizedBox(height: 14),
-                  Row(
-                    children: <Widget>[
-                      Expanded(
-                        child: _photoButton(
-                          label: _saveStatus.contains('✓')
-                              ? 'Saved ✓'
-                              : 'Save to Photos',
-                          filled: false,
-                          onTap: _saveStatus.contains('✓')
-                              ? null
-                              : () => _trySave(_photoPath!),
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: _photoButton(
-                            label: 'Retake', filled: true, onTap: _resumeLive),
-                      ),
-                    ],
-                  ),
+                  _photoButton(
+                      label: 'New Photo', filled: true, onTap: _resumeLive),
                 ],
               ),
             ),
