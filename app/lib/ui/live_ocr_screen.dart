@@ -275,11 +275,12 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
     for (final OcrBlock b in blocks) {
       final String cleaned = _sourceWordsOnly(b.text, src).trim();
       if (cleaned.isEmpty) continue;
-      final int letters = _letterCount(cleaned);
       // Live overlay: skip number-only blocks (redundant — you can read the
       // digits off the sign — and the source of the gibberish-number noise).
-      if (letters < 2) continue;
-      if (await _confidentLang(cleaned, want)) {
+      if (_letterCount(cleaned) < 2) continue;
+      // Identify the RAW line (keeps the Hangul/other-script chars that reveal a
+      // wrong language, e.g. Korean caught while you're reading Chinese).
+      if (await _confidentLang(b.text, want)) {
         kept.add(OcrBlock(cleaned, b.box));
       }
     }
@@ -307,7 +308,7 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
         continue;
       }
       if (letters < 2) continue;
-      if (await _confidentLang(kept, want)) lines.add(kept);
+      if (await _confidentLang(line, want)) lines.add(kept); // identify RAW line
     }
     final String out = lines.join('\n').trim();
     return out.isEmpty ? text : out;
