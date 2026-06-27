@@ -238,17 +238,38 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
         want.toLowerCase().split('-').first;
   }
 
-  /// In a mixed-language view, keep only the blocks the camera is confident are
-  /// the language you picked: right alphabet AND on-device language ID agrees.
-  /// Applies to every language, so they're all as clean as Spanish.
+  /// Keep only the words in [src]'s script + genuine numbers (strips other
+  /// languages that Vision lumped into the same block/line).
+  String _sourceWordsOnly(String line, OcrScript src) => line
+      .split(RegExp(r'\s+'))
+      .where(
+          (String w) => w.isNotEmpty && (textInScript(w, src) || _isNumber(w)))
+      .join(' ');
+
+  /// Does the non-number part of [cleaned] confidently read as [want]?
+  Future<bool> _confidentLang(String cleaned, String want) async {
+    final String textPart = cleaned
+        .split(RegExp(r'\s+'))
+        .where((String w) => !_isNumber(w))
+        .join(' ')
+        .trim();
+    if (textPart.isEmpty) return true; // numbers-only → keep
+    return _langMatches(await _langId.of(textPart), want);
+  }
+
+  /// Keep only the language you picked, and clean each block down to just that
+  /// language's words — so every language is as clean/steady as Spanish even
+  /// when Vision groups multiple languages into one block.
   Future<List<OcrBlock>> _onlySourceLanguage(List<OcrBlock> blocks) async {
     final OcrScript src = languageFor(_from).ocrScript;
     final String want = languageFor(_from).mtCode;
     final List<OcrBlock> kept = <OcrBlock>[];
     for (final OcrBlock b in blocks) {
-      if (!textInScript(b.text, src)) continue; // wrong alphabet → out
-      final String? id = await _langId.of(b.text);
-      if (_langMatches(id, want)) kept.add(b);
+      final String cleaned = _sourceWordsOnly(b.text, src).trim();
+      if (cleaned.isEmpty) continue;
+      if (await _confidentLang(cleaned, want)) {
+        kept.add(OcrBlock(cleaned, b.box));
+      }
     }
     return kept;
   }
@@ -266,20 +287,9 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
     final String want = languageFor(srcCode).mtCode;
     final List<String> lines = <String>[];
     for (final String line in text.split('\n')) {
-      final List<String> words = line
-          .split(RegExp(r'\s+'))
-          .where((String w) =>
-              w.isNotEmpty && (textInScript(w, src) || _isNumber(w)))
-          .toList();
-      if (words.isEmpty) continue;
-      // Language-check the non-number text; keep number-only lines as-is.
-      final String textPart =
-          words.where((String w) => !_isNumber(w)).join(' ').trim();
-      if (textPart.isNotEmpty) {
-        final String? id = await _langId.of(textPart);
-        if (!_langMatches(id, want)) continue; // not confidently ours → drop
-      }
-      lines.add(words.join(' '));
+      final String kept = _sourceWordsOnly(line, src).trim();
+      if (kept.isEmpty) continue;
+      if (await _confidentLang(kept, want)) lines.add(kept);
     }
     final String out = lines.join('\n').trim();
     return out.isEmpty ? text : out;
@@ -843,17 +853,21 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
         ),
         if (haveImg)
           for (final OcrBlock blk in _blocks)
-            _overlayLabel(mapBox(blk.box), _tr[blk.text] ?? ''),
+            _overlayLabel(mapBox(blk.box), _tr[blk.text] ?? '', view),
       ],
     );
   }
 
-  Widget _overlayLabel(Rect r, String text) {
+  Widget _overlayLabel(Rect r, String text, Size view) {
     if (text.isEmpty) return const SizedBox.shrink();
+    // Keep the label fully on-screen even when its block runs off an edge.
+    final double w = r.width.clamp(40.0, view.width - 4);
+    final double left = r.left.clamp(2.0, math.max(2.0, view.width - w - 2));
+    final double top = r.top.clamp(2.0, math.max(2.0, view.height - 24));
     return Positioned(
-      left: r.left,
-      top: r.top,
-      width: r.width.clamp(40, 2000),
+      left: left,
+      top: top,
+      width: w,
       height: r.height.clamp(16, 2000),
       child: Container(
         alignment: Alignment.center,
