@@ -25,6 +25,19 @@ String formatSavedDate(int ms) {
   return '${_kMonths[d.month - 1]} ${d.day}, ${d.year} · $h:$min $ap';
 }
 
+/// Build a conversation title from its parts: "Name · langs", or
+/// "kind · langs" when unnamed.
+String buildConvTitle(String kind, String langs, String name) {
+  final String base = name.isEmpty ? kind : name;
+  return langs.isEmpty ? base : '$base · $langs';
+}
+
+/// Best-effort recover the "langs" part of an older saved title ("X · langs").
+String langsFromTitle(String title) {
+  final int i = title.indexOf(' · ');
+  return i < 0 ? '' : title.substring(i + 3);
+}
+
 List<String> _recentNames(SavedStore store) {
   final List<String> out = <String>[];
   for (final Map<String, dynamic> c in store.conversations) {
@@ -47,27 +60,40 @@ Future<bool> saveConversationWithDetails(
   required List<Map<String, dynamic>> lines,
 }) async {
   if (lines.isEmpty) return false;
-  final DateTime now = DateTime.now();
-  final (String, String)? res =
-      await _askDetails(context, now, _recentNames(store));
+  final int nowMs = DateTime.now().millisecondsSinceEpoch;
+  final (String, String)? res = await promptConversationDetails(
+    context,
+    dateMs: nowMs,
+    recent: _recentNames(store),
+  );
   if (res == null) return false;
   final String name = res.$1;
   final String notes = res.$2;
   await store.addConversation(<String, dynamic>{
-    'title': name.isEmpty ? '$kind · $langs' : '$name · $langs',
+    'title': buildConvTitle(kind, langs, name),
     'kind': kind,
+    'langs': langs,
     'name': name,
     'notes': notes,
-    'at': now.millisecondsSinceEpoch,
+    'at': nowMs,
     'lines': lines,
   });
   return true;
 }
 
-Future<(String, String)?> _askDetails(
-    BuildContext context, DateTime now, List<String> recent) {
-  final TextEditingController nameCtl = TextEditingController();
-  final TextEditingController notesCtl = TextEditingController();
+/// The shared name + notes dialog (used for new saves AND editing). Returns
+/// (name, notes) or null if cancelled. Pre-fill [name]/[notes] when editing.
+Future<(String, String)?> promptConversationDetails(
+  BuildContext context, {
+  int? dateMs,
+  List<String> recent = const <String>[],
+  String name = '',
+  String notes = '',
+  String dialogTitle = 'Save conversation',
+}) {
+  final TextEditingController nameCtl = TextEditingController(text: name);
+  final TextEditingController notesCtl = TextEditingController(text: notes);
+  final bool notesOpen = notes.isNotEmpty;
   return showDialog<(String, String)>(
     context: context,
     builder: (BuildContext ctx) => StatefulBuilder(
@@ -82,19 +108,23 @@ Future<(String, String)?> _askDetails(
             borderRadius: BorderRadius.circular(K.rBox),
             side: const BorderSide(color: K.gold, width: K.boxBorder),
           ),
-          title: const Text('Save conversation',
-              style: TextStyle(color: K.navy, fontWeight: FontWeight.w700)),
+          title: Text(dialogTitle,
+              style:
+                  const TextStyle(color: K.navy, fontWeight: FontWeight.w700)),
           content: SingleChildScrollView(
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(formatSavedDate(now.millisecondsSinceEpoch),
-                    style: const TextStyle(color: K.navyMuted, fontSize: 13)),
-                const SizedBox(height: 14),
+                if (dateMs != null) ...[
+                  Text(formatSavedDate(dateMs),
+                      style:
+                          const TextStyle(color: K.navyMuted, fontSize: 13)),
+                  const SizedBox(height: 14),
+                ],
                 TextField(
                   controller: nameCtl,
-                  autofocus: true,
+                  autofocus: name.isEmpty,
                   textCapitalization: TextCapitalization.words,
                   style: const TextStyle(color: K.navy),
                   decoration: const InputDecoration(
@@ -137,6 +167,7 @@ Future<(String, String)?> _askDetails(
                           .colorScheme
                           .copyWith(primary: K.navy)),
                   child: ExpansionTile(
+                    initiallyExpanded: notesOpen,
                     tilePadding: EdgeInsets.zero,
                     childrenPadding: const EdgeInsets.only(bottom: 8),
                     iconColor: K.navy,

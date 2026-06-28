@@ -65,6 +65,15 @@ class SavedStore {
     await _write(_kConvos, list);
   }
 
+  /// Merge [updates] into an existing conversation (e.g. edit name/notes/title).
+  Future<void> updateConversation(
+      int index, Map<String, dynamic> updates) async {
+    final List<Map<String, dynamic>> list = conversations;
+    if (index < 0 || index >= list.length) return;
+    list[index] = <String, dynamic>{...list[index], ...updates};
+    await _write(_kConvos, list);
+  }
+
   Future<void> removeConversation(int index) async {
     final List<Map<String, dynamic>> list = conversations;
     if (index < 0 || index >= list.length) return;

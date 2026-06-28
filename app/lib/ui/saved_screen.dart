@@ -35,6 +35,8 @@ class _SavedScreenState extends State<SavedScreen> {
 
   SavedStore? _store;
   int _tab = 0; // 0 = phrases, 1 = conversations
+  String _query = '';
+  final TextEditingController _searchCtl = TextEditingController();
 
   @override
   void initState() {
@@ -47,6 +49,7 @@ class _SavedScreenState extends State<SavedScreen> {
   @override
   void dispose() {
     _tts.stop();
+    _searchCtl.dispose();
     super.dispose();
   }
 
@@ -255,10 +258,82 @@ class _SavedScreenState extends State<SavedScreen> {
         ),
       );
     }
-    return ListView.builder(
-      padding: const EdgeInsets.fromLTRB(12, 8, 12, 16),
-      itemCount: convos.length,
-      itemBuilder: (context, i) => _convoCard(convos[i], i),
+    // Filter by the search query, keeping each item's REAL store index so
+    // edit/delete target the right record.
+    final String q = _query.trim().toLowerCase();
+    final List<MapEntry<int, Map<String, dynamic>>> shown =
+        <MapEntry<int, Map<String, dynamic>>>[];
+    for (int i = 0; i < convos.length; i++) {
+      if (q.isEmpty || _convoMatches(convos[i], q)) {
+        shown.add(MapEntry<int, Map<String, dynamic>>(i, convos[i]));
+      }
+    }
+    return Column(
+      children: [
+        _searchField('Search name, notes, or words…'),
+        Expanded(
+          child: shown.isEmpty
+              ? Center(
+                  child: Text('No matches for "${_query.trim()}"',
+                      style: const TextStyle(color: K.navyMuted, fontSize: 15)))
+              : ListView.builder(
+                  padding: const EdgeInsets.fromLTRB(12, 4, 12, 16),
+                  itemCount: shown.length,
+                  itemBuilder: (context, i) =>
+                      _convoCard(shown[i].value, shown[i].key),
+                ),
+        ),
+      ],
+    );
+  }
+
+  bool _convoMatches(Map<String, dynamic> c, String q) {
+    for (final String k in const ['title', 'name', 'notes']) {
+      if (((c[k] ?? '') as String).toLowerCase().contains(q)) return true;
+    }
+    for (final dynamic l in (c['lines'] ?? const <dynamic>[]) as List<dynamic>) {
+      final Map m = l as Map;
+      if (((m['primary'] ?? '') as String).toLowerCase().contains(q)) {
+        return true;
+      }
+      if (((m['secondary'] ?? '') as String).toLowerCase().contains(q)) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  Widget _searchField(String hint) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(12, 2, 12, 6),
+      child: TextField(
+        controller: _searchCtl,
+        onChanged: (String v) => setState(() => _query = v),
+        style: const TextStyle(color: K.navy),
+        decoration: InputDecoration(
+          isDense: true,
+          hintText: hint,
+          hintStyle: const TextStyle(color: K.creamMuted),
+          prefixIcon: const Icon(Icons.search, color: K.gold),
+          suffixIcon: _query.isEmpty
+              ? null
+              : IconButton(
+                  icon: const Icon(Icons.clear, color: K.navyMuted),
+                  onPressed: () {
+                    _searchCtl.clear();
+                    setState(() => _query = '');
+                  },
+                ),
+          filled: true,
+          fillColor: K.cream,
+          enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(K.rPill),
+              borderSide: const BorderSide(color: K.gold)),
+          focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(K.rPill),
+              borderSide: const BorderSide(color: K.blue, width: 2)),
+        ),
+      ),
     );
   }
 
@@ -266,14 +341,16 @@ class _SavedScreenState extends State<SavedScreen> {
     final String title = (c['title'] ?? 'Conversation') as String;
     final List<dynamic> lines = (c['lines'] ?? <dynamic>[]) as List<dynamic>;
     final int at = (c['at'] ?? 0) as int;
-    final String notes = (c['notes'] ?? '') as String;
     final String sub = at > 0
         ? '${formatSavedDate(at)} · ${lines.length} lines'
         : '${lines.length} lines';
     return InkWell(
-      onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(
-          builder: (_) => _ConversationView(
-              title: title, lines: lines, at: at, notes: notes))),
+      onTap: () async {
+        await Navigator.of(context).push(MaterialPageRoute<void>(
+            builder: (_) => _ConversationView(
+                store: _store!, index: index, convo: c)));
+        if (mounted) setState(() {}); // reflect any edits made in the view
+      },
       borderRadius: BorderRadius.circular(K.rTile),
       child: Container(
         margin: const EdgeInsets.only(bottom: 12),
@@ -451,25 +528,69 @@ class _PhotoView extends StatelessWidget {
   }
 }
 
-/// Read-only transcript of a saved conversation, with a date + notes header.
-class _ConversationView extends StatelessWidget {
-  const _ConversationView({
-    required this.title,
-    required this.lines,
-    this.at = 0,
-    this.notes = '',
-  });
-  final String title;
-  final List<dynamic> lines;
-  final int at;
-  final String notes;
+/// Transcript of a saved conversation, with an editable date + name + notes
+/// header.
+class _ConversationView extends StatefulWidget {
+  const _ConversationView(
+      {required this.store, required this.index, required this.convo});
+  final SavedStore store;
+  final int index;
+  final Map<String, dynamic> convo;
+
+  @override
+  State<_ConversationView> createState() => _ConversationViewState();
+}
+
+class _ConversationViewState extends State<_ConversationView> {
+  late Map<String, dynamic> c = Map<String, dynamic>.of(widget.convo);
+
+  Future<void> _edit() async {
+    final String name = (c['name'] ?? '') as String;
+    final String notes = (c['notes'] ?? '') as String;
+    final (String, String)? res = await promptConversationDetails(
+      context,
+      name: name,
+      notes: notes,
+      dialogTitle: 'Edit conversation',
+    );
+    if (res == null) return;
+    final String kind = (c['kind'] ?? 'Conversation') as String;
+    final String langs =
+        (c['langs'] ?? langsFromTitle((c['title'] ?? '') as String)) as String;
+    final String title = buildConvTitle(kind, langs, res.$1);
+    await widget.store.updateConversation(widget.index, <String, dynamic>{
+      'name': res.$1,
+      'notes': res.$2,
+      'langs': langs,
+      'title': title,
+    });
+    if (!mounted) return;
+    setState(() {
+      c['name'] = res.$1;
+      c['notes'] = res.$2;
+      c['langs'] = langs;
+      c['title'] = title;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
+    final String title = (c['title'] ?? 'Conversation') as String;
+    final List<dynamic> lines = (c['lines'] ?? <dynamic>[]) as List<dynamic>;
+    final int at = (c['at'] ?? 0) as int;
+    final String notes = (c['notes'] ?? '') as String;
     final bool hasHeader = at > 0 || notes.isNotEmpty;
     return KFrame(
       title: title,
       onBack: () => Navigator.of(context).pop(),
+      trailing: InkWell(
+        onTap: _edit,
+        borderRadius: BorderRadius.circular(22),
+        child: const Padding(
+          padding: EdgeInsets.all(6),
+          child: Icon(Icons.edit_outlined, color: K.gold, size: 28),
+        ),
+      ),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
