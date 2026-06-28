@@ -196,9 +196,11 @@ class StreamingMicRecognizer {
         _audio = audio;
         _micSub = pcm.listen(
           (Uint8List d) {
-            if (audio.isClosed) return;
-            audio.add(
-                muted ? Uint8List(d.length) : (_gateActive ? _gate(d) : d));
+            // Feed the CURRENT audio pipe (it's swapped on a recognition restart,
+            // so the mic keeps running while recognition re-detects).
+            final BehaviorSubject<List<int>>? a = _audio;
+            if (a == null || a.isClosed) return;
+            a.add(muted ? Uint8List(d.length) : (_gateActive ? _gate(d) : d));
           },
           onError: (Object e) => debugPrint('[stream] mic error: $e'),
           cancelOnError: false,
@@ -298,19 +300,32 @@ class StreamingMicRecognizer {
     debugPrint('[stream] recognition started ($langCode)');
   }
 
-  /// Re-detect the language now: tear down + rebuild ONLY the recognition stream,
-  /// keeping the mic running (the BehaviorSubject audio survives). Use after each
-  /// utterance in auto-detect so a language switch is picked up on the fly.
+  bool _restartingRec = false;
+
+  /// Re-detect the language now: tear down + rebuild ONLY the recognition,
+  /// keeping the mic running so there's no audio gap/clip. Each restart gets a
+  /// FRESH audio pipe + service (the old in-place restart reused state and died
+  /// after a couple). Use after each utterance so a language switch is caught.
   void restartRecognition({String? lang}) {
     if (lang != null) _lastLang = lang;
-    if (_out == null || _audio == null || (_audio?.isClosed ?? true)) return;
-    _respSub?.cancel();
-    _respSub = null;
+    if (_restartingRec || _out == null || _audio == null) return;
+    _restartingRec = true;
     try {
-      _service?.dispose();
-    } catch (_) {}
-    _service = null;
-    _beginRecognition();
+      _respSub?.cancel();
+      _respSub = null;
+      try {
+        _service?.dispose();
+      } catch (_) {}
+      _service = null;
+      // Swap to a fresh audio pipe — the mic (_micSub) feeds whatever _audio is
+      // now, so this is seamless; the old pipe + its state are dropped.
+      final BehaviorSubject<List<int>>? old = _audio;
+      _audio = BehaviorSubject<List<int>>();
+      old?.close();
+      _beginRecognition();
+    } finally {
+      _restartingRec = false;
+    }
   }
 
   Future<void> stop() async {

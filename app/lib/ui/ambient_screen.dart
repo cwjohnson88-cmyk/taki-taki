@@ -87,7 +87,6 @@ class _AmbientScreenState extends State<AmbientScreen> {
   late String _target = widget.targetLang; // language to translate INTO
   bool _running = false;
   bool _readAloud = true;
-  bool _restarting = false; // guard the re-detect full-restart
   String _partial = '';
   final List<_Line> _lines = [];
   SavedStore? _saved;
@@ -209,17 +208,16 @@ class _AmbientScreenState extends State<AmbientScreen> {
           }
           final String t = p.text.trim();
           if (t.isNotEmpty) unawaited(_handle(t));
-          // Re-detect ONLY when confidence is low (a likely language switch — the
-          // locked stream mis-hears the new language). Confident same-language
-          // replies (~0.86–0.97) keep the stream running = no lag, no churn. A
-          // low one does a clean full stop+start (like Stop/Start by hand, which
-          // never dies — the in-place gRPC restart did).
-          if (_running && p.confidence > 0 && p.confidence < 0.85) {
-            // Defer out of THIS stream's callback — tearing down _streamSub from
-            // inside its own event handler corrupts the stream (it dies after a
-            // couple). Running it next event-loop turn = same as a button tap,
-            // which restarts cleanly (see _toggleMicSource).
-            Future<void>.delayed(Duration.zero, _restartStream);
+          // Re-detect EVERY next utterance fresh. Google locks the language per
+          // recognition, and a mis-label can come back high-confidence, so a
+          // confidence test misses switches — re-detecting each time catches them
+          // all (incl. the first utterance of a new language). This rebuilds ONLY
+          // the recognition with a fresh audio pipe; the mic keeps running, so no
+          // re-acquire clip and it can't die (safe to call from here — it doesn't
+          // touch THIS stream subscription).
+          if (_running) {
+            _streamMic.autoLanguages = _autoCandidates();
+            _streamMic.restartRecognition(lang: _source);
           }
         } else if (mounted) {
           setState(() => _partial = p.text);
@@ -227,23 +225,6 @@ class _AmbientScreenState extends State<AmbientScreen> {
       },
       onError: (Object e) => debugPrint('[ambient] stream error: $e'),
     );
-  }
-
-  /// Clean full restart of the listening stream (mic + recognition) — the
-  /// reliable way to re-detect the language after a switch. Used instead of an
-  /// in-place gRPC restart, which left the stream dead after a couple of uses.
-  Future<void> _restartStream() async {
-    if (_restarting || !_running) return;
-    _restarting = true;
-    try {
-      await _streamSub?.cancel();
-      _streamSub = null;
-      await _streamMic.stop();
-    } catch (e) {
-      debugPrint('[ambient] restart stop error: $e');
-    }
-    if (_running) _startStream();
-    _restarting = false;
   }
 
   /// Continuous: keep listening utterance after utterance; translate + speak
