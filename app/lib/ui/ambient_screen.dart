@@ -87,6 +87,7 @@ class _AmbientScreenState extends State<AmbientScreen> {
   late String _target = widget.targetLang; // language to translate INTO
   // Languages to listen for (auto-detect among these). Empty = Any (broad).
   late List<String> _listenLangs = widget.prefs.listenLangs;
+  String _primaryLang = ''; // the language the recognition is currently tuned to
   bool _running = false;
   bool _readAloud = true;
   String _partial = '';
@@ -206,6 +207,7 @@ class _AmbientScreenState extends State<AmbientScreen> {
     if (_listenLangs.isNotEmpty && !_listenLangs.contains(_source)) {
       _source = _listenLangs.first;
     }
+    _primaryLang = _source; // the language this recognition is tuned to
     // Auto-detect the spoken language among the candidates; if Google hears a
     // different one, the "Hearing" label switches to it automatically.
     _streamMic.autoLanguages = _autoCandidates();
@@ -224,14 +226,25 @@ class _AmbientScreenState extends State<AmbientScreen> {
           }
           final String t = p.text.trim();
           if (t.isNotEmpty) unawaited(_handle(t));
-          // Google locks each recognition session to its first language, so with
-          // 2+ candidate languages we re-detect the NEXT utterance with a fresh
-          // recognition (mic keeps running = no clip; primary stays the chosen
-          // default = no chasing/bias toward the last language). Single-language
-          // sets have no alternatives → no restart → rock-solid. This runs in the
-          // pause after you finish, so it's not in the way.
-          if (_running && _streamMic.autoLanguages.isNotEmpty) {
-            _streamMic.restartRecognition();
+          // Google locks each recognition session to its first language. Re-detect
+          // ONLY when the heard language differs from what the stream is tuned to
+          // (a real switch) — not every utterance, so a steady speaker doesn't
+          // churn/lag/accumulate. On a CONFIDENT switch, settle the primary onto
+          // the new language (so sustained speech in it then runs restart-free);
+          // on a low-confidence one, re-detect but keep the primary (don't chase a
+          // mis-label). Single-language sets have no alternatives → never restart.
+          if (_running &&
+              _streamMic.autoLanguages.isNotEmpty &&
+              detected != null &&
+              languageFor(detected).mtCode !=
+                  languageFor(_primaryLang).mtCode) {
+            if (p.confidence >= 0.85) {
+              _primaryLang = detected;
+              _streamMic.autoLanguages = _autoCandidates();
+              _streamMic.restartRecognition(lang: detected);
+            } else {
+              _streamMic.restartRecognition();
+            }
           }
         } else if (mounted) {
           setState(() => _partial = p.text);
