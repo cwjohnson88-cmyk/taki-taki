@@ -88,6 +88,9 @@ class _AmbientScreenState extends State<AmbientScreen> {
   // Languages to listen for (auto-detect among these). Empty = Any (broad).
   late List<String> _listenLangs = widget.prefs.listenLangs;
   String _primaryLang = ''; // the language the recognition is currently tuned to
+  // Locked to ONE language (a quick button) = pure single-language recognition,
+  // rock-solid. null = Auto (detect among the listening set / Any).
+  String? _lockedLang;
   bool _running = false;
   bool _readAloud = true;
   String _partial = '';
@@ -197,6 +200,7 @@ class _AmbientScreenState extends State<AmbientScreen> {
   }
 
   List<String> _autoCandidates() {
+    if (_lockedLang != null) return const <String>[]; // locked = no auto-detect
     final List<String> pool = _listenLangs.isNotEmpty ? _listenLangs : _kBroadOrder;
     final Set<String> seen = <String>{languageFor(_source).mtCode};
     final List<String> out = <String>[];
@@ -411,6 +415,66 @@ class _AmbientScreenState extends State<AmbientScreen> {
     });
   }
 
+  /// Quick buttons: lock to ONE language (rock-solid single-language recognition)
+  /// or null for Auto (detect among the set). Restarts capture if running.
+  Future<void> _setLocked(String? code) async {
+    if (_lockedLang == code) return;
+    final bool wasRunning = _running;
+    if (wasRunning) {
+      _running = false;
+      _streamSub?.cancel();
+      await _streamMic.stop();
+      await _recognizer.cancel();
+    }
+    setState(() {
+      _lockedLang = code;
+      if (code != null) {
+        _source = code;
+        if (_target == code) _target = widget.targetLang; // keep distinct
+      }
+    });
+    if (wasRunning) {
+      setState(() => _running = true);
+      if (_useCloud) {
+        _startStream();
+      } else {
+        _cycle();
+      }
+    }
+  }
+
+  /// Languages shown as quick buttons: the chosen listening set, or the home pair
+  /// if none chosen yet.
+  List<String> _chipLangs() {
+    if (_listenLangs.isNotEmpty) return _listenLangs;
+    final List<String> pair = <String>[widget.targetLang, widget.sourceLang];
+    return pair.toSet().toList();
+  }
+
+  Widget _langChip(String label, bool active, VoidCallback onTap) {
+    return Padding(
+      padding: const EdgeInsets.only(right: 8, top: 7, bottom: 7),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(K.rPill),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: active ? K.gold : Colors.transparent,
+            borderRadius: BorderRadius.circular(K.rPill),
+            border: Border.all(color: K.gold, width: K.boxBorder),
+          ),
+          child: Text(label,
+              style: TextStyle(
+                  color: active ? K.navy : K.cream,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w700)),
+        ),
+      ),
+    );
+  }
+
   /// Choose which languages to listen for (auto-detect among just these — much
   /// more accurate than guessing among many). Empty = Any language.
   Future<void> _pickListenLangs() async {
@@ -427,6 +491,10 @@ class _AmbientScreenState extends State<AmbientScreen> {
     }
     setState(() {
       _listenLangs = picked;
+      // If the locked language was removed, drop the lock (back to Auto).
+      if (_lockedLang != null && !picked.contains(_lockedLang)) {
+        _lockedLang = null;
+      }
       // Point the source at the first chosen language so the primary is in-set.
       if (picked.isNotEmpty && !picked.contains(_source)) _source = picked.first;
       if (_target == _source) _target = widget.targetLang; // keep distinct
@@ -571,6 +639,37 @@ class _AmbientScreenState extends State<AmbientScreen> {
                   ),
                 ],
               ),
+            ),
+          ),
+          // Quick language buttons — tap a language to lock it (rock-solid), or
+          // Auto to detect; the pencil edits which languages appear here.
+          SizedBox(
+            height: 46,
+            child: ListView(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              children: [
+                _langChip('Auto', _lockedLang == null, () => _setLocked(null)),
+                for (final String code in _chipLangs())
+                  _langChip(languageName(code), _lockedLang == code,
+                      () => _setLocked(code)),
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 7),
+                  child: InkWell(
+                    onTap: _pickListenLangs,
+                    borderRadius: BorderRadius.circular(K.rPill),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(K.rPill),
+                        border: Border.all(color: K.gold, width: K.boxBorder),
+                      ),
+                      child: const Icon(Icons.edit, color: K.gold, size: 20),
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
           Center(
