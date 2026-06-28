@@ -172,6 +172,8 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
 
     DualSttPhrase? best;
     double bestScore = -1;
+    bool bestMatch = false;
+    String? bestId;
     for (final DualSttPhrase c in cands) {
       final String? id = await _langId.of(c.text);
       final bool match = id != null &&
@@ -181,9 +183,19 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
       if (score > bestScore) {
         bestScore = score;
         best = c;
+        bestMatch = match;
+        bestId = id;
       }
     }
     if (best == null || !_running) return;
+    // Single locked language: there's no competing lane, so the lone recognizer
+    // would force the OTHER language's audio into its own and "translate" it back.
+    // Reject anything text-ID confidently says is a DIFFERENT language; allow an
+    // undetermined read (short/ambiguous) through on the lane's word.
+    if (_active.length == 1 && !bestMatch && bestId != null) {
+      debugPrint('[interp] dropped (locked ${best.lang}, heard $bestId) "${best.text}"');
+      return;
+    }
     await _handle(best.text.trim(), best.lang);
   }
 
