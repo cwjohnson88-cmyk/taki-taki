@@ -25,6 +25,7 @@ import '../pipeline/adapters/offline_translator.dart';
 import '../pipeline/adapters/dual_stream_recognizer.dart';
 import '../pipeline/pipeline_events.dart';
 import '../pipeline/translator.dart';
+import '../saved/saved_store.dart';
 
 class InterpreterScreen extends StatefulWidget {
   const InterpreterScreen({
@@ -197,6 +198,30 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
       return;
     }
     await _handle(best.text.trim(), best.lang);
+  }
+
+  SavedStore? _saved;
+
+  Future<void> _saveTranscript() async {
+    if (_lines.isEmpty) return;
+    _saved ??= await SavedStore.load();
+    await _saved!.addConversation(<String, dynamic>{
+      'title':
+          'Interpreter · ${languageName(_langA)} ⇄ ${languageName(_langB)}',
+      'at': DateTime.now().millisecondsSinceEpoch,
+      'lines': _lines
+          .map((_Line l) => <String, dynamic>{
+                // Two speakers on opposite sides: a translation sent to the LEFT
+                // ear came from the right-side speaker, and vice versa.
+                'mine': !l.toLeft,
+                'primary': l.translation,
+                'secondary': l.original,
+              })
+          .toList(),
+    });
+    if (!mounted) return;
+    ScaffoldMessenger.of(context)
+        .showSnackBar(const SnackBar(content: Text('Transcript saved')));
   }
 
   String _otherOf(String lang) =>
@@ -407,6 +432,23 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
                           itemBuilder: (_, int i) => _lineCard(_lines[i]),
                         ),
                 ),
+                if (_lines.isNotEmpty)
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(14, 0, 8, 0),
+                      child: TextButton.icon(
+                        onPressed: _saveTranscript,
+                        icon: const Icon(Icons.bookmark_add_outlined,
+                            color: K.gold, size: 26),
+                        label: const Text('Save transcript',
+                            style: TextStyle(
+                                color: K.gold,
+                                fontSize: 17,
+                                fontWeight: FontWeight.w600)),
+                      ),
+                    ),
+                  ),
                 Padding(
                   padding: const EdgeInsets.fromLTRB(14, 6, 14, 14),
                   child: KActionButton(
