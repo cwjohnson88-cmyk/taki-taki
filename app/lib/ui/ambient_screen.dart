@@ -224,9 +224,15 @@ class _AmbientScreenState extends State<AmbientScreen> {
           }
           final String t = p.text.trim();
           if (t.isNotEmpty) unawaited(_handle(t));
-          // No per-utterance restart: it clipped each utterance and chased
-          // mis-labels. With a small chosen set, Google detects per utterance on
-          // its own; the label/translation just follow the reported language.
+          // Google locks each recognition session to its first language, so with
+          // 2+ candidate languages we re-detect the NEXT utterance with a fresh
+          // recognition (mic keeps running = no clip; primary stays the chosen
+          // default = no chasing/bias toward the last language). Single-language
+          // sets have no alternatives → no restart → rock-solid. This runs in the
+          // pause after you finish, so it's not in the way.
+          if (_running && _streamMic.autoLanguages.isNotEmpty) {
+            _streamMic.restartRecognition();
+          }
         } else if (mounted) {
           setState(() => _partial = p.text);
         }
