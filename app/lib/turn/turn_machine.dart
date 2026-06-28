@@ -366,7 +366,10 @@ class TurnMachine extends ChangeNotifier {
         ? ownerGender?.call()
         : partnerGender;
     _lastSpeaker = speaker; // remembered for replay
-    final String? voiceGender = speaker == null ? null : genderToString(speaker);
+    // Never leave it unset — an unknown partner gender would fall through to the
+    // synth's default (female). Default to male, matching the GUEST toggle (which
+    // shows male until changed); the toggle / Thai auto-detect override it.
+    final String voiceGender = genderToString(speaker ?? Gender.male);
     _ttsSub =
         _synthesizer.speak(text, turn.targetLang, voiceGender: voiceGender).listen(
       (SynthEvent e) {

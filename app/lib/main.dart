@@ -13,10 +13,8 @@ import 'package:receive_sharing_intent/receive_sharing_intent.dart';
 
 import 'app_prefs.dart';
 import 'audio/audio_route.dart';
-import 'languages.dart';
 import 'phrasebook/phrasebook.dart';
 import 'phrasebook/thai_gender.dart';
-import 'pipeline/adapters/gemini_translator.dart';
 import 'pipeline/adapters/genderizing_translator.dart';
 import 'pipeline/adapters/google_cloud_translator.dart';
 import 'pipeline/adapters/google_cloud_tts.dart';
@@ -117,26 +115,18 @@ class _TranslationAppState extends State<TranslationApp> {
       // key is set + reachable, ML Kit offline fallback.
       PhrasebookTranslator(
         widget.phrasebook,
-        // Fallback chain (when no phrasebook match):
-        //   Gemini (gender-aware, both speakers) if a Gemini key is set,
-        //   else Google/ML Kit with the owner-gender fix applied.
-        HybridTranslator(
-          GeminiTranslator(
-            () => widget.prefs.geminiApiKey,
-            () => genderFromString(widget.prefs.ownerGender),
-            () => _machine?.partnerGender,
+        // Live path stays FAST: verified phrasebook → cloud Google Translate
+        // (ML Kit offline fallback), with the Thai gender fix applied. The
+        // gender-aware LLM (Gemini) is deliberately OFF the live turn loop — it
+        // added ~4-5s per Spanish turn (CLAUDE.md: the LLM is not on the live
+        // critical path; it belongs to Learn/Practice).
+        GenderizingTranslator(
+          HybridTranslator(
+            GoogleCloudTranslator(() => widget.prefs.googleApiKey),
+            OfflineTranslator(),
+            (_) => widget.prefs.googleApiKey.isNotEmpty,
           ),
-          GenderizingTranslator(
-            HybridTranslator(
-              GoogleCloudTranslator(() => widget.prefs.googleApiKey),
-              OfflineTranslator(),
-              (_) => widget.prefs.googleApiKey.isNotEmpty,
-            ),
-            () => genderFromString(widget.prefs.ownerGender),
-          ),
-          // Use Gemini only where it's needed (agreement-gender langs like
-          // Spanish); Thai/others take the fast Google+swap path.
-          (tgt) => widget.prefs.geminiApiKey.isNotEmpty && needsLlmForGender(tgt),
+          () => genderFromString(widget.prefs.ownerGender),
         ),
         () => genderFromString(widget.prefs.ownerGender),
       ),

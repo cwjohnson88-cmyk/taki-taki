@@ -18,6 +18,7 @@ import 'package:path_provider/path_provider.dart';
 
 import '../../languages.dart';
 import '../pipeline_events.dart';
+import '../preparable.dart';
 import '../synthesizer.dart';
 
 class _Voice {
@@ -35,7 +36,7 @@ class MarkedSpeech {
   final List<double> startSec;
 }
 
-class GoogleCloudTts implements Synthesizer {
+class GoogleCloudTts implements Synthesizer, Preparable {
   /// [mixWithOthers] = play WITHOUT requesting audio focus (AndroidAudioFocus.none).
   /// Needed in ambient mode so the read-out doesn't interrupt the mic capture
   /// that's recording at the same time. Default false (take-turns is half-duplex
@@ -67,6 +68,19 @@ class GoogleCloudTts implements Synthesizer {
   /// 0 = both. The two-earbud interpreter sets this to send each translation to
   /// the listener's ear.
   double balance = 0.0;
+
+  /// Pre-fetch the voice list for each language so the FIRST turn doesn't pay the
+  /// (~1-2s) voices HTTP mid-turn. Cheap + cached; safe to call repeatedly.
+  @override
+  Future<void> prepare(Iterable<LangCode> languages) async {
+    final String key = _apiKey();
+    if (key.isEmpty) return;
+    for (final LangCode c in languages) {
+      try {
+        await _loadVoices(languageFor(c).mtCode, key);
+      } catch (_) {}
+    }
+  }
 
   @override
   Stream<SynthEvent> speak(String text, LangCode targetLang,
@@ -101,6 +115,9 @@ class GoogleCloudTts implements Synthesizer {
 
         final double g = gain?.call() ?? 1.0;
         if (g > 1.0) audio = _amplifyWav(audio, g);
+        // Lead-in silence so the output device's warm-up (esp. Bluetooth A2DP)
+        // clips silence, not the first syllable.
+        audio = _prependSilence(audio, 250);
 
         // Play from a temp WAV file — far more reliable than streaming bytes
         // (which crackled on Android).
@@ -354,6 +371,44 @@ class GoogleCloudTts implements Synthesizer {
       bd.setInt16(i, s, Endian.little);
     }
     return wav;
+  }
+
+  /// Insert [ms] of leading silence into a LINEAR16 WAV (after the header), so a
+  /// late-starting audio route doesn't clip the first syllable. Updates the data
+  /// and RIFF chunk sizes; reads sample rate / channels / bit depth from `fmt `.
+  Uint8List _prependSilence(Uint8List wav, int ms) {
+    if (wav.length < 44) return wav;
+    final ByteData bd = ByteData.sublistView(wav);
+    int sampleRate = 24000, channels = 1, bits = 16;
+    int pos = 12, dataStart = -1, dataSizePos = -1, dataSize = 0;
+    while (pos + 8 <= wav.length) {
+      final String id = String.fromCharCodes(wav, pos, pos + 4);
+      final int size = bd.getUint32(pos + 4, Endian.little);
+      if (id == 'fmt ') {
+        channels = bd.getUint16(pos + 10, Endian.little);
+        sampleRate = bd.getUint32(pos + 12, Endian.little);
+        bits = bd.getUint16(pos + 22, Endian.little);
+      } else if (id == 'data') {
+        dataStart = pos + 8;
+        dataSizePos = pos + 4;
+        dataSize = size;
+        break;
+      }
+      pos += 8 + size + (size.isOdd ? 1 : 0);
+    }
+    if (dataStart < 0) return wav;
+    final int blockAlign = channels * (bits ~/ 8);
+    int silence = (ms * sampleRate * blockAlign) ~/ 1000;
+    silence -= silence % (blockAlign == 0 ? 1 : blockAlign); // frame-align
+    if (silence <= 0) return wav;
+    final Uint8List out = Uint8List(wav.length + silence);
+    out.setRange(0, dataStart, wav); // header + up to the audio bytes
+    // [dataStart, dataStart+silence) stays zero = silence
+    out.setRange(dataStart + silence, out.length, wav, dataStart);
+    final ByteData obd = ByteData.sublistView(out);
+    obd.setUint32(dataSizePos, dataSize + silence, Endian.little);
+    obd.setUint32(4, obd.getUint32(4, Endian.little) + silence, Endian.little);
+    return out;
   }
 
   Future<Uint8List> _synthesize(

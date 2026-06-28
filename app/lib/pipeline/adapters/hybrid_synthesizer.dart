@@ -6,14 +6,25 @@ library;
 import 'package:flutter/foundation.dart';
 
 import '../pipeline_events.dart';
+import '../preparable.dart';
 import '../synthesizer.dart';
 
-class HybridSynthesizer implements Synthesizer {
+class HybridSynthesizer implements Synthesizer, Preparable {
   HybridSynthesizer(this._cloud, this._device, this._cloudEnabled);
 
   final Synthesizer _cloud;
   final Synthesizer _device;
   final bool Function() _cloudEnabled;
+
+  @override
+  Future<void> prepare(Iterable<LangCode> languages) async {
+    final Synthesizer c = _cloud;
+    if (_cloudEnabled() && c is Preparable) {
+      await (c as Preparable).prepare(languages);
+    }
+    final Synthesizer d = _device;
+    if (d is Preparable) await (d as Preparable).prepare(languages);
+  }
 
   @override
   Stream<SynthEvent> speak(String text, LangCode targetLang,
