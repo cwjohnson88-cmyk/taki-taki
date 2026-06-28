@@ -20,6 +20,7 @@ import '../languages.dart';
 import '../pipeline/adapters/google_cloud_translator.dart';
 import '../pipeline/adapters/google_cloud_tts.dart';
 import '../pipeline/adapters/hybrid_translator.dart';
+import '../pipeline/adapters/language_id.dart';
 import '../pipeline/adapters/offline_translator.dart';
 import '../pipeline/adapters/streaming_mic_recognizer.dart';
 import '../pipeline/pipeline_events.dart';
@@ -70,6 +71,7 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
     gain: () => widget.prefs.volumeBoost,
   );
   final OfflineTranslator _offline = OfflineTranslator();
+  final LanguageId _langId = LanguageId();
   late final Translator _translator = HybridTranslator(
     GoogleCloudTranslator(() => widget.prefs.googleApiKey),
     _offline,
@@ -114,6 +116,7 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
     _mic.dispose();
     _tts.stop();
     _offline.dispose();
+    _langId.close();
     _scroll.dispose();
     super.dispose();
   }
@@ -149,18 +152,25 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
           if (mounted) setState(() => _partial = '');
           final String? detected =
               p.languageCode.isEmpty ? null : appCodeForStt(p.languageCode);
-          final String src = _srcLang(detected);
           final String t = p.text.trim();
-          if (t.isNotEmpty) unawaited(_handle(t, src));
-          // Turn-based conversation: after each turn, re-tune to the OTHER
-          // person's language on a FRESH recognition — they almost always speak
-          // next, so their sentence lands on a recognizer PRIMED for their
-          // language (the high-accuracy path), and the fresh session sidesteps
-          // Google's per-session language lock. The restart happens in the natural
-          // pause between speakers.
-          if (_running && _lockedLang == null) {
-            _retune(_otherOf(src));
+          if (t.isEmpty) {
+            if (_running && _lockedLang == null) {
+              _retune(_otherOf(_primaryLang));
+            }
+            return;
           }
+          unawaited(() async {
+            // Resolve the language from the recognized TEXT, not Google's session
+            // label — the label is biased toward whatever the session is primed
+            // for, which mislabels (e.g. English heard as the primed Spanish/Thai
+            // → spoken back into the wrong ear). The text content is reliable.
+            final String src = await _resolveSrc(t, detected);
+            if (!_running) return;
+            // Turn-based: after each turn, re-tune to the OTHER person's language
+            // (they speak next) on a fresh session — sidesteps Google's lock.
+            if (_lockedLang == null) _retune(_otherOf(src));
+            await _handle(t, src);
+          }());
         } else {
           _armWatchdog(); // speech activity — not stuck
           if (mounted) setState(() => _partial = p.text);
@@ -184,6 +194,23 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
   String _otherOf(String lang) =>
       languageFor(lang).mtCode == languageFor(_langA).mtCode ? _langB : _langA;
 
+  String _baseMt(String lang) =>
+      languageFor(lang).mtCode.split('-').first.toLowerCase();
+
+  /// The real source language of [text]: identify it from the text content
+  /// (reliable across the shared-alphabet and primed-wrong cases), only falling
+  /// back to the STT session label if ID is undetermined or off-pair.
+  Future<String> _resolveSrc(String text, String? sttDetected) async {
+    if (_lockedLang != null) return _lockedLang!;
+    final String? id = await _langId.of(text);
+    if (id != null) {
+      final String base = id.split('-').first.toLowerCase();
+      if (base == _baseMt(_langA)) return _langA;
+      if (base == _baseMt(_langB)) return _langB;
+    }
+    return _srcLang(sttDetected);
+  }
+
   /// Which of the two languages this utterance is (locked, detected, or fall back
   /// to the tuned primary).
   String _srcLang(String? detected) {
@@ -197,6 +224,7 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
 
   Future<void> _handle(String text, String src) async {
     final String tgt = _otherOf(src);
+    debugPrint('[interp] src=$src tgt=$tgt "$text"');
     // Person A = LEFT, Person B = RIGHT. The translation goes to the LISTENER's
     // ear: A spoke → B listens (right); B spoke → A listens (left).
     final bool toLeft = languageFor(tgt).mtCode == languageFor(_langA).mtCode;
