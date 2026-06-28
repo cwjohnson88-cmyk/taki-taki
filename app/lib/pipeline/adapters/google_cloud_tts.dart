@@ -57,6 +57,11 @@ class GoogleCloudTts implements Synthesizer {
   Duration _total = Duration.zero;
   bool _ctxSet = false;
 
+  /// Stereo balance for playback: -1.0 = left ear only, +1.0 = right ear only,
+  /// 0 = both. The two-earbud interpreter sets this to send each translation to
+  /// the listener's ear.
+  double balance = 0.0;
+
   @override
   Stream<SynthEvent> speak(String text, LangCode targetLang,
       {String? voiceGender, double rate = 1.0}) {
@@ -103,6 +108,9 @@ class GoogleCloudTts implements Synthesizer {
           if (!out.isClosed) out.add(SynthProgress(p, _total));
         });
         await _player.stop();
+        try {
+          await _player.setBalance(balance);
+        } catch (_) {}
         await _player.play(DeviceFileSource(f.path));
         if (!out.isClosed) out.add(const SynthStarted());
       } catch (e) {

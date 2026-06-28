@@ -11,6 +11,7 @@ import '../languages.dart';
 import '../phrasebook/phrasebook.dart';
 import '../turn/turn_machine.dart';
 import 'ambient_screen.dart';
+import 'interpreter_screen.dart';
 import 'live_ocr_screen.dart';
 import 'message_screen.dart';
 import 'paired_screen.dart';
@@ -131,7 +132,7 @@ class HomeHubScreen extends StatelessWidget {
                   builder: (context, constraints) {
                     // Size the tiles so all four rows fit in the frame — no scroll.
                     const int cols = 2;
-                    const int rows = 4;
+                    const int rows = 5;
                     const double pad = 12;
                     const double gap = 12;
                     final double tileW =
@@ -167,6 +168,16 @@ class HomeHubScreen extends StatelessWidget {
                       label: 'Seminar',
                       onTap: () => _push(context,
                           SeminarScreen(prefs: prefs, myLang: machine.myLang)),
+                    ),
+                    KTile(
+                      icon: const Icon(Icons.earbuds, color: K.blue, size: 56),
+                      label: 'Interpreter',
+                      onTap: () => _push(
+                          context,
+                          InterpreterScreen(
+                              prefs: prefs,
+                              langA: machine.myLang,
+                              langB: machine.theirLang)),
                     ),
                     KTile(
                       icon: const Icon(Icons.photo_camera, color: K.blue, size: 60),
