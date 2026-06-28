@@ -85,6 +85,7 @@ class _AmbientScreenState extends State<AmbientScreen> {
 
   late String _source = widget.sourceLang;
   late String _target = widget.targetLang; // language to translate INTO
+  String _recogLang = ''; // language the recognition stream is primaried on now
   bool _running = false;
   bool _readAloud = true;
   String _partial = '';
@@ -192,6 +193,7 @@ class _AmbientScreenState extends State<AmbientScreen> {
   void _startStream() {
     // Auto-detect the spoken language: if Google hears a different one, the
     // "Hearing" label switches to it automatically.
+    _recogLang = _source; // the language this stream is primaried on
     _streamMic.autoLanguages = _autoCandidates();
     _streamSub = _streamMic.start(_source).listen(
       (SttPhrase p) {
@@ -208,14 +210,16 @@ class _AmbientScreenState extends State<AmbientScreen> {
           }
           final String t = p.text.trim();
           if (t.isNotEmpty) unawaited(_handle(t));
-          // Re-detect EVERY next utterance fresh. Google locks the language per
-          // recognition, and a mis-label can come back high-confidence, so a
-          // confidence test misses switches — re-detecting each time catches them
-          // all (incl. the first utterance of a new language). This rebuilds ONLY
-          // the recognition with a fresh audio pipe; the mic keeps running, so no
-          // re-acquire clip and it can't die (safe to call from here — it doesn't
-          // touch THIS stream subscription).
-          if (_running) {
+          // Re-bias recognition ONLY on a real switch (the detected language
+          // changed) or a clearly garbled read (low confidence) — NOT every
+          // utterance. Re-detecting every time clipped each utterance's start
+          // (the poor recognition) and biased against switches. Same-language
+          // clean replies now leave the stream running = clean + snappy.
+          final bool langChanged = detected != null &&
+              languageFor(detected).mtCode != languageFor(_recogLang).mtCode;
+          final bool garbled = p.confidence > 0 && p.confidence < 0.6;
+          if (_running && (langChanged || garbled)) {
+            if (detected != null) _recogLang = detected;
             _streamMic.autoLanguages = _autoCandidates();
             _streamMic.restartRecognition(lang: _source);
           }
