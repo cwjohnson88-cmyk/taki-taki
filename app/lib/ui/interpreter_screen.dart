@@ -87,10 +87,29 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
   final List<_Utt> _queue = <_Utt>[];
   bool _speaking = false;
   DateTime _muteUntil = DateTime.fromMillisecondsSinceEpoch(0);
+  Timer? _watchdog;
+
+  /// Recovers from a session primed for the wrong language. Every speech partial
+  /// resets it; if NO recognition activity arrives for [_kStuck] (someone is
+  /// talking but the session, tuned to the other language, hears nothing — common
+  /// for very different scripts like Thai), swap the primary to the other
+  /// language. During silence it harmlessly toggles which language leads.
+  static const Duration _kStuck = Duration(seconds: 6);
+
+  void _armWatchdog() {
+    _watchdog?.cancel();
+    if (!_running || _lockedLang != null) return;
+    _watchdog = Timer(_kStuck, () {
+      if (_running && _lockedLang == null && !_speaking) {
+        _retune(_otherOf(_primaryLang));
+      }
+    });
+  }
 
   @override
   void dispose() {
     _running = false;
+    _watchdog?.cancel();
     _sub?.cancel();
     _mic.dispose();
     _tts.stop();
@@ -104,6 +123,7 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
   void _toggle() {
     if (_running) {
       setState(() => _running = false);
+      _watchdog?.cancel();
       _sub?.cancel();
       _mic.stop();
       _tts.stop();
@@ -141,12 +161,14 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
           if (_running && _lockedLang == null) {
             _retune(_otherOf(src));
           }
-        } else if (mounted) {
-          setState(() => _partial = p.text);
+        } else {
+          _armWatchdog(); // speech activity — not stuck
+          if (mounted) setState(() => _partial = p.text);
         }
       },
       onError: (Object e) => debugPrint('[interp] $e'),
     );
+    _armWatchdog();
   }
 
   /// Re-tune recognition to [lang] (fresh recognition, mic keeps running).
@@ -156,6 +178,7 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
       languageFor(_otherOf(lang)).sttLocale.replaceAll('_', '-')
     ];
     _mic.restartRecognition(lang: lang);
+    _armWatchdog();
   }
 
   String _otherOf(String lang) =>
@@ -199,6 +222,7 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
   Future<void> _drain() async {
     if (_speaking) return;
     _speaking = true;
+    _watchdog?.cancel(); // mic muted while speaking → no partials to reset it
     _mic.muted = true; // don't transcribe our own output
     while (_queue.isNotEmpty && _running) {
       final _Utt u = _queue.removeAt(0);
@@ -217,7 +241,10 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
     _speaking = false;
     _muteUntil = DateTime.now().add(const Duration(milliseconds: 700));
     Future<void>.delayed(const Duration(milliseconds: 700), () {
-      if (!_speaking) _mic.muted = false;
+      if (!_speaking) {
+        _mic.muted = false;
+        _armWatchdog(); // resume stuck-detection now that we're listening again
+      }
     });
   }
 
