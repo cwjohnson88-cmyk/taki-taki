@@ -36,6 +36,7 @@ import '../pipeline/speech_recognizer.dart';
 import '../pipeline/synthesizer.dart';
 import '../pipeline/translator.dart';
 import '../safety/profanity.dart';
+import '../saved/conversation_saver.dart';
 import '../saved/saved_store.dart';
 import '../services/background_link.dart';
 
@@ -136,21 +137,25 @@ class _PairedScreenState extends State<PairedScreen> {
   Future<void> _saveTranscript() async {
     if (_msgs.isEmpty) return;
     _saved ??= await SavedStore.load();
-    await _saved!.addConversation(<String, dynamic>{
-      'title':
-          'Phone Link · ${_peerName.isEmpty ? languageName(_peerLang) : _peerName}',
-      'at': DateTime.now().millisecondsSinceEpoch,
-      'lines': _msgs
+    if (!mounted) return;
+    final bool ok = await saveConversationWithDetails(
+      context,
+      _saved!,
+      kind: 'Phone Link',
+      langs:
+          '${languageName(widget.myLang)} ⇄ ${languageName(_peerLang)}',
+      lines: _msgs
           .map((m) => <String, dynamic>{
                 'mine': m.mine,
                 'primary': m.translation,
                 'secondary': m.original,
               })
           .toList(),
-    });
-    if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Transcript saved')));
+    );
+    if (ok && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Transcript saved')));
+    }
   }
 
   String get _myName {

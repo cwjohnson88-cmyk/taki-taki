@@ -12,6 +12,8 @@ import '../brand.dart';
 import '../languages.dart';
 import '../phrasebook/phrasebook.dart';
 import '../phrasebook/thai_gender.dart';
+import '../saved/conversation_saver.dart';
+import '../saved/saved_store.dart';
 import '../turn/turn_machine.dart';
 import '../turn/turn_state.dart';
 
@@ -33,11 +35,30 @@ class TakeTurnsScreen extends StatefulWidget {
 
 class _TakeTurnsScreenState extends State<TakeTurnsScreen> {
   TurnMachine get machine => widget.machine;
+  SavedStore? _saved;
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) => machine.prepareSession());
+  }
+
+  Future<void> _saveTranscript() async {
+    if (machine.history.isEmpty) return;
+    _saved ??= await SavedStore.load();
+    if (!mounted) return;
+    final bool ok = await saveConversationWithDetails(
+      context,
+      _saved!,
+      kind: 'Quick Chat',
+      langs:
+          '${languageName(machine.myLang)} ⇄ ${languageName(machine.theirLang)}',
+      lines: List<Map<String, dynamic>>.from(machine.history),
+    );
+    if (ok && mounted) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('Transcript saved')));
+    }
   }
 
   @override
@@ -95,6 +116,23 @@ class _TakeTurnsScreenState extends State<TakeTurnsScreen> {
                         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
                         child: Text(machine.errorMessage!,
                             style: const TextStyle(color: K.stop)),
+                      ),
+                    if (idle && machine.history.isNotEmpty)
+                      Align(
+                        alignment: Alignment.centerRight,
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(14, 0, 8, 0),
+                          child: TextButton.icon(
+                            onPressed: _saveTranscript,
+                            icon: const Icon(Icons.bookmark_add_outlined,
+                                color: K.gold, size: 24),
+                            label: const Text('Save transcript',
+                                style: TextStyle(
+                                    color: K.gold,
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w600)),
+                          ),
+                        ),
                       ),
                     Padding(
                       padding: const EdgeInsets.fromLTRB(14, 6, 14, 14),

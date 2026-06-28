@@ -13,6 +13,7 @@ import '../pipeline/adapters/google_cloud_tts.dart';
 import '../pipeline/adapters/hybrid_synthesizer.dart';
 import '../pipeline/adapters/offline_synthesizer.dart';
 import '../pipeline/synthesizer.dart';
+import '../saved/conversation_saver.dart';
 import '../saved/saved_store.dart';
 import 'practice_screen.dart';
 
@@ -261,28 +262,18 @@ class _SavedScreenState extends State<SavedScreen> {
     );
   }
 
-  String _fmtDate(int ms) {
-    final DateTime d = DateTime.fromMillisecondsSinceEpoch(ms);
-    const List<String> m = <String>[
-      'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-      'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
-    ];
-    final int h = d.hour % 12 == 0 ? 12 : d.hour % 12;
-    final String ap = d.hour < 12 ? 'AM' : 'PM';
-    final String min = d.minute.toString().padLeft(2, '0');
-    return '${m[d.month - 1]} ${d.day}, ${d.year} · $h:$min $ap';
-  }
-
   Widget _convoCard(Map<String, dynamic> c, int index) {
     final String title = (c['title'] ?? 'Conversation') as String;
     final List<dynamic> lines = (c['lines'] ?? <dynamic>[]) as List<dynamic>;
     final int at = (c['at'] ?? 0) as int;
+    final String notes = (c['notes'] ?? '') as String;
     final String sub = at > 0
-        ? '${_fmtDate(at)} · ${lines.length} lines'
+        ? '${formatSavedDate(at)} · ${lines.length} lines'
         : '${lines.length} lines';
     return InkWell(
       onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(
-          builder: (_) => _ConversationView(title: title, lines: lines))),
+          builder: (_) => _ConversationView(
+              title: title, lines: lines, at: at, notes: notes))),
       borderRadius: BorderRadius.circular(K.rTile),
       child: Container(
         margin: const EdgeInsets.only(bottom: 12),
@@ -460,31 +451,90 @@ class _PhotoView extends StatelessWidget {
   }
 }
 
-/// Read-only transcript of a saved conversation.
+/// Read-only transcript of a saved conversation, with a date + notes header.
 class _ConversationView extends StatelessWidget {
-  const _ConversationView({required this.title, required this.lines});
+  const _ConversationView({
+    required this.title,
+    required this.lines,
+    this.at = 0,
+    this.notes = '',
+  });
   final String title;
   final List<dynamic> lines;
+  final int at;
+  final String notes;
 
   @override
   Widget build(BuildContext context) {
+    final bool hasHeader = at > 0 || notes.isNotEmpty;
     return KFrame(
       title: title,
       onBack: () => Navigator.of(context).pop(),
-      body: ListView.builder(
-        padding: const EdgeInsets.all(14),
-        itemCount: lines.length,
-        itemBuilder: (context, i) {
-          final Map<String, dynamic> line =
-              (lines[i] as Map).cast<String, dynamic>();
-          final bool mine = (line['mine'] ?? false) as bool;
-          final String primary = (line['primary'] ?? '') as String;
-          final String secondary = (line['secondary'] ?? '') as String;
-          return Padding(
-            padding: const EdgeInsets.only(bottom: 10),
-            child: KBubble(primary: primary, secondary: secondary, mine: mine),
-          );
-        },
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (hasHeader)
+            Container(
+              margin: const EdgeInsets.fromLTRB(14, 12, 14, 4),
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: K.cream,
+                borderRadius: BorderRadius.circular(K.rBox),
+                border: Border.all(color: K.gold, width: K.boxBorder),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  if (at > 0)
+                    Row(
+                      children: [
+                        const Icon(Icons.event, color: K.blue, size: 16),
+                        const SizedBox(width: 6),
+                        Text(formatSavedDate(at),
+                            style: const TextStyle(
+                                color: K.navy,
+                                fontSize: 14,
+                                fontWeight: FontWeight.w600)),
+                      ],
+                    ),
+                  if (notes.isNotEmpty) ...[
+                    if (at > 0) const SizedBox(height: 8),
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Icon(Icons.sticky_note_2_outlined,
+                            color: K.blue, size: 16),
+                        const SizedBox(width: 6),
+                        Expanded(
+                          child: Text(notes,
+                              style: const TextStyle(
+                                  color: K.navy, fontSize: 14, height: 1.35)),
+                        ),
+                      ],
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          Expanded(
+            child: ListView.builder(
+              padding: const EdgeInsets.all(14),
+              itemCount: lines.length,
+              itemBuilder: (context, i) {
+                final Map<String, dynamic> line =
+                    (lines[i] as Map).cast<String, dynamic>();
+                final bool mine = (line['mine'] ?? false) as bool;
+                final String primary = (line['primary'] ?? '') as String;
+                final String secondary = (line['secondary'] ?? '') as String;
+                return Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child:
+                      KBubble(primary: primary, secondary: secondary, mine: mine),
+                );
+              },
+            ),
+          ),
+        ],
       ),
     );
   }

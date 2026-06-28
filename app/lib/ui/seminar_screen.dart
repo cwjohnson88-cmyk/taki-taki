@@ -30,6 +30,7 @@ import '../pipeline/peer_link.dart';
 import '../pipeline/pipeline_events.dart';
 import '../pipeline/synthesizer.dart';
 import '../pipeline/translator.dart';
+import '../saved/conversation_saver.dart';
 import '../saved/saved_store.dart';
 
 enum _Stage { role, hosting, joining, listening }
@@ -325,20 +326,24 @@ class _SeminarScreenState extends State<SeminarScreen> {
   Future<void> _saveNotes() async {
     if (_lines.isEmpty) return;
     _saved ??= await SavedStore.load();
-    await _saved!.addConversation(<String, dynamic>{
-      'title': 'Seminar · ${_hostName.isEmpty ? languageName(_lang) : _hostName}',
-      'at': DateTime.now().millisecondsSinceEpoch,
-      'lines': _lines
+    if (!mounted) return;
+    final bool ok = await saveConversationWithDetails(
+      context,
+      _saved!,
+      kind: 'Seminar',
+      langs: languageName(_lang),
+      lines: _lines
           .map((l) => <String, dynamic>{
                 'mine': false,
                 'primary': l.translation,
                 'secondary': l.original,
               })
           .toList(),
-    });
-    if (!mounted) return;
-    ScaffoldMessenger.of(context)
-        .showSnackBar(const SnackBar(content: Text('Notes saved')));
+    );
+    if (ok && mounted) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('Notes saved')));
+    }
   }
 
   // ---------------- UI ----------------

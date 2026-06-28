@@ -25,6 +25,7 @@ import '../pipeline/adapters/offline_translator.dart';
 import '../pipeline/adapters/dual_stream_recognizer.dart';
 import '../pipeline/pipeline_events.dart';
 import '../pipeline/translator.dart';
+import '../saved/conversation_saver.dart';
 import '../saved/saved_store.dart';
 
 class InterpreterScreen extends StatefulWidget {
@@ -204,17 +205,14 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
 
   Future<void> _saveTranscript() async {
     if (_lines.isEmpty) return;
-    final DateTime now = DateTime.now();
-    final String? name = await _askName(now);
-    if (name == null) return; // cancelled
     _saved ??= await SavedStore.load();
-    final String langs =
-        '${languageName(_langA)} ⇄ ${languageName(_langB)}';
-    await _saved!.addConversation(<String, dynamic>{
-      'title': name.isEmpty ? 'Interpreter · $langs' : '$name · $langs',
-      'name': name,
-      'at': now.millisecondsSinceEpoch,
-      'lines': _lines
+    if (!mounted) return;
+    final bool ok = await saveConversationWithDetails(
+      context,
+      _saved!,
+      kind: 'Interpreter',
+      langs: '${languageName(_langA)} ⇄ ${languageName(_langB)}',
+      lines: _lines
           .map((_Line l) => <String, dynamic>{
                 // Two speakers on opposite sides: a translation sent to the LEFT
                 // ear came from the right-side speaker, and vice versa.
@@ -223,119 +221,11 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
                 'secondary': l.original,
               })
           .toList(),
-    });
-    if (!mounted) return;
-    ScaffoldMessenger.of(context)
-        .showSnackBar(const SnackBar(content: Text('Transcript saved')));
-  }
-
-  /// Small drop-down dialog on save: shows the date and takes an OPTIONAL name so
-  /// you remember who you talked with. Returns the name ('' if blank) or null if
-  /// cancelled. Recent names appear as one-tap chips so you don't retype.
-  Future<String?> _askName(DateTime now) async {
-    final TextEditingController ctl = TextEditingController();
-    _saved ??= await SavedStore.load();
-    if (!mounted) {
-      ctl.dispose();
-      return null;
-    }
-    final List<String> recent = _recentNames();
-    final String? result = await showDialog<String>(
-      context: context,
-      builder: (BuildContext ctx) => StatefulBuilder(
-        builder: (BuildContext ctx, void Function(void Function()) setLocal) =>
-            AlertDialog(
-          backgroundColor: K.cream,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(K.rBox),
-            side: const BorderSide(color: K.gold, width: K.boxBorder),
-          ),
-          title: const Text('Save conversation',
-              style: TextStyle(color: K.navy, fontWeight: FontWeight.w700)),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(_fmtDate(now),
-                  style: const TextStyle(color: K.navyMuted, fontSize: 13)),
-              const SizedBox(height: 14),
-              TextField(
-                controller: ctl,
-                autofocus: true,
-                textCapitalization: TextCapitalization.words,
-                style: const TextStyle(color: K.navy),
-                decoration: const InputDecoration(
-                  labelText: 'Who you talked with (optional)',
-                  labelStyle: TextStyle(color: K.navyMuted),
-                  enabledBorder: UnderlineInputBorder(
-                      borderSide: BorderSide(color: K.gold)),
-                  focusedBorder: UnderlineInputBorder(
-                      borderSide: BorderSide(color: K.blue, width: 2)),
-                ),
-                onSubmitted: (String v) => Navigator.pop(ctx, v.trim()),
-              ),
-              if (recent.isNotEmpty) ...[
-                const SizedBox(height: 10),
-                Wrap(
-                  spacing: 6,
-                  runSpacing: 6,
-                  children: recent
-                      .map((String n) => ActionChip(
-                            label: Text(n,
-                                style: const TextStyle(color: K.navy, fontSize: 13)),
-                            backgroundColor: Colors.transparent,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(K.rPill),
-                              side: const BorderSide(color: K.gold),
-                            ),
-                            onPressed: () =>
-                                setLocal(() => ctl.text = n),
-                          ))
-                      .toList(),
-                ),
-              ],
-            ],
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(ctx),
-              child: const Text('Cancel',
-                  style: TextStyle(color: K.navyMuted)),
-            ),
-            TextButton(
-              onPressed: () => Navigator.pop(ctx, ctl.text.trim()),
-              child: const Text('Save',
-                  style:
-                      TextStyle(color: K.blue, fontWeight: FontWeight.w700)),
-            ),
-          ],
-        ),
-      ),
     );
-    ctl.dispose();
-    return result;
-  }
-
-  /// Names used on recent saved conversations (most-recent first, de-duped).
-  List<String> _recentNames() {
-    final List<String> out = <String>[];
-    for (final Map<String, dynamic> c in _saved?.conversations ?? const []) {
-      final String n = (c['name'] ?? '') as String;
-      if (n.isNotEmpty && !out.contains(n)) out.add(n);
-      if (out.length >= 4) break;
+    if (ok && mounted) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('Transcript saved')));
     }
-    return out;
-  }
-
-  String _fmtDate(DateTime d) {
-    const List<String> m = <String>[
-      'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-      'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
-    ];
-    final int h = d.hour % 12 == 0 ? 12 : d.hour % 12;
-    final String ap = d.hour < 12 ? 'AM' : 'PM';
-    final String min = d.minute.toString().padLeft(2, '0');
-    return '${m[d.month - 1]} ${d.day}, ${d.year} · $h:$min $ap';
   }
 
   String _otherOf(String lang) =>

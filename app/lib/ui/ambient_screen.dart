@@ -27,6 +27,7 @@ import '../pipeline/pipeline_events.dart';
 import '../pipeline/speech_recognizer.dart';
 import '../pipeline/synthesizer.dart';
 import '../pipeline/translator.dart';
+import '../saved/conversation_saver.dart';
 import '../saved/saved_store.dart';
 
 class _Line {
@@ -100,20 +101,24 @@ class _AmbientScreenState extends State<AmbientScreen> {
   Future<void> _saveTranscript() async {
     if (_lines.isEmpty) return;
     _saved ??= await SavedStore.load();
-    await _saved!.addConversation(<String, dynamic>{
-      'title': 'Listen · ${languageName(_source)}',
-      'at': DateTime.now().millisecondsSinceEpoch,
-      'lines': _lines
+    if (!mounted) return;
+    final bool ok = await saveConversationWithDetails(
+      context,
+      _saved!,
+      kind: 'Listen',
+      langs: '${languageName(_source)} → ${languageName(_target)}',
+      lines: _lines
           .map((l) => <String, dynamic>{
                 'mine': false,
                 'primary': l.translation,
                 'secondary': l.source,
               })
           .toList(),
-    });
-    if (!mounted) return;
-    ScaffoldMessenger.of(context)
-        .showSnackBar(const SnackBar(content: Text('Transcript saved')));
+    );
+    if (ok && mounted) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('Transcript saved')));
+    }
   }
   StreamSubscription<AsrEvent>? _sub;
   // Speaking runs concurrently with listening (full-duplex): phone mic listens,

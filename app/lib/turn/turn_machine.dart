@@ -113,6 +113,16 @@ class TurnMachine extends ChangeNotifier {
   /// Live translated (target) text for the current turn.
   String targetText = '';
 
+  /// In-memory transcript of completed turns this session (for "Save transcript").
+  /// Each entry: {mine, primary (translation heard), secondary (what was said)}.
+  final List<Map<String, dynamic>> history = <Map<String, dynamic>>[];
+
+  /// Forget the running transcript (e.g. after saving / starting fresh).
+  void clearHistory() {
+    history.clear();
+    notifyListeners();
+  }
+
   String? errorMessage;
 
   /// True iff the mic is actively capturing — drives the compliance recording
@@ -393,6 +403,16 @@ class TurnMachine extends ChangeNotifier {
   }
 
   Future<void> _finish() async {
+    final Turn? t = _turn;
+    if (t != null &&
+        sourceText.trim().isNotEmpty &&
+        targetText.trim().isNotEmpty) {
+      history.add(<String, dynamic>{
+        'mine': t.direction == TurnDirection.mineToTheirs,
+        'primary': targetText,
+        'secondary': sourceText,
+      });
+    }
     await _teardown();
     _turn = null;
     _enter(TurnState.idle);
