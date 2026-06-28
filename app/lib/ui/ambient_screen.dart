@@ -215,7 +215,11 @@ class _AmbientScreenState extends State<AmbientScreen> {
           // low one does a clean full stop+start (like Stop/Start by hand, which
           // never dies — the in-place gRPC restart did).
           if (_running && p.confidence > 0 && p.confidence < 0.85) {
-            unawaited(_restartStream());
+            // Defer out of THIS stream's callback — tearing down _streamSub from
+            // inside its own event handler corrupts the stream (it dies after a
+            // couple). Running it next event-loop turn = same as a button tap,
+            // which restarts cleanly (see _toggleMicSource).
+            Future<void>.delayed(Duration.zero, _restartStream);
           }
         } else if (mounted) {
           setState(() => _partial = p.text);
