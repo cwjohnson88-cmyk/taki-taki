@@ -132,17 +132,14 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
           final String src = _srcLang(detected);
           final String t = p.text.trim();
           if (t.isNotEmpty) unawaited(_handle(t, src));
-          // Auto mode: settle the primary on a confident switch; rotate (swap the
-          // two) on a garbled read so a mis-heard switch doesn't get stuck.
+          // Turn-based conversation: after each turn, re-tune to the OTHER
+          // person's language on a FRESH recognition — they almost always speak
+          // next, so their sentence lands on a recognizer PRIMED for their
+          // language (the high-accuracy path), and the fresh session sidesteps
+          // Google's per-session language lock. The restart happens in the natural
+          // pause between speakers.
           if (_running && _lockedLang == null) {
-            final bool changed = detected != null &&
-                languageFor(detected).mtCode != languageFor(_primaryLang).mtCode;
-            final bool garbled = p.confidence > 0 && p.confidence < 0.6;
-            if (changed) {
-              _retune(_srcLang(detected));
-            } else if (garbled) {
-              _retune(_otherOf(_primaryLang));
-            }
+            _retune(_otherOf(src));
           }
         } else if (mounted) {
           setState(() => _partial = p.text);
