@@ -181,12 +181,23 @@ class _AmbientScreenState extends State<AmbientScreen> {
   /// those (minus the primary) — a small, known set = far more accurate. With one
   /// chosen language this is empty → no auto-detect at all (rock-solid single
   /// language). Empty chosen set = "Any": a broad best-effort list.
+  static const List<String> _kBroadOrder = <String>[
+    'en', 'es', 'ru', 'th', 'zh', 'ja', 'ar', 'hi', 'fr', 'pt', 'de', 'ko'
+  ];
+
+  /// When recognition is stuck (garbled reads that keep coming back as the tuned
+  /// language), rotate the primary to the next candidate so the next read isn't
+  /// biased toward the stuck language.
+  String _nextPrimary() {
+    final List<String> set = _listenLangs.isNotEmpty ? _listenLangs : _kBroadOrder;
+    if (set.isEmpty) return _primaryLang;
+    final int i = set.indexWhere(
+        (String c) => languageFor(c).mtCode == languageFor(_primaryLang).mtCode);
+    return set[(i + 1) % set.length];
+  }
+
   List<String> _autoCandidates() {
-    final List<String> pool = _listenLangs.isNotEmpty
-        ? _listenLangs
-        : const <String>[
-            'en', 'es', 'ru', 'th', 'zh', 'ja', 'ar', 'hi', 'fr', 'pt', 'de', 'ko'
-          ];
+    final List<String> pool = _listenLangs.isNotEmpty ? _listenLangs : _kBroadOrder;
     final Set<String> seen = <String>{languageFor(_source).mtCode};
     final List<String> out = <String>[];
     final List<String> ordered =
@@ -233,17 +244,26 @@ class _AmbientScreenState extends State<AmbientScreen> {
           // the new language (so sustained speech in it then runs restart-free);
           // on a low-confidence one, re-detect but keep the primary (don't chase a
           // mis-label). Single-language sets have no alternatives → never restart.
-          if (_running &&
-              _streamMic.autoLanguages.isNotEmpty &&
-              detected != null &&
-              languageFor(detected).mtCode !=
-                  languageFor(_primaryLang).mtCode) {
-            if (p.confidence >= 0.85) {
+          // A switched language often comes back MISLABELED as the tuned one, so
+          // the detected language alone can't reveal a switch (it sticks). Two
+          // triggers, both leaving a steady CONFIDENT speaker untouched:
+          //  • different language detected -> switch the primary to it.
+          //  • garbled read (low confidence) even if labeled the same language ->
+          //    likely a mis-heard switch -> ROTATE the primary to another
+          //    candidate so the next read isn't biased toward the stuck language.
+          if (_running && _streamMic.autoLanguages.isNotEmpty) {
+            final bool langChanged = detected != null &&
+                languageFor(detected).mtCode !=
+                    languageFor(_primaryLang).mtCode;
+            final bool garbled = p.confidence > 0 && p.confidence < 0.6;
+            if (langChanged) {
               _primaryLang = detected;
               _streamMic.autoLanguages = _autoCandidates();
               _streamMic.restartRecognition(lang: detected);
-            } else {
-              _streamMic.restartRecognition();
+            } else if (garbled) {
+              _primaryLang = _nextPrimary();
+              _streamMic.autoLanguages = _autoCandidates();
+              _streamMic.restartRecognition(lang: _primaryLang);
             }
           }
         } else if (mounted) {
