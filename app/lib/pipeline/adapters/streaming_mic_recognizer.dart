@@ -127,11 +127,12 @@ class StreamingMicRecognizer {
   StreamController<SttPhrase>? _out;
   StreamSubscription<Uint8List>? _micSub;
   StreamSubscription<dynamic>? _respSub;
+  String _lastLang = 'en'; // app code passed to start() — for recognition restart
 
   Stream<SttPhrase> start(String lang) {
     final StreamController<SttPhrase> out = StreamController<SttPhrase>();
     _out = out;
-    final String langCode = languageFor(lang).sttLocale.replaceAll('_', '-');
+    _lastLang = lang;
     () async {
       try {
         if (!await _recorder.hasPermission()) {
@@ -203,84 +204,7 @@ class StreamingMicRecognizer {
           cancelOnError: false,
         );
 
-        // Bias recognition toward known proper nouns / travel vocabulary so the
-        // show name, places, etc. aren't mis-heard.
-        final List<String> hints = speechContextsFor(lang);
-        debugPrint('[stream] ${hints.length} speech-context hints for $langCode');
-        // Mask obscenities for live conversation (a misrecognized proper noun can
-        // come out vulgar and get translated offensively); off for Learn/Listen.
-        final dynamic service;
-        final dynamic config;
-        if (autoLanguages.isEmpty) {
-          service = EndlessStreamingService.viaApiKey(_apiKey());
-          config = StreamingRecognitionConfig(
-            config: RecognitionConfig(
-              encoding: AudioEncoding.LINEAR16,
-              sampleRateHertz: _sampleRate,
-              languageCode: langCode,
-              enableAutomaticPunctuation: true,
-              profanityFilter: profanityFilter,
-              speechContexts: hints.isEmpty ? const [] : [SpeechContext(hints)],
-              model: RecognitionModel.basic,
-            ),
-            interimResults: true,
-          );
-        } else {
-          // Auto-detect the spoken language among the candidates (beta API).
-          debugPrint('[stream] auto-detect among $langCode + $autoLanguages');
-          service = EndlessStreamingServiceBeta.viaApiKey(_apiKey());
-          config = StreamingRecognitionConfigBeta(
-            config: RecognitionConfigBeta(
-              encoding: AudioEncoding.LINEAR16,
-              sampleRateHertz: _sampleRate,
-              languageCode: langCode,
-              alternativeLanguageCodes: autoLanguages,
-              enableAutomaticPunctuation: true,
-              profanityFilter: profanityFilter,
-              speechContexts: hints.isEmpty
-                  ? const <SpeechContextBeta>[]
-                  : [SpeechContextBeta(hints, 15)],
-              model: RecognitionModel.basic,
-            ),
-            interimResults: true,
-          );
-        }
-        _service = service;
-
-        _respSub = service.endlessStream.listen(
-          (dynamic data) {
-            final List<dynamic> results = (data.results as List<dynamic>)
-                .where((dynamic e) => (e.alternatives as List).isNotEmpty)
-                .toList();
-            if (results.isEmpty) return;
-            final String text = results
-                .map((dynamic e) => e.alternatives.first.transcript as String)
-                .join(' ')
-                .trim();
-            final bool isFinal = results.first.isFinal as bool;
-            double conf = 0;
-            try {
-              conf = (results.first.alternatives.first.confidence as num)
-                  .toDouble();
-            } catch (_) {}
-            String detected = '';
-            try {
-              detected = (results.first.languageCode as String?) ?? '';
-            } catch (_) {}
-            if (text.isNotEmpty && !out.isClosed) {
-              if (isFinal) {
-                debugPrint('[stream] FINAL conf=${conf.toStringAsFixed(2)} lang=$detected "${text.length > 50 ? '${text.substring(0, 50)}…' : text}"');
-              }
-              out.add(SttPhrase(text, isFinal,
-                  confidence: conf, languageCode: detected));
-            }
-          },
-          onError: (Object e) => debugPrint('[stream] recognize error: $e'),
-        );
-
-        service.endlessStreamingRecognize(config, audio,
-            restartTime: const Duration(minutes: 4));
-        debugPrint('[stream] streaming started ($langCode)');
+        _beginRecognition();
       } catch (e) {
         debugPrint('[stream] start failed: $e');
         if (!out.isClosed) {
@@ -290,6 +214,103 @@ class StreamingMicRecognizer {
       }
     }();
     return out.stream;
+  }
+
+  /// Start (or re-start) the recognition gRPC stream over the already-running mic
+  /// audio. Separated so we can re-detect the language mid-session without
+  /// dropping the mic (Google locks onto the first language per stream).
+  void _beginRecognition() {
+    final StreamController<SttPhrase>? out = _out;
+    final BehaviorSubject<List<int>>? audio = _audio;
+    if (out == null || audio == null) return;
+    final String langCode =
+        languageFor(_lastLang).sttLocale.replaceAll('_', '-');
+    final List<String> hints = speechContextsFor(_lastLang);
+    final dynamic service;
+    final dynamic config;
+    if (autoLanguages.isEmpty) {
+      service = EndlessStreamingService.viaApiKey(_apiKey());
+      config = StreamingRecognitionConfig(
+        config: RecognitionConfig(
+          encoding: AudioEncoding.LINEAR16,
+          sampleRateHertz: _sampleRate,
+          languageCode: langCode,
+          enableAutomaticPunctuation: true,
+          profanityFilter: profanityFilter,
+          speechContexts: hints.isEmpty ? const [] : [SpeechContext(hints)],
+          model: RecognitionModel.basic,
+        ),
+        interimResults: true,
+      );
+    } else {
+      debugPrint('[stream] auto-detect among $langCode + $autoLanguages');
+      service = EndlessStreamingServiceBeta.viaApiKey(_apiKey());
+      config = StreamingRecognitionConfigBeta(
+        config: RecognitionConfigBeta(
+          encoding: AudioEncoding.LINEAR16,
+          sampleRateHertz: _sampleRate,
+          languageCode: langCode,
+          alternativeLanguageCodes: autoLanguages,
+          enableAutomaticPunctuation: true,
+          profanityFilter: profanityFilter,
+          speechContexts: hints.isEmpty
+              ? const <SpeechContextBeta>[]
+              : [SpeechContextBeta(hints, 15)],
+          model: RecognitionModel.basic,
+        ),
+        interimResults: true,
+      );
+    }
+    _service = service;
+    _respSub = service.endlessStream.listen(
+      (dynamic data) {
+        final List<dynamic> results = (data.results as List<dynamic>)
+            .where((dynamic e) => (e.alternatives as List).isNotEmpty)
+            .toList();
+        if (results.isEmpty) return;
+        final String text = results
+            .map((dynamic e) => e.alternatives.first.transcript as String)
+            .join(' ')
+            .trim();
+        final bool isFinal = results.first.isFinal as bool;
+        double conf = 0;
+        try {
+          conf =
+              (results.first.alternatives.first.confidence as num).toDouble();
+        } catch (_) {}
+        String detected = '';
+        try {
+          detected = (results.first.languageCode as String?) ?? '';
+        } catch (_) {}
+        if (text.isNotEmpty && !out.isClosed) {
+          if (isFinal) {
+            debugPrint(
+                '[stream] FINAL conf=${conf.toStringAsFixed(2)} lang=$detected "${text.length > 50 ? '${text.substring(0, 50)}…' : text}"');
+          }
+          out.add(SttPhrase(text, isFinal,
+              confidence: conf, languageCode: detected));
+        }
+      },
+      onError: (Object e) => debugPrint('[stream] recognize error: $e'),
+    );
+    service.endlessStreamingRecognize(config, audio,
+        restartTime: const Duration(minutes: 4));
+    debugPrint('[stream] recognition started ($langCode)');
+  }
+
+  /// Re-detect the language now: tear down + rebuild ONLY the recognition stream,
+  /// keeping the mic running (the BehaviorSubject audio survives). Use after each
+  /// utterance in auto-detect so a language switch is picked up on the fly.
+  void restartRecognition({String? lang}) {
+    if (lang != null) _lastLang = lang;
+    if (_out == null || _audio == null || (_audio?.isClosed ?? true)) return;
+    _respSub?.cancel();
+    _respSub = null;
+    try {
+      _service?.dispose();
+    } catch (_) {}
+    _service = null;
+    _beginRecognition();
   }
 
   Future<void> stop() async {

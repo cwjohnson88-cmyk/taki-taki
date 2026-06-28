@@ -208,6 +208,14 @@ class _AmbientScreenState extends State<AmbientScreen> {
           }
           final String t = p.text.trim();
           if (t.isNotEmpty) unawaited(_handle(t));
+          // Re-detect the NEXT utterance fresh — Google locks onto one language
+          // per streaming session, so without this a mid-session language switch
+          // gets mis-heard until Stop/Start. Re-anchor primary to what we just
+          // heard + refresh the candidate set. Mic keeps running (no gap).
+          if (_running) {
+            _streamMic.autoLanguages = _autoCandidates();
+            _streamMic.restartRecognition(lang: _source);
+          }
         } else if (mounted) {
           setState(() => _partial = p.text);
         }
