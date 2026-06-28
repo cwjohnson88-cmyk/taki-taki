@@ -22,7 +22,7 @@ import '../pipeline/adapters/google_cloud_tts.dart';
 import '../pipeline/adapters/hybrid_translator.dart';
 import '../pipeline/adapters/language_id.dart';
 import '../pipeline/adapters/offline_translator.dart';
-import '../pipeline/adapters/streaming_mic_recognizer.dart';
+import '../pipeline/adapters/dual_stream_recognizer.dart';
 import '../pipeline/pipeline_events.dart';
 import '../pipeline/translator.dart';
 
@@ -61,10 +61,12 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
   late String _langA = widget.langA;
   late String _langB = widget.langB;
 
-  late final StreamingMicRecognizer _mic = StreamingMicRecognizer(
+  // Both languages listen at once, each on its own correct acoustic model — no
+  // priming, no "who's talking?" guess, no cross-language garbage.
+  late final DualStreamRecognizer _dual = DualStreamRecognizer(
     () => widget.prefs.googleApiKey,
     profanityFilter: false,
-  )..allowBluetoothMic = false; // phone mic → earbuds stay A2DP stereo (pannable)
+  );
   late final GoogleCloudTts _tts = GoogleCloudTts(
     () => widget.prefs.googleApiKey,
     forceMedia: true, // keep output on the A2DP earbuds (pannable), not speaker
@@ -79,41 +81,28 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
   );
 
   bool _running = false;
-  String? _lockedLang; // null = Auto-detect between A and B
-  String _primaryLang = ''; // language the recognition is currently tuned to
+  String? _lockedLang; // null = listen for both A and B
   String _partial = '';
   final List<_Line> _lines = <_Line>[];
   final ScrollController _scroll = ScrollController();
 
-  StreamSubscription<SttPhrase>? _sub;
+  StreamSubscription<DualSttPhrase>? _sub;
   final List<_Utt> _queue = <_Utt>[];
   bool _speaking = false;
   DateTime _muteUntil = DateTime.fromMillisecondsSinceEpoch(0);
-  Timer? _watchdog;
 
-  /// Recovers from a session primed for the wrong language. Every speech partial
-  /// resets it; if NO recognition activity arrives for [_kStuck] (someone is
-  /// talking but the session, tuned to the other language, hears nothing — common
-  /// for very different scripts like Thai), swap the primary to the other
-  /// language. During silence it harmlessly toggles which language leads.
-  static const Duration _kStuck = Duration(seconds: 6);
-
-  void _armWatchdog() {
-    _watchdog?.cancel();
-    if (!_running || _lockedLang != null) return;
-    _watchdog = Timer(_kStuck, () {
-      if (_running && _lockedLang == null && !_speaking) {
-        _retune(_otherOf(_primaryLang));
-      }
-    });
-  }
+  // Arbitration: both lanes finalize the same utterance ~together; collect them
+  // briefly, then keep the one whose text really is its own language.
+  final List<DualSttPhrase> _pending = <DualSttPhrase>[];
+  Timer? _arbTimer;
+  static const Duration _kArbWindow = Duration(milliseconds: 550);
 
   @override
   void dispose() {
     _running = false;
-    _watchdog?.cancel();
+    _arbTimer?.cancel();
     _sub?.cancel();
-    _mic.dispose();
+    _dual.dispose();
     _tts.stop();
     _offline.dispose();
     _langId.close();
@@ -126,9 +115,10 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
   void _toggle() {
     if (_running) {
       setState(() => _running = false);
-      _watchdog?.cancel();
+      _arbTimer?.cancel();
+      _pending.clear();
       _sub?.cancel();
-      _mic.stop();
+      _dual.stop();
       _tts.stop();
       _queue.clear();
       _speaking = false;
@@ -140,55 +130,50 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
   }
 
   void _start() {
-    _primaryLang = _lockedLang ?? _langA;
-    _mic.autoLanguages = _lockedLang != null
-        ? const <String>[]
-        : <String>[languageFor(_otherOf(_primaryLang)).sttLocale.replaceAll('_', '-')];
-    _sub = _mic.start(_primaryLang).listen(
-      (SttPhrase p) {
+    final List<String> langs =
+        _lockedLang != null ? <String>[_lockedLang!] : <String>[_langA, _langB];
+    _sub = _dual.start(langs).listen(
+      (DualSttPhrase p) {
         if (!_running) return;
         if (_speaking || DateTime.now().isBefore(_muteUntil)) return;
         if (p.isFinal) {
-          if (mounted) setState(() => _partial = '');
-          final String? detected =
-              p.languageCode.isEmpty ? null : appCodeForStt(p.languageCode);
-          final String t = p.text.trim();
-          if (t.isEmpty) {
-            if (_running && _lockedLang == null) {
-              _retune(_otherOf(_primaryLang));
-            }
-            return;
-          }
-          unawaited(() async {
-            // Resolve the language from the recognized TEXT, not Google's session
-            // label — the label is biased toward whatever the session is primed
-            // for, which mislabels (e.g. English heard as the primed Spanish/Thai
-            // → spoken back into the wrong ear). The text content is reliable.
-            final String src = await _resolveSrc(t, detected);
-            if (!_running) return;
-            // Turn-based: after each turn, re-tune to the OTHER person's language
-            // (they speak next) on a fresh session — sidesteps Google's lock.
-            if (_lockedLang == null) _retune(_otherOf(src));
-            await _handle(t, src);
-          }());
-        } else {
-          _armWatchdog(); // speech activity — not stuck
-          if (mounted) setState(() => _partial = p.text);
+          if (p.text.trim().isEmpty) return;
+          _pending.add(p);
+          _arbTimer?.cancel();
+          _arbTimer = Timer(_kArbWindow, _arbitrate);
+        } else if (mounted) {
+          setState(() => _partial = p.text);
         }
       },
       onError: (Object e) => debugPrint('[interp] $e'),
     );
-    _armWatchdog();
   }
 
-  /// Re-tune recognition to [lang] (fresh recognition, mic keeps running).
-  void _retune(String lang) {
-    _primaryLang = lang;
-    _mic.autoLanguages = <String>[
-      languageFor(_otherOf(lang)).sttLocale.replaceAll('_', '-')
-    ];
-    _mic.restartRecognition(lang: lang);
-    _armWatchdog();
+  /// Both lanes have reported (or the window elapsed). Keep the utterance whose
+  /// transcript really is its own lane's language (text-ID), breaking ties by
+  /// confidence. This is what turns two parallel recognizers into one correct
+  /// answer — the wrong-language lane's garbage gets dropped here.
+  Future<void> _arbitrate() async {
+    final List<DualSttPhrase> cands = List<DualSttPhrase>.of(_pending);
+    _pending.clear();
+    if (cands.isEmpty || !_running) return;
+    if (mounted) setState(() => _partial = '');
+
+    DualSttPhrase? best;
+    double bestScore = -1;
+    for (final DualSttPhrase c in cands) {
+      final String? id = await _langId.of(c.text);
+      final bool match = id != null &&
+          id.split('-').first.toLowerCase() == _baseMt(c.lang);
+      // A text-ID match is decisive; otherwise rank by recognizer confidence.
+      final double score = (match ? 100 : 0) + c.confidence;
+      if (score > bestScore) {
+        bestScore = score;
+        best = c;
+      }
+    }
+    if (best == null || !_running) return;
+    await _handle(best.text.trim(), best.lang);
   }
 
   String _otherOf(String lang) =>
@@ -196,31 +181,6 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
 
   String _baseMt(String lang) =>
       languageFor(lang).mtCode.split('-').first.toLowerCase();
-
-  /// The real source language of [text]: identify it from the text content
-  /// (reliable across the shared-alphabet and primed-wrong cases), only falling
-  /// back to the STT session label if ID is undetermined or off-pair.
-  Future<String> _resolveSrc(String text, String? sttDetected) async {
-    if (_lockedLang != null) return _lockedLang!;
-    final String? id = await _langId.of(text);
-    if (id != null) {
-      final String base = id.split('-').first.toLowerCase();
-      if (base == _baseMt(_langA)) return _langA;
-      if (base == _baseMt(_langB)) return _langB;
-    }
-    return _srcLang(sttDetected);
-  }
-
-  /// Which of the two languages this utterance is (locked, detected, or fall back
-  /// to the tuned primary).
-  String _srcLang(String? detected) {
-    if (_lockedLang != null) return _lockedLang!;
-    if (detected != null) {
-      if (languageFor(detected).mtCode == languageFor(_langA).mtCode) return _langA;
-      if (languageFor(detected).mtCode == languageFor(_langB).mtCode) return _langB;
-    }
-    return _primaryLang;
-  }
 
   Future<void> _handle(String text, String src) async {
     final String tgt = _otherOf(src);
@@ -250,8 +210,9 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
   Future<void> _drain() async {
     if (_speaking) return;
     _speaking = true;
-    _watchdog?.cancel(); // mic muted while speaking → no partials to reset it
-    _mic.muted = true; // don't transcribe our own output
+    _arbTimer?.cancel();
+    _pending.clear();
+    _dual.muted = true; // don't transcribe our own output
     while (_queue.isNotEmpty && _running) {
       final _Utt u = _queue.removeAt(0);
       _tts.balance = u.balance; // pan to the listener's ear
@@ -269,10 +230,7 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
     _speaking = false;
     _muteUntil = DateTime.now().add(const Duration(milliseconds: 700));
     Future<void>.delayed(const Duration(milliseconds: 700), () {
-      if (!_speaking) {
-        _mic.muted = false;
-        _armWatchdog(); // resume stuck-detection now that we're listening again
-      }
+      if (!_speaking) _dual.muted = false;
     });
   }
 
@@ -285,16 +243,22 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
     });
   }
 
+  Future<void> _teardown() async {
+    _arbTimer?.cancel();
+    _pending.clear();
+    _sub?.cancel();
+    await _dual.stop();
+    _tts.stop();
+    _queue.clear();
+    _speaking = false;
+  }
+
   Future<void> _setLocked(String? code) async {
     if (_lockedLang == code) return;
     final bool wasRunning = _running;
     if (wasRunning) {
       _running = false;
-      _sub?.cancel();
-      await _mic.stop();
-      _tts.stop();
-      _queue.clear();
-      _speaking = false;
+      await _teardown();
     }
     setState(() => _lockedLang = code);
     if (wasRunning) {
@@ -307,11 +271,7 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
     final bool wasRunning = _running;
     if (wasRunning) {
       _running = false;
-      _sub?.cancel();
-      await _mic.stop();
-      _tts.stop();
-      _queue.clear();
-      _speaking = false;
+      await _teardown();
     }
     setState(() {
       final String t = _langA;
@@ -333,11 +293,7 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
     final bool wasRunning = _running;
     if (wasRunning) {
       _running = false;
-      _sub?.cancel();
-      await _mic.stop();
-      _tts.stop();
-      _queue.clear();
-      _speaking = false;
+      await _teardown();
     }
     setState(() {
       if (left) {
