@@ -81,7 +81,9 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
   );
 
   bool _running = false;
-  String? _lockedLang; // null = listen for both A and B
+  // The locked-in languages = the recognizer lanes that run. Both by default
+  // (two-way). Drop to one for a one-way conversation = half the streaming cost.
+  late final Set<String> _active = <String>{_langA, _langB};
   String _partial = '';
   final List<_Line> _lines = <_Line>[];
   final ScrollController _scroll = ScrollController();
@@ -130,8 +132,7 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
   }
 
   void _start() {
-    final List<String> langs =
-        _lockedLang != null ? <String>[_lockedLang!] : <String>[_langA, _langB];
+    final List<String> langs = _active.toList();
     _sub = _dual.start(langs).listen(
       (DualSttPhrase p) {
         if (!_running) return;
@@ -143,7 +144,7 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
           // out the window once both recognizers agree it's time. Only when a lane
           // stays silent (e.g. very different script heard nothing) do we fall back
           // to the short timer.
-          final int lanes = _lockedLang != null ? 1 : 2;
+          final int lanes = _active.length;
           final int distinct = _pending.map((DualSttPhrase e) => e.lang).toSet().length;
           _arbTimer?.cancel();
           if (distinct >= lanes) {
@@ -263,14 +264,23 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
     _speaking = false;
   }
 
-  Future<void> _setLocked(String? code) async {
-    if (_lockedLang == code) return;
+  /// Toggle a language lane on/off. Keep at least one active (an interpreter with
+  /// no languages does nothing). Both on = two-way; one on = one-way (half cost).
+  Future<void> _toggleActive(String code) async {
+    final bool turningOff = _active.contains(code);
+    if (turningOff && _active.length == 1) return; // never empty
     final bool wasRunning = _running;
     if (wasRunning) {
       _running = false;
       await _teardown();
     }
-    setState(() => _lockedLang = code);
+    setState(() {
+      if (turningOff) {
+        _active.remove(code);
+      } else {
+        _active.add(code);
+      }
+    });
     if (wasRunning) {
       setState(() => _running = true);
       _start();
@@ -287,7 +297,8 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
       final String t = _langA;
       _langA = _langB;
       _langB = t;
-      if (_lockedLang != null) _lockedLang = _otherOf(_lockedLang!);
+      // _active holds the same language codes — swapping ears doesn't change
+      // which languages are on, just which ear each plays to.
     });
     if (wasRunning) {
       setState(() => _running = true);
@@ -313,7 +324,10 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
         _langB = code;
         if (_langA == code) _langA = widget.langA;
       }
-      _lockedLang = null;
+      // Changing a language re-locks both on (the normal two-way setup).
+      _active
+        ..clear()
+        ..addAll(<String>[_langA, _langB]);
     });
     if (wasRunning) {
       setState(() => _running = true);
@@ -446,25 +460,37 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
   }
 
   Widget _quickButtons() {
-    return SizedBox(
-      height: 46,
-      child: ListView(
-        scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 12),
-        children: [
-          _chip('Auto', _lockedLang == null, () => _setLocked(null)),
-          _chip(languageName(_langA), _lockedLang == _langA,
-              () => _setLocked(_langA)),
-          _chip(languageName(_langB), _lockedLang == _langB,
-              () => _setLocked(_langB)),
-        ],
-      ),
+    final bool oneWay = _active.length == 1;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        SizedBox(
+          height: 46,
+          child: ListView(
+            scrollDirection: Axis.horizontal,
+            shrinkWrap: true,
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            children: [
+              _chip(languageName(_langA), _active.contains(_langA),
+                  () => _toggleActive(_langA)),
+              _chip(languageName(_langB), _active.contains(_langB),
+                  () => _toggleActive(_langB)),
+            ],
+          ),
+        ),
+        Text(
+          oneWay
+              ? 'One-way — only the lit language is heard (half cost)'
+              : 'Both locked in — tap one off for one-way to save',
+          style: const TextStyle(color: K.creamMuted, fontSize: 11),
+        ),
+      ],
     );
   }
 
   Widget _chip(String label, bool active, VoidCallback onTap) {
     return Padding(
-      padding: const EdgeInsets.only(right: 8, top: 7, bottom: 7),
+      padding: const EdgeInsets.only(right: 8, top: 7, bottom: 4),
       child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(K.rPill),
@@ -476,11 +502,19 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
             borderRadius: BorderRadius.circular(K.rPill),
             border: Border.all(color: K.gold, width: K.boxBorder),
           ),
-          child: Text(label,
-              style: TextStyle(
-                  color: active ? K.navy : K.cream,
-                  fontSize: 16,
-                  fontWeight: FontWeight.w700)),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(active ? Icons.lock : Icons.lock_open,
+                  size: 15, color: active ? K.navy : K.cream),
+              const SizedBox(width: 6),
+              Text(label,
+                  style: TextStyle(
+                      color: active ? K.navy : K.cream,
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700)),
+            ],
+          ),
         ),
       ),
     );
