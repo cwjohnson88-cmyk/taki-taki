@@ -66,7 +66,7 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
   )..allowBluetoothMic = false; // phone mic → earbuds stay A2DP stereo (pannable)
   late final GoogleCloudTts _tts = GoogleCloudTts(
     () => widget.prefs.googleApiKey,
-    mixWithOthers: true,
+    forceMedia: true, // keep output on the A2DP earbuds (pannable), not speaker
     gain: () => widget.prefs.volumeBoost,
   );
   final OfflineTranslator _offline = OfflineTranslator();

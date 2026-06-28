@@ -44,10 +44,16 @@ class GoogleCloudTts implements Synthesizer {
   /// PCM before playback — louder on any phone/route (incl. the quiet Bluetooth
   /// SCO call stream where the media-volume slider has no effect).
   GoogleCloudTts(this._apiKey,
-      {this.mixWithOthers = false, this.gain});
+      {this.mixWithOthers = false, this.forceMedia = false, this.gain});
 
   final String Function() _apiKey;
   final bool mixWithOthers;
+
+  /// Force a MEDIA / NORMAL-mode audio session so playback stays on the A2DP
+  /// Bluetooth earbuds (stereo, pannable) even while the phone mic is recording —
+  /// for the two-earbud interpreter. Otherwise the session can drop to the
+  /// speaker/earpiece (call-style routing).
+  final bool forceMedia;
   final double Function()? gain;
   final AudioPlayer _player = AudioPlayer();
   final Map<String, List<_Voice>> _voicesByLang = {}; // mtCode -> voices
@@ -71,10 +77,21 @@ class GoogleCloudTts implements Synthesizer {
         final String key = _apiKey();
         if (key.isEmpty) throw StateError('Google API key not set');
         // Play without grabbing audio focus when mixing (ambient): otherwise the
-        // concurrent mic recorder gets paused.
-        if (mixWithOthers && !_ctxSet) {
-          await _player.setAudioContext(
-              AudioContextConfig(focus: AudioContextConfigFocus.mixWithOthers)
+        // concurrent mic recorder gets paused. forceMedia pins a MEDIA/NORMAL-mode
+        // session so output stays on the A2DP earbuds (interpreter).
+        if (!_ctxSet && (mixWithOthers || forceMedia)) {
+          await _player.setAudioContext(forceMedia
+              ? AudioContext(
+                  android: AudioContextAndroid(
+                    isSpeakerphoneOn: false,
+                    stayAwake: false,
+                    contentType: AndroidContentType.music,
+                    usageType: AndroidUsageType.media,
+                    audioFocus: AndroidAudioFocus.none,
+                    audioMode: AndroidAudioMode.normal,
+                  ),
+                )
+              : AudioContextConfig(focus: AudioContextConfigFocus.mixWithOthers)
                   .build());
           _ctxSet = true;
         }
