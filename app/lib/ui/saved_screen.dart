@@ -261,9 +261,25 @@ class _SavedScreenState extends State<SavedScreen> {
     );
   }
 
+  String _fmtDate(int ms) {
+    final DateTime d = DateTime.fromMillisecondsSinceEpoch(ms);
+    const List<String> m = <String>[
+      'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+      'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+    ];
+    final int h = d.hour % 12 == 0 ? 12 : d.hour % 12;
+    final String ap = d.hour < 12 ? 'AM' : 'PM';
+    final String min = d.minute.toString().padLeft(2, '0');
+    return '${m[d.month - 1]} ${d.day}, ${d.year} · $h:$min $ap';
+  }
+
   Widget _convoCard(Map<String, dynamic> c, int index) {
     final String title = (c['title'] ?? 'Conversation') as String;
     final List<dynamic> lines = (c['lines'] ?? <dynamic>[]) as List<dynamic>;
+    final int at = (c['at'] ?? 0) as int;
+    final String sub = at > 0
+        ? '${_fmtDate(at)} · ${lines.length} lines'
+        : '${lines.length} lines';
     return InkWell(
       onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(
           builder: (_) => _ConversationView(title: title, lines: lines))),
@@ -290,7 +306,9 @@ class _SavedScreenState extends State<SavedScreen> {
                           fontSize: 17,
                           fontWeight: FontWeight.w600)),
                   const SizedBox(height: 2),
-                  Text('${lines.length} lines',
+                  Text(sub,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                       style:
                           const TextStyle(color: K.creamMuted, fontSize: 14)),
                 ],
