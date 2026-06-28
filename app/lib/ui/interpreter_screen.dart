@@ -95,7 +95,7 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
   // briefly, then keep the one whose text really is its own language.
   final List<DualSttPhrase> _pending = <DualSttPhrase>[];
   Timer? _arbTimer;
-  static const Duration _kArbWindow = Duration(milliseconds: 550);
+  static const Duration _kArbWindow = Duration(milliseconds: 450);
 
   @override
   void dispose() {
@@ -139,8 +139,18 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
         if (p.isFinal) {
           if (p.text.trim().isEmpty) return;
           _pending.add(p);
+          // Arbitrate the moment every active lane has reported — no need to wait
+          // out the window once both recognizers agree it's time. Only when a lane
+          // stays silent (e.g. very different script heard nothing) do we fall back
+          // to the short timer.
+          final int lanes = _lockedLang != null ? 1 : 2;
+          final int distinct = _pending.map((DualSttPhrase e) => e.lang).toSet().length;
           _arbTimer?.cancel();
-          _arbTimer = Timer(_kArbWindow, _arbitrate);
+          if (distinct >= lanes) {
+            unawaited(_arbitrate());
+          } else {
+            _arbTimer = Timer(_kArbWindow, _arbitrate);
+          }
         } else if (mounted) {
           setState(() => _partial = p.text);
         }
