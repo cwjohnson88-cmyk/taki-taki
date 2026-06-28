@@ -19,6 +19,7 @@ class AppPrefs {
   static const String _kGeminiKey = 'gemini_api_key';
   static const String _kVolumeBoost = 'volume_boost';
   static const String _kListenEarbudMic = 'listen_earbud_mic';
+  static const String _kListenLangs = 'listen_langs';
 
   /// Default for the OTHER side until the user changes it.
   static const String defaultTheirLang = 'th';
@@ -71,6 +72,14 @@ class AppPrefs {
   bool get listenEarbudMic => _prefs.getBool(_kListenEarbudMic) ?? false;
   Future<void> setListenEarbudMic(bool v) =>
       _prefs.setBool(_kListenEarbudMic, v);
+
+  /// Listen: the languages the user expects to hear (for reliable auto-detect).
+  /// Empty = "Any language" (broad best-effort detection). When set, detection
+  /// is constrained to just these — far more accurate than guessing among many.
+  List<String> get listenLangs =>
+      _prefs.getStringList(_kListenLangs) ?? const <String>[];
+  Future<void> setListenLangs(List<String> codes) =>
+      _prefs.setStringList(_kListenLangs, codes);
 
   Future<void> setMyLang(String code) => _prefs.setString(_kMyLang, code);
   Future<void> setTheirLang(String code) => _prefs.setString(_kTheirLang, code);

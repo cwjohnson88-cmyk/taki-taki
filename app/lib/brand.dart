@@ -126,6 +126,96 @@ Future<String?> kLanguageSheet(
   );
 }
 
+/// Multi-select language sheet — for "languages I'm listening for". Returns the
+/// chosen codes (empty list = "Any language"), or null if dismissed. Capping at
+/// [max] keeps detection within Google's reliable range.
+Future<List<String>?> kMultiLanguageSheet(
+  BuildContext context, {
+  required List<String> selected,
+  String? title,
+  int max = 4,
+}) {
+  final Set<String> chosen = selected.toSet();
+  return showModalBottomSheet<List<String>>(
+    context: context,
+    backgroundColor: K.navy,
+    showDragHandle: true,
+    isScrollControlled: true,
+    builder: (ctx) => StatefulBuilder(
+      builder: (BuildContext ctx, StateSetter setSheet) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (title != null)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 0, 20, 2),
+                child: Text(title,
+                    style: const TextStyle(color: K.gold, fontSize: 16)),
+              ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 6),
+              child: Text(
+                  chosen.isEmpty
+                      ? 'None picked = Any language (auto-detect)'
+                      : '${chosen.length} selected  (max $max)',
+                  style: const TextStyle(color: K.creamMuted, fontSize: 13)),
+            ),
+            Flexible(
+              child: ListView(
+                shrinkWrap: true,
+                children: [
+                  for (final AppLanguage l in kSupportedLanguages)
+                    CheckboxListTile(
+                      value: chosen.contains(l.code),
+                      activeColor: K.gold,
+                      checkColor: K.navy,
+                      controlAffinity: ListTileControlAffinity.leading,
+                      title: Text(l.name,
+                          style:
+                              const TextStyle(color: K.cream, fontSize: 18)),
+                      onChanged: (bool? v) => setSheet(() {
+                        if (v == true) {
+                          if (chosen.length < max) chosen.add(l.code);
+                        } else {
+                          chosen.remove(l.code);
+                        }
+                      }),
+                    ),
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: TextButton(
+                      onPressed: () => Navigator.pop(ctx, <String>[]),
+                      child: const Text('Any language',
+                          style: TextStyle(color: K.cream, fontSize: 16)),
+                    ),
+                  ),
+                  Expanded(
+                    child: TextButton(
+                      onPressed: () => Navigator.pop(ctx, chosen.toList()),
+                      child: const Text('Done',
+                          style: TextStyle(
+                              color: K.gold,
+                              fontSize: 17,
+                              fontWeight: FontWeight.w700)),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
+}
+
 /// The framed screen: navy background with the bold gold border, a gold-divided
 /// header on top, and the page body below. [trailing] sits in the header's right
 /// corner; [onBack] shows a back chevron (null on the home hub).

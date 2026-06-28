@@ -85,7 +85,8 @@ class _AmbientScreenState extends State<AmbientScreen> {
 
   late String _source = widget.sourceLang;
   late String _target = widget.targetLang; // language to translate INTO
-  String _recogLang = ''; // language the recognition stream is primaried on now
+  // Languages to listen for (auto-detect among these). Empty = Any (broad).
+  late List<String> _listenLangs = widget.prefs.listenLangs;
   bool _running = false;
   bool _readAloud = true;
   String _partial = '';
@@ -174,13 +175,22 @@ class _AmbientScreenState extends State<AmbientScreen> {
   /// never overlap, so this captures the whole dialogue, in order, no loss/repeats.
   /// Up to 3 alternative languages (Google's auto-detect limit) the speech might
   /// be in — the listener's own language + the most common, minus the current one.
+  /// The alternative languages Google should auto-detect among (besides the
+  /// primary `_source`). When the user has chosen a listening set, it's exactly
+  /// those (minus the primary) — a small, known set = far more accurate. With one
+  /// chosen language this is empty → no auto-detect at all (rock-solid single
+  /// language). Empty chosen set = "Any": a broad best-effort list.
   List<String> _autoCandidates() {
-    const List<String> order = <String>[
-      'en', 'es', 'ru', 'th', 'zh', 'ja', 'ar', 'hi', 'fr', 'pt', 'de', 'ko'
-    ];
+    final List<String> pool = _listenLangs.isNotEmpty
+        ? _listenLangs
+        : const <String>[
+            'en', 'es', 'ru', 'th', 'zh', 'ja', 'ar', 'hi', 'fr', 'pt', 'de', 'ko'
+          ];
     final Set<String> seen = <String>{languageFor(_source).mtCode};
     final List<String> out = <String>[];
-    for (final String code in <String>[_target, ...order]) {
+    final List<String> ordered =
+        _listenLangs.isNotEmpty ? pool : <String>[_target, ...pool];
+    for (final String code in ordered) {
       final String mt = languageFor(code).mtCode;
       if (seen.contains(mt)) continue;
       seen.add(mt);
@@ -191,9 +201,13 @@ class _AmbientScreenState extends State<AmbientScreen> {
   }
 
   void _startStream() {
-    // Auto-detect the spoken language: if Google hears a different one, the
-    // "Hearing" label switches to it automatically.
-    _recogLang = _source; // the language this stream is primaried on
+    // Keep the primary inside the chosen listening set (so detection is among
+    // exactly the languages the user expects).
+    if (_listenLangs.isNotEmpty && !_listenLangs.contains(_source)) {
+      _source = _listenLangs.first;
+    }
+    // Auto-detect the spoken language among the candidates; if Google hears a
+    // different one, the "Hearing" label switches to it automatically.
     _streamMic.autoLanguages = _autoCandidates();
     _streamSub = _streamMic.start(_source).listen(
       (SttPhrase p) {
@@ -210,19 +224,9 @@ class _AmbientScreenState extends State<AmbientScreen> {
           }
           final String t = p.text.trim();
           if (t.isNotEmpty) unawaited(_handle(t));
-          // Re-bias recognition ONLY on a real switch (the detected language
-          // changed) or a clearly garbled read (low confidence) — NOT every
-          // utterance. Re-detecting every time clipped each utterance's start
-          // (the poor recognition) and biased against switches. Same-language
-          // clean replies now leave the stream running = clean + snappy.
-          final bool langChanged = detected != null &&
-              languageFor(detected).mtCode != languageFor(_recogLang).mtCode;
-          final bool garbled = p.confidence > 0 && p.confidence < 0.6;
-          if (_running && (langChanged || garbled)) {
-            if (detected != null) _recogLang = detected;
-            _streamMic.autoLanguages = _autoCandidates();
-            _streamMic.restartRecognition(lang: _source);
-          }
+          // No per-utterance restart: it clipped each utterance and chased
+          // mis-labels. With a small chosen set, Google detects per utterance on
+          // its own; the label/translation just follow the reported language.
         } else if (mounted) {
           setState(() => _partial = p.text);
         }
@@ -368,28 +372,32 @@ class _AmbientScreenState extends State<AmbientScreen> {
     });
   }
 
-  Future<void> _pickSource() async {
-    final String? picked = await kLanguageSheet(context,
-        current: _source, title: 'Language you are hearing');
-    if (picked != null && picked != _source) {
-      final bool wasRunning = _running;
-      if (wasRunning) {
-        _running = false;
-        _streamSub?.cancel();
-        await _streamMic.stop();
-        await _recognizer.cancel();
-      }
-      setState(() {
-        _source = picked;
-        if (_target == picked) _target = widget.targetLang; // keep distinct
-      });
-      if (wasRunning) {
-        setState(() => _running = true);
-        if (_useCloud) {
-          _startStream();
-        } else {
-          _cycle();
-        }
+  /// Choose which languages to listen for (auto-detect among just these — much
+  /// more accurate than guessing among many). Empty = Any language.
+  Future<void> _pickListenLangs() async {
+    final List<String>? picked = await kMultiLanguageSheet(context,
+        selected: _listenLangs, title: 'Languages to listen for');
+    if (picked == null) return;
+    await widget.prefs.setListenLangs(picked);
+    final bool wasRunning = _running;
+    if (wasRunning) {
+      _running = false;
+      _streamSub?.cancel();
+      await _streamMic.stop();
+      await _recognizer.cancel();
+    }
+    setState(() {
+      _listenLangs = picked;
+      // Point the source at the first chosen language so the primary is in-set.
+      if (picked.isNotEmpty && !picked.contains(_source)) _source = picked.first;
+      if (_target == _source) _target = widget.targetLang; // keep distinct
+    });
+    if (wasRunning) {
+      setState(() => _running = true);
+      if (_useCloud) {
+        _startStream();
+      } else {
+        _cycle();
       }
     }
   }
@@ -459,25 +467,30 @@ class _AmbientScreenState extends State<AmbientScreen> {
                 children: [
                   Expanded(
                     child: InkWell(
-                      onTap: _pickSource,
+                      onTap: _pickListenLangs,
                       child: Padding(
                         padding: const EdgeInsets.symmetric(vertical: 10),
                         child: Column(
                           children: [
-                            const Row(
+                            Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                Icon(Icons.auto_awesome,
+                                const Icon(Icons.auto_awesome,
                                     color: K.gold, size: 11),
-                                SizedBox(width: 3),
-                                Text('Hearing (auto)',
-                                    style: TextStyle(
+                                const SizedBox(width: 3),
+                                Text(
+                                    _listenLangs.isEmpty
+                                        ? 'Hearing (any)'
+                                        : 'Hearing (${_listenLangs.length})',
+                                    style: const TextStyle(
                                         color: K.creamMuted, fontSize: 12)),
                               ],
                             ),
                             const SizedBox(height: 2),
                             Text(languageName(_source),
                                 textAlign: TextAlign.center,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
                                 style: const TextStyle(
                                     color: K.navy,
                                     fontSize: 16,
