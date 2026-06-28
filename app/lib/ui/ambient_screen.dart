@@ -208,11 +208,12 @@ class _AmbientScreenState extends State<AmbientScreen> {
           }
           final String t = p.text.trim();
           if (t.isNotEmpty) unawaited(_handle(t));
-          // Re-detect the NEXT utterance fresh — Google locks onto one language
-          // per streaming session, so without this a mid-session language switch
-          // gets mis-heard until Stop/Start. Re-anchor primary to what we just
-          // heard + refresh the candidate set. Mic keeps running (no gap).
-          if (_running) {
+          // Re-detect ONLY when confidence is low (a likely language switch —
+          // the locked stream mis-hears the new language). Confident same-language
+          // utterances (~0.86–0.97) keep the stream running = no per-reply lag.
+          // Low ones (~<0.85) rebuild just the recognition to re-detect (mic keeps
+          // running, no gap). This is what lets a switch recover without Stop/Start.
+          if (_running && p.confidence > 0 && p.confidence < 0.85) {
             _streamMic.autoLanguages = _autoCandidates();
             _streamMic.restartRecognition(lang: _source);
           }
