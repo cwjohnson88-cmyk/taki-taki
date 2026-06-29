@@ -17,6 +17,7 @@ import 'package:http/http.dart' as http;
 import 'package:path_provider/path_provider.dart';
 
 import '../../languages.dart';
+import '../../net/net_status.dart';
 import '../pipeline_events.dart';
 import '../preparable.dart';
 import '../synthesizer.dart';
@@ -127,8 +128,10 @@ class GoogleCloudTts implements Synthesizer, Preparable {
           _ctxSet = true;
         }
 
-        final _Voice voice = await _pickVoice(targetLang, voiceGender, key);
-        Uint8List audio = await _synthesize(text, voice, key, rate);
+        // Raw audio: from the on-device cache if present (works fully offline,
+        // instant), else synthesized + cached. Throws fast when offline+uncached
+        // so the hybrid can fall back to the device voice without a long timeout.
+        Uint8List audio = await _rawAudio(text, targetLang, voiceGender, key, rate);
 
         final double g = gain?.call() ?? 1.0;
         if (g > 1.0) audio = _amplifyWav(audio, g);
@@ -473,6 +476,72 @@ class GoogleCloudTts implements Synthesizer, Preparable {
     obd.setUint32(dataSizePos, dataSize + silence, Endian.little);
     obd.setUint32(4, obd.getUint32(4, Endian.little) + silence, Endian.little);
     return out;
+  }
+
+  /// Raw cloud WAV for [text], served from the persistent on-device cache when
+  /// available (offline-capable), otherwise synthesized and cached. Gain/silence
+  /// are applied at playback, NOT cached, so the cache survives volume changes.
+  Future<Uint8List> _rawAudio(String text, LangCode lang, String? gender,
+      String key, double rate) async {
+    final File cf = await _cacheFile(text, lang, gender, rate);
+    if (await cf.exists()) {
+      try {
+        final Uint8List b = await cf.readAsBytes();
+        if (b.length > 44) return b;
+      } catch (_) {}
+    }
+    if (!NetStatus.instance.isOnline) {
+      throw StateError('offline and clip not cached');
+    }
+    final _Voice voice = await _pickVoice(lang, gender, key);
+    final Uint8List raw = await _synthesize(text, voice, key, rate);
+    try {
+      await cf.writeAsBytes(raw, flush: true);
+    } catch (_) {}
+    return raw;
+  }
+
+  Future<File> _cacheFile(
+      String text, LangCode lang, String? gender, double rate) async {
+    final Directory base = await getApplicationSupportDirectory();
+    final Directory d = Directory('${base.path}/tts_cache');
+    if (!await d.exists()) await d.create(recursive: true);
+    final String mt = languageFor(lang).mtCode;
+    final String g = gender == 'female'
+        ? 'f'
+        : gender == 'male'
+            ? 'm'
+            : 'n';
+    return File('${d.path}/${_stableHash('$mt|$g|$rate|$text')}.wav');
+  }
+
+  /// Deterministic 64-bit FNV-1a so cache filenames are stable across runs.
+  String _stableHash(String s) {
+    int h = 0xcbf29ce484222325;
+    for (final int b in utf8.encode(s)) {
+      h = (h ^ b) & 0xFFFFFFFFFFFFFFFF;
+      h = (h * 0x100000001b3) & 0xFFFFFFFFFFFFFFFF;
+    }
+    return h.toUnsigned(64).toRadixString(16);
+  }
+
+  /// Warm the on-device cache for a set of phrases (e.g. a whole flashcard pack)
+  /// so they play instantly and fully offline afterwards. Best-effort; skips
+  /// already-cached clips; no-op offline / without a key.
+  Future<void> prefetch(Iterable<String> texts, LangCode lang,
+      {String? voiceGender, double rate = 1.0}) async {
+    final String key = _apiKey();
+    if (key.isEmpty || !NetStatus.instance.isOnline) return;
+    for (final String t in texts) {
+      if (t.trim().isEmpty) continue;
+      try {
+        final File cf = await _cacheFile(t, lang, voiceGender, rate);
+        if (await cf.exists()) continue;
+        final _Voice voice = await _pickVoice(lang, voiceGender, key);
+        final Uint8List raw = await _synthesize(t, voice, key, rate);
+        await cf.writeAsBytes(raw, flush: true);
+      } catch (_) {/* best effort */}
+    }
   }
 
   Future<Uint8List> _synthesize(
