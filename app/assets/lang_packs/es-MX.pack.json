@@ -6,6 +6,7 @@
   "mtCode": "es",
   "version": 1,
   "pronLabel": "Sounds",
+  "grammarLabel": "Gender",
   "asr": {},
   "phrasebook": [
     {
@@ -15179,5 +15180,237 @@
       "exPron": "ka-pee-TAL"
     }
   ],
-  "classifiers": []
+  "classifiers": [],
+  "grammar": [
+    {
+      "topic": "el / la",
+      "detail": "'the' — el for masculine nouns, la for feminine",
+      "ex": "el libro / la casa",
+      "exPron": "el LEE-bro / la KA-sa"
+    },
+    {
+      "topic": "los / las",
+      "detail": "'the' (plural) — masculine / feminine",
+      "ex": "los libros / las casas",
+      "exPron": "los LEE-bros / las KA-sas"
+    },
+    {
+      "topic": "un / una",
+      "detail": "'a / an' — masculine / feminine",
+      "ex": "un taco / una cerveza",
+      "exPron": "oon TA-ko / OO-na ser-VEH-sa"
+    },
+    {
+      "topic": "-o is usually masculine",
+      "detail": "Most nouns ending in -o take el",
+      "ex": "el carro (the car)",
+      "exPron": "el KA-rro"
+    },
+    {
+      "topic": "-a is usually feminine",
+      "detail": "Most nouns ending in -a take la",
+      "ex": "la mesa (the table)",
+      "exPron": "la MEH-sa"
+    },
+    {
+      "topic": "Adjectives must agree",
+      "detail": "The adjective ending changes to match the noun's gender",
+      "ex": "gato negro / gata negra",
+      "exPron": "GA-to NEH-gro / GA-ta NEH-gra"
+    },
+    {
+      "topic": "Plurals",
+      "detail": "Add -s after a vowel, -es after a consonant",
+      "ex": "tacos / ciudades",
+      "exPron": "TA-kos / see-oo-DA-des"
+    },
+    {
+      "topic": "People change gender",
+      "detail": "Job and nationality words have a male and female form",
+      "ex": "el doctor / la doctora",
+      "exPron": "el dok-TOR / la dok-TOR-a"
+    },
+    {
+      "topic": "I am... (man/woman)",
+      "detail": "Adjectives about yourself change with your own gender",
+      "ex": "soy cansado / soy cansada (I'm tired)",
+      "exPron": "soy kan-SA-do / soy kan-SA-da"
+    },
+    {
+      "topic": "Common exceptions",
+      "detail": "A few break the -o/-a rule — just memorize them",
+      "ex": "el día, la mano, el problema",
+      "exPron": "el DEE-a / la MA-no / el pro-BLEH-ma"
+    },
+    {
+      "topic": "el agua (still feminine)",
+      "detail": "Feminine words starting with a stressed 'a' borrow 'el' for sound, but adjectives stay feminine",
+      "ex": "el agua fría (the cold water)",
+      "exPron": "el AH-gwa FREE-a"
+    }
+  ],
+  "expressions": [
+    {
+      "en": "Of course!",
+      "t": "¡Claro!",
+      "pron": "KLA-ro",
+      "st": "verified"
+    },
+    {
+      "en": "Of course! (emphatic)",
+      "t": "¡Por supuesto!",
+      "pron": "por soo-PWES-to",
+      "st": "verified"
+    },
+    {
+      "en": "Really? / Seriously?",
+      "t": "¿En serio?",
+      "pron": "en SEH-ree-o",
+      "st": "verified"
+    },
+    {
+      "en": "Me too",
+      "t": "Yo también",
+      "pron": "yo tam-bee-EN",
+      "st": "verified"
+    },
+    {
+      "en": "Me neither",
+      "t": "Yo tampoco",
+      "pron": "yo tam-PO-ko",
+      "st": "verified"
+    },
+    {
+      "en": "I agree",
+      "t": "Estoy de acuerdo",
+      "pron": "es-TOY deh a-KWER-do",
+      "st": "verified"
+    },
+    {
+      "en": "I don't know",
+      "t": "No sé",
+      "pron": "no seh",
+      "st": "verified"
+    },
+    {
+      "en": "I think so",
+      "t": "Creo que sí",
+      "pron": "KREH-o keh see",
+      "st": "verified"
+    },
+    {
+      "en": "I don't think so",
+      "t": "Creo que no",
+      "pron": "KREH-o keh no",
+      "st": "verified"
+    },
+    {
+      "en": "It depends",
+      "t": "Depende",
+      "pron": "deh-PEN-deh",
+      "st": "verified"
+    },
+    {
+      "en": "More or less",
+      "t": "Más o menos",
+      "pron": "mas o MEH-nos",
+      "st": "verified"
+    },
+    {
+      "en": "Don't worry",
+      "t": "No te preocupes",
+      "pron": "no teh preh-o-KOO-pes",
+      "st": "verified"
+    },
+    {
+      "en": "It doesn't matter",
+      "t": "No importa",
+      "pron": "no eem-POR-ta",
+      "st": "verified"
+    },
+    {
+      "en": "What a shame / too bad",
+      "t": "Qué lástima",
+      "pron": "keh LAS-tee-ma",
+      "st": "verified"
+    },
+    {
+      "en": "How nice! / Great!",
+      "t": "¡Qué bueno!",
+      "pron": "keh BWEH-no",
+      "st": "verified"
+    },
+    {
+      "en": "Good luck",
+      "t": "Buena suerte",
+      "pron": "BWEH-na SWER-teh",
+      "st": "verified"
+    },
+    {
+      "en": "Congratulations",
+      "t": "¡Felicidades!",
+      "pron": "feh-lee-see-DA-des",
+      "st": "verified"
+    },
+    {
+      "en": "Welcome",
+      "t": "Bienvenido",
+      "pron": "bee-en-veh-NEE-do",
+      "st": "verified"
+    },
+    {
+      "en": "What happened? / What's wrong?",
+      "t": "¿Qué pasó?",
+      "pron": "keh pa-SO",
+      "st": "verified"
+    },
+    {
+      "en": "Maybe",
+      "t": "Tal vez / Quizás",
+      "pron": "tal ves / kee-SAS",
+      "st": "verified"
+    },
+    {
+      "en": "Right? / True?",
+      "t": "¿Verdad?",
+      "pron": "ver-DAD",
+      "st": "verified"
+    },
+    {
+      "en": "That's fine / OK",
+      "t": "Está bien",
+      "pron": "es-TA bee-EN",
+      "st": "verified"
+    },
+    {
+      "en": "Let's see",
+      "t": "A ver",
+      "pron": "a ver",
+      "st": "verified"
+    },
+    {
+      "en": "Hurry up!",
+      "t": "¡Apúrate!",
+      "pron": "a-POO-ra-teh",
+      "st": "verified"
+    },
+    {
+      "en": "Calm down / take it easy",
+      "t": "Tranquilo",
+      "pron": "tran-KEE-lo",
+      "st": "verified"
+    },
+    {
+      "en": "Whatever / it's all good",
+      "t": "Como sea",
+      "pron": "KOH-mo SEH-a",
+      "st": "verified"
+    },
+    {
+      "en": "Poor thing!",
+      "t": "¡Pobrecito!",
+      "pron": "po-breh-SEE-to",
+      "st": "verified"
+    }
+  ]
 }

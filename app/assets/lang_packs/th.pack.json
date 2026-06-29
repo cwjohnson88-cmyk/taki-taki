@@ -6,6 +6,7 @@
   "mtCode": "th",
   "version": 1,
   "pronLabel": "Tones",
+  "grammarLabel": "Grammar",
   "asr": {
     "id": "sherpa-onnx-zipformer-thai-2024-06-20",
     "note": "dedicated Thai recognizer; files wired when the per-language ASR lands"
@@ -12156,6 +12157,159 @@
       "use": "bags",
       "ex": "สองถุง",
       "exEn": "two bags"
+    }
+  ],
+  "grammar": [],
+  "expressions": [
+    {
+      "en": "Really? / Is that so?",
+      "t": "จริงเหรอ",
+      "pron": "jing rǒe",
+      "st": "draft"
+    },
+    {
+      "en": "That's right / Yes",
+      "t": "ใช่",
+      "pron": "châi",
+      "st": "draft"
+    },
+    {
+      "en": "That's not right / No",
+      "t": "ไม่ใช่",
+      "pron": "mâi châi",
+      "st": "draft"
+    },
+    {
+      "en": "Of course / for sure",
+      "t": "แน่นอน",
+      "pron": "nâe-naawn",
+      "st": "draft"
+    },
+    {
+      "en": "Me too / same",
+      "t": "เหมือนกัน",
+      "pron": "mʉ̌an gan",
+      "st": "draft"
+    },
+    {
+      "en": "It's okay / no problem",
+      "t": "ไม่เป็นไร",
+      "pron": "mâi bpen rai",
+      "st": "draft"
+    },
+    {
+      "en": "I don't know",
+      "t": "ไม่รู้",
+      "pron": "mâi rúu",
+      "st": "draft"
+    },
+    {
+      "en": "I think so",
+      "t": "คิดว่าใช่",
+      "pron": "kít wâa châi",
+      "st": "draft"
+    },
+    {
+      "en": "Maybe",
+      "t": "อาจจะ",
+      "pron": "àat jà",
+      "st": "draft"
+    },
+    {
+      "en": "It depends",
+      "t": "แล้วแต่",
+      "pron": "láew-dtàe",
+      "st": "draft"
+    },
+    {
+      "en": "Delicious!",
+      "t": "อร่อย",
+      "pron": "à-ràauy",
+      "st": "draft"
+    },
+    {
+      "en": "Beautiful / pretty",
+      "t": "สวย",
+      "pron": "sǔay",
+      "st": "draft"
+    },
+    {
+      "en": "Great! / excellent",
+      "t": "เยี่ยม",
+      "pron": "yîam",
+      "st": "draft"
+    },
+    {
+      "en": "Cool / awesome",
+      "t": "เจ๋ง",
+      "pron": "jěng",
+      "st": "draft"
+    },
+    {
+      "en": "Oh wow!",
+      "t": "โอ้โห",
+      "pron": "ôo-hǒo",
+      "st": "draft"
+    },
+    {
+      "en": "What a pity / too bad",
+      "t": "น่าเสียดาย",
+      "pron": "nâa-sǐa-daai",
+      "st": "draft"
+    },
+    {
+      "en": "Be careful",
+      "t": "ระวัง",
+      "pron": "rá-wang",
+      "st": "draft"
+    },
+    {
+      "en": "Wait a moment",
+      "t": "รอเดี๋ยว",
+      "pron": "raaw dǐao",
+      "st": "draft"
+    },
+    {
+      "en": "Hurry up",
+      "t": "เร็วๆ",
+      "pron": "reo reo",
+      "st": "draft"
+    },
+    {
+      "en": "Don't worry",
+      "t": "ไม่ต้องห่วง",
+      "pron": "mâi dtâwng hùang",
+      "st": "draft"
+    },
+    {
+      "en": "Never mind / forget it",
+      "t": "ช่างมัน",
+      "pron": "châang man",
+      "st": "draft"
+    },
+    {
+      "en": "Good luck",
+      "t": "โชคดี",
+      "pron": "chôok dii",
+      "st": "draft"
+    },
+    {
+      "en": "Congratulations",
+      "t": "ยินดีด้วย",
+      "pron": "yin-dii dûay",
+      "st": "draft"
+    },
+    {
+      "en": "hahaha (texting)",
+      "t": "555",
+      "pron": "hâa hâa hâa",
+      "st": "draft"
+    },
+    {
+      "en": "No worries / you're welcome",
+      "t": "ไม่เป็นไร",
+      "pron": "mâi bpen rai",
+      "st": "draft"
     }
   ]
 }

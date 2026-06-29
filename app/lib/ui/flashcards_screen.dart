@@ -24,7 +24,16 @@ class FlashcardsScreen extends StatefulWidget {
   State<FlashcardsScreen> createState() => _FlashcardsScreenState();
 }
 
-enum _Section { alphabet, numbers, words, classifiers, tones, culture }
+enum _Section {
+  alphabet,
+  numbers,
+  words,
+  expressions,
+  classifiers,
+  grammar,
+  tones,
+  culture
+}
 
 class _FlashcardsScreenState extends State<FlashcardsScreen> {
   LanguagePack? _pack;
@@ -101,8 +110,11 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
       if (p.alphabet.isNotEmpty) const MapEntry(_Section.alphabet, 'Alphabet'),
       if (p.numbers.isNotEmpty) const MapEntry(_Section.numbers, 'Numbers'),
       if (p.vocab.isNotEmpty) const MapEntry(_Section.words, 'Words'),
+      if (p.expressions.isNotEmpty)
+        const MapEntry(_Section.expressions, 'Expressions'),
       if (p.classifiers.isNotEmpty)
         const MapEntry(_Section.classifiers, 'Classifiers'),
+      if (p.grammar.isNotEmpty) MapEntry(_Section.grammar, p.grammarLabel),
       if (p.pronunciation.isNotEmpty) MapEntry(_Section.tones, p.pronLabel),
       if (p.culture.isNotEmpty) const MapEntry(_Section.culture, 'Culture'),
     ];
@@ -221,6 +233,26 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
               )));
         });
         return _list(items);
+      case _Section.expressions:
+        return _list(p.expressions
+            .map((x) => _rowCard(
+                  target: x.target,
+                  en: x.en,
+                  pron: x.pron,
+                  onTap: () => _say(x.target),
+                ))
+            .toList());
+      case _Section.grammar:
+        return _list(p.grammar
+            .map((g) => _rowCard(
+                  target: g.topic,
+                  en: g.detail,
+                  sub: g.ex.isEmpty
+                      ? null
+                      : (g.exPron.isEmpty ? g.ex : '${g.ex}  (${g.exPron})'),
+                  onTap: () => _say(g.ex.isEmpty ? g.topic : g.ex),
+                ))
+            .toList());
       case _Section.classifiers:
         return _list(p.classifiers
             .map((c) => _rowCard(

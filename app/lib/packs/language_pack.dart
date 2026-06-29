@@ -44,6 +44,16 @@ class PhraseCard {
   final String en, target, pron, cat, status;
 }
 
+class GrammarNote {
+  const GrammarNote(this.topic, this.detail, this.ex, this.exPron);
+  final String topic, detail, ex, exPron;
+}
+
+class ExpressionCard {
+  const ExpressionCard(this.en, this.target, this.pron, this.status);
+  final String en, target, pron, status;
+}
+
 class LanguagePack {
   LanguagePack({
     required this.code,
@@ -51,20 +61,25 @@ class LanguagePack {
     required this.nativeName,
     required this.script,
     required this.pronLabel,
+    required this.grammarLabel,
     required this.alphabet,
     required this.numbers,
     required this.vocab,
     required this.classifiers,
+    required this.grammar,
+    required this.expressions,
     required this.culture,
     required this.pronunciation,
     required this.phrasebook,
   });
 
-  final String code, name, nativeName, script, pronLabel;
+  final String code, name, nativeName, script, pronLabel, grammarLabel;
   final List<AlphabetCard> alphabet;
   final List<NumberCard> numbers;
   final List<VocabCard> vocab;
   final List<ClassifierCard> classifiers;
+  final List<GrammarNote> grammar;
+  final List<ExpressionCard> expressions;
   final List<CultureNote> culture;
   final List<ToneNote> pronunciation;
   final List<PhraseCard> phrasebook;
@@ -93,6 +108,9 @@ class LanguagePack {
       pronLabel: j['pronLabel'] == null || _s(j, 'pronLabel').isEmpty
           ? 'Pronunciation'
           : _s(j, 'pronLabel'),
+      grammarLabel: j['grammarLabel'] == null || _s(j, 'grammarLabel').isEmpty
+          ? 'Grammar'
+          : _s(j, 'grammarLabel'),
       alphabet: list('alphabet')
           .map((e) => AlphabetCard(_s(e, 'c'), _s(e, 'name'), _s(e, 'pron'),
               _s(e, 'snd'), _s((e['ex'] ?? {}) as Map, 'w'),
@@ -110,6 +128,14 @@ class LanguagePack {
       classifiers: list('classifiers')
           .map((e) => ClassifierCard(_s(e, 'c'), _s(e, 'pron'), _s(e, 'use'),
               _s(e, 'ex'), _s(e, 'exEn')))
+          .toList(),
+      grammar: list('grammar')
+          .map((e) => GrammarNote(_s(e, 'topic'), _s(e, 'detail'),
+              _s(e, 'ex'), _s(e, 'exPron')))
+          .toList(),
+      expressions: list('expressions')
+          .map((e) => ExpressionCard(
+              _s(e, 'en'), _s(e, 't'), _s(e, 'pron'), _s(e, 'st')))
           .toList(),
       culture: list('culture')
           .map((e) => CultureNote(_s(e, 'topic'), _s(e, 'tip')))

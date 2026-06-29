@@ -87,6 +87,16 @@ def build(code):
          "exEn": r.get("example_en", "")}
         for r in _rows(os.path.join(base, "classifiers.csv"))
     ]
+    grammar = [
+        {"topic": r["topic"], "detail": r.get("detail", ""),
+         "ex": r.get("example", ""), "exPron": r.get("example_pron", "")}
+        for r in _rows(os.path.join(base, "grammar.csv"))
+    ]
+    expressions = [
+        {"en": r["en"], "t": r["target"], "pron": r.get("pronunciation", ""),
+         "st": r.get("status", "draft")}
+        for r in _rows(os.path.join(base, "expressions.csv"))
+    ]
 
     pack = {
         "code": code,
@@ -96,6 +106,7 @@ def build(code):
         "mtCode": meta.get("mtCode", code.split("-")[0]),
         "version": meta.get("version", 1),
         "pronLabel": meta.get("pronLabel", "Pronunciation"),
+        "grammarLabel": meta.get("grammarLabel", "Grammar"),
         "asr": meta.get("asr", {}),
         "phrasebook": phrases,
         "survival": survival,
@@ -105,6 +116,8 @@ def build(code):
         "culture": culture,
         "pronunciation": pronunciation,
         "classifiers": classifiers,
+        "grammar": grammar,
+        "expressions": expressions,
     }
 
     out = os.path.join(base, f"{code}.pack.json")
