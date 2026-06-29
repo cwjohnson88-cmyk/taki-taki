@@ -56,6 +56,9 @@ flutter:
     - assets/tessdata/
     - assets/phrasebook/
     - assets/lang_packs/
+    - assets/lang_packs/th.pack.json
+    - assets/lang_packs/es-MX.pack.json
+    - assets/lang_packs/ru.pack.json
 
 # NOTE: Online ASR/MT/TTS (cloud) dependencies get added ONLY after the vendor is
 # chosen (ask first) and ONLY inside that vendor's adapter.
