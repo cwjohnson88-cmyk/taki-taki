@@ -69,6 +69,11 @@ class GoogleCloudTts implements Synthesizer, Preparable {
   /// the listener's ear.
   double balance = 0.0;
 
+  /// Rotates temp output files so a freshly-synthesized clip never overwrites the
+  /// WAV the player is still reading (a source of intermittent no-sound on rapid
+  /// or very short utterances).
+  int _fileSlot = 0;
+
   /// Pre-fetch the voice list for each language so the FIRST turn doesn't pay the
   /// (~1-2s) voices HTTP mid-turn. Cheap + cached; safe to call repeatedly.
   @override
@@ -117,14 +122,17 @@ class GoogleCloudTts implements Synthesizer, Preparable {
         final double g = gain?.call() ?? 1.0;
         if (g > 1.0) audio = _amplifyWav(audio, g);
         // Lead-in silence so the output device's warm-up (esp. Bluetooth A2DP)
-        // clips silence, not the first syllable.
+        // clips silence, not the first syllable. Trailing silence so very short
+        // clips (e.g. a single letter) aren't cut off at the end.
         audio = _prependSilence(audio, 250);
+        audio = _appendSilence(audio, 200);
 
         // Play from a temp WAV file — far more reliable than streaming bytes
         // (which crackled on Android).
         await _player.setVolume(1.0);
         final Directory dir = await getTemporaryDirectory();
-        final File f = File('${dir.path}/cloud_tts.wav');
+        _fileSlot = (_fileSlot + 1) % 3; // rotate so the playing file isn't reused
+        final File f = File('${dir.path}/cloud_tts_$_fileSlot.wav');
         await f.writeAsBytes(audio, flush: true);
 
         await _completeSub?.cancel();
@@ -406,6 +414,43 @@ class GoogleCloudTts implements Synthesizer, Preparable {
     out.setRange(0, dataStart, wav); // header + up to the audio bytes
     // [dataStart, dataStart+silence) stays zero = silence
     out.setRange(dataStart + silence, out.length, wav, dataStart);
+    final ByteData obd = ByteData.sublistView(out);
+    obd.setUint32(dataSizePos, dataSize + silence, Endian.little);
+    obd.setUint32(4, obd.getUint32(4, Endian.little) + silence, Endian.little);
+    return out;
+  }
+
+  /// Append [ms] of trailing silence to a LINEAR16 WAV (data must be the last
+  /// chunk, which it is for Google's output). Stops short clips being clipped at
+  /// the end. No-op if it can't safely append.
+  Uint8List _appendSilence(Uint8List wav, int ms) {
+    if (wav.length < 44) return wav;
+    final ByteData bd = ByteData.sublistView(wav);
+    int sampleRate = 24000, channels = 1, bits = 16;
+    int pos = 12, dataStart = -1, dataSizePos = -1, dataSize = 0;
+    while (pos + 8 <= wav.length) {
+      final String id = String.fromCharCodes(wav, pos, pos + 4);
+      final int size = bd.getUint32(pos + 4, Endian.little);
+      if (id == 'fmt ') {
+        channels = bd.getUint16(pos + 10, Endian.little);
+        sampleRate = bd.getUint32(pos + 12, Endian.little);
+        bits = bd.getUint16(pos + 22, Endian.little);
+      } else if (id == 'data') {
+        dataStart = pos + 8;
+        dataSizePos = pos + 4;
+        dataSize = size;
+        break;
+      }
+      pos += 8 + size + (size.isOdd ? 1 : 0);
+    }
+    if (dataStart < 0) return wav;
+    if (dataStart + dataSize < wav.length) return wav; // data not last → skip
+    final int blockAlign = channels * (bits ~/ 8);
+    int silence = (ms * sampleRate * blockAlign) ~/ 1000;
+    silence -= silence % (blockAlign == 0 ? 1 : blockAlign);
+    if (silence <= 0) return wav;
+    final Uint8List out = Uint8List(wav.length + silence); // trailing zeros
+    out.setRange(0, wav.length, wav);
     final ByteData obd = ByteData.sublistView(out);
     obd.setUint32(dataSizePos, dataSize + silence, Endian.little);
     obd.setUint32(4, obd.getUint32(4, Endian.little) + silence, Endian.little);

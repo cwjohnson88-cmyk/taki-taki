@@ -94,11 +94,16 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
     return s;
   }
 
-  void _say(String key, String raw, {bool stripLatin = true}) {
+  Future<void> _say(String key, String raw, {bool stripLatin = true}) async {
     final String text = _clean(raw, stripLatin: stripLatin);
     if (text.isEmpty) return;
-    _sub?.cancel();
-    _tts.stop();
+    // Fully tear down the previous clip BEFORE starting the next, so a quick tap
+    // (or a very short clip like a single letter) can't be cut off by a stop that
+    // lands mid-play.
+    await _sub?.cancel();
+    _sub = null;
+    await _tts.stop();
+    if (!mounted) return;
     setState(() => _playingKey = key);
     void clear() {
       if (mounted && _playingKey == key) setState(() => _playingKey = null);
