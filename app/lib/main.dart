@@ -16,10 +16,12 @@ import 'audio/audio_route.dart';
 import 'languages.dart';
 import 'phrasebook/phrasebook.dart';
 import 'phrasebook/thai_gender.dart';
+import 'pipeline/adapters/cloud_turn_recognizer.dart';
 import 'pipeline/adapters/gemini_translator.dart';
 import 'pipeline/adapters/genderizing_translator.dart';
 import 'pipeline/adapters/google_cloud_translator.dart';
 import 'pipeline/adapters/google_cloud_tts.dart';
+import 'pipeline/adapters/hybrid_speech_recognizer.dart';
 import 'pipeline/adapters/hybrid_synthesizer.dart';
 import 'pipeline/adapters/hybrid_translator.dart';
 import 'pipeline/adapters/offline_synthesizer.dart';
@@ -112,7 +114,14 @@ class _TranslationAppState extends State<TranslationApp> {
 
   TurnMachine _buildMachine(String my, String their) {
     return TurnMachine(
-      PlatformSpeechRecognizer(), // device speech recognizer (free, real-time)
+      // Cloud speech (all 15 languages, server-side) when the cloud is unlocked
+      // (key set) AND online; else the on-device recognizer — so Quick Chat stays
+      // usable offline / on the free tier. Mirrors the translation/TTS hybrids.
+      HybridSpeechRecognizer(
+        CloudTurnRecognizer(() => widget.prefs.googleApiKey),
+        PlatformSpeechRecognizer(),
+        () => widget.prefs.googleApiKey.isNotEmpty,
+      ),
       // Verified phrasebook first (gender-rendered); else hybrid: cloud when a
       // key is set + reachable, ML Kit offline fallback.
       PhrasebookTranslator(

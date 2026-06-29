@@ -1,0 +1,107 @@
+/// Hybrid ASR for Quick Chat: cloud speech (all 15 languages, server-side) when
+/// the cloud is UNLOCKED (key set) AND there's a connection; otherwise the
+/// on-device recognizer — so Quick Chat stays usable with no signal / no paid
+/// unlock, robust enough to get needs met offline. Mirrors the translation/TTS
+/// hybrids.
+///
+/// Belt-and-suspenders: even when it picks cloud, if the cloud errors BEFORE any
+/// result (signal dropped mid-attempt), it falls back to the device recognizer
+/// for that turn.
+library;
+
+import 'dart:async';
+
+import 'package:connectivity_plus/connectivity_plus.dart';
+import 'package:flutter/foundation.dart';
+
+import '../pipeline_events.dart';
+import '../speech_recognizer.dart';
+
+class HybridSpeechRecognizer implements SpeechRecognizer {
+  HybridSpeechRecognizer(this._cloud, this._device, this._cloudUnlocked);
+
+  final SpeechRecognizer _cloud;
+  final SpeechRecognizer _device;
+  final bool Function() _cloudUnlocked; // key present / paid tier unlocked
+
+  SpeechRecognizer? _active;
+
+  Future<bool> _online() async {
+    try {
+      final List<ConnectivityResult> r =
+          await Connectivity().checkConnectivity();
+      return r.isNotEmpty &&
+          !r.every((ConnectivityResult e) => e == ConnectivityResult.none);
+    } catch (_) {
+      return true; // unknown → assume online; the error-fallback still covers it
+    }
+  }
+
+  @override
+  Stream<AsrEvent> start(LangCode sourceLang) {
+    final StreamController<AsrEvent> out = StreamController<AsrEvent>();
+    () async {
+      final bool useCloud = _cloudUnlocked() && await _online();
+      if (out.isClosed) return;
+      if (!useCloud) {
+        debugPrint('[asr] device (unlocked=${_cloudUnlocked()})');
+        _active = _device;
+        _pipe(_device.start(sourceLang), out);
+        return;
+      }
+      debugPrint('[asr] cloud');
+      _active = _cloud;
+      bool produced = false;
+      _cloud.start(sourceLang).listen(
+        (AsrEvent e) {
+          produced = true;
+          if (!out.isClosed) {
+            out.add(e);
+            if (e is AsrFinal) out.close();
+          }
+        },
+        onError: (Object err) async {
+          if (!produced) {
+            // Lost the connection before any words → use the device for this turn.
+            debugPrint('[asr] cloud failed early → device: $err');
+            try {
+              await _cloud.cancel();
+            } catch (_) {}
+            if (out.isClosed) return;
+            _active = _device;
+            _pipe(_device.start(sourceLang), out);
+          } else if (!out.isClosed) {
+            out.addError(err);
+          }
+        },
+        onDone: () {
+          if (!out.isClosed) out.close();
+        },
+      );
+    }();
+    return out.stream;
+  }
+
+  void _pipe(Stream<AsrEvent> src, StreamController<AsrEvent> out) {
+    src.listen(
+      (AsrEvent e) {
+        if (!out.isClosed) {
+          out.add(e);
+          if (e is AsrFinal) out.close();
+        }
+      },
+      onError: (Object e) {
+        if (!out.isClosed) out.addError(e);
+      },
+      onDone: () {
+        if (!out.isClosed) out.close();
+      },
+    );
+  }
+
+  @override
+  Future<void> finish() => _active?.finish() ?? Future<void>.value();
+
+  @override
+  Future<void> cancel() => _active?.cancel() ?? Future<void>.value();
+}
