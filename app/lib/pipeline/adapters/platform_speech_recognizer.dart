@@ -48,6 +48,18 @@ class PlatformSpeechRecognizer implements SpeechRecognizer, Preparable {
   String _lastWords = '';
   bool _finalSent = false;
 
+  /// Backstop: offline, some devices emit partials but never an end-of-speech
+  /// event, hanging the turn. If no new partial arrives for this long, finalize
+  /// from the last partial. Reset on every partial; the platform's own endpoint
+  /// usually fires first online, so this only kicks in when it doesn't.
+  static const Duration _silenceFinalize = Duration(milliseconds: 2500);
+  Timer? _silenceTimer;
+
+  void _armSilence() {
+    _silenceTimer?.cancel();
+    _silenceTimer = Timer(_silenceFinalize, _emitFinal);
+  }
+
   Future<bool> _ensureInit() async {
     if (_initialized) return true;
     _initialized = await _stt.initialize(
@@ -94,6 +106,7 @@ class PlatformSpeechRecognizer implements SpeechRecognizer, Preparable {
               _emitFinal();
             } else {
               out.add(AsrPartial(r.recognizedWords));
+              _armSilence(); // speech activity → push the finalize backstop out
             }
           },
           listenOptions: SpeechListenOptions(
@@ -108,6 +121,7 @@ class PlatformSpeechRecognizer implements SpeechRecognizer, Preparable {
             pauseFor: pauseFor,
           ),
         );
+        _armSilence(); // start the no-speech / no-endpoint backstop
       } catch (e) {
         // Surface a failed start so the UI recovers instead of sitting stuck.
         debugPrint('[ASR] listen() failed: $e');
@@ -129,6 +143,7 @@ class PlatformSpeechRecognizer implements SpeechRecognizer, Preparable {
 
   @override
   Future<void> cancel() async {
+    _silenceTimer?.cancel();
     await _stt.cancel();
     final StreamController<AsrEvent>? out = _out;
     _out = null;
@@ -145,6 +160,7 @@ class PlatformSpeechRecognizer implements SpeechRecognizer, Preparable {
   }
 
   void _emitFinal() {
+    _silenceTimer?.cancel();
     final StreamController<AsrEvent>? out = _out;
     if (out == null || out.isClosed || _finalSent) return;
     _finalSent = true;
