@@ -39,6 +39,22 @@ Flutter package, cross-platform (Android/iOS).
 - (Vosk was the alternative — 20+ langs, ~50 MB models, but **no official Thai** (only
   a community CommonVoice model). sherpa-onnx wins on Thai + unified TTS.)
 
+## Model selection (decided 2026-06-28)
+Per-language Zipformer offline models exist for **English** (gigaspeech) and **Thai**
+(zipformer-thai-2024-06-20) — fast (RTF ~0.03-0.05) — but there is **NO dedicated
+Spanish offline Zipformer** and no en+es combo. To cover Spanish AND be maximally
+thorough, Phase 1 uses **Whisper (multilingual) via sherpa-onnx** — ONE model covers
+en + es + th + ~100 languages offline. Trade-off = Whisper is slower than Zipformer
+(non-streaming; use Silero VAD to segment utterances, fits turn-based Quick Chat).
+IMPORTANT: this is NOT the old shelved Whisper (that was the unoptimized `whisper_ggml`
+package at ~100s/clip on the Redmi) — sherpa-onnx runs Whisper via onnxruntime + int8,
+far faster. Use **whisper base.int8** (~80-150MB) or **tiny.int8** (~40MB) for speed.
+⚠️ FIRST DEVICE TEST = the Whisper speed gate on the Redmi (Mediatek). If too slow:
+fall back to per-language Zipformer for en+th (fast) and a separate/community model for
+es, OR Whisper tiny. Bonus: Whisper multilingual ALSO gives offline spoken-language-ID
+(the "name the language" feature) for free, and covers future languages with no new ASR
+model — only their MT pack + phrasebook needed.
+
 ## Sizes (the app-size question)
 - **Engine native libs in the APK:** ~15–30 MB (onnxruntime + sherpa, per ABI; smaller
   with per-ABI splits). One-time APK growth.
