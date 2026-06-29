@@ -50,8 +50,7 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
 
   late final GoogleCloudTts _cloud = GoogleCloudTts(
       () => widget.prefs.googleApiKey,
-      gain: () => widget.prefs.volumeBoost,
-      lowLatency: true);
+      gain: () => widget.prefs.volumeBoost);
 
   // Gate on key only (not connectivity): the cloud adapter serves cached clips
   // offline and throws fast on an uncached-offline miss so the device voice can
