@@ -48,16 +48,19 @@ class PlatformSpeechRecognizer implements SpeechRecognizer, Preparable {
   String _lastWords = '';
   bool _finalSent = false;
 
-  /// Backstop: offline, some devices emit partials but never an end-of-speech
-  /// event, hanging the turn. If no new partial arrives for this long, finalize
-  /// from the last partial. Reset on every partial; the platform's own endpoint
-  /// usually fires first online, so this only kicks in when it doesn't.
-  static const Duration _silenceFinalize = Duration(milliseconds: 2500);
+  /// Backstop so a turn never hangs (some devices emit partials but never an
+  /// end-of-speech event, esp. offline). Two stages: a generous window BEFORE you
+  /// start talking (think time), then a shorter silence once you've begun. The
+  /// platform's own endpoint usually fires first online; this only covers the gap.
+  static const Duration _initialWait = Duration(seconds: 8); // before first words
+  static const Duration _postSpeechSilence = Duration(milliseconds: 2500);
   Timer? _silenceTimer;
+  bool _heardSpeech = false;
 
   void _armSilence() {
     _silenceTimer?.cancel();
-    _silenceTimer = Timer(_silenceFinalize, _emitFinal);
+    _silenceTimer =
+        Timer(_heardSpeech ? _postSpeechSilence : _initialWait, _emitFinal);
   }
 
   Future<bool> _ensureInit() async {
@@ -80,6 +83,7 @@ class PlatformSpeechRecognizer implements SpeechRecognizer, Preparable {
     _out = out;
     _lastWords = '';
     _finalSent = false;
+    _heardSpeech = false;
 
     () async {
       final bool ok = await _ensureInit();
@@ -106,6 +110,7 @@ class PlatformSpeechRecognizer implements SpeechRecognizer, Preparable {
               _emitFinal();
             } else {
               out.add(AsrPartial(r.recognizedWords));
+              if (r.recognizedWords.trim().isNotEmpty) _heardSpeech = true;
               _armSilence(); // speech activity → push the finalize backstop out
             }
           },

@@ -36,6 +36,9 @@ class CloudTurnRecognizer implements SpeechRecognizer {
     _sub = mic.start(sourceLang).listen(
       (SttPhrase p) {
         if (out.isClosed) return;
+        // Ignore a premature EMPTY endpoint (silence before you start talking) —
+        // keep listening so you have time to think before speaking.
+        if (p.isFinal && p.text.trim().isEmpty) return;
         _last = p.text;
         if (p.isFinal) {
           out.add(AsrFinal(p.text));
