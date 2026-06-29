@@ -75,10 +75,11 @@ class GoogleCloudTts implements Synthesizer, Preparable {
   Future<void> prepare(Iterable<LangCode> languages) async {
     final String key = _apiKey();
     if (key.isEmpty) return;
+    // Fetch voice lists in the BACKGROUND — never block prepare (offline this
+    // HTTP would stall the "preparing…" screen). Warms the cache when online.
     for (final LangCode c in languages) {
-      try {
-        await _loadVoices(languageFor(c).mtCode, key);
-      } catch (_) {}
+      unawaited(_loadVoices(languageFor(c).mtCode, key)
+          .catchError((_) => <_Voice>[]));
     }
   }
 

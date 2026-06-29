@@ -12,6 +12,8 @@
 /// desktop. Test the offline MT path on Android.
 library;
 
+import 'dart:async';
+
 import 'package:google_mlkit_translation/google_mlkit_translation.dart';
 
 import '../../languages.dart';
@@ -38,19 +40,30 @@ class OfflineTranslator implements Translator, Preparable {
     yield MtFinal(out);
   }
 
-  /// Pre-download models AND warm both directions so the first turn is fast.
+  /// Warm already-downloaded models; kick off missing downloads in the BACKGROUND.
+  /// Never blocks on a download — offline that would hang the whole screen on
+  /// "Preparing offline languages…". A model that isn't present just isn't warmed;
+  /// it downloads next time there's a connection.
   @override
   Future<void> prepare(Iterable<LangCode> languages) async {
     final List<LangCode> langs = languages.toList();
+    final List<LangCode> ready = <LangCode>[];
     for (final LangCode code in langs) {
-      await _ensureModel(_resolve(code));
+      final TranslateLanguage lang = _resolve(code);
+      if (await _models.isModelDownloaded(lang.bcpCode)) {
+        ready.add(code);
+      } else {
+        unawaited(_ensureModel(lang)); // background; offline it simply won't arrive
+      }
     }
-    // Warm a translator (and run one tiny translation) for each ordered pair.
-    for (final LangCode a in langs) {
-      for (final LangCode b in langs) {
+    // Warm only pairs whose BOTH models are already on the device.
+    for (final LangCode a in ready) {
+      for (final LangCode b in ready) {
         if (a == b) continue;
-        final OnDeviceTranslator t = await _translatorFor(a, b);
-        await t.translateText('hi'); // forces the model into memory now
+        try {
+          final OnDeviceTranslator t = await _translatorFor(a, b);
+          await t.translateText('hi');
+        } catch (_) {}
       }
     }
   }
@@ -72,18 +85,32 @@ class OfflineTranslator implements Translator, Preparable {
     final OnDeviceTranslator? existing = _cache[key];
     if (existing != null) return existing;
 
-    await _ensureModel(src);
-    await _ensureModel(tgt);
+    // Live turns must not hang on a download. If either model is missing, kick a
+    // background download for next time and fail fast now (the caller surfaces a
+    // clean "translation unavailable" instead of freezing).
+    final bool srcReady = await _models.isModelDownloaded(src.bcpCode);
+    final bool tgtReady = await _models.isModelDownloaded(tgt.bcpCode);
+    if (!srcReady) unawaited(_ensureModel(src));
+    if (!tgtReady) unawaited(_ensureModel(tgt));
+    if (!srcReady || !tgtReady) {
+      throw StateError(
+          'Offline model not downloaded for $key — needs a one-time download while online.');
+    }
+
     final OnDeviceTranslator t =
         OnDeviceTranslator(sourceLanguage: src, targetLanguage: tgt);
     _cache[key] = t;
     return t;
   }
 
+  /// Best-effort model download — bounded so it can never hang the app offline.
   Future<void> _ensureModel(TranslateLanguage lang) async {
-    if (!await _models.isModelDownloaded(lang.bcpCode)) {
-      await _models.downloadModel(lang.bcpCode);
-    }
+    try {
+      if (await _models.isModelDownloaded(lang.bcpCode)) return;
+      await _models
+          .downloadModel(lang.bcpCode, isWifiRequired: false)
+          .timeout(const Duration(seconds: 30));
+    } catch (_) {/* offline / unavailable — translation falls back per-turn */}
   }
 
   /// Map our [LangCode] to ML Kit's enum: registry → MT base code → enum.
