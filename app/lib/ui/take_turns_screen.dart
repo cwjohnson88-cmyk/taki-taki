@@ -43,6 +43,101 @@ class _TakeTurnsScreenState extends State<TakeTurnsScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) => machine.prepareSession());
   }
 
+  /// Offline / no-mic fallback: type a message, pick which language it's in, and
+  /// it translates + speaks the same as a spoken turn.
+  Future<void> _typeMessage() async {
+    final TextEditingController ctl = TextEditingController();
+    bool mine = true; // typing in my language → translate to theirs
+    final String? text = await showDialog<String>(
+      context: context,
+      builder: (BuildContext ctx) => StatefulBuilder(
+        builder: (BuildContext ctx, void Function(void Function()) setL) {
+          Widget pick(String label, bool active, VoidCallback onTap) => Expanded(
+                child: InkWell(
+                  onTap: onTap,
+                  borderRadius: BorderRadius.circular(K.rPill),
+                  child: Container(
+                    margin: const EdgeInsets.symmetric(horizontal: 3),
+                    padding: const EdgeInsets.symmetric(vertical: 9),
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: active ? K.gold : Colors.transparent,
+                      borderRadius: BorderRadius.circular(K.rPill),
+                      border: Border.all(color: K.gold, width: K.boxBorder),
+                    ),
+                    child: Text(label,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                            color: active ? K.navy : K.creamMuted,
+                            fontSize: 14,
+                            fontWeight: FontWeight.w700)),
+                  ),
+                ),
+              );
+          return AlertDialog(
+            backgroundColor: K.cream,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(K.rBox),
+              side: const BorderSide(color: K.gold, width: K.boxBorder),
+            ),
+            title: const Text('Type a message',
+                style: TextStyle(color: K.navy, fontWeight: FontWeight.w700)),
+            content: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Row(children: [
+                  pick(languageName(machine.myLang), mine,
+                      () => setL(() => mine = true)),
+                  pick(languageName(machine.theirLang), !mine,
+                      () => setL(() => mine = false)),
+                ]),
+                const SizedBox(height: 12),
+                TextField(
+                  controller: ctl,
+                  autofocus: true,
+                  minLines: 1,
+                  maxLines: 4,
+                  textCapitalization: TextCapitalization.sentences,
+                  style: const TextStyle(color: K.navy),
+                  onSubmitted: (String v) => Navigator.pop(ctx, v.trim()),
+                  decoration: InputDecoration(
+                    hintText: 'Type here…',
+                    hintStyle: const TextStyle(color: K.creamMuted),
+                    enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(K.rBox),
+                        borderSide: const BorderSide(color: K.gold)),
+                    focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(K.rBox),
+                        borderSide: const BorderSide(color: K.blue, width: 2)),
+                  ),
+                ),
+              ],
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(ctx),
+                child: const Text('Cancel',
+                    style: TextStyle(color: K.navyMuted)),
+              ),
+              TextButton(
+                onPressed: () => Navigator.pop(ctx, ctl.text.trim()),
+                child: const Text('Send',
+                    style:
+                        TextStyle(color: K.blue, fontWeight: FontWeight.w700)),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+    if (text == null || text.isEmpty) return;
+    await machine.submitTyped(
+      mine ? TurnDirection.mineToTheirs : TurnDirection.theirsToMine,
+      text,
+    );
+  }
+
   Future<void> _saveTranscript() async {
     if (machine.history.isEmpty) return;
     _saved ??= await SavedStore.load();
@@ -134,8 +229,19 @@ class _TakeTurnsScreenState extends State<TakeTurnsScreen> {
                           ),
                         ),
                       ),
+                    Center(
+                      child: TextButton.icon(
+                        onPressed: idle ? _typeMessage : null,
+                        icon: const Icon(Icons.keyboard, color: K.gold, size: 22),
+                        label: const Text('Type instead',
+                            style: TextStyle(
+                                color: K.gold,
+                                fontSize: 15,
+                                fontWeight: FontWeight.w600)),
+                      ),
+                    ),
                     Padding(
-                      padding: const EdgeInsets.fromLTRB(14, 6, 14, 14),
+                      padding: const EdgeInsets.fromLTRB(14, 0, 14, 14),
                       child: _TalkButtons(machine: machine),
                     ),
                   ],

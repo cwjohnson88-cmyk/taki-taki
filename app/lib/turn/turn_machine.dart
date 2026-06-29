@@ -195,6 +195,19 @@ class TurnMachine extends ChangeNotifier {
     await _recognizer.finish();
   }
 
+  /// Inject a TYPED message as if it were recognized — the offline / no-mic
+  /// fallback so two people can still communicate with no signal (or no on-device
+  /// voice model). Runs the same translate → speak pipeline and produces a bubble.
+  Future<void> submitTyped(TurnDirection direction, String text) async {
+    if (_state != TurnState.idle || text.trim().isEmpty) return;
+    _turn = _resolveTurn(direction);
+    sourceText = '';
+    targetText = '';
+    errorMessage = null;
+    _enter(TurnState.translating); // no capture phase — we already have the text
+    await _onRecognized(text.trim());
+  }
+
   /// Replay arbitrary [text] in [lang] — tap a transcript bubble to hear it
   /// again. Only when idle, so it can't collide with a live turn.
   Future<void> replay(String text, LangCode lang) async {
