@@ -106,15 +106,6 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
         .listen((_) {}, onError: (_) => clear(), onDone: clear);
   }
 
-  /// Spoken form of a letter: its name, plus the example word so there's always a
-  /// real word to pronounce (bare vowels/signs don't always synthesize alone).
-  String _alphaSpeak(AlphabetCard a) {
-    final String name = a.name.trim();
-    final String w = a.exWord.trim();
-    if (w.isNotEmpty && !name.contains(w)) return '$name, $w';
-    return name.isNotEmpty ? name : w;
-  }
-
   @override
   Widget build(BuildContext context) {
     final LanguagePack? p = _pack;
@@ -208,7 +199,10 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
             final String key = 'a${e.key}';
             return _tapCard(
               selected: _playingKey == key,
-              onTap: () => _say(key, _alphaSpeak(a)),
+              // Speak ONLY the letter's name/sound — never the example word it
+              // represents. (Thai letter names traditionally include their word,
+              // e.g. ก ไก่ — that's correct; Latin/Cyrillic names are bare.)
+              onTap: () => _say(key, a.name),
               child: Center(
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
