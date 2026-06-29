@@ -80,12 +80,15 @@ class OfflineSynthesizer implements Synthesizer, Preparable {
         await _tts.setLanguage(locale);
         // flutter_tts ~0.5 is the platform-normal speed on Android; scale by rate.
         await _tts.setSpeechRate((0.5 * rate).clamp(0.1, 1.0));
-        // Pick a real gender-matched voice when the device HAS one (natural).
-        // We do NOT pitch-shift a single voice to fake gender — it sounds
-        // scratchy/unnatural. Real gendered voices need installed voice data or
-        // cloud TTS.
-        await _tts.setPitch(1.0);
-        await _applyVoice(locale, voiceGender);
+        // Pick a real gender-matched OFFLINE voice if the device has one. If it
+        // doesn't (many devices only have a female/network voice per language),
+        // nudge the pitch so male/female at least sound distinct — mild, to avoid
+        // the scratchy full pitch-shift.
+        final bool gendered = await _applyVoice(locale, voiceGender);
+        final double pitch = (gendered || voiceGender == null)
+            ? 1.0
+            : (voiceGender == 'male' ? 0.85 : 1.12);
+        await _tts.setPitch(pitch);
         await _tts.speak(text);
       } catch (e) {
         if (!out.isClosed) {
@@ -97,18 +100,30 @@ class OfflineSynthesizer implements Synthesizer, Preparable {
     return out.stream;
   }
 
-  /// Pick a voice for [locale] matching [voiceGender] ('male'/'female') so the
-  /// listener hears the right-sounding voice. Best-effort: depends on the
-  /// device's installed voices; falls back to the default when it can't tell.
-  Future<void> _applyVoice(String locale, String? voiceGender) async {
-    if (voiceGender == null) return;
+  /// Pick an OFFLINE voice for [locale] matching [voiceGender] ('male'/'female').
+  /// Returns true if a real GENDER-matched voice was applied (so the caller can
+  /// skip the pitch-nudge fallback). Best-effort: depends on installed voices.
+  Future<bool> _applyVoice(String locale, String? voiceGender) async {
+    if (voiceGender == null) return false;
     final List<Map<String, String>> voices = await _loadVoices();
     final String loc = locale.toLowerCase().replaceAll('_', '-');
-    final List<Map<String, String>> local = voices
-        .where((v) =>
-            (v['locale'] ?? '').toLowerCase().replaceAll('_', '-') == loc)
+    String locOf(Map<String, String> v) =>
+        (v['locale'] ?? '').toLowerCase().replaceAll('_', '-');
+    // Voices for this exact locale, else the same base language (es-US → es-ES).
+    List<Map<String, String>> cands =
+        voices.where((v) => locOf(v) == loc).toList();
+    if (cands.isEmpty) {
+      final String base = loc.split('-').first;
+      cands = voices.where((v) => locOf(v).split('-').first == base).toList();
+    }
+    if (cands.isEmpty) return false;
+
+    // Prefer ON-DEVICE voices — a "-network" voice silently falls back to the
+    // default (wrong) voice when offline.
+    final List<Map<String, String>> offline = cands
+        .where((v) => !(v['name'] ?? '').toLowerCase().contains('-network'))
         .toList();
-    if (local.isEmpty) return;
+    final List<Map<String, String>> pool = offline.isNotEmpty ? offline : cands;
 
     bool isFemale(Map<String, String> v) {
       final String n = (v['name'] ?? '').toLowerCase();
@@ -119,26 +134,29 @@ class OfflineSynthesizer implements Synthesizer, Preparable {
     bool isMale(Map<String, String> v) {
       final String n = (v['name'] ?? '').toLowerCase();
       final String g = (v['gender'] ?? '').toLowerCase();
-      return g == 'male' || (n.contains('male') && !n.contains('female')) ||
+      return g == 'male' ||
+          (n.contains('male') && !n.contains('female')) ||
           n.contains('#m');
     }
 
     final bool wantFemale = voiceGender == 'female';
-    Map<String, String>? pick = local
+    bool genderMatched = true;
+    Map<String, String>? pick = pool
         .where((v) => wantFemale ? isFemale(v) : isMale(v))
         .cast<Map<String, String>?>()
         .firstWhere((_) => true, orElse: () => null);
 
-    // Fallback: no explicit gender in names but multiple voices — pick a stable
-    // distinct one per gender (last vs first) so at least the two differ.
-    if (pick == null && local.length > 1) {
-      pick = wantFemale ? local.last : local.first;
+    if (pick == null) {
+      // No voice we can identify as the wanted gender → caller pitch-nudges.
+      genderMatched = false;
+      pick = pool.isNotEmpty ? pool.first : null;
     }
     if (pick != null) {
       try {
         await _tts.setVoice({'name': pick['name']!, 'locale': pick['locale']!});
       } catch (_) {/* keep default */}
     }
+    return genderMatched;
   }
 
   Future<List<Map<String, String>>> _loadVoices() async {
