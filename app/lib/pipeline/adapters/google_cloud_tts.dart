@@ -73,6 +73,7 @@ class GoogleCloudTts implements Synthesizer, Preparable {
   StreamSubscription<void>? _completeSub;
   StreamSubscription<Duration>? _posSub;
   StreamSubscription<Duration>? _durSub;
+  StreamSubscription<PlayerState>? _stateSub;
   Duration _total = Duration.zero;
   bool _ctxSet = false;
 
@@ -85,6 +86,11 @@ class GoogleCloudTts implements Synthesizer, Preparable {
   /// WAV the player is still reading (a source of intermittent no-sound on rapid
   /// or very short utterances).
   int _fileSlot = 0;
+
+  /// Bumped by every speak() and stop(). An in-flight speak checks this right
+  /// before play() and bails if a newer speak/stop has superseded it — so rapid
+  /// taps don't fight over the single shared player (the newest tap wins).
+  int _playGen = 0;
 
   /// Pre-fetch the voice list for each language so the FIRST turn doesn't pay the
   /// (~1-2s) voices HTTP mid-turn. Cheap + cached; safe to call repeatedly.
@@ -104,6 +110,7 @@ class GoogleCloudTts implements Synthesizer, Preparable {
   Stream<SynthEvent> speak(String text, LangCode targetLang,
       {String? voiceGender, double rate = 1.0}) {
     final StreamController<SynthEvent> out = StreamController<SynthEvent>();
+    final int myGen = ++_playGen;
     () async {
       try {
         final String key = _apiKey();
@@ -150,6 +157,7 @@ class GoogleCloudTts implements Synthesizer, Preparable {
           } catch (_) {}
           _lowLatencySet = true;
         }
+        debugPrint('[TTSLOG] final audio bytes=${audio.length}');
         await _player.setVolume(1.0);
         final Directory dir = await getTemporaryDirectory();
         _fileSlot = (_fileSlot + 1) % 3; // rotate so the playing file isn't reused
@@ -159,26 +167,46 @@ class GoogleCloudTts implements Synthesizer, Preparable {
         await _completeSub?.cancel();
         await _posSub?.cancel();
         await _durSub?.cancel();
+        await _stateSub?.cancel();
         _total = Duration.zero;
         _completeSub = _player.onPlayerComplete.listen((_) {
+          debugPrint('[TTSLOG] onPlayerComplete');
           if (!out.isClosed) {
             out.add(const SynthCompleted());
             out.close();
           }
         });
+        _stateSub = _player.onPlayerStateChanged.listen((PlayerState s) {
+          debugPrint('[TTSLOG] playerState=$s');
+        });
         // Position/duration updates drive syllable highlighting in Learn/Practice.
-        _durSub = _player.onDurationChanged.listen((Duration d) => _total = d);
+        _durSub = _player.onDurationChanged.listen((Duration d) {
+          _total = d;
+          debugPrint('[TTSLOG] duration=$d');
+        });
         _posSub = _player.onPositionChanged.listen((Duration p) {
           if (!out.isClosed) out.add(SynthProgress(p, _total));
         });
+        // A newer tap (or a stop) arrived while we were preparing — don't play
+        // this stale clip over it.
+        if (myGen != _playGen) {
+          debugPrint('[TTSLOG] superseded (myGen=$myGen cur=$_playGen) — skip play');
+          if (!out.isClosed) {
+            out.add(const SynthCompleted());
+            await out.close();
+          }
+          return;
+        }
         await _player.stop();
         try {
           await _player.setBalance(balance);
         } catch (_) {}
+        debugPrint('[TTSLOG] calling play() on ${f.path} (${audio.length}b)');
         await _player.play(DeviceFileSource(f.path));
+        debugPrint('[TTSLOG] play() returned -> SynthStarted');
         if (!out.isClosed) out.add(const SynthStarted());
       } catch (e) {
-        debugPrint('[cloudTTS] $e');
+        debugPrint('[TTSLOG] cloud.speak ERROR: $e');
         if (!out.isClosed) {
           out.addError(e);
           await out.close();
@@ -362,12 +390,15 @@ class GoogleCloudTts implements Synthesizer, Preparable {
 
   @override
   Future<void> stop() async {
+    _playGen++; // invalidate any in-flight speak so it won't play after this stop
     await _completeSub?.cancel();
     _completeSub = null;
     await _posSub?.cancel();
     _posSub = null;
     await _durSub?.cancel();
     _durSub = null;
+    await _stateSub?.cancel();
+    _stateSub = null;
     await _player.stop();
   }
 
@@ -484,20 +515,30 @@ class GoogleCloudTts implements Synthesizer, Preparable {
   Future<Uint8List> _rawAudio(String text, LangCode lang, String? gender,
       String key, double rate) async {
     final File cf = await _cacheFile(text, lang, gender, rate);
-    if (await cf.exists()) {
+    final bool exists = await cf.exists();
+    debugPrint('[TTSLOG] rawAudio "$text" cacheExists=$exists');
+    if (exists) {
       try {
         final Uint8List b = await cf.readAsBytes();
+        debugPrint('[TTSLOG]   cache read bytes=${b.length}');
         if (b.length > 44) return b;
-      } catch (_) {}
+        debugPrint('[TTSLOG]   cache file too small, re-synth');
+      } catch (e) {
+        debugPrint('[TTSLOG]   cache read FAILED: $e');
+      }
     }
     if (!NetStatus.instance.isOnline) {
       throw StateError('offline and clip not cached');
     }
     final _Voice voice = await _pickVoice(lang, gender, key);
+    debugPrint('[TTSLOG]   voice=${voice.name} (${voice.gender})');
     final Uint8List raw = await _synthesize(text, voice, key, rate);
+    debugPrint('[TTSLOG]   synthesized bytes=${raw.length}');
     try {
       await cf.writeAsBytes(raw, flush: true);
-    } catch (_) {}
+    } catch (e) {
+      debugPrint('[TTSLOG]   cache write FAILED: $e');
+    }
     return raw;
   }
 
