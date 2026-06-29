@@ -13,6 +13,7 @@ library;
 import 'dart:async';
 
 import 'package:connectivity_plus/connectivity_plus.dart';
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
 class NetStatus {
@@ -37,20 +38,33 @@ class NetStatus {
   bool get isOnline => _online;
 
   Future<void> refresh() async {
+    // No network interface at all → definitively offline (instant, reliable).
     try {
       final List<ConnectivityResult> r = await Connectivity().checkConnectivity();
       if (r.isEmpty || r.every((e) => e == ConnectivityResult.none)) {
         _online = false;
+        debugPrint('[net] offline (no network interface)');
         return;
       }
-    } catch (_) {/* fall through to the probe */}
-    try {
-      final http.Response resp = await http
-          .get(Uri.parse('https://www.gstatic.com/generate_204'))
-          .timeout(const Duration(milliseconds: 1500));
-      _online = resp.statusCode < 400;
-    } catch (_) {
-      _online = false;
+    } catch (_) {/* fall through to the reachability probe */}
+    // There IS a network — verify the internet is actually reachable so the
+    // airplane-mode-with-Wi-Fi case is caught. Generous timeout + two endpoints so
+    // a VPN's added latency doesn't false-report offline (which would wrongly push
+    // ONLINE turns onto the offline engines).
+    _online = await _reachable();
+    debugPrint('[net] ${_online ? 'online' : 'offline (no internet reachable)'}');
+  }
+
+  Future<bool> _reachable() async {
+    for (final String url in const <String>[
+      'https://www.gstatic.com/generate_204',
+      'https://clients3.google.com/generate_204',
+    ]) {
+      try {
+        await http.get(Uri.parse(url)).timeout(const Duration(seconds: 4));
+        return true; // any HTTP response = the internet is reachable
+      } catch (_) {/* try the next endpoint */}
     }
+    return false;
   }
 }
