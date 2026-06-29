@@ -51,6 +51,21 @@ Flutter package, cross-platform (Android/iOS).
 
 ---
 
+## Broader applicability (why it's worth more than Quick Chat)
+sherpa-onnx is a unified offline speech stack (ASR + TTS + VAD + spoken-language-ID +
+diarization). Beyond Quick Chat it would upgrade offline across the app:
+- **Offline ASR for ALL voice modes** — Listen, Interpreter, Phone Link/Seminar,
+  Learn/Practice "Say it", Message voice notes are currently cloud-only (dead offline).
+- **Offline neural TTS** (VITS/Piper) — consistent, gendered, higher-quality read-aloud
+  everywhere; replaces the patchy device flutter_tts.
+- **Spoken-language-ID (offline)** — delivers the deferred "name the language you don't
+  recognize" feature AND more reliable auto-detect/auto-switch in Listen + Interpreter
+  (where Google cloud auto-detect was unreliable).
+- **VAD** — consistent endpointing across all mic features (fixes "cuts off too early /
+  waits too long", online and offline).
+- **(Bonus) speaker diarization** — future Interpreter/Seminar speaker labeling.
+- Does NOT help Camera/OCR (vision, separate stack).
+
 ## Two scope options
 **A. ASR-only (recommended).** Bundle sherpa-onnx for *recognition* only; keep ML Kit
 MT + device TTS. Solves the actual gap (incl. Thai). Smallest footprint + effort.
