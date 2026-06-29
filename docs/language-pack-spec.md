@@ -4,6 +4,10 @@ How a "language pack" is defined, what it contains, how it's built, downloaded, 
 used. Design first (this doc), then build the infrastructure, then scale the list of
 languages. Drafted 2026-06-28.
 
+> **Adding a language? Also read [flashcard-audio-pipeline.md](flashcard-audio-pipeline.md)** —
+> the full per-language audio recipe (pre-rendered bundled MP3s) + the hard-won gotchas
+> (unsigned hash, one-voice-no-fallback, bare-vowel doubling, offline verification).
+
 ---
 
 ## What a pack is
