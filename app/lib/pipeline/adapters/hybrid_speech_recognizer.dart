@@ -13,6 +13,7 @@ import 'dart:async';
 
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/foundation.dart';
+import 'package:http/http.dart' as http;
 
 import '../pipeline_events.dart';
 import '../speech_recognizer.dart';
@@ -28,13 +29,25 @@ class HybridSpeechRecognizer implements SpeechRecognizer {
   SpeechRecognizer? _active;
 
   Future<bool> _online() async {
+    // Fast negative: no radio at all → definitely offline.
     try {
       final List<ConnectivityResult> r =
           await Connectivity().checkConnectivity();
-      return r.isNotEmpty &&
-          !r.every((ConnectivityResult e) => e == ConnectivityResult.none);
+      if (r.isEmpty ||
+          r.every((ConnectivityResult e) => e == ConnectivityResult.none)) {
+        return false;
+      }
+    } catch (_) {/* unknown → fall through to the reachability probe */}
+    // "Connected" isn't enough — a phone can hold a Wi-Fi association with no
+    // actual internet (airplane mode + Wi-Fi, captive portal). Verify Google is
+    // really reachable so we don't pick cloud and silently fail offline.
+    try {
+      final http.Response resp = await http
+          .get(Uri.parse('https://www.gstatic.com/generate_204'))
+          .timeout(const Duration(milliseconds: 1500));
+      return resp.statusCode < 400;
     } catch (_) {
-      return true; // unknown → assume online; the error-fallback still covers it
+      return false; // can't reach Google → treat as offline → on-device
     }
   }
 
