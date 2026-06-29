@@ -101,6 +101,17 @@ class TurnMachine extends ChangeNotifier {
   TurnState _state = TurnState.idle;
   TurnState get state => _state;
 
+  /// Bumped on each prepareSession; lets a newer language switch supersede an
+  /// in-flight prepare so a slow/offline engine can't strand us in `preparing`.
+  int _prepGen = 0;
+
+  /// True only while a turn is actively running — the one time language changes
+  /// must wait. (`preparing` is NOT busy: you can re-pick a language mid-prepare.)
+  bool get _inActiveTurn =>
+      _state == TurnState.capturing ||
+      _state == TurnState.translating ||
+      _state == TurnState.speaking;
+
   Turn? _turn;
   // Gender of whoever spoke the most recent turn — so replaying its bubbles uses
   // the SAME voice as the live read (not the default first voice).
@@ -141,21 +152,32 @@ class TurnMachine extends ChangeNotifier {
   /// Warm up engines for the session languages before the first turn, surfacing
   /// [TurnState.preparing] so the UI can show progress. Safe to call once.
   Future<void> prepareSession() async {
-    if (_state != TurnState.idle) return;
+    // Only block while a turn is actually running; re-preparing over a stale
+    // prepare is fine (and necessary so language switches aren't stuck).
+    if (_state == TurnState.capturing ||
+        _state == TurnState.translating ||
+        _state == TurnState.speaking) {
+      return;
+    }
+    final int gen = ++_prepGen;
     final Set<LangCode> langs = {myLang, theirLang};
     _enter(TurnState.preparing);
     debugPrint('[TurnMachine] preparing engines for $langs …');
-    try {
-      for (final Object engine in [_recognizer, _translator, _synthesizer]) {
-        if (engine is Preparable) {
-          await engine.prepare(langs);
+    // Prepare each engine best-effort: a slow/offline engine is time-bounded and
+    // a failure is skipped (we can still run; live turns fall back per-engine).
+    for (final Object engine in [_recognizer, _translator, _synthesizer]) {
+      if (gen != _prepGen) return; // superseded by a newer language switch
+      if (engine is Preparable) {
+        try {
+          await engine.prepare(langs).timeout(const Duration(seconds: 8));
+        } catch (e) {
+          debugPrint('[TurnMachine] ${engine.runtimeType} prepare skipped: $e');
         }
       }
+    }
+    if (gen == _prepGen) {
       debugPrint('[TurnMachine] prepare complete — ready.');
       _enter(TurnState.idle);
-    } catch (e) {
-      debugPrint('[TurnMachine] prepare FAILED: $e');
-      _fail('Could not prepare languages: $e');
     }
   }
 
@@ -241,7 +263,7 @@ class TurnMachine extends ChangeNotifier {
 
   /// Swap source/target languages for the session — one tap (spec §4, §6).
   void swapLanguages() {
-    if (_state != TurnState.idle) return;
+    if (_inActiveTurn) return;
     final LangCode tmp = myLang;
     myLang = theirLang;
     theirLang = tmp;
@@ -252,7 +274,7 @@ class TurnMachine extends ChangeNotifier {
   /// Change the user's language (the pair is kept distinct: picking the other
   /// side's language swaps them). Re-prepares engines for the new language.
   Future<void> setMyLang(LangCode code) async {
-    if (_state != TurnState.idle || code == myLang) return;
+    if (_inActiveTurn || code == myLang) return;
     if (code == theirLang) theirLang = myLang;
     myLang = code;
     onLanguagesChanged?.call(myLang, theirLang);
@@ -262,7 +284,7 @@ class TurnMachine extends ChangeNotifier {
 
   /// Change the other party's language (kept distinct; re-prepares engines).
   Future<void> setTheirLang(LangCode code) async {
-    if (_state != TurnState.idle || code == theirLang) return;
+    if (_inActiveTurn || code == theirLang) return;
     if (code == myLang) myLang = theirLang;
     theirLang = code;
     onLanguagesChanged?.call(myLang, theirLang);

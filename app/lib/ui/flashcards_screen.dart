@@ -1,7 +1,9 @@
 /// Flashcards — the learning content of a language pack: alphabet, numbers, word
-/// decks, classifiers, tones, and culture notes. Tap a card to hear it (TTS).
-/// Loads the bundled pack for the chosen language. See docs/language-pack-spec.md.
+/// decks, expressions, questions, grammar, tones/sounds and culture notes. Tap a
+/// card to hear it (TTS). Loads the bundled pack. See docs/language-pack-spec.md.
 library;
+
+import 'dart:async';
 
 import 'package:flutter/material.dart';
 
@@ -13,6 +15,7 @@ import '../packs/language_pack.dart';
 import '../pipeline/adapters/google_cloud_tts.dart';
 import '../pipeline/adapters/hybrid_synthesizer.dart';
 import '../pipeline/adapters/offline_synthesizer.dart';
+import '../pipeline/preparable.dart';
 import '../pipeline/synthesizer.dart';
 
 class FlashcardsScreen extends StatefulWidget {
@@ -29,6 +32,7 @@ enum _Section {
   numbers,
   words,
   expressions,
+  questions,
   classifiers,
   grammar,
   tones,
@@ -38,7 +42,10 @@ enum _Section {
 class _FlashcardsScreenState extends State<FlashcardsScreen> {
   LanguagePack? _pack;
   bool _loading = true;
+  bool _nonLatin = false; // strip Latin glosses from speech for non-Latin scripts
   _Section _section = _Section.alphabet;
+  String? _playingKey; // which card is currently lit / playing
+  StreamSubscription<dynamic>? _sub;
 
   late final Synthesizer _tts = HybridSynthesizer(
     GoogleCloudTts(() => widget.prefs.googleApiKey,
@@ -51,27 +58,61 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
   void initState() {
     super.initState();
     LanguagePack.loadBundled(widget.lang).then((LanguagePack? p) {
-      if (mounted) {
-        setState(() {
-          _pack = p;
-          _loading = false;
-        });
+      if (!mounted) return;
+      setState(() {
+        _pack = p;
+        _nonLatin = p != null && p.script.toLowerCase() != 'latin';
+        _loading = false;
+      });
+      // Warm the cloud voice list so the FIRST tap doesn't pay the voices HTTP.
+      if (p != null && _tts is Preparable) {
+        (_tts as Preparable).prepare(<String>[widget.lang]);
       }
     });
   }
 
   @override
   void dispose() {
+    _sub?.cancel();
     _tts.stop();
     super.dispose();
   }
 
-  void _say(String text) {
-    if (text.trim().isEmpty) return;
+  /// Clean text for speech: drop "(english glosses)", never read a "/" (speak the
+  /// words with a short pause), and for non-Latin scripts drop stray Latin so e.g.
+  /// Russian Sounds and Spanish gender read only the target word.
+  String _clean(String s) {
+    s = s.replaceAll(RegExp(r'\([^)]*\)'), ' '); // parenthetical glosses
+    s = s.replaceAll(RegExp(r'\s*[/|]\s*'), ', '); // slash -> pause, not "slash"
+    if (_nonLatin) s = s.replaceAll(RegExp(r'[A-Za-z]+'), ' '); // drop Latin
+    s = s.replaceAll(RegExp(r'(,\s*)+,'), ', '); // collapse repeated commas
+    s = s.replaceAll(RegExp(r'\s+'), ' ').trim();
+    s = s.replaceAll(RegExp(r'^[\s,]+|[\s,]+$'), '');
+    return s;
+  }
+
+  void _say(String key, String raw) {
+    final String text = _clean(raw);
+    if (text.isEmpty) return;
+    _sub?.cancel();
     _tts.stop();
-    _tts
+    setState(() => _playingKey = key);
+    void clear() {
+      if (mounted && _playingKey == key) setState(() => _playingKey = null);
+    }
+
+    _sub = _tts
         .speak(text, widget.lang, voiceGender: widget.prefs.ownerGender)
-        .listen((_) {}, onError: (_) {});
+        .listen((_) {}, onError: (_) => clear(), onDone: clear);
+  }
+
+  /// Spoken form of a letter: its name, plus the example word so there's always a
+  /// real word to pronounce (bare vowels/signs don't always synthesize alone).
+  String _alphaSpeak(AlphabetCard a) {
+    final String name = a.name.trim();
+    final String w = a.exWord.trim();
+    if (w.isNotEmpty && !name.contains(w)) return '$name, $w';
+    return name.isNotEmpty ? name : w;
   }
 
   @override
@@ -104,14 +145,16 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
   }
 
   Widget _sectionBar(LanguagePack p) {
-    // Only show sections that have content; the pronunciation tab is labelled
-    // per-pack ("Tones" for Thai, "Sounds" for Spanish, etc.).
+    // Only show sections that have content; pronunciation/grammar tabs are
+    // labelled per-pack ("Tones"/"Sounds", "Gender"/"Grammar").
     final List<MapEntry<_Section, String>> labels = <MapEntry<_Section, String>>[
       if (p.alphabet.isNotEmpty) const MapEntry(_Section.alphabet, 'Alphabet'),
       if (p.numbers.isNotEmpty) const MapEntry(_Section.numbers, 'Numbers'),
       if (p.vocab.isNotEmpty) const MapEntry(_Section.words, 'Words'),
       if (p.expressions.isNotEmpty)
         const MapEntry(_Section.expressions, 'Expressions'),
+      if (p.questions.isNotEmpty)
+        const MapEntry(_Section.questions, 'Questions'),
       if (p.classifiers.isNotEmpty)
         const MapEntry(_Section.classifiers, 'Classifiers'),
       if (p.grammar.isNotEmpty) MapEntry(_Section.grammar, p.grammarLabel),
@@ -160,118 +203,141 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
           mainAxisSpacing: 10,
           crossAxisSpacing: 10,
           childAspectRatio: 0.92,
-          children: p.alphabet
-              .map((a) => _tapCard(
-                    // Speak the WHOLE letter name (e.g. ก ไก่ -> "gɔɔ gài").
-                    onTap: () => _say(a.name),
-                    child: Stack(
-                      children: [
-                        if (a.sound.isNotEmpty)
-                          Positioned(
-                            top: 6,
-                            right: 6,
-                            child: Container(
-                              padding: const EdgeInsets.symmetric(
-                                  horizontal: 7, vertical: 2),
-                              decoration: BoxDecoration(
+          children: p.alphabet.asMap().entries.map((e) {
+            final AlphabetCard a = e.value;
+            final String key = 'a${e.key}';
+            return _tapCard(
+              selected: _playingKey == key,
+              onTap: () => _say(key, _alphaSpeak(a)),
+              child: Center(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(a.glyph,
+                        style: const TextStyle(
+                            color: K.navy,
+                            fontSize: 34,
+                            fontWeight: FontWeight.w700)),
+                    if (a.sound.isNotEmpty)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 2),
+                        child: Text(a.sound,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
                                 color: K.gold,
-                                borderRadius: BorderRadius.circular(K.rPill),
-                              ),
-                              child: Text(a.sound,
-                                  style: const TextStyle(
-                                      color: K.navy,
-                                      fontSize: 13,
-                                      fontWeight: FontWeight.w800)),
-                            ),
-                          ),
-                        Center(
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Text(a.glyph,
-                                  style: const TextStyle(
-                                      color: K.navy,
-                                      fontSize: 38,
-                                      fontWeight: FontWeight.w700)),
-                              const SizedBox(height: 2),
-                              Text(a.pron,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: const TextStyle(
-                                      color: K.blue, fontSize: 12)),
-                              Text(a.exMeaning,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: const TextStyle(
-                                      color: K.creamMuted, fontSize: 11)),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                  ))
-              .toList(),
+                                fontSize: 15,
+                                fontWeight: FontWeight.w800)),
+                      ),
+                    Text(a.pron,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(color: K.blue, fontSize: 12)),
+                    Text(a.exMeaning,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style:
+                            const TextStyle(color: K.creamMuted, fontSize: 11)),
+                  ],
+                ),
+              ),
+            );
+          }).toList(),
         );
       case _Section.numbers:
-        return _list(p.numbers
-            .map((n) => _rowCard(
-                  big: '${n.value}',
-                  target: n.word,
-                  pron: n.pron,
-                  onTap: () => _say(n.word),
-                ))
-            .toList());
+        return _list(p.numbers.asMap().entries.map((e) {
+          final NumberCard n = e.value;
+          final String key = 'n${e.key}';
+          return _rowCard(
+            big: '${n.value}',
+            bigWidth: 96, // wide enough that 1000000 stays on ONE line
+            target: n.word,
+            pron: n.pron,
+            selected: _playingKey == key,
+            onTap: () => _say(key, n.word),
+          );
+        }).toList());
       case _Section.words:
         final List<Widget> items = <Widget>[];
+        int i = 0;
         p.vocabByDeck.forEach((String deck, List<VocabCard> cards) {
           items.add(_deckHeader(deck));
-          items.addAll(cards.map((v) => _rowCard(
-                target: v.target,
-                en: v.en,
-                pron: v.pron,
-                onTap: () => _say(v.target),
-              )));
+          for (final VocabCard v in cards) {
+            final String key = 'w${i++}';
+            items.add(_rowCard(
+              target: v.target,
+              en: v.en,
+              pron: v.pron,
+              selected: _playingKey == key,
+              onTap: () => _say(key, v.target),
+            ));
+          }
         });
         return _list(items);
       case _Section.expressions:
-        return _list(p.expressions
-            .map((x) => _rowCard(
-                  target: x.target,
-                  en: x.en,
-                  pron: x.pron,
-                  onTap: () => _say(x.target),
-                ))
-            .toList());
+        return _list(p.expressions.asMap().entries.map((e) {
+          final ExpressionCard x = e.value;
+          final String key = 'x${e.key}';
+          return _rowCard(
+            target: x.target,
+            en: x.en,
+            pron: x.pron,
+            selected: _playingKey == key,
+            onTap: () => _say(key, x.target),
+          );
+        }).toList());
+      case _Section.questions:
+        return _list(p.questions.asMap().entries.map((e) {
+          final ExpressionCard x = e.value;
+          final String key = 'q${e.key}';
+          return _rowCard(
+            target: x.target,
+            en: x.en,
+            pron: x.pron,
+            selected: _playingKey == key,
+            onTap: () => _say(key, x.target),
+          );
+        }).toList());
       case _Section.grammar:
-        return _list(p.grammar
-            .map((g) => _rowCard(
-                  target: g.topic,
-                  en: g.detail,
-                  sub: g.ex.isEmpty
-                      ? null
-                      : (g.exPron.isEmpty ? g.ex : '${g.ex}  (${g.exPron})'),
-                  onTap: () => _say(g.ex.isEmpty ? g.topic : g.ex),
-                ))
-            .toList());
+        return _list(p.grammar.asMap().entries.map((e) {
+          final GrammarNote g = e.value;
+          final String key = 'g${e.key}';
+          return _rowCard(
+            target: g.topic,
+            en: g.detail,
+            sub: g.ex.isEmpty
+                ? null
+                : (g.exPron.isEmpty ? g.ex : '${g.ex}  (${g.exPron})'),
+            selected: _playingKey == key,
+            onTap: () => _say(key, g.ex.isEmpty ? g.topic : g.ex),
+          );
+        }).toList());
       case _Section.classifiers:
-        return _list(p.classifiers
-            .map((c) => _rowCard(
-                  big: c.classifier,
-                  en: c.use,
-                  pron: c.pron,
-                  sub: c.ex.isEmpty ? null : '${c.ex}  (${c.exEn})',
-                  onTap: () => _say(c.ex.isEmpty ? c.classifier : c.ex),
-                ))
-            .toList());
+        return _list(p.classifiers.asMap().entries.map((e) {
+          final ClassifierCard c = e.value;
+          final String key = 'c${e.key}';
+          return _rowCard(
+            big: c.classifier,
+            en: c.use,
+            pron: c.pron,
+            sub: c.ex.isEmpty ? null : '${c.ex}  (${c.exEn})',
+            selected: _playingKey == key,
+            onTap: () => _say(key, c.ex.isEmpty ? c.classifier : c.ex),
+          );
+        }).toList());
       case _Section.tones:
-        return _list(p.pronunciation
-            .map((t) => _rowCard(
-                  target: t.sound,
-                  en: t.desc,
-                  sub: t.ex.isEmpty ? null : '${t.ex}  (${t.exPron})',
-                  onTap: () => _say(t.ex),
-                ))
-            .toList());
+        return _list(p.pronunciation.asMap().entries.map((e) {
+          final ToneNote t = e.value;
+          final String key = 't${e.key}';
+          return _rowCard(
+            target: t.sound,
+            en: t.desc,
+            sub: t.ex.isEmpty ? null : '${t.ex}  (${t.exPron})',
+            selected: _playingKey == key,
+            // Speak only the example word (cleaned), never the English desc.
+            onTap: () => _say(key, t.ex.isEmpty ? t.sound : t.ex),
+          );
+        }).toList());
       case _Section.culture:
         return _list(p.culture
             .map((c) => Container(
@@ -313,15 +379,22 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
                 color: K.gold, fontSize: 13, fontWeight: FontWeight.w700)),
       );
 
-  Widget _tapCard({required Widget child, required VoidCallback onTap}) =>
+  Widget _tapCard({
+    required Widget child,
+    required VoidCallback onTap,
+    bool selected = false,
+  }) =>
       InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(K.rBox),
-        child: Container(
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 120),
           decoration: BoxDecoration(
-            color: K.cream,
+            // Light up while pressed / playing.
+            color: selected ? Color.lerp(K.cream, K.gold, 0.45) : K.cream,
             borderRadius: BorderRadius.circular(K.rBox),
-            border: Border.all(color: K.gold, width: K.boxBorder),
+            border: Border.all(
+                color: K.gold, width: selected ? K.boxBorder + 1.5 : K.boxBorder),
           ),
           child: child,
         ),
@@ -329,15 +402,18 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
 
   Widget _rowCard({
     String? big,
+    double bigWidth = 54,
     String? target,
     String? en,
     String? pron,
     String? sub,
+    bool selected = false,
     required VoidCallback onTap,
   }) {
     return Container(
       margin: const EdgeInsets.fromLTRB(12, 0, 12, 10),
       child: _tapCard(
+        selected: selected,
         onTap: onTap,
         child: Padding(
           padding: const EdgeInsets.all(13),
@@ -345,12 +421,21 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
             children: [
               if (big != null) ...[
                 SizedBox(
-                  width: 54,
-                  child: Text(big,
-                      style: const TextStyle(
-                          color: K.navy,
-                          fontSize: 26,
-                          fontWeight: FontWeight.w700)),
+                  width: bigWidth,
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerLeft,
+                      child: Text(big,
+                          maxLines: 1,
+                          softWrap: false,
+                          style: const TextStyle(
+                              color: K.navy,
+                              fontSize: 26,
+                              fontWeight: FontWeight.w700)),
+                    ),
+                  ),
                 ),
                 const SizedBox(width: 8),
               ],
@@ -381,7 +466,8 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
                   ],
                 ),
               ),
-              const Icon(Icons.volume_up, color: K.gold, size: 24),
+              Icon(selected ? Icons.volume_up : Icons.volume_up_outlined,
+                  color: K.gold, size: 24),
             ],
           ),
         ),

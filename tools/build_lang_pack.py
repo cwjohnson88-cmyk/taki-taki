@@ -21,7 +21,8 @@ def _rows(path):
         return []
     with open(path, encoding="utf-8-sig", newline="") as f:
         return [
-            {k.strip(): (v or "").strip() for k, v in row.items()}
+            {k.strip(): (v or "").strip()
+             for k, v in row.items() if k is not None}  # ignore stray extra cols
             for row in csv.DictReader(f)
         ]
 
@@ -97,6 +98,11 @@ def build(code):
          "st": r.get("status", "draft")}
         for r in _rows(os.path.join(base, "expressions.csv"))
     ]
+    questions = [
+        {"en": r["en"], "t": r["target"], "pron": r.get("pronunciation", ""),
+         "st": r.get("status", "draft")}
+        for r in _rows(os.path.join(base, "questions.csv"))
+    ]
 
     pack = {
         "code": code,
@@ -118,6 +124,7 @@ def build(code):
         "classifiers": classifiers,
         "grammar": grammar,
         "expressions": expressions,
+        "questions": questions,
     }
 
     out = os.path.join(base, f"{code}.pack.json")

@@ -68,6 +68,7 @@ class LanguagePack {
     required this.classifiers,
     required this.grammar,
     required this.expressions,
+    required this.questions,
     required this.culture,
     required this.pronunciation,
     required this.phrasebook,
@@ -80,6 +81,7 @@ class LanguagePack {
   final List<ClassifierCard> classifiers;
   final List<GrammarNote> grammar;
   final List<ExpressionCard> expressions;
+  final List<ExpressionCard> questions;
   final List<CultureNote> culture;
   final List<ToneNote> pronunciation;
   final List<PhraseCard> phrasebook;
@@ -134,6 +136,10 @@ class LanguagePack {
               _s(e, 'ex'), _s(e, 'exPron')))
           .toList(),
       expressions: list('expressions')
+          .map((e) => ExpressionCard(
+              _s(e, 'en'), _s(e, 't'), _s(e, 'pron'), _s(e, 'st')))
+          .toList(),
+      questions: list('questions')
           .map((e) => ExpressionCard(
               _s(e, 'en'), _s(e, 't'), _s(e, 'pron'), _s(e, 'st')))
           .toList(),
