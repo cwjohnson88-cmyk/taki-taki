@@ -147,26 +147,51 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
           childAspectRatio: 0.92,
           children: p.alphabet
               .map((a) => _tapCard(
-                    onTap: () => _say(a.glyph),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
+                    // Speak the WHOLE letter name (e.g. ก ไก่ -> "gɔɔ gài").
+                    onTap: () => _say(a.name),
+                    child: Stack(
                       children: [
-                        Text(a.glyph,
-                            style: const TextStyle(
-                                color: K.navy,
-                                fontSize: 40,
-                                fontWeight: FontWeight.w700)),
-                        const SizedBox(height: 2),
-                        Text(a.pron,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style:
-                                const TextStyle(color: K.blue, fontSize: 12)),
-                        Text(a.exMeaning,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                                color: K.creamMuted, fontSize: 11)),
+                        if (a.sound.isNotEmpty)
+                          Positioned(
+                            top: 6,
+                            right: 6,
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 7, vertical: 2),
+                              decoration: BoxDecoration(
+                                color: K.gold,
+                                borderRadius: BorderRadius.circular(K.rPill),
+                              ),
+                              child: Text(a.sound,
+                                  style: const TextStyle(
+                                      color: K.navy,
+                                      fontSize: 13,
+                                      fontWeight: FontWeight.w800)),
+                            ),
+                          ),
+                        Center(
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Text(a.glyph,
+                                  style: const TextStyle(
+                                      color: K.navy,
+                                      fontSize: 38,
+                                      fontWeight: FontWeight.w700)),
+                              const SizedBox(height: 2),
+                              Text(a.pron,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(
+                                      color: K.blue, fontSize: 12)),
+                              Text(a.exMeaning,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(
+                                      color: K.creamMuted, fontSize: 11)),
+                            ],
+                          ),
+                        ),
                       ],
                     ),
                   ))

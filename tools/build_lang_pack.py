@@ -63,6 +63,7 @@ def build(code):
     ]
     alphabet = [
         {"c": r["glyph"], "name": r.get("name", ""), "pron": r.get("pronunciation", ""),
+         "snd": r.get("sound", ""),
          "ex": {"w": r.get("example_word", ""), "m": r.get("example_meaning", "")}}
         for r in _rows(os.path.join(base, "alphabet.csv"))
     ]

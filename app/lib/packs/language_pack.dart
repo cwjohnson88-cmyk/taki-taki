@@ -8,8 +8,9 @@ import 'dart:convert';
 import 'package:flutter/services.dart' show rootBundle;
 
 class AlphabetCard {
-  const AlphabetCard(this.glyph, this.name, this.pron, this.exWord, this.exMeaning);
-  final String glyph, name, pron, exWord, exMeaning;
+  const AlphabetCard(
+      this.glyph, this.name, this.pron, this.sound, this.exWord, this.exMeaning);
+  final String glyph, name, pron, sound, exWord, exMeaning;
 }
 
 class NumberCard {
@@ -90,7 +91,8 @@ class LanguagePack {
       script: _s(j, 'script'),
       alphabet: list('alphabet')
           .map((e) => AlphabetCard(_s(e, 'c'), _s(e, 'name'), _s(e, 'pron'),
-              _s((e['ex'] ?? {}) as Map, 'w'), _s((e['ex'] ?? {}) as Map, 'm')))
+              _s(e, 'snd'), _s((e['ex'] ?? {}) as Map, 'w'),
+              _s((e['ex'] ?? {}) as Map, 'm')))
           .toList(),
       numbers: list('numbers')
           .map((e) => NumberCard(
