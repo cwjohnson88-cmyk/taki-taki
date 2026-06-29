@@ -22,7 +22,13 @@ import '../speech_recognizer.dart';
 import 'platform_speech_recognizer.dart';
 
 class HybridSpeechRecognizer implements SpeechRecognizer {
-  HybridSpeechRecognizer(this._cloud, this._device, this._cloudUnlocked) {
+  HybridSpeechRecognizer(
+    this._cloud,
+    this._device,
+    this._cloudUnlocked, {
+    this.offline,
+    this.offlineReady,
+  }) {
     // Update the cached online flag on connectivity changes + an initial check.
     try {
       Connectivity().onConnectivityChanged.listen((List<ConnectivityResult> r) {
@@ -39,11 +45,22 @@ class HybridSpeechRecognizer implements SpeechRecognizer {
   final SpeechRecognizer _cloud;
   final SpeechRecognizer _device;
   final bool Function() _cloudUnlocked;
+  // Bundled offline engine (sherpa-onnx). Preferred over the phone recognizer when
+  // its model pack is installed — works with no signal + no phone speech pack.
+  final SpeechRecognizer? offline;
+  final Future<bool> Function()? offlineReady;
 
   bool _online = true; // cached; refreshed in the background, never blocks start()
+  bool _offlineInstalled = false; // cached: is the bundled model downloaded?
   SpeechRecognizer? _active;
 
   Future<void> _refresh() async {
+    final Future<bool> Function()? ready = offlineReady;
+    if (ready != null) {
+      try {
+        _offlineInstalled = await ready();
+      } catch (_) {}
+    }
     try {
       final List<ConnectivityResult> r = await Connectivity().checkConnectivity();
       if (r.isEmpty || r.every((e) => e == ConnectivityResult.none)) {
@@ -75,6 +92,14 @@ class HybridSpeechRecognizer implements SpeechRecognizer {
     final bool useCloud = _cloudUnlocked() && online;
 
     if (!useCloud) {
+      // Prefer the bundled offline engine (all languages, incl. Thai/Spanish) when
+      // its pack is installed; else the phone's recognizer.
+      final SpeechRecognizer? off = offline;
+      if (off != null && _offlineInstalled) {
+        debugPrint('[asr] bundled-offline (sherpa)');
+        _active = off;
+        return off.start(sourceLang);
+      }
       debugPrint('[asr] device (unlocked=${_cloudUnlocked()} online=$online)');
       _active = _device;
       return _device.start(sourceLang);

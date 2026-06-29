@@ -9,6 +9,7 @@ import 'package:qr_flutter/qr_flutter.dart';
 import '../app_prefs.dart';
 import '../brand.dart';
 import '../languages.dart';
+import '../pipeline/adapters/offline_model_store.dart';
 import '../turn/turn_machine.dart';
 
 class SettingsScreen extends StatefulWidget {
@@ -30,8 +31,46 @@ class _SettingsScreenState extends State<SettingsScreen> {
   late String _gender = widget.prefs.ownerGender;
   bool _obscure = true;
 
+  bool _offlineInstalled = false;
+  bool _downloadingOffline = false;
+  double _offlineProgress = 0;
+
   String get _myLang =>
       widget.machine?.myLang ?? widget.prefs.myLang ?? 'en';
+
+  @override
+  void initState() {
+    super.initState();
+    offlineModelStore.isInstalled().then((bool v) {
+      if (mounted) setState(() => _offlineInstalled = v);
+    });
+  }
+
+  Future<void> _downloadOfflinePack() async {
+    setState(() {
+      _downloadingOffline = true;
+      _offlineProgress = 0;
+    });
+    try {
+      await offlineModelStore.download(onProgress: (double p) {
+        if (mounted) setState(() => _offlineProgress = p);
+      });
+      if (mounted) {
+        setState(() {
+          _offlineInstalled = true;
+          _downloadingOffline = false;
+        });
+        ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('Offline voice pack installed')));
+      }
+    } catch (e) {
+      if (mounted) {
+        setState(() => _downloadingOffline = false);
+        ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text('Download failed: $e')));
+      }
+    }
+  }
 
   @override
   void dispose() {
@@ -154,6 +193,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
           _hint('All languages are included and work offline once prepared.'),
           const SizedBox(height: 10),
           _row(Icons.translate, 'Get more languages', 'Browse', _soon),
+          const SizedBox(height: 12),
+          _offlinePackRow(),
           const SizedBox(height: 26),
           _label('Kalam store'),
           const SizedBox(height: 10),
@@ -163,6 +204,55 @@ class _SettingsScreenState extends State<SettingsScreen> {
           _storeCard(Icons.qr_code_2, 'Gift a Buddy-Pass',
               'Give someone a 7-day full pass by QR', _buddyPass),
           const SizedBox(height: 16),
+        ],
+      ),
+    );
+  }
+
+  Widget _offlinePackRow() {
+    final String status = _offlineInstalled
+        ? '✓ Installed — voice works with no connection'
+        : _downloadingOffline
+            ? 'Downloading… ${(_offlineProgress * 100).round()}%'
+            : 'Download once (~150 MB) for offline voice (all languages)';
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: K.cream,
+        borderRadius: BorderRadius.circular(K.rTile),
+        border: Border.all(color: K.gold, width: K.tileBorder),
+      ),
+      child: Row(
+        children: [
+          const Icon(Icons.download_for_offline, color: K.blue, size: 28),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text('Offline voice pack',
+                    style: TextStyle(
+                        color: K.navy,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600)),
+                const SizedBox(height: 2),
+                Text(status,
+                    style: const TextStyle(color: K.creamMuted, fontSize: 13)),
+              ],
+            ),
+          ),
+          if (_downloadingOffline)
+            const SizedBox(
+                width: 22,
+                height: 22,
+                child: CircularProgressIndicator(strokeWidth: 2, color: K.blue))
+          else if (!_offlineInstalled)
+            TextButton(
+              onPressed: _downloadOfflinePack,
+              child: const Text('Download',
+                  style:
+                      TextStyle(color: K.blue, fontWeight: FontWeight.w700)),
+            ),
         ],
       ),
     );

@@ -24,8 +24,10 @@ import 'pipeline/adapters/google_cloud_tts.dart';
 import 'pipeline/adapters/hybrid_speech_recognizer.dart';
 import 'pipeline/adapters/hybrid_synthesizer.dart';
 import 'pipeline/adapters/hybrid_translator.dart';
+import 'pipeline/adapters/offline_model_store.dart';
 import 'pipeline/adapters/offline_synthesizer.dart';
 import 'pipeline/adapters/offline_translator.dart';
+import 'pipeline/adapters/sherpa_recognizer.dart';
 import 'pipeline/adapters/phrasebook_translator.dart';
 import 'pipeline/adapters/platform_speech_recognizer.dart';
 import 'brand.dart';
@@ -57,6 +59,8 @@ class TranslationApp extends StatefulWidget {
 
 class _TranslationAppState extends State<TranslationApp> {
   TurnMachine? _machine;
+  // Bundled offline recognizer (sherpa-onnx) — created once, reused across rebuilds.
+  late final SherpaRecognizer _sherpa = SherpaRecognizer(offlineModelStore);
   final GlobalKey<NavigatorState> _navKey = GlobalKey<NavigatorState>();
   StreamSubscription<List<SharedMediaFile>>? _shareSub;
 
@@ -121,6 +125,8 @@ class _TranslationAppState extends State<TranslationApp> {
         CloudTurnRecognizer(() => widget.prefs.googleApiKey),
         PlatformSpeechRecognizer(),
         () => widget.prefs.googleApiKey.isNotEmpty,
+        offline: _sherpa, // bundled offline engine, preferred when its pack is installed
+        offlineReady: () => _sherpa.isAvailable,
       ),
       // Verified phrasebook first (gender-rendered); else hybrid: cloud when a
       // key is set + reachable, ML Kit offline fallback.
