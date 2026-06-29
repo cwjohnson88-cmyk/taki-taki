@@ -34,16 +34,19 @@ def build(code):
     meta_path = os.path.join(base, "meta.json")
     meta = json.load(open(meta_path, encoding="utf-8")) if os.path.exists(meta_path) else {}
 
+    # Carry ALL phrases with their status + register so the content is preserved
+    # and reviewable. The app prefers status=verified for live translation; drafts
+    # are available for browsing/Learn (flag them "needs review" in the UI).
     phrases = []
     survival = []
     for r in _rows(os.path.join(base, "phrases.csv")):
-        if r.get("status", "").lower() != "verified":
-            continue
         entry = {
             "cat": r.get("category", ""),
             "en": r["en"],
             "t": r["target"],
             "pron": r.get("pronunciation", ""),
+            "reg": r.get("formality", ""),
+            "st": r.get("status", "draft"),
         }
         if r.get("gender"):
             entry["g"] = r["gender"]
@@ -99,6 +102,18 @@ def build(code):
     counts = {k: len(v) for k, v in pack.items() if isinstance(v, list)}
     print(f"Built {out}")
     print("  " + ", ".join(f"{k}={n}" for k, n in counts.items()))
+
+    # Mirror to the master disk (2TB E:) when present: the built pack + a copy of
+    # the authoring sources, so we have an authoritative reference/backup off the PC.
+    master_root = os.environ.get("KALAM_PACK_MASTER", r"E:\Language Packs")
+    if os.path.isdir(master_root):
+        import shutil
+        dst = os.path.join(master_root, code)
+        os.makedirs(dst, exist_ok=True)
+        for name in os.listdir(base):
+            if name.endswith(".csv") or name in ("meta.json", f"{code}.pack.json"):
+                shutil.copy2(os.path.join(base, name), os.path.join(dst, name))
+        print(f"Mirrored master -> {dst}")
 
 
 if __name__ == "__main__":

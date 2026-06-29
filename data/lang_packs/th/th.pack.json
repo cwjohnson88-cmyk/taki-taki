@@ -15,6 +15,8 @@
       "en": "Hello",
       "t": "สวัสดีครับ",
       "pron": "sà-wàt-dii khráp",
+      "reg": "polite",
+      "st": "verified",
       "g": "m"
     },
     {
@@ -22,6 +24,8 @@
       "en": "Thank you",
       "t": "ขอบคุณครับ",
       "pron": "khàawp-khun khráp",
+      "reg": "polite",
+      "st": "verified",
       "g": "m"
     },
     {
@@ -29,6 +33,8 @@
       "en": "Yes",
       "t": "ใช่",
       "pron": "châi",
+      "reg": "neutral",
+      "st": "verified",
       "g": "n"
     },
     {
@@ -36,6 +42,8 @@
       "en": "No",
       "t": "ไม่",
       "pron": "mâi",
+      "reg": "neutral",
+      "st": "verified",
       "g": "n"
     },
     {
@@ -43,6 +51,8 @@
       "en": "Sorry / Excuse me",
       "t": "ขอโทษครับ",
       "pron": "khǎaw-thôot khráp",
+      "reg": "polite",
+      "st": "verified",
       "g": "m"
     },
     {
@@ -50,6 +60,8 @@
       "en": "Never mind / It's okay",
       "t": "ไม่เป็นไร",
       "pron": "mâi bpen rai",
+      "reg": "neutral",
+      "st": "verified",
       "g": "n"
     },
     {
@@ -57,6 +69,8 @@
       "en": "Do you speak English?",
       "t": "พูดภาษาอังกฤษได้ไหมครับ",
       "pron": "phûut phaa-sǎa ang-grìt dâi mǎi khráp",
+      "reg": "polite",
+      "st": "verified",
       "g": "m"
     },
     {
@@ -64,6 +78,8 @@
       "en": "I don't understand",
       "t": "ผมไม่เข้าใจครับ",
       "pron": "phǒm mâi khâo-jai khráp",
+      "reg": "polite",
+      "st": "verified",
       "g": "m"
     },
     {
@@ -71,6 +87,8 @@
       "en": "How much is it?",
       "t": "เท่าไหร่ครับ",
       "pron": "thâo-rài khráp",
+      "reg": "polite",
+      "st": "verified",
       "g": "m"
     },
     {
@@ -78,6 +96,8 @@
       "en": "Too expensive",
       "t": "แพงไปครับ",
       "pron": "phaeng bpai khráp",
+      "reg": "neutral",
+      "st": "verified",
       "g": "m"
     },
     {
@@ -85,6 +105,8 @@
       "en": "Can you lower the price?",
       "t": "ลดได้ไหมครับ",
       "pron": "lót dâi mǎi khráp",
+      "reg": "polite",
+      "st": "verified",
       "g": "m"
     },
     {
@@ -92,6 +114,8 @@
       "en": "Not spicy please",
       "t": "ไม่เผ็ดครับ",
       "pron": "mâi phèt khráp",
+      "reg": "polite",
+      "st": "verified",
       "g": "m"
     },
     {
@@ -99,6 +123,8 @@
       "en": "Delicious",
       "t": "อร่อย",
       "pron": "à-ràauy",
+      "reg": "neutral",
+      "st": "verified",
       "g": "n"
     },
     {
@@ -106,6 +132,8 @@
       "en": "Where is the bathroom?",
       "t": "ห้องน้ำอยู่ที่ไหนครับ",
       "pron": "hâawng-náam yùu thîi-nǎi khráp",
+      "reg": "polite",
+      "st": "verified",
       "g": "m"
     },
     {
@@ -113,6 +141,8 @@
       "en": "I need a doctor",
       "t": "ผมต้องการหมอครับ",
       "pron": "phǒm dtâwng-gaan mǎaw khráp",
+      "reg": "polite",
+      "st": "verified",
       "g": "m"
     },
     {
@@ -120,6 +150,8 @@
       "en": "Help!",
       "t": "ช่วยด้วย",
       "pron": "chûay dûay",
+      "reg": "neutral",
+      "st": "verified",
       "g": "n"
     },
     {
@@ -127,6 +159,8 @@
       "en": "I'm lost",
       "t": "ผมหลงทางครับ",
       "pron": "phǒm lǒng-thaang khráp",
+      "reg": "polite",
+      "st": "verified",
       "g": "m"
     },
     {
@@ -134,6 +168,8 @@
       "en": "Call the police",
       "t": "เรียกตำรวจครับ",
       "pron": "rîak dtam-rùat khráp",
+      "reg": "polite",
+      "st": "verified",
       "g": "m"
     },
     {
@@ -141,6 +177,8 @@
       "en": "I'm allergic to peanuts",
       "t": "ผมแพ้ถั่วครับ",
       "pron": "phǒm pháe thùa khráp",
+      "reg": "polite",
+      "st": "verified",
       "g": "m"
     },
     {
@@ -148,6 +186,395 @@
       "en": "Where is the hospital?",
       "t": "โรงพยาบาลอยู่ที่ไหนครับ",
       "pron": "roong-phá-yaa-baan yùu thîi-nǎi khráp",
+      "reg": "polite",
+      "st": "verified",
+      "g": "m"
+    },
+    {
+      "cat": "greeting",
+      "en": "Hi (casual)",
+      "t": "หวัดดี",
+      "pron": "wàt-dii",
+      "reg": "casual",
+      "st": "draft",
+      "g": "n"
+    },
+    {
+      "cat": "greeting",
+      "en": "What's up? / How's it going?",
+      "t": "เป็นไงบ้าง",
+      "pron": "bpen ngai bâang",
+      "reg": "street",
+      "st": "draft",
+      "g": "n"
+    },
+    {
+      "cat": "greeting",
+      "en": "How are you?",
+      "t": "สบายดีไหมครับ",
+      "pron": "sà-baai-dii mǎi khráp",
+      "reg": "polite",
+      "st": "draft",
+      "g": "m"
+    },
+    {
+      "cat": "greeting",
+      "en": "I'm fine",
+      "t": "สบายดีครับ",
+      "pron": "sà-baai-dii khráp",
+      "reg": "polite",
+      "st": "draft",
+      "g": "m"
+    },
+    {
+      "cat": "greeting",
+      "en": "Long time no see",
+      "t": "ไม่เจอกันนานเลย",
+      "pron": "mâi jəə gan naan ləəy",
+      "reg": "casual",
+      "st": "draft",
+      "g": "n"
+    },
+    {
+      "cat": "greeting",
+      "en": "Pleased to meet you",
+      "t": "ยินดีที่ได้รู้จักครับ",
+      "pron": "yin-dii thîi dâi rúu-jàk khráp",
+      "reg": "polite",
+      "st": "draft",
+      "g": "m"
+    },
+    {
+      "cat": "greeting",
+      "en": "See you later",
+      "t": "เดี๋ยวเจอกัน",
+      "pron": "dǐao jəə gan",
+      "reg": "casual",
+      "st": "draft",
+      "g": "n"
+    },
+    {
+      "cat": "greeting",
+      "en": "Goodbye",
+      "t": "ลาก่อนครับ",
+      "pron": "laa-gàawn khráp",
+      "reg": "polite",
+      "st": "draft",
+      "g": "m"
+    },
+    {
+      "cat": "courtesy",
+      "en": "Thank you very much",
+      "t": "ขอบพระคุณมากครับ",
+      "pron": "khàawp-phrá-khun mâak khráp",
+      "reg": "high",
+      "st": "draft",
+      "g": "m"
+    },
+    {
+      "cat": "courtesy",
+      "en": "May I ask a question?",
+      "t": "ขออนุญาตถามครับ",
+      "pron": "khǎaw à-nú-yâat thǎam khráp",
+      "reg": "formal",
+      "st": "draft",
+      "g": "m"
+    },
+    {
+      "cat": "courtesy",
+      "en": "Excuse me (formal)",
+      "t": "ขอประทานโทษครับ",
+      "pron": "khǎaw bprà-thaan-thôot khráp",
+      "reg": "formal",
+      "st": "draft",
+      "g": "m"
+    },
+    {
+      "cat": "courtesy",
+      "en": "Please wait a moment",
+      "t": "รอสักครู่นะครับ",
+      "pron": "raaw sàk-khrûu ná khráp",
+      "reg": "polite",
+      "st": "draft",
+      "g": "m"
+    },
+    {
+      "cat": "courtesy",
+      "en": "No problem / You're welcome",
+      "t": "ไม่เป็นไรครับ",
+      "pron": "mâi bpen rai khráp",
+      "reg": "polite",
+      "st": "draft",
+      "g": "m"
+    },
+    {
+      "cat": "slang",
+      "en": "Cool / Awesome",
+      "t": "เจ๋ง",
+      "pron": "jěng",
+      "reg": "street",
+      "st": "draft",
+      "g": "n"
+    },
+    {
+      "cat": "slang",
+      "en": "The best / Amazing",
+      "t": "สุดยอด",
+      "pron": "sùt-yâawt",
+      "reg": "casual",
+      "st": "draft",
+      "g": "n"
+    },
+    {
+      "cat": "slang",
+      "en": "Chill / Relax",
+      "t": "ชิลๆ",
+      "pron": "chin chin",
+      "reg": "street",
+      "st": "draft",
+      "g": "n"
+    },
+    {
+      "cat": "slang",
+      "en": "Really? / For real?",
+      "t": "จริงดิ",
+      "pron": "jing-dì",
+      "reg": "street",
+      "st": "draft",
+      "g": "n"
+    },
+    {
+      "cat": "slang",
+      "en": "So delicious",
+      "t": "อร่อยเด็ด",
+      "pron": "à-ràauy dèt",
+      "reg": "casual",
+      "st": "draft",
+      "g": "n"
+    },
+    {
+      "cat": "slang",
+      "en": "Crazy / No way",
+      "t": "บ้าไปแล้ว",
+      "pron": "bâa bpai láew",
+      "reg": "street",
+      "st": "draft",
+      "g": "n"
+    },
+    {
+      "cat": "slang",
+      "en": "Very (intensifier)",
+      "t": "สุดๆ",
+      "pron": "sùt sùt",
+      "reg": "street",
+      "st": "draft",
+      "g": "n"
+    },
+    {
+      "cat": "food",
+      "en": "Can I see the menu?",
+      "t": "ขอเมนูหน่อยครับ",
+      "pron": "khǎaw mee-nuu nàauy khráp",
+      "reg": "polite",
+      "st": "draft",
+      "g": "m"
+    },
+    {
+      "cat": "food",
+      "en": "The check please",
+      "t": "เก็บเงินด้วยครับ",
+      "pron": "gèp ngən dûay khráp",
+      "reg": "polite",
+      "st": "draft",
+      "g": "m"
+    },
+    {
+      "cat": "food",
+      "en": "Water please",
+      "t": "ขอน้ำเปล่าครับ",
+      "pron": "khǎaw náam-bplàao khráp",
+      "reg": "polite",
+      "st": "draft",
+      "g": "m"
+    },
+    {
+      "cat": "food",
+      "en": "A little spicy",
+      "t": "เผ็ดนิดหน่อย",
+      "pron": "phèt nít-nàauy",
+      "reg": "casual",
+      "st": "draft",
+      "g": "n"
+    },
+    {
+      "cat": "food",
+      "en": "I'm vegetarian",
+      "t": "ผมกินเจครับ",
+      "pron": "phǒm gin jee khráp",
+      "reg": "polite",
+      "st": "draft",
+      "g": "m"
+    },
+    {
+      "cat": "shopping",
+      "en": "I'll take this one",
+      "t": "เอาอันนี้ครับ",
+      "pron": "ao an-níi khráp",
+      "reg": "casual",
+      "st": "draft",
+      "g": "m"
+    },
+    {
+      "cat": "shopping",
+      "en": "Do you have a bigger size?",
+      "t": "มีไซส์ใหญ่กว่านี้ไหมครับ",
+      "pron": "mii sái yài gwàa níi mǎi khráp",
+      "reg": "polite",
+      "st": "draft",
+      "g": "m"
+    },
+    {
+      "cat": "money",
+      "en": "Where can I exchange money?",
+      "t": "แลกเงินได้ที่ไหนครับ",
+      "pron": "lâek ngən dâi thîi-nǎi khráp",
+      "reg": "polite",
+      "st": "draft",
+      "g": "m"
+    },
+    {
+      "cat": "money",
+      "en": "I'd like to open a bank account",
+      "t": "ผมอยากเปิดบัญชีครับ",
+      "pron": "phǒm yàak bpə̀ət ban-chii khráp",
+      "reg": "formal",
+      "st": "draft",
+      "g": "m"
+    },
+    {
+      "cat": "money",
+      "en": "May I withdraw money here?",
+      "t": "ถอนเงินที่นี่ได้ไหมครับ",
+      "pron": "thǎawn ngən thîi-nîi dâi mǎi khráp",
+      "reg": "polite",
+      "st": "draft",
+      "g": "m"
+    },
+    {
+      "cat": "transport",
+      "en": "Please take me to this address",
+      "t": "พาไปที่อยู่นี้ครับ",
+      "pron": "phaa bpai thîi-yùu níi khráp",
+      "reg": "polite",
+      "st": "draft",
+      "g": "m"
+    },
+    {
+      "cat": "transport",
+      "en": "Please turn on the meter",
+      "t": "เปิดมิเตอร์ด้วยครับ",
+      "pron": "bpə̀ət mí-dtəə dûay khráp",
+      "reg": "polite",
+      "st": "draft",
+      "g": "m"
+    },
+    {
+      "cat": "transport",
+      "en": "Stop here please",
+      "t": "จอดตรงนี้ครับ",
+      "pron": "jàawt dtrong-níi khráp",
+      "reg": "polite",
+      "st": "draft",
+      "g": "m"
+    },
+    {
+      "cat": "directions",
+      "en": "Turn left",
+      "t": "เลี้ยวซ้าย",
+      "pron": "líao sáai",
+      "reg": "neutral",
+      "st": "draft",
+      "g": "n"
+    },
+    {
+      "cat": "directions",
+      "en": "Turn right",
+      "t": "เลี้ยวขวา",
+      "pron": "líao khwǎa",
+      "reg": "neutral",
+      "st": "draft",
+      "g": "n"
+    },
+    {
+      "cat": "directions",
+      "en": "Go straight",
+      "t": "ตรงไป",
+      "pron": "dtrong bpai",
+      "reg": "neutral",
+      "st": "draft",
+      "g": "n"
+    },
+    {
+      "cat": "accommodation",
+      "en": "Do you have a room available?",
+      "t": "มีห้องว่างไหมครับ",
+      "pron": "mii hâawng wâang mǎi khráp",
+      "reg": "polite",
+      "st": "draft",
+      "g": "m"
+    },
+    {
+      "cat": "accommodation",
+      "en": "What time is check-out?",
+      "t": "เช็คเอาท์กี่โมงครับ",
+      "pron": "chék-áo gìi moong khráp",
+      "reg": "polite",
+      "st": "draft",
+      "g": "m"
+    },
+    {
+      "cat": "health",
+      "en": "I don't feel well",
+      "t": "ผมไม่สบายครับ",
+      "pron": "phǒm mâi sà-baai khráp",
+      "reg": "polite",
+      "st": "draft",
+      "g": "m"
+    },
+    {
+      "cat": "health",
+      "en": "I need medicine",
+      "t": "ผมต้องการยาครับ",
+      "pron": "phǒm dtâwng-gaan yaa khráp",
+      "reg": "polite",
+      "st": "draft",
+      "g": "m"
+    },
+    {
+      "cat": "emergency",
+      "en": "Please call an ambulance",
+      "t": "เรียกรถพยาบาลด้วยครับ",
+      "pron": "rîak rót phá-yaa-baan dûay khráp",
+      "reg": "polite",
+      "st": "draft",
+      "g": "m"
+    },
+    {
+      "cat": "formal",
+      "en": "It is an honor to meet you",
+      "t": "เป็นเกียรติที่ได้พบครับ",
+      "pron": "bpen gìat thîi dâi phóp khráp",
+      "reg": "high",
+      "st": "draft",
+      "g": "m"
+    },
+    {
+      "cat": "formal",
+      "en": "I respectfully ask for your help",
+      "t": "ผมขอความกรุณาด้วยครับ",
+      "pron": "phǒm khǎaw khwaam-gà-rú-naa dûay khráp",
+      "reg": "high",
+      "st": "draft",
       "g": "m"
     }
   ],
@@ -157,6 +584,8 @@
       "en": "Where is the bathroom?",
       "t": "ห้องน้ำอยู่ที่ไหนครับ",
       "pron": "hâawng-náam yùu thîi-nǎi khráp",
+      "reg": "polite",
+      "st": "verified",
       "g": "m"
     },
     {
@@ -164,6 +593,8 @@
       "en": "I need a doctor",
       "t": "ผมต้องการหมอครับ",
       "pron": "phǒm dtâwng-gaan mǎaw khráp",
+      "reg": "polite",
+      "st": "verified",
       "g": "m"
     },
     {
@@ -171,6 +602,8 @@
       "en": "Help!",
       "t": "ช่วยด้วย",
       "pron": "chûay dûay",
+      "reg": "neutral",
+      "st": "verified",
       "g": "n"
     },
     {
@@ -178,6 +611,8 @@
       "en": "I'm lost",
       "t": "ผมหลงทางครับ",
       "pron": "phǒm lǒng-thaang khráp",
+      "reg": "polite",
+      "st": "verified",
       "g": "m"
     },
     {
@@ -185,6 +620,8 @@
       "en": "Call the police",
       "t": "เรียกตำรวจครับ",
       "pron": "rîak dtam-rùat khráp",
+      "reg": "polite",
+      "st": "verified",
       "g": "m"
     },
     {
@@ -192,6 +629,8 @@
       "en": "I'm allergic to peanuts",
       "t": "ผมแพ้ถั่วครับ",
       "pron": "phǒm pháe thùa khráp",
+      "reg": "polite",
+      "st": "verified",
       "g": "m"
     },
     {
@@ -199,6 +638,35 @@
       "en": "Where is the hospital?",
       "t": "โรงพยาบาลอยู่ที่ไหนครับ",
       "pron": "roong-phá-yaa-baan yùu thîi-nǎi khráp",
+      "reg": "polite",
+      "st": "verified",
+      "g": "m"
+    },
+    {
+      "cat": "health",
+      "en": "I don't feel well",
+      "t": "ผมไม่สบายครับ",
+      "pron": "phǒm mâi sà-baai khráp",
+      "reg": "polite",
+      "st": "draft",
+      "g": "m"
+    },
+    {
+      "cat": "health",
+      "en": "I need medicine",
+      "t": "ผมต้องการยาครับ",
+      "pron": "phǒm dtâwng-gaan yaa khráp",
+      "reg": "polite",
+      "st": "draft",
+      "g": "m"
+    },
+    {
+      "cat": "emergency",
+      "en": "Please call an ambulance",
+      "t": "เรียกรถพยาบาลด้วยครับ",
+      "pron": "rîak rót phá-yaa-baan dûay khráp",
+      "reg": "polite",
+      "st": "draft",
       "g": "m"
     }
   ],
@@ -331,12 +799,39 @@
       }
     },
     {
+      "c": "ฃ",
+      "name": "ฃ ขวด",
+      "pron": "khɔ̌ɔ khùat",
+      "ex": {
+        "w": "ขวด",
+        "m": "bottle (obsolete)"
+      }
+    },
+    {
       "c": "ค",
       "name": "ค ควาย",
       "pron": "khɔɔ khwaai",
       "ex": {
         "w": "ควาย",
         "m": "buffalo"
+      }
+    },
+    {
+      "c": "ฅ",
+      "name": "ฅ คน",
+      "pron": "khɔɔ khon",
+      "ex": {
+        "w": "คน",
+        "m": "person (obsolete)"
+      }
+    },
+    {
+      "c": "ฆ",
+      "name": "ฆ ระฆัง",
+      "pron": "khɔɔ rá-khang",
+      "ex": {
+        "w": "ระฆัง",
+        "m": "bell"
       }
     },
     {
@@ -358,12 +853,102 @@
       }
     },
     {
+      "c": "ฉ",
+      "name": "ฉ ฉิ่ง",
+      "pron": "chɔ̌ɔ chìng",
+      "ex": {
+        "w": "ฉิ่ง",
+        "m": "cymbals"
+      }
+    },
+    {
       "c": "ช",
       "name": "ช ช้าง",
       "pron": "chɔɔ cháang",
       "ex": {
         "w": "ช้าง",
         "m": "elephant"
+      }
+    },
+    {
+      "c": "ซ",
+      "name": "ซ โซ่",
+      "pron": "sɔɔ sôo",
+      "ex": {
+        "w": "โซ่",
+        "m": "chain"
+      }
+    },
+    {
+      "c": "ฌ",
+      "name": "ฌ เฌอ",
+      "pron": "chɔɔ chəə",
+      "ex": {
+        "w": "เฌอ",
+        "m": "tree"
+      }
+    },
+    {
+      "c": "ญ",
+      "name": "ญ หญิง",
+      "pron": "yɔɔ yǐng",
+      "ex": {
+        "w": "หญิง",
+        "m": "woman"
+      }
+    },
+    {
+      "c": "ฎ",
+      "name": "ฎ ชฎา",
+      "pron": "dɔɔ chá-daa",
+      "ex": {
+        "w": "ชฎา",
+        "m": "headdress"
+      }
+    },
+    {
+      "c": "ฏ",
+      "name": "ฏ ปฏัก",
+      "pron": "dtɔɔ bpà-dtàk",
+      "ex": {
+        "w": "ปฏัก",
+        "m": "goad"
+      }
+    },
+    {
+      "c": "ฐ",
+      "name": "ฐ ฐาน",
+      "pron": "thɔ̌ɔ thǎan",
+      "ex": {
+        "w": "ฐาน",
+        "m": "pedestal"
+      }
+    },
+    {
+      "c": "ฑ",
+      "name": "ฑ มณโฑ",
+      "pron": "thɔɔ mon-thoo",
+      "ex": {
+        "w": "มณโฑ",
+        "m": "Montho (character)"
+      }
+    },
+    {
+      "c": "ฒ",
+      "name": "ฒ ผู้เฒ่า",
+      "pron": "thɔɔ phûu-thâo",
+      "ex": {
+        "w": "ผู้เฒ่า",
+        "m": "elder"
+      }
+    },
+    {
+      "c": "ณ",
+      "name": "ณ เณร",
+      "pron": "nɔɔ neen",
+      "ex": {
+        "w": "เณร",
+        "m": "novice monk"
       }
     },
     {
@@ -385,12 +970,30 @@
       }
     },
     {
+      "c": "ถ",
+      "name": "ถ ถุง",
+      "pron": "thɔ̌ɔ thǔng",
+      "ex": {
+        "w": "ถุง",
+        "m": "bag"
+      }
+    },
+    {
       "c": "ท",
       "name": "ท ทหาร",
       "pron": "thɔɔ thá-hǎan",
       "ex": {
         "w": "ทหาร",
         "m": "soldier"
+      }
+    },
+    {
+      "c": "ธ",
+      "name": "ธ ธง",
+      "pron": "thɔɔ thong",
+      "ex": {
+        "w": "ธง",
+        "m": "flag"
       }
     },
     {
@@ -421,12 +1024,66 @@
       }
     },
     {
+      "c": "ผ",
+      "name": "ผ ผึ้ง",
+      "pron": "phɔ̌ɔ phʉ̂ng",
+      "ex": {
+        "w": "ผึ้ง",
+        "m": "bee"
+      }
+    },
+    {
+      "c": "ฝ",
+      "name": "ฝ ฝา",
+      "pron": "fɔ̌ɔ fǎa",
+      "ex": {
+        "w": "ฝา",
+        "m": "lid"
+      }
+    },
+    {
+      "c": "พ",
+      "name": "พ พาน",
+      "pron": "phɔɔ phaan",
+      "ex": {
+        "w": "พาน",
+        "m": "tray"
+      }
+    },
+    {
+      "c": "ฟ",
+      "name": "ฟ ฟัน",
+      "pron": "fɔɔ fan",
+      "ex": {
+        "w": "ฟัน",
+        "m": "teeth"
+      }
+    },
+    {
+      "c": "ภ",
+      "name": "ภ สำเภา",
+      "pron": "phɔɔ sǎm-phao",
+      "ex": {
+        "w": "สำเภา",
+        "m": "junk boat"
+      }
+    },
+    {
       "c": "ม",
       "name": "ม ม้า",
       "pron": "mɔɔ máa",
       "ex": {
         "w": "ม้า",
         "m": "horse"
+      }
+    },
+    {
+      "c": "ย",
+      "name": "ย ยักษ์",
+      "pron": "yɔɔ yák",
+      "ex": {
+        "w": "ยักษ์",
+        "m": "giant"
       }
     },
     {
@@ -457,6 +1114,24 @@
       }
     },
     {
+      "c": "ศ",
+      "name": "ศ ศาลา",
+      "pron": "sɔ̌ɔ sǎa-laa",
+      "ex": {
+        "w": "ศาลา",
+        "m": "pavilion"
+      }
+    },
+    {
+      "c": "ษ",
+      "name": "ษ ฤๅษี",
+      "pron": "sɔ̌ɔ rʉʉ-sǐi",
+      "ex": {
+        "w": "ฤๅษี",
+        "m": "hermit"
+      }
+    },
+    {
       "c": "ส",
       "name": "ส เสือ",
       "pron": "sɔ̌ɔ sʉ̌a",
@@ -475,12 +1150,30 @@
       }
     },
     {
+      "c": "ฬ",
+      "name": "ฬ จุฬา",
+      "pron": "lɔɔ jù-laa",
+      "ex": {
+        "w": "จุฬา",
+        "m": "kite"
+      }
+    },
+    {
       "c": "อ",
       "name": "อ อ่าง",
       "pron": "ʔɔɔ àang",
       "ex": {
         "w": "อ่าง",
         "m": "basin"
+      }
+    },
+    {
+      "c": "ฮ",
+      "name": "ฮ นกฮูก",
+      "pron": "hɔɔ nók-hûuk",
+      "ex": {
+        "w": "นกฮูก",
+        "m": "owl"
       }
     }
   ],
