@@ -322,7 +322,9 @@ class TurnMachine extends ChangeNotifier {
 
     notifyListeners();
     if (text.trim().isEmpty) {
-      _fail("Didn't catch that — try again.");
+      // Empty result often means no on-device voice model for this language when
+      // offline — point the user at the typed fallback so it's never a dead end.
+      _fail("Didn't catch that — try again, or tap “Type instead.”");
       return;
     }
     // You said only an explicit word: show it masked on your side, but send the
