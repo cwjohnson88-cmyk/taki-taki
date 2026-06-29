@@ -11,6 +11,7 @@ import '../languages.dart';
 import '../phrasebook/phrasebook.dart';
 import '../turn/turn_machine.dart';
 import 'ambient_screen.dart';
+import 'flashcards_screen.dart';
 import 'interpreter_screen.dart';
 import 'live_ocr_screen.dart';
 import 'message_screen.dart';
@@ -226,6 +227,15 @@ class HomeHubScreen extends StatelessWidget {
                           color: K.blue, size: 56),
                       label: 'Saved',
                       onTap: () => _push(context, SavedScreen(prefs: prefs)),
+                    ),
+                    KTile(
+                      icon: const Icon(Icons.style_outlined,
+                          color: K.blue, size: 56),
+                      label: 'Flashcards',
+                      onTap: () => _push(
+                          context,
+                          FlashcardsScreen(
+                              prefs: prefs, lang: machine.theirLang)),
                     ),
                       ],
                     );
