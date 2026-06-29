@@ -13,6 +13,7 @@ import 'dart:io';
 
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:http/http.dart' as http;
 import 'package:path_provider/path_provider.dart';
 
@@ -114,7 +115,6 @@ class GoogleCloudTts implements Synthesizer, Preparable {
     () async {
       try {
         final String key = _apiKey();
-        if (key.isEmpty) throw StateError('Google API key not set');
         // Play without grabbing audio focus when mixing (ambient): otherwise the
         // concurrent mic recorder gets paused. forceMedia pins a MEDIA/NORMAL-mode
         // session so output stays on the A2DP earbuds (interpreter).
@@ -135,33 +135,40 @@ class GoogleCloudTts implements Synthesizer, Preparable {
           _ctxSet = true;
         }
 
-        // Raw audio: from the on-device cache if present (works fully offline,
-        // instant), else synthesized + cached. Throws fast when offline+uncached
-        // so the hybrid can fall back to the device voice without a long timeout.
-        Uint8List audio = await _rawAudio(text, targetLang, voiceGender, key, rate);
+        Uint8List audio;
+        String ext;
+        // 1) BUNDLED pre-rendered audio (built offline, validated loud) — instant,
+        //    fully offline, no key/cloud needed, never silent.
+        final Uint8List? bundled =
+            await _loadBundled(text, targetLang, voiceGender, rate);
+        if (bundled != null) {
+          audio = bundled; // MP3, already full-quality — no gain/silence pass
+          ext = 'mp3';
+          debugPrint('[TTSLOG] BUNDLED bytes=${audio.length}');
+        } else {
+          if (key.isEmpty) throw StateError('Google API key not set');
+          // 2) on-device cache if present (offline), else 3) synth + cache.
+          audio = await _rawAudio(text, targetLang, voiceGender, key, rate);
+          final double g = gain?.call() ?? 1.0;
+          if (g > 1.0) audio = _amplifyWav(audio, g);
+          // Lead-in/out silence so a late audio route (Bluetooth A2DP) or a very
+          // short clip isn't clipped at the edges.
+          audio = _prependSilence(audio, 250);
+          audio = _appendSilence(audio, 200);
+          ext = 'wav';
+          debugPrint('[TTSLOG] synth bytes=${audio.length}');
+        }
 
-        final double g = gain?.call() ?? 1.0;
-        if (g > 1.0) audio = _amplifyWav(audio, g);
-        // Lead-in silence so the output device's warm-up (esp. Bluetooth A2DP)
-        // clips silence, not the first syllable. Trailing silence so very short
-        // clips (e.g. a single letter) aren't cut off at the end.
-        audio = _prependSilence(audio, 250);
-        audio = _appendSilence(audio, 200);
-
-        // Play from a temp WAV file — far more reliable than streaming bytes
-        // (which crackled on Android).
-        // SoundPool path for short clips — set once, before any playback.
         if (lowLatency && !_lowLatencySet) {
           try {
             await _player.setPlayerMode(PlayerMode.lowLatency);
           } catch (_) {}
           _lowLatencySet = true;
         }
-        debugPrint('[TTSLOG] final audio bytes=${audio.length}');
         await _player.setVolume(1.0);
         final Directory dir = await getTemporaryDirectory();
         _fileSlot = (_fileSlot + 1) % 3; // rotate so the playing file isn't reused
-        final File f = File('${dir.path}/cloud_tts_$_fileSlot.wav');
+        final File f = File('${dir.path}/cloud_tts_$_fileSlot.$ext');
         await f.writeAsBytes(audio, flush: true);
 
         await _completeSub?.cancel();
@@ -563,6 +570,23 @@ class GoogleCloudTts implements Synthesizer, Preparable {
       if (pk >= _kMinPeak) break; // good clip
     }
     return best;
+  }
+
+  /// Pre-rendered MP3 bundled with the app (built by tools/render_pack_audio.py),
+  /// keyed by the SAME hash as the runtime cache. Instant, fully offline, validated
+  /// loud at build time, never needs a key/cloud. null if not bundled.
+  Future<Uint8List?> _loadBundled(
+      String text, LangCode lang, String? gender, double rate) async {
+    try {
+      final String mt = languageFor(lang).mtCode;
+      final String g = gender == 'female' ? 'f' : 'm';
+      final String h = _stableHash('$mt|$g|$rate|$text');
+      final ByteData d =
+          await rootBundle.load('assets/lang_packs/audio/$mt/$h.mp3');
+      return d.buffer.asUint8List(d.offsetInBytes, d.lengthInBytes);
+    } catch (_) {
+      return null;
+    }
   }
 
   Future<Uint8List> _rawAudio(String text, LangCode lang, String? gender,
