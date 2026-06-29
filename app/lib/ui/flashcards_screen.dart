@@ -14,7 +14,6 @@ import '../packs/language_pack.dart';
 import '../pipeline/adapters/google_cloud_tts.dart';
 import '../pipeline/adapters/hybrid_synthesizer.dart';
 import '../pipeline/adapters/offline_synthesizer.dart';
-import '../pipeline/preparable.dart';
 import '../pipeline/synthesizer.dart';
 
 class FlashcardsScreen extends StatefulWidget {
@@ -71,16 +70,9 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
         _nonLatin = p != null && p.script.toLowerCase() != 'latin';
         _loading = false;
       });
-      if (p != null) {
-        // Warm the cloud voice list so the FIRST tap doesn't pay the voices HTTP.
-        if (_tts is Preparable) {
-          (_tts as Preparable).prepare(<String>[widget.lang]);
-        }
-        // Cache the WHOLE pack on-device (background, one-time) so every card
-        // plays instantly and fully offline afterwards. Skips already-cached.
-        _cloud.prefetch(_allSpokenTexts(p), widget.lang,
-            voiceGender: widget.prefs.ownerGender);
-      }
+      // Audio is now PRE-RENDERED + bundled per pack, so no runtime prefetch is
+      // needed (it only caused cloud rate-limiting). The few non-bundled clips
+      // fall back to a single lazy synth on first tap.
     });
   }
 
@@ -136,42 +128,6 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
     _sub = _tts
         .speak(text, widget.lang, voiceGender: widget.prefs.ownerGender)
         .listen((_) {}, onError: (_) => clear(), onDone: clear);
-  }
-
-  /// Every distinct phrase the cards can speak — used to pre-cache the pack so it
-  /// works offline. Mirrors the onTap text of each section (cleaned the same way).
-  List<String> _allSpokenTexts(LanguagePack p) {
-    final Set<String> out = <String>{};
-    void add(String raw, {bool stripLatin = true}) {
-      final String c = _clean(raw, stripLatin: stripLatin);
-      if (c.isNotEmpty) out.add(c);
-    }
-
-    for (final AlphabetCard a in p.alphabet) {
-      add(a.name, stripLatin: false);
-    }
-    for (final NumberCard n in p.numbers) {
-      add(n.word);
-    }
-    for (final VocabCard v in p.vocab) {
-      add(v.target);
-    }
-    for (final ExpressionCard x in p.expressions) {
-      add(x.target);
-    }
-    for (final ExpressionCard x in p.questions) {
-      add(x.target);
-    }
-    for (final GrammarNote g in p.grammar) {
-      add(g.ex.isEmpty ? g.topic : g.ex);
-    }
-    for (final ClassifierCard c in p.classifiers) {
-      add(c.ex.isEmpty ? c.classifier : c.ex);
-    }
-    for (final ToneNote t in p.pronunciation) {
-      add(t.ex.isEmpty ? t.sound : t.ex);
-    }
-    return out.toList();
   }
 
   @override

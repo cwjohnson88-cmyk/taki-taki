@@ -113,7 +113,15 @@ def pick_voices(mt, locale, gender, key):
         tier(v["name"]), v["name"]))
     if not voices:
         raise RuntimeError(f"no {want} voice for {mt}")
-    ranked = [(v["name"], v["languageCodes"][0]) for v in voices]
+    # One voice per TIER (best Chirp3, then Wavenet, Neural2, Standard...) so the
+    # fallback actually changes voice TYPE — some Chirp3-HD voices won't speak bare
+    # vowels (Russian а/и/ы/э) but Wavenet/Standard do.
+    by_tier = {}
+    for v in voices:
+        t = tier(v["name"])
+        if t not in by_tier:
+            by_tier[t] = (v["name"], v["languageCodes"][0])
+    ranked = [by_tier[t] for t in sorted(by_tier)]
     _voice_cache[ck] = ranked
     return ranked
 
