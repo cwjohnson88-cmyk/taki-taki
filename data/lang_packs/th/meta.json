@@ -1,0 +1,11 @@
+{
+  "name": "Thai",
+  "nativeName": "ไทย",
+  "script": "thai",
+  "mtCode": "th",
+  "version": 1,
+  "asr": {
+    "id": "sherpa-onnx-zipformer-thai-2024-06-20",
+    "note": "dedicated Thai recognizer; files wired when the per-language ASR lands"
+  }
+}

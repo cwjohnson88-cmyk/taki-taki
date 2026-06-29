@@ -1,0 +1,659 @@
+{
+  "code": "th",
+  "name": "Thai",
+  "nativeName": "ไทย",
+  "script": "thai",
+  "mtCode": "th",
+  "version": 1,
+  "asr": {
+    "id": "sherpa-onnx-zipformer-thai-2024-06-20",
+    "note": "dedicated Thai recognizer; files wired when the per-language ASR lands"
+  },
+  "phrasebook": [
+    {
+      "cat": "greeting",
+      "en": "Hello",
+      "t": "สวัสดีครับ",
+      "pron": "sà-wàt-dii khráp",
+      "g": "m"
+    },
+    {
+      "cat": "greeting",
+      "en": "Thank you",
+      "t": "ขอบคุณครับ",
+      "pron": "khàawp-khun khráp",
+      "g": "m"
+    },
+    {
+      "cat": "greeting",
+      "en": "Yes",
+      "t": "ใช่",
+      "pron": "châi",
+      "g": "n"
+    },
+    {
+      "cat": "greeting",
+      "en": "No",
+      "t": "ไม่",
+      "pron": "mâi",
+      "g": "n"
+    },
+    {
+      "cat": "greeting",
+      "en": "Sorry / Excuse me",
+      "t": "ขอโทษครับ",
+      "pron": "khǎaw-thôot khráp",
+      "g": "m"
+    },
+    {
+      "cat": "courtesy",
+      "en": "Never mind / It's okay",
+      "t": "ไม่เป็นไร",
+      "pron": "mâi bpen rai",
+      "g": "n"
+    },
+    {
+      "cat": "courtesy",
+      "en": "Do you speak English?",
+      "t": "พูดภาษาอังกฤษได้ไหมครับ",
+      "pron": "phûut phaa-sǎa ang-grìt dâi mǎi khráp",
+      "g": "m"
+    },
+    {
+      "cat": "courtesy",
+      "en": "I don't understand",
+      "t": "ผมไม่เข้าใจครับ",
+      "pron": "phǒm mâi khâo-jai khráp",
+      "g": "m"
+    },
+    {
+      "cat": "money",
+      "en": "How much is it?",
+      "t": "เท่าไหร่ครับ",
+      "pron": "thâo-rài khráp",
+      "g": "m"
+    },
+    {
+      "cat": "money",
+      "en": "Too expensive",
+      "t": "แพงไปครับ",
+      "pron": "phaeng bpai khráp",
+      "g": "m"
+    },
+    {
+      "cat": "money",
+      "en": "Can you lower the price?",
+      "t": "ลดได้ไหมครับ",
+      "pron": "lót dâi mǎi khráp",
+      "g": "m"
+    },
+    {
+      "cat": "food",
+      "en": "Not spicy please",
+      "t": "ไม่เผ็ดครับ",
+      "pron": "mâi phèt khráp",
+      "g": "m"
+    },
+    {
+      "cat": "food",
+      "en": "Delicious",
+      "t": "อร่อย",
+      "pron": "à-ràauy",
+      "g": "n"
+    },
+    {
+      "cat": "directions",
+      "en": "Where is the bathroom?",
+      "t": "ห้องน้ำอยู่ที่ไหนครับ",
+      "pron": "hâawng-náam yùu thîi-nǎi khráp",
+      "g": "m"
+    },
+    {
+      "cat": "emergency",
+      "en": "I need a doctor",
+      "t": "ผมต้องการหมอครับ",
+      "pron": "phǒm dtâwng-gaan mǎaw khráp",
+      "g": "m"
+    },
+    {
+      "cat": "emergency",
+      "en": "Help!",
+      "t": "ช่วยด้วย",
+      "pron": "chûay dûay",
+      "g": "n"
+    },
+    {
+      "cat": "emergency",
+      "en": "I'm lost",
+      "t": "ผมหลงทางครับ",
+      "pron": "phǒm lǒng-thaang khráp",
+      "g": "m"
+    },
+    {
+      "cat": "emergency",
+      "en": "Call the police",
+      "t": "เรียกตำรวจครับ",
+      "pron": "rîak dtam-rùat khráp",
+      "g": "m"
+    },
+    {
+      "cat": "emergency",
+      "en": "I'm allergic to peanuts",
+      "t": "ผมแพ้ถั่วครับ",
+      "pron": "phǒm pháe thùa khráp",
+      "g": "m"
+    },
+    {
+      "cat": "health",
+      "en": "Where is the hospital?",
+      "t": "โรงพยาบาลอยู่ที่ไหนครับ",
+      "pron": "roong-phá-yaa-baan yùu thîi-nǎi khráp",
+      "g": "m"
+    }
+  ],
+  "survival": [
+    {
+      "cat": "directions",
+      "en": "Where is the bathroom?",
+      "t": "ห้องน้ำอยู่ที่ไหนครับ",
+      "pron": "hâawng-náam yùu thîi-nǎi khráp",
+      "g": "m"
+    },
+    {
+      "cat": "emergency",
+      "en": "I need a doctor",
+      "t": "ผมต้องการหมอครับ",
+      "pron": "phǒm dtâwng-gaan mǎaw khráp",
+      "g": "m"
+    },
+    {
+      "cat": "emergency",
+      "en": "Help!",
+      "t": "ช่วยด้วย",
+      "pron": "chûay dûay",
+      "g": "n"
+    },
+    {
+      "cat": "emergency",
+      "en": "I'm lost",
+      "t": "ผมหลงทางครับ",
+      "pron": "phǒm lǒng-thaang khráp",
+      "g": "m"
+    },
+    {
+      "cat": "emergency",
+      "en": "Call the police",
+      "t": "เรียกตำรวจครับ",
+      "pron": "rîak dtam-rùat khráp",
+      "g": "m"
+    },
+    {
+      "cat": "emergency",
+      "en": "I'm allergic to peanuts",
+      "t": "ผมแพ้ถั่วครับ",
+      "pron": "phǒm pháe thùa khráp",
+      "g": "m"
+    },
+    {
+      "cat": "health",
+      "en": "Where is the hospital?",
+      "t": "โรงพยาบาลอยู่ที่ไหนครับ",
+      "pron": "roong-phá-yaa-baan yùu thîi-nǎi khráp",
+      "g": "m"
+    }
+  ],
+  "numbers": [
+    {
+      "v": 0,
+      "w": "ศูนย์",
+      "pron": "sǔun"
+    },
+    {
+      "v": 1,
+      "w": "หนึ่ง",
+      "pron": "nèung"
+    },
+    {
+      "v": 2,
+      "w": "สอง",
+      "pron": "sǎawng"
+    },
+    {
+      "v": 3,
+      "w": "สาม",
+      "pron": "sǎam"
+    },
+    {
+      "v": 4,
+      "w": "สี่",
+      "pron": "sìi"
+    },
+    {
+      "v": 5,
+      "w": "ห้า",
+      "pron": "hâa"
+    },
+    {
+      "v": 6,
+      "w": "หก",
+      "pron": "hòk"
+    },
+    {
+      "v": 7,
+      "w": "เจ็ด",
+      "pron": "jèt"
+    },
+    {
+      "v": 8,
+      "w": "แปด",
+      "pron": "bpàet"
+    },
+    {
+      "v": 9,
+      "w": "เก้า",
+      "pron": "gâo"
+    },
+    {
+      "v": 10,
+      "w": "สิบ",
+      "pron": "sìp"
+    },
+    {
+      "v": 11,
+      "w": "สิบเอ็ด",
+      "pron": "sìp-èt",
+      "note": "-เอ็ด (èt) replaces หนึ่ง for the '1' in 11,21,31…"
+    },
+    {
+      "v": 20,
+      "w": "ยี่สิบ",
+      "pron": "yîi-sìp"
+    },
+    {
+      "v": 30,
+      "w": "สามสิบ",
+      "pron": "sǎam-sìp"
+    },
+    {
+      "v": 40,
+      "w": "สี่สิบ",
+      "pron": "sìi-sìp"
+    },
+    {
+      "v": 50,
+      "w": "ห้าสิบ",
+      "pron": "hâa-sìp"
+    },
+    {
+      "v": 100,
+      "w": "ร้อย",
+      "pron": "ráauy",
+      "note": "หนึ่งร้อย = one hundred"
+    },
+    {
+      "v": 1000,
+      "w": "พัน",
+      "pron": "phan"
+    },
+    {
+      "v": 10000,
+      "w": "หมื่น",
+      "pron": "mèun"
+    },
+    {
+      "v": 100000,
+      "w": "แสน",
+      "pron": "sǎen"
+    },
+    {
+      "v": 1000000,
+      "w": "ล้าน",
+      "pron": "láan"
+    }
+  ],
+  "alphabet": [
+    {
+      "c": "ก",
+      "name": "ก ไก่",
+      "pron": "gɔɔ gài",
+      "ex": {
+        "w": "ไก่",
+        "m": "chicken"
+      }
+    },
+    {
+      "c": "ข",
+      "name": "ข ไข่",
+      "pron": "khɔ̌ɔ khài",
+      "ex": {
+        "w": "ไข่",
+        "m": "egg"
+      }
+    },
+    {
+      "c": "ค",
+      "name": "ค ควาย",
+      "pron": "khɔɔ khwaai",
+      "ex": {
+        "w": "ควาย",
+        "m": "buffalo"
+      }
+    },
+    {
+      "c": "ง",
+      "name": "ง งู",
+      "pron": "ngɔɔ nguu",
+      "ex": {
+        "w": "งู",
+        "m": "snake"
+      }
+    },
+    {
+      "c": "จ",
+      "name": "จ จาน",
+      "pron": "jɔɔ jaan",
+      "ex": {
+        "w": "จาน",
+        "m": "plate"
+      }
+    },
+    {
+      "c": "ช",
+      "name": "ช ช้าง",
+      "pron": "chɔɔ cháang",
+      "ex": {
+        "w": "ช้าง",
+        "m": "elephant"
+      }
+    },
+    {
+      "c": "ด",
+      "name": "ด เด็ก",
+      "pron": "dɔɔ dèk",
+      "ex": {
+        "w": "เด็ก",
+        "m": "child"
+      }
+    },
+    {
+      "c": "ต",
+      "name": "ต เต่า",
+      "pron": "dtɔɔ dtào",
+      "ex": {
+        "w": "เต่า",
+        "m": "turtle"
+      }
+    },
+    {
+      "c": "ท",
+      "name": "ท ทหาร",
+      "pron": "thɔɔ thá-hǎan",
+      "ex": {
+        "w": "ทหาร",
+        "m": "soldier"
+      }
+    },
+    {
+      "c": "น",
+      "name": "น หนู",
+      "pron": "nɔɔ nǔu",
+      "ex": {
+        "w": "หนู",
+        "m": "mouse"
+      }
+    },
+    {
+      "c": "บ",
+      "name": "บ ใบไม้",
+      "pron": "bɔɔ bai-máai",
+      "ex": {
+        "w": "ใบไม้",
+        "m": "leaf"
+      }
+    },
+    {
+      "c": "ป",
+      "name": "ป ปลา",
+      "pron": "bpɔɔ bplaa",
+      "ex": {
+        "w": "ปลา",
+        "m": "fish"
+      }
+    },
+    {
+      "c": "ม",
+      "name": "ม ม้า",
+      "pron": "mɔɔ máa",
+      "ex": {
+        "w": "ม้า",
+        "m": "horse"
+      }
+    },
+    {
+      "c": "ร",
+      "name": "ร เรือ",
+      "pron": "rɔɔ rʉa",
+      "ex": {
+        "w": "เรือ",
+        "m": "boat"
+      }
+    },
+    {
+      "c": "ล",
+      "name": "ล ลิง",
+      "pron": "lɔɔ ling",
+      "ex": {
+        "w": "ลิง",
+        "m": "monkey"
+      }
+    },
+    {
+      "c": "ว",
+      "name": "ว แหวน",
+      "pron": "wɔɔ wǎen",
+      "ex": {
+        "w": "แหวน",
+        "m": "ring"
+      }
+    },
+    {
+      "c": "ส",
+      "name": "ส เสือ",
+      "pron": "sɔ̌ɔ sʉ̌a",
+      "ex": {
+        "w": "เสือ",
+        "m": "tiger"
+      }
+    },
+    {
+      "c": "ห",
+      "name": "ห หีบ",
+      "pron": "hɔ̌ɔ hìip",
+      "ex": {
+        "w": "หีบ",
+        "m": "chest"
+      }
+    },
+    {
+      "c": "อ",
+      "name": "อ อ่าง",
+      "pron": "ʔɔɔ àang",
+      "ex": {
+        "w": "อ่าง",
+        "m": "basin"
+      }
+    }
+  ],
+  "vocab": [
+    {
+      "deck": "Food & drink",
+      "en": "rice",
+      "t": "ข้าว",
+      "pron": "khâao",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "water",
+      "t": "น้ำ",
+      "pron": "náam",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "coffee",
+      "t": "กาแฟ",
+      "pron": "gaa-fae",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "chicken",
+      "t": "ไก่",
+      "pron": "gài",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "noodles",
+      "t": "ก๋วยเตี๋ยว",
+      "pron": "gǔay-dtǐao",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "beer",
+      "t": "เบียร์",
+      "pron": "bia",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "fruit",
+      "t": "ผลไม้",
+      "pron": "phǒn-lá-máai",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "taxi",
+      "t": "แท็กซี่",
+      "pron": "tháek-sîi",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "hotel",
+      "t": "โรงแรม",
+      "pron": "roong-raem",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "airport",
+      "t": "สนามบิน",
+      "pron": "sà-nǎam-bin",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "left",
+      "t": "ซ้าย",
+      "pron": "sáai",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "right",
+      "t": "ขวา",
+      "pron": "khwǎa",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "straight ahead",
+      "t": "ตรงไป",
+      "pron": "dtrong bpai",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "today",
+      "t": "วันนี้",
+      "pron": "wan-níi",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "tomorrow",
+      "t": "พรุ่งนี้",
+      "pron": "phrûng-níi",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "now",
+      "t": "ตอนนี้",
+      "pron": "dtaawn-níi",
+      "ex": ""
+    }
+  ],
+  "culture": [
+    {
+      "topic": "The wai",
+      "tip": "Greet with a 'wai' — palms together, slight bow. Return one when offered; higher hands = more respect."
+    },
+    {
+      "topic": "Heads and feet",
+      "tip": "The head is sacred — don't touch anyone's head. Feet are lowest — don't point your feet at people or images of the Buddha."
+    },
+    {
+      "topic": "The monarchy",
+      "tip": "Always speak respectfully of the King and royal family — disrespect is a serious crime (lèse-majesté)."
+    },
+    {
+      "topic": "Temples",
+      "tip": "Dress modestly (cover shoulders/knees), remove shoes before entering, and women should never touch a monk."
+    },
+    {
+      "topic": "Stay cool",
+      "tip": "Keeping calm and smiling ('jai yen') matters; losing your temper makes others lose face. 'Mai pen rai' = no worries."
+    },
+    {
+      "topic": "Pointing",
+      "tip": "Don't point at people with a finger; gesture with your whole hand. Beckon with the palm down, not up."
+    }
+  ],
+  "pronunciation": [
+    {
+      "sound": "Mid tone",
+      "desc": "Flat, level pitch (เสียงสามัญ)",
+      "ex": "คา",
+      "exPron": "khaa"
+    },
+    {
+      "sound": "Low tone",
+      "desc": "Low, steady pitch (เสียงเอก)",
+      "ex": "ข่า",
+      "exPron": "khàa"
+    },
+    {
+      "sound": "Falling tone",
+      "desc": "Starts high, drops (เสียงโท)",
+      "ex": "ข้า",
+      "exPron": "khâa"
+    },
+    {
+      "sound": "High tone",
+      "desc": "High pitch (เสียงตรี)",
+      "ex": "ค้า",
+      "exPron": "kháa"
+    },
+    {
+      "sound": "Rising tone",
+      "desc": "Dips then rises, like a question (เสียงจัตวา)",
+      "ex": "ขา",
+      "exPron": "khǎa"
+    }
+  ]
+}
