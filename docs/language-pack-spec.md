@@ -39,8 +39,20 @@ Two roles (same format, different required parts):
    1,000, 10,000 (+ language-appropriate units, e.g. Thai หมื่น/แสน/ล้าน), each with the
    word, pronunciation, audio; plus core money phrases ("how much?", "too expensive",
    "the bill", currency).
-7. **Manifest/metadata** — code, name, native name, script, version, byte sizes, and
-   which parts are included, for the download UI + updates.
+7. **Core vocab decks** — themed word flashcards beyond set phrases: food, places,
+   time/days, family, body, colors, common verbs, common adjectives. Builds real
+   vocabulary. Same card shape as alphabet/numbers (word + pronunciation + audio + example).
+8. **Survival / emergency mini-kit** — an always-offline, one-tap set of the
+   highest-stakes lines: medical & allergies, police/embassy, "I'm lost", dietary
+   needs, "call a doctor", basic directions. Curated subset flagged from the phrasebook
+   so it's instantly reachable.
+9. **Culture & etiquette notes** — short per-language tips: greetings/bowing/tipping,
+   taboos, formality levels, gestures — so users communicate appropriately, not just
+   literally.
+10. **Pronunciation / tones guide** — a short guide to the sound system (e.g. Thai's 5
+    tones, Spanish rolled R) with audio drills, so users are actually understood.
+11. **Manifest/metadata** — code, name, native name, script, version, byte sizes, and
+    which parts are included, for the download UI + updates.
 
 ---
 
@@ -51,10 +63,14 @@ script compiles to one JSON pack the app downloads.
 
 ```
 data/lang_packs/th/
-  phrases.csv      # category, en, target, pronunciation, gender, formality, status
+  phrases.csv      # category, en, target, pronunciation, gender, formality, status, survival
   alphabet.csv     # glyph, name, pronunciation, example_word, example_meaning
   numbers.csv      # value, word, pronunciation, note
+  vocab.csv        # deck, en, target, pronunciation, example   (themed word decks)
+  culture.csv      # topic, tip                                  (etiquette notes)
+  pronunciation.csv# sound, description, example_word, example_pron  (+ tones)
   meta.yaml        # name, nativeName, script, asrModelId, mtCode, version
+  # Survival kit = phrases.csv rows flagged survival=1 (no separate file).
 ```
 
 Built pack JSON (`<code>.pack.json`):
