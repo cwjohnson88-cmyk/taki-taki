@@ -14,6 +14,7 @@ import 'package:receive_sharing_intent/receive_sharing_intent.dart';
 import 'app_prefs.dart';
 import 'audio/audio_route.dart';
 import 'languages.dart';
+import 'net/net_status.dart';
 import 'phrasebook/phrasebook.dart';
 import 'phrasebook/thai_gender.dart';
 import 'pipeline/adapters/cloud_turn_recognizer.dart';
@@ -146,11 +147,17 @@ class _TranslationAppState extends State<TranslationApp> {
             HybridTranslator(
               GoogleCloudTranslator(() => widget.prefs.googleApiKey),
               OfflineTranslator(),
-              (_) => widget.prefs.googleApiKey.isNotEmpty,
+              // Cloud only when online — offline goes straight to ML Kit (no
+              // multi-second cloud timeout before falling back).
+              (_) => widget.prefs.googleApiKey.isNotEmpty &&
+                  NetStatus.instance.isOnline,
             ),
             () => genderFromString(widget.prefs.ownerGender),
           ),
-          (tgt) => widget.prefs.geminiApiKey.isNotEmpty && needsLlmForGender(tgt),
+          (tgt) =>
+              widget.prefs.geminiApiKey.isNotEmpty &&
+              NetStatus.instance.isOnline &&
+              needsLlmForGender(tgt),
         ),
         () => genderFromString(widget.prefs.ownerGender),
       ),
@@ -160,7 +167,9 @@ class _TranslationAppState extends State<TranslationApp> {
         GoogleCloudTts(() => widget.prefs.googleApiKey,
             gain: () => widget.prefs.volumeBoost),
         OfflineSynthesizer(),
-        () => widget.prefs.googleApiKey.isNotEmpty,
+        // Cloud voices only when online — offline uses the device voice instantly
+        // instead of waiting out a cloud-TTS timeout.
+        () => widget.prefs.googleApiKey.isNotEmpty && NetStatus.instance.isOnline,
       ),
       AudioRoute(),
       myLang: my,
