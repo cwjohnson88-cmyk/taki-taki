@@ -81,18 +81,21 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
   /// Clean text for speech: drop "(english glosses)", never read a "/" (speak the
   /// words with a short pause), and for non-Latin scripts drop stray Latin so e.g.
   /// Russian Sounds and Spanish gender read only the target word.
-  String _clean(String s) {
+  String _clean(String s, {bool stripLatin = true}) {
     s = s.replaceAll(RegExp(r'\([^)]*\)'), ' '); // parenthetical glosses
     s = s.replaceAll(RegExp(r'\s*[/|]\s*'), ', '); // slash -> pause, not "slash"
-    if (_nonLatin) s = s.replaceAll(RegExp(r'[A-Za-z]+'), ' '); // drop Latin
+    // Drop stray Latin (English glosses) for non-Latin scripts — but NOT for
+    // alphabet names, which must be spoken verbatim (a Latin look-alike letter
+    // name would otherwise be stripped to silence).
+    if (_nonLatin && stripLatin) s = s.replaceAll(RegExp(r'[A-Za-z]+'), ' ');
     s = s.replaceAll(RegExp(r'(,\s*)+,'), ', '); // collapse repeated commas
     s = s.replaceAll(RegExp(r'\s+'), ' ').trim();
     s = s.replaceAll(RegExp(r'^[\s,]+|[\s,]+$'), '');
     return s;
   }
 
-  void _say(String key, String raw) {
-    final String text = _clean(raw);
+  void _say(String key, String raw, {bool stripLatin = true}) {
+    final String text = _clean(raw, stripLatin: stripLatin);
     if (text.isEmpty) return;
     _sub?.cancel();
     _tts.stop();
@@ -202,7 +205,8 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
               // Speak ONLY the letter's name/sound — never the example word it
               // represents. (Thai letter names traditionally include their word,
               // e.g. ก ไก่ — that's correct; Latin/Cyrillic names are bare.)
-              onTap: () => _say(key, a.name),
+              // stripLatin:false so a name is spoken verbatim, never silenced.
+              onTap: () => _say(key, a.name, stripLatin: false),
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
                 child: Center(
