@@ -581,10 +581,12 @@ class GoogleCloudTts implements Synthesizer, Preparable {
       final String mt = languageFor(lang).mtCode;
       final String g = gender == 'female' ? 'f' : 'm';
       final String h = _stableHash('$mt|$g|$rate|$text');
-      final ByteData d =
-          await rootBundle.load('assets/lang_packs/audio/$mt/$h.mp3');
+      final String path = 'assets/lang_packs/audio/$mt/$h.mp3';
+      debugPrint('[TTSLOG] bundled-try "$text" -> $path');
+      final ByteData d = await rootBundle.load(path);
       return d.buffer.asUint8List(d.offsetInBytes, d.lengthInBytes);
-    } catch (_) {
+    } catch (e) {
+      debugPrint('[TTSLOG] bundled-miss: $e');
       return null;
     }
   }
@@ -636,14 +638,20 @@ class GoogleCloudTts implements Synthesizer, Preparable {
     return File('${d.path}/${_stableHash('$mt|$g|$rate|$text')}.wav');
   }
 
-  /// Deterministic 64-bit FNV-1a so cache filenames are stable across runs.
+  /// Deterministic 64-bit FNV-1a, rendered as UNSIGNED hex with no leading zeros —
+  /// must byte-for-byte match Python's format(h,'x') used by tools/render_pack_audio
+  /// so bundled-audio filenames line up. (Dart ints are signed: toRadixString on a
+  /// high-bit-set value yields "-..." which would never match the bundle.)
   String _stableHash(String s) {
     int h = 0xcbf29ce484222325;
     for (final int b in utf8.encode(s)) {
       h = (h ^ b) & 0xFFFFFFFFFFFFFFFF;
       h = (h * 0x100000001b3) & 0xFFFFFFFFFFFFFFFF;
     }
-    return h.toUnsigned(64).toRadixString(16);
+    final int hi = (h >> 32) & 0xFFFFFFFF; // top 32 bits, unsigned
+    final int lo = h & 0xFFFFFFFF; // low 32 bits, unsigned
+    if (hi == 0) return lo.toRadixString(16);
+    return hi.toRadixString(16) + lo.toRadixString(16).padLeft(8, '0');
   }
 
   /// Warm the on-device cache for a set of phrases (e.g. a whole flashcard pack)
