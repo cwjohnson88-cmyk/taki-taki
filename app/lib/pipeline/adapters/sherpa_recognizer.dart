@@ -57,7 +57,7 @@ class SherpaRecognizer implements SpeechRecognizer {
           ),
           tokens: p.tokens,
           modelType: 'whisper',
-          numThreads: 2,
+          numThreads: 4, // Mediatek/Snapdragon have several cores — decode faster
           debug: false,
         ),
       ),
@@ -65,7 +65,7 @@ class SherpaRecognizer implements SpeechRecognizer {
     final sherpa.VadModelConfig vadCfg = sherpa.VadModelConfig(
       sileroVad: sherpa.SileroVadModelConfig(
         model: p.vad,
-        minSilenceDuration: 0.6,
+        minSilenceDuration: 0.4, // end the turn sooner after you stop talking
         minSpeechDuration: 0.25,
       ),
       numThreads: 1,
