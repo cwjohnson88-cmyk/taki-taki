@@ -51,7 +51,13 @@ Two roles (same format, different required parts):
    literally.
 10. **Pronunciation / tones guide** — a short guide to the sound system (e.g. Thai's 5
     tones, Spanish rolled R) with audio drills, so users are actually understood.
-11. **Manifest/metadata** — code, name, native name, script, version, byte sizes, and
+11. **Language-specific sections** — features unique to a language. For **Thai**:
+    **classifiers** (ลักษณนาม / measure words) — Thai requires a specific classifier when
+    counting a noun (noun + number + classifier, e.g. น้ำ สอง ขวด = "two bottles of water").
+    A strong list of the most common ones (`classifiers.csv`: classifier, pronunciation,
+    used_for, example, example_en) ships in the Thai pack. Other languages add their own
+    (e.g. CJK counters, gendered articles) as needed.
+12. **Manifest/metadata** — code, name, native name, script, version, byte sizes, and
     which parts are included, for the download UI + updates.
 
 ---

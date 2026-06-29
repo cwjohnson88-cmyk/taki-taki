@@ -80,6 +80,12 @@ def build(code):
          "ex": r.get("example_word", ""), "exPron": r.get("example_pron", "")}
         for r in _rows(os.path.join(base, "pronunciation.csv"))
     ]
+    classifiers = [
+        {"c": r["classifier"], "pron": r.get("pronunciation", ""),
+         "use": r.get("used_for", ""), "ex": r.get("example", ""),
+         "exEn": r.get("example_en", "")}
+        for r in _rows(os.path.join(base, "classifiers.csv"))
+    ]
 
     pack = {
         "code": code,
@@ -96,6 +102,7 @@ def build(code):
         "vocab": vocab,
         "culture": culture,
         "pronunciation": pronunciation,
+        "classifiers": classifiers,
     }
 
     out = os.path.join(base, f"{code}.pack.json")
