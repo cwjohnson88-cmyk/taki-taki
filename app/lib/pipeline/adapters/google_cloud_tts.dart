@@ -45,10 +45,21 @@ class GoogleCloudTts implements Synthesizer, Preparable {
   /// PCM before playback — louder on any phone/route (incl. the quiet Bluetooth
   /// SCO call stream where the media-volume slider has no effect).
   GoogleCloudTts(this._apiKey,
-      {this.mixWithOthers = false, this.forceMedia = false, this.gain});
+      {this.mixWithOthers = false,
+      this.forceMedia = false,
+      this.lowLatency = false,
+      this.gain});
 
   final String Function() _apiKey;
   final bool mixWithOthers;
+
+  /// Use Android's low-latency (SoundPool) path instead of the MediaPlayer. The
+  /// MediaPlayer offloads audio (NuPlayer), and that offload warm-up garbles very
+  /// short clips into a "whoosh" — bad for flashcards (single letters/words).
+  /// SoundPool plays short clips instantly and cleanly. No position events, so
+  /// don't use this where karaoke highlighting is needed (Learn/Practice).
+  final bool lowLatency;
+  bool _lowLatencySet = false;
 
   /// Force a MEDIA / NORMAL-mode audio session so playback stays on the A2DP
   /// Bluetooth earbuds (stereo, pannable) even while the phone mic is recording —
@@ -129,6 +140,13 @@ class GoogleCloudTts implements Synthesizer, Preparable {
 
         // Play from a temp WAV file — far more reliable than streaming bytes
         // (which crackled on Android).
+        // SoundPool path for short clips — set once, before any playback.
+        if (lowLatency && !_lowLatencySet) {
+          try {
+            await _player.setPlayerMode(PlayerMode.lowLatency);
+          } catch (_) {}
+          _lowLatencySet = true;
+        }
         await _player.setVolume(1.0);
         final Directory dir = await getTemporaryDirectory();
         _fileSlot = (_fileSlot + 1) % 3; // rotate so the playing file isn't reused

@@ -47,9 +47,11 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
   String? _playingKey; // which card is currently lit / playing
   StreamSubscription<dynamic>? _sub;
 
+  Timer? _clearTimer;
+
   late final Synthesizer _tts = HybridSynthesizer(
     GoogleCloudTts(() => widget.prefs.googleApiKey,
-        gain: () => widget.prefs.volumeBoost),
+        gain: () => widget.prefs.volumeBoost, lowLatency: true),
     OfflineSynthesizer(),
     () => widget.prefs.googleApiKey.isNotEmpty && NetStatus.instance.isOnline,
   );
@@ -73,6 +75,7 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
 
   @override
   void dispose() {
+    _clearTimer?.cancel();
     _sub?.cancel();
     _tts.stop();
     super.dispose();
@@ -106,9 +109,14 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
     if (!mounted) return;
     setState(() => _playingKey = key);
     void clear() {
+      _clearTimer?.cancel();
       if (mounted && _playingKey == key) setState(() => _playingKey = null);
     }
 
+    // SoundPool doesn't always emit a completion event, so clear the highlight on
+    // a timer too (the audio still plays; this just un-highlights the card).
+    _clearTimer?.cancel();
+    _clearTimer = Timer(const Duration(seconds: 6), clear);
     _sub = _tts
         .speak(text, widget.lang, voiceGender: widget.prefs.ownerGender)
         .listen((_) {}, onError: (_) => clear(), onDone: clear);
