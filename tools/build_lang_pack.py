@@ -39,7 +39,9 @@ def build(code):
     # are available for browsing/Learn (flag them "needs review" in the UI).
     phrases = []
     survival = []
-    for r in _rows(os.path.join(base, "phrases.csv")):
+    phrase_rows = _rows(os.path.join(base, "phrases.csv")) + \
+        _rows(os.path.join(base, "corpus.csv"))  # curated + bulk corpus
+    for r in phrase_rows:
         entry = {
             "cat": r.get("category", ""),
             "en": r["en"],
