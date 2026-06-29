@@ -16,6 +16,7 @@ import 'package:flutter/foundation.dart';
 
 import '../pipeline_events.dart';
 import '../speech_recognizer.dart';
+import 'platform_speech_recognizer.dart';
 
 class HybridSpeechRecognizer implements SpeechRecognizer {
   HybridSpeechRecognizer(this._cloud, this._device, this._cloudUnlocked);
@@ -41,10 +42,15 @@ class HybridSpeechRecognizer implements SpeechRecognizer {
   Stream<AsrEvent> start(LangCode sourceLang) {
     final StreamController<AsrEvent> out = StreamController<AsrEvent>();
     () async {
-      final bool useCloud = _cloudUnlocked() && await _online();
+      final bool online = await _online();
+      final bool useCloud = _cloudUnlocked() && online;
       if (out.isClosed) return;
+      // Offline → use the phone's on-device speech model (no network); online but
+      // free-tier → device network recognizer (broad coverage).
+      final SpeechRecognizer dev = _device;
+      if (dev is PlatformSpeechRecognizer) dev.onDevice = !online;
       if (!useCloud) {
-        debugPrint('[asr] device (unlocked=${_cloudUnlocked()})');
+        debugPrint('[asr] device (unlocked=${_cloudUnlocked()} online=$online)');
         _active = _device;
         _pipe(_device.start(sourceLang), out);
         return;

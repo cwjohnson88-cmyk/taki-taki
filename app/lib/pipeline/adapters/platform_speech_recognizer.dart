@@ -36,6 +36,11 @@ class PlatformSpeechRecognizer implements SpeechRecognizer, Preparable {
   final Duration? pauseFor;
   final Duration listenFor;
 
+  /// Force the phone's ON-DEVICE speech model (no network). Set true for offline
+  /// use (airplane mode / no signal); requires the language's offline model to be
+  /// installed on the phone. Mutable so the hybrid can flip it per turn.
+  bool onDevice = false;
+
   final SpeechToText _stt = SpeechToText();
   bool _initialized = false;
 
@@ -96,8 +101,9 @@ class PlatformSpeechRecognizer implements SpeechRecognizer, Preparable {
             localeId: _toLocaleId(sourceLang),
             listenMode: ListenMode.dictation,
             cancelOnError: true,
-            // onDevice:false for now — see file header TODO(privacy).
-            onDevice: false,
+            // Network recognizer by default (broad language coverage); the hybrid
+            // flips this true when offline to use the on-device model.
+            onDevice: onDevice,
             listenFor: listenFor,
             pauseFor: pauseFor,
           ),
