@@ -18,6 +18,7 @@ import 'package:flutter/foundation.dart';
 import 'package:record/record.dart';
 import 'package:sherpa_onnx/sherpa_onnx.dart' as sherpa;
 
+import '../../languages.dart';
 import '../pipeline_events.dart';
 import '../speech_recognizer.dart';
 import 'offline_model_store.dart';
@@ -107,7 +108,12 @@ class SherpaRecognizer implements SpeechRecognizer {
         }
         return;
       }
-      _toWorker!.send(<String, dynamic>{'cmd': 'reset'});
+      // Tell the worker which language to FORCE (we know it in Quick Chat) so
+      // Whisper doesn't auto-detect + mislabel (e.g. Thai heard as Vietnamese).
+      _toWorker!.send(<String, dynamic>{
+        'cmd': 'reset',
+        'lang': languageFor(sourceLang).mtCode,
+      });
       final Stream<Uint8List> pcm = await _rec.startStream(
         const RecordConfig(
           encoder: AudioEncoder.pcm16bits,
@@ -169,30 +175,69 @@ void _workerMain(SendPort mainPort) {
   final ReceivePort rp = ReceivePort();
   mainPort.send(rp.sendPort);
 
-  sherpa.OfflineRecognizer? recognizer;
+  String enc = '', dec = '', tok = '';
   sherpa.VoiceActivityDetector? vad;
   int window = 512;
   final List<double> windowBuf = <double>[]; // samples awaiting a full VAD window
+
+  // One recognizer per FORCED language (Whisper language baked at creation).
+  // Cache the active conversation pair; evict the least-recently-used beyond 2.
+  final Map<String, sherpa.OfflineRecognizer> recs =
+      <String, sherpa.OfflineRecognizer>{};
+  final List<String> lru = <String>[];
+  String curLang = 'en';
+
+  sherpa.OfflineRecognizer recFor(String lang) {
+    final sherpa.OfflineRecognizer? hit = recs[lang];
+    if (hit != null) {
+      lru
+        ..remove(lang)
+        ..add(lang);
+      return hit;
+    }
+    while (lru.length >= 2) {
+      final String old = lru.removeAt(0);
+      try {
+        recs.remove(old)?.free();
+      } catch (_) {}
+    }
+    final Stopwatch sw = Stopwatch()..start();
+    final sherpa.OfflineRecognizer rec = sherpa.OfflineRecognizer(
+      sherpa.OfflineRecognizerConfig(
+        model: sherpa.OfflineModelConfig(
+          whisper: sherpa.OfflineWhisperModelConfig(
+            encoder: enc,
+            decoder: dec,
+            language: lang, // FORCE the language — no auto-detect mislabel
+          ),
+          tokens: tok,
+          modelType: 'whisper',
+          numThreads: 4,
+          debug: false,
+        ),
+      ),
+    );
+    debugPrint('[sherpa] loaded "$lang" recognizer in ${sw.elapsedMilliseconds}ms');
+    recs[lang] = rec;
+    lru.add(lang);
+    return rec;
+  }
+
+  void emitFor(Float32List samples) {
+    mainPort.send(<String, dynamic>{
+      'r': 'final',
+      'text': _decode(recFor(curLang), samples),
+    });
+  }
 
   rp.listen((dynamic msg) {
     final Map<dynamic, dynamic> m = msg as Map<dynamic, dynamic>;
     switch (m['cmd']) {
       case 'init':
         sherpa.initBindings();
-        recognizer = sherpa.OfflineRecognizer(
-          sherpa.OfflineRecognizerConfig(
-            model: sherpa.OfflineModelConfig(
-              whisper: sherpa.OfflineWhisperModelConfig(
-                encoder: m['encoder'] as String,
-                decoder: m['decoder'] as String,
-              ),
-              tokens: m['tokens'] as String,
-              modelType: 'whisper',
-              numThreads: 4,
-              debug: false,
-            ),
-          ),
-        );
+        enc = m['encoder'] as String;
+        dec = m['decoder'] as String;
+        tok = m['tokens'] as String;
         final sherpa.VadModelConfig vadCfg = sherpa.VadModelConfig(
           sileroVad: sherpa.SileroVadModelConfig(
             model: m['vad'] as String,
@@ -207,6 +252,7 @@ void _workerMain(SendPort mainPort) {
         mainPort.send(<String, dynamic>{'r': 'ready'});
 
       case 'reset':
+        curLang = (m['lang'] as String?) ?? curLang;
         windowBuf.clear();
         try {
           vad?.clear();
@@ -228,10 +274,7 @@ void _workerMain(SendPort mainPort) {
         while (!v.isEmpty()) {
           final Float32List samples = v.front().samples;
           v.pop();
-          mainPort.send(<String, dynamic>{
-            'r': 'final',
-            'text': _decode(recognizer!, samples),
-          });
+          emitFor(samples);
         }
 
       case 'finish':
@@ -245,12 +288,13 @@ void _workerMain(SendPort mainPort) {
           windowBuf.clear();
         }
         v.flush();
-        String text = '';
         if (!v.isEmpty()) {
-          text = _decode(recognizer!, v.front().samples);
+          final Float32List samples = v.front().samples;
           v.pop();
+          emitFor(samples);
+        } else {
+          mainPort.send(<String, dynamic>{'r': 'final', 'text': ''});
         }
-        mainPort.send(<String, dynamic>{'r': 'final', 'text': text});
     }
   });
 }
