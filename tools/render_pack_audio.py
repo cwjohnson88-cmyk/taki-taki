@@ -30,6 +30,10 @@ MAX_TRIES = 5
 THROTTLE = 0.4           # seconds between cloud calls (stay under rate limits)
 # lang code -> (mtCode, ttsLocale)
 LANGS = {"th": ("th", "th-TH"), "ru": ("ru", "ru-RU"), "es-MX": ("es", "es-US")}
+# Force ONE voice tier for a language (consistency). Russian: Chirp3-HD can't voice
+# bare vowels а/и/ы/э, so mixing it with a Wavenet fallback sounds like two voices —
+# use Wavenet for ALL of Russian so the whole alphabet is one consistent voice.
+PREFER_TIER = {"ru": "wavenet"}
 
 
 def fnv1a(s: str) -> str:
@@ -90,11 +94,12 @@ def http_json(url, body=None):
 _voice_cache = {}
 
 
-def pick_voices(mt, locale, gender, key):
-    """Ranked list of (name, langCode) for this gender — best tier first. The
-    caller falls through to the next voice when one renders silent (some Chirp3-HD
-    voices return near-silence for bare vowels like Russian а/и/ы/э)."""
-    ck = (mt, gender)
+def pick_voices(mt, locale, gender, key, prefer=None):
+    """Ranked list of (name, langCode) for this gender — best/preferred tier first.
+    The caller falls through to the next voice when one renders silent (some
+    Chirp3-HD voices return near-silence for bare vowels like Russian а/и/ы/э).
+    [prefer] forces a tier to the front for whole-language voice consistency."""
+    ck = (mt, gender, prefer)
     if ck in _voice_cache:
         return _voice_cache[ck]
     body = http_json(
@@ -106,7 +111,7 @@ def pick_voices(mt, locale, gender, key):
         n = name.lower()
         for i, t in enumerate(["chirp3", "studio", "neural2", "wavenet", "standard"]):
             if t in n:
-                return i
+                return -1 if (prefer and t == prefer) else i
         return 9
     voices.sort(key=lambda v: (
         0 if v["languageCodes"][0].lower() == locale.lower() else 1,
@@ -175,9 +180,10 @@ def main():
     tmp_wav = os.path.join(out_dir, "_tmp.wav")
     print(f"{lang}: {len(texts)} unique phrases x {len(GENDERS)} genders -> {out_dir}")
 
+    prefer = PREFER_TIER.get(lang)
     done = skipped = failed = 0
     for g in GENDERS:
-        voices = pick_voices(mt, locale, g, key)[:4]  # best 4 tiers to try
+        voices = pick_voices(mt, locale, g, key, prefer)[:4]  # best 4 tiers to try
         print(f"  [{g}] voices={[v[0] for v in voices]}")
         for t in texts:
             h = fnv1a(f"{mt}|{g}|{RATE}|{t}")
