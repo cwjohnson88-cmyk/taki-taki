@@ -87,28 +87,31 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
                 )
               : Column(
                   children: [
-                    _sectionBar(),
+                    _sectionBar(p),
                     Expanded(child: _body(p)),
                   ],
                 ),
     );
   }
 
-  Widget _sectionBar() {
-    const Map<_Section, String> labels = <_Section, String>{
-      _Section.alphabet: 'Alphabet',
-      _Section.numbers: 'Numbers',
-      _Section.words: 'Words',
-      _Section.classifiers: 'Classifiers',
-      _Section.tones: 'Tones',
-      _Section.culture: 'Culture',
-    };
+  Widget _sectionBar(LanguagePack p) {
+    // Only show sections that have content; the pronunciation tab is labelled
+    // per-pack ("Tones" for Thai, "Sounds" for Spanish, etc.).
+    final List<MapEntry<_Section, String>> labels = <MapEntry<_Section, String>>[
+      if (p.alphabet.isNotEmpty) const MapEntry(_Section.alphabet, 'Alphabet'),
+      if (p.numbers.isNotEmpty) const MapEntry(_Section.numbers, 'Numbers'),
+      if (p.vocab.isNotEmpty) const MapEntry(_Section.words, 'Words'),
+      if (p.classifiers.isNotEmpty)
+        const MapEntry(_Section.classifiers, 'Classifiers'),
+      if (p.pronunciation.isNotEmpty) MapEntry(_Section.tones, p.pronLabel),
+      if (p.culture.isNotEmpty) const MapEntry(_Section.culture, 'Culture'),
+    ];
     return SizedBox(
       height: 48,
       child: ListView(
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: 10),
-        children: labels.entries.map((e) {
+        children: labels.map((e) {
           final bool active = _section == e.key;
           return Padding(
             padding: const EdgeInsets.only(right: 8, top: 8, bottom: 8),

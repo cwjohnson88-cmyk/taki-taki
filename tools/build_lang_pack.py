@@ -95,6 +95,7 @@ def build(code):
         "script": meta.get("script", ""),
         "mtCode": meta.get("mtCode", code.split("-")[0]),
         "version": meta.get("version", 1),
+        "pronLabel": meta.get("pronLabel", "Pronunciation"),
         "asr": meta.get("asr", {}),
         "phrasebook": phrases,
         "survival": survival,

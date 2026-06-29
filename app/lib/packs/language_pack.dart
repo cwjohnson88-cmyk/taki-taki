@@ -50,6 +50,7 @@ class LanguagePack {
     required this.name,
     required this.nativeName,
     required this.script,
+    required this.pronLabel,
     required this.alphabet,
     required this.numbers,
     required this.vocab,
@@ -59,7 +60,7 @@ class LanguagePack {
     required this.phrasebook,
   });
 
-  final String code, name, nativeName, script;
+  final String code, name, nativeName, script, pronLabel;
   final List<AlphabetCard> alphabet;
   final List<NumberCard> numbers;
   final List<VocabCard> vocab;
@@ -89,6 +90,9 @@ class LanguagePack {
       name: _s(j, 'name'),
       nativeName: _s(j, 'nativeName'),
       script: _s(j, 'script'),
+      pronLabel: j['pronLabel'] == null || _s(j, 'pronLabel').isEmpty
+          ? 'Pronunciation'
+          : _s(j, 'pronLabel'),
       alphabet: list('alphabet')
           .map((e) => AlphabetCard(_s(e, 'c'), _s(e, 'name'), _s(e, 'pron'),
               _s(e, 'snd'), _s((e['ex'] ?? {}) as Map, 'w'),
