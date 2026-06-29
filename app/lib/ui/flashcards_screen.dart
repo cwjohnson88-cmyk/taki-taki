@@ -203,36 +203,39 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
               // represents. (Thai letter names traditionally include their word,
               // e.g. ก ไก่ — that's correct; Latin/Cyrillic names are bare.)
               onTap: () => _say(key, a.name),
-              child: Center(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(a.glyph,
-                        style: const TextStyle(
-                            color: K.navy,
-                            fontSize: 34,
-                            fontWeight: FontWeight.w700)),
-                    if (a.sound.isNotEmpty)
-                      Padding(
-                        padding: const EdgeInsets.only(top: 2),
-                        child: Text(a.sound,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
+                child: Center(
+                  // scaleDown so the glyph+sound+name+meaning never overflow the
+                  // cell (no Flutter "bottom overflowed" stripe).
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(a.glyph,
                             style: const TextStyle(
-                                color: K.gold,
-                                fontSize: 15,
-                                fontWeight: FontWeight.w800)),
-                      ),
-                    Text(a.pron,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(color: K.blue, fontSize: 12)),
-                    Text(a.exMeaning,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style:
-                            const TextStyle(color: K.creamMuted, fontSize: 11)),
-                  ],
+                                color: K.navy,
+                                fontSize: 34,
+                                fontWeight: FontWeight.w700)),
+                        if (a.sound.isNotEmpty)
+                          Padding(
+                            padding: const EdgeInsets.only(top: 2),
+                            child: Text(a.sound,
+                                style: const TextStyle(
+                                    color: K.gold,
+                                    fontSize: 15,
+                                    fontWeight: FontWeight.w800)),
+                          ),
+                        Text(a.pron,
+                            style:
+                                const TextStyle(color: K.blue, fontSize: 12)),
+                        Text(a.exMeaning,
+                            style: const TextStyle(
+                                color: K.creamMuted, fontSize: 11)),
+                      ],
+                    ),
+                  ),
                 ),
               ),
             );
