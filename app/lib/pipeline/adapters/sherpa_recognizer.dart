@@ -2,16 +2,17 @@
 /// + Silero VAD, behind the take-turns [SpeechRecognizer] interface. Works with NO
 /// connection and NO phone speech pack, on any device.
 ///
-/// Flow: phone mic (16k PCM) → Silero VAD segments the utterance → Whisper
-/// transcribes the segment offline. The first completed segment ends the turn
-/// (like silence auto-end); [finish] flushes whatever's buffered.
+/// Runs the recognizer in a BACKGROUND ISOLATE so Whisper's (~1-2s) decode never
+/// freezes the UI. The phone mic stays on the main isolate (record package) and
+/// forwards PCM to the worker; the worker runs VAD + Whisper and sends back text.
 ///
-/// [sherpa] logs the per-utterance transcription time — the Phase-1 SPEED GATE.
-/// NOTE: decode runs on the main isolate for now (brief pause during transcription)
-/// — fine for measuring speed; offload to an isolate if we keep the engine.
+/// Endpointing: VAD waits out [_minSilence] of silence before ending a turn, so a
+/// natural thinking-pause mid-sentence no longer cuts you off; the WHOLE utterance
+/// is transcribed at once (fixes dropped words). [sherpa] logs decode time.
 library;
 
 import 'dart:async';
+import 'dart:isolate';
 
 import 'package:flutter/foundation.dart';
 import 'package:record/record.dart';
@@ -21,60 +22,69 @@ import '../pipeline_events.dart';
 import '../speech_recognizer.dart';
 import 'offline_model_store.dart';
 
+// End a turn after this much trailing silence (forgiving of mid-sentence pauses).
+const double _kMinSilence = 0.7;
+
 class SherpaRecognizer implements SpeechRecognizer {
   SherpaRecognizer(this._store);
 
   final OfflineModelStore _store;
 
-  static bool _bindingsReady = false;
-  sherpa.OfflineRecognizer? _recognizer;
-  sherpa.VoiceActivityDetector? _vad;
-  int _window = 512;
+  SendPort? _toWorker;
+  ReceivePort? _fromWorker;
+  Completer<bool>? _ready;
 
   final AudioRecorder _rec = AudioRecorder();
   StreamSubscription<Uint8List>? _micSub;
   StreamController<AsrEvent>? _out;
-  final List<double> _carry = <double>[]; // samples not yet a full VAD window
   bool _finalized = false;
 
-  /// Whether the offline model is downloaded (so the hybrid can decide to use it).
   Future<bool> get isAvailable => _store.isInstalled();
 
-  Future<bool> _ensureInit() async {
-    if (_recognizer != null && _vad != null) return true;
+  Future<bool> _ensureWorker() async {
+    if (_toWorker != null) return true;
+    if (_ready != null) return _ready!.future;
     if (!await _store.isInstalled()) return false;
-    if (!_bindingsReady) {
-      sherpa.initBindings();
-      _bindingsReady = true;
-    }
     final OfflineAsrPaths p = await _store.paths();
-    _recognizer = sherpa.OfflineRecognizer(
-      sherpa.OfflineRecognizerConfig(
-        model: sherpa.OfflineModelConfig(
-          whisper: sherpa.OfflineWhisperModelConfig(
-            encoder: p.encoder,
-            decoder: p.decoder,
-          ),
-          tokens: p.tokens,
-          modelType: 'whisper',
-          numThreads: 4, // Mediatek/Snapdragon have several cores — decode faster
-          debug: false,
-        ),
-      ),
-    );
-    final sherpa.VadModelConfig vadCfg = sherpa.VadModelConfig(
-      sileroVad: sherpa.SileroVadModelConfig(
-        model: p.vad,
-        minSilenceDuration: 0.4, // end the turn sooner after you stop talking
-        minSpeechDuration: 0.25,
-      ),
-      numThreads: 1,
-      debug: false,
-    );
-    _window = vadCfg.sileroVad.windowSize;
-    _vad = sherpa.VoiceActivityDetector(
-        config: vadCfg, bufferSizeInSeconds: 30);
-    return true;
+    _ready = Completer<bool>();
+    _fromWorker = ReceivePort();
+    _fromWorker!.listen(_onWorkerMessage);
+    await Isolate.spawn(_workerMain, _fromWorker!.sendPort);
+    // First message back is the worker's SendPort; we then send 'init' and wait
+    // for 'ready'. _initPaths stashes the paths for that step.
+    _initPaths = p;
+    return _ready!.future;
+  }
+
+  OfflineAsrPaths? _initPaths;
+
+  void _onWorkerMessage(dynamic msg) {
+    if (msg is SendPort) {
+      _toWorker = msg;
+      final OfflineAsrPaths? p = _initPaths;
+      _toWorker!.send(<String, dynamic>{
+        'cmd': 'init',
+        'encoder': p!.encoder,
+        'decoder': p.decoder,
+        'tokens': p.tokens,
+        'vad': p.vad,
+      });
+      return;
+    }
+    final Map<dynamic, dynamic> m = msg as Map<dynamic, dynamic>;
+    switch (m['r']) {
+      case 'ready':
+        _ready?.complete(true);
+      case 'final':
+        if (_finalized) return;
+        _finalized = true;
+        final StreamController<AsrEvent>? out = _out;
+        if (out != null && !out.isClosed) {
+          out.add(AsrFinal((m['text'] as String).trim()));
+          out.close();
+        }
+        unawaited(_stopMic());
+    }
   }
 
   @override
@@ -82,9 +92,8 @@ class SherpaRecognizer implements SpeechRecognizer {
     final StreamController<AsrEvent> out = StreamController<AsrEvent>();
     _out = out;
     _finalized = false;
-    _carry.clear();
     () async {
-      if (!await _ensureInit()) {
+      if (!await _ensureWorker()) {
         if (!out.isClosed) {
           out.addError(StateError('Offline model not installed'));
           await out.close();
@@ -98,9 +107,7 @@ class SherpaRecognizer implements SpeechRecognizer {
         }
         return;
       }
-      try {
-        _vad!.clear();
-      } catch (_) {}
+      _toWorker!.send(<String, dynamic>{'cmd': 'reset'});
       final Stream<Uint8List> pcm = await _rec.startStream(
         const RecordConfig(
           encoder: AudioEncoder.pcm16bits,
@@ -111,7 +118,10 @@ class SherpaRecognizer implements SpeechRecognizer {
         ),
       );
       _micSub = pcm.listen(
-        (Uint8List bytes) => _onAudio(bytes, out),
+        (Uint8List bytes) {
+          if (_finalized) return;
+          _toWorker?.send(<String, dynamic>{'cmd': 'audio', 'pcm': bytes});
+        },
         onError: (Object e) {
           if (!out.isClosed) out.addError(e);
         },
@@ -121,85 +131,21 @@ class SherpaRecognizer implements SpeechRecognizer {
     return out.stream;
   }
 
-  void _onAudio(Uint8List bytes, StreamController<AsrEvent> out) {
-    if (_finalized || out.isClosed) return;
-    final sherpa.VoiceActivityDetector? vad = _vad;
-    if (vad == null) return;
-    // PCM16 LE → Float32 [-1,1], appended to the carry buffer.
-    final ByteData bd = ByteData.sublistView(bytes);
-    for (int i = 0; i + 1 < bytes.length; i += 2) {
-      _carry.add(bd.getInt16(i, Endian.little) / 32768.0);
-    }
-    while (_carry.length >= _window) {
-      final Float32List w =
-          Float32List.fromList(_carry.sublist(0, _window));
-      _carry.removeRange(0, _window);
-      vad.acceptWaveform(w);
-    }
-    // A completed speech segment (speech followed by silence) = the turn's end.
-    while (!vad.isEmpty()) {
-      final sherpa.SpeechSegment seg = vad.front();
-      vad.pop();
-      _transcribe(seg.samples, out);
-      if (_finalized) return;
-    }
-  }
-
-  void _transcribe(Float32List samples, StreamController<AsrEvent> out) {
-    if (_finalized || out.isClosed) return;
-    final sherpa.OfflineRecognizer? rec = _recognizer;
-    if (rec == null) return;
-    final Stopwatch sw = Stopwatch()..start();
-    final sherpa.OfflineStream s = rec.createStream();
-    s.acceptWaveform(samples: samples, sampleRate: 16000);
-    rec.decode(s);
-    final String text = rec.getResult(s).text.trim();
-    s.free();
-    debugPrint(
-        '[sherpa] transcribe ${(samples.length / 16000).toStringAsFixed(1)}s '
-        'in ${sw.elapsedMilliseconds}ms -> "$text"');
-    _finalized = true;
-    if (!out.isClosed) {
-      out.add(AsrFinal(text));
-      out.close();
-    }
-    unawaited(_stopMic());
-  }
-
   @override
   Future<void> finish() async {
-    final StreamController<AsrEvent>? out = _out;
-    if (_finalized || out == null || out.isClosed) {
-      await _stopMic();
-      return;
-    }
-    // Flush remaining audio through VAD and transcribe what we have.
-    final sherpa.VoiceActivityDetector? vad = _vad;
-    if (vad != null) {
-      if (_carry.isNotEmpty) {
-        vad.acceptWaveform(Float32List.fromList(_carry));
-        _carry.clear();
-      }
-      vad.flush();
-      if (!vad.isEmpty()) {
-        final sherpa.SpeechSegment seg = vad.front();
-        vad.pop();
-        _transcribe(seg.samples, out);
-        return;
-      }
-    }
-    // Nothing detected.
-    _finalized = true;
-    if (!out.isClosed) {
-      out.add(const AsrFinal(''));
-      await out.close();
-    }
-    await _stopMic();
+    _toWorker?.send(<String, dynamic>{'cmd': 'finish'});
+    await _micSub?.cancel();
+    _micSub = null;
+    try {
+      await _rec.stop();
+    } catch (_) {}
+    // The worker replies 'final' (possibly empty) → _onWorkerMessage closes out.
   }
 
   @override
   Future<void> cancel() async {
     _finalized = true;
+    _toWorker?.send(<String, dynamic>{'cmd': 'reset'});
     await _stopMic();
     final StreamController<AsrEvent>? out = _out;
     _out = null;
@@ -213,4 +159,110 @@ class SherpaRecognizer implements SpeechRecognizer {
       await _rec.stop();
     } catch (_) {}
   }
+}
+
+// ---------------------------------------------------------------------------
+// Worker isolate: owns the sherpa-onnx recognizer + VAD (native memory lives
+// here), buffers audio, endpoints with VAD, and decodes the whole utterance.
+// ---------------------------------------------------------------------------
+void _workerMain(SendPort mainPort) {
+  final ReceivePort rp = ReceivePort();
+  mainPort.send(rp.sendPort);
+
+  sherpa.OfflineRecognizer? recognizer;
+  sherpa.VoiceActivityDetector? vad;
+  int window = 512;
+  final List<double> windowBuf = <double>[]; // samples awaiting a full VAD window
+
+  rp.listen((dynamic msg) {
+    final Map<dynamic, dynamic> m = msg as Map<dynamic, dynamic>;
+    switch (m['cmd']) {
+      case 'init':
+        sherpa.initBindings();
+        recognizer = sherpa.OfflineRecognizer(
+          sherpa.OfflineRecognizerConfig(
+            model: sherpa.OfflineModelConfig(
+              whisper: sherpa.OfflineWhisperModelConfig(
+                encoder: m['encoder'] as String,
+                decoder: m['decoder'] as String,
+              ),
+              tokens: m['tokens'] as String,
+              modelType: 'whisper',
+              numThreads: 4,
+              debug: false,
+            ),
+          ),
+        );
+        final sherpa.VadModelConfig vadCfg = sherpa.VadModelConfig(
+          sileroVad: sherpa.SileroVadModelConfig(
+            model: m['vad'] as String,
+            minSilenceDuration: _kMinSilence,
+            minSpeechDuration: 0.25,
+          ),
+          numThreads: 1,
+          debug: false,
+        );
+        window = vadCfg.sileroVad.windowSize;
+        vad = sherpa.VoiceActivityDetector(config: vadCfg, bufferSizeInSeconds: 30);
+        mainPort.send(<String, dynamic>{'r': 'ready'});
+
+      case 'reset':
+        windowBuf.clear();
+        try {
+          vad?.clear();
+        } catch (_) {}
+
+      case 'audio':
+        final sherpa.VoiceActivityDetector? v = vad;
+        if (v == null) return;
+        final Uint8List pcm = m['pcm'] as Uint8List;
+        final ByteData bd = ByteData.sublistView(pcm);
+        for (int i = 0; i + 1 < pcm.length; i += 2) {
+          windowBuf.add(bd.getInt16(i, Endian.little) / 32768.0);
+        }
+        while (windowBuf.length >= window) {
+          v.acceptWaveform(Float32List.fromList(windowBuf.sublist(0, window)));
+          windowBuf.removeRange(0, window);
+        }
+        // A completed segment (speech then _kMinSilence of quiet) = end of turn.
+        while (!v.isEmpty()) {
+          final Float32List samples = v.front().samples;
+          v.pop();
+          mainPort.send(<String, dynamic>{
+            'r': 'final',
+            'text': _decode(recognizer!, samples),
+          });
+        }
+
+      case 'finish':
+        final sherpa.VoiceActivityDetector? v = vad;
+        if (v == null) {
+          mainPort.send(<String, dynamic>{'r': 'final', 'text': ''});
+          return;
+        }
+        if (windowBuf.isNotEmpty) {
+          v.acceptWaveform(Float32List.fromList(windowBuf));
+          windowBuf.clear();
+        }
+        v.flush();
+        String text = '';
+        if (!v.isEmpty()) {
+          text = _decode(recognizer!, v.front().samples);
+          v.pop();
+        }
+        mainPort.send(<String, dynamic>{'r': 'final', 'text': text});
+    }
+  });
+}
+
+String _decode(sherpa.OfflineRecognizer rec, Float32List samples) {
+  final Stopwatch sw = Stopwatch()..start();
+  final sherpa.OfflineStream s = rec.createStream();
+  s.acceptWaveform(samples: samples, sampleRate: 16000);
+  rec.decode(s);
+  final String text = rec.getResult(s).text;
+  s.free();
+  debugPrint('[sherpa] decode ${(samples.length / 16000).toStringAsFixed(1)}s '
+      'in ${sw.elapsedMilliseconds}ms -> "$text"');
+  return text;
 }
