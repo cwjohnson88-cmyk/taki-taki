@@ -13,6 +13,7 @@ Files land in app/assets/lang_packs/audio/<mtCode>/<hash>.mp3 where <hash> match
 app's GoogleCloudTts cache key: FNV-1a of "<mtCode>|<g>|1.0|<cleaned_text>" for g in m,f.
 Requires ffmpeg on PATH (WAV->MP3 + loudness check). License/quality: validated >= peak.
 """
+import array
 import json
 import os
 import re
@@ -30,10 +31,13 @@ MAX_TRIES = 5
 THROTTLE = 0.4           # seconds between cloud calls (stay under rate limits)
 # lang code -> (mtCode, ttsLocale)
 LANGS = {"th": ("th", "th-TH"), "ru": ("ru", "ru-RU"), "es-MX": ("es", "es-US")}
-# Force ONE voice tier for a language (consistency). Russian: Chirp3-HD can't voice
-# bare vowels а/и/ы/э, so mixing it with a Wavenet fallback sounds like two voices —
-# use Wavenet for ALL of Russian so the whole alphabet is one consistent voice.
-PREFER_TIER = {"ru": "wavenet"}
+# Force ONE voice tier for a language (consistency). Default = Chirp3-HD (newest,
+# most uniform). Empty = no override.
+PREFER_TIER = {}
+# Texts a Chirp3-HD voice renders SILENT (bare vowels) — synth the DOUBLED form
+# (which voices) then trim to the first single vowel, so the whole language stays
+# on ONE consistent Chirp3-HD voice instead of mixing in a 2nd voice.
+DOUBLE_TRIM = {"ru": {"а", "и", "ы", "э"}}
 
 
 def fnv1a(s: str) -> str:
@@ -156,6 +160,47 @@ def wav_peak(wav_bytes, tmp):
         return 0
 
 
+def trim_first_vowel(wav_bytes, tmp):
+    """Keep only the first voiced segment of a WAV (cuts a doubled vowel down to a
+    single one). Returns trimmed WAV bytes."""
+    with open(tmp, "wb") as f:
+        f.write(wav_bytes)
+    w = wave.open(tmp, "rb")
+    ch, sw, sr = w.getnchannels(), w.getsampwidth(), w.getframerate()
+    fr = w.readframes(w.getnframes())
+    w.close()
+    a = array.array("h")
+    a.frombytes(fr[: len(fr) // 2 * 2])
+    F = int(0.02 * sr)
+
+    def rms(i):
+        s = a[i:i + F]
+        return (sum(x * x for x in s) / max(1, len(s))) ** 0.5
+
+    peak = max((rms(i) for i in range(0, max(1, len(a) - F), F)), default=0)
+    thr = peak * 0.18
+    start = next((i for i in range(0, max(1, len(a) - F), F) if rms(i) > thr), 0)
+    end, low, i = len(a), 0, start
+    while i < len(a) - F:
+        if rms(i) < thr:
+            low += 1
+            if low >= 4:
+                end = i - 2 * F
+                break
+        else:
+            low = 0
+        i += F
+    out = a[max(0, start - F):min(len(a), end + F)]
+    w2 = wave.open(tmp, "wb")
+    w2.setnchannels(ch)
+    w2.setsampwidth(sw)
+    w2.setframerate(sr)
+    w2.writeframes(out.tobytes())
+    w2.close()
+    with open(tmp, "rb") as f:
+        return f.read()
+
+
 def to_mp3(wav_path, mp3_path):
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", wav_path,
                     "-codec:a", "libmp3lame", "-b:a", "48k", mp3_path], check=True)
@@ -181,6 +226,7 @@ def main():
     print(f"{lang}: {len(texts)} unique phrases x {len(GENDERS)} genders -> {out_dir}")
 
     prefer = PREFER_TIER.get(lang)
+    dbl = DOUBLE_TRIM.get(lang, set())
     done = skipped = failed = 0
     for g in GENDERS:
         voices = pick_voices(mt, locale, g, key, prefer)[:4]  # best 4 tiers to try
@@ -191,30 +237,34 @@ def main():
             if os.path.exists(mp3):
                 skipped += 1
                 continue
-            best, bestpk, got = None, -1, False
-            for (vname, vlang) in voices:  # fall to next voice if this one is silent
-                for attempt in range(3):
-                    try:
-                        wav = synth_wav(t, vname, vlang, key)
-                        pk = wav_peak(wav, tmp_wav)
-                    except Exception as e:
-                        print(f"    ERR {t!r}: {e}")
-                        time.sleep(1.0)
-                        continue
-                    if pk > bestpk:
-                        best, bestpk = wav, pk
-                    if pk >= MIN_PEAK:
-                        got = True
-                        break
-                    time.sleep(0.5)
-                time.sleep(THROTTLE)
-                if got:
+            # Bare vowels Chirp3 won't voice: synth the doubled form (which voices)
+            # and trim to one vowel — keeps the whole language on ONE voice.
+            synth_text = (t + t) if t in dbl else t
+            # ONE voice for the whole language (uniformity). NEVER fall to another
+            # voice — instead retry the same voice patiently to ride out the cloud's
+            # rate-limited near-silence (build-time, so we can wait).
+            vname, vlang = voices[0]
+            best, bestpk = None, -1
+            for attempt in range(8):
+                try:
+                    wav = synth_wav(synth_text, vname, vlang, key)
+                    pk = wav_peak(wav, tmp_wav)
+                except Exception as e:
+                    print(f"    ERR {t!r}: {e}")
+                    time.sleep(1.5)
+                    continue
+                if pk > bestpk:
+                    best, bestpk = wav, pk
+                if pk >= MIN_PEAK:
                     break
-                print(f"    voice {vname} silent for {t!r} (peak {bestpk}) -> next voice")
+                time.sleep(min(0.6 * (attempt + 1), 4.0))  # backoff
+            time.sleep(THROTTLE)
             if best is None or bestpk < MIN_PEAK:
                 failed += 1
                 print(f"    FAILED loud synth: {t!r} (peak {bestpk})")
                 continue
+            if t in dbl:
+                best = trim_first_vowel(best, tmp_wav)  # doubled -> single vowel
             with open(tmp_wav, "wb") as f:
                 f.write(best)
             to_mp3(tmp_wav, mp3)
