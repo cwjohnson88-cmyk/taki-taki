@@ -512,17 +512,71 @@ class GoogleCloudTts implements Synthesizer, Preparable {
   /// Raw cloud WAV for [text], served from the persistent on-device cache when
   /// available (offline-capable), otherwise synthesized and cached. Gain/silence
   /// are applied at playback, NOT cached, so the cache survives volume changes.
+  // A synthesized clip whose peak amplitude is below this is treated as a failed
+  // (near-silent) synthesis — the cloud sometimes returns these under load. We
+  // never cache them and re-synthesize instead. Real speech peaks ~10000-32000.
+  static const int _kMinPeak = 1500;
+
+  /// Max absolute 16-bit sample in a LINEAR16 WAV (0 if unreadable). Used to
+  /// detect near-silent / degraded synthesis.
+  int _peak(Uint8List wav) {
+    if (wav.length < 44) return 0;
+    final ByteData bd = ByteData.sublistView(wav);
+    int pos = 12;
+    while (pos + 8 <= wav.length) {
+      final String id = String.fromCharCodes(wav, pos, pos + 4);
+      final int sz = bd.getUint32(pos + 4, Endian.little);
+      if (id == 'data') {
+        final int start = pos + 8;
+        final int end = (start + sz <= wav.length) ? start + sz : wav.length;
+        int mx = 0;
+        for (int i = start; i + 1 < end; i += 2) {
+          int s = bd.getInt16(i, Endian.little);
+          if (s < 0) s = -s;
+          if (s > mx) mx = s;
+        }
+        return mx;
+      }
+      pos += 8 + sz + (sz & 1);
+    }
+    return 0;
+  }
+
+  /// Synthesize with up to 3 tries, rejecting near-silent results (the cloud
+  /// occasionally returns silence under load). Returns the best clip we got.
+  Future<Uint8List> _synthLoud(
+      String text, LangCode lang, String? gender, String key, double rate) async {
+    Uint8List best = Uint8List(0);
+    int bestPeak = -1;
+    for (int attempt = 0; attempt < 3; attempt++) {
+      if (attempt > 0) {
+        await Future<void>.delayed(const Duration(milliseconds: 350));
+      }
+      final _Voice voice = await _pickVoice(lang, gender, key);
+      final Uint8List raw = await _synthesize(text, voice, key, rate);
+      final int pk = _peak(raw);
+      debugPrint('[TTSLOG]   synth "$text" try${attempt + 1} bytes=${raw.length} peak=$pk');
+      if (pk > bestPeak) {
+        best = raw;
+        bestPeak = pk;
+      }
+      if (pk >= _kMinPeak) break; // good clip
+    }
+    return best;
+  }
+
   Future<Uint8List> _rawAudio(String text, LangCode lang, String? gender,
       String key, double rate) async {
     final File cf = await _cacheFile(text, lang, gender, rate);
-    final bool exists = await cf.exists();
-    debugPrint('[TTSLOG] rawAudio "$text" cacheExists=$exists');
-    if (exists) {
+    if (await cf.exists()) {
       try {
         final Uint8List b = await cf.readAsBytes();
-        debugPrint('[TTSLOG]   cache read bytes=${b.length}');
-        if (b.length > 44) return b;
-        debugPrint('[TTSLOG]   cache file too small, re-synth');
+        // Reject a poisoned (near-silent) cached clip and re-synthesize it.
+        if (b.length > 44 && _peak(b) >= _kMinPeak) {
+          debugPrint('[TTSLOG]   cache HIT bytes=${b.length}');
+          return b;
+        }
+        debugPrint('[TTSLOG]   cache clip silent/small -> re-synth');
       } catch (e) {
         debugPrint('[TTSLOG]   cache read FAILED: $e');
       }
@@ -530,14 +584,16 @@ class GoogleCloudTts implements Synthesizer, Preparable {
     if (!NetStatus.instance.isOnline) {
       throw StateError('offline and clip not cached');
     }
-    final _Voice voice = await _pickVoice(lang, gender, key);
-    debugPrint('[TTSLOG]   voice=${voice.name} (${voice.gender})');
-    final Uint8List raw = await _synthesize(text, voice, key, rate);
-    debugPrint('[TTSLOG]   synthesized bytes=${raw.length}');
-    try {
-      await cf.writeAsBytes(raw, flush: true);
-    } catch (e) {
-      debugPrint('[TTSLOG]   cache write FAILED: $e');
+    final Uint8List raw = await _synthLoud(text, lang, gender, key, rate);
+    // Only cache GOOD audio — never poison the cache with a silent clip.
+    if (_peak(raw) >= _kMinPeak) {
+      try {
+        await cf.writeAsBytes(raw, flush: true);
+      } catch (e) {
+        debugPrint('[TTSLOG]   cache write FAILED: $e');
+      }
+    } else {
+      debugPrint('[TTSLOG]   synth still silent — playing but NOT caching');
     }
     return raw;
   }
@@ -577,10 +633,17 @@ class GoogleCloudTts implements Synthesizer, Preparable {
       if (t.trim().isEmpty) continue;
       try {
         final File cf = await _cacheFile(t, lang, voiceGender, rate);
-        if (await cf.exists()) continue;
-        final _Voice voice = await _pickVoice(lang, voiceGender, key);
-        final Uint8List raw = await _synthesize(t, voice, key, rate);
-        await cf.writeAsBytes(raw, flush: true);
+        if (await cf.exists() && _peak(await cf.readAsBytes()) >= _kMinPeak) {
+          continue; // already cached & good
+        }
+        final Uint8List raw = await _synthLoud(t, lang, voiceGender, key, rate);
+        if (_peak(raw) >= _kMinPeak) {
+          await cf.writeAsBytes(raw, flush: true); // cache only good audio
+        }
+        // Gentle pace so we don't hammer the cloud into rate-limiting (which
+        // makes it return silence). ~1.5/sec keeps a whole pack under typical
+        // per-minute quotas; it's a one-time background fill.
+        await Future<void>.delayed(const Duration(milliseconds: 650));
       } catch (_) {/* best effort */}
     }
   }
