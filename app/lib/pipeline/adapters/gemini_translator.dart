@@ -66,7 +66,13 @@ class GeminiTranslator implements Translator {
                   ]
                 }
               ],
-              'generationConfig': {'temperature': 0.2},
+              // Disable 2.5-Flash's "thinking" phase — it's the bulk of the
+              // latency and a short translation doesn't need reasoning. Keeps the
+              // gender-aware accuracy while cutting response time sharply.
+              'generationConfig': {
+                'temperature': 0.2,
+                'thinkingConfig': {'thinkingBudget': 0},
+              },
             }))
         .timeout(const Duration(seconds: 12));
 

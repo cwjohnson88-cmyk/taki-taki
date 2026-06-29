@@ -86,7 +86,7 @@ const List<AppLanguage> kSupportedLanguages = [
   AppLanguage(code: 'pt', name: 'Portuguese', nativeName: 'Português', mtCode: 'pt', ttsLocale: 'pt-BR', sttLocale: 'pt_BR', ocrScript: OcrScript.latin),
   AppLanguage(code: 'ru', name: 'Russian', nativeName: 'Русский', mtCode: 'ru', ttsLocale: 'ru-RU', sttLocale: 'ru_RU', ocrScript: OcrScript.cyrillic),
   AppLanguage(code: 'es', name: 'Spanish (Spain)', nativeName: 'Español', mtCode: 'es', ttsLocale: 'es-ES', sttLocale: 'es_ES', ocrScript: OcrScript.latin),
-  AppLanguage(code: 'es-MX', name: 'Spanish (Latin America)', nativeName: 'Español', mtCode: 'es', ttsLocale: 'es-MX', sttLocale: 'es_MX', ocrScript: OcrScript.latin),
+  AppLanguage(code: 'es-MX', name: 'Spanish (Latin America)', nativeName: 'Español', mtCode: 'es', ttsLocale: 'es-US', sttLocale: 'es_MX', ocrScript: OcrScript.latin),
   AppLanguage(code: 'th', name: 'Thai', nativeName: 'ไทย', mtCode: 'th', ttsLocale: 'th-TH', sttLocale: 'th_TH', ocrScript: OcrScript.thai),
 ];
 
@@ -192,11 +192,16 @@ bool textInScript(String text, OcrScript script) {
 }
 
 /// Languages whose gender is *grammatical agreement* (scattered across the
-/// sentence) — these need the LLM to gender free-form output correctly. Thai is
-/// NOT here: its gender is a fixed particle swap handled offline. Others use no
-/// special gendering. Keyed by ML Kit base code so regional variants (es-MX) map
-/// through.
-const Set<String> _agreementGenderMtCodes = {'es', 'fr', 'it', 'pt'};
+/// sentence) — these need the LLM to gender free-form output correctly. Includes
+/// the Romance set (adjective/participle agreement) plus Russian (past-tense verbs
+/// + adjectives: устал/устала), Hindi (verb agreement: थका/थकी), and Arabic
+/// (verbs, adjectives, pronouns). Thai is NOT here — its gender is a fixed
+/// particle swap handled offline. German/Dutch/Chinese/Japanese/Korean/English
+/// are grammatically gender-neutral in the first person, so they need nothing.
+/// Keyed by ML Kit base code so regional variants (es-MX) map through.
+const Set<String> _agreementGenderMtCodes = {
+  'es', 'fr', 'it', 'pt', 'ru', 'hi', 'ar'
+};
 
 /// Does free-form gendering of [code] require the LLM (vs the offline swap)?
 bool needsLlmForGender(String code) =>
