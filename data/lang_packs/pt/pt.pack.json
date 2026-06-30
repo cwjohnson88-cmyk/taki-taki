@@ -1,0 +1,1397 @@
+{
+  "code": "pt",
+  "name": "Portuguese (Brazil)",
+  "nativeName": "Português",
+  "script": "latin",
+  "mtCode": "pt",
+  "version": 1,
+  "pronLabel": "Sounds",
+  "grammarLabel": "Gender",
+  "asr": {},
+  "phrasebook": [],
+  "survival": [],
+  "numbers": [
+    {
+      "v": 0,
+      "w": "zero",
+      "pron": "ZEH-roo"
+    },
+    {
+      "v": 1,
+      "w": "um",
+      "pron": "oom"
+    },
+    {
+      "v": 2,
+      "w": "dois",
+      "pron": "doys"
+    },
+    {
+      "v": 3,
+      "w": "três",
+      "pron": "trehs"
+    },
+    {
+      "v": 4,
+      "w": "quatro",
+      "pron": "KWA-troo"
+    },
+    {
+      "v": 5,
+      "w": "cinco",
+      "pron": "SEEN-koo"
+    },
+    {
+      "v": 6,
+      "w": "seis",
+      "pron": "says"
+    },
+    {
+      "v": 7,
+      "w": "sete",
+      "pron": "SEH-chee"
+    },
+    {
+      "v": 8,
+      "w": "oito",
+      "pron": "OY-too"
+    },
+    {
+      "v": 9,
+      "w": "nove",
+      "pron": "NO-vee"
+    },
+    {
+      "v": 10,
+      "w": "dez",
+      "pron": "dehs"
+    },
+    {
+      "v": 11,
+      "w": "onze",
+      "pron": "OHN-zee"
+    },
+    {
+      "v": 12,
+      "w": "doze",
+      "pron": "DOH-zee"
+    },
+    {
+      "v": 13,
+      "w": "treze",
+      "pron": "TREH-zee"
+    },
+    {
+      "v": 14,
+      "w": "quatorze",
+      "pron": "kwa-TOR-zee"
+    },
+    {
+      "v": 15,
+      "w": "quinze",
+      "pron": "KEEN-zee"
+    },
+    {
+      "v": 16,
+      "w": "dezesseis",
+      "pron": "deh-zeh-SAYS"
+    },
+    {
+      "v": 17,
+      "w": "dezessete",
+      "pron": "deh-zeh-SEH-chee"
+    },
+    {
+      "v": 18,
+      "w": "dezoito",
+      "pron": "dehz-OY-too"
+    },
+    {
+      "v": 19,
+      "w": "dezenove",
+      "pron": "deh-zeh-NO-vee"
+    },
+    {
+      "v": 20,
+      "w": "vinte",
+      "pron": "VEEN-chee"
+    },
+    {
+      "v": 30,
+      "w": "trinta",
+      "pron": "TREEN-ta"
+    },
+    {
+      "v": 40,
+      "w": "quarenta",
+      "pron": "kwa-REN-ta"
+    },
+    {
+      "v": 50,
+      "w": "cinquenta",
+      "pron": "seen-KWEN-ta"
+    },
+    {
+      "v": 60,
+      "w": "sessenta",
+      "pron": "seh-SEN-ta"
+    },
+    {
+      "v": 70,
+      "w": "setenta",
+      "pron": "seh-TEN-ta"
+    },
+    {
+      "v": 80,
+      "w": "oitenta",
+      "pron": "oy-TEN-ta"
+    },
+    {
+      "v": 90,
+      "w": "noventa",
+      "pron": "no-VEN-ta"
+    },
+    {
+      "v": 100,
+      "w": "cem",
+      "pron": "sang"
+    },
+    {
+      "v": 1000,
+      "w": "mil",
+      "pron": "meew"
+    },
+    {
+      "v": 1000000,
+      "w": "um milhão",
+      "pron": "oom mee-LYOW"
+    }
+  ],
+  "alphabet": [
+    {
+      "c": "A",
+      "name": "á",
+      "pron": "ah",
+      "snd": "ah",
+      "ex": {
+        "w": "água",
+        "m": "water"
+      }
+    },
+    {
+      "c": "B",
+      "name": "bê",
+      "pron": "beh",
+      "snd": "b",
+      "ex": {
+        "w": "bom",
+        "m": "good"
+      }
+    },
+    {
+      "c": "C",
+      "name": "cê",
+      "pron": "seh",
+      "snd": "k / s",
+      "ex": {
+        "w": "casa",
+        "m": "house"
+      }
+    },
+    {
+      "c": "D",
+      "name": "dê",
+      "pron": "deh",
+      "snd": "d / j",
+      "ex": {
+        "w": "dia",
+        "m": "day"
+      }
+    },
+    {
+      "c": "E",
+      "name": "é",
+      "pron": "eh",
+      "snd": "eh",
+      "ex": {
+        "w": "escola",
+        "m": "school"
+      }
+    },
+    {
+      "c": "F",
+      "name": "efe",
+      "pron": "EH-fee",
+      "snd": "f",
+      "ex": {
+        "w": "feliz",
+        "m": "happy"
+      }
+    },
+    {
+      "c": "G",
+      "name": "gê",
+      "pron": "zheh",
+      "snd": "g / zh",
+      "ex": {
+        "w": "gato",
+        "m": "cat"
+      }
+    },
+    {
+      "c": "H",
+      "name": "agá",
+      "pron": "ah-GAH",
+      "snd": "silent",
+      "ex": {
+        "w": "hotel",
+        "m": "hotel"
+      }
+    },
+    {
+      "c": "I",
+      "name": "i",
+      "pron": "ee",
+      "snd": "ee",
+      "ex": {
+        "w": "ilha",
+        "m": "island"
+      }
+    },
+    {
+      "c": "J",
+      "name": "jota",
+      "pron": "ZHOH-tah",
+      "snd": "zh",
+      "ex": {
+        "w": "jogo",
+        "m": "game"
+      }
+    },
+    {
+      "c": "K",
+      "name": "cá",
+      "pron": "kah",
+      "snd": "k",
+      "ex": {
+        "w": "quilo",
+        "m": "kilo"
+      }
+    },
+    {
+      "c": "L",
+      "name": "ele",
+      "pron": "EH-lee",
+      "snd": "l",
+      "ex": {
+        "w": "lua",
+        "m": "moon"
+      }
+    },
+    {
+      "c": "M",
+      "name": "eme",
+      "pron": "EH-mee",
+      "snd": "m",
+      "ex": {
+        "w": "mão",
+        "m": "hand"
+      }
+    },
+    {
+      "c": "N",
+      "name": "ene",
+      "pron": "EH-nee",
+      "snd": "n",
+      "ex": {
+        "w": "noite",
+        "m": "night"
+      }
+    },
+    {
+      "c": "O",
+      "name": "ó",
+      "pron": "aw",
+      "snd": "oh",
+      "ex": {
+        "w": "olho",
+        "m": "eye"
+      }
+    },
+    {
+      "c": "P",
+      "name": "pê",
+      "pron": "peh",
+      "snd": "p",
+      "ex": {
+        "w": "pão",
+        "m": "bread"
+      }
+    },
+    {
+      "c": "Q",
+      "name": "quê",
+      "pron": "keh",
+      "snd": "k",
+      "ex": {
+        "w": "quatro",
+        "m": "four"
+      }
+    },
+    {
+      "c": "R",
+      "name": "erre",
+      "pron": "EH-hee",
+      "snd": "h / r",
+      "ex": {
+        "w": "rua",
+        "m": "street"
+      }
+    },
+    {
+      "c": "S",
+      "name": "esse",
+      "pron": "EH-see",
+      "snd": "s / z",
+      "ex": {
+        "w": "sol",
+        "m": "sun"
+      }
+    },
+    {
+      "c": "T",
+      "name": "tê",
+      "pron": "teh",
+      "snd": "t / ch",
+      "ex": {
+        "w": "tudo",
+        "m": "everything"
+      }
+    },
+    {
+      "c": "U",
+      "name": "u",
+      "pron": "oo",
+      "snd": "oo",
+      "ex": {
+        "w": "uva",
+        "m": "grape"
+      }
+    },
+    {
+      "c": "V",
+      "name": "vê",
+      "pron": "veh",
+      "snd": "v",
+      "ex": {
+        "w": "você",
+        "m": "you"
+      }
+    },
+    {
+      "c": "W",
+      "name": "dáblio",
+      "pron": "DAH-blee-oo",
+      "snd": "w",
+      "ex": {
+        "w": "wifi",
+        "m": "wifi"
+      }
+    },
+    {
+      "c": "X",
+      "name": "xis",
+      "pron": "sheez",
+      "snd": "sh / ks",
+      "ex": {
+        "w": "táxi",
+        "m": "taxi"
+      }
+    },
+    {
+      "c": "Y",
+      "name": "ípsilon",
+      "pron": "EEP-see-lon",
+      "snd": "ee / y",
+      "ex": {
+        "w": "yoga",
+        "m": "yoga"
+      }
+    },
+    {
+      "c": "Z",
+      "name": "zê",
+      "pron": "zeh",
+      "snd": "z",
+      "ex": {
+        "w": "zero",
+        "m": "zero"
+      }
+    }
+  ],
+  "vocab": [
+    {
+      "deck": "Food & drink",
+      "en": "water",
+      "t": "água",
+      "pron": "AH-gwa",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "coffee",
+      "t": "café",
+      "pron": "ka-FEH",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "beer",
+      "t": "cerveja",
+      "pron": "ser-VEH-zha",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "wine",
+      "t": "vinho",
+      "pron": "VEE-nyoo",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "chicken",
+      "t": "frango",
+      "pron": "FRAN-goo",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "meat",
+      "t": "carne",
+      "pron": "KAR-nee",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "bread",
+      "t": "pão",
+      "pron": "pow",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "rice",
+      "t": "arroz",
+      "pron": "a-HOHS",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "egg",
+      "t": "ovo",
+      "pron": "OH-voo",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "milk",
+      "t": "leite",
+      "pron": "LAY-chee",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "tea",
+      "t": "chá",
+      "pron": "sha",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "cheese",
+      "t": "queijo",
+      "pron": "KAY-zhoo",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "where?",
+      "t": "onde?",
+      "pron": "OHN-jee",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "bathroom",
+      "t": "banheiro",
+      "pron": "ba-NYAY-roo",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "street",
+      "t": "rua",
+      "pron": "HOO-a",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "bus",
+      "t": "ônibus",
+      "pron": "OH-nee-boos",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "train",
+      "t": "trem",
+      "pron": "trang",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "ticket",
+      "t": "bilhete",
+      "pron": "bee-LYEH-chee",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "airport",
+      "t": "aeroporto",
+      "pron": "a-eh-ro-POR-too",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "hotel",
+      "t": "hotel",
+      "pron": "oh-TEW",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "left",
+      "t": "esquerda",
+      "pron": "es-KER-da",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "right",
+      "t": "direita",
+      "pron": "jee-RAY-ta",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "here",
+      "t": "aqui",
+      "pron": "a-KEE",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "there",
+      "t": "lá",
+      "pron": "la",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "today",
+      "t": "hoje",
+      "pron": "OH-zhee",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "tomorrow",
+      "t": "amanhã",
+      "pron": "a-ma-NYANG",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "yesterday",
+      "t": "ontem",
+      "pron": "OHN-tang",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "now",
+      "t": "agora",
+      "pron": "a-GO-ra",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "day",
+      "t": "dia",
+      "pron": "JEE-a",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "night",
+      "t": "noite",
+      "pron": "NOY-chee",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "morning",
+      "t": "manhã",
+      "pron": "ma-NYANG",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "evening",
+      "t": "tarde",
+      "pron": "TAR-jee",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to be (permanent)",
+      "t": "ser",
+      "pron": "ser",
+      "ex": "sou (I am)"
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to be (state)",
+      "t": "estar",
+      "pron": "es-TAR",
+      "ex": "estou (I am)"
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to have",
+      "t": "ter",
+      "pron": "ter",
+      "ex": "tenho (I have)"
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to want",
+      "t": "querer",
+      "pron": "keh-RER",
+      "ex": "quero (I want)"
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to go",
+      "t": "ir",
+      "pron": "eer",
+      "ex": "vou (I go)"
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to eat",
+      "t": "comer",
+      "pron": "ko-MER",
+      "ex": "como (I eat)"
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to drink",
+      "t": "beber",
+      "pron": "beh-BER",
+      "ex": "bebo (I drink)"
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to speak",
+      "t": "falar",
+      "pron": "fa-LAR",
+      "ex": "falo (I speak)"
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to do / make",
+      "t": "fazer",
+      "pron": "fa-ZER",
+      "ex": "faço (I do)"
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to see",
+      "t": "ver",
+      "pron": "ver",
+      "ex": "vejo (I see)"
+    },
+    {
+      "deck": "Fruit",
+      "en": "banana",
+      "t": "banana",
+      "pron": "ba-NA-na",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "apple",
+      "t": "maçã",
+      "pron": "ma-SANG",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "orange",
+      "t": "laranja",
+      "pron": "la-RAN-zha",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "strawberry",
+      "t": "morango",
+      "pron": "mo-RAN-goo",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "watermelon",
+      "t": "melancia",
+      "pron": "meh-lan-SEE-a",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "mango",
+      "t": "manga",
+      "pron": "MAN-ga",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "grape",
+      "t": "uva",
+      "pron": "OO-va",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "pineapple",
+      "t": "abacaxi",
+      "pron": "a-ba-ka-SHEE",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "lime / lemon",
+      "t": "limão",
+      "pron": "lee-MOW",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "avocado",
+      "t": "abacate",
+      "pron": "a-ba-KA-chee",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "dog",
+      "t": "cachorro",
+      "pron": "ka-SHOH-hoo",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "cat",
+      "t": "gato",
+      "pron": "GA-too",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "bird",
+      "t": "pássaro",
+      "pron": "PA-sa-roo",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "fish",
+      "t": "peixe",
+      "pron": "PAY-shee",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "horse",
+      "t": "cavalo",
+      "pron": "ka-VA-loo",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "cow",
+      "t": "vaca",
+      "pron": "VA-ka",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "hen",
+      "t": "galinha",
+      "pron": "ga-LEE-nya",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "pig",
+      "t": "porco",
+      "pron": "POR-koo",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "snake",
+      "t": "cobra",
+      "pron": "KO-bra",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "spider",
+      "t": "aranha",
+      "pron": "a-RA-nya",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "hospital",
+      "t": "hospital",
+      "pron": "os-pee-TAW",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "police station",
+      "t": "delegacia",
+      "pron": "deh-leh-ga-SEE-a",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "pharmacy",
+      "t": "farmácia",
+      "pron": "far-MA-see-a",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "bank",
+      "t": "banco",
+      "pron": "BAN-koo",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "market",
+      "t": "mercado",
+      "pron": "mer-KA-doo",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "park",
+      "t": "parque",
+      "pron": "PAR-kee",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "church",
+      "t": "igreja",
+      "pron": "ee-GREH-zha",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "restaurant",
+      "t": "restaurante",
+      "pron": "hes-tau-RAN-chee",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "beach",
+      "t": "praia",
+      "pron": "PRY-a",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "supermarket",
+      "t": "supermercado",
+      "pron": "soo-per-mer-KA-doo",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "embassy",
+      "t": "embaixada",
+      "pron": "em-by-SHA-da",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "bus station",
+      "t": "rodoviária",
+      "pron": "ho-do-vee-A-ree-a",
+      "ex": ""
+    }
+  ],
+  "culture": [
+    {
+      "topic": "Você vs. o senhor",
+      "tip": "'Você' is the everyday 'you' in Brazil and already fairly relaxed. Use 'o senhor / a senhora' to show respect to elders, officials, or in formal settings."
+    },
+    {
+      "topic": "Warm and physical",
+      "tip": "Brazilians are warm — expect hugs and cheek kisses (one to three, depending on region) and people standing close. It signals friendliness, not intrusion."
+    },
+    {
+      "topic": "Greetings",
+      "tip": "'Bom dia' (morning), 'Boa tarde' (afternoon), 'Boa noite' (evening/night). 'Oi' is a casual hi and 'Tchau' a casual bye."
+    },
+    {
+      "topic": "Relaxed time",
+      "tip": "Social events start loosely — being 15–30 minutes late to a casual gathering is normal. Business meetings are more punctual."
+    },
+    {
+      "topic": "Tipping",
+      "tip": "A 10% service charge ('serviço') is usually added to restaurant bills and is customary to pay. Extra tipping isn't expected."
+    },
+    {
+      "topic": "Jeitinho",
+      "tip": "The 'jeitinho brasileiro' is a knack for a friendly, flexible workaround. Patience and good humor open doors."
+    },
+    {
+      "topic": "Beach etiquette",
+      "tip": "At the beach, pay at the kiosk, bring little of value, and match the relaxed pace. Sunscreen and water are essentials."
+    },
+    {
+      "topic": "Soccer & small talk",
+      "tip": "Football (futebol) is a national passion and great small talk — just avoid taking strong sides between rival clubs."
+    }
+  ],
+  "pronunciation": [
+    {
+      "sound": "Nasal vowels (ã õ -ão)",
+      "desc": "Air flows through the nose. 'ão' sounds like a nasal 'ow'.",
+      "ex": "mão",
+      "exPron": "mow"
+    },
+    {
+      "sound": "r and rr",
+      "desc": "At the start of a word, or doubled, Brazilian r sounds like English 'h'.",
+      "ex": "rua",
+      "exPron": "HOO-a"
+    },
+    {
+      "sound": "d and t before e/i",
+      "desc": "d becomes 'j' (dia = 'JEE-a') and t becomes 'ch' (tia = 'CHEE-a') in Brazil.",
+      "ex": "dia",
+      "exPron": "JEE-a"
+    },
+    {
+      "sound": "s between vowels",
+      "desc": "Sounds like 'z'.",
+      "ex": "casa",
+      "exPron": "KA-za"
+    },
+    {
+      "sound": "lh",
+      "desc": "Like the 'lli' in 'million'.",
+      "ex": "filho",
+      "exPron": "FEE-lyoo"
+    },
+    {
+      "sound": "nh",
+      "desc": "Like the 'ny' in canyon.",
+      "ex": "banho",
+      "exPron": "BA-nyoo"
+    },
+    {
+      "sound": "ç (cedilha)",
+      "desc": "Always sounds like 's'.",
+      "ex": "preço",
+      "exPron": "PREH-soo"
+    },
+    {
+      "sound": "Final e and o",
+      "desc": "An unstressed final 'e' sounds like 'ee' and a final 'o' like 'oo'.",
+      "ex": "nome",
+      "exPron": "NO-mee"
+    },
+    {
+      "sound": "x",
+      "desc": "Varies — often 'sh' (peixe), sometimes 'z', 'ks', or 's'.",
+      "ex": "peixe",
+      "exPron": "PAY-shee"
+    },
+    {
+      "sound": "Accents",
+      "desc": "á é ó are open vowels; â ê ô are closed. The accent tells you which.",
+      "ex": "avô",
+      "exPron": "a-VOH"
+    }
+  ],
+  "classifiers": [],
+  "grammar": [
+    {
+      "topic": "o / a",
+      "detail": "'the' — o for masculine nouns, a for feminine.",
+      "ex": "o livro / a casa",
+      "exPron": "oo LEE-vroo / a KA-za"
+    },
+    {
+      "topic": "os / as",
+      "detail": "'the' plural — os (masc.) / as (fem.).",
+      "ex": "os livros / as casas",
+      "exPron": "oos LEE-vroos / as KA-zas"
+    },
+    {
+      "topic": "um / uma",
+      "detail": "'a / an' — um (masc.) / uma (fem.).",
+      "ex": "um café / uma cerveja",
+      "exPron": "oom ka-FEH / oo-ma ser-VEH-zha"
+    },
+    {
+      "topic": "-o is usually masculine",
+      "detail": "Most nouns ending in -o are masculine.",
+      "ex": "o carro",
+      "exPron": "oo KA-hoo"
+    },
+    {
+      "topic": "-a is usually feminine",
+      "detail": "Most nouns ending in -a are feminine.",
+      "ex": "a mesa",
+      "exPron": "a MEH-za"
+    },
+    {
+      "topic": "Adjectives agree",
+      "detail": "Adjective endings match the noun's gender and number.",
+      "ex": "gato preto / gata preta",
+      "exPron": "GA-too PREH-too / GA-ta PREH-ta"
+    },
+    {
+      "topic": "Plurals",
+      "detail": "Usually add -s; -m becomes -ns and -ão becomes -ões.",
+      "ex": "carros / pães",
+      "exPron": "KA-hoos / pighs"
+    },
+    {
+      "topic": "Contractions",
+      "detail": "Prepositions fuse with articles: de+o=do, em+a=na, a+o=ao.",
+      "ex": "do hotel / na rua",
+      "exPron": "doo oh-TEW / na HOO-a"
+    },
+    {
+      "topic": "People change form",
+      "detail": "Job and role words have masculine and feminine forms.",
+      "ex": "professor / professora",
+      "exPron": "pro-feh-SOR / pro-feh-SO-ra"
+    },
+    {
+      "topic": "My / your agree",
+      "detail": "'my' = meu (masc.) / minha (fem.).",
+      "ex": "meu amigo / minha amiga",
+      "exPron": "meh-oo a-MEE-goo / MEE-nya a-MEE-ga"
+    }
+  ],
+  "expressions": [
+    {
+      "en": "Of course!",
+      "t": "Claro!",
+      "pron": "KLA-roo",
+      "st": "verified"
+    },
+    {
+      "en": "Really? / Seriously?",
+      "t": "Sério?",
+      "pron": "SEH-ree-oo",
+      "st": "verified"
+    },
+    {
+      "en": "Me too",
+      "t": "Eu também",
+      "pron": "eh-oo tam-BANG",
+      "st": "verified"
+    },
+    {
+      "en": "Me neither",
+      "t": "Eu também não",
+      "pron": "eh-oo tam-BANG now",
+      "st": "verified"
+    },
+    {
+      "en": "I agree",
+      "t": "Concordo",
+      "pron": "kon-KOR-doo",
+      "st": "verified"
+    },
+    {
+      "en": "I don't know",
+      "t": "Não sei",
+      "pron": "now say",
+      "st": "verified"
+    },
+    {
+      "en": "I think so",
+      "t": "Acho que sim",
+      "pron": "A-shoo kee seeng",
+      "st": "verified"
+    },
+    {
+      "en": "I don't think so",
+      "t": "Acho que não",
+      "pron": "A-shoo kee now",
+      "st": "verified"
+    },
+    {
+      "en": "It depends",
+      "t": "Depende",
+      "pron": "deh-PEN-jee",
+      "st": "verified"
+    },
+    {
+      "en": "More or less",
+      "t": "Mais ou menos",
+      "pron": "my-zoo-MEH-noos",
+      "st": "verified"
+    },
+    {
+      "en": "Don't worry",
+      "t": "Não se preocupe",
+      "pron": "now see preh-o-KOO-pee",
+      "st": "verified"
+    },
+    {
+      "en": "It doesn't matter",
+      "t": "Não importa",
+      "pron": "now eem-POR-ta",
+      "st": "verified"
+    },
+    {
+      "en": "What a shame",
+      "t": "Que pena",
+      "pron": "kee PEH-na",
+      "st": "verified"
+    },
+    {
+      "en": "Cool! / Great!",
+      "t": "Que legal!",
+      "pron": "kee leh-GOW",
+      "st": "verified"
+    },
+    {
+      "en": "Good luck",
+      "t": "Boa sorte",
+      "pron": "BO-a SOR-chee",
+      "st": "verified"
+    },
+    {
+      "en": "Congratulations",
+      "t": "Parabéns",
+      "pron": "pa-ra-BENS",
+      "st": "verified"
+    },
+    {
+      "en": "Welcome",
+      "t": "Bem-vindo",
+      "pron": "bang-VEEN-doo",
+      "st": "verified"
+    },
+    {
+      "en": "What happened?",
+      "t": "O que aconteceu?",
+      "pron": "oo kee a-kon-teh-SEH-oo",
+      "st": "verified"
+    },
+    {
+      "en": "Maybe",
+      "t": "Talvez",
+      "pron": "taw-VEHS",
+      "st": "verified"
+    },
+    {
+      "en": "OK / Alright",
+      "t": "Tudo bem",
+      "pron": "TOO-doo bang",
+      "st": "verified"
+    },
+    {
+      "en": "Let's see",
+      "t": "Vamos ver",
+      "pron": "VA-moos ver",
+      "st": "verified"
+    },
+    {
+      "en": "Hurry up!",
+      "t": "Rápido!",
+      "pron": "HA-pee-doo",
+      "st": "verified"
+    },
+    {
+      "en": "Calm down",
+      "t": "Calma",
+      "pron": "KOW-ma",
+      "st": "verified"
+    },
+    {
+      "en": "No problem",
+      "t": "Sem problema",
+      "pron": "sang pro-BLEH-ma",
+      "st": "verified"
+    },
+    {
+      "en": "With pleasure",
+      "t": "Com prazer",
+      "pron": "kong pra-ZER",
+      "st": "verified"
+    },
+    {
+      "en": "You're welcome / No worries",
+      "t": "Imagina",
+      "pron": "ee-ma-JEE-na",
+      "st": "verified"
+    },
+    {
+      "en": "I'm sorry",
+      "t": "Desculpa",
+      "pron": "des-KOOW-pa",
+      "st": "verified"
+    }
+  ],
+  "questions": [
+    {
+      "en": "How much is it?",
+      "t": "Quanto custa?",
+      "pron": "KWAN-too KOOS-ta",
+      "st": "verified"
+    },
+    {
+      "en": "Where is the bathroom?",
+      "t": "Onde fica o banheiro?",
+      "pron": "OHN-jee FEE-ka oo ba-NYAY-roo",
+      "st": "verified"
+    },
+    {
+      "en": "Where is...?",
+      "t": "Onde fica...?",
+      "pron": "OHN-jee FEE-ka",
+      "st": "verified"
+    },
+    {
+      "en": "Do you have...?",
+      "t": "Você tem...?",
+      "pron": "vo-SEH tang",
+      "st": "verified"
+    },
+    {
+      "en": "What is this?",
+      "t": "O que é isso?",
+      "pron": "oo kee eh EE-soo",
+      "st": "verified"
+    },
+    {
+      "en": "What time is it?",
+      "t": "Que horas são?",
+      "pron": "kee O-ras sow",
+      "st": "verified"
+    },
+    {
+      "en": "How do I get to...?",
+      "t": "Como chego a...?",
+      "pron": "KO-moo SHEH-goo a",
+      "st": "verified"
+    },
+    {
+      "en": "Is it far?",
+      "t": "É longe?",
+      "pron": "eh LOHN-zhee",
+      "st": "verified"
+    },
+    {
+      "en": "Can you help me?",
+      "t": "Pode me ajudar?",
+      "pron": "PO-jee mee a-zhoo-DAR",
+      "st": "verified"
+    },
+    {
+      "en": "Do you speak English?",
+      "t": "Você fala inglês?",
+      "pron": "vo-SEH FA-la een-GLEHS",
+      "st": "verified"
+    },
+    {
+      "en": "Where can I get a taxi?",
+      "t": "Onde pego um táxi?",
+      "pron": "OHN-jee PEH-goo oom TA-ksee",
+      "st": "verified"
+    },
+    {
+      "en": "The bill, please?",
+      "t": "A conta, por favor?",
+      "pron": "a KOHN-ta poor fa-VOR",
+      "st": "verified"
+    },
+    {
+      "en": "Can I pay by card?",
+      "t": "Posso pagar com cartão?",
+      "pron": "PO-soo pa-GAR kong kar-TOW",
+      "st": "verified"
+    },
+    {
+      "en": "Is there wifi?",
+      "t": "Tem wifi?",
+      "pron": "tang WEE-fee",
+      "st": "verified"
+    },
+    {
+      "en": "What's your name?",
+      "t": "Qual é o seu nome?",
+      "pron": "kwow eh oo seh-oo NO-mee",
+      "st": "verified"
+    },
+    {
+      "en": "How much per night?",
+      "t": "Quanto por noite?",
+      "pron": "KWAN-too poor NOY-chee",
+      "st": "verified"
+    },
+    {
+      "en": "Where is the bus station?",
+      "t": "Onde fica a rodoviária?",
+      "pron": "OHN-jee FEE-ka a ho-do-vee-A-ree-a",
+      "st": "verified"
+    },
+    {
+      "en": "Can you take a photo?",
+      "t": "Pode tirar uma foto?",
+      "pron": "PO-jee chee-RAR oo-ma FO-too",
+      "st": "verified"
+    },
+    {
+      "en": "What do you recommend?",
+      "t": "O que você recomenda?",
+      "pron": "oo kee vo-SEH heh-ko-MEN-da",
+      "st": "verified"
+    },
+    {
+      "en": "I would like...",
+      "t": "Eu queria...",
+      "pron": "eh-oo keh-REE-a",
+      "st": "verified"
+    }
+  ]
+}

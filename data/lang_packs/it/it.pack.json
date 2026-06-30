@@ -1,0 +1,1403 @@
+{
+  "code": "it",
+  "name": "Italian",
+  "nativeName": "Italiano",
+  "script": "latin",
+  "mtCode": "it",
+  "version": 1,
+  "pronLabel": "Sounds",
+  "grammarLabel": "Gender",
+  "asr": {},
+  "phrasebook": [],
+  "survival": [],
+  "numbers": [
+    {
+      "v": 0,
+      "w": "zero",
+      "pron": "DZEH-ro"
+    },
+    {
+      "v": 1,
+      "w": "uno",
+      "pron": "OO-no"
+    },
+    {
+      "v": 2,
+      "w": "due",
+      "pron": "DOO-eh"
+    },
+    {
+      "v": 3,
+      "w": "tre",
+      "pron": "treh"
+    },
+    {
+      "v": 4,
+      "w": "quattro",
+      "pron": "KWAT-tro"
+    },
+    {
+      "v": 5,
+      "w": "cinque",
+      "pron": "CHEEN-kweh"
+    },
+    {
+      "v": 6,
+      "w": "sei",
+      "pron": "say"
+    },
+    {
+      "v": 7,
+      "w": "sette",
+      "pron": "SET-teh"
+    },
+    {
+      "v": 8,
+      "w": "otto",
+      "pron": "OT-to"
+    },
+    {
+      "v": 9,
+      "w": "nove",
+      "pron": "NO-veh"
+    },
+    {
+      "v": 10,
+      "w": "dieci",
+      "pron": "dee-EH-chee"
+    },
+    {
+      "v": 11,
+      "w": "undici",
+      "pron": "OON-dee-chee"
+    },
+    {
+      "v": 12,
+      "w": "dodici",
+      "pron": "DO-dee-chee"
+    },
+    {
+      "v": 13,
+      "w": "tredici",
+      "pron": "TREH-dee-chee"
+    },
+    {
+      "v": 14,
+      "w": "quattordici",
+      "pron": "kwat-TOR-dee-chee"
+    },
+    {
+      "v": 15,
+      "w": "quindici",
+      "pron": "KWEEN-dee-chee"
+    },
+    {
+      "v": 16,
+      "w": "sedici",
+      "pron": "SEH-dee-chee"
+    },
+    {
+      "v": 17,
+      "w": "diciassette",
+      "pron": "dee-chas-SET-teh"
+    },
+    {
+      "v": 18,
+      "w": "diciotto",
+      "pron": "dee-CHOT-to"
+    },
+    {
+      "v": 19,
+      "w": "diciannove",
+      "pron": "dee-chan-NO-veh"
+    },
+    {
+      "v": 20,
+      "w": "venti",
+      "pron": "VEN-tee"
+    },
+    {
+      "v": 30,
+      "w": "trenta",
+      "pron": "TREN-ta"
+    },
+    {
+      "v": 40,
+      "w": "quaranta",
+      "pron": "kwa-RAN-ta"
+    },
+    {
+      "v": 50,
+      "w": "cinquanta",
+      "pron": "cheen-KWAN-ta"
+    },
+    {
+      "v": 60,
+      "w": "sessanta",
+      "pron": "ses-SAN-ta"
+    },
+    {
+      "v": 70,
+      "w": "settanta",
+      "pron": "set-TAN-ta"
+    },
+    {
+      "v": 80,
+      "w": "ottanta",
+      "pron": "ot-TAN-ta"
+    },
+    {
+      "v": 90,
+      "w": "novanta",
+      "pron": "no-VAN-ta"
+    },
+    {
+      "v": 100,
+      "w": "cento",
+      "pron": "CHEN-to"
+    },
+    {
+      "v": 1000,
+      "w": "mille",
+      "pron": "MEEL-leh"
+    },
+    {
+      "v": 1000000,
+      "w": "un milione",
+      "pron": "oon mee-lee-OH-neh"
+    }
+  ],
+  "alphabet": [
+    {
+      "c": "A",
+      "name": "a",
+      "pron": "ah",
+      "snd": "ah",
+      "ex": {
+        "w": "acqua",
+        "m": "water"
+      }
+    },
+    {
+      "c": "B",
+      "name": "bi",
+      "pron": "bee",
+      "snd": "b",
+      "ex": {
+        "w": "buono",
+        "m": "good"
+      }
+    },
+    {
+      "c": "C",
+      "name": "ci",
+      "pron": "chee",
+      "snd": "k / ch",
+      "ex": {
+        "w": "casa",
+        "m": "house"
+      }
+    },
+    {
+      "c": "D",
+      "name": "di",
+      "pron": "dee",
+      "snd": "d",
+      "ex": {
+        "w": "dove",
+        "m": "where"
+      }
+    },
+    {
+      "c": "E",
+      "name": "e",
+      "pron": "eh",
+      "snd": "eh",
+      "ex": {
+        "w": "entrata",
+        "m": "entrance"
+      }
+    },
+    {
+      "c": "F",
+      "name": "effe",
+      "pron": "EF-feh",
+      "snd": "f",
+      "ex": {
+        "w": "fame",
+        "m": "hunger"
+      }
+    },
+    {
+      "c": "G",
+      "name": "gi",
+      "pron": "jee",
+      "snd": "g / j",
+      "ex": {
+        "w": "gatto",
+        "m": "cat"
+      }
+    },
+    {
+      "c": "H",
+      "name": "acca",
+      "pron": "AHK-kah",
+      "snd": "silent",
+      "ex": {
+        "w": "hotel",
+        "m": "hotel"
+      }
+    },
+    {
+      "c": "I",
+      "name": "i",
+      "pron": "ee",
+      "snd": "ee",
+      "ex": {
+        "w": "isola",
+        "m": "island"
+      }
+    },
+    {
+      "c": "J",
+      "name": "i lunga",
+      "pron": "ee-LOON-gah",
+      "snd": "y (foreign)",
+      "ex": {
+        "w": "jeans",
+        "m": "jeans"
+      }
+    },
+    {
+      "c": "K",
+      "name": "cappa",
+      "pron": "KAHP-pah",
+      "snd": "k (foreign)",
+      "ex": {
+        "w": "kiwi",
+        "m": "kiwi"
+      }
+    },
+    {
+      "c": "L",
+      "name": "elle",
+      "pron": "EL-leh",
+      "snd": "l",
+      "ex": {
+        "w": "luna",
+        "m": "moon"
+      }
+    },
+    {
+      "c": "M",
+      "name": "emme",
+      "pron": "EM-meh",
+      "snd": "m",
+      "ex": {
+        "w": "mano",
+        "m": "hand"
+      }
+    },
+    {
+      "c": "N",
+      "name": "enne",
+      "pron": "EN-neh",
+      "snd": "n",
+      "ex": {
+        "w": "notte",
+        "m": "night"
+      }
+    },
+    {
+      "c": "O",
+      "name": "o",
+      "pron": "oh",
+      "snd": "oh",
+      "ex": {
+        "w": "occhio",
+        "m": "eye"
+      }
+    },
+    {
+      "c": "P",
+      "name": "pi",
+      "pron": "pee",
+      "snd": "p",
+      "ex": {
+        "w": "pane",
+        "m": "bread"
+      }
+    },
+    {
+      "c": "Q",
+      "name": "cu",
+      "pron": "koo",
+      "snd": "k",
+      "ex": {
+        "w": "quattro",
+        "m": "four"
+      }
+    },
+    {
+      "c": "R",
+      "name": "erre",
+      "pron": "ER-reh",
+      "snd": "r (rolled)",
+      "ex": {
+        "w": "rosso",
+        "m": "red"
+      }
+    },
+    {
+      "c": "S",
+      "name": "esse",
+      "pron": "ES-seh",
+      "snd": "s / z",
+      "ex": {
+        "w": "sole",
+        "m": "sun"
+      }
+    },
+    {
+      "c": "T",
+      "name": "ti",
+      "pron": "tee",
+      "snd": "t",
+      "ex": {
+        "w": "tavolo",
+        "m": "table"
+      }
+    },
+    {
+      "c": "U",
+      "name": "u",
+      "pron": "oo",
+      "snd": "oo",
+      "ex": {
+        "w": "uva",
+        "m": "grape"
+      }
+    },
+    {
+      "c": "V",
+      "name": "vu",
+      "pron": "voo",
+      "snd": "v",
+      "ex": {
+        "w": "vino",
+        "m": "wine"
+      }
+    },
+    {
+      "c": "W",
+      "name": "doppia vu",
+      "pron": "DOHP-pyah-voo",
+      "snd": "v / w (foreign)",
+      "ex": {
+        "w": "wifi",
+        "m": "wifi"
+      }
+    },
+    {
+      "c": "X",
+      "name": "ics",
+      "pron": "eeks",
+      "snd": "ks (foreign)",
+      "ex": {
+        "w": "taxi",
+        "m": "taxi"
+      }
+    },
+    {
+      "c": "Y",
+      "name": "ipsilon",
+      "pron": "EEP-see-lon",
+      "snd": "ee / y (foreign)",
+      "ex": {
+        "w": "yogurt",
+        "m": "yogurt"
+      }
+    },
+    {
+      "c": "Z",
+      "name": "zeta",
+      "pron": "DZEH-tah",
+      "snd": "ts / dz",
+      "ex": {
+        "w": "zaino",
+        "m": "backpack"
+      }
+    }
+  ],
+  "vocab": [
+    {
+      "deck": "Food & drink",
+      "en": "water",
+      "t": "acqua",
+      "pron": "AHK-kwa",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "coffee",
+      "t": "caffè",
+      "pron": "kaf-FEH",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "beer",
+      "t": "birra",
+      "pron": "BEER-ra",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "wine",
+      "t": "vino",
+      "pron": "VEE-no",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "chicken",
+      "t": "pollo",
+      "pron": "POL-lo",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "meat",
+      "t": "carne",
+      "pron": "KAR-neh",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "bread",
+      "t": "pane",
+      "pron": "PA-neh",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "rice",
+      "t": "riso",
+      "pron": "REE-zo",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "egg",
+      "t": "uovo",
+      "pron": "WO-vo",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "milk",
+      "t": "latte",
+      "pron": "LAT-teh",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "tea",
+      "t": "tè",
+      "pron": "teh",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "cheese",
+      "t": "formaggio",
+      "pron": "for-MAJ-jo",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "where?",
+      "t": "dove?",
+      "pron": "DO-veh",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "bathroom",
+      "t": "bagno",
+      "pron": "BA-nyo",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "street",
+      "t": "strada",
+      "pron": "STRA-da",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "bus",
+      "t": "autobus",
+      "pron": "OW-to-boos",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "train",
+      "t": "treno",
+      "pron": "TREH-no",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "ticket",
+      "t": "biglietto",
+      "pron": "bee-LYET-to",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "airport",
+      "t": "aeroporto",
+      "pron": "a-eh-ro-POR-to",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "hotel",
+      "t": "albergo",
+      "pron": "al-BER-go",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "left",
+      "t": "sinistra",
+      "pron": "see-NEE-stra",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "right",
+      "t": "destra",
+      "pron": "DES-tra",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "here",
+      "t": "qui",
+      "pron": "kwee",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "there",
+      "t": "là",
+      "pron": "la",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "today",
+      "t": "oggi",
+      "pron": "OJ-jee",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "tomorrow",
+      "t": "domani",
+      "pron": "do-MA-nee",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "yesterday",
+      "t": "ieri",
+      "pron": "ee-EH-ree",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "now",
+      "t": "adesso",
+      "pron": "a-DES-so",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "day",
+      "t": "giorno",
+      "pron": "JOR-no",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "night",
+      "t": "notte",
+      "pron": "NOT-teh",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "morning",
+      "t": "mattina",
+      "pron": "mat-TEE-na",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "evening",
+      "t": "sera",
+      "pron": "SEH-ra",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to be",
+      "t": "essere",
+      "pron": "ES-seh-reh",
+      "ex": "sono (I am)"
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to have",
+      "t": "avere",
+      "pron": "a-VEH-reh",
+      "ex": "ho (I have)"
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to want",
+      "t": "volere",
+      "pron": "vo-LEH-reh",
+      "ex": "voglio (I want)"
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to go",
+      "t": "andare",
+      "pron": "an-DA-reh",
+      "ex": "vado (I go)"
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to eat",
+      "t": "mangiare",
+      "pron": "man-JA-reh",
+      "ex": "mangio (I eat)"
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to drink",
+      "t": "bere",
+      "pron": "BEH-reh",
+      "ex": "bevo (I drink)"
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to speak",
+      "t": "parlare",
+      "pron": "par-LA-reh",
+      "ex": "parlo (I speak)"
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to do / make",
+      "t": "fare",
+      "pron": "FA-reh",
+      "ex": "faccio (I do)"
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to come",
+      "t": "venire",
+      "pron": "veh-NEE-reh",
+      "ex": "vengo (I come)"
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to see",
+      "t": "vedere",
+      "pron": "veh-DEH-reh",
+      "ex": "vedo (I see)"
+    },
+    {
+      "deck": "Fruit",
+      "en": "banana",
+      "t": "banana",
+      "pron": "ba-NA-na",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "apple",
+      "t": "mela",
+      "pron": "MEH-la",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "orange",
+      "t": "arancia",
+      "pron": "a-RAN-cha",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "strawberry",
+      "t": "fragola",
+      "pron": "FRA-go-la",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "watermelon",
+      "t": "anguria",
+      "pron": "an-GOO-rya",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "mango",
+      "t": "mango",
+      "pron": "MAN-go",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "grape",
+      "t": "uva",
+      "pron": "OO-va",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "pineapple",
+      "t": "ananas",
+      "pron": "A-na-nas",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "lemon",
+      "t": "limone",
+      "pron": "lee-MO-neh",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "peach",
+      "t": "pesca",
+      "pron": "PES-ka",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "dog",
+      "t": "cane",
+      "pron": "KA-neh",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "cat",
+      "t": "gatto",
+      "pron": "GAT-to",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "bird",
+      "t": "uccello",
+      "pron": "oot-CHEL-lo",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "fish",
+      "t": "pesce",
+      "pron": "PEH-sheh",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "horse",
+      "t": "cavallo",
+      "pron": "ka-VAL-lo",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "cow",
+      "t": "mucca",
+      "pron": "MOOK-ka",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "hen",
+      "t": "gallina",
+      "pron": "gal-LEE-na",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "pig",
+      "t": "maiale",
+      "pron": "ma-YA-leh",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "snake",
+      "t": "serpente",
+      "pron": "ser-PEN-teh",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "spider",
+      "t": "ragno",
+      "pron": "RA-nyo",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "hospital",
+      "t": "ospedale",
+      "pron": "os-peh-DA-leh",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "police station",
+      "t": "questura",
+      "pron": "kwes-TOO-ra",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "pharmacy",
+      "t": "farmacia",
+      "pron": "far-ma-CHEE-a",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "bank",
+      "t": "banca",
+      "pron": "BAN-ka",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "market",
+      "t": "mercato",
+      "pron": "mer-KA-to",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "park",
+      "t": "parco",
+      "pron": "PAR-ko",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "church",
+      "t": "chiesa",
+      "pron": "kee-EH-za",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "restaurant",
+      "t": "ristorante",
+      "pron": "ree-sto-RAN-teh",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "beach",
+      "t": "spiaggia",
+      "pron": "spee-AJ-ja",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "supermarket",
+      "t": "supermercato",
+      "pron": "soo-per-mer-KA-to",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "embassy",
+      "t": "ambasciata",
+      "pron": "am-ba-SHA-ta",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "train station",
+      "t": "stazione",
+      "pron": "sta-tsee-OH-neh",
+      "ex": ""
+    }
+  ],
+  "culture": [
+    {
+      "topic": "Tu vs. Lei",
+      "tip": "Two ways to say 'you'. Use 'Lei' (formal) with strangers, elders, and officials; 'tu' (informal) with friends, family, and peers. Wait to be invited before switching to tu."
+    },
+    {
+      "topic": "Greetings",
+      "tip": "Use 'Buongiorno' (morning/day) and 'Buonasera' (afternoon/evening). 'Ciao' is informal for both hello and goodbye — only with people you'd address as tu."
+    },
+    {
+      "topic": "Coffee culture",
+      "tip": "Cappuccino is a morning-only drink; after meals order an espresso ('un caffè'). Drinking at the bar standing up is cheaper than sitting at a table."
+    },
+    {
+      "topic": "Meal times",
+      "tip": "Lunch is about 1–2:30 pm and dinner rarely before 7:30–8 pm. Kitchens often close in between; an aperitivo bridges the gap."
+    },
+    {
+      "topic": "Coperto",
+      "tip": "Restaurants usually add a small per-person cover charge ('coperto'). Service is often included; tip modestly — round up or leave a couple of euros."
+    },
+    {
+      "topic": "La bella figura",
+      "tip": "Presentation matters — dressing neatly and being polite ('fare bella figura') earns respect. Cover shoulders and knees inside churches."
+    },
+    {
+      "topic": "Greeting kisses",
+      "tip": "Friends and family greet with two light cheek kisses, usually starting from the left. A handshake is normal in formal settings."
+    },
+    {
+      "topic": "Riposo",
+      "tip": "Many smaller shops close in the early afternoon (about 1–4 pm), especially in the south. Plan errands around the break."
+    }
+  ],
+  "pronunciation": [
+    {
+      "sound": "Vowels (a e i o u)",
+      "desc": "Five pure, clear vowels — always the same sounds: ah, eh, ee, oh, oo.",
+      "ex": "casa",
+      "exPron": "KA-za"
+    },
+    {
+      "sound": "c and g before e/i",
+      "desc": "c becomes 'ch' (cena) and g becomes 'j' (gelato). Before a/o/u they stay hard (k, g).",
+      "ex": "cena",
+      "exPron": "CHEH-na"
+    },
+    {
+      "sound": "ch and gh",
+      "desc": "The h keeps c and g HARD before e/i — 'k' and 'g'.",
+      "ex": "chiesa",
+      "exPron": "kee-EH-za"
+    },
+    {
+      "sound": "gli",
+      "desc": "Like the 'lli' in 'million' — a liquid 'ly'.",
+      "ex": "famiglia",
+      "exPron": "fa-MEE-lya"
+    },
+    {
+      "sound": "gn",
+      "desc": "Like the 'ny' in canyon.",
+      "ex": "gnocchi",
+      "exPron": "NYOK-kee"
+    },
+    {
+      "sound": "sc before e/i",
+      "desc": "Sounds like English 'sh'.",
+      "ex": "pesce",
+      "exPron": "PEH-sheh"
+    },
+    {
+      "sound": "Double consonants",
+      "desc": "Hold the consonant noticeably longer — it changes meaning (nonno vs nono).",
+      "ex": "nonno",
+      "exPron": "NON-no"
+    },
+    {
+      "sound": "r",
+      "desc": "A rolled/trilled r — vibrate the tongue tip.",
+      "ex": "Roma",
+      "exPron": "RO-ma"
+    },
+    {
+      "sound": "z",
+      "desc": "Pronounced either 'ts' or 'dz'.",
+      "ex": "pizza",
+      "exPron": "PEET-tsa"
+    },
+    {
+      "sound": "h",
+      "desc": "Always silent — it only keeps c/g hard or appears in 'ho/hai' (to have).",
+      "ex": "ho",
+      "exPron": "oh"
+    },
+    {
+      "sound": "Stress",
+      "desc": "Usually the second-to-last syllable; an accent (à) marks stress on the final one.",
+      "ex": "città",
+      "exPron": "cheet-TA"
+    }
+  ],
+  "classifiers": [],
+  "grammar": [
+    {
+      "topic": "il / la",
+      "detail": "'the' — il (masc.) / la (fem.). Use lo for masc. before s+consonant or z; l' before a vowel.",
+      "ex": "il libro / la casa",
+      "exPron": "eel LEE-bro / la KA-za"
+    },
+    {
+      "topic": "i / le",
+      "detail": "'the' plural — i (masc.) / le (fem.); gli for masc. before a vowel or s+cons/z.",
+      "ex": "i libri / le case",
+      "exPron": "ee LEE-bree / leh KA-zeh"
+    },
+    {
+      "topic": "un / una",
+      "detail": "'a / an' — un (masc.) / una (fem.); uno before s+cons/z, un' before a fem. vowel.",
+      "ex": "un caffè / una birra",
+      "exPron": "oon kaf-FEH / oo-na BEER-ra"
+    },
+    {
+      "topic": "-o is usually masculine",
+      "detail": "Most nouns ending in -o are masculine and take il.",
+      "ex": "il treno",
+      "exPron": "eel TREH-no"
+    },
+    {
+      "topic": "-a is usually feminine",
+      "detail": "Most nouns ending in -a are feminine and take la.",
+      "ex": "la pizza",
+      "exPron": "la PEET-tsa"
+    },
+    {
+      "topic": "-e can be either",
+      "detail": "Nouns ending in -e may be masculine or feminine — learn each with its article.",
+      "ex": "il pane / la notte",
+      "exPron": "eel PA-neh / la NOT-teh"
+    },
+    {
+      "topic": "Adjectives agree",
+      "detail": "Endings change to match the noun: -o / -a / -i / -e.",
+      "ex": "gatto nero / gatta nera",
+      "exPron": "GAT-to NEH-ro / GAT-ta NEH-ra"
+    },
+    {
+      "topic": "Plurals",
+      "detail": "-o becomes -i, -a becomes -e, -e becomes -i.",
+      "ex": "libri / case",
+      "exPron": "LEE-bree / KA-zeh"
+    },
+    {
+      "topic": "People change form",
+      "detail": "Job and role words have a masculine and feminine form.",
+      "ex": "cameriere / cameriera",
+      "exPron": "ka-meh-RYEH-reh / ka-meh-RYEH-ra"
+    },
+    {
+      "topic": "My / your agree",
+      "detail": "'my' = mio / mia / miei / mie, usually with the article.",
+      "ex": "il mio amico",
+      "exPron": "eel MEE-o a-MEE-ko"
+    }
+  ],
+  "expressions": [
+    {
+      "en": "Of course!",
+      "t": "Certo!",
+      "pron": "CHER-to",
+      "st": "verified"
+    },
+    {
+      "en": "Really? / Seriously?",
+      "t": "Davvero?",
+      "pron": "dav-VEH-ro",
+      "st": "verified"
+    },
+    {
+      "en": "Me too",
+      "t": "Anch'io",
+      "pron": "an-KEE-o",
+      "st": "verified"
+    },
+    {
+      "en": "Me neither",
+      "t": "Neanch'io",
+      "pron": "neh-an-KEE-o",
+      "st": "verified"
+    },
+    {
+      "en": "I agree",
+      "t": "Sono d'accordo",
+      "pron": "SO-no dak-KOR-do",
+      "st": "verified"
+    },
+    {
+      "en": "I don't know",
+      "t": "Non lo so",
+      "pron": "non lo so",
+      "st": "verified"
+    },
+    {
+      "en": "I think so",
+      "t": "Credo di sì",
+      "pron": "KREH-do dee see",
+      "st": "verified"
+    },
+    {
+      "en": "I don't think so",
+      "t": "Credo di no",
+      "pron": "KREH-do dee no",
+      "st": "verified"
+    },
+    {
+      "en": "It depends",
+      "t": "Dipende",
+      "pron": "dee-PEN-deh",
+      "st": "verified"
+    },
+    {
+      "en": "More or less",
+      "t": "Più o meno",
+      "pron": "pyoo o MEH-no",
+      "st": "verified"
+    },
+    {
+      "en": "Don't worry",
+      "t": "Non preoccuparti",
+      "pron": "non preh-ok-koo-PAR-tee",
+      "st": "verified"
+    },
+    {
+      "en": "It doesn't matter",
+      "t": "Non importa",
+      "pron": "non eem-POR-ta",
+      "st": "verified"
+    },
+    {
+      "en": "What a shame",
+      "t": "Che peccato",
+      "pron": "keh pek-KA-to",
+      "st": "verified"
+    },
+    {
+      "en": "Great! / Awesome!",
+      "t": "Fantastico!",
+      "pron": "fan-TAS-tee-ko",
+      "st": "verified"
+    },
+    {
+      "en": "Good luck",
+      "t": "Buona fortuna",
+      "pron": "BWO-na for-TOO-na",
+      "st": "verified"
+    },
+    {
+      "en": "Congratulations",
+      "t": "Congratulazioni",
+      "pron": "kon-gra-too-la-tsee-OH-nee",
+      "st": "verified"
+    },
+    {
+      "en": "Welcome",
+      "t": "Benvenuto",
+      "pron": "ben-veh-NOO-to",
+      "st": "verified"
+    },
+    {
+      "en": "What's wrong?",
+      "t": "Cosa c'è?",
+      "pron": "KO-za cheh",
+      "st": "verified"
+    },
+    {
+      "en": "Maybe",
+      "t": "Forse",
+      "pron": "FOR-seh",
+      "st": "verified"
+    },
+    {
+      "en": "OK / Alright",
+      "t": "Va bene",
+      "pron": "va BEH-neh",
+      "st": "verified"
+    },
+    {
+      "en": "Let's see",
+      "t": "Vediamo",
+      "pron": "veh-dee-A-mo",
+      "st": "verified"
+    },
+    {
+      "en": "Hurry up!",
+      "t": "Sbrigati!",
+      "pron": "ZBREE-ga-tee",
+      "st": "verified"
+    },
+    {
+      "en": "Calm down",
+      "t": "Calmati",
+      "pron": "KAL-ma-tee",
+      "st": "verified"
+    },
+    {
+      "en": "No problem",
+      "t": "Nessun problema",
+      "pron": "nes-SOON pro-BLEH-ma",
+      "st": "verified"
+    },
+    {
+      "en": "With pleasure",
+      "t": "Con piacere",
+      "pron": "kon pya-CHEH-reh",
+      "st": "verified"
+    },
+    {
+      "en": "Not bad",
+      "t": "Non male",
+      "pron": "non MA-leh",
+      "st": "verified"
+    },
+    {
+      "en": "I'm sorry",
+      "t": "Mi dispiace",
+      "pron": "mee dee-SPYA-cheh",
+      "st": "verified"
+    }
+  ],
+  "questions": [
+    {
+      "en": "How much is it?",
+      "t": "Quanto costa?",
+      "pron": "KWAN-to KOS-ta",
+      "st": "verified"
+    },
+    {
+      "en": "Where is the bathroom?",
+      "t": "Dov'è il bagno?",
+      "pron": "do-VEH eel BA-nyo",
+      "st": "verified"
+    },
+    {
+      "en": "Where is...?",
+      "t": "Dov'è...?",
+      "pron": "do-VEH",
+      "st": "verified"
+    },
+    {
+      "en": "Do you have...?",
+      "t": "Avete...?",
+      "pron": "a-VEH-teh",
+      "st": "verified"
+    },
+    {
+      "en": "What is this?",
+      "t": "Cos'è questo?",
+      "pron": "ko-ZEH KWES-to",
+      "st": "verified"
+    },
+    {
+      "en": "What time is it?",
+      "t": "Che ore sono?",
+      "pron": "keh O-reh SO-no",
+      "st": "verified"
+    },
+    {
+      "en": "How do I get to...?",
+      "t": "Come arrivo a...?",
+      "pron": "KO-meh ar-REE-vo a",
+      "st": "verified"
+    },
+    {
+      "en": "Is it far?",
+      "t": "È lontano?",
+      "pron": "eh lon-TA-no",
+      "st": "verified"
+    },
+    {
+      "en": "Can you help me?",
+      "t": "Può aiutarmi?",
+      "pron": "pwo a-yoo-TAR-mee",
+      "st": "verified"
+    },
+    {
+      "en": "Do you speak English?",
+      "t": "Parla inglese?",
+      "pron": "PAR-la een-GLEH-zeh",
+      "st": "verified"
+    },
+    {
+      "en": "Where can I get a taxi?",
+      "t": "Dove posso prendere un taxi?",
+      "pron": "DO-veh POS-so PREN-deh-reh oon taxi",
+      "st": "verified"
+    },
+    {
+      "en": "The bill, please?",
+      "t": "Il conto, per favore?",
+      "pron": "eel KON-to per fa-VO-reh",
+      "st": "verified"
+    },
+    {
+      "en": "Can I pay by card?",
+      "t": "Posso pagare con la carta?",
+      "pron": "POS-so pa-GA-reh kon la KAR-ta",
+      "st": "verified"
+    },
+    {
+      "en": "Is there wifi?",
+      "t": "C'è il wifi?",
+      "pron": "cheh eel WEE-fee",
+      "st": "verified"
+    },
+    {
+      "en": "What's your name?",
+      "t": "Come ti chiami?",
+      "pron": "KO-meh tee kee-A-mee",
+      "st": "verified"
+    },
+    {
+      "en": "How much per night?",
+      "t": "Quanto a notte?",
+      "pron": "KWAN-to a NOT-teh",
+      "st": "verified"
+    },
+    {
+      "en": "Where is the train station?",
+      "t": "Dov'è la stazione?",
+      "pron": "do-VEH la sta-tsee-OH-neh",
+      "st": "verified"
+    },
+    {
+      "en": "Can you take a photo?",
+      "t": "Può fare una foto?",
+      "pron": "pwo FA-reh oo-na FO-to",
+      "st": "verified"
+    },
+    {
+      "en": "What do you recommend?",
+      "t": "Cosa consiglia?",
+      "pron": "KO-za kon-SEE-lya",
+      "st": "verified"
+    },
+    {
+      "en": "I would like...",
+      "t": "Vorrei...",
+      "pron": "vor-RAY",
+      "st": "verified"
+    }
+  ]
+}

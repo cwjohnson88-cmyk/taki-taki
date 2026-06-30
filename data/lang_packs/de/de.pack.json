@@ -1,0 +1,1443 @@
+{
+  "code": "de",
+  "name": "German",
+  "nativeName": "Deutsch",
+  "script": "latin",
+  "mtCode": "de",
+  "version": 1,
+  "pronLabel": "Sounds",
+  "grammarLabel": "Gender",
+  "asr": {},
+  "phrasebook": [],
+  "survival": [],
+  "numbers": [
+    {
+      "v": 0,
+      "w": "null",
+      "pron": "nool"
+    },
+    {
+      "v": 1,
+      "w": "eins",
+      "pron": "eyns"
+    },
+    {
+      "v": 2,
+      "w": "zwei",
+      "pron": "tsvy"
+    },
+    {
+      "v": 3,
+      "w": "drei",
+      "pron": "dry"
+    },
+    {
+      "v": 4,
+      "w": "vier",
+      "pron": "feer"
+    },
+    {
+      "v": 5,
+      "w": "fünf",
+      "pron": "fewnf"
+    },
+    {
+      "v": 6,
+      "w": "sechs",
+      "pron": "zeks"
+    },
+    {
+      "v": 7,
+      "w": "sieben",
+      "pron": "ZEE-ben"
+    },
+    {
+      "v": 8,
+      "w": "acht",
+      "pron": "akht"
+    },
+    {
+      "v": 9,
+      "w": "neun",
+      "pron": "noyn"
+    },
+    {
+      "v": 10,
+      "w": "zehn",
+      "pron": "tseyn"
+    },
+    {
+      "v": 11,
+      "w": "elf",
+      "pron": "elf"
+    },
+    {
+      "v": 12,
+      "w": "zwölf",
+      "pron": "tsvurlf"
+    },
+    {
+      "v": 13,
+      "w": "dreizehn",
+      "pron": "DRY-tseyn"
+    },
+    {
+      "v": 14,
+      "w": "vierzehn",
+      "pron": "FEER-tseyn"
+    },
+    {
+      "v": 15,
+      "w": "fünfzehn",
+      "pron": "FEWNF-tseyn"
+    },
+    {
+      "v": 16,
+      "w": "sechzehn",
+      "pron": "ZEKH-tseyn"
+    },
+    {
+      "v": 17,
+      "w": "siebzehn",
+      "pron": "ZEEP-tseyn"
+    },
+    {
+      "v": 18,
+      "w": "achtzehn",
+      "pron": "AKHT-tseyn"
+    },
+    {
+      "v": 19,
+      "w": "neunzehn",
+      "pron": "NOYN-tseyn"
+    },
+    {
+      "v": 20,
+      "w": "zwanzig",
+      "pron": "TSVAN-tsikh"
+    },
+    {
+      "v": 30,
+      "w": "dreißig",
+      "pron": "DRY-sikh"
+    },
+    {
+      "v": 40,
+      "w": "vierzig",
+      "pron": "FEER-tsikh"
+    },
+    {
+      "v": 50,
+      "w": "fünfzig",
+      "pron": "FEWNF-tsikh"
+    },
+    {
+      "v": 60,
+      "w": "sechzig",
+      "pron": "ZEKH-tsikh"
+    },
+    {
+      "v": 70,
+      "w": "siebzig",
+      "pron": "ZEEP-tsikh"
+    },
+    {
+      "v": 80,
+      "w": "achtzig",
+      "pron": "AKH-tsikh"
+    },
+    {
+      "v": 90,
+      "w": "neunzig",
+      "pron": "NOYN-tsikh"
+    },
+    {
+      "v": 100,
+      "w": "hundert",
+      "pron": "HOON-dert"
+    },
+    {
+      "v": 1000,
+      "w": "tausend",
+      "pron": "TOW-zent"
+    },
+    {
+      "v": 1000000,
+      "w": "eine Million",
+      "pron": "EYE-nuh mil-YOHN"
+    }
+  ],
+  "alphabet": [
+    {
+      "c": "A",
+      "name": "a",
+      "pron": "ah",
+      "snd": "ah",
+      "ex": {
+        "w": "Apfel",
+        "m": "apple"
+      }
+    },
+    {
+      "c": "B",
+      "name": "be",
+      "pron": "beh",
+      "snd": "b",
+      "ex": {
+        "w": "Brot",
+        "m": "bread"
+      }
+    },
+    {
+      "c": "C",
+      "name": "ce",
+      "pron": "tseh",
+      "snd": "ts / k",
+      "ex": {
+        "w": "Computer",
+        "m": "computer"
+      }
+    },
+    {
+      "c": "D",
+      "name": "de",
+      "pron": "deh",
+      "snd": "d",
+      "ex": {
+        "w": "Dame",
+        "m": "lady"
+      }
+    },
+    {
+      "c": "E",
+      "name": "e",
+      "pron": "eh",
+      "snd": "eh",
+      "ex": {
+        "w": "Essen",
+        "m": "food"
+      }
+    },
+    {
+      "c": "F",
+      "name": "eff",
+      "pron": "ef",
+      "snd": "f",
+      "ex": {
+        "w": "Fisch",
+        "m": "fish"
+      }
+    },
+    {
+      "c": "G",
+      "name": "ge",
+      "pron": "geh",
+      "snd": "g",
+      "ex": {
+        "w": "gut",
+        "m": "good"
+      }
+    },
+    {
+      "c": "H",
+      "name": "ha",
+      "pron": "hah",
+      "snd": "h",
+      "ex": {
+        "w": "Haus",
+        "m": "house"
+      }
+    },
+    {
+      "c": "I",
+      "name": "i",
+      "pron": "ee",
+      "snd": "ee",
+      "ex": {
+        "w": "Insel",
+        "m": "island"
+      }
+    },
+    {
+      "c": "J",
+      "name": "jott",
+      "pron": "yot",
+      "snd": "y",
+      "ex": {
+        "w": "ja",
+        "m": "yes"
+      }
+    },
+    {
+      "c": "K",
+      "name": "ka",
+      "pron": "kah",
+      "snd": "k",
+      "ex": {
+        "w": "Katze",
+        "m": "cat"
+      }
+    },
+    {
+      "c": "L",
+      "name": "ell",
+      "pron": "el",
+      "snd": "l",
+      "ex": {
+        "w": "Lampe",
+        "m": "lamp"
+      }
+    },
+    {
+      "c": "M",
+      "name": "emm",
+      "pron": "em",
+      "snd": "m",
+      "ex": {
+        "w": "Mann",
+        "m": "man"
+      }
+    },
+    {
+      "c": "N",
+      "name": "enn",
+      "pron": "en",
+      "snd": "n",
+      "ex": {
+        "w": "Nacht",
+        "m": "night"
+      }
+    },
+    {
+      "c": "O",
+      "name": "o",
+      "pron": "oh",
+      "snd": "oh",
+      "ex": {
+        "w": "Obst",
+        "m": "fruit"
+      }
+    },
+    {
+      "c": "P",
+      "name": "pe",
+      "pron": "peh",
+      "snd": "p",
+      "ex": {
+        "w": "Person",
+        "m": "person"
+      }
+    },
+    {
+      "c": "Q",
+      "name": "ku",
+      "pron": "koo",
+      "snd": "kv",
+      "ex": {
+        "w": "Quelle",
+        "m": "spring"
+      }
+    },
+    {
+      "c": "R",
+      "name": "err",
+      "pron": "air",
+      "snd": "r (throat)",
+      "ex": {
+        "w": "rot",
+        "m": "red"
+      }
+    },
+    {
+      "c": "S",
+      "name": "ess",
+      "pron": "es",
+      "snd": "z / s",
+      "ex": {
+        "w": "Sonne",
+        "m": "sun"
+      }
+    },
+    {
+      "c": "T",
+      "name": "te",
+      "pron": "teh",
+      "snd": "t",
+      "ex": {
+        "w": "Tisch",
+        "m": "table"
+      }
+    },
+    {
+      "c": "U",
+      "name": "u",
+      "pron": "oo",
+      "snd": "oo",
+      "ex": {
+        "w": "Uhr",
+        "m": "clock"
+      }
+    },
+    {
+      "c": "V",
+      "name": "vau",
+      "pron": "fow",
+      "snd": "f",
+      "ex": {
+        "w": "Vogel",
+        "m": "bird"
+      }
+    },
+    {
+      "c": "W",
+      "name": "we",
+      "pron": "veh",
+      "snd": "v",
+      "ex": {
+        "w": "Wasser",
+        "m": "water"
+      }
+    },
+    {
+      "c": "X",
+      "name": "ix",
+      "pron": "iks",
+      "snd": "ks",
+      "ex": {
+        "w": "Taxi",
+        "m": "taxi"
+      }
+    },
+    {
+      "c": "Y",
+      "name": "ypsilon",
+      "pron": "IP-si-lon",
+      "snd": "ew / y",
+      "ex": {
+        "w": "Yoga",
+        "m": "yoga"
+      }
+    },
+    {
+      "c": "Z",
+      "name": "zett",
+      "pron": "tset",
+      "snd": "ts",
+      "ex": {
+        "w": "Zeit",
+        "m": "time"
+      }
+    },
+    {
+      "c": "Ä",
+      "name": "a-Umlaut",
+      "pron": "ah-OOM-lowt",
+      "snd": "eh",
+      "ex": {
+        "w": "Käse",
+        "m": "cheese"
+      }
+    },
+    {
+      "c": "Ö",
+      "name": "o-Umlaut",
+      "pron": "oh-OOM-lowt",
+      "snd": "ur (rounded)",
+      "ex": {
+        "w": "schön",
+        "m": "beautiful"
+      }
+    },
+    {
+      "c": "Ü",
+      "name": "u-Umlaut",
+      "pron": "oo-OOM-lowt",
+      "snd": "ew (tight)",
+      "ex": {
+        "w": "über",
+        "m": "over"
+      }
+    },
+    {
+      "c": "ß",
+      "name": "eszett",
+      "pron": "ES-tset",
+      "snd": "ss",
+      "ex": {
+        "w": "Straße",
+        "m": "street"
+      }
+    }
+  ],
+  "vocab": [
+    {
+      "deck": "Food & drink",
+      "en": "water",
+      "t": "Wasser",
+      "pron": "VA-ser",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "coffee",
+      "t": "Kaffee",
+      "pron": "KA-feh",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "beer",
+      "t": "Bier",
+      "pron": "beer",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "wine",
+      "t": "Wein",
+      "pron": "vyn",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "chicken",
+      "t": "Hähnchen",
+      "pron": "HEHN-shen",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "meat",
+      "t": "Fleisch",
+      "pron": "flysh",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "bread",
+      "t": "Brot",
+      "pron": "broht",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "rice",
+      "t": "Reis",
+      "pron": "rys",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "egg",
+      "t": "Ei",
+      "pron": "eye",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "milk",
+      "t": "Milch",
+      "pron": "milkh",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "tea",
+      "t": "Tee",
+      "pron": "teh",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "cheese",
+      "t": "Käse",
+      "pron": "KEH-zuh",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "where?",
+      "t": "wo?",
+      "pron": "voh",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "bathroom",
+      "t": "Toilette",
+      "pron": "twa-LET-tuh",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "street",
+      "t": "Straße",
+      "pron": "SHTRA-suh",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "bus",
+      "t": "Bus",
+      "pron": "boos",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "train",
+      "t": "Zug",
+      "pron": "tsook",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "ticket",
+      "t": "Fahrkarte",
+      "pron": "FAR-kar-tuh",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "airport",
+      "t": "Flughafen",
+      "pron": "FLOOK-ha-fen",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "hotel",
+      "t": "Hotel",
+      "pron": "ho-TEL",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "left",
+      "t": "links",
+      "pron": "links",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "right",
+      "t": "rechts",
+      "pron": "rekhts",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "here",
+      "t": "hier",
+      "pron": "heer",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "there",
+      "t": "dort",
+      "pron": "dort",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "today",
+      "t": "heute",
+      "pron": "HOY-tuh",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "tomorrow",
+      "t": "morgen",
+      "pron": "MOR-gen",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "yesterday",
+      "t": "gestern",
+      "pron": "GES-tern",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "now",
+      "t": "jetzt",
+      "pron": "yetst",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "day",
+      "t": "Tag",
+      "pron": "tahk",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "night",
+      "t": "Nacht",
+      "pron": "nakht",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "morning",
+      "t": "Morgen",
+      "pron": "MOR-gen",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "evening",
+      "t": "Abend",
+      "pron": "AH-bent",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to be",
+      "t": "sein",
+      "pron": "zyn",
+      "ex": "ich bin (I am)"
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to have",
+      "t": "haben",
+      "pron": "HAH-ben",
+      "ex": "ich habe (I have)"
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to want",
+      "t": "wollen",
+      "pron": "VOL-len",
+      "ex": "ich will (I want)"
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to go",
+      "t": "gehen",
+      "pron": "GEH-en",
+      "ex": "ich gehe (I go)"
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to eat",
+      "t": "essen",
+      "pron": "ES-sen",
+      "ex": "ich esse (I eat)"
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to drink",
+      "t": "trinken",
+      "pron": "TRINK-en",
+      "ex": "ich trinke (I drink)"
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to speak",
+      "t": "sprechen",
+      "pron": "SHPREH-khen",
+      "ex": "ich spreche (I speak)"
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to do / make",
+      "t": "machen",
+      "pron": "MA-khen",
+      "ex": "ich mache (I do)"
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to come",
+      "t": "kommen",
+      "pron": "KOM-men",
+      "ex": "ich komme (I come)"
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to see",
+      "t": "sehen",
+      "pron": "ZEH-en",
+      "ex": "ich sehe (I see)"
+    },
+    {
+      "deck": "Fruit",
+      "en": "banana",
+      "t": "Banane",
+      "pron": "ba-NAH-nuh",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "apple",
+      "t": "Apfel",
+      "pron": "AP-fel",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "orange",
+      "t": "Orange",
+      "pron": "o-RAHN-zhuh",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "strawberry",
+      "t": "Erdbeere",
+      "pron": "AYRT-beh-ruh",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "watermelon",
+      "t": "Wassermelone",
+      "pron": "VA-ser-meh-loh-nuh",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "mango",
+      "t": "Mango",
+      "pron": "MAN-go",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "grape",
+      "t": "Traube",
+      "pron": "TROW-buh",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "pineapple",
+      "t": "Ananas",
+      "pron": "A-na-nas",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "lemon",
+      "t": "Zitrone",
+      "pron": "tsee-TROH-nuh",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "peach",
+      "t": "Pfirsich",
+      "pron": "PFEER-zikh",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "dog",
+      "t": "Hund",
+      "pron": "hoont",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "cat",
+      "t": "Katze",
+      "pron": "KAT-suh",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "bird",
+      "t": "Vogel",
+      "pron": "FOH-gel",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "fish",
+      "t": "Fisch",
+      "pron": "fish",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "horse",
+      "t": "Pferd",
+      "pron": "pfehrt",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "cow",
+      "t": "Kuh",
+      "pron": "koo",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "hen",
+      "t": "Huhn",
+      "pron": "hoon",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "pig",
+      "t": "Schwein",
+      "pron": "shvyn",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "snake",
+      "t": "Schlange",
+      "pron": "SHLAN-guh",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "spider",
+      "t": "Spinne",
+      "pron": "SHPIN-nuh",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "hospital",
+      "t": "Krankenhaus",
+      "pron": "KRAN-ken-hows",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "police station",
+      "t": "Polizeiwache",
+      "pron": "po-li-TSY-va-khuh",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "pharmacy",
+      "t": "Apotheke",
+      "pron": "a-po-TEH-kuh",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "bank",
+      "t": "Bank",
+      "pron": "bank",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "market",
+      "t": "Markt",
+      "pron": "markt",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "park",
+      "t": "Park",
+      "pron": "park",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "church",
+      "t": "Kirche",
+      "pron": "KEER-khuh",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "restaurant",
+      "t": "Restaurant",
+      "pron": "res-to-RAHN",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "beach",
+      "t": "Strand",
+      "pron": "shtrant",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "supermarket",
+      "t": "Supermarkt",
+      "pron": "ZOO-per-markt",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "embassy",
+      "t": "Botschaft",
+      "pron": "BOHT-shaft",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "train station",
+      "t": "Bahnhof",
+      "pron": "BAHN-hohf",
+      "ex": ""
+    }
+  ],
+  "culture": [
+    {
+      "topic": "Du vs. Sie",
+      "tip": "Two ways to say 'you'. Use 'Sie' (formal) with strangers, elders, officials, and at work; 'du' (informal) with friends, family, children. Wait to be offered 'du' before switching."
+    },
+    {
+      "topic": "Punctuality",
+      "tip": "Being on time is taken seriously. Arrive promptly for appointments and social plans — lateness can come across as disrespectful."
+    },
+    {
+      "topic": "Greetings",
+      "tip": "'Guten Morgen' (morning), 'Guten Tag' (day), 'Guten Abend' (evening). A firm handshake with eye contact is the standard greeting."
+    },
+    {
+      "topic": "Directness",
+      "tip": "Germans tend to be direct and factual. Frank feedback isn't rudeness — it's seen as honest and efficient."
+    },
+    {
+      "topic": "Cash and Pfand",
+      "tip": "Many places still prefer cash, so carry some. Bottles carry a deposit ('Pfand') you reclaim by returning them to a machine."
+    },
+    {
+      "topic": "Tipping (Trinkgeld)",
+      "tip": "Round up or add about 5–10%, and tell the server the total as you pay rather than leaving it on the table."
+    },
+    {
+      "topic": "Quiet hours (Ruhezeit)",
+      "tip": "Sundays and night-time are quiet hours — avoid drilling, loud music, or heavy noise. Most shops close on Sundays."
+    },
+    {
+      "topic": "Recycling",
+      "tip": "Trash is separated carefully — paper, plastic, glass (by color), and organic waste. Follow the labeled bins."
+    }
+  ],
+  "pronunciation": [
+    {
+      "sound": "ch",
+      "desc": "After a/o/u it's a throaty sound (Bach); after e/i it's a soft hiss (ich).",
+      "ex": "ich",
+      "exPron": "ikh"
+    },
+    {
+      "sound": "sch",
+      "desc": "Like English 'sh'.",
+      "ex": "schön",
+      "exPron": "shurn"
+    },
+    {
+      "sound": "sp and st (word start)",
+      "desc": "Sound like 'shp' and 'sht'.",
+      "ex": "Straße",
+      "exPron": "SHTRA-suh"
+    },
+    {
+      "sound": "w and v",
+      "desc": "w sounds like English 'v'; v sounds like 'f'.",
+      "ex": "Wasser",
+      "exPron": "VA-ser"
+    },
+    {
+      "sound": "z",
+      "desc": "Always 'ts'.",
+      "ex": "Zeit",
+      "exPron": "tsyt"
+    },
+    {
+      "sound": "j",
+      "desc": "Like English 'y'.",
+      "ex": "ja",
+      "exPron": "ya"
+    },
+    {
+      "sound": "r",
+      "desc": "From the back of the throat (or lightly rolled).",
+      "ex": "rot",
+      "exPron": "roht"
+    },
+    {
+      "sound": "Umlauts ä ö ü",
+      "desc": "ä = 'eh'; ö = a rounded 'ur'; ü = a tight 'ew' (say 'ee' with rounded lips).",
+      "ex": "schön",
+      "exPron": "shurn"
+    },
+    {
+      "sound": "ei vs ie",
+      "desc": "'ei' sounds like 'eye'; 'ie' sounds like 'ee'.",
+      "ex": "nein",
+      "exPron": "nyn"
+    },
+    {
+      "sound": "ß (eszett)",
+      "desc": "A sharp 'ss'.",
+      "ex": "Straße",
+      "exPron": "SHTRA-suh"
+    },
+    {
+      "sound": "Final -e",
+      "desc": "A soft 'uh' (schwa).",
+      "ex": "Katze",
+      "exPron": "KAT-suh"
+    }
+  ],
+  "classifiers": [],
+  "grammar": [
+    {
+      "topic": "der / die / das",
+      "detail": "'the' has THREE genders: der (masc.) / die (fem.) / das (neuter). Learn every noun with its article.",
+      "ex": "der Mann / die Frau / das Kind",
+      "exPron": "dehr man / dee frow / das kint"
+    },
+    {
+      "topic": "ein / eine",
+      "detail": "'a / an' — ein (masc. & neuter) / eine (fem.).",
+      "ex": "ein Mann / eine Frau",
+      "exPron": "yn man / EYE-nuh frow"
+    },
+    {
+      "topic": "Gender is unpredictable",
+      "detail": "Gender often isn't logical (das Mädchen, 'the girl', is neuter), so memorize der/die/das with each noun.",
+      "ex": "das Mädchen",
+      "exPron": "das MEHT-shen"
+    },
+    {
+      "topic": "Nouns are capitalized",
+      "detail": "Every noun is always written with a capital letter.",
+      "ex": "der Tisch",
+      "exPron": "dehr tish"
+    },
+    {
+      "topic": "Plural is always die",
+      "detail": "All plurals take 'die'; the noun ending varies (-e, -en, -er, -s).",
+      "ex": "die Männer / die Frauen",
+      "exPron": "dee MEN-ner / dee FROW-en"
+    },
+    {
+      "topic": "The four cases",
+      "detail": "Articles change by role: nominative (der), accusative (den), dative (dem), genitive (des). Start with the nominative.",
+      "ex": "ich sehe den Mann",
+      "exPron": "ikh ZEH-uh dehn man"
+    },
+    {
+      "topic": "kein (not a)",
+      "detail": "'kein' negates a noun: kein (masc./neut.) / keine (fem.).",
+      "ex": "kein Problem",
+      "exPron": "kyn pro-BLEHM"
+    },
+    {
+      "topic": "Possessives",
+      "detail": "'my' = mein (masc./neut.) / meine (fem.), just like ein/eine.",
+      "ex": "mein Freund / meine Freundin",
+      "exPron": "myn froynt / MY-nuh FROYN-din"
+    },
+    {
+      "topic": "Adjective endings",
+      "detail": "Adjective endings change with gender, case, and the article used.",
+      "ex": "ein guter Mann",
+      "exPron": "yn GOO-ter man"
+    },
+    {
+      "topic": "Verb goes second",
+      "detail": "In a normal statement the verb is the second element.",
+      "ex": "Ich gehe heute nach Hause",
+      "exPron": "ikh GEH-uh HOY-tuh nakh HOW-zuh"
+    }
+  ],
+  "expressions": [
+    {
+      "en": "Of course!",
+      "t": "Natürlich!",
+      "pron": "na-TEWR-likh",
+      "st": "verified"
+    },
+    {
+      "en": "Really? / Seriously?",
+      "t": "Wirklich?",
+      "pron": "VEERK-likh",
+      "st": "verified"
+    },
+    {
+      "en": "Me too",
+      "t": "Ich auch",
+      "pron": "ikh owkh",
+      "st": "verified"
+    },
+    {
+      "en": "Me neither",
+      "t": "Ich auch nicht",
+      "pron": "ikh owkh nikht",
+      "st": "verified"
+    },
+    {
+      "en": "I agree",
+      "t": "Ich stimme zu",
+      "pron": "ikh SHTIM-muh tsoo",
+      "st": "verified"
+    },
+    {
+      "en": "I don't know",
+      "t": "Ich weiß nicht",
+      "pron": "ikh vys nikht",
+      "st": "verified"
+    },
+    {
+      "en": "I think so",
+      "t": "Ich glaube schon",
+      "pron": "ikh GLOW-buh shohn",
+      "st": "verified"
+    },
+    {
+      "en": "I don't think so",
+      "t": "Ich glaube nicht",
+      "pron": "ikh GLOW-buh nikht",
+      "st": "verified"
+    },
+    {
+      "en": "It depends",
+      "t": "Es kommt darauf an",
+      "pron": "es komt da-ROWF an",
+      "st": "verified"
+    },
+    {
+      "en": "More or less",
+      "t": "Mehr oder weniger",
+      "pron": "mehr OH-der VEH-ni-ger",
+      "st": "verified"
+    },
+    {
+      "en": "Don't worry",
+      "t": "Keine Sorge",
+      "pron": "KY-nuh ZOR-guh",
+      "st": "verified"
+    },
+    {
+      "en": "It doesn't matter",
+      "t": "Es macht nichts",
+      "pron": "es makht nikhts",
+      "st": "verified"
+    },
+    {
+      "en": "What a shame",
+      "t": "Schade",
+      "pron": "SHAH-duh",
+      "st": "verified"
+    },
+    {
+      "en": "Great! / Awesome!",
+      "t": "Toll!",
+      "pron": "tol",
+      "st": "verified"
+    },
+    {
+      "en": "Good luck",
+      "t": "Viel Glück",
+      "pron": "feel glewk",
+      "st": "verified"
+    },
+    {
+      "en": "Congratulations",
+      "t": "Herzlichen Glückwunsch",
+      "pron": "HERTS-li-khen GLEWK-voonsh",
+      "st": "verified"
+    },
+    {
+      "en": "Welcome",
+      "t": "Willkommen",
+      "pron": "vil-KOM-men",
+      "st": "verified"
+    },
+    {
+      "en": "What's wrong?",
+      "t": "Was ist los?",
+      "pron": "vas ist lohs",
+      "st": "verified"
+    },
+    {
+      "en": "Maybe",
+      "t": "Vielleicht",
+      "pron": "fee-LYKHT",
+      "st": "verified"
+    },
+    {
+      "en": "OK / Alright",
+      "t": "Alles klar",
+      "pron": "A-les klar",
+      "st": "verified"
+    },
+    {
+      "en": "Let's see",
+      "t": "Mal sehen",
+      "pron": "mahl ZEH-en",
+      "st": "verified"
+    },
+    {
+      "en": "Hurry up!",
+      "t": "Beeil dich!",
+      "pron": "buh-AYL dikh",
+      "st": "verified"
+    },
+    {
+      "en": "Calm down",
+      "t": "Beruhige dich",
+      "pron": "buh-ROO-i-guh dikh",
+      "st": "verified"
+    },
+    {
+      "en": "No problem",
+      "t": "Kein Problem",
+      "pron": "kyn pro-BLEHM",
+      "st": "verified"
+    },
+    {
+      "en": "With pleasure",
+      "t": "Gerne",
+      "pron": "GER-nuh",
+      "st": "verified"
+    },
+    {
+      "en": "Not bad",
+      "t": "Nicht schlecht",
+      "pron": "nikht shlekht",
+      "st": "verified"
+    },
+    {
+      "en": "I'm sorry",
+      "t": "Es tut mir leid",
+      "pron": "es toot meer lyt",
+      "st": "verified"
+    }
+  ],
+  "questions": [
+    {
+      "en": "How much is it?",
+      "t": "Wie viel kostet das?",
+      "pron": "vee feel KOS-tet das",
+      "st": "verified"
+    },
+    {
+      "en": "Where is the bathroom?",
+      "t": "Wo ist die Toilette?",
+      "pron": "voh ist dee twa-LET-tuh",
+      "st": "verified"
+    },
+    {
+      "en": "Where is...?",
+      "t": "Wo ist...?",
+      "pron": "voh ist",
+      "st": "verified"
+    },
+    {
+      "en": "Do you have...?",
+      "t": "Haben Sie...?",
+      "pron": "HAH-ben zee",
+      "st": "verified"
+    },
+    {
+      "en": "What is this?",
+      "t": "Was ist das?",
+      "pron": "vas ist das",
+      "st": "verified"
+    },
+    {
+      "en": "What time is it?",
+      "t": "Wie spät ist es?",
+      "pron": "vee shpeht ist es",
+      "st": "verified"
+    },
+    {
+      "en": "How do I get to...?",
+      "t": "Wie komme ich nach...?",
+      "pron": "vee KOM-muh ikh nakh",
+      "st": "verified"
+    },
+    {
+      "en": "Is it far?",
+      "t": "Ist es weit?",
+      "pron": "ist es vyt",
+      "st": "verified"
+    },
+    {
+      "en": "Can you help me?",
+      "t": "Können Sie mir helfen?",
+      "pron": "KUR-nen zee meer HEL-fen",
+      "st": "verified"
+    },
+    {
+      "en": "Do you speak English?",
+      "t": "Sprechen Sie Englisch?",
+      "pron": "SHPREH-khen zee ENG-lish",
+      "st": "verified"
+    },
+    {
+      "en": "Where can I get a taxi?",
+      "t": "Wo bekomme ich ein Taxi?",
+      "pron": "voh buh-KOM-muh ikh yn TAK-see",
+      "st": "verified"
+    },
+    {
+      "en": "The bill, please?",
+      "t": "Die Rechnung, bitte?",
+      "pron": "dee REKH-noong BIT-tuh",
+      "st": "verified"
+    },
+    {
+      "en": "Can I pay by card?",
+      "t": "Kann ich mit Karte zahlen?",
+      "pron": "kan ikh mit KAR-tuh TSAH-len",
+      "st": "verified"
+    },
+    {
+      "en": "Is there wifi?",
+      "t": "Gibt es WLAN?",
+      "pron": "gipt es VEH-lahn",
+      "st": "verified"
+    },
+    {
+      "en": "What's your name?",
+      "t": "Wie heißen Sie?",
+      "pron": "vee HY-sen zee",
+      "st": "verified"
+    },
+    {
+      "en": "How much per night?",
+      "t": "Wie viel pro Nacht?",
+      "pron": "vee feel proh nakht",
+      "st": "verified"
+    },
+    {
+      "en": "Where is the train station?",
+      "t": "Wo ist der Bahnhof?",
+      "pron": "voh ist dehr BAHN-hohf",
+      "st": "verified"
+    },
+    {
+      "en": "Can you take a photo?",
+      "t": "Können Sie ein Foto machen?",
+      "pron": "KUR-nen zee yn FOH-to MA-khen",
+      "st": "verified"
+    },
+    {
+      "en": "What do you recommend?",
+      "t": "Was empfehlen Sie?",
+      "pron": "vas emp-FEH-len zee",
+      "st": "verified"
+    },
+    {
+      "en": "I would like...",
+      "t": "Ich möchte...",
+      "pron": "ikh MURKH-tuh",
+      "st": "verified"
+    }
+  ]
+}
