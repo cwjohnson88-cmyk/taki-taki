@@ -34,7 +34,8 @@ LANGS = {"th": ("th", "th-TH"), "ru": ("ru", "ru-RU"), "es-MX": ("es", "es-US"),
          "fr": ("fr", "fr-FR"), "it": ("it", "it-IT"), "pt": ("pt", "pt-BR"),
          "de": ("de", "de-DE"), "tr": ("tr", "tr-TR"), "id": ("id", "id-ID"),
          "vi": ("vi", "vi-VN"), "ko": ("ko", "ko-KR"), "ja": ("ja", "ja-JP"),
-         "hi": ("hi", "hi-IN"), "zh": ("zh", "cmn-CN"), "ar": ("ar", "ar-XA")}
+         "hi": ("hi", "hi-IN"), "zh": ("zh", "cmn-CN"), "ar": ("ar", "ar-XA"),
+         "en": ("en", "en-US")}
 # Force ONE voice tier for a language (consistency). Default = Chirp3-HD (newest,
 # most uniform). Empty = no override.
 PREFER_TIER = {}
