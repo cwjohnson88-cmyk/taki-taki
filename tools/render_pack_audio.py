@@ -62,6 +62,9 @@ PHONETIC = {"fr": {"e": "euh"},
 # read by its proper letter-NAME in the voice's accent. English single letters need this
 # (American R="arr" rhotic, Z="zee") — plain word-spellings like "ar" drift British.
 SAYAS_CHARS = {"en": set("ABCDEFGHIJKLMNOPQRSTUVWXYZ")}
+# Force exact IPA for letters where say-as picks the wrong sound. English "A" say-as
+# renders the open vowel "ah"; force the letter name /eɪ/ ("ay"). Takes precedence over say-as.
+PHONEME_IPA = {"en": {"A": "eɪ"}}
 
 
 def fnv1a(s: str) -> str:
@@ -159,11 +162,15 @@ def pick_voices(mt, locale, gender, key, prefer=None):
     return ranked
 
 
-def synth_wav(text, voice_name, voice_lang, key, as_chars=False):
+def synth_wav(text, voice_name, voice_lang, key, as_chars=False, ipa=None):
+    # ipa: force an exact pronunciation via SSML <phoneme> (e.g. English letter A = /eɪ/,
+    # because say-as renders it as the open vowel "ah" on this voice).
     # as_chars: speak the text as individual letters (SSML say-as characters) so a
     # single letter is read by its proper letter-NAME in the voice's accent — e.g.
     # English "R" -> American "arr" (rhotic), not British "ah".
-    if as_chars:
+    if ipa:
+        inp = {"ssml": f'<speak><phoneme alphabet="ipa" ph="{ipa}">{text}</phoneme></speak>'}
+    elif as_chars:
         inp = {"ssml": f'<speak><say-as interpret-as="characters">{text}</say-as></speak>'}
     else:
         inp = {"text": text}
@@ -260,6 +267,7 @@ def main():
     dbl = DOUBLE_TRIM.get(lang, set())
     phon = PHONETIC.get(lang, {})
     sayas = SAYAS_CHARS.get(lang, set())
+    ipa_map = PHONEME_IPA.get(lang, {})
     done = skipped = failed = 0
     for g in GENDERS:
         voices = pick_voices(mt, locale, g, key, prefer)[:4]  # best 4 tiers to try
@@ -279,6 +287,7 @@ def main():
             else:
                 synth_text = t
             as_chars = t in sayas  # speak single letters by their proper letter-name
+            ipa = ipa_map.get(t)   # exact IPA override (takes precedence over say-as)
             # ONE voice for the whole language (uniformity). NEVER fall to another
             # voice — instead retry the same voice patiently to ride out the cloud's
             # rate-limited near-silence (build-time, so we can wait).
@@ -286,7 +295,7 @@ def main():
             best, bestpk = None, -1
             for attempt in range(8):
                 try:
-                    wav = synth_wav(synth_text, vname, vlang, key, as_chars=as_chars)
+                    wav = synth_wav(synth_text, vname, vlang, key, as_chars=as_chars, ipa=ipa)
                     pk = wav_peak(wav, tmp_wav)
                 except Exception as e:
                     print(f"    ERR {t!r}: {e}")
