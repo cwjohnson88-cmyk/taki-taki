@@ -259,9 +259,10 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
                         Text(a.pron,
                             style:
                                 const TextStyle(color: K.blue, fontSize: 12)),
-                        Text(a.exMeaning,
-                            style: const TextStyle(
-                                color: K.creamMuted, fontSize: 11)),
+                        if (a.exMeaning.isNotEmpty)
+                          Text(a.exMeaning,
+                              style: const TextStyle(
+                                  color: K.creamMuted, fontSize: 11)),
                       ],
                     ),
                   ),
