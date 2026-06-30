@@ -272,7 +272,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final bool active = _gender == value;
     return Expanded(
       child: InkWell(
-        onTap: () => setState(() => _gender = value),
+        // Persist immediately (like "I speak" / "Country" beside it) — otherwise
+        // leaving Settings without tapping "Save keys" reverted the choice.
+        onTap: () async {
+          setState(() => _gender = value);
+          await widget.prefs.setOwnerGender(value);
+        },
         borderRadius: BorderRadius.circular(K.rTile),
         child: Container(
           padding: const EdgeInsets.symmetric(vertical: 16),
