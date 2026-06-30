@@ -13,6 +13,15 @@ script+tone+dialect ones).
    (Thailand, China, Japan, Brazil, Vietnam, Turkey, MENA) beats high-traffic-but-English
    (Netherlands, Scandinavia) for THIS product.
 
+## Status (2026-06-29)
+**Done + device-verified:** th, es-MX, ru, **fr, it, pt, de, tr, id, vi** (10 languages,
+bundled audio, offline-verified). **Khmer (km):** shipped as VISUAL-ONLY — flashcards +
+camera OCR (Tesseract khm offline + Cloud Vision online), NO audio (no Google/Android Khmer
+TTS). Khmer audio deferred to Microsoft Azure (km-KH neural voices) once the user provides an
+Azure key; Khmer text is `needsReview` (authored from knowledge, not ear-verified).
+Recurring gotcha: short letter-names render near-silent on Chirp3-HD → add them to
+`DOUBLE_TRIM` (or `PHONETIC`) per language and re-render. Remaining roadmap: ja, hi, zh, ar.
+
 ## Status / build queue
 
 | Order | Lang | code | Script | Effort | Why |
