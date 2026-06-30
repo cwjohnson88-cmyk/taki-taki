@@ -1,0 +1,1505 @@
+{
+  "code": "hi",
+  "name": "Hindi",
+  "nativeName": "हिन्दी",
+  "script": "devanagari",
+  "mtCode": "hi",
+  "version": 1,
+  "pronLabel": "Sounds",
+  "grammarLabel": "Gender",
+  "audio": true,
+  "needsReview": false,
+  "asr": {},
+  "phrasebook": [],
+  "survival": [],
+  "numbers": [
+    {
+      "v": 0,
+      "w": "शून्य",
+      "pron": "shoonya",
+      "note": "०"
+    },
+    {
+      "v": 1,
+      "w": "एक",
+      "pron": "ek",
+      "note": "१"
+    },
+    {
+      "v": 2,
+      "w": "दो",
+      "pron": "do",
+      "note": "२"
+    },
+    {
+      "v": 3,
+      "w": "तीन",
+      "pron": "teen",
+      "note": "३"
+    },
+    {
+      "v": 4,
+      "w": "चार",
+      "pron": "chaar",
+      "note": "४"
+    },
+    {
+      "v": 5,
+      "w": "पाँच",
+      "pron": "paanch",
+      "note": "५"
+    },
+    {
+      "v": 6,
+      "w": "छह",
+      "pron": "chhah",
+      "note": "६"
+    },
+    {
+      "v": 7,
+      "w": "सात",
+      "pron": "saat",
+      "note": "७"
+    },
+    {
+      "v": 8,
+      "w": "आठ",
+      "pron": "aath",
+      "note": "८"
+    },
+    {
+      "v": 9,
+      "w": "नौ",
+      "pron": "nau",
+      "note": "९"
+    },
+    {
+      "v": 10,
+      "w": "दस",
+      "pron": "das",
+      "note": "१०"
+    },
+    {
+      "v": 11,
+      "w": "ग्यारह",
+      "pron": "gyaarah"
+    },
+    {
+      "v": 12,
+      "w": "बारह",
+      "pron": "baarah"
+    },
+    {
+      "v": 13,
+      "w": "तेरह",
+      "pron": "terah"
+    },
+    {
+      "v": 14,
+      "w": "चौदह",
+      "pron": "chaudah"
+    },
+    {
+      "v": 15,
+      "w": "पंद्रह",
+      "pron": "pandrah"
+    },
+    {
+      "v": 16,
+      "w": "सोलह",
+      "pron": "solah"
+    },
+    {
+      "v": 17,
+      "w": "सत्रह",
+      "pron": "satrah"
+    },
+    {
+      "v": 18,
+      "w": "अठारह",
+      "pron": "athaarah"
+    },
+    {
+      "v": 19,
+      "w": "उन्नीस",
+      "pron": "unnees"
+    },
+    {
+      "v": 20,
+      "w": "बीस",
+      "pron": "bees"
+    },
+    {
+      "v": 30,
+      "w": "तीस",
+      "pron": "tees"
+    },
+    {
+      "v": 40,
+      "w": "चालीस",
+      "pron": "chaalees"
+    },
+    {
+      "v": 50,
+      "w": "पचास",
+      "pron": "pachaas"
+    },
+    {
+      "v": 60,
+      "w": "साठ",
+      "pron": "saath"
+    },
+    {
+      "v": 70,
+      "w": "सत्तर",
+      "pron": "sattar"
+    },
+    {
+      "v": 80,
+      "w": "अस्सी",
+      "pron": "assee"
+    },
+    {
+      "v": 90,
+      "w": "नब्बे",
+      "pron": "nabbe"
+    },
+    {
+      "v": 100,
+      "w": "सौ",
+      "pron": "sau"
+    },
+    {
+      "v": 1000,
+      "w": "हज़ार",
+      "pron": "hazaar"
+    },
+    {
+      "v": 1000000,
+      "w": "दस लाख",
+      "pron": "das laakh",
+      "note": "1 million = 10 lakh"
+    }
+  ],
+  "alphabet": [
+    {
+      "c": "अ",
+      "name": "अ",
+      "pron": "a",
+      "snd": "a",
+      "ex": {
+        "w": "अनार",
+        "m": "pomegranate"
+      }
+    },
+    {
+      "c": "आ",
+      "name": "आ",
+      "pron": "aa",
+      "snd": "aa",
+      "ex": {
+        "w": "आम",
+        "m": "mango"
+      }
+    },
+    {
+      "c": "इ",
+      "name": "इ",
+      "pron": "i",
+      "snd": "i",
+      "ex": {
+        "w": "इमली",
+        "m": "tamarind"
+      }
+    },
+    {
+      "c": "ई",
+      "name": "ई",
+      "pron": "ii",
+      "snd": "ee",
+      "ex": {
+        "w": "ईख",
+        "m": "sugarcane"
+      }
+    },
+    {
+      "c": "उ",
+      "name": "उ",
+      "pron": "u",
+      "snd": "u",
+      "ex": {
+        "w": "उल्लू",
+        "m": "owl"
+      }
+    },
+    {
+      "c": "ऊ",
+      "name": "ऊ",
+      "pron": "uu",
+      "snd": "oo",
+      "ex": {
+        "w": "ऊन",
+        "m": "wool"
+      }
+    },
+    {
+      "c": "ए",
+      "name": "ए",
+      "pron": "e",
+      "snd": "e",
+      "ex": {
+        "w": "एड़ी",
+        "m": "heel"
+      }
+    },
+    {
+      "c": "ऐ",
+      "name": "ऐ",
+      "pron": "ai",
+      "snd": "ai",
+      "ex": {
+        "w": "ऐनक",
+        "m": "spectacles"
+      }
+    },
+    {
+      "c": "ओ",
+      "name": "ओ",
+      "pron": "o",
+      "snd": "o",
+      "ex": {
+        "w": "ओखली",
+        "m": "mortar"
+      }
+    },
+    {
+      "c": "औ",
+      "name": "औ",
+      "pron": "au",
+      "snd": "au",
+      "ex": {
+        "w": "औरत",
+        "m": "woman"
+      }
+    },
+    {
+      "c": "क",
+      "name": "क",
+      "pron": "ka",
+      "snd": "k",
+      "ex": {
+        "w": "कमल",
+        "m": "lotus"
+      }
+    },
+    {
+      "c": "ख",
+      "name": "ख",
+      "pron": "kha",
+      "snd": "kh",
+      "ex": {
+        "w": "खरगोश",
+        "m": "rabbit"
+      }
+    },
+    {
+      "c": "ग",
+      "name": "ग",
+      "pron": "ga",
+      "snd": "g",
+      "ex": {
+        "w": "गमला",
+        "m": "flowerpot"
+      }
+    },
+    {
+      "c": "घ",
+      "name": "घ",
+      "pron": "gha",
+      "snd": "gh",
+      "ex": {
+        "w": "घर",
+        "m": "house"
+      }
+    },
+    {
+      "c": "च",
+      "name": "च",
+      "pron": "cha",
+      "snd": "ch",
+      "ex": {
+        "w": "चम्मच",
+        "m": "spoon"
+      }
+    },
+    {
+      "c": "छ",
+      "name": "छ",
+      "pron": "chha",
+      "snd": "chh",
+      "ex": {
+        "w": "छाता",
+        "m": "umbrella"
+      }
+    },
+    {
+      "c": "ज",
+      "name": "ज",
+      "pron": "ja",
+      "snd": "j",
+      "ex": {
+        "w": "जहाज़",
+        "m": "ship"
+      }
+    },
+    {
+      "c": "झ",
+      "name": "झ",
+      "pron": "jha",
+      "snd": "jh",
+      "ex": {
+        "w": "झंडा",
+        "m": "flag"
+      }
+    },
+    {
+      "c": "ट",
+      "name": "ट",
+      "pron": "Ta",
+      "snd": "T (hard)",
+      "ex": {
+        "w": "टमाटर",
+        "m": "tomato"
+      }
+    },
+    {
+      "c": "ठ",
+      "name": "ठ",
+      "pron": "Tha",
+      "snd": "Th (hard)",
+      "ex": {
+        "w": "ठेला",
+        "m": "cart"
+      }
+    },
+    {
+      "c": "ड",
+      "name": "ड",
+      "pron": "Da",
+      "snd": "D (hard)",
+      "ex": {
+        "w": "डमरू",
+        "m": "drum"
+      }
+    },
+    {
+      "c": "ढ",
+      "name": "ढ",
+      "pron": "Dha",
+      "snd": "Dh (hard)",
+      "ex": {
+        "w": "ढोल",
+        "m": "big drum"
+      }
+    },
+    {
+      "c": "ण",
+      "name": "ण",
+      "pron": "Na",
+      "snd": "N (hard)",
+      "ex": {
+        "w": "बाण",
+        "m": "arrow"
+      }
+    },
+    {
+      "c": "त",
+      "name": "त",
+      "pron": "ta",
+      "snd": "t",
+      "ex": {
+        "w": "तरबूज़",
+        "m": "watermelon"
+      }
+    },
+    {
+      "c": "थ",
+      "name": "थ",
+      "pron": "tha",
+      "snd": "th",
+      "ex": {
+        "w": "थाली",
+        "m": "plate"
+      }
+    },
+    {
+      "c": "द",
+      "name": "द",
+      "pron": "da",
+      "snd": "d",
+      "ex": {
+        "w": "दवात",
+        "m": "inkpot"
+      }
+    },
+    {
+      "c": "ध",
+      "name": "ध",
+      "pron": "dha",
+      "snd": "dh",
+      "ex": {
+        "w": "धनुष",
+        "m": "bow"
+      }
+    },
+    {
+      "c": "न",
+      "name": "न",
+      "pron": "na",
+      "snd": "n",
+      "ex": {
+        "w": "नल",
+        "m": "tap"
+      }
+    },
+    {
+      "c": "प",
+      "name": "प",
+      "pron": "pa",
+      "snd": "p",
+      "ex": {
+        "w": "पतंग",
+        "m": "kite"
+      }
+    },
+    {
+      "c": "फ",
+      "name": "फ",
+      "pron": "pha",
+      "snd": "ph",
+      "ex": {
+        "w": "फल",
+        "m": "fruit"
+      }
+    },
+    {
+      "c": "ब",
+      "name": "ब",
+      "pron": "ba",
+      "snd": "b",
+      "ex": {
+        "w": "बकरी",
+        "m": "goat"
+      }
+    },
+    {
+      "c": "भ",
+      "name": "भ",
+      "pron": "bha",
+      "snd": "bh",
+      "ex": {
+        "w": "भालू",
+        "m": "bear"
+      }
+    },
+    {
+      "c": "म",
+      "name": "म",
+      "pron": "ma",
+      "snd": "m",
+      "ex": {
+        "w": "मछली",
+        "m": "fish"
+      }
+    },
+    {
+      "c": "य",
+      "name": "य",
+      "pron": "ya",
+      "snd": "y",
+      "ex": {
+        "w": "यज्ञ",
+        "m": "ritual"
+      }
+    },
+    {
+      "c": "र",
+      "name": "र",
+      "pron": "ra",
+      "snd": "r",
+      "ex": {
+        "w": "रथ",
+        "m": "chariot"
+      }
+    },
+    {
+      "c": "ल",
+      "name": "ल",
+      "pron": "la",
+      "snd": "l",
+      "ex": {
+        "w": "लड्डू",
+        "m": "sweet"
+      }
+    },
+    {
+      "c": "व",
+      "name": "व",
+      "pron": "va",
+      "snd": "v / w",
+      "ex": {
+        "w": "वन",
+        "m": "forest"
+      }
+    },
+    {
+      "c": "श",
+      "name": "श",
+      "pron": "sha",
+      "snd": "sh",
+      "ex": {
+        "w": "शेर",
+        "m": "lion"
+      }
+    },
+    {
+      "c": "ष",
+      "name": "ष",
+      "pron": "Sha",
+      "snd": "sh (hard)",
+      "ex": {
+        "w": "षट्कोण",
+        "m": "hexagon"
+      }
+    },
+    {
+      "c": "स",
+      "name": "स",
+      "pron": "sa",
+      "snd": "s",
+      "ex": {
+        "w": "सेब",
+        "m": "apple"
+      }
+    },
+    {
+      "c": "ह",
+      "name": "ह",
+      "pron": "ha",
+      "snd": "h",
+      "ex": {
+        "w": "हाथी",
+        "m": "elephant"
+      }
+    }
+  ],
+  "vocab": [
+    {
+      "deck": "Food & drink",
+      "en": "water",
+      "t": "पानी",
+      "pron": "paani",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "tea",
+      "t": "चाय",
+      "pron": "chaay",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "coffee",
+      "t": "कॉफ़ी",
+      "pron": "kofi",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "milk",
+      "t": "दूध",
+      "pron": "doodh",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "rice",
+      "t": "चावल",
+      "pron": "chaawal",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "bread / roti",
+      "t": "रोटी",
+      "pron": "roti",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "chicken",
+      "t": "मुर्ग़ी",
+      "pron": "murgee",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "egg",
+      "t": "अंडा",
+      "pron": "anda",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "vegetable",
+      "t": "सब्ज़ी",
+      "pron": "sabzee",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "sugar",
+      "t": "चीनी",
+      "pron": "cheenee",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "salt",
+      "t": "नमक",
+      "pron": "namak",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "spicy",
+      "t": "तीखा",
+      "pron": "teekhaa",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "where?",
+      "t": "कहाँ",
+      "pron": "kahaan",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "toilet",
+      "t": "शौचालय",
+      "pron": "shauchaalay",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "road",
+      "t": "सड़क",
+      "pron": "sadak",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "bus",
+      "t": "बस",
+      "pron": "bas",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "train",
+      "t": "ट्रेन",
+      "pron": "tren",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "ticket",
+      "t": "टिकट",
+      "pron": "tikat",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "airport",
+      "t": "हवाई अड्डा",
+      "pron": "hawaai adda",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "hotel",
+      "t": "होटल",
+      "pron": "hotal",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "left",
+      "t": "बायाँ",
+      "pron": "baayaan",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "right",
+      "t": "दायाँ",
+      "pron": "daayaan",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "here",
+      "t": "यहाँ",
+      "pron": "yahaan",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "there",
+      "t": "वहाँ",
+      "pron": "vahaan",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "today",
+      "t": "आज",
+      "pron": "aaj",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "tomorrow",
+      "t": "कल",
+      "pron": "kal",
+      "ex": "कल = yesterday OR tomorrow (by context)"
+    },
+    {
+      "deck": "Time",
+      "en": "yesterday",
+      "t": "बीता कल",
+      "pron": "beetaa kal",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "now",
+      "t": "अभी",
+      "pron": "abhee",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "day",
+      "t": "दिन",
+      "pron": "din",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "night",
+      "t": "रात",
+      "pron": "raat",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "morning",
+      "t": "सुबह",
+      "pron": "subah",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "evening",
+      "t": "शाम",
+      "pron": "shaam",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to eat",
+      "t": "खाना",
+      "pron": "khaanaa",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to drink",
+      "t": "पीना",
+      "pron": "peenaa",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to go",
+      "t": "जाना",
+      "pron": "jaanaa",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to come",
+      "t": "आना",
+      "pron": "aanaa",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to want",
+      "t": "चाहना",
+      "pron": "chaahnaa",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to do",
+      "t": "करना",
+      "pron": "karnaa",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to see",
+      "t": "देखना",
+      "pron": "dekhnaa",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to buy",
+      "t": "ख़रीदना",
+      "pron": "khareednaa",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to speak",
+      "t": "बोलना",
+      "pron": "bolnaa",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to be",
+      "t": "होना",
+      "pron": "honaa",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "banana",
+      "t": "केला",
+      "pron": "kelaa",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "apple",
+      "t": "सेब",
+      "pron": "seb",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "orange",
+      "t": "संतरा",
+      "pron": "santaraa",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "mango",
+      "t": "आम",
+      "pron": "aam",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "grapes",
+      "t": "अंगूर",
+      "pron": "angoor",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "watermelon",
+      "t": "तरबूज़",
+      "pron": "tarbooz",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "guava",
+      "t": "अमरूद",
+      "pron": "amrood",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "pomegranate",
+      "t": "अनार",
+      "pron": "anaar",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "lemon",
+      "t": "नींबू",
+      "pron": "neemboo",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "papaya",
+      "t": "पपीता",
+      "pron": "papeetaa",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "dog",
+      "t": "कुत्ता",
+      "pron": "kuttaa",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "cat",
+      "t": "बिल्ली",
+      "pron": "billee",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "bird",
+      "t": "चिड़िया",
+      "pron": "chidiyaa",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "fish",
+      "t": "मछली",
+      "pron": "machhlee",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "horse",
+      "t": "घोड़ा",
+      "pron": "ghodaa",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "cow",
+      "t": "गाय",
+      "pron": "gaay",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "hen",
+      "t": "मुर्ग़ी",
+      "pron": "murgee",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "pig",
+      "t": "सूअर",
+      "pron": "sooar",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "snake",
+      "t": "साँप",
+      "pron": "saanp",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "elephant",
+      "t": "हाथी",
+      "pron": "haathee",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "hospital",
+      "t": "अस्पताल",
+      "pron": "aspataal",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "police station",
+      "t": "थाना",
+      "pron": "thaanaa",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "pharmacy",
+      "t": "दवाख़ाना",
+      "pron": "davaakhaanaa",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "bank",
+      "t": "बैंक",
+      "pron": "baink",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "market",
+      "t": "बाज़ार",
+      "pron": "baazaar",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "park",
+      "t": "पार्क",
+      "pron": "paark",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "temple",
+      "t": "मंदिर",
+      "pron": "mandir",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "restaurant",
+      "t": "रेस्तराँ",
+      "pron": "restaraan",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "beach",
+      "t": "समुद्र तट",
+      "pron": "samudra tat",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "station",
+      "t": "स्टेशन",
+      "pron": "steshan",
+      "ex": ""
+    }
+  ],
+  "culture": [
+    {
+      "topic": "Namaste",
+      "tip": "Greet with 'Namaste' — palms together with a slight bow. It works for hello and goodbye and shows respect."
+    },
+    {
+      "topic": "Right hand",
+      "tip": "Eat, give, and receive with the right hand. The left hand is considered unclean."
+    },
+    {
+      "topic": "Remove shoes",
+      "tip": "Take off your shoes before entering homes and temples, and sometimes shops."
+    },
+    {
+      "topic": "Dress modestly",
+      "tip": "Cover shoulders and knees, especially at temples and religious sites; women may cover their head in some places."
+    },
+    {
+      "topic": "Head wobble",
+      "tip": "A side-to-side head wobble usually means 'yes', 'okay', or 'I understand' — not 'no'."
+    },
+    {
+      "topic": "Bargaining",
+      "tip": "Haggle politely at markets and with auto-rickshaws (agree a price or use the meter). Malls have fixed prices."
+    },
+    {
+      "topic": "Cows are sacred",
+      "tip": "Cows roam freely and are revered, especially among Hindus. Don't harm or aggressively shoo them."
+    },
+    {
+      "topic": "Tipping (baksheesh)",
+      "tip": "Small tips are common and appreciated — round up for taxis, about 10% in restaurants, a few rupees for helpers."
+    }
+  ],
+  "pronunciation": [
+    {
+      "sound": "Retroflex vs dental",
+      "desc": "ट ठ ड ढ (tongue curled back) sound different from त थ द ध (tongue on teeth). This is the hardest contrast for English speakers.",
+      "ex": "टमाटर",
+      "exPron": "Ta-maa-Tar"
+    },
+    {
+      "sound": "Aspirated consonants",
+      "desc": "The 'h' versions (ख घ छ झ ठ ढ थ ध फ भ) add a strong puff of air.",
+      "ex": "फल",
+      "exPron": "phal"
+    },
+    {
+      "sound": "Inherent 'a'",
+      "desc": "Every consonant carries a built-in 'a' unless a vowel sign changes it.",
+      "ex": "कमल",
+      "exPron": "ka-mal"
+    },
+    {
+      "sound": "Nasalization",
+      "desc": "A dot above (ं) or chandrabindu (ँ) nasalizes the vowel.",
+      "ex": "पाँच",
+      "exPron": "paanch"
+    },
+    {
+      "sound": "व (va / wa)",
+      "desc": "Sits between English 'v' and 'w'.",
+      "ex": "वन",
+      "exPron": "van"
+    },
+    {
+      "sound": "र (r)",
+      "desc": "A light tapped/rolled r.",
+      "ex": "रथ",
+      "exPron": "rath"
+    },
+    {
+      "sound": "ज़ / फ़ (nuqta)",
+      "desc": "A dot under a letter marks borrowed sounds: ज़ = 'z', फ़ = 'f'.",
+      "ex": "ज़हाज़",
+      "exPron": "za-haaz"
+    },
+    {
+      "sound": "Long vs short vowels",
+      "desc": "आ/अ, ई/इ, ऊ/उ differ by length — and by meaning.",
+      "ex": "दिन / दीन",
+      "exPron": "din / deen"
+    }
+  ],
+  "classifiers": [],
+  "grammar": [
+    {
+      "topic": "Two genders",
+      "detail": "Every noun is masculine or feminine, and adjectives and verbs must agree with it.",
+      "ex": "लड़का अच्छा है / लड़की अच्छी है",
+      "exPron": "ladkaa achchhaa hai / ladkee achchhee hai"
+    },
+    {
+      "topic": "Verbs agree with gender",
+      "detail": "Even your own verb changes depending on whether you're male or female.",
+      "ex": "मैं जाता हूँ / मैं जाती हूँ",
+      "exPron": "main jaataa hoon / main jaatee hoon"
+    },
+    {
+      "topic": "Postpositions",
+      "detail": "Little words come AFTER the noun: में (in), से (from), को (to), पर (on).",
+      "ex": "घर में",
+      "exPron": "ghar mein"
+    },
+    {
+      "topic": "का / के / की (of)",
+      "detail": "The possessive agrees with gender: का (m) / की (f) / के (plural).",
+      "ex": "राम का घर",
+      "exPron": "raam kaa ghar"
+    },
+    {
+      "topic": "Word order SOV",
+      "detail": "Subject – Object – Verb; the verb comes last.",
+      "ex": "मैं चाय पीता हूँ",
+      "exPron": "main chaay peetaa hoon"
+    },
+    {
+      "topic": "आप / तुम / तू",
+      "detail": "आप is polite (use with strangers), तुम is casual, तू is intimate.",
+      "ex": "आप कैसे हैं",
+      "exPron": "aap kaise hain"
+    },
+    {
+      "topic": "No articles",
+      "detail": "There's no 'a' or 'the'; एक (one) can stand in for 'a'.",
+      "ex": "एक चाय",
+      "exPron": "ek chaay"
+    },
+    {
+      "topic": "Respect = plural",
+      "detail": "To respect one person, the verb and pronoun go plural.",
+      "ex": "आप जाते हैं",
+      "exPron": "aap jaate hain"
+    },
+    {
+      "topic": "ने in the past",
+      "detail": "In many past-tense sentences the doer takes ने.",
+      "ex": "मैंने खाया",
+      "exPron": "maine khaayaa"
+    },
+    {
+      "topic": "Honorific जी",
+      "detail": "Add जी after a name or title to show respect.",
+      "ex": "नमस्ते जी",
+      "exPron": "namaste jee"
+    }
+  ],
+  "expressions": [
+    {
+      "en": "Hello / goodbye",
+      "t": "नमस्ते",
+      "pron": "namaste",
+      "st": "verified"
+    },
+    {
+      "en": "Thank you",
+      "t": "धन्यवाद",
+      "pron": "dhanyavaad",
+      "st": "verified"
+    },
+    {
+      "en": "Thanks (casual)",
+      "t": "शुक्रिया",
+      "pron": "shukriyaa",
+      "st": "verified"
+    },
+    {
+      "en": "Yes",
+      "t": "हाँ",
+      "pron": "haan",
+      "st": "verified"
+    },
+    {
+      "en": "No",
+      "t": "नहीं",
+      "pron": "naheen",
+      "st": "verified"
+    },
+    {
+      "en": "Sorry / excuse me",
+      "t": "माफ़ कीजिए",
+      "pron": "maaf keejiye",
+      "st": "verified"
+    },
+    {
+      "en": "Please",
+      "t": "कृपया",
+      "pron": "krpayaa",
+      "st": "verified"
+    },
+    {
+      "en": "OK / fine",
+      "t": "ठीक है",
+      "pron": "theek hai",
+      "st": "verified"
+    },
+    {
+      "en": "No problem",
+      "t": "कोई बात नहीं",
+      "pron": "koi baat naheen",
+      "st": "verified"
+    },
+    {
+      "en": "I don't know",
+      "t": "मुझे नहीं पता",
+      "pron": "mujhe naheen pataa",
+      "st": "verified"
+    },
+    {
+      "en": "I understand",
+      "t": "समझ गया",
+      "pron": "samajh gayaa",
+      "st": "verified"
+    },
+    {
+      "en": "I don't understand",
+      "t": "समझ नहीं आया",
+      "pron": "samajh naheen aayaa",
+      "st": "verified"
+    },
+    {
+      "en": "Really?",
+      "t": "सच में?",
+      "pron": "sach mein",
+      "st": "verified"
+    },
+    {
+      "en": "Me too",
+      "t": "मैं भी",
+      "pron": "main bhee",
+      "st": "verified"
+    },
+    {
+      "en": "Maybe",
+      "t": "शायद",
+      "pron": "shaayad",
+      "st": "verified"
+    },
+    {
+      "en": "Very good",
+      "t": "बहुत अच्छा",
+      "pron": "bahut achchhaa",
+      "st": "verified"
+    },
+    {
+      "en": "Congratulations",
+      "t": "बधाई हो",
+      "pron": "badhaai ho",
+      "st": "verified"
+    },
+    {
+      "en": "Welcome",
+      "t": "स्वागत है",
+      "pron": "svaagat hai",
+      "st": "verified"
+    },
+    {
+      "en": "Let's go",
+      "t": "चलो",
+      "pron": "chalo",
+      "st": "verified"
+    },
+    {
+      "en": "Wait",
+      "t": "रुको",
+      "pron": "ruko",
+      "st": "verified"
+    },
+    {
+      "en": "How are you?",
+      "t": "कैसे हो?",
+      "pron": "kaise ho",
+      "st": "verified"
+    },
+    {
+      "en": "I'm fine",
+      "t": "मैं ठीक हूँ",
+      "pron": "main theek hoon",
+      "st": "verified"
+    }
+  ],
+  "questions": [
+    {
+      "en": "How much is it?",
+      "t": "यह कितने का है?",
+      "pron": "yah kitne kaa hai",
+      "st": "verified"
+    },
+    {
+      "en": "Where is the bathroom?",
+      "t": "शौचालय कहाँ है?",
+      "pron": "shauchaalay kahaan hai",
+      "st": "verified"
+    },
+    {
+      "en": "Where is...?",
+      "t": "...कहाँ है?",
+      "pron": "kahaan hai",
+      "st": "verified"
+    },
+    {
+      "en": "Do you have...?",
+      "t": "क्या आपके पास है?",
+      "pron": "kyaa aapke paas hai",
+      "st": "verified"
+    },
+    {
+      "en": "What is this?",
+      "t": "यह क्या है?",
+      "pron": "yah kyaa hai",
+      "st": "verified"
+    },
+    {
+      "en": "What time is it?",
+      "t": "क्या समय हुआ है?",
+      "pron": "kyaa samay huaa hai",
+      "st": "verified"
+    },
+    {
+      "en": "How do I get to...?",
+      "t": "...कैसे जाऊँ?",
+      "pron": "kaise jaaoon",
+      "st": "verified"
+    },
+    {
+      "en": "Is it far?",
+      "t": "क्या यह दूर है?",
+      "pron": "kyaa yah door hai",
+      "st": "verified"
+    },
+    {
+      "en": "Can you help me?",
+      "t": "क्या आप मेरी मदद करेंगे?",
+      "pron": "aap meri madad karenge",
+      "st": "verified"
+    },
+    {
+      "en": "Do you speak English?",
+      "t": "क्या आप अंग्रेज़ी बोलते हैं?",
+      "pron": "aap angrezee bolte hain",
+      "st": "verified"
+    },
+    {
+      "en": "Where can I get a taxi?",
+      "t": "टैक्सी कहाँ मिलेगी?",
+      "pron": "taiksee kahaan milegee",
+      "st": "verified"
+    },
+    {
+      "en": "The bill, please",
+      "t": "बिल दीजिए",
+      "pron": "bil deejiye",
+      "st": "verified"
+    },
+    {
+      "en": "Can I pay by card?",
+      "t": "क्या मैं कार्ड से दे सकता हूँ?",
+      "pron": "card se de saktaa hoon",
+      "st": "verified"
+    },
+    {
+      "en": "Is there wifi?",
+      "t": "क्या यहाँ वाई-फ़ाई है?",
+      "pron": "yahaan wifi hai",
+      "st": "verified"
+    },
+    {
+      "en": "What's your name?",
+      "t": "आपका नाम क्या है?",
+      "pron": "aapkaa naam kyaa hai",
+      "st": "verified"
+    },
+    {
+      "en": "How much per night?",
+      "t": "एक रात का कितना?",
+      "pron": "ek raat kaa kitnaa",
+      "st": "verified"
+    },
+    {
+      "en": "Where is the station?",
+      "t": "स्टेशन कहाँ है?",
+      "pron": "steshan kahaan hai",
+      "st": "verified"
+    },
+    {
+      "en": "Can you take a photo?",
+      "t": "क्या आप फ़ोटो लेंगे?",
+      "pron": "aap photo lenge",
+      "st": "verified"
+    },
+    {
+      "en": "What do you recommend?",
+      "t": "आप क्या सुझाव देंगे?",
+      "pron": "aap kyaa sujhaav denge",
+      "st": "verified"
+    },
+    {
+      "en": "I want this",
+      "t": "मुझे यह चाहिए",
+      "pron": "mujhe yah chaahiye",
+      "st": "verified"
+    }
+  ]
+}

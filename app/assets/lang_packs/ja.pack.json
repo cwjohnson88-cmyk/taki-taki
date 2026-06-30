@@ -1,0 +1,1547 @@
+{
+  "code": "ja",
+  "name": "Japanese",
+  "nativeName": "日本語",
+  "script": "japanese",
+  "mtCode": "ja",
+  "version": 1,
+  "pronLabel": "Sounds",
+  "grammarLabel": "Particles",
+  "audio": true,
+  "needsReview": false,
+  "asr": {},
+  "phrasebook": [],
+  "survival": [],
+  "numbers": [
+    {
+      "v": 0,
+      "w": "ゼロ",
+      "pron": "zero",
+      "note": "also 零 (rei)"
+    },
+    {
+      "v": 1,
+      "w": "一",
+      "pron": "ichi"
+    },
+    {
+      "v": 2,
+      "w": "二",
+      "pron": "ni"
+    },
+    {
+      "v": 3,
+      "w": "三",
+      "pron": "san"
+    },
+    {
+      "v": 4,
+      "w": "四",
+      "pron": "yon",
+      "note": "also shi"
+    },
+    {
+      "v": 5,
+      "w": "五",
+      "pron": "go"
+    },
+    {
+      "v": 6,
+      "w": "六",
+      "pron": "roku"
+    },
+    {
+      "v": 7,
+      "w": "七",
+      "pron": "nana",
+      "note": "also shichi"
+    },
+    {
+      "v": 8,
+      "w": "八",
+      "pron": "hachi"
+    },
+    {
+      "v": 9,
+      "w": "九",
+      "pron": "kyuu",
+      "note": "also ku"
+    },
+    {
+      "v": 10,
+      "w": "十",
+      "pron": "juu"
+    },
+    {
+      "v": 11,
+      "w": "十一",
+      "pron": "juu-ichi"
+    },
+    {
+      "v": 12,
+      "w": "十二",
+      "pron": "juu-ni"
+    },
+    {
+      "v": 13,
+      "w": "十三",
+      "pron": "juu-san"
+    },
+    {
+      "v": 14,
+      "w": "十四",
+      "pron": "juu-yon"
+    },
+    {
+      "v": 15,
+      "w": "十五",
+      "pron": "juu-go"
+    },
+    {
+      "v": 16,
+      "w": "十六",
+      "pron": "juu-roku"
+    },
+    {
+      "v": 17,
+      "w": "十七",
+      "pron": "juu-nana"
+    },
+    {
+      "v": 18,
+      "w": "十八",
+      "pron": "juu-hachi"
+    },
+    {
+      "v": 19,
+      "w": "十九",
+      "pron": "juu-kyuu"
+    },
+    {
+      "v": 20,
+      "w": "二十",
+      "pron": "ni-juu"
+    },
+    {
+      "v": 30,
+      "w": "三十",
+      "pron": "san-juu"
+    },
+    {
+      "v": 40,
+      "w": "四十",
+      "pron": "yon-juu"
+    },
+    {
+      "v": 50,
+      "w": "五十",
+      "pron": "go-juu"
+    },
+    {
+      "v": 60,
+      "w": "六十",
+      "pron": "roku-juu"
+    },
+    {
+      "v": 70,
+      "w": "七十",
+      "pron": "nana-juu"
+    },
+    {
+      "v": 80,
+      "w": "八十",
+      "pron": "hachi-juu"
+    },
+    {
+      "v": 90,
+      "w": "九十",
+      "pron": "kyuu-juu"
+    },
+    {
+      "v": 100,
+      "w": "百",
+      "pron": "hyaku"
+    },
+    {
+      "v": 1000,
+      "w": "千",
+      "pron": "sen"
+    },
+    {
+      "v": 1000000,
+      "w": "百万",
+      "pron": "hyaku-man"
+    }
+  ],
+  "alphabet": [
+    {
+      "c": "あ",
+      "name": "あ",
+      "pron": "a",
+      "snd": "a",
+      "ex": {
+        "w": "あめ",
+        "m": "rain"
+      }
+    },
+    {
+      "c": "い",
+      "name": "い",
+      "pron": "i",
+      "snd": "i",
+      "ex": {
+        "w": "いぬ",
+        "m": "dog"
+      }
+    },
+    {
+      "c": "う",
+      "name": "う",
+      "pron": "u",
+      "snd": "u",
+      "ex": {
+        "w": "うみ",
+        "m": "sea"
+      }
+    },
+    {
+      "c": "え",
+      "name": "え",
+      "pron": "e",
+      "snd": "e",
+      "ex": {
+        "w": "えき",
+        "m": "station"
+      }
+    },
+    {
+      "c": "お",
+      "name": "お",
+      "pron": "o",
+      "snd": "o",
+      "ex": {
+        "w": "おちゃ",
+        "m": "tea"
+      }
+    },
+    {
+      "c": "か",
+      "name": "か",
+      "pron": "ka",
+      "snd": "ka",
+      "ex": {
+        "w": "かさ",
+        "m": "umbrella"
+      }
+    },
+    {
+      "c": "き",
+      "name": "き",
+      "pron": "ki",
+      "snd": "ki",
+      "ex": {
+        "w": "きって",
+        "m": "stamp"
+      }
+    },
+    {
+      "c": "く",
+      "name": "く",
+      "pron": "ku",
+      "snd": "ku",
+      "ex": {
+        "w": "くるま",
+        "m": "car"
+      }
+    },
+    {
+      "c": "け",
+      "name": "け",
+      "pron": "ke",
+      "snd": "ke",
+      "ex": {
+        "w": "けむり",
+        "m": "smoke"
+      }
+    },
+    {
+      "c": "こ",
+      "name": "こ",
+      "pron": "ko",
+      "snd": "ko",
+      "ex": {
+        "w": "こども",
+        "m": "child"
+      }
+    },
+    {
+      "c": "さ",
+      "name": "さ",
+      "pron": "sa",
+      "snd": "sa",
+      "ex": {
+        "w": "さかな",
+        "m": "fish"
+      }
+    },
+    {
+      "c": "し",
+      "name": "し",
+      "pron": "shi",
+      "snd": "shi",
+      "ex": {
+        "w": "しお",
+        "m": "salt"
+      }
+    },
+    {
+      "c": "す",
+      "name": "す",
+      "pron": "su",
+      "snd": "su",
+      "ex": {
+        "w": "すし",
+        "m": "sushi"
+      }
+    },
+    {
+      "c": "せ",
+      "name": "せ",
+      "pron": "se",
+      "snd": "se",
+      "ex": {
+        "w": "せかい",
+        "m": "world"
+      }
+    },
+    {
+      "c": "そ",
+      "name": "そ",
+      "pron": "so",
+      "snd": "so",
+      "ex": {
+        "w": "そら",
+        "m": "sky"
+      }
+    },
+    {
+      "c": "た",
+      "name": "た",
+      "pron": "ta",
+      "snd": "ta",
+      "ex": {
+        "w": "たまご",
+        "m": "egg"
+      }
+    },
+    {
+      "c": "ち",
+      "name": "ち",
+      "pron": "chi",
+      "snd": "chi",
+      "ex": {
+        "w": "ちず",
+        "m": "map"
+      }
+    },
+    {
+      "c": "つ",
+      "name": "つ",
+      "pron": "tsu",
+      "snd": "tsu",
+      "ex": {
+        "w": "つき",
+        "m": "moon"
+      }
+    },
+    {
+      "c": "て",
+      "name": "て",
+      "pron": "te",
+      "snd": "te",
+      "ex": {
+        "w": "てがみ",
+        "m": "letter"
+      }
+    },
+    {
+      "c": "と",
+      "name": "と",
+      "pron": "to",
+      "snd": "to",
+      "ex": {
+        "w": "とり",
+        "m": "bird"
+      }
+    },
+    {
+      "c": "な",
+      "name": "な",
+      "pron": "na",
+      "snd": "na",
+      "ex": {
+        "w": "なつ",
+        "m": "summer"
+      }
+    },
+    {
+      "c": "に",
+      "name": "に",
+      "pron": "ni",
+      "snd": "ni",
+      "ex": {
+        "w": "にく",
+        "m": "meat"
+      }
+    },
+    {
+      "c": "ぬ",
+      "name": "ぬ",
+      "pron": "nu",
+      "snd": "nu",
+      "ex": {
+        "w": "ぬの",
+        "m": "cloth"
+      }
+    },
+    {
+      "c": "ね",
+      "name": "ね",
+      "pron": "ne",
+      "snd": "ne",
+      "ex": {
+        "w": "ねこ",
+        "m": "cat"
+      }
+    },
+    {
+      "c": "の",
+      "name": "の",
+      "pron": "no",
+      "snd": "no",
+      "ex": {
+        "w": "のり",
+        "m": "seaweed"
+      }
+    },
+    {
+      "c": "は",
+      "name": "は",
+      "pron": "ha",
+      "snd": "ha",
+      "ex": {
+        "w": "はな",
+        "m": "flower"
+      }
+    },
+    {
+      "c": "ひ",
+      "name": "ひ",
+      "pron": "hi",
+      "snd": "hi",
+      "ex": {
+        "w": "ひと",
+        "m": "person"
+      }
+    },
+    {
+      "c": "ふ",
+      "name": "ふ",
+      "pron": "fu",
+      "snd": "fu",
+      "ex": {
+        "w": "ふね",
+        "m": "boat"
+      }
+    },
+    {
+      "c": "へ",
+      "name": "へ",
+      "pron": "he",
+      "snd": "he",
+      "ex": {
+        "w": "へや",
+        "m": "room"
+      }
+    },
+    {
+      "c": "ほ",
+      "name": "ほ",
+      "pron": "ho",
+      "snd": "ho",
+      "ex": {
+        "w": "ほし",
+        "m": "star"
+      }
+    },
+    {
+      "c": "ま",
+      "name": "ま",
+      "pron": "ma",
+      "snd": "ma",
+      "ex": {
+        "w": "まど",
+        "m": "window"
+      }
+    },
+    {
+      "c": "み",
+      "name": "み",
+      "pron": "mi",
+      "snd": "mi",
+      "ex": {
+        "w": "みず",
+        "m": "water"
+      }
+    },
+    {
+      "c": "む",
+      "name": "む",
+      "pron": "mu",
+      "snd": "mu",
+      "ex": {
+        "w": "むし",
+        "m": "insect"
+      }
+    },
+    {
+      "c": "め",
+      "name": "め",
+      "pron": "me",
+      "snd": "me",
+      "ex": {
+        "w": "めがね",
+        "m": "glasses"
+      }
+    },
+    {
+      "c": "も",
+      "name": "も",
+      "pron": "mo",
+      "snd": "mo",
+      "ex": {
+        "w": "もり",
+        "m": "forest"
+      }
+    },
+    {
+      "c": "や",
+      "name": "や",
+      "pron": "ya",
+      "snd": "ya",
+      "ex": {
+        "w": "やま",
+        "m": "mountain"
+      }
+    },
+    {
+      "c": "ゆ",
+      "name": "ゆ",
+      "pron": "yu",
+      "snd": "yu",
+      "ex": {
+        "w": "ゆき",
+        "m": "snow"
+      }
+    },
+    {
+      "c": "よ",
+      "name": "よ",
+      "pron": "yo",
+      "snd": "yo",
+      "ex": {
+        "w": "よる",
+        "m": "night"
+      }
+    },
+    {
+      "c": "ら",
+      "name": "ら",
+      "pron": "ra",
+      "snd": "ra",
+      "ex": {
+        "w": "らくだ",
+        "m": "camel"
+      }
+    },
+    {
+      "c": "り",
+      "name": "り",
+      "pron": "ri",
+      "snd": "ri",
+      "ex": {
+        "w": "りんご",
+        "m": "apple"
+      }
+    },
+    {
+      "c": "る",
+      "name": "る",
+      "pron": "ru",
+      "snd": "ru",
+      "ex": {
+        "w": "るす",
+        "m": "absence"
+      }
+    },
+    {
+      "c": "れ",
+      "name": "れ",
+      "pron": "re",
+      "snd": "re",
+      "ex": {
+        "w": "れきし",
+        "m": "history"
+      }
+    },
+    {
+      "c": "ろ",
+      "name": "ろ",
+      "pron": "ro",
+      "snd": "ro",
+      "ex": {
+        "w": "ろうそく",
+        "m": "candle"
+      }
+    },
+    {
+      "c": "わ",
+      "name": "わ",
+      "pron": "wa",
+      "snd": "wa",
+      "ex": {
+        "w": "わたし",
+        "m": "I / me"
+      }
+    },
+    {
+      "c": "を",
+      "name": "を",
+      "pron": "o",
+      "snd": "o (object marker)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ん",
+      "name": "ん",
+      "pron": "n",
+      "snd": "n",
+      "ex": {
+        "w": "ほん",
+        "m": "book"
+      }
+    }
+  ],
+  "vocab": [
+    {
+      "deck": "Food & drink",
+      "en": "water",
+      "t": "水",
+      "pron": "mizu",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "tea",
+      "t": "お茶",
+      "pron": "o-cha",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "coffee",
+      "t": "コーヒー",
+      "pron": "koo-hii",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "beer",
+      "t": "ビール",
+      "pron": "bii-ru",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "rice / meal",
+      "t": "ご飯",
+      "pron": "go-han",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "fish",
+      "t": "魚",
+      "pron": "sakana",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "meat",
+      "t": "肉",
+      "pron": "niku",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "chicken",
+      "t": "鶏肉",
+      "pron": "tori-niku",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "egg",
+      "t": "卵",
+      "pron": "tamago",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "bread",
+      "t": "パン",
+      "pron": "pan",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "sushi",
+      "t": "寿司",
+      "pron": "sushi",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "delicious",
+      "t": "おいしい",
+      "pron": "oishii",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "where?",
+      "t": "どこ",
+      "pron": "doko",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "toilet",
+      "t": "トイレ",
+      "pron": "toire",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "station",
+      "t": "駅",
+      "pron": "eki",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "train",
+      "t": "電車",
+      "pron": "densha",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "bus",
+      "t": "バス",
+      "pron": "basu",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "ticket",
+      "t": "切符",
+      "pron": "kippu",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "airport",
+      "t": "空港",
+      "pron": "kuu-kou",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "hotel",
+      "t": "ホテル",
+      "pron": "hoteru",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "left",
+      "t": "左",
+      "pron": "hidari",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "right",
+      "t": "右",
+      "pron": "migi",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "here",
+      "t": "ここ",
+      "pron": "koko",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "there",
+      "t": "そこ",
+      "pron": "soko",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "today",
+      "t": "今日",
+      "pron": "kyou",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "tomorrow",
+      "t": "明日",
+      "pron": "ashita",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "yesterday",
+      "t": "昨日",
+      "pron": "kinou",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "now",
+      "t": "今",
+      "pron": "ima",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "day",
+      "t": "日",
+      "pron": "hi",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "night",
+      "t": "夜",
+      "pron": "yoru",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "morning",
+      "t": "朝",
+      "pron": "asa",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "evening",
+      "t": "夕方",
+      "pron": "yuu-gata",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to eat",
+      "t": "食べる",
+      "pron": "taberu",
+      "ex": "食べます (tabemasu)"
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to drink",
+      "t": "飲む",
+      "pron": "nomu",
+      "ex": "飲みます (nomimasu)"
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to go",
+      "t": "行く",
+      "pron": "iku",
+      "ex": "行きます (ikimasu)"
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to come",
+      "t": "来る",
+      "pron": "kuru",
+      "ex": "来ます (kimasu)"
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to see",
+      "t": "見る",
+      "pron": "miru",
+      "ex": "見ます (mimasu)"
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to do",
+      "t": "する",
+      "pron": "suru",
+      "ex": "します (shimasu)"
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to buy",
+      "t": "買う",
+      "pron": "kau",
+      "ex": "買います (kaimasu)"
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to want",
+      "t": "欲しい",
+      "pron": "hoshii",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to exist (things)",
+      "t": "ある",
+      "pron": "aru",
+      "ex": "あります (arimasu)"
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to exist (people)",
+      "t": "いる",
+      "pron": "iru",
+      "ex": "います (imasu)"
+    },
+    {
+      "deck": "Fruit",
+      "en": "banana",
+      "t": "バナナ",
+      "pron": "banana",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "apple",
+      "t": "りんご",
+      "pron": "ringo",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "orange",
+      "t": "オレンジ",
+      "pron": "orenji",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "strawberry",
+      "t": "いちご",
+      "pron": "ichigo",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "watermelon",
+      "t": "すいか",
+      "pron": "suika",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "grape",
+      "t": "ぶどう",
+      "pron": "budou",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "peach",
+      "t": "もも",
+      "pron": "momo",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "melon",
+      "t": "メロン",
+      "pron": "meron",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "pear",
+      "t": "梨",
+      "pron": "nashi",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "pineapple",
+      "t": "パイナップル",
+      "pron": "painappuru",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "dog",
+      "t": "犬",
+      "pron": "inu",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "cat",
+      "t": "猫",
+      "pron": "neko",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "bird",
+      "t": "鳥",
+      "pron": "tori",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "fish",
+      "t": "魚",
+      "pron": "sakana",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "horse",
+      "t": "馬",
+      "pron": "uma",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "cow",
+      "t": "牛",
+      "pron": "ushi",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "chicken",
+      "t": "鶏",
+      "pron": "niwatori",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "pig",
+      "t": "豚",
+      "pron": "buta",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "snake",
+      "t": "蛇",
+      "pron": "hebi",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "monkey",
+      "t": "猿",
+      "pron": "saru",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "hospital",
+      "t": "病院",
+      "pron": "byou-in",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "police box",
+      "t": "交番",
+      "pron": "kou-ban",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "pharmacy",
+      "t": "薬局",
+      "pron": "yak-kyoku",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "bank",
+      "t": "銀行",
+      "pron": "gin-kou",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "market",
+      "t": "市場",
+      "pron": "ichiba",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "park",
+      "t": "公園",
+      "pron": "kou-en",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "temple",
+      "t": "お寺",
+      "pron": "o-tera",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "restaurant",
+      "t": "レストラン",
+      "pron": "resutoran",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "convenience store",
+      "t": "コンビニ",
+      "pron": "konbini",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "beach",
+      "t": "海",
+      "pron": "umi",
+      "ex": ""
+    }
+  ],
+  "culture": [
+    {
+      "topic": "Bowing",
+      "tip": "Bow to greet, thank, and apologize. A small nod is fine for visitors; deeper bows show more respect."
+    },
+    {
+      "topic": "Shoes off",
+      "tip": "Remove your shoes when entering homes, ryokan inns, temples, and some restaurants. Look for a step up or slippers."
+    },
+    {
+      "topic": "No tipping",
+      "tip": "Tipping is not done and can cause confusion. Excellent service is simply standard."
+    },
+    {
+      "topic": "Quiet in public",
+      "tip": "Keep phone calls and loud conversation off trains and buses; set your phone to silent ('manner mode')."
+    },
+    {
+      "topic": "Cash still matters",
+      "tip": "Carry cash — many small shops, shrines, and rural places are cash-only, although cards are spreading."
+    },
+    {
+      "topic": "Table manners",
+      "tip": "Slurping noodles is fine and even welcome. Never stick chopsticks upright in rice or pass food chopstick-to-chopstick (funeral customs)."
+    },
+    {
+      "topic": "Few trash bins",
+      "tip": "Public bins are rare; carry your rubbish with you until you find one or get back to your hotel."
+    },
+    {
+      "topic": "Order and queues",
+      "tip": "Line up neatly, stand on the correct side of the escalator, and wait your turn — orderliness is valued."
+    }
+  ],
+  "pronunciation": [
+    {
+      "sound": "Five pure vowels",
+      "desc": "a i u e o — short and clean. Each kana is one beat (mora).",
+      "ex": "あいうえお",
+      "exPron": "a-i-u-e-o"
+    },
+    {
+      "sound": "Irregular kana",
+      "desc": "し=shi, ち=chi, つ=tsu, ふ=fu — not 'si/ti/tu/hu'.",
+      "ex": "つき",
+      "exPron": "tsu-ki"
+    },
+    {
+      "sound": "Long vowels",
+      "desc": "Holding a vowel longer changes meaning (obasan = aunt, obaasan = grandma).",
+      "ex": "おばあさん",
+      "exPron": "o-baa-san"
+    },
+    {
+      "sound": "Small っ (sokuon)",
+      "desc": "A small っ doubles the next consonant — a short pause.",
+      "ex": "きって",
+      "exPron": "kit-te"
+    },
+    {
+      "sound": "R sound",
+      "desc": "A light tap, between English r and l.",
+      "ex": "りんご",
+      "exPron": "rin-go"
+    },
+    {
+      "sound": "Pitch accent",
+      "desc": "Japanese uses pitch (high/low), not stress — subtle, learn by ear.",
+      "ex": "はし",
+      "exPron": "ha-shi"
+    },
+    {
+      "sound": "Particle readings",
+      "desc": "は is said 'wa', を is 'o', and へ is 'e' when used as particles.",
+      "ex": "私は",
+      "exPron": "watashi wa"
+    },
+    {
+      "sound": "ふ (fu)",
+      "desc": "A soft 'f' made with both lips, lighter than English f.",
+      "ex": "ふね",
+      "exPron": "fu-ne"
+    }
+  ],
+  "classifiers": [],
+  "grammar": [
+    {
+      "topic": "は (wa) topic",
+      "detail": "Marks the topic of the sentence. Written は but pronounced 'wa'.",
+      "ex": "私は",
+      "exPron": "watashi wa"
+    },
+    {
+      "topic": "が (ga) subject",
+      "detail": "Marks the subject — often what's new or emphasized.",
+      "ex": "雨が降る",
+      "exPron": "ame ga furu"
+    },
+    {
+      "topic": "を (o) object",
+      "detail": "Marks the direct object. Written を, said 'o'.",
+      "ex": "パンを食べる",
+      "exPron": "pan o taberu"
+    },
+    {
+      "topic": "に (ni) to / at",
+      "detail": "Direction, time, or a point in place.",
+      "ex": "日本に行く",
+      "exPron": "nihon ni iku"
+    },
+    {
+      "topic": "で (de) by / at",
+      "detail": "The means, or the place where an action happens.",
+      "ex": "バスで行く",
+      "exPron": "basu de iku"
+    },
+    {
+      "topic": "の (no) possessive",
+      "detail": "Links nouns: A の B = 'B of A'.",
+      "ex": "私の本",
+      "exPron": "watashi no hon"
+    },
+    {
+      "topic": "です (desu)",
+      "detail": "Polite 'is / am / are' at the end of a sentence.",
+      "ex": "学生です",
+      "exPron": "gakusei desu"
+    },
+    {
+      "topic": "ます (masu)",
+      "detail": "Polite verb ending for everyday speech.",
+      "ex": "食べます",
+      "exPron": "tabemasu"
+    },
+    {
+      "topic": "か (ka) question",
+      "detail": "Add か at the end to turn a statement into a question.",
+      "ex": "いいですか",
+      "exPron": "ii desu ka"
+    },
+    {
+      "topic": "Word order SOV",
+      "detail": "Subject – Object – Verb; the verb always comes last.",
+      "ex": "私はパンを食べます",
+      "exPron": "watashi wa pan o tabemasu"
+    }
+  ],
+  "expressions": [
+    {
+      "en": "Hello",
+      "t": "こんにちは",
+      "pron": "konnichiwa",
+      "st": "verified"
+    },
+    {
+      "en": "Good morning",
+      "t": "おはようございます",
+      "pron": "ohayou gozaimasu",
+      "st": "verified"
+    },
+    {
+      "en": "Thank you",
+      "t": "ありがとうございます",
+      "pron": "arigatou gozaimasu",
+      "st": "verified"
+    },
+    {
+      "en": "Yes",
+      "t": "はい",
+      "pron": "hai",
+      "st": "verified"
+    },
+    {
+      "en": "No",
+      "t": "いいえ",
+      "pron": "iie",
+      "st": "verified"
+    },
+    {
+      "en": "Excuse me / sorry",
+      "t": "すみません",
+      "pron": "sumimasen",
+      "st": "verified"
+    },
+    {
+      "en": "I'm sorry",
+      "t": "ごめんなさい",
+      "pron": "gomen nasai",
+      "st": "verified"
+    },
+    {
+      "en": "You're welcome",
+      "t": "どういたしまして",
+      "pron": "dou itashimashite",
+      "st": "verified"
+    },
+    {
+      "en": "Of course",
+      "t": "もちろん",
+      "pron": "mochiron",
+      "st": "verified"
+    },
+    {
+      "en": "Really?",
+      "t": "本当ですか",
+      "pron": "hontou desu ka",
+      "st": "verified"
+    },
+    {
+      "en": "Me too",
+      "t": "私も",
+      "pron": "watashi mo",
+      "st": "verified"
+    },
+    {
+      "en": "I don't understand",
+      "t": "わかりません",
+      "pron": "wakarimasen",
+      "st": "verified"
+    },
+    {
+      "en": "I understand",
+      "t": "わかりました",
+      "pron": "wakarimashita",
+      "st": "verified"
+    },
+    {
+      "en": "It's okay",
+      "t": "大丈夫です",
+      "pron": "daijoubu desu",
+      "st": "verified"
+    },
+    {
+      "en": "A little",
+      "t": "少し",
+      "pron": "sukoshi",
+      "st": "verified"
+    },
+    {
+      "en": "Delicious",
+      "t": "おいしい",
+      "pron": "oishii",
+      "st": "verified"
+    },
+    {
+      "en": "Cute",
+      "t": "かわいい",
+      "pron": "kawaii",
+      "st": "verified"
+    },
+    {
+      "en": "Amazing / great",
+      "t": "すごい",
+      "pron": "sugoi",
+      "st": "verified"
+    },
+    {
+      "en": "Wait a moment",
+      "t": "ちょっと待って",
+      "pron": "chotto matte",
+      "st": "verified"
+    },
+    {
+      "en": "Goodbye",
+      "t": "さようなら",
+      "pron": "sayounara",
+      "st": "verified"
+    },
+    {
+      "en": "Let's go",
+      "t": "行きましょう",
+      "pron": "ikimashou",
+      "st": "verified"
+    },
+    {
+      "en": "Cheers!",
+      "t": "乾杯",
+      "pron": "kanpai",
+      "st": "verified"
+    }
+  ],
+  "questions": [
+    {
+      "en": "How much is it?",
+      "t": "いくらですか",
+      "pron": "ikura desu ka",
+      "st": "verified"
+    },
+    {
+      "en": "Where is the bathroom?",
+      "t": "トイレはどこですか",
+      "pron": "toire wa doko desu ka",
+      "st": "verified"
+    },
+    {
+      "en": "Where is...?",
+      "t": "...はどこですか",
+      "pron": "wa doko desu ka",
+      "st": "verified"
+    },
+    {
+      "en": "Do you have...?",
+      "t": "...ありますか",
+      "pron": "arimasu ka",
+      "st": "verified"
+    },
+    {
+      "en": "What is this?",
+      "t": "これは何ですか",
+      "pron": "kore wa nan desu ka",
+      "st": "verified"
+    },
+    {
+      "en": "What time is it?",
+      "t": "今何時ですか",
+      "pron": "ima nanji desu ka",
+      "st": "verified"
+    },
+    {
+      "en": "How do I get to...?",
+      "t": "...へどう行きますか",
+      "pron": "e dou ikimasu ka",
+      "st": "verified"
+    },
+    {
+      "en": "Is it far?",
+      "t": "遠いですか",
+      "pron": "tooi desu ka",
+      "st": "verified"
+    },
+    {
+      "en": "Can you help me?",
+      "t": "手伝ってください",
+      "pron": "tetsudatte kudasai",
+      "st": "verified"
+    },
+    {
+      "en": "Do you speak English?",
+      "t": "英語を話せますか",
+      "pron": "eigo o hanasemasu ka",
+      "st": "verified"
+    },
+    {
+      "en": "Where can I get a taxi?",
+      "t": "タクシーはどこですか",
+      "pron": "takushii wa doko desu ka",
+      "st": "verified"
+    },
+    {
+      "en": "The bill, please",
+      "t": "お会計お願いします",
+      "pron": "okaikei onegai shimasu",
+      "st": "verified"
+    },
+    {
+      "en": "Can I pay by card?",
+      "t": "カードで払えますか",
+      "pron": "kaado de haraemasu ka",
+      "st": "verified"
+    },
+    {
+      "en": "Is there wifi?",
+      "t": "wifiはありますか",
+      "pron": "wifi wa arimasu ka",
+      "st": "verified"
+    },
+    {
+      "en": "What's your name?",
+      "t": "お名前は何ですか",
+      "pron": "onamae wa nan desu ka",
+      "st": "verified"
+    },
+    {
+      "en": "How much per night?",
+      "t": "一泊いくらですか",
+      "pron": "ippaku ikura desu ka",
+      "st": "verified"
+    },
+    {
+      "en": "Where is the station?",
+      "t": "駅はどこですか",
+      "pron": "eki wa doko desu ka",
+      "st": "verified"
+    },
+    {
+      "en": "Can you take a photo?",
+      "t": "写真を撮ってください",
+      "pron": "shashin o totte kudasai",
+      "st": "verified"
+    },
+    {
+      "en": "What do you recommend?",
+      "t": "おすすめは何ですか",
+      "pron": "osusume wa nan desu ka",
+      "st": "verified"
+    },
+    {
+      "en": "I'll have this",
+      "t": "これをください",
+      "pron": "kore o kudasai",
+      "st": "verified"
+    }
+  ]
+}

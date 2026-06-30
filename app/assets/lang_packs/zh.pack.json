@@ -1,0 +1,1090 @@
+{
+  "code": "zh",
+  "name": "Chinese (Mandarin)",
+  "nativeName": "中文",
+  "script": "chinese",
+  "mtCode": "zh",
+  "version": 1,
+  "pronLabel": "Pinyin & tones",
+  "grammarLabel": "Measure words",
+  "audio": true,
+  "needsReview": false,
+  "asr": {},
+  "phrasebook": [],
+  "survival": [],
+  "numbers": [
+    {
+      "v": 0,
+      "w": "零",
+      "pron": "líng"
+    },
+    {
+      "v": 1,
+      "w": "一",
+      "pron": "yī"
+    },
+    {
+      "v": 2,
+      "w": "二",
+      "pron": "èr",
+      "note": "两 (liǎng) before a measure word"
+    },
+    {
+      "v": 3,
+      "w": "三",
+      "pron": "sān"
+    },
+    {
+      "v": 4,
+      "w": "四",
+      "pron": "sì"
+    },
+    {
+      "v": 5,
+      "w": "五",
+      "pron": "wǔ"
+    },
+    {
+      "v": 6,
+      "w": "六",
+      "pron": "liù"
+    },
+    {
+      "v": 7,
+      "w": "七",
+      "pron": "qī"
+    },
+    {
+      "v": 8,
+      "w": "八",
+      "pron": "bā",
+      "note": "lucky (sounds like wealth)"
+    },
+    {
+      "v": 9,
+      "w": "九",
+      "pron": "jiǔ"
+    },
+    {
+      "v": 10,
+      "w": "十",
+      "pron": "shí"
+    },
+    {
+      "v": 11,
+      "w": "十一",
+      "pron": "shí yī"
+    },
+    {
+      "v": 12,
+      "w": "十二",
+      "pron": "shí èr"
+    },
+    {
+      "v": 13,
+      "w": "十三",
+      "pron": "shí sān"
+    },
+    {
+      "v": 14,
+      "w": "十四",
+      "pron": "shí sì"
+    },
+    {
+      "v": 15,
+      "w": "十五",
+      "pron": "shí wǔ"
+    },
+    {
+      "v": 16,
+      "w": "十六",
+      "pron": "shí liù"
+    },
+    {
+      "v": 17,
+      "w": "十七",
+      "pron": "shí qī"
+    },
+    {
+      "v": 18,
+      "w": "十八",
+      "pron": "shí bā"
+    },
+    {
+      "v": 19,
+      "w": "十九",
+      "pron": "shí jiǔ"
+    },
+    {
+      "v": 20,
+      "w": "二十",
+      "pron": "èr shí"
+    },
+    {
+      "v": 30,
+      "w": "三十",
+      "pron": "sān shí"
+    },
+    {
+      "v": 40,
+      "w": "四十",
+      "pron": "sì shí"
+    },
+    {
+      "v": 50,
+      "w": "五十",
+      "pron": "wǔ shí"
+    },
+    {
+      "v": 60,
+      "w": "六十",
+      "pron": "liù shí"
+    },
+    {
+      "v": 70,
+      "w": "七十",
+      "pron": "qī shí"
+    },
+    {
+      "v": 80,
+      "w": "八十",
+      "pron": "bā shí"
+    },
+    {
+      "v": 90,
+      "w": "九十",
+      "pron": "jiǔ shí"
+    },
+    {
+      "v": 100,
+      "w": "一百",
+      "pron": "yì bǎi"
+    },
+    {
+      "v": 1000,
+      "w": "一千",
+      "pron": "yì qiān"
+    },
+    {
+      "v": 1000000,
+      "w": "一百万",
+      "pron": "yì bǎi wàn"
+    }
+  ],
+  "alphabet": [],
+  "vocab": [
+    {
+      "deck": "Food & drink",
+      "en": "water",
+      "t": "水",
+      "pron": "shuǐ",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "tea",
+      "t": "茶",
+      "pron": "chá",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "coffee",
+      "t": "咖啡",
+      "pron": "kāfēi",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "beer",
+      "t": "啤酒",
+      "pron": "píjiǔ",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "rice (cooked)",
+      "t": "米饭",
+      "pron": "mǐfàn",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "chicken",
+      "t": "鸡肉",
+      "pron": "jīròu",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "meat",
+      "t": "肉",
+      "pron": "ròu",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "egg",
+      "t": "鸡蛋",
+      "pron": "jīdàn",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "noodles",
+      "t": "面条",
+      "pron": "miàntiáo",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "bread",
+      "t": "面包",
+      "pron": "miànbāo",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "milk",
+      "t": "牛奶",
+      "pron": "niúnǎi",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "delicious",
+      "t": "好吃",
+      "pron": "hǎochī",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "where?",
+      "t": "哪里",
+      "pron": "nǎlǐ",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "bathroom",
+      "t": "厕所",
+      "pron": "cèsuǒ",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "street",
+      "t": "街",
+      "pron": "jiē",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "bus",
+      "t": "公交车",
+      "pron": "gōngjiāochē",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "subway",
+      "t": "地铁",
+      "pron": "dìtiě",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "train",
+      "t": "火车",
+      "pron": "huǒchē",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "ticket",
+      "t": "票",
+      "pron": "piào",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "airport",
+      "t": "机场",
+      "pron": "jīchǎng",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "hotel",
+      "t": "酒店",
+      "pron": "jiǔdiàn",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "left",
+      "t": "左",
+      "pron": "zuǒ",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "right",
+      "t": "右",
+      "pron": "yòu",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "here",
+      "t": "这里",
+      "pron": "zhèlǐ",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "today",
+      "t": "今天",
+      "pron": "jīntiān",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "tomorrow",
+      "t": "明天",
+      "pron": "míngtiān",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "yesterday",
+      "t": "昨天",
+      "pron": "zuótiān",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "now",
+      "t": "现在",
+      "pron": "xiànzài",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "day",
+      "t": "天",
+      "pron": "tiān",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "night",
+      "t": "晚上",
+      "pron": "wǎnshàng",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "morning",
+      "t": "早上",
+      "pron": "zǎoshàng",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "time",
+      "t": "时间",
+      "pron": "shíjiān",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to eat",
+      "t": "吃",
+      "pron": "chī",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to drink",
+      "t": "喝",
+      "pron": "hē",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to go",
+      "t": "去",
+      "pron": "qù",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to come",
+      "t": "来",
+      "pron": "lái",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to want",
+      "t": "要",
+      "pron": "yào",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to have",
+      "t": "有",
+      "pron": "yǒu",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to look / see",
+      "t": "看",
+      "pron": "kàn",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to buy",
+      "t": "买",
+      "pron": "mǎi",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to speak",
+      "t": "说",
+      "pron": "shuō",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to be",
+      "t": "是",
+      "pron": "shì",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "banana",
+      "t": "香蕉",
+      "pron": "xiāngjiāo",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "apple",
+      "t": "苹果",
+      "pron": "píngguǒ",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "orange",
+      "t": "橙子",
+      "pron": "chéngzi",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "strawberry",
+      "t": "草莓",
+      "pron": "cǎoméi",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "watermelon",
+      "t": "西瓜",
+      "pron": "xīguā",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "grape",
+      "t": "葡萄",
+      "pron": "pútáo",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "peach",
+      "t": "桃子",
+      "pron": "táozi",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "pear",
+      "t": "梨",
+      "pron": "lí",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "mango",
+      "t": "芒果",
+      "pron": "mángguǒ",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "pineapple",
+      "t": "菠萝",
+      "pron": "bōluó",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "dog",
+      "t": "狗",
+      "pron": "gǒu",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "cat",
+      "t": "猫",
+      "pron": "māo",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "bird",
+      "t": "鸟",
+      "pron": "niǎo",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "fish",
+      "t": "鱼",
+      "pron": "yú",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "horse",
+      "t": "马",
+      "pron": "mǎ",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "cow",
+      "t": "牛",
+      "pron": "niú",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "chicken",
+      "t": "鸡",
+      "pron": "jī",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "pig",
+      "t": "猪",
+      "pron": "zhū",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "snake",
+      "t": "蛇",
+      "pron": "shé",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "panda",
+      "t": "熊猫",
+      "pron": "xióngmāo",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "hospital",
+      "t": "医院",
+      "pron": "yīyuàn",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "police station",
+      "t": "警察局",
+      "pron": "jǐngchájú",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "pharmacy",
+      "t": "药店",
+      "pron": "yàodiàn",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "bank",
+      "t": "银行",
+      "pron": "yínháng",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "market",
+      "t": "市场",
+      "pron": "shìchǎng",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "park",
+      "t": "公园",
+      "pron": "gōngyuán",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "temple",
+      "t": "寺庙",
+      "pron": "sìmiào",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "restaurant",
+      "t": "餐厅",
+      "pron": "cāntīng",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "beach",
+      "t": "海滩",
+      "pron": "hǎitān",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "supermarket",
+      "t": "超市",
+      "pron": "chāoshì",
+      "ex": ""
+    }
+  ],
+  "culture": [
+    {
+      "topic": "Greetings",
+      "tip": "你好 (nǐ hǎo) is a friendly hello. People may also ask '吃了吗?' (have you eaten?) — a warm greeting, not a literal question."
+    },
+    {
+      "topic": "Two hands",
+      "tip": "Offer and receive cards, gifts, and money with two hands to show respect."
+    },
+    {
+      "topic": "Tipping",
+      "tip": "Tipping is generally not expected in mainland China and may be refused. Service is included."
+    },
+    {
+      "topic": "Mobile pay",
+      "tip": "China is heavily cashless — WeChat Pay and Alipay are used everywhere. Cash and foreign cards can be hard; set up mobile pay if you can."
+    },
+    {
+      "topic": "Face (面子)",
+      "tip": "Avoid public criticism or anything that embarrasses someone ('losing face'). Stay calm and offer compliments."
+    },
+    {
+      "topic": "Lucky numbers",
+      "tip": "8 is lucky (sounds like 'wealth'); 4 is avoided (sounds like 'death'). You'll see it in prices and building floors."
+    },
+    {
+      "topic": "Shared dining",
+      "tip": "Meals are shared from communal dishes. Let elders or the host start, and try a bit of everything."
+    },
+    {
+      "topic": "Toasting",
+      "tip": "When toasting, hold your glass slightly lower than an elder's to show respect."
+    }
+  ],
+  "pronunciation": [
+    {
+      "sound": "Four tones",
+      "desc": "Mandarin has 4 tones + a neutral one. The SAME syllable changes meaning: mā (mother), má (hemp), mǎ (horse), mà (scold).",
+      "ex": "妈",
+      "exPron": "mā"
+    },
+    {
+      "sound": "1st tone (high",
+      "desc": "flat)",
+      "ex": "Hold a high, level pitch — like singing one note.",
+      "exPron": "妈"
+    },
+    {
+      "sound": "2nd tone (rising)",
+      "desc": "Voice rises, like asking 'huh?'.",
+      "ex": "麻",
+      "exPron": "má"
+    },
+    {
+      "sound": "3rd tone (dip)",
+      "desc": "Voice dips down then comes back up.",
+      "ex": "马",
+      "exPron": "mǎ"
+    },
+    {
+      "sound": "4th tone (falling)",
+      "desc": "Voice drops sharply, like a firm command.",
+      "ex": "骂",
+      "exPron": "mà"
+    },
+    {
+      "sound": "Pinyin",
+      "desc": "Pinyin spells Mandarin sounds with the Latin alphabet — learn it and you can read any pronunciation.",
+      "ex": "你好",
+      "exPron": "nǐ hǎo"
+    },
+    {
+      "sound": "q / x / zh ch sh",
+      "desc": "q ≈ 'ch' (cheek), x ≈ 'sh' (sheep); zh/ch/sh are retroflex (tongue curled back).",
+      "ex": "谢谢",
+      "exPron": "xièxie"
+    },
+    {
+      "sound": "c and z",
+      "desc": "c = 'ts' (cats), z = 'dz' (adds).",
+      "ex": "次",
+      "exPron": "cì"
+    },
+    {
+      "sound": "ü",
+      "desc": "A rounded 'ew' — say 'ee' with rounded lips (written u after j/q/x/y).",
+      "ex": "女",
+      "exPron": "nǚ"
+    }
+  ],
+  "classifiers": [],
+  "grammar": [
+    {
+      "topic": "Measure words",
+      "detail": "Counting needs a measure word between the number and the noun: number + measure + noun.",
+      "ex": "三个人",
+      "exPron": "sān gè rén"
+    },
+    {
+      "topic": "个 (gè) is general",
+      "detail": "When unsure which measure word to use, 个 works for most things.",
+      "ex": "一个苹果",
+      "exPron": "yí gè píngguǒ"
+    },
+    {
+      "topic": "两 vs 二",
+      "detail": "Use 两 (liǎng), not 二, before a measure word.",
+      "ex": "两个",
+      "exPron": "liǎng gè"
+    },
+    {
+      "topic": "No verb conjugation",
+      "detail": "Verbs never change. Time words and 了 show when something happens.",
+      "ex": "我吃了",
+      "exPron": "wǒ chī le"
+    },
+    {
+      "topic": "No plurals",
+      "detail": "Nouns don't change for plural — the number or context shows it.",
+      "ex": "两本书",
+      "exPron": "liǎng běn shū"
+    },
+    {
+      "topic": "是 (shì) = to be",
+      "detail": "是 links two nouns (A is B); don't use it before an adjective.",
+      "ex": "我是学生",
+      "exPron": "wǒ shì xuéshēng"
+    },
+    {
+      "topic": "的 (de) possessive",
+      "detail": "的 links owner and thing: 我的 = my.",
+      "ex": "我的手机",
+      "exPron": "wǒ de shǒujī"
+    },
+    {
+      "topic": "吗 (ma) question",
+      "detail": "Add 吗 to a statement to make a yes/no question.",
+      "ex": "你好吗",
+      "exPron": "nǐ hǎo ma"
+    },
+    {
+      "topic": "Word order SVO",
+      "detail": "Subject – Verb – Object, like English.",
+      "ex": "我喝茶",
+      "exPron": "wǒ hē chá"
+    },
+    {
+      "topic": "不 vs 没",
+      "detail": "不 negates present/future; 没 negates 'have' and the past.",
+      "ex": "我不去",
+      "exPron": "wǒ bú qù"
+    }
+  ],
+  "expressions": [
+    {
+      "en": "Hello",
+      "t": "你好",
+      "pron": "nǐ hǎo",
+      "st": "verified"
+    },
+    {
+      "en": "Thank you",
+      "t": "谢谢",
+      "pron": "xièxie",
+      "st": "verified"
+    },
+    {
+      "en": "You're welcome",
+      "t": "不客气",
+      "pron": "bù kèqi",
+      "st": "verified"
+    },
+    {
+      "en": "Yes / correct",
+      "t": "对",
+      "pron": "duì",
+      "st": "verified"
+    },
+    {
+      "en": "No / not",
+      "t": "不",
+      "pron": "bù",
+      "st": "verified"
+    },
+    {
+      "en": "Sorry",
+      "t": "对不起",
+      "pron": "duìbuqǐ",
+      "st": "verified"
+    },
+    {
+      "en": "Excuse me",
+      "t": "不好意思",
+      "pron": "bù hǎoyìsi",
+      "st": "verified"
+    },
+    {
+      "en": "OK / good",
+      "t": "好",
+      "pron": "hǎo",
+      "st": "verified"
+    },
+    {
+      "en": "No problem",
+      "t": "没问题",
+      "pron": "méi wèntí",
+      "st": "verified"
+    },
+    {
+      "en": "I don't know",
+      "t": "我不知道",
+      "pron": "wǒ bù zhīdào",
+      "st": "verified"
+    },
+    {
+      "en": "I don't understand",
+      "t": "我听不懂",
+      "pron": "wǒ tīng bu dǒng",
+      "st": "verified"
+    },
+    {
+      "en": "Really?",
+      "t": "真的吗",
+      "pron": "zhēn de ma",
+      "st": "verified"
+    },
+    {
+      "en": "Me too",
+      "t": "我也是",
+      "pron": "wǒ yě shì",
+      "st": "verified"
+    },
+    {
+      "en": "Maybe",
+      "t": "也许",
+      "pron": "yěxǔ",
+      "st": "verified"
+    },
+    {
+      "en": "Very good",
+      "t": "很好",
+      "pron": "hěn hǎo",
+      "st": "verified"
+    },
+    {
+      "en": "Delicious",
+      "t": "好吃",
+      "pron": "hǎochī",
+      "st": "verified"
+    },
+    {
+      "en": "Cheers!",
+      "t": "干杯",
+      "pron": "gānbēi",
+      "st": "verified"
+    },
+    {
+      "en": "Goodbye",
+      "t": "再见",
+      "pron": "zàijiàn",
+      "st": "verified"
+    },
+    {
+      "en": "Let's go",
+      "t": "走吧",
+      "pron": "zǒu ba",
+      "st": "verified"
+    },
+    {
+      "en": "Wait a moment",
+      "t": "等一下",
+      "pron": "děng yíxià",
+      "st": "verified"
+    },
+    {
+      "en": "How are you?",
+      "t": "你好吗",
+      "pron": "nǐ hǎo ma",
+      "st": "verified"
+    },
+    {
+      "en": "No need / it's fine",
+      "t": "不用",
+      "pron": "búyòng",
+      "st": "verified"
+    }
+  ],
+  "questions": [
+    {
+      "en": "How much?",
+      "t": "多少钱",
+      "pron": "duōshao qián",
+      "st": "verified"
+    },
+    {
+      "en": "Where is the bathroom?",
+      "t": "厕所在哪里",
+      "pron": "cèsuǒ zài nǎlǐ",
+      "st": "verified"
+    },
+    {
+      "en": "Where is...?",
+      "t": "...在哪里",
+      "pron": "zài nǎlǐ",
+      "st": "verified"
+    },
+    {
+      "en": "Do you have...?",
+      "t": "有没有...",
+      "pron": "yǒu méiyǒu",
+      "st": "verified"
+    },
+    {
+      "en": "What is this?",
+      "t": "这是什么",
+      "pron": "zhè shì shénme",
+      "st": "verified"
+    },
+    {
+      "en": "What time is it?",
+      "t": "现在几点",
+      "pron": "xiànzài jǐ diǎn",
+      "st": "verified"
+    },
+    {
+      "en": "How do I get to...?",
+      "t": "怎么去...",
+      "pron": "zěnme qù",
+      "st": "verified"
+    },
+    {
+      "en": "Is it far?",
+      "t": "远吗",
+      "pron": "yuǎn ma",
+      "st": "verified"
+    },
+    {
+      "en": "Can you help me?",
+      "t": "你能帮我吗",
+      "pron": "nǐ néng bāng wǒ ma",
+      "st": "verified"
+    },
+    {
+      "en": "Do you speak English?",
+      "t": "你会说英语吗",
+      "pron": "nǐ huì shuō yīngyǔ ma",
+      "st": "verified"
+    },
+    {
+      "en": "Where can I get a taxi?",
+      "t": "哪里有出租车",
+      "pron": "nǎlǐ yǒu chūzūchē",
+      "st": "verified"
+    },
+    {
+      "en": "The bill please",
+      "t": "买单",
+      "pron": "mǎidān",
+      "st": "verified"
+    },
+    {
+      "en": "Can I pay by card?",
+      "t": "可以刷卡吗",
+      "pron": "kěyǐ shuākǎ ma",
+      "st": "verified"
+    },
+    {
+      "en": "Is there wifi?",
+      "t": "有wifi吗",
+      "pron": "yǒu wifi ma",
+      "st": "verified"
+    },
+    {
+      "en": "What's your name?",
+      "t": "你叫什么名字",
+      "pron": "nǐ jiào shénme míngzi",
+      "st": "verified"
+    },
+    {
+      "en": "How much per night?",
+      "t": "一晚多少钱",
+      "pron": "yì wǎn duōshao qián",
+      "st": "verified"
+    },
+    {
+      "en": "Where is the subway?",
+      "t": "地铁站在哪里",
+      "pron": "dìtiězhàn zài nǎlǐ",
+      "st": "verified"
+    },
+    {
+      "en": "Can you take a photo?",
+      "t": "可以帮我拍照吗",
+      "pron": "kěyǐ bāng wǒ pāizhào ma",
+      "st": "verified"
+    },
+    {
+      "en": "What do you recommend?",
+      "t": "你推荐什么",
+      "pron": "nǐ tuījiàn shénme",
+      "st": "verified"
+    },
+    {
+      "en": "I want this",
+      "t": "我要这个",
+      "pron": "wǒ yào zhège",
+      "st": "verified"
+    }
+  ]
+}

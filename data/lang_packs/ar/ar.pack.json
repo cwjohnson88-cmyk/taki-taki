@@ -1,0 +1,1368 @@
+{
+  "code": "ar",
+  "name": "Arabic",
+  "nativeName": "العربية",
+  "script": "arabic",
+  "mtCode": "ar",
+  "version": 1,
+  "pronLabel": "Sounds",
+  "grammarLabel": "Grammar",
+  "audio": true,
+  "needsReview": true,
+  "asr": {},
+  "phrasebook": [],
+  "survival": [],
+  "numbers": [
+    {
+      "v": 0,
+      "w": "صفر",
+      "pron": "sifr",
+      "note": "٠"
+    },
+    {
+      "v": 1,
+      "w": "واحد",
+      "pron": "waahid",
+      "note": "١"
+    },
+    {
+      "v": 2,
+      "w": "اثنان",
+      "pron": "ithnaan",
+      "note": "٢"
+    },
+    {
+      "v": 3,
+      "w": "ثلاثة",
+      "pron": "thalaatha",
+      "note": "٣"
+    },
+    {
+      "v": 4,
+      "w": "أربعة",
+      "pron": "arba'a",
+      "note": "٤"
+    },
+    {
+      "v": 5,
+      "w": "خمسة",
+      "pron": "khamsa",
+      "note": "٥"
+    },
+    {
+      "v": 6,
+      "w": "ستة",
+      "pron": "sitta",
+      "note": "٦"
+    },
+    {
+      "v": 7,
+      "w": "سبعة",
+      "pron": "sab'a",
+      "note": "٧"
+    },
+    {
+      "v": 8,
+      "w": "ثمانية",
+      "pron": "thamaaniya",
+      "note": "٨"
+    },
+    {
+      "v": 9,
+      "w": "تسعة",
+      "pron": "tis'a",
+      "note": "٩"
+    },
+    {
+      "v": 10,
+      "w": "عشرة",
+      "pron": "'ashara",
+      "note": "١٠"
+    },
+    {
+      "v": 11,
+      "w": "أحد عشر",
+      "pron": "ahada 'ashar"
+    },
+    {
+      "v": 12,
+      "w": "اثنا عشر",
+      "pron": "ithnaa 'ashar"
+    },
+    {
+      "v": 13,
+      "w": "ثلاثة عشر",
+      "pron": "thalaathata 'ashar"
+    },
+    {
+      "v": 14,
+      "w": "أربعة عشر",
+      "pron": "arba'ata 'ashar"
+    },
+    {
+      "v": 15,
+      "w": "خمسة عشر",
+      "pron": "khamsata 'ashar"
+    },
+    {
+      "v": 16,
+      "w": "ستة عشر",
+      "pron": "sittata 'ashar"
+    },
+    {
+      "v": 17,
+      "w": "سبعة عشر",
+      "pron": "sab'ata 'ashar"
+    },
+    {
+      "v": 18,
+      "w": "ثمانية عشر",
+      "pron": "thamaaniyata 'ashar"
+    },
+    {
+      "v": 19,
+      "w": "تسعة عشر",
+      "pron": "tis'ata 'ashar"
+    },
+    {
+      "v": 20,
+      "w": "عشرون",
+      "pron": "'ishruun"
+    },
+    {
+      "v": 30,
+      "w": "ثلاثون",
+      "pron": "thalaathuun"
+    },
+    {
+      "v": 40,
+      "w": "أربعون",
+      "pron": "arba'uun"
+    },
+    {
+      "v": 50,
+      "w": "خمسون",
+      "pron": "khamsuun"
+    },
+    {
+      "v": 60,
+      "w": "ستون",
+      "pron": "sittuun"
+    },
+    {
+      "v": 70,
+      "w": "سبعون",
+      "pron": "sab'uun"
+    },
+    {
+      "v": 80,
+      "w": "ثمانون",
+      "pron": "thamaanuun"
+    },
+    {
+      "v": 90,
+      "w": "تسعون",
+      "pron": "tis'uun"
+    },
+    {
+      "v": 100,
+      "w": "مئة",
+      "pron": "mi'a"
+    },
+    {
+      "v": 1000,
+      "w": "ألف",
+      "pron": "alf"
+    },
+    {
+      "v": 1000000,
+      "w": "مليون",
+      "pron": "milyuun"
+    }
+  ],
+  "alphabet": [
+    {
+      "c": "ا",
+      "name": "ألف",
+      "pron": "alif",
+      "snd": "a / aa",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ب",
+      "name": "باء",
+      "pron": "baa",
+      "snd": "b",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ت",
+      "name": "تاء",
+      "pron": "taa",
+      "snd": "t",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ث",
+      "name": "ثاء",
+      "pron": "thaa",
+      "snd": "th (think)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ج",
+      "name": "جيم",
+      "pron": "jiim",
+      "snd": "j",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ح",
+      "name": "حاء",
+      "pron": "Haa",
+      "snd": "H (breathy)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "خ",
+      "name": "خاء",
+      "pron": "khaa",
+      "snd": "kh",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "د",
+      "name": "دال",
+      "pron": "daal",
+      "snd": "d",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ذ",
+      "name": "ذال",
+      "pron": "dhaal",
+      "snd": "dh (this)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ر",
+      "name": "راء",
+      "pron": "raa",
+      "snd": "r",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ز",
+      "name": "زاي",
+      "pron": "zaay",
+      "snd": "z",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "س",
+      "name": "سين",
+      "pron": "siin",
+      "snd": "s",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ش",
+      "name": "شين",
+      "pron": "shiin",
+      "snd": "sh",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ص",
+      "name": "صاد",
+      "pron": "Saad",
+      "snd": "S (emphatic)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ض",
+      "name": "ضاد",
+      "pron": "Daad",
+      "snd": "D (emphatic)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ط",
+      "name": "طاء",
+      "pron": "Taa",
+      "snd": "T (emphatic)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ظ",
+      "name": "ظاء",
+      "pron": "Zaa",
+      "snd": "DH (emphatic)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ع",
+      "name": "عين",
+      "pron": "'ayn",
+      "snd": "'a (throat)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "غ",
+      "name": "غين",
+      "pron": "ghayn",
+      "snd": "gh",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ف",
+      "name": "فاء",
+      "pron": "faa",
+      "snd": "f",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ق",
+      "name": "قاف",
+      "pron": "qaaf",
+      "snd": "q",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ك",
+      "name": "كاف",
+      "pron": "kaaf",
+      "snd": "k",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ل",
+      "name": "لام",
+      "pron": "laam",
+      "snd": "l",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "م",
+      "name": "ميم",
+      "pron": "miim",
+      "snd": "m",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ن",
+      "name": "نون",
+      "pron": "nuun",
+      "snd": "n",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ه",
+      "name": "هاء",
+      "pron": "haa",
+      "snd": "h",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "و",
+      "name": "واو",
+      "pron": "waaw",
+      "snd": "w / uu",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ي",
+      "name": "ياء",
+      "pron": "yaa",
+      "snd": "y / ii",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    }
+  ],
+  "vocab": [
+    {
+      "deck": "Food & drink",
+      "en": "water",
+      "t": "ماء",
+      "pron": "maa'",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "tea",
+      "t": "شاي",
+      "pron": "shaay",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "coffee",
+      "t": "قهوة",
+      "pron": "qahwa",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "juice",
+      "t": "عصير",
+      "pron": "'asiir",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "bread",
+      "t": "خبز",
+      "pron": "khubz",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "rice",
+      "t": "أرز",
+      "pron": "aruzz",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "chicken",
+      "t": "دجاج",
+      "pron": "dajaaj",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "meat",
+      "t": "لحم",
+      "pron": "laHm",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "egg",
+      "t": "بيضة",
+      "pron": "bayDa",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "milk",
+      "t": "حليب",
+      "pron": "Haliib",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "fish",
+      "t": "سمك",
+      "pron": "samak",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "sugar",
+      "t": "سكر",
+      "pron": "sukkar",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "where?",
+      "t": "أين",
+      "pron": "ayna",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "bathroom",
+      "t": "حمام",
+      "pron": "Hammaam",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "street",
+      "t": "شارع",
+      "pron": "shaari'",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "bus",
+      "t": "حافلة",
+      "pron": "Haafila",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "train",
+      "t": "قطار",
+      "pron": "qiTaar",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "ticket",
+      "t": "تذكرة",
+      "pron": "tadhkira",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "airport",
+      "t": "مطار",
+      "pron": "maTaar",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "hotel",
+      "t": "فندق",
+      "pron": "funduq",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "left",
+      "t": "يسار",
+      "pron": "yasaar",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "right",
+      "t": "يمين",
+      "pron": "yamiin",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "here",
+      "t": "هنا",
+      "pron": "hunaa",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "there",
+      "t": "هناك",
+      "pron": "hunaak",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "today",
+      "t": "اليوم",
+      "pron": "al-yawm",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "tomorrow",
+      "t": "غدا",
+      "pron": "ghadan",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "yesterday",
+      "t": "أمس",
+      "pron": "ams",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "now",
+      "t": "الآن",
+      "pron": "al-aan",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "day",
+      "t": "يوم",
+      "pron": "yawm",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "night",
+      "t": "ليل",
+      "pron": "layl",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "morning",
+      "t": "صباح",
+      "pron": "SabaaH",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "evening",
+      "t": "مساء",
+      "pron": "masaa'",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to eat",
+      "t": "يأكل",
+      "pron": "ya'kul",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to drink",
+      "t": "يشرب",
+      "pron": "yashrab",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to go",
+      "t": "يذهب",
+      "pron": "yadhhab",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to come",
+      "t": "يأتي",
+      "pron": "ya'tii",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to want",
+      "t": "يريد",
+      "pron": "yuriid",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to see",
+      "t": "يرى",
+      "pron": "yaraa",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to buy",
+      "t": "يشتري",
+      "pron": "yashtarii",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to speak",
+      "t": "يتكلم",
+      "pron": "yatakallam",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to do",
+      "t": "يفعل",
+      "pron": "yaf'al",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to have",
+      "t": "عنده",
+      "pron": "'indahu",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "banana",
+      "t": "موز",
+      "pron": "mawz",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "apple",
+      "t": "تفاح",
+      "pron": "tuffaaH",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "orange",
+      "t": "برتقال",
+      "pron": "burtuqaal",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "grape",
+      "t": "عنب",
+      "pron": "'inab",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "watermelon",
+      "t": "بطيخ",
+      "pron": "baTTiikh",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "strawberry",
+      "t": "فراولة",
+      "pron": "faraawla",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "mango",
+      "t": "مانجو",
+      "pron": "maanju",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "lemon",
+      "t": "ليمون",
+      "pron": "laymuun",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "date",
+      "t": "تمر",
+      "pron": "tamr",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "fig",
+      "t": "تين",
+      "pron": "tiin",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "dog",
+      "t": "كلب",
+      "pron": "kalb",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "cat",
+      "t": "قطة",
+      "pron": "qiTTa",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "bird",
+      "t": "طائر",
+      "pron": "Taa'ir",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "fish",
+      "t": "سمكة",
+      "pron": "samaka",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "horse",
+      "t": "حصان",
+      "pron": "HiSaan",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "cow",
+      "t": "بقرة",
+      "pron": "baqara",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "chicken",
+      "t": "دجاجة",
+      "pron": "dajaaja",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "camel",
+      "t": "جمل",
+      "pron": "jamal",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "snake",
+      "t": "ثعبان",
+      "pron": "thu'baan",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "sheep",
+      "t": "خروف",
+      "pron": "kharuuf",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "hospital",
+      "t": "مستشفى",
+      "pron": "mustashfaa",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "police",
+      "t": "شرطة",
+      "pron": "shurTa",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "pharmacy",
+      "t": "صيدلية",
+      "pron": "Saydaliyya",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "bank",
+      "t": "بنك",
+      "pron": "bank",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "market",
+      "t": "سوق",
+      "pron": "suuq",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "park",
+      "t": "حديقة",
+      "pron": "Hadiiqa",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "mosque",
+      "t": "مسجد",
+      "pron": "masjid",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "restaurant",
+      "t": "مطعم",
+      "pron": "maT'am",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "beach",
+      "t": "شاطئ",
+      "pron": "shaaTi'",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "embassy",
+      "t": "سفارة",
+      "pron": "sifaara",
+      "ex": ""
+    }
+  ],
+  "culture": [
+    {
+      "topic": "Greetings",
+      "tip": "'As-salaamu alaykum' (peace be upon you) is the universal greeting; reply 'wa alaykum as-salaam'. Handshakes are common between the same gender."
+    },
+    {
+      "topic": "Right hand",
+      "tip": "Eat, give, and receive with the right hand. The left hand is considered unclean."
+    },
+    {
+      "topic": "Modest dress",
+      "tip": "Dress modestly, covering shoulders and knees; women may need a headscarf at religious sites. Modesty earns respect."
+    },
+    {
+      "topic": "Ramadan",
+      "tip": "During the holy month of Ramadan, avoid eating, drinking, or smoking in public during daylight hours."
+    },
+    {
+      "topic": "Hospitality",
+      "tip": "Guests are honored generously — expect coffee, tea, and food. Accepting is polite; a light initial refusal before accepting is customary."
+    },
+    {
+      "topic": "Friday",
+      "tip": "Friday is the holy day; many places close around midday prayers, and the weekend is often Friday–Saturday."
+    },
+    {
+      "topic": "Photos",
+      "tip": "Ask before photographing people — especially women — and avoid government or military sites."
+    },
+    {
+      "topic": "Feet",
+      "tip": "Don't show the sole of your foot or point it at people; it's considered rude."
+    }
+  ],
+  "pronunciation": [
+    {
+      "sound": "Right to left",
+      "desc": "Arabic is written and read from right to left.",
+      "ex": "",
+      "exPron": ""
+    },
+    {
+      "sound": "Emphatic letters",
+      "desc": "ص ض ط ظ are deep, 'heavy' versions of s, d, t, dh — tongue lower and back.",
+      "ex": "",
+      "exPron": ""
+    },
+    {
+      "sound": "ع ('ayn)",
+      "desc": "A tight sound made deep in the throat — no English equivalent. Worth practicing.",
+      "ex": "",
+      "exPron": ""
+    },
+    {
+      "sound": "ح (Haa)",
+      "desc": "A strong, breathy 'h' from the throat, heavier than English h.",
+      "ex": "",
+      "exPron": ""
+    },
+    {
+      "sound": "خ and غ",
+      "desc": "خ = a raspy 'kh' (like Scottish 'loch'); غ = like a French 'r' or a gargle.",
+      "ex": "",
+      "exPron": ""
+    },
+    {
+      "sound": "ق (qaaf)",
+      "desc": "A 'k' made far back in the throat, deeper than a normal k.",
+      "ex": "",
+      "exPron": ""
+    },
+    {
+      "sound": "Short vowels",
+      "desc": "Short vowels are usually not written — text and signs show mostly consonants + long vowels.",
+      "ex": "",
+      "exPron": ""
+    },
+    {
+      "sound": "Sun & moon letters",
+      "desc": "After 'al-' (the), 'sun letters' double the next sound (ash-shams), 'moon letters' don't (al-qamar).",
+      "ex": "",
+      "exPron": ""
+    }
+  ],
+  "classifiers": [],
+  "grammar": [
+    {
+      "topic": "Right to left",
+      "detail": "Arabic is written and read from right to left.",
+      "ex": "",
+      "exPron": ""
+    },
+    {
+      "topic": "The article ال (al-)",
+      "detail": "'al-' means 'the' and attaches to the front of a word.",
+      "ex": "الكتاب",
+      "exPron": "al-kitaab"
+    },
+    {
+      "topic": "Sun & moon letters",
+      "detail": "After al-, sun letters double the next sound (ash-shams), moon letters don't (al-qamar).",
+      "ex": "الشمس / القمر",
+      "exPron": "ash-shams / al-qamar"
+    },
+    {
+      "topic": "Gender",
+      "detail": "Nouns are masculine or feminine; feminine usually ends in ة (-a).",
+      "ex": "طالب / طالبة",
+      "exPron": "Taalib / Taaliba"
+    },
+    {
+      "topic": "Root system",
+      "detail": "Most words grow from a 3-consonant root: k-t-b → kitaab (book), kaatib (writer), maktab (office).",
+      "ex": "",
+      "exPron": ""
+    },
+    {
+      "topic": "Adjective after noun",
+      "detail": "Adjectives follow the noun and agree with its gender.",
+      "ex": "بيت كبير",
+      "exPron": "bayt kabiir"
+    },
+    {
+      "topic": "No 'is' in the present",
+      "detail": "There's no present-tense 'is/are' — 'the house big' means 'the house is big'.",
+      "ex": "البيت كبير",
+      "exPron": "al-bayt kabiir"
+    },
+    {
+      "topic": "The dual",
+      "detail": "Besides singular and plural, Arabic has a special form for exactly two.",
+      "ex": "كتابان",
+      "exPron": "kitaabaan"
+    },
+    {
+      "topic": "Possessive suffix",
+      "detail": "'My' is the suffix -ii added to a noun.",
+      "ex": "كتابي",
+      "exPron": "kitaabii"
+    },
+    {
+      "topic": "Numbers agree",
+      "detail": "Number–noun agreement is famously complex; treat these as a starting point.",
+      "ex": "",
+      "exPron": ""
+    }
+  ],
+  "expressions": [
+    {
+      "en": "Peace be upon you (hello)",
+      "t": "السلام عليكم",
+      "pron": "as-salaamu 'alaykum",
+      "st": "draft"
+    },
+    {
+      "en": "And upon you peace (reply)",
+      "t": "وعليكم السلام",
+      "pron": "wa 'alaykum as-salaam",
+      "st": "draft"
+    },
+    {
+      "en": "Hi",
+      "t": "مرحبا",
+      "pron": "marHaban",
+      "st": "draft"
+    },
+    {
+      "en": "Thank you",
+      "t": "شكرا",
+      "pron": "shukran",
+      "st": "draft"
+    },
+    {
+      "en": "You're welcome",
+      "t": "عفوا",
+      "pron": "'afwan",
+      "st": "draft"
+    },
+    {
+      "en": "Yes",
+      "t": "نعم",
+      "pron": "na'am",
+      "st": "draft"
+    },
+    {
+      "en": "No",
+      "t": "لا",
+      "pron": "laa",
+      "st": "draft"
+    },
+    {
+      "en": "Please",
+      "t": "من فضلك",
+      "pron": "min faDlik",
+      "st": "draft"
+    },
+    {
+      "en": "Sorry / excuse me",
+      "t": "آسف",
+      "pron": "aasif",
+      "st": "draft"
+    },
+    {
+      "en": "God willing",
+      "t": "إن شاء الله",
+      "pron": "in shaa' allaah",
+      "st": "draft"
+    },
+    {
+      "en": "No problem",
+      "t": "لا مشكلة",
+      "pron": "laa mushkila",
+      "st": "draft"
+    },
+    {
+      "en": "I don't know",
+      "t": "لا أعرف",
+      "pron": "laa a'rif",
+      "st": "draft"
+    },
+    {
+      "en": "I don't understand",
+      "t": "لا أفهم",
+      "pron": "laa afham",
+      "st": "draft"
+    },
+    {
+      "en": "Good",
+      "t": "جيد",
+      "pron": "jayyid",
+      "st": "draft"
+    },
+    {
+      "en": "Beautiful",
+      "t": "جميل",
+      "pron": "jamiil",
+      "st": "draft"
+    },
+    {
+      "en": "Delicious",
+      "t": "لذيذ",
+      "pron": "ladhiidh",
+      "st": "draft"
+    },
+    {
+      "en": "Welcome",
+      "t": "أهلا وسهلا",
+      "pron": "ahlan wa sahlan",
+      "st": "draft"
+    },
+    {
+      "en": "Goodbye",
+      "t": "مع السلامة",
+      "pron": "ma'a as-salaama",
+      "st": "draft"
+    },
+    {
+      "en": "Let's go",
+      "t": "يلا",
+      "pron": "yalla",
+      "st": "draft"
+    },
+    {
+      "en": "How are you?",
+      "t": "كيف حالك",
+      "pron": "kayfa Haaluk",
+      "st": "draft"
+    },
+    {
+      "en": "Praise God (I'm well)",
+      "t": "الحمد لله",
+      "pron": "al-Hamdu lillaah",
+      "st": "draft"
+    }
+  ],
+  "questions": [
+    {
+      "en": "How much?",
+      "t": "بكم",
+      "pron": "bikam",
+      "st": "draft"
+    },
+    {
+      "en": "Where is the bathroom?",
+      "t": "أين الحمام",
+      "pron": "ayna al-Hammaam",
+      "st": "draft"
+    },
+    {
+      "en": "Where is...?",
+      "t": "أين",
+      "pron": "ayna",
+      "st": "draft"
+    },
+    {
+      "en": "Do you have...?",
+      "t": "هل عندك",
+      "pron": "hal 'indak",
+      "st": "draft"
+    },
+    {
+      "en": "What is this?",
+      "t": "ما هذا",
+      "pron": "maa haadhaa",
+      "st": "draft"
+    },
+    {
+      "en": "What time is it?",
+      "t": "كم الساعة",
+      "pron": "kam as-saa'a",
+      "st": "draft"
+    },
+    {
+      "en": "How do I get to...?",
+      "t": "كيف أصل إلى",
+      "pron": "kayfa aSil ilaa",
+      "st": "draft"
+    },
+    {
+      "en": "Is it far?",
+      "t": "هل هو بعيد",
+      "pron": "hal huwa ba'iid",
+      "st": "draft"
+    },
+    {
+      "en": "Can you help me?",
+      "t": "هل يمكنك مساعدتي",
+      "pron": "hal yumkinuka musaa'adatii",
+      "st": "draft"
+    },
+    {
+      "en": "Do you speak English?",
+      "t": "هل تتكلم الإنجليزية",
+      "pron": "hal tatakallam al-injliiziyya",
+      "st": "draft"
+    },
+    {
+      "en": "Where can I find a taxi?",
+      "t": "أين أجد سيارة أجرة",
+      "pron": "ayna ajid sayyaarat ujra",
+      "st": "draft"
+    },
+    {
+      "en": "The bill please",
+      "t": "الحساب من فضلك",
+      "pron": "al-Hisaab min faDlik",
+      "st": "draft"
+    },
+    {
+      "en": "Can I pay by card?",
+      "t": "هل أستطيع الدفع بالبطاقة",
+      "pron": "hal astaTii' ad-daf' bil-biTaaqa",
+      "st": "draft"
+    },
+    {
+      "en": "Is there wifi?",
+      "t": "هل يوجد واي فاي",
+      "pron": "hal yuujad wifi",
+      "st": "draft"
+    },
+    {
+      "en": "What's your name?",
+      "t": "ما اسمك",
+      "pron": "maa ismuk",
+      "st": "draft"
+    },
+    {
+      "en": "How much per night?",
+      "t": "كم الليلة",
+      "pron": "kam al-layla",
+      "st": "draft"
+    },
+    {
+      "en": "Where is the airport?",
+      "t": "أين المطار",
+      "pron": "ayna al-maTaar",
+      "st": "draft"
+    },
+    {
+      "en": "Can you take a photo?",
+      "t": "هل يمكنك التقاط صورة",
+      "pron": "hal yumkinuka iltiqaaT Suura",
+      "st": "draft"
+    },
+    {
+      "en": "What do you recommend?",
+      "t": "ماذا تنصح",
+      "pron": "maadhaa tanSaH",
+      "st": "draft"
+    },
+    {
+      "en": "I want this",
+      "t": "أريد هذا",
+      "pron": "uriid haadhaa",
+      "st": "draft"
+    }
+  ]
+}

@@ -33,7 +33,8 @@ THROTTLE = 0.4           # seconds between cloud calls (stay under rate limits)
 LANGS = {"th": ("th", "th-TH"), "ru": ("ru", "ru-RU"), "es-MX": ("es", "es-US"),
          "fr": ("fr", "fr-FR"), "it": ("it", "it-IT"), "pt": ("pt", "pt-BR"),
          "de": ("de", "de-DE"), "tr": ("tr", "tr-TR"), "id": ("id", "id-ID"),
-         "vi": ("vi", "vi-VN")}
+         "vi": ("vi", "vi-VN"), "ko": ("ko", "ko-KR"), "ja": ("ja", "ja-JP"),
+         "hi": ("hi", "hi-IN"), "zh": ("zh", "cmn-CN"), "ar": ("ar", "ar-XA")}
 # Force ONE voice tier for a language (consistency). Default = Chirp3-HD (newest,
 # most uniform). Empty = no override.
 PREFER_TIER = {}
@@ -46,7 +47,10 @@ DOUBLE_TRIM = {"ru": {"а", "и", "ы", "э"},
                "it": {"a", "e", "ti"},
                "pt": {"á", "bê", "cá", "quê"},
                "de": {"e"},
-               "tr": {"a", "e", "be", "ge", "he", "ke", "pe", "et"}}
+               "tr": {"a", "e", "be", "ge", "he", "ke", "pe", "et"},
+               "id": {"e"},
+               "vi": {"a"},
+               "ko": {"아", "음"}}
 # Synthesize a louder phonetic spelling but FILE it under the real text's hash, for
 # letters a voice renders near-silent even when doubled (e.g. French "e" = a faint schwa).
 PHONETIC = {"fr": {"e": "euh"}}
@@ -119,7 +123,7 @@ def pick_voices(mt, locale, gender, key, prefer=None):
     if ck in _voice_cache:
         return _voice_cache[ck]
     body = http_json(
-        f"https://texttospeech.googleapis.com/v1/voices?key={key}&languageCode={mt}")
+        f"https://texttospeech.googleapis.com/v1/voices?key={key}&languageCode={locale}")
     want = "FEMALE" if gender == "f" else "MALE"
     voices = [v for v in body.get("voices", []) if v.get("ssmlGender") == want]
 

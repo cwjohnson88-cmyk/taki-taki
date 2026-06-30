@@ -37,6 +37,7 @@ const Set<OcrScript> kBundledTesseractScripts = {
   OcrScript.thai,
   OcrScript.cyrillic, // Russian (rus.traineddata)
   OcrScript.khmer, // Cambodian (khm.traineddata) — offline sign reading
+  OcrScript.arabic, // Arabic (ara.traineddata) — offline sign reading
 };
 
 class AppLanguage {

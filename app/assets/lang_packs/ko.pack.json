@@ -1,0 +1,1331 @@
+{
+  "code": "ko",
+  "name": "Korean",
+  "nativeName": "한국어",
+  "script": "korean",
+  "mtCode": "ko",
+  "version": 1,
+  "pronLabel": "Sounds",
+  "grammarLabel": "Politeness",
+  "audio": true,
+  "needsReview": false,
+  "asr": {},
+  "phrasebook": [],
+  "survival": [],
+  "numbers": [
+    {
+      "v": 0,
+      "w": "영",
+      "pron": "yeong",
+      "note": "Sino-Korean (also 공 gong)"
+    },
+    {
+      "v": 1,
+      "w": "일",
+      "pron": "il"
+    },
+    {
+      "v": 2,
+      "w": "이",
+      "pron": "i"
+    },
+    {
+      "v": 3,
+      "w": "삼",
+      "pron": "sam"
+    },
+    {
+      "v": 4,
+      "w": "사",
+      "pron": "sa"
+    },
+    {
+      "v": 5,
+      "w": "오",
+      "pron": "o"
+    },
+    {
+      "v": 6,
+      "w": "육",
+      "pron": "yuk"
+    },
+    {
+      "v": 7,
+      "w": "칠",
+      "pron": "chil"
+    },
+    {
+      "v": 8,
+      "w": "팔",
+      "pron": "pal"
+    },
+    {
+      "v": 9,
+      "w": "구",
+      "pron": "gu"
+    },
+    {
+      "v": 10,
+      "w": "십",
+      "pron": "sip"
+    },
+    {
+      "v": 11,
+      "w": "십일",
+      "pron": "sib-il"
+    },
+    {
+      "v": 12,
+      "w": "십이",
+      "pron": "sib-i"
+    },
+    {
+      "v": 13,
+      "w": "십삼",
+      "pron": "sip-sam"
+    },
+    {
+      "v": 14,
+      "w": "십사",
+      "pron": "sip-sa"
+    },
+    {
+      "v": 15,
+      "w": "십오",
+      "pron": "sib-o"
+    },
+    {
+      "v": 16,
+      "w": "십육",
+      "pron": "sim-nyuk"
+    },
+    {
+      "v": 17,
+      "w": "십칠",
+      "pron": "sip-chil"
+    },
+    {
+      "v": 18,
+      "w": "십팔",
+      "pron": "sip-pal"
+    },
+    {
+      "v": 19,
+      "w": "십구",
+      "pron": "sip-gu"
+    },
+    {
+      "v": 20,
+      "w": "이십",
+      "pron": "i-sip"
+    },
+    {
+      "v": 30,
+      "w": "삼십",
+      "pron": "sam-sip"
+    },
+    {
+      "v": 40,
+      "w": "사십",
+      "pron": "sa-sip"
+    },
+    {
+      "v": 50,
+      "w": "오십",
+      "pron": "o-sip"
+    },
+    {
+      "v": 60,
+      "w": "육십",
+      "pron": "yuk-sip"
+    },
+    {
+      "v": 70,
+      "w": "칠십",
+      "pron": "chil-sip"
+    },
+    {
+      "v": 80,
+      "w": "팔십",
+      "pron": "pal-sip"
+    },
+    {
+      "v": 90,
+      "w": "구십",
+      "pron": "gu-sip"
+    },
+    {
+      "v": 100,
+      "w": "백",
+      "pron": "baek"
+    },
+    {
+      "v": 1000,
+      "w": "천",
+      "pron": "cheon"
+    },
+    {
+      "v": 1000000,
+      "w": "백만",
+      "pron": "baeng-man",
+      "note": "Korean groups by 10000 (만)"
+    }
+  ],
+  "alphabet": [
+    {
+      "c": "ㄱ",
+      "name": "기역",
+      "pron": "gi-yeok",
+      "snd": "g / k",
+      "ex": {
+        "w": "가방",
+        "m": "bag"
+      }
+    },
+    {
+      "c": "ㄴ",
+      "name": "니은",
+      "pron": "ni-eun",
+      "snd": "n",
+      "ex": {
+        "w": "나무",
+        "m": "tree"
+      }
+    },
+    {
+      "c": "ㄷ",
+      "name": "디귿",
+      "pron": "di-geut",
+      "snd": "d / t",
+      "ex": {
+        "w": "다리",
+        "m": "leg"
+      }
+    },
+    {
+      "c": "ㄹ",
+      "name": "리을",
+      "pron": "ri-eul",
+      "snd": "r / l",
+      "ex": {
+        "w": "라면",
+        "m": "ramen"
+      }
+    },
+    {
+      "c": "ㅁ",
+      "name": "미음",
+      "pron": "mi-eum",
+      "snd": "m",
+      "ex": {
+        "w": "물",
+        "m": "water"
+      }
+    },
+    {
+      "c": "ㅂ",
+      "name": "비읍",
+      "pron": "bi-eup",
+      "snd": "b / p",
+      "ex": {
+        "w": "밥",
+        "m": "rice"
+      }
+    },
+    {
+      "c": "ㅅ",
+      "name": "시옷",
+      "pron": "si-ot",
+      "snd": "s",
+      "ex": {
+        "w": "사람",
+        "m": "person"
+      }
+    },
+    {
+      "c": "ㅇ",
+      "name": "이응",
+      "pron": "i-eung",
+      "snd": "ng / silent",
+      "ex": {
+        "w": "우유",
+        "m": "milk"
+      }
+    },
+    {
+      "c": "ㅈ",
+      "name": "지읒",
+      "pron": "ji-eut",
+      "snd": "j",
+      "ex": {
+        "w": "집",
+        "m": "house"
+      }
+    },
+    {
+      "c": "ㅊ",
+      "name": "치읓",
+      "pron": "chi-eut",
+      "snd": "ch",
+      "ex": {
+        "w": "차",
+        "m": "tea / car"
+      }
+    },
+    {
+      "c": "ㅋ",
+      "name": "키읔",
+      "pron": "ki-euk",
+      "snd": "k",
+      "ex": {
+        "w": "코",
+        "m": "nose"
+      }
+    },
+    {
+      "c": "ㅌ",
+      "name": "티읕",
+      "pron": "ti-eut",
+      "snd": "t",
+      "ex": {
+        "w": "토끼",
+        "m": "rabbit"
+      }
+    },
+    {
+      "c": "ㅍ",
+      "name": "피읖",
+      "pron": "pi-eup",
+      "snd": "p",
+      "ex": {
+        "w": "팔",
+        "m": "arm"
+      }
+    },
+    {
+      "c": "ㅎ",
+      "name": "히읗",
+      "pron": "hi-eut",
+      "snd": "h",
+      "ex": {
+        "w": "학교",
+        "m": "school"
+      }
+    },
+    {
+      "c": "ㅏ",
+      "name": "아",
+      "pron": "a",
+      "snd": "a",
+      "ex": {
+        "w": "아기",
+        "m": "baby"
+      }
+    },
+    {
+      "c": "ㅑ",
+      "name": "야",
+      "pron": "ya",
+      "snd": "ya",
+      "ex": {
+        "w": "야구",
+        "m": "baseball"
+      }
+    },
+    {
+      "c": "ㅓ",
+      "name": "어",
+      "pron": "eo",
+      "snd": "eo (uh)",
+      "ex": {
+        "w": "어머니",
+        "m": "mother"
+      }
+    },
+    {
+      "c": "ㅕ",
+      "name": "여",
+      "pron": "yeo",
+      "snd": "yeo",
+      "ex": {
+        "w": "여자",
+        "m": "woman"
+      }
+    },
+    {
+      "c": "ㅗ",
+      "name": "오",
+      "pron": "o",
+      "snd": "o",
+      "ex": {
+        "w": "오리",
+        "m": "duck"
+      }
+    },
+    {
+      "c": "ㅛ",
+      "name": "요",
+      "pron": "yo",
+      "snd": "yo",
+      "ex": {
+        "w": "요리",
+        "m": "cooking"
+      }
+    },
+    {
+      "c": "ㅜ",
+      "name": "우",
+      "pron": "u",
+      "snd": "u (oo)",
+      "ex": {
+        "w": "우산",
+        "m": "umbrella"
+      }
+    },
+    {
+      "c": "ㅠ",
+      "name": "유",
+      "pron": "yu",
+      "snd": "yu",
+      "ex": {
+        "w": "유리",
+        "m": "glass"
+      }
+    },
+    {
+      "c": "ㅡ",
+      "name": "으",
+      "pron": "eu",
+      "snd": "eu",
+      "ex": {
+        "w": "음악",
+        "m": "music"
+      }
+    },
+    {
+      "c": "ㅣ",
+      "name": "이",
+      "pron": "i",
+      "snd": "i (ee)",
+      "ex": {
+        "w": "이름",
+        "m": "name"
+      }
+    }
+  ],
+  "vocab": [
+    {
+      "deck": "Food & drink",
+      "en": "water",
+      "t": "물",
+      "pron": "mul",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "coffee",
+      "t": "커피",
+      "pron": "keo-pi",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "tea",
+      "t": "차",
+      "pron": "cha",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "beer",
+      "t": "맥주",
+      "pron": "maek-ju",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "rice / meal",
+      "t": "밥",
+      "pron": "bap",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "meat",
+      "t": "고기",
+      "pron": "go-gi",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "chicken",
+      "t": "닭고기",
+      "pron": "dak-go-gi",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "bread",
+      "t": "빵",
+      "pron": "ppang",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "egg",
+      "t": "계란",
+      "pron": "gye-ran",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "kimchi",
+      "t": "김치",
+      "pron": "gim-chi",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "spicy",
+      "t": "매워요",
+      "pron": "mae-wo-yo",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "delicious",
+      "t": "맛있어요",
+      "pron": "ma-shi-sseo-yo",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "where?",
+      "t": "어디",
+      "pron": "eo-di",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "bathroom",
+      "t": "화장실",
+      "pron": "hwa-jang-sil",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "street",
+      "t": "길",
+      "pron": "gil",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "bus",
+      "t": "버스",
+      "pron": "beo-seu",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "subway",
+      "t": "지하철",
+      "pron": "ji-ha-cheol",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "train",
+      "t": "기차",
+      "pron": "gi-cha",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "ticket",
+      "t": "표",
+      "pron": "pyo",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "airport",
+      "t": "공항",
+      "pron": "gong-hang",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "hotel",
+      "t": "호텔",
+      "pron": "ho-tel",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "left",
+      "t": "왼쪽",
+      "pron": "oen-jjok",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "right",
+      "t": "오른쪽",
+      "pron": "o-reun-jjok",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "here",
+      "t": "여기",
+      "pron": "yeo-gi",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "today",
+      "t": "오늘",
+      "pron": "o-neul",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "tomorrow",
+      "t": "내일",
+      "pron": "nae-il",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "yesterday",
+      "t": "어제",
+      "pron": "eo-je",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "now",
+      "t": "지금",
+      "pron": "ji-geum",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "day",
+      "t": "날",
+      "pron": "nal",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "night",
+      "t": "밤",
+      "pron": "bam",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "morning",
+      "t": "아침",
+      "pron": "a-chim",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "evening",
+      "t": "저녁",
+      "pron": "jeo-nyeok",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to be / exist",
+      "t": "있다",
+      "pron": "it-da",
+      "ex": "있어요 (there is)"
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to eat",
+      "t": "먹다",
+      "pron": "meok-da",
+      "ex": "먹어요 (I eat)"
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to drink",
+      "t": "마시다",
+      "pron": "ma-si-da",
+      "ex": "마셔요 (I drink)"
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to go",
+      "t": "가다",
+      "pron": "ga-da",
+      "ex": "가요 (I go)"
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to come",
+      "t": "오다",
+      "pron": "o-da",
+      "ex": "와요 (I come)"
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to want",
+      "t": "원하다",
+      "pron": "won-ha-da",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to do",
+      "t": "하다",
+      "pron": "ha-da",
+      "ex": "해요 (I do)"
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to see",
+      "t": "보다",
+      "pron": "bo-da",
+      "ex": "봐요 (I see)"
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to buy",
+      "t": "사다",
+      "pron": "sa-da",
+      "ex": "사요 (I buy)"
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to give",
+      "t": "주다",
+      "pron": "ju-da",
+      "ex": "주세요 (please give)"
+    },
+    {
+      "deck": "Fruit",
+      "en": "banana",
+      "t": "바나나",
+      "pron": "ba-na-na",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "apple",
+      "t": "사과",
+      "pron": "sa-gwa",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "orange",
+      "t": "오렌지",
+      "pron": "o-ren-ji",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "strawberry",
+      "t": "딸기",
+      "pron": "ttal-gi",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "watermelon",
+      "t": "수박",
+      "pron": "su-bak",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "grape",
+      "t": "포도",
+      "pron": "po-do",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "peach",
+      "t": "복숭아",
+      "pron": "bok-sung-a",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "pear",
+      "t": "배",
+      "pron": "bae",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "tangerine",
+      "t": "귤",
+      "pron": "gyul",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "melon",
+      "t": "멜론",
+      "pron": "mel-lon",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "dog",
+      "t": "개",
+      "pron": "gae",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "cat",
+      "t": "고양이",
+      "pron": "go-yang-i",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "bird",
+      "t": "새",
+      "pron": "sae",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "fish",
+      "t": "물고기",
+      "pron": "mul-go-gi",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "horse",
+      "t": "말",
+      "pron": "mal",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "cow",
+      "t": "소",
+      "pron": "so",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "chicken",
+      "t": "닭",
+      "pron": "dak",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "pig",
+      "t": "돼지",
+      "pron": "dwae-ji",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "snake",
+      "t": "뱀",
+      "pron": "baem",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "tiger",
+      "t": "호랑이",
+      "pron": "ho-rang-i",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "hospital",
+      "t": "병원",
+      "pron": "byeong-won",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "police station",
+      "t": "경찰서",
+      "pron": "gyeong-chal-seo",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "pharmacy",
+      "t": "약국",
+      "pron": "yak-guk",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "bank",
+      "t": "은행",
+      "pron": "eun-haeng",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "market",
+      "t": "시장",
+      "pron": "si-jang",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "park",
+      "t": "공원",
+      "pron": "gong-won",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "restaurant",
+      "t": "식당",
+      "pron": "sik-dang",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "convenience store",
+      "t": "편의점",
+      "pron": "pyeon-ui-jeom",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "beach",
+      "t": "해변",
+      "pron": "hae-byeon",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "embassy",
+      "t": "대사관",
+      "pron": "dae-sa-gwan",
+      "ex": ""
+    }
+  ],
+  "culture": [
+    {
+      "topic": "Bowing",
+      "tip": "A slight bow comes with greetings and thanks. A deeper bow shows more respect, especially to elders."
+    },
+    {
+      "topic": "Two hands",
+      "tip": "Give and receive things — money, cards, gifts, drinks — with two hands (or the right hand) to show respect, especially to elders."
+    },
+    {
+      "topic": "Age and hierarchy",
+      "tip": "Age and seniority shape speech and behavior. People may ask your age early to know how to address you — it's normal, not rude."
+    },
+    {
+      "topic": "Shoes off",
+      "tip": "Remove your shoes when entering homes, and many guesthouses, temples, and traditional restaurants."
+    },
+    {
+      "topic": "Pouring drinks",
+      "tip": "Don't pour your own drink — pour for others and let them pour for you. Hold your glass with two hands when an elder pours."
+    },
+    {
+      "topic": "Tipping",
+      "tip": "Tipping is not customary and can even feel awkward. Good service is included; a sincere 'thank you' is enough."
+    },
+    {
+      "topic": "Dining",
+      "tip": "Wait for the eldest to start eating. Don't stick chopsticks upright in rice (it resembles a funeral rite)."
+    },
+    {
+      "topic": "Cards everywhere",
+      "tip": "Korea is highly cashless — cards and phone pay work almost everywhere, even small shops and taxis."
+    }
+  ],
+  "pronunciation": [
+    {
+      "sound": "Hangul is built in blocks",
+      "desc": "Letters combine into square syllable blocks (consonant + vowel + optional final), read left-to-right, top-to-bottom.",
+      "ex": "한",
+      "exPron": "han"
+    },
+    {
+      "sound": "ㅓ vs ㅗ",
+      "desc": "ㅓ is 'uh' (eo) and ㅗ is 'oh' (o) — keep them apart.",
+      "ex": "어",
+      "exPron": "eo"
+    },
+    {
+      "sound": "ㅡ (eu)",
+      "desc": "A tight 'uh' with lips spread, made in the back — no English equivalent.",
+      "ex": "음",
+      "exPron": "eum"
+    },
+    {
+      "sound": "Plain vs tense vs aspirated",
+      "desc": "ㄱㄷㅂㅈ (plain), ㄲㄸㅃㅉ (tense, hard), ㅋㅌㅍㅊ (aspirated, puff of air).",
+      "ex": "까",
+      "exPron": "kka"
+    },
+    {
+      "sound": "Final consonants",
+      "desc": "A consonant at the bottom of a block is 'unreleased' — stopped short.",
+      "ex": "밥",
+      "exPron": "bap"
+    },
+    {
+      "sound": "ㅇ",
+      "desc": "Silent at the start of a block; sounds 'ng' at the bottom.",
+      "ex": "우유",
+      "exPron": "u-yu"
+    },
+    {
+      "sound": "r / l (ㄹ)",
+      "desc": "ㄹ is 'r' between vowels and 'l' at the end of a block.",
+      "ex": "라면",
+      "exPron": "ra-myeon"
+    },
+    {
+      "sound": "Liaison",
+      "desc": "A final consonant slides onto the next block's vowel.",
+      "ex": "음악",
+      "exPron": "eu-mak"
+    }
+  ],
+  "classifiers": [],
+  "grammar": [
+    {
+      "topic": "Politeness levels",
+      "detail": "Speech changes with formality. The polite '-요' ending is safe for travel; '-습니다' is formal.",
+      "ex": "감사합니다 / 고마워요",
+      "exPron": "gam-sa-ham-ni-da / go-ma-wo-yo"
+    },
+    {
+      "topic": "The -요 ending",
+      "detail": "Adding -요 to a verb makes it polite. Drop it only with close friends.",
+      "ex": "가요 (I go)",
+      "exPron": "ga-yo"
+    },
+    {
+      "topic": "Topic marker 은/는",
+      "detail": "Marks the topic: 은 after a consonant, 는 after a vowel.",
+      "ex": "저는 (as for me)",
+      "exPron": "jeo-neun"
+    },
+    {
+      "topic": "Subject marker 이/가",
+      "detail": "Marks the subject: 이 after a consonant, 가 after a vowel.",
+      "ex": "물이 (water-subject)",
+      "exPron": "mul-i"
+    },
+    {
+      "topic": "Object marker 을/를",
+      "detail": "Marks the object: 을 after a consonant, 를 after a vowel.",
+      "ex": "밥을 (rice-object)",
+      "exPron": "bab-eul"
+    },
+    {
+      "topic": "Word order SOV",
+      "detail": "Subject – Object – Verb. The verb always comes last.",
+      "ex": "저는 밥을 먹어요",
+      "exPron": "jeo-neun bab-eul meo-geo-yo"
+    },
+    {
+      "topic": "No articles or gender",
+      "detail": "No 'a/the' and no grammatical gender. Context fills in.",
+      "ex": "",
+      "exPron": ""
+    },
+    {
+      "topic": "주세요 (please give)",
+      "detail": "Add 주세요 after a noun to politely ask for it.",
+      "ex": "물 주세요 (water please)",
+      "exPron": "mul ju-se-yo"
+    },
+    {
+      "topic": "Counting words",
+      "detail": "Numbers use a counter word, and 1–99 use NATIVE Korean numbers (하나 둘 셋) not Sino.",
+      "ex": "커피 두 잔 (two coffees)",
+      "exPron": "keo-pi du jan"
+    },
+    {
+      "topic": "Honorific 시",
+      "detail": "Insert 시 to show respect toward the person you mean.",
+      "ex": "가세요 (please go)",
+      "exPron": "ga-se-yo"
+    }
+  ],
+  "expressions": [
+    {
+      "en": "Hello",
+      "t": "안녕하세요",
+      "pron": "an-nyeong-ha-se-yo",
+      "st": "verified"
+    },
+    {
+      "en": "Thank you",
+      "t": "감사합니다",
+      "pron": "gam-sa-ham-ni-da",
+      "st": "verified"
+    },
+    {
+      "en": "Yes",
+      "t": "네",
+      "pron": "ne",
+      "st": "verified"
+    },
+    {
+      "en": "No",
+      "t": "아니요",
+      "pron": "a-ni-yo",
+      "st": "verified"
+    },
+    {
+      "en": "Sorry / excuse me",
+      "t": "죄송합니다",
+      "pron": "joe-song-ham-ni-da",
+      "st": "verified"
+    },
+    {
+      "en": "Excuse me (to get attention)",
+      "t": "저기요",
+      "pron": "jeo-gi-yo",
+      "st": "verified"
+    },
+    {
+      "en": "You're welcome",
+      "t": "천만에요",
+      "pron": "cheon-man-e-yo",
+      "st": "verified"
+    },
+    {
+      "en": "Of course",
+      "t": "그럼요",
+      "pron": "geu-reom-yo",
+      "st": "verified"
+    },
+    {
+      "en": "Really?",
+      "t": "정말요?",
+      "pron": "jeong-mal-yo",
+      "st": "verified"
+    },
+    {
+      "en": "Me too",
+      "t": "저도요",
+      "pron": "jeo-do-yo",
+      "st": "verified"
+    },
+    {
+      "en": "I don't know",
+      "t": "몰라요",
+      "pron": "mol-la-yo",
+      "st": "verified"
+    },
+    {
+      "en": "I understand",
+      "t": "알겠어요",
+      "pron": "al-ge-sseo-yo",
+      "st": "verified"
+    },
+    {
+      "en": "I don't understand",
+      "t": "이해 못 해요",
+      "pron": "i-hae mot hae-yo",
+      "st": "verified"
+    },
+    {
+      "en": "It's okay / never mind",
+      "t": "괜찮아요",
+      "pron": "gwaen-cha-na-yo",
+      "st": "verified"
+    },
+    {
+      "en": "Wait a moment",
+      "t": "잠깐만요",
+      "pron": "jam-kkan-man-yo",
+      "st": "verified"
+    },
+    {
+      "en": "Let's go",
+      "t": "가자",
+      "pron": "ga-ja",
+      "st": "verified"
+    },
+    {
+      "en": "Great! / Good",
+      "t": "좋아요",
+      "pron": "jo-a-yo",
+      "st": "verified"
+    },
+    {
+      "en": "Congratulations",
+      "t": "축하해요",
+      "pron": "chu-ka-hae-yo",
+      "st": "verified"
+    },
+    {
+      "en": "Good luck",
+      "t": "화이팅",
+      "pron": "hwa-i-ting",
+      "st": "verified"
+    },
+    {
+      "en": "Maybe",
+      "t": "아마도",
+      "pron": "a-ma-do",
+      "st": "verified"
+    },
+    {
+      "en": "Delicious",
+      "t": "맛있어요",
+      "pron": "ma-shi-sseo-yo",
+      "st": "verified"
+    },
+    {
+      "en": "Goodbye (to one leaving)",
+      "t": "안녕히 가세요",
+      "pron": "an-nyeong-hi ga-se-yo",
+      "st": "verified"
+    },
+    {
+      "en": "Goodbye (you leaving)",
+      "t": "안녕히 계세요",
+      "pron": "an-nyeong-hi gye-se-yo",
+      "st": "verified"
+    }
+  ],
+  "questions": [
+    {
+      "en": "How much is it?",
+      "t": "얼마예요?",
+      "pron": "eol-ma-ye-yo",
+      "st": "verified"
+    },
+    {
+      "en": "Where is the bathroom?",
+      "t": "화장실이 어디예요?",
+      "pron": "hwa-jang-sil-i eo-di-ye-yo",
+      "st": "verified"
+    },
+    {
+      "en": "Where is...?",
+      "t": "...이 어디예요?",
+      "pron": "eo-di-ye-yo",
+      "st": "verified"
+    },
+    {
+      "en": "Do you have...?",
+      "t": "...있어요?",
+      "pron": "i-sseo-yo",
+      "st": "verified"
+    },
+    {
+      "en": "What is this?",
+      "t": "이게 뭐예요?",
+      "pron": "i-ge mwo-ye-yo",
+      "st": "verified"
+    },
+    {
+      "en": "What time is it?",
+      "t": "몇 시예요?",
+      "pron": "myeot si-ye-yo",
+      "st": "verified"
+    },
+    {
+      "en": "How do I get to...?",
+      "t": "...에 어떻게 가요?",
+      "pron": "eo-tteo-ke ga-yo",
+      "st": "verified"
+    },
+    {
+      "en": "Is it far?",
+      "t": "멀어요?",
+      "pron": "meo-reo-yo",
+      "st": "verified"
+    },
+    {
+      "en": "Can you help me?",
+      "t": "도와주세요",
+      "pron": "do-wa-ju-se-yo",
+      "st": "verified"
+    },
+    {
+      "en": "Do you speak English?",
+      "t": "영어 하세요?",
+      "pron": "yeong-eo ha-se-yo",
+      "st": "verified"
+    },
+    {
+      "en": "Where can I get a taxi?",
+      "t": "택시 어디서 타요?",
+      "pron": "taek-si eo-di-seo ta-yo",
+      "st": "verified"
+    },
+    {
+      "en": "The bill, please",
+      "t": "계산해 주세요",
+      "pron": "gye-san-hae ju-se-yo",
+      "st": "verified"
+    },
+    {
+      "en": "Can I pay by card?",
+      "t": "카드 돼요?",
+      "pron": "ka-deu dwae-yo",
+      "st": "verified"
+    },
+    {
+      "en": "Is there wifi?",
+      "t": "와이파이 있어요?",
+      "pron": "wa-i-pa-i i-sseo-yo",
+      "st": "verified"
+    },
+    {
+      "en": "What's your name?",
+      "t": "이름이 뭐예요?",
+      "pron": "i-reum-i mwo-ye-yo",
+      "st": "verified"
+    },
+    {
+      "en": "How much per night?",
+      "t": "하룻밤에 얼마예요?",
+      "pron": "ha-rut-bam-e eol-ma-ye-yo",
+      "st": "verified"
+    },
+    {
+      "en": "Where is the subway?",
+      "t": "지하철역이 어디예요?",
+      "pron": "ji-ha-cheol-yeok-i eo-di-ye-yo",
+      "st": "verified"
+    },
+    {
+      "en": "Can you take a photo?",
+      "t": "사진 찍어 주세요",
+      "pron": "sa-jin jji-geo ju-se-yo",
+      "st": "verified"
+    },
+    {
+      "en": "What do you recommend?",
+      "t": "뭐가 맛있어요?",
+      "pron": "mwo-ga ma-shi-sseo-yo",
+      "st": "verified"
+    },
+    {
+      "en": "I would like this",
+      "t": "이거 주세요",
+      "pron": "i-geo ju-se-yo",
+      "st": "verified"
+    }
+  ]
+}
