@@ -50,10 +50,13 @@ DOUBLE_TRIM = {"ru": {"а", "и", "ы", "э"},
                "tr": {"a", "e", "be", "ge", "he", "ke", "pe", "et"},
                "id": {"e"},
                "vi": {"a"},
-               "ko": {"아", "음"}}
+               "ko": {"아", "음"},
+               "ja": {"い", "く", "き"},
+               "hi": {"अ", "आ", "ह", "हाँ"}}
 # Synthesize a louder phonetic spelling but FILE it under the real text's hash, for
 # letters a voice renders near-silent even when doubled (e.g. French "e" = a faint schwa).
-PHONETIC = {"fr": {"e": "euh"}}
+PHONETIC = {"fr": {"e": "euh"},
+            "hi": {"ह": "हा"}}  # bare ह is breathy/silent on Chirp3 → add a vowel
 
 
 def fnv1a(s: str) -> str:
