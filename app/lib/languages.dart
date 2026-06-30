@@ -19,7 +19,7 @@
 library;
 
 /// Writing systems, used to route OCR to the right engine.
-enum OcrScript { latin, chinese, japanese, korean, devanagari, thai, cyrillic, arabic }
+enum OcrScript { latin, chinese, japanese, korean, devanagari, thai, cyrillic, arabic, khmer }
 
 /// Scripts ML Kit's on-device text recognizer can read.
 const Set<OcrScript> kMlKitScripts = {
@@ -36,6 +36,7 @@ const Set<OcrScript> kMlKitScripts = {
 const Set<OcrScript> kBundledTesseractScripts = {
   OcrScript.thai,
   OcrScript.cyrillic, // Russian (rus.traineddata)
+  OcrScript.khmer, // Cambodian (khm.traineddata) — offline sign reading
 };
 
 class AppLanguage {
@@ -80,14 +81,18 @@ const List<AppLanguage> kSupportedLanguages = [
   AppLanguage(code: 'fr', name: 'French', nativeName: 'Français', mtCode: 'fr', ttsLocale: 'fr-FR', sttLocale: 'fr_FR', ocrScript: OcrScript.latin),
   AppLanguage(code: 'de', name: 'German', nativeName: 'Deutsch', mtCode: 'de', ttsLocale: 'de-DE', sttLocale: 'de_DE', ocrScript: OcrScript.latin),
   AppLanguage(code: 'hi', name: 'Hindi', nativeName: 'हिन्दी', mtCode: 'hi', ttsLocale: 'hi-IN', sttLocale: 'hi_IN', ocrScript: OcrScript.devanagari),
+  AppLanguage(code: 'id', name: 'Indonesian', nativeName: 'Bahasa Indonesia', mtCode: 'id', ttsLocale: 'id-ID', sttLocale: 'id_ID', ocrScript: OcrScript.latin),
   AppLanguage(code: 'it', name: 'Italian', nativeName: 'Italiano', mtCode: 'it', ttsLocale: 'it-IT', sttLocale: 'it_IT', ocrScript: OcrScript.latin),
   AppLanguage(code: 'ja', name: 'Japanese', nativeName: '日本語', mtCode: 'ja', ttsLocale: 'ja-JP', sttLocale: 'ja_JP', ocrScript: OcrScript.japanese),
+  AppLanguage(code: 'km', name: 'Khmer (Cambodian)', nativeName: 'ខ្មែរ', mtCode: 'km', ttsLocale: 'km-KH', sttLocale: 'km_KH', ocrScript: OcrScript.khmer),
   AppLanguage(code: 'ko', name: 'Korean', nativeName: '한국어', mtCode: 'ko', ttsLocale: 'ko-KR', sttLocale: 'ko_KR', ocrScript: OcrScript.korean),
   AppLanguage(code: 'pt', name: 'Portuguese', nativeName: 'Português', mtCode: 'pt', ttsLocale: 'pt-BR', sttLocale: 'pt_BR', ocrScript: OcrScript.latin),
   AppLanguage(code: 'ru', name: 'Russian', nativeName: 'Русский', mtCode: 'ru', ttsLocale: 'ru-RU', sttLocale: 'ru_RU', ocrScript: OcrScript.cyrillic),
   AppLanguage(code: 'es', name: 'Spanish (Spain)', nativeName: 'Español', mtCode: 'es', ttsLocale: 'es-ES', sttLocale: 'es_ES', ocrScript: OcrScript.latin),
   AppLanguage(code: 'es-MX', name: 'Spanish (Latin America)', nativeName: 'Español', mtCode: 'es', ttsLocale: 'es-US', sttLocale: 'es_MX', ocrScript: OcrScript.latin),
   AppLanguage(code: 'th', name: 'Thai', nativeName: 'ไทย', mtCode: 'th', ttsLocale: 'th-TH', sttLocale: 'th_TH', ocrScript: OcrScript.thai),
+  AppLanguage(code: 'tr', name: 'Turkish', nativeName: 'Türkçe', mtCode: 'tr', ttsLocale: 'tr-TR', sttLocale: 'tr_TR', ocrScript: OcrScript.latin),
+  AppLanguage(code: 'vi', name: 'Vietnamese', nativeName: 'Tiếng Việt', mtCode: 'vi', ttsLocale: 'vi-VN', sttLocale: 'vi_VN', ocrScript: OcrScript.latin),
 ];
 
 /// Common travel countries → the language to communicate in there. Picking a
@@ -107,6 +112,10 @@ const List<({String name, String lang})> kCountries = [
   (name: 'Brazil', lang: 'pt'),
   (name: 'Russia', lang: 'ru'),
   (name: 'India', lang: 'hi'),
+  (name: 'Turkey', lang: 'tr'),
+  (name: 'Indonesia', lang: 'id'),
+  (name: 'Vietnam', lang: 'vi'),
+  (name: 'Cambodia', lang: 'km'),
   (name: 'Saudi Arabia', lang: 'ar'),
   (name: 'United States', lang: 'en'),
   (name: 'United Kingdom', lang: 'en'),
@@ -186,6 +195,7 @@ bool textInScript(String text, OcrScript script) {
     OcrScript.chinese => RegExp(r'[一-鿿]'),
     OcrScript.japanese => RegExp(r'[぀-ヿ一-鿿]'),
     OcrScript.korean => RegExp(r'[가-힯ᄀ-ᇿ]'),
+    OcrScript.khmer => RegExp(r'[ក-៿]'),
     OcrScript.latin => RegExp(r'[A-Za-z]'),
   };
   return re.hasMatch(text);

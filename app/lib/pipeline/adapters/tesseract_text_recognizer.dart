@@ -42,6 +42,7 @@ class TesseractTextRecognizer implements ImageTextRecognizer {
         OcrScript.thai => 'tha',
         OcrScript.cyrillic => 'rus',
         OcrScript.arabic => 'ara',
+        OcrScript.khmer => 'khm',
         _ => null,
       };
 

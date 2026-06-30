@@ -32,7 +32,8 @@ THROTTLE = 0.4           # seconds between cloud calls (stay under rate limits)
 # lang code -> (mtCode, ttsLocale)
 LANGS = {"th": ("th", "th-TH"), "ru": ("ru", "ru-RU"), "es-MX": ("es", "es-US"),
          "fr": ("fr", "fr-FR"), "it": ("it", "it-IT"), "pt": ("pt", "pt-BR"),
-         "de": ("de", "de-DE")}
+         "de": ("de", "de-DE"), "tr": ("tr", "tr-TR"), "id": ("id", "id-ID"),
+         "vi": ("vi", "vi-VN")}
 # Force ONE voice tier for a language (consistency). Default = Chirp3-HD (newest,
 # most uniform). Empty = no override.
 PREFER_TIER = {}
@@ -42,7 +43,10 @@ PREFER_TIER = {}
 DOUBLE_TRIM = {"ru": {"а", "и", "ы", "э"},
                # Letter-names Chirp3-HD renders near-silent when very short.
                "fr": {"a", "qu", "ka"},
-               "it": {"a", "e", "ti"}}
+               "it": {"a", "e", "ti"},
+               "pt": {"á", "bê", "cá", "quê"},
+               "de": {"e"},
+               "tr": {"a", "e", "be", "ge", "he", "ke", "pe", "et"}}
 # Synthesize a louder phonetic spelling but FILE it under the real text's hash, for
 # letters a voice renders near-silent even when doubled (e.g. French "e" = a faint schwa).
 PHONETIC = {"fr": {"e": "euh"}}

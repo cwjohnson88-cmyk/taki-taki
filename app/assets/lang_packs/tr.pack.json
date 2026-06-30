@@ -1,0 +1,1414 @@
+{
+  "code": "tr",
+  "name": "Turkish",
+  "nativeName": "Türkçe",
+  "script": "latin",
+  "mtCode": "tr",
+  "version": 1,
+  "pronLabel": "Sounds",
+  "grammarLabel": "Suffixes",
+  "asr": {},
+  "phrasebook": [],
+  "survival": [],
+  "numbers": [
+    {
+      "v": 0,
+      "w": "sıfır",
+      "pron": "SUH-fuhr"
+    },
+    {
+      "v": 1,
+      "w": "bir",
+      "pron": "beer"
+    },
+    {
+      "v": 2,
+      "w": "iki",
+      "pron": "ee-KEE"
+    },
+    {
+      "v": 3,
+      "w": "üç",
+      "pron": "ewch"
+    },
+    {
+      "v": 4,
+      "w": "dört",
+      "pron": "durt"
+    },
+    {
+      "v": 5,
+      "w": "beş",
+      "pron": "besh"
+    },
+    {
+      "v": 6,
+      "w": "altı",
+      "pron": "al-TUH"
+    },
+    {
+      "v": 7,
+      "w": "yedi",
+      "pron": "yeh-DEE"
+    },
+    {
+      "v": 8,
+      "w": "sekiz",
+      "pron": "seh-KEEZ"
+    },
+    {
+      "v": 9,
+      "w": "dokuz",
+      "pron": "do-KOOZ"
+    },
+    {
+      "v": 10,
+      "w": "on",
+      "pron": "on"
+    },
+    {
+      "v": 11,
+      "w": "on bir",
+      "pron": "on beer"
+    },
+    {
+      "v": 12,
+      "w": "on iki",
+      "pron": "on ee-KEE"
+    },
+    {
+      "v": 13,
+      "w": "on üç",
+      "pron": "on ewch"
+    },
+    {
+      "v": 14,
+      "w": "on dört",
+      "pron": "on durt"
+    },
+    {
+      "v": 15,
+      "w": "on beş",
+      "pron": "on besh"
+    },
+    {
+      "v": 16,
+      "w": "on altı",
+      "pron": "on al-TUH"
+    },
+    {
+      "v": 17,
+      "w": "on yedi",
+      "pron": "on yeh-DEE"
+    },
+    {
+      "v": 18,
+      "w": "on sekiz",
+      "pron": "on seh-KEEZ"
+    },
+    {
+      "v": 19,
+      "w": "on dokuz",
+      "pron": "on do-KOOZ"
+    },
+    {
+      "v": 20,
+      "w": "yirmi",
+      "pron": "yeer-MEE"
+    },
+    {
+      "v": 30,
+      "w": "otuz",
+      "pron": "o-TOOZ"
+    },
+    {
+      "v": 40,
+      "w": "kırk",
+      "pron": "kuhrk"
+    },
+    {
+      "v": 50,
+      "w": "elli",
+      "pron": "el-LEE"
+    },
+    {
+      "v": 60,
+      "w": "altmış",
+      "pron": "alt-MUHSH"
+    },
+    {
+      "v": 70,
+      "w": "yetmiş",
+      "pron": "yet-MEESH"
+    },
+    {
+      "v": 80,
+      "w": "seksen",
+      "pron": "sek-SEN"
+    },
+    {
+      "v": 90,
+      "w": "doksan",
+      "pron": "dok-SAN"
+    },
+    {
+      "v": 100,
+      "w": "yüz",
+      "pron": "yewz"
+    },
+    {
+      "v": 1000,
+      "w": "bin",
+      "pron": "been"
+    },
+    {
+      "v": 1000000,
+      "w": "bir milyon",
+      "pron": "beer meel-YON"
+    }
+  ],
+  "alphabet": [
+    {
+      "c": "A",
+      "name": "a",
+      "pron": "ah",
+      "snd": "ah",
+      "ex": {
+        "w": "araba",
+        "m": "car"
+      }
+    },
+    {
+      "c": "B",
+      "name": "be",
+      "pron": "beh",
+      "snd": "b",
+      "ex": {
+        "w": "balık",
+        "m": "fish"
+      }
+    },
+    {
+      "c": "C",
+      "name": "ce",
+      "pron": "jeh",
+      "snd": "j (jam)",
+      "ex": {
+        "w": "cam",
+        "m": "glass"
+      }
+    },
+    {
+      "c": "Ç",
+      "name": "çe",
+      "pron": "cheh",
+      "snd": "ch",
+      "ex": {
+        "w": "çay",
+        "m": "tea"
+      }
+    },
+    {
+      "c": "D",
+      "name": "de",
+      "pron": "deh",
+      "snd": "d",
+      "ex": {
+        "w": "deniz",
+        "m": "sea"
+      }
+    },
+    {
+      "c": "E",
+      "name": "e",
+      "pron": "eh",
+      "snd": "eh",
+      "ex": {
+        "w": "ev",
+        "m": "house"
+      }
+    },
+    {
+      "c": "F",
+      "name": "fe",
+      "pron": "feh",
+      "snd": "f",
+      "ex": {
+        "w": "fil",
+        "m": "elephant"
+      }
+    },
+    {
+      "c": "G",
+      "name": "ge",
+      "pron": "geh",
+      "snd": "g",
+      "ex": {
+        "w": "gül",
+        "m": "rose"
+      }
+    },
+    {
+      "c": "Ğ",
+      "name": "yumuşak ge",
+      "pron": "yoo-moo-SHAK geh",
+      "snd": "lengthens vowel",
+      "ex": {
+        "w": "dağ",
+        "m": "mountain"
+      }
+    },
+    {
+      "c": "H",
+      "name": "he",
+      "pron": "heh",
+      "snd": "h",
+      "ex": {
+        "w": "hava",
+        "m": "air"
+      }
+    },
+    {
+      "c": "I",
+      "name": "ı",
+      "pron": "uh",
+      "snd": "uh (no dot)",
+      "ex": {
+        "w": "ışık",
+        "m": "light"
+      }
+    },
+    {
+      "c": "İ",
+      "name": "i",
+      "pron": "ee",
+      "snd": "ee",
+      "ex": {
+        "w": "iyi",
+        "m": "good"
+      }
+    },
+    {
+      "c": "J",
+      "name": "je",
+      "pron": "zheh",
+      "snd": "zh",
+      "ex": {
+        "w": "jeton",
+        "m": "token"
+      }
+    },
+    {
+      "c": "K",
+      "name": "ke",
+      "pron": "keh",
+      "snd": "k",
+      "ex": {
+        "w": "kedi",
+        "m": "cat"
+      }
+    },
+    {
+      "c": "L",
+      "name": "le",
+      "pron": "leh",
+      "snd": "l",
+      "ex": {
+        "w": "limon",
+        "m": "lemon"
+      }
+    },
+    {
+      "c": "M",
+      "name": "me",
+      "pron": "meh",
+      "snd": "m",
+      "ex": {
+        "w": "masa",
+        "m": "table"
+      }
+    },
+    {
+      "c": "N",
+      "name": "ne",
+      "pron": "neh",
+      "snd": "n",
+      "ex": {
+        "w": "nehir",
+        "m": "river"
+      }
+    },
+    {
+      "c": "O",
+      "name": "o",
+      "pron": "oh",
+      "snd": "oh",
+      "ex": {
+        "w": "oda",
+        "m": "room"
+      }
+    },
+    {
+      "c": "Ö",
+      "name": "ö",
+      "pron": "ur",
+      "snd": "ur (rounded)",
+      "ex": {
+        "w": "göz",
+        "m": "eye"
+      }
+    },
+    {
+      "c": "P",
+      "name": "pe",
+      "pron": "peh",
+      "snd": "p",
+      "ex": {
+        "w": "para",
+        "m": "money"
+      }
+    },
+    {
+      "c": "R",
+      "name": "re",
+      "pron": "reh",
+      "snd": "r",
+      "ex": {
+        "w": "renk",
+        "m": "color"
+      }
+    },
+    {
+      "c": "S",
+      "name": "se",
+      "pron": "seh",
+      "snd": "s",
+      "ex": {
+        "w": "su",
+        "m": "water"
+      }
+    },
+    {
+      "c": "Ş",
+      "name": "şe",
+      "pron": "sheh",
+      "snd": "sh",
+      "ex": {
+        "w": "şeker",
+        "m": "sugar"
+      }
+    },
+    {
+      "c": "T",
+      "name": "te",
+      "pron": "teh",
+      "snd": "t",
+      "ex": {
+        "w": "tuz",
+        "m": "salt"
+      }
+    },
+    {
+      "c": "U",
+      "name": "u",
+      "pron": "oo",
+      "snd": "oo",
+      "ex": {
+        "w": "uçak",
+        "m": "airplane"
+      }
+    },
+    {
+      "c": "Ü",
+      "name": "ü",
+      "pron": "ew",
+      "snd": "ew (tight)",
+      "ex": {
+        "w": "üzüm",
+        "m": "grape"
+      }
+    },
+    {
+      "c": "V",
+      "name": "ve",
+      "pron": "veh",
+      "snd": "v",
+      "ex": {
+        "w": "vapur",
+        "m": "ferry"
+      }
+    },
+    {
+      "c": "Y",
+      "name": "ye",
+      "pron": "yeh",
+      "snd": "y",
+      "ex": {
+        "w": "yol",
+        "m": "road"
+      }
+    },
+    {
+      "c": "Z",
+      "name": "ze",
+      "pron": "zeh",
+      "snd": "z",
+      "ex": {
+        "w": "zaman",
+        "m": "time"
+      }
+    }
+  ],
+  "vocab": [
+    {
+      "deck": "Food & drink",
+      "en": "water",
+      "t": "su",
+      "pron": "soo",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "coffee",
+      "t": "kahve",
+      "pron": "kah-VEH",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "tea",
+      "t": "çay",
+      "pron": "chai",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "beer",
+      "t": "bira",
+      "pron": "bee-RAH",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "wine",
+      "t": "şarap",
+      "pron": "shah-RAP",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "chicken",
+      "t": "tavuk",
+      "pron": "tah-VOOK",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "meat",
+      "t": "et",
+      "pron": "et",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "bread",
+      "t": "ekmek",
+      "pron": "ek-MEK",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "rice",
+      "t": "pirinç",
+      "pron": "pee-REENCH",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "egg",
+      "t": "yumurta",
+      "pron": "yoo-moor-TAH",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "milk",
+      "t": "süt",
+      "pron": "sewt",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "cheese",
+      "t": "peynir",
+      "pron": "pay-NEER",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "where?",
+      "t": "nerede?",
+      "pron": "NEH-reh-deh",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "bathroom",
+      "t": "tuvalet",
+      "pron": "too-vah-LET",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "street",
+      "t": "sokak",
+      "pron": "so-KAK",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "bus",
+      "t": "otobüs",
+      "pron": "o-to-BEWS",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "train",
+      "t": "tren",
+      "pron": "tren",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "ticket",
+      "t": "bilet",
+      "pron": "bee-LET",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "airport",
+      "t": "havalimanı",
+      "pron": "ha-va-lee-ma-NUH",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "hotel",
+      "t": "otel",
+      "pron": "o-TEL",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "left",
+      "t": "sol",
+      "pron": "sol",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "right",
+      "t": "sağ",
+      "pron": "sah",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "here",
+      "t": "burada",
+      "pron": "boo-rah-DAH",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "there",
+      "t": "orada",
+      "pron": "o-rah-DAH",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "today",
+      "t": "bugün",
+      "pron": "boo-GEWN",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "tomorrow",
+      "t": "yarın",
+      "pron": "ya-RUHN",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "yesterday",
+      "t": "dün",
+      "pron": "dewn",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "now",
+      "t": "şimdi",
+      "pron": "SHEEM-dee",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "day",
+      "t": "gün",
+      "pron": "gewn",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "night",
+      "t": "gece",
+      "pron": "geh-JEH",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "morning",
+      "t": "sabah",
+      "pron": "sa-BAH",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "evening",
+      "t": "akşam",
+      "pron": "ak-SHAM",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to come",
+      "t": "gelmek",
+      "pron": "gel-MEK",
+      "ex": "geliyorum (I'm coming)"
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to go",
+      "t": "gitmek",
+      "pron": "geet-MEK",
+      "ex": "gidiyorum (I'm going)"
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to eat",
+      "t": "yemek",
+      "pron": "yeh-MEK",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to drink",
+      "t": "içmek",
+      "pron": "eech-MEK",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to want",
+      "t": "istemek",
+      "pron": "ees-teh-MEK",
+      "ex": "istiyorum (I want)"
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to speak",
+      "t": "konuşmak",
+      "pron": "ko-noosh-MAK",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to see",
+      "t": "görmek",
+      "pron": "gur-MEK",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to do / make",
+      "t": "yapmak",
+      "pron": "yap-MAK",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to give",
+      "t": "vermek",
+      "pron": "ver-MEK",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "there is / I have",
+      "t": "var",
+      "pron": "var",
+      "ex": "param var (I have money)"
+    },
+    {
+      "deck": "Fruit",
+      "en": "banana",
+      "t": "muz",
+      "pron": "mooz",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "apple",
+      "t": "elma",
+      "pron": "el-MAH",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "orange",
+      "t": "portakal",
+      "pron": "por-ta-KAL",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "strawberry",
+      "t": "çilek",
+      "pron": "chee-LEK",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "watermelon",
+      "t": "karpuz",
+      "pron": "kar-POOZ",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "mango",
+      "t": "mango",
+      "pron": "MAN-go",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "grape",
+      "t": "üzüm",
+      "pron": "ew-ZEWM",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "pineapple",
+      "t": "ananas",
+      "pron": "a-na-NAS",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "lemon",
+      "t": "limon",
+      "pron": "lee-MON",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "peach",
+      "t": "şeftali",
+      "pron": "shef-ta-LEE",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "dog",
+      "t": "köpek",
+      "pron": "kur-PEK",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "cat",
+      "t": "kedi",
+      "pron": "keh-DEE",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "bird",
+      "t": "kuş",
+      "pron": "koosh",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "fish",
+      "t": "balık",
+      "pron": "ba-LUHK",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "horse",
+      "t": "at",
+      "pron": "at",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "cow",
+      "t": "inek",
+      "pron": "ee-NEK",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "hen",
+      "t": "tavuk",
+      "pron": "ta-VOOK",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "pig",
+      "t": "domuz",
+      "pron": "do-MOOZ",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "snake",
+      "t": "yılan",
+      "pron": "yuh-LAN",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "spider",
+      "t": "örümcek",
+      "pron": "ur-rewm-JEK",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "hospital",
+      "t": "hastane",
+      "pron": "has-ta-NEH",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "police station",
+      "t": "karakol",
+      "pron": "ka-ra-KOL",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "pharmacy",
+      "t": "eczane",
+      "pron": "ej-za-NEH",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "bank",
+      "t": "banka",
+      "pron": "BAN-ka",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "market",
+      "t": "pazar",
+      "pron": "pa-ZAR",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "park",
+      "t": "park",
+      "pron": "park",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "mosque",
+      "t": "cami",
+      "pron": "ja-MEE",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "restaurant",
+      "t": "restoran",
+      "pron": "res-to-RAN",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "beach",
+      "t": "plaj",
+      "pron": "plazh",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "supermarket",
+      "t": "süpermarket",
+      "pron": "sew-per-mar-KET",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "embassy",
+      "t": "büyükelçilik",
+      "pron": "bew-yewk-el-chee-LEEK",
+      "ex": ""
+    }
+  ],
+  "culture": [
+    {
+      "topic": "Formality (siz)",
+      "tip": "Use 'siz' (the plural 'you') to be polite with strangers and elders; 'sen' is informal for friends and family. Siz is the safe default."
+    },
+    {
+      "topic": "Tea everywhere",
+      "tip": "Çay (tea) is offered constantly — in shops, on visits, while bargaining. Accepting it is friendly; it comes in small tulip-shaped glasses."
+    },
+    {
+      "topic": "Remove your shoes",
+      "tip": "Take your shoes off when entering a home; slippers are usually offered at the door."
+    },
+    {
+      "topic": "Greetings",
+      "tip": "'Merhaba' (hello) works any time. A handshake is common; close friends kiss both cheeks. Greet the eldest person first."
+    },
+    {
+      "topic": "Bargaining",
+      "tip": "Haggling is expected in bazaars and with taxis (agree a price or insist on the meter first), but not in regular shops or restaurants."
+    },
+    {
+      "topic": "Mosque etiquette",
+      "tip": "Dress modestly, remove your shoes, and women cover their hair to enter a mosque. Avoid visiting during the five daily prayer times."
+    },
+    {
+      "topic": "Hospitality",
+      "tip": "Guests are treated generously — expect to be fed well and waved off when you try to pay. Bring a small gift when visiting a home."
+    },
+    {
+      "topic": "Tipping (bahşiş)",
+      "tip": "Leave about 5–10% in restaurants and round up for taxis. Small tips for hotel and hamam (bath) staff are appreciated."
+    }
+  ],
+  "pronunciation": [
+    {
+      "sound": "c",
+      "desc": "Always sounds like English 'j' in 'jam'.",
+      "ex": "cam",
+      "exPron": "jam"
+    },
+    {
+      "sound": "ç",
+      "desc": "Like 'ch' in 'chair'.",
+      "ex": "çay",
+      "exPron": "chai"
+    },
+    {
+      "sound": "ş",
+      "desc": "Like 'sh' in 'ship'.",
+      "ex": "şeker",
+      "exPron": "sheh-KER"
+    },
+    {
+      "sound": "ğ (yumuşak g)",
+      "desc": "The 'soft g' is silent — it just lengthens the vowel before it.",
+      "ex": "dağ",
+      "exPron": "dah"
+    },
+    {
+      "sound": "ı (dotless i)",
+      "desc": "A short 'uh' made toward the back of the mouth — different from dotted i.",
+      "ex": "ışık",
+      "exPron": "uh-SHUHK"
+    },
+    {
+      "sound": "ö",
+      "desc": "A rounded 'ur', like German ö.",
+      "ex": "göz",
+      "exPron": "gurz"
+    },
+    {
+      "sound": "ü",
+      "desc": "A tight 'ew' — say 'ee' with rounded lips, like German ü.",
+      "ex": "üzüm",
+      "exPron": "ew-ZEWM"
+    },
+    {
+      "sound": "j",
+      "desc": "Like the 's' in 'measure' (a soft zh).",
+      "ex": "jeton",
+      "exPron": "zheh-TON"
+    },
+    {
+      "sound": "Everything is pronounced",
+      "desc": "Turkish is written as it sounds — every letter is said, one sound each.",
+      "ex": "merhaba",
+      "exPron": "mer-ha-BA"
+    },
+    {
+      "sound": "Vowel harmony",
+      "desc": "Suffix vowels shift to match the word's vowels, so speech flows smoothly.",
+      "ex": "evler",
+      "exPron": "ev-LER"
+    }
+  ],
+  "classifiers": [],
+  "grammar": [
+    {
+      "topic": "No gender",
+      "detail": "Turkish has NO grammatical gender and no word for 'the'. 'O' means he, she, AND it.",
+      "ex": "o geldi",
+      "exPron": "o gel-DEE"
+    },
+    {
+      "topic": "Vowel harmony",
+      "detail": "Suffix vowels change to match the last vowel of the word, so everything flows.",
+      "ex": "evler / kapılar",
+      "exPron": "ev-LER / ka-puh-LAR"
+    },
+    {
+      "topic": "Suffixes stack",
+      "detail": "Meaning is built by gluing suffixes onto the root, in order.",
+      "ex": "evlerimde (in my houses)",
+      "exPron": "ev-leh-reem-DEH"
+    },
+    {
+      "topic": "Plural -ler / -lar",
+      "detail": "Add -ler or -lar (chosen by vowel harmony) to make a plural.",
+      "ex": "kitaplar",
+      "exPron": "kee-tap-LAR"
+    },
+    {
+      "topic": "Possessive endings",
+      "detail": "'My / your' are suffixes, not separate words: -im, -in...",
+      "ex": "evim (my house)",
+      "exPron": "eh-VEEM"
+    },
+    {
+      "topic": "Case endings",
+      "detail": "Place and direction are suffixes: -de (at/in), -e (to), -den (from).",
+      "ex": "evde / eve",
+      "exPron": "ev-DEH / eh-VEH"
+    },
+    {
+      "topic": "No articles",
+      "detail": "There's no 'a' or 'the'. 'bir' (one) can act like 'a' when needed.",
+      "ex": "bir kahve",
+      "exPron": "beer kah-VEH"
+    },
+    {
+      "topic": "Question particle mı",
+      "detail": "Add 'mı / mi / mu / mü' to make a yes/no question.",
+      "ex": "geldi mi?",
+      "exPron": "gel-DEE mee"
+    },
+    {
+      "topic": "Verb endings",
+      "detail": "Person and tense are suffixes on the verb: geliyor-um (I am coming).",
+      "ex": "geliyorum",
+      "exPron": "geh-lee-YO-room"
+    },
+    {
+      "topic": "Verb goes last",
+      "detail": "Word order is Subject – Object – Verb.",
+      "ex": "Ben su istiyorum",
+      "exPron": "ben soo ees-tee-YO-room"
+    }
+  ],
+  "expressions": [
+    {
+      "en": "Of course!",
+      "t": "Tabii ki!",
+      "pron": "ta-BEE kee",
+      "st": "verified"
+    },
+    {
+      "en": "Really? / Seriously?",
+      "t": "Gerçekten mi?",
+      "pron": "ger-CHEK-ten mee",
+      "st": "verified"
+    },
+    {
+      "en": "Me too",
+      "t": "Ben de",
+      "pron": "ben deh",
+      "st": "verified"
+    },
+    {
+      "en": "I agree",
+      "t": "Katılıyorum",
+      "pron": "ka-tuh-luh-YO-room",
+      "st": "verified"
+    },
+    {
+      "en": "I don't know",
+      "t": "Bilmiyorum",
+      "pron": "beel-mee-YO-room",
+      "st": "verified"
+    },
+    {
+      "en": "I think so",
+      "t": "Sanırım öyle",
+      "pron": "sa-nuh-RUHM ur-leh",
+      "st": "verified"
+    },
+    {
+      "en": "It depends",
+      "t": "Duruma göre",
+      "pron": "doo-roo-MA gur-reh",
+      "st": "verified"
+    },
+    {
+      "en": "More or less",
+      "t": "Aşağı yukarı",
+      "pron": "a-sha-UH yoo-ka-RUH",
+      "st": "verified"
+    },
+    {
+      "en": "Don't worry",
+      "t": "Merak etme",
+      "pron": "meh-RAK et-meh",
+      "st": "verified"
+    },
+    {
+      "en": "It doesn't matter",
+      "t": "Önemli değil",
+      "pron": "ur-nem-LEE deh-EEL",
+      "st": "verified"
+    },
+    {
+      "en": "What a shame",
+      "t": "Ne yazık",
+      "pron": "neh ya-ZUHK",
+      "st": "verified"
+    },
+    {
+      "en": "Great! / Wonderful!",
+      "t": "Harika!",
+      "pron": "ha-ree-KA",
+      "st": "verified"
+    },
+    {
+      "en": "Good luck",
+      "t": "İyi şanslar",
+      "pron": "ee-YEE shans-LAR",
+      "st": "verified"
+    },
+    {
+      "en": "Congratulations",
+      "t": "Tebrikler",
+      "pron": "teb-reek-LER",
+      "st": "verified"
+    },
+    {
+      "en": "Welcome",
+      "t": "Hoş geldiniz",
+      "pron": "hosh gel-dee-NEEZ",
+      "st": "verified"
+    },
+    {
+      "en": "What happened?",
+      "t": "Ne oldu?",
+      "pron": "neh ol-DOO",
+      "st": "verified"
+    },
+    {
+      "en": "Maybe",
+      "t": "Belki",
+      "pron": "bel-KEE",
+      "st": "verified"
+    },
+    {
+      "en": "OK / Alright",
+      "t": "Tamam",
+      "pron": "ta-MAM",
+      "st": "verified"
+    },
+    {
+      "en": "Let's see",
+      "t": "Bakalım",
+      "pron": "ba-ka-LUHM",
+      "st": "verified"
+    },
+    {
+      "en": "Hurry up!",
+      "t": "Acele et!",
+      "pron": "a-jeh-LEH et",
+      "st": "verified"
+    },
+    {
+      "en": "Calm down",
+      "t": "Sakin ol",
+      "pron": "sa-KEEN ol",
+      "st": "verified"
+    },
+    {
+      "en": "No problem",
+      "t": "Sorun değil",
+      "pron": "so-ROON deh-EEL",
+      "st": "verified"
+    },
+    {
+      "en": "With pleasure",
+      "t": "Memnuniyetle",
+      "pron": "mem-noo-nee-yet-LEH",
+      "st": "verified"
+    },
+    {
+      "en": "You're welcome",
+      "t": "Rica ederim",
+      "pron": "ree-JA eh-deh-reem",
+      "st": "verified"
+    },
+    {
+      "en": "Thank you",
+      "t": "Teşekkürler",
+      "pron": "teh-shek-kewr-LER",
+      "st": "verified"
+    },
+    {
+      "en": "I'm sorry",
+      "t": "Özür dilerim",
+      "pron": "ur-ZEWR dee-leh-reem",
+      "st": "verified"
+    }
+  ],
+  "questions": [
+    {
+      "en": "How much is it?",
+      "t": "Ne kadar?",
+      "pron": "neh ka-DAR",
+      "st": "verified"
+    },
+    {
+      "en": "Where is the bathroom?",
+      "t": "Tuvalet nerede?",
+      "pron": "too-va-LET NEH-reh-deh",
+      "st": "verified"
+    },
+    {
+      "en": "Where is...?",
+      "t": "... nerede?",
+      "pron": "NEH-reh-deh",
+      "st": "verified"
+    },
+    {
+      "en": "Do you have...?",
+      "t": "... var mı?",
+      "pron": "var muh",
+      "st": "verified"
+    },
+    {
+      "en": "What is this?",
+      "t": "Bu ne?",
+      "pron": "boo neh",
+      "st": "verified"
+    },
+    {
+      "en": "What time is it?",
+      "t": "Saat kaç?",
+      "pron": "sa-AT kach",
+      "st": "verified"
+    },
+    {
+      "en": "How do I get to...?",
+      "t": "...'a nasıl giderim?",
+      "pron": "na-SUHL gee-deh-reem",
+      "st": "verified"
+    },
+    {
+      "en": "Is it far?",
+      "t": "Uzak mı?",
+      "pron": "oo-ZAK muh",
+      "st": "verified"
+    },
+    {
+      "en": "Can you help me?",
+      "t": "Bana yardım eder misiniz?",
+      "pron": "ba-NA yar-DUHM eh-der mee-see-neez",
+      "st": "verified"
+    },
+    {
+      "en": "Do you speak English?",
+      "t": "İngilizce biliyor musunuz?",
+      "pron": "een-gee-LEEZ-jeh bee-lee-YOR moo-soo-nooz",
+      "st": "verified"
+    },
+    {
+      "en": "Where can I get a taxi?",
+      "t": "Nerede taksi bulabilirim?",
+      "pron": "NEH-reh-deh tak-SEE boo-la-bee-lee-reem",
+      "st": "verified"
+    },
+    {
+      "en": "The bill, please?",
+      "t": "Hesap, lütfen?",
+      "pron": "heh-SAP lewt-fen",
+      "st": "verified"
+    },
+    {
+      "en": "Can I pay by card?",
+      "t": "Kartla ödeyebilir miyim?",
+      "pron": "kart-LA ur-deh-yeh-bee-leer mee-yeem",
+      "st": "verified"
+    },
+    {
+      "en": "Is there wifi?",
+      "t": "Wifi var mı?",
+      "pron": "wee-fee var muh",
+      "st": "verified"
+    },
+    {
+      "en": "What's your name?",
+      "t": "Adınız ne?",
+      "pron": "a-duh-NUHZ neh",
+      "st": "verified"
+    },
+    {
+      "en": "How much per night?",
+      "t": "Gecesi ne kadar?",
+      "pron": "geh-jeh-SEE neh ka-DAR",
+      "st": "verified"
+    },
+    {
+      "en": "Where is the bus station?",
+      "t": "Otogar nerede?",
+      "pron": "o-to-GAR NEH-reh-deh",
+      "st": "verified"
+    },
+    {
+      "en": "Can you take a photo?",
+      "t": "Fotoğraf çeker misiniz?",
+      "pron": "fo-to-RAF cheh-ker mee-see-neez",
+      "st": "verified"
+    },
+    {
+      "en": "What do you recommend?",
+      "t": "Ne tavsiye edersiniz?",
+      "pron": "neh tav-see-YEH eh-der-see-neez",
+      "st": "verified"
+    },
+    {
+      "en": "I would like...",
+      "t": "... istiyorum",
+      "pron": "ees-tee-YO-room",
+      "st": "verified"
+    }
+  ]
+}

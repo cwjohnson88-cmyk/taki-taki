@@ -1,0 +1,1409 @@
+{
+  "code": "vi",
+  "name": "Vietnamese",
+  "nativeName": "Tiếng Việt",
+  "script": "latin",
+  "mtCode": "vi",
+  "version": 1,
+  "pronLabel": "Sounds",
+  "grammarLabel": "Tones",
+  "asr": {},
+  "phrasebook": [],
+  "survival": [],
+  "numbers": [
+    {
+      "v": 0,
+      "w": "không",
+      "pron": "khohng"
+    },
+    {
+      "v": 1,
+      "w": "một",
+      "pron": "moht"
+    },
+    {
+      "v": 2,
+      "w": "hai",
+      "pron": "hai"
+    },
+    {
+      "v": 3,
+      "w": "ba",
+      "pron": "bah"
+    },
+    {
+      "v": 4,
+      "w": "bốn",
+      "pron": "bohn"
+    },
+    {
+      "v": 5,
+      "w": "năm",
+      "pron": "nahm"
+    },
+    {
+      "v": 6,
+      "w": "sáu",
+      "pron": "sow"
+    },
+    {
+      "v": 7,
+      "w": "bảy",
+      "pron": "bye"
+    },
+    {
+      "v": 8,
+      "w": "tám",
+      "pron": "tahm"
+    },
+    {
+      "v": 9,
+      "w": "chín",
+      "pron": "cheen"
+    },
+    {
+      "v": 10,
+      "w": "mười",
+      "pron": "MUH-ee"
+    },
+    {
+      "v": 11,
+      "w": "mười một",
+      "pron": "MUH-ee moht"
+    },
+    {
+      "v": 12,
+      "w": "mười hai",
+      "pron": "MUH-ee hai"
+    },
+    {
+      "v": 13,
+      "w": "mười ba",
+      "pron": "MUH-ee bah"
+    },
+    {
+      "v": 14,
+      "w": "mười bốn",
+      "pron": "MUH-ee bohn"
+    },
+    {
+      "v": 15,
+      "w": "mười lăm",
+      "pron": "MUH-ee lahm",
+      "note": "5 becomes \"lăm\" here"
+    },
+    {
+      "v": 16,
+      "w": "mười sáu",
+      "pron": "MUH-ee sow"
+    },
+    {
+      "v": 17,
+      "w": "mười bảy",
+      "pron": "MUH-ee bye"
+    },
+    {
+      "v": 18,
+      "w": "mười tám",
+      "pron": "MUH-ee tahm"
+    },
+    {
+      "v": 19,
+      "w": "mười chín",
+      "pron": "MUH-ee cheen"
+    },
+    {
+      "v": 20,
+      "w": "hai mươi",
+      "pron": "hai MUH-uh-ee"
+    },
+    {
+      "v": 30,
+      "w": "ba mươi",
+      "pron": "bah MUH-uh-ee"
+    },
+    {
+      "v": 40,
+      "w": "bốn mươi",
+      "pron": "bohn MUH-uh-ee"
+    },
+    {
+      "v": 50,
+      "w": "năm mươi",
+      "pron": "nahm MUH-uh-ee"
+    },
+    {
+      "v": 60,
+      "w": "sáu mươi",
+      "pron": "sow MUH-uh-ee"
+    },
+    {
+      "v": 70,
+      "w": "bảy mươi",
+      "pron": "bye MUH-uh-ee"
+    },
+    {
+      "v": 80,
+      "w": "tám mươi",
+      "pron": "tahm MUH-uh-ee"
+    },
+    {
+      "v": 90,
+      "w": "chín mươi",
+      "pron": "cheen MUH-uh-ee"
+    },
+    {
+      "v": 100,
+      "w": "một trăm",
+      "pron": "moht trahm"
+    },
+    {
+      "v": 1000,
+      "w": "một nghìn",
+      "pron": "moht ngeen"
+    },
+    {
+      "v": 1000000,
+      "w": "một triệu",
+      "pron": "moht tree-OO"
+    }
+  ],
+  "alphabet": [
+    {
+      "c": "A",
+      "name": "a",
+      "pron": "ah",
+      "snd": "ah",
+      "ex": {
+        "w": "ăn",
+        "m": "to eat"
+      }
+    },
+    {
+      "c": "Ă",
+      "name": "á",
+      "pron": "ah",
+      "snd": "short ah",
+      "ex": {
+        "w": "mắt",
+        "m": "eye"
+      }
+    },
+    {
+      "c": "Â",
+      "name": "ớ",
+      "pron": "uh",
+      "snd": "uh",
+      "ex": {
+        "w": "cân",
+        "m": "to weigh"
+      }
+    },
+    {
+      "c": "B",
+      "name": "bê",
+      "pron": "beh",
+      "snd": "b",
+      "ex": {
+        "w": "bánh",
+        "m": "cake"
+      }
+    },
+    {
+      "c": "C",
+      "name": "xê",
+      "pron": "seh",
+      "snd": "k",
+      "ex": {
+        "w": "cá",
+        "m": "fish"
+      }
+    },
+    {
+      "c": "D",
+      "name": "dê",
+      "pron": "zeh",
+      "snd": "z / y",
+      "ex": {
+        "w": "da",
+        "m": "skin"
+      }
+    },
+    {
+      "c": "Đ",
+      "name": "đê",
+      "pron": "deh",
+      "snd": "d",
+      "ex": {
+        "w": "đi",
+        "m": "to go"
+      }
+    },
+    {
+      "c": "E",
+      "name": "e",
+      "pron": "eh",
+      "snd": "eh",
+      "ex": {
+        "w": "em",
+        "m": "younger one"
+      }
+    },
+    {
+      "c": "Ê",
+      "name": "ê",
+      "pron": "ay",
+      "snd": "ay",
+      "ex": {
+        "w": "đêm",
+        "m": "night"
+      }
+    },
+    {
+      "c": "G",
+      "name": "giê",
+      "pron": "zeh",
+      "snd": "g",
+      "ex": {
+        "w": "gà",
+        "m": "chicken"
+      }
+    },
+    {
+      "c": "H",
+      "name": "hát",
+      "pron": "hat",
+      "snd": "h",
+      "ex": {
+        "w": "hoa",
+        "m": "flower"
+      }
+    },
+    {
+      "c": "I",
+      "name": "i ngắn",
+      "pron": "ee",
+      "snd": "ee",
+      "ex": {
+        "w": "in",
+        "m": "to print"
+      }
+    },
+    {
+      "c": "K",
+      "name": "ca",
+      "pron": "kah",
+      "snd": "k",
+      "ex": {
+        "w": "kem",
+        "m": "ice cream"
+      }
+    },
+    {
+      "c": "L",
+      "name": "lờ",
+      "pron": "luh",
+      "snd": "l",
+      "ex": {
+        "w": "lá",
+        "m": "leaf"
+      }
+    },
+    {
+      "c": "M",
+      "name": "mờ",
+      "pron": "muh",
+      "snd": "m",
+      "ex": {
+        "w": "mẹ",
+        "m": "mother"
+      }
+    },
+    {
+      "c": "N",
+      "name": "nờ",
+      "pron": "nuh",
+      "snd": "n",
+      "ex": {
+        "w": "nước",
+        "m": "water"
+      }
+    },
+    {
+      "c": "O",
+      "name": "o",
+      "pron": "aw",
+      "snd": "aw",
+      "ex": {
+        "w": "ong",
+        "m": "bee"
+      }
+    },
+    {
+      "c": "Ô",
+      "name": "ô",
+      "pron": "oh",
+      "snd": "oh",
+      "ex": {
+        "w": "ông",
+        "m": "grandpa"
+      }
+    },
+    {
+      "c": "Ơ",
+      "name": "ơ",
+      "pron": "uh",
+      "snd": "uh",
+      "ex": {
+        "w": "cơm",
+        "m": "rice"
+      }
+    },
+    {
+      "c": "P",
+      "name": "pê",
+      "pron": "peh",
+      "snd": "p",
+      "ex": {
+        "w": "phở",
+        "m": "pho"
+      }
+    },
+    {
+      "c": "Q",
+      "name": "quy",
+      "pron": "kwee",
+      "snd": "kw",
+      "ex": {
+        "w": "quà",
+        "m": "gift"
+      }
+    },
+    {
+      "c": "R",
+      "name": "rờ",
+      "pron": "ruh",
+      "snd": "r / z",
+      "ex": {
+        "w": "rau",
+        "m": "vegetable"
+      }
+    },
+    {
+      "c": "S",
+      "name": "ét-sì",
+      "pron": "et-see",
+      "snd": "s / sh",
+      "ex": {
+        "w": "sông",
+        "m": "river"
+      }
+    },
+    {
+      "c": "T",
+      "name": "tê",
+      "pron": "teh",
+      "snd": "t",
+      "ex": {
+        "w": "tay",
+        "m": "hand"
+      }
+    },
+    {
+      "c": "U",
+      "name": "u",
+      "pron": "oo",
+      "snd": "oo",
+      "ex": {
+        "w": "uống",
+        "m": "to drink"
+      }
+    },
+    {
+      "c": "Ư",
+      "name": "ư",
+      "pron": "uh",
+      "snd": "uh (spread)",
+      "ex": {
+        "w": "tư",
+        "m": "fourth"
+      }
+    },
+    {
+      "c": "V",
+      "name": "vê",
+      "pron": "veh",
+      "snd": "v",
+      "ex": {
+        "w": "vui",
+        "m": "happy"
+      }
+    },
+    {
+      "c": "X",
+      "name": "ích-xì",
+      "pron": "eek-see",
+      "snd": "s",
+      "ex": {
+        "w": "xe",
+        "m": "vehicle"
+      }
+    },
+    {
+      "c": "Y",
+      "name": "i dài",
+      "pron": "ee",
+      "snd": "ee",
+      "ex": {
+        "w": "yêu",
+        "m": "to love"
+      }
+    }
+  ],
+  "vocab": [
+    {
+      "deck": "Food & drink",
+      "en": "water",
+      "t": "nước",
+      "pron": "nuhk",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "coffee",
+      "t": "cà phê",
+      "pron": "ka feh",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "tea",
+      "t": "trà",
+      "pron": "cha",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "beer",
+      "t": "bia",
+      "pron": "BEE-a",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "chicken",
+      "t": "gà",
+      "pron": "gah",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "meat",
+      "t": "thịt",
+      "pron": "teet",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "bread",
+      "t": "bánh mì",
+      "pron": "bahn mee",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "rice (cooked)",
+      "t": "cơm",
+      "pron": "kuhm",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "egg",
+      "t": "trứng",
+      "pron": "truhng",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "noodle soup",
+      "t": "phở",
+      "pron": "fuh",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "milk",
+      "t": "sữa",
+      "pron": "SUH-a",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "fish",
+      "t": "cá",
+      "pron": "kah",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "where?",
+      "t": "ở đâu?",
+      "pron": "uh doh",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "bathroom",
+      "t": "nhà vệ sinh",
+      "pron": "nya veh sing",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "street",
+      "t": "đường",
+      "pron": "duhng",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "bus",
+      "t": "xe buýt",
+      "pron": "se bweet",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "train",
+      "t": "tàu",
+      "pron": "tow",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "ticket",
+      "t": "vé",
+      "pron": "veh",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "airport",
+      "t": "sân bay",
+      "pron": "suhn bye",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "hotel",
+      "t": "khách sạn",
+      "pron": "khak sahn",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "left",
+      "t": "trái",
+      "pron": "chai",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "right",
+      "t": "phải",
+      "pron": "fai",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "here",
+      "t": "ở đây",
+      "pron": "uh day",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "there",
+      "t": "ở đó",
+      "pron": "uh daw",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "today",
+      "t": "hôm nay",
+      "pron": "hohm nai",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "tomorrow",
+      "t": "ngày mai",
+      "pron": "ngai mai",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "yesterday",
+      "t": "hôm qua",
+      "pron": "hohm kwa",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "now",
+      "t": "bây giờ",
+      "pron": "bay zuh",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "day",
+      "t": "ngày",
+      "pron": "ngai",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "night",
+      "t": "đêm",
+      "pron": "dehm",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "morning",
+      "t": "buổi sáng",
+      "pron": "bwoy sahng",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "evening",
+      "t": "buổi tối",
+      "pron": "bwoy toy",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to eat",
+      "t": "ăn",
+      "pron": "ahn",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to drink",
+      "t": "uống",
+      "pron": "oo-OHNG",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to go",
+      "t": "đi",
+      "pron": "dee",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to come",
+      "t": "đến",
+      "pron": "dehn",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to want",
+      "t": "muốn",
+      "pron": "moo-OHN",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to have",
+      "t": "có",
+      "pron": "kaw",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to speak",
+      "t": "nói",
+      "pron": "noy",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to see",
+      "t": "thấy",
+      "pron": "tay",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to buy",
+      "t": "mua",
+      "pron": "MOO-a",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to know",
+      "t": "biết",
+      "pron": "bee-ET",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "banana",
+      "t": "chuối",
+      "pron": "choo-OY",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "apple",
+      "t": "táo",
+      "pron": "tow",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "orange",
+      "t": "cam",
+      "pron": "kahm",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "strawberry",
+      "t": "dâu",
+      "pron": "zoh",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "watermelon",
+      "t": "dưa hấu",
+      "pron": "zuh-a hoh",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "mango",
+      "t": "xoài",
+      "pron": "swai",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "grape",
+      "t": "nho",
+      "pron": "nyaw",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "pineapple",
+      "t": "dứa",
+      "pron": "ZUH-a",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "lime",
+      "t": "chanh",
+      "pron": "chahn",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "coconut",
+      "t": "dừa",
+      "pron": "ZUH-a",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "dog",
+      "t": "chó",
+      "pron": "chaw",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "cat",
+      "t": "mèo",
+      "pron": "meh-OW",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "bird",
+      "t": "chim",
+      "pron": "cheem",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "fish",
+      "t": "cá",
+      "pron": "kah",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "horse",
+      "t": "ngựa",
+      "pron": "NGUH-a",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "cow",
+      "t": "bò",
+      "pron": "baw",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "chicken",
+      "t": "gà",
+      "pron": "gah",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "pig",
+      "t": "lợn",
+      "pron": "luhn",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "snake",
+      "t": "rắn",
+      "pron": "rahn",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "buffalo",
+      "t": "trâu",
+      "pron": "troh",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "hospital",
+      "t": "bệnh viện",
+      "pron": "behn vee-EN",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "police station",
+      "t": "đồn công an",
+      "pron": "dohn kohng an",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "pharmacy",
+      "t": "nhà thuốc",
+      "pron": "nya too-OHK",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "bank",
+      "t": "ngân hàng",
+      "pron": "nguhn hahng",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "market",
+      "t": "chợ",
+      "pron": "chuh",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "park",
+      "t": "công viên",
+      "pron": "kohng vee-EN",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "temple",
+      "t": "chùa",
+      "pron": "choo-A",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "restaurant",
+      "t": "nhà hàng",
+      "pron": "nya hahng",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "beach",
+      "t": "bãi biển",
+      "pron": "bai bee-EN",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "supermarket",
+      "t": "siêu thị",
+      "pron": "see-OO tee",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "embassy",
+      "t": "đại sứ quán",
+      "pron": "dai suh kwan",
+      "ex": ""
+    }
+  ],
+  "culture": [
+    {
+      "topic": "Address by relationship",
+      "tip": "Vietnamese 'you' and 'I' change with age and relationship: anh (older man), chị (older woman), em (younger), ông/bà (elderly). Using the right one shows respect."
+    },
+    {
+      "topic": "Two-handed giving",
+      "tip": "Give and receive things — money, cards, gifts — with two hands, or your right hand, especially with elders."
+    },
+    {
+      "topic": "Remove your shoes",
+      "tip": "Take off your shoes when entering homes and many temples."
+    },
+    {
+      "topic": "Bargaining",
+      "tip": "Haggle politely at markets and with taxis (or insist on the meter). Malls and supermarkets have fixed prices."
+    },
+    {
+      "topic": "Keep your cool",
+      "tip": "Stay calm and smile. Public anger or confrontation causes loss of face and rarely helps."
+    },
+    {
+      "topic": "Temple etiquette",
+      "tip": "Dress modestly, remove your shoes, and never point your feet toward altars or Buddha images."
+    },
+    {
+      "topic": "Tipping",
+      "tip": "Not traditionally expected but increasingly appreciated in tourist areas — round up or leave small change."
+    },
+    {
+      "topic": "Coffee culture",
+      "tip": "Vietnamese coffee (cà phê) is strong, often with sweet condensed milk. Sitting on low sidewalk stools is part of the experience."
+    }
+  ],
+  "pronunciation": [
+    {
+      "sound": "Tones change meaning",
+      "desc": "Vietnamese has 6 tones. The same letters with a different tone mark are a totally different word — see the Tones section.",
+      "ex": "ma",
+      "exPron": "ma"
+    },
+    {
+      "sound": "đ vs d",
+      "desc": "Đ (with a bar) is English 'd'. Plain d is 'z' in the north and 'y' in the south.",
+      "ex": "đi",
+      "exPron": "dee"
+    },
+    {
+      "sound": "ư and ơ",
+      "desc": "Unrounded vowels — like 'uh' but with your lips spread, not rounded.",
+      "ex": "cơm",
+      "exPron": "kuhm"
+    },
+    {
+      "sound": "ng / ngh",
+      "desc": "Like the 'ng' in 'singer' — and it can START a word.",
+      "ex": "ngon",
+      "exPron": "ngon"
+    },
+    {
+      "sound": "nh",
+      "desc": "Like 'ny' in canyon.",
+      "ex": "nhà",
+      "exPron": "nya"
+    },
+    {
+      "sound": "x vs s",
+      "desc": "x = 's'; s = 's' (north) or 'sh' (south).",
+      "ex": "xe",
+      "exPron": "se"
+    },
+    {
+      "sound": "ch and tr",
+      "desc": "ch = soft 'ch'; tr = a harder 'ch/tr'.",
+      "ex": "cha",
+      "exPron": "cha"
+    },
+    {
+      "sound": "Final consonants",
+      "desc": "Final p, t, c, ch are 'unreleased' — you stop the sound short.",
+      "ex": "bánh mì",
+      "exPron": "bahn mee"
+    },
+    {
+      "sound": "a vs â vs ă",
+      "desc": "a = long 'ah'; â = 'uh'; ă = a short, clipped 'ah'.",
+      "ex": "cân",
+      "exPron": "kuhn"
+    },
+    {
+      "sound": "Vowel-heavy",
+      "desc": "Many words are one syllable built around a vowel + tone, so vowels carry the meaning.",
+      "ex": "áo",
+      "exPron": "ow"
+    }
+  ],
+  "classifiers": [],
+  "grammar": [
+    {
+      "topic": "The 6 tones",
+      "detail": "Vietnamese has 6 tones; the tone mark changes the meaning entirely — ma, má, mà, mả, mã, mạ are six different words.",
+      "ex": "ma / má / mà",
+      "exPron": "ma"
+    },
+    {
+      "topic": "Level (ngang)",
+      "detail": "No mark — a flat, steady mid pitch.",
+      "ex": "ma (ghost)",
+      "exPron": "ma"
+    },
+    {
+      "topic": "Rising (sắc)",
+      "detail": "Acute mark ´ — the voice rises sharply.",
+      "ex": "má (mother)",
+      "exPron": "ma (up)"
+    },
+    {
+      "topic": "Falling (huyền)",
+      "detail": "Grave mark ` — the voice falls low and smooth.",
+      "ex": "mà (but)",
+      "exPron": "ma (down)"
+    },
+    {
+      "topic": "Dipping (hỏi)",
+      "detail": "Hook mark — dips down then rises back up.",
+      "ex": "mả (tomb)",
+      "exPron": "ma (dip)"
+    },
+    {
+      "topic": "Heavy (nặng)",
+      "detail": "Dot below — short and low, cut off with a catch.",
+      "ex": "mạ (seedling)",
+      "exPron": "ma (stop)"
+    },
+    {
+      "topic": "No conjugation",
+      "detail": "Verbs never change. Time uses đã (past), đang (now), sẽ (will).",
+      "ex": "tôi sẽ đi",
+      "exPron": "toy seh dee"
+    },
+    {
+      "topic": "Classifiers",
+      "detail": "Counting words go before nouns: con (animals), cái (objects), người (people).",
+      "ex": "hai con chó",
+      "exPron": "hai kon chaw"
+    },
+    {
+      "topic": "Adjective after noun",
+      "detail": "Adjectives come AFTER the noun; order is Subject – Verb – Object.",
+      "ex": "nhà đẹp",
+      "exPron": "nya dep"
+    },
+    {
+      "topic": "Pronouns by relationship",
+      "detail": "'You/I' depend on age: anh (older man), chị (older woman), em (younger).",
+      "ex": "cảm ơn anh",
+      "exPron": "kahm uhn an"
+    }
+  ],
+  "expressions": [
+    {
+      "en": "Of course!",
+      "t": "Tất nhiên!",
+      "pron": "tut nyen",
+      "st": "verified"
+    },
+    {
+      "en": "Really?",
+      "t": "Thật à?",
+      "pron": "tut ah",
+      "st": "verified"
+    },
+    {
+      "en": "Me too",
+      "t": "Tôi cũng vậy",
+      "pron": "toy koong vay",
+      "st": "verified"
+    },
+    {
+      "en": "I agree",
+      "t": "Tôi đồng ý",
+      "pron": "toy dohng ee",
+      "st": "verified"
+    },
+    {
+      "en": "I don't know",
+      "t": "Tôi không biết",
+      "pron": "toy khohng bee-ET",
+      "st": "verified"
+    },
+    {
+      "en": "I think so",
+      "t": "Tôi nghĩ vậy",
+      "pron": "toy ngee vay",
+      "st": "verified"
+    },
+    {
+      "en": "It depends",
+      "t": "Tùy",
+      "pron": "twee",
+      "st": "verified"
+    },
+    {
+      "en": "Roughly / more or less",
+      "t": "Đại khái",
+      "pron": "dai khai",
+      "st": "verified"
+    },
+    {
+      "en": "Don't worry",
+      "t": "Đừng lo",
+      "pron": "duhng law",
+      "st": "verified"
+    },
+    {
+      "en": "Never mind / it's ok",
+      "t": "Không sao",
+      "pron": "khohng sow",
+      "st": "verified"
+    },
+    {
+      "en": "What a shame",
+      "t": "Tiếc quá",
+      "pron": "tee-EK kwa",
+      "st": "verified"
+    },
+    {
+      "en": "Great!",
+      "t": "Tuyệt!",
+      "pron": "twee-ET",
+      "st": "verified"
+    },
+    {
+      "en": "Good luck",
+      "t": "Chúc may mắn",
+      "pron": "chook mai mahn",
+      "st": "verified"
+    },
+    {
+      "en": "Congratulations",
+      "t": "Xin chúc mừng",
+      "pron": "sin chook muhng",
+      "st": "verified"
+    },
+    {
+      "en": "Welcome",
+      "t": "Chào mừng",
+      "pron": "chow muhng",
+      "st": "verified"
+    },
+    {
+      "en": "What's wrong?",
+      "t": "Có chuyện gì?",
+      "pron": "kaw chwee-EN zee",
+      "st": "verified"
+    },
+    {
+      "en": "Maybe",
+      "t": "Có lẽ",
+      "pron": "kaw leh",
+      "st": "verified"
+    },
+    {
+      "en": "OK / Alright",
+      "t": "Được",
+      "pron": "duhk",
+      "st": "verified"
+    },
+    {
+      "en": "Let's go!",
+      "t": "Đi thôi!",
+      "pron": "dee toy",
+      "st": "verified"
+    },
+    {
+      "en": "Hurry up!",
+      "t": "Nhanh lên!",
+      "pron": "nyan len",
+      "st": "verified"
+    },
+    {
+      "en": "Calm down",
+      "t": "Bình tĩnh",
+      "pron": "bing teeng",
+      "st": "verified"
+    },
+    {
+      "en": "No problem",
+      "t": "Không vấn đề",
+      "pron": "khohng vun deh",
+      "st": "verified"
+    },
+    {
+      "en": "Thank you",
+      "t": "Cảm ơn",
+      "pron": "kahm uhn",
+      "st": "verified"
+    },
+    {
+      "en": "You're welcome",
+      "t": "Không có gì",
+      "pron": "khohng kaw zee",
+      "st": "verified"
+    },
+    {
+      "en": "Sorry / excuse me",
+      "t": "Xin lỗi",
+      "pron": "sin loy",
+      "st": "verified"
+    }
+  ],
+  "questions": [
+    {
+      "en": "How much is it?",
+      "t": "Bao nhiêu tiền?",
+      "pron": "bow nyew tee-EN",
+      "st": "verified"
+    },
+    {
+      "en": "Where is the bathroom?",
+      "t": "Nhà vệ sinh ở đâu?",
+      "pron": "nya veh sing uh doh",
+      "st": "verified"
+    },
+    {
+      "en": "Where is...?",
+      "t": "... ở đâu?",
+      "pron": "uh doh",
+      "st": "verified"
+    },
+    {
+      "en": "Do you have...?",
+      "t": "Có ... không?",
+      "pron": "kaw ... khohng",
+      "st": "verified"
+    },
+    {
+      "en": "What is this?",
+      "t": "Cái này là gì?",
+      "pron": "kai nai la zee",
+      "st": "verified"
+    },
+    {
+      "en": "What time is it?",
+      "t": "Mấy giờ rồi?",
+      "pron": "may zuh roy",
+      "st": "verified"
+    },
+    {
+      "en": "How do I get to...?",
+      "t": "Làm sao đến...?",
+      "pron": "lam sow dehn",
+      "st": "verified"
+    },
+    {
+      "en": "Is it far?",
+      "t": "Có xa không?",
+      "pron": "kaw sa khohng",
+      "st": "verified"
+    },
+    {
+      "en": "Can you help me?",
+      "t": "Bạn giúp tôi được không?",
+      "pron": "ban zoop toy duhk khohng",
+      "st": "verified"
+    },
+    {
+      "en": "Do you speak English?",
+      "t": "Bạn nói tiếng Anh không?",
+      "pron": "ban noy tee-eng an khohng",
+      "st": "verified"
+    },
+    {
+      "en": "Where can I get a taxi?",
+      "t": "Tôi bắt taxi ở đâu?",
+      "pron": "toy bat taxi uh doh",
+      "st": "verified"
+    },
+    {
+      "en": "The bill, please?",
+      "t": "Tính tiền?",
+      "pron": "teeng tee-EN",
+      "st": "verified"
+    },
+    {
+      "en": "Can I pay by card?",
+      "t": "Trả bằng thẻ được không?",
+      "pron": "cha bang teh duhk khohng",
+      "st": "verified"
+    },
+    {
+      "en": "Is there wifi?",
+      "t": "Có wifi không?",
+      "pron": "kaw wifi khohng",
+      "st": "verified"
+    },
+    {
+      "en": "What's your name?",
+      "t": "Bạn tên gì?",
+      "pron": "ban ten zee",
+      "st": "verified"
+    },
+    {
+      "en": "How much per night?",
+      "t": "Một đêm bao nhiêu?",
+      "pron": "moht dehm bow nyew",
+      "st": "verified"
+    },
+    {
+      "en": "Where is the bus station?",
+      "t": "Bến xe ở đâu?",
+      "pron": "ben se uh doh",
+      "st": "verified"
+    },
+    {
+      "en": "Can you take a photo?",
+      "t": "Chụp ảnh giúp được không?",
+      "pron": "choop an zoop duhk khohng",
+      "st": "verified"
+    },
+    {
+      "en": "What do you recommend?",
+      "t": "Bạn gợi ý món gì?",
+      "pron": "ban guh-ee ee mon zee",
+      "st": "verified"
+    },
+    {
+      "en": "I would like...",
+      "t": "Tôi muốn...",
+      "pron": "toy moo-OHN",
+      "st": "verified"
+    }
+  ]
+}

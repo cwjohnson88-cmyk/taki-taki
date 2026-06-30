@@ -103,6 +103,15 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
   Future<void> _say(String key, String raw, {bool stripLatin = true}) async {
     final String text = _clean(raw, stripLatin: stripLatin);
     if (text.isEmpty) return;
+    // No-audio pack (e.g. Khmer — no bundled clips, no TTS voice): just flash the
+    // highlight so the tap feels responsive, but don't fire a doomed TTS request.
+    if (!(_pack?.audio ?? true)) {
+      setState(() => _playingKey = key);
+      _clearTimer?.cancel();
+      _clearTimer = Timer(const Duration(milliseconds: 600),
+          () { if (mounted && _playingKey == key) setState(() => _playingKey = null); });
+      return;
+    }
     // Fully tear down the previous clip BEFORE starting the next, so a quick tap
     // (or a very short clip like a single letter) can't be cut off by a stop that
     // lands mid-play.

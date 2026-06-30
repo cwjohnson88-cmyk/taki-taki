@@ -72,9 +72,14 @@ class LanguagePack {
     required this.culture,
     required this.pronunciation,
     required this.phrasebook,
+    this.audio = true,
   });
 
   final String code, name, nativeName, script, pronLabel, grammarLabel;
+
+  /// False when the pack ships without spoken audio (no bundled clips and no
+  /// supported TTS voice — e.g. Khmer). The UI skips playback for these.
+  final bool audio;
   final List<AlphabetCard> alphabet;
   final List<NumberCard> numbers;
   final List<VocabCard> vocab;
@@ -107,6 +112,7 @@ class LanguagePack {
       name: _s(j, 'name'),
       nativeName: _s(j, 'nativeName'),
       script: _s(j, 'script'),
+      audio: j['audio'] is bool ? j['audio'] as bool : true,
       pronLabel: j['pronLabel'] == null || _s(j, 'pronLabel').isEmpty
           ? 'Pronunciation'
           : _s(j, 'pronLabel'),

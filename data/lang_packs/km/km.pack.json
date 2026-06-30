@@ -1,0 +1,1213 @@
+{
+  "code": "km",
+  "name": "Khmer (Cambodian)",
+  "nativeName": "ខ្មែរ",
+  "script": "khmer",
+  "mtCode": "km",
+  "version": 1,
+  "pronLabel": "Sounds",
+  "grammarLabel": "Grammar",
+  "audio": false,
+  "needsReview": true,
+  "asr": {},
+  "phrasebook": [],
+  "survival": [],
+  "numbers": [
+    {
+      "v": 0,
+      "w": "សូន្យ",
+      "pron": "saun",
+      "note": "០"
+    },
+    {
+      "v": 1,
+      "w": "មួយ",
+      "pron": "muoy",
+      "note": "១"
+    },
+    {
+      "v": 2,
+      "w": "ពីរ",
+      "pron": "pii",
+      "note": "២"
+    },
+    {
+      "v": 3,
+      "w": "បី",
+      "pron": "bei",
+      "note": "៣"
+    },
+    {
+      "v": 4,
+      "w": "បួន",
+      "pron": "buon",
+      "note": "៤"
+    },
+    {
+      "v": 5,
+      "w": "ប្រាំ",
+      "pron": "pram",
+      "note": "៥"
+    },
+    {
+      "v": 6,
+      "w": "ប្រាំមួយ",
+      "pron": "pram muoy",
+      "note": "៦"
+    },
+    {
+      "v": 7,
+      "w": "ប្រាំពីរ",
+      "pron": "pram pii",
+      "note": "៧"
+    },
+    {
+      "v": 8,
+      "w": "ប្រាំបី",
+      "pron": "pram bei",
+      "note": "៨"
+    },
+    {
+      "v": 9,
+      "w": "ប្រាំបួន",
+      "pron": "pram buon",
+      "note": "៩"
+    },
+    {
+      "v": 10,
+      "w": "ដប់",
+      "pron": "dap",
+      "note": "១០"
+    },
+    {
+      "v": 11,
+      "w": "ដប់មួយ",
+      "pron": "dap muoy",
+      "note": "១១"
+    },
+    {
+      "v": 12,
+      "w": "ដប់ពីរ",
+      "pron": "dap pii",
+      "note": "១២"
+    },
+    {
+      "v": 13,
+      "w": "ដប់បី",
+      "pron": "dap bei",
+      "note": "១៣"
+    },
+    {
+      "v": 14,
+      "w": "ដប់បួន",
+      "pron": "dap buon",
+      "note": "១៤"
+    },
+    {
+      "v": 15,
+      "w": "ដប់ប្រាំ",
+      "pron": "dap pram",
+      "note": "១៥"
+    },
+    {
+      "v": 16,
+      "w": "ដប់ប្រាំមួយ",
+      "pron": "dap pram muoy",
+      "note": "១៦"
+    },
+    {
+      "v": 17,
+      "w": "ដប់ប្រាំពីរ",
+      "pron": "dap pram pii",
+      "note": "១៧"
+    },
+    {
+      "v": 18,
+      "w": "ដប់ប្រាំបី",
+      "pron": "dap pram bei",
+      "note": "១៨"
+    },
+    {
+      "v": 19,
+      "w": "ដប់ប្រាំបួន",
+      "pron": "dap pram buon",
+      "note": "១៩"
+    },
+    {
+      "v": 20,
+      "w": "ម្ភៃ",
+      "pron": "mphei",
+      "note": "២០"
+    },
+    {
+      "v": 30,
+      "w": "សាមសិប",
+      "pron": "saam sěp",
+      "note": "៣០"
+    },
+    {
+      "v": 40,
+      "w": "សែសិប",
+      "pron": "sae sěp",
+      "note": "៤០"
+    },
+    {
+      "v": 50,
+      "w": "ហាសិប",
+      "pron": "haa sěp",
+      "note": "៥០"
+    },
+    {
+      "v": 60,
+      "w": "ហុកសិប",
+      "pron": "hok sěp",
+      "note": "៦០"
+    },
+    {
+      "v": 70,
+      "w": "ចិតសិប",
+      "pron": "cet sěp",
+      "note": "៧០"
+    },
+    {
+      "v": 80,
+      "w": "ប៉ែតសិប",
+      "pron": "paet sěp",
+      "note": "៨០"
+    },
+    {
+      "v": 90,
+      "w": "កៅសិប",
+      "pron": "kaw sěp",
+      "note": "៩០"
+    },
+    {
+      "v": 100,
+      "w": "មួយរយ",
+      "pron": "muoy rɔɔy",
+      "note": "១០០"
+    },
+    {
+      "v": 1000,
+      "w": "មួយពាន់",
+      "pron": "muoy poan",
+      "note": "១០០០"
+    },
+    {
+      "v": 1000000,
+      "w": "មួយលាន",
+      "pron": "muoy lien"
+    }
+  ],
+  "alphabet": [
+    {
+      "c": "ក",
+      "name": "kâ",
+      "pron": "kah",
+      "snd": "k",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ខ",
+      "name": "khâ",
+      "pron": "khah",
+      "snd": "kh",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "គ",
+      "name": "kô",
+      "pron": "koh",
+      "snd": "k",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ឃ",
+      "name": "khô",
+      "pron": "khoh",
+      "snd": "kh",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ង",
+      "name": "ngô",
+      "pron": "ngoh",
+      "snd": "ng",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ច",
+      "name": "châ",
+      "pron": "chah",
+      "snd": "ch",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ឆ",
+      "name": "chhâ",
+      "pron": "chhah",
+      "snd": "chh",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ជ",
+      "name": "chô",
+      "pron": "choh",
+      "snd": "ch",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ឈ",
+      "name": "chhô",
+      "pron": "chhoh",
+      "snd": "chh",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ញ",
+      "name": "nhô",
+      "pron": "nyoh",
+      "snd": "ny",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ដ",
+      "name": "dâ",
+      "pron": "dah",
+      "snd": "d",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ឋ",
+      "name": "thâ",
+      "pron": "thah",
+      "snd": "th",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ឌ",
+      "name": "dô",
+      "pron": "doh",
+      "snd": "d",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ឍ",
+      "name": "thô",
+      "pron": "thoh",
+      "snd": "th",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ណ",
+      "name": "nâ",
+      "pron": "nah",
+      "snd": "n",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ត",
+      "name": "tâ",
+      "pron": "tah",
+      "snd": "t",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ថ",
+      "name": "thâ",
+      "pron": "thah",
+      "snd": "th",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ទ",
+      "name": "tô",
+      "pron": "toh",
+      "snd": "t",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ធ",
+      "name": "thô",
+      "pron": "thoh",
+      "snd": "th",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ន",
+      "name": "nô",
+      "pron": "noh",
+      "snd": "n",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ប",
+      "name": "bâ",
+      "pron": "bah",
+      "snd": "b",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ផ",
+      "name": "phâ",
+      "pron": "phah",
+      "snd": "ph",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ព",
+      "name": "pô",
+      "pron": "poh",
+      "snd": "p",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ភ",
+      "name": "phô",
+      "pron": "phoh",
+      "snd": "ph",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ម",
+      "name": "mô",
+      "pron": "moh",
+      "snd": "m",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "យ",
+      "name": "yô",
+      "pron": "yoh",
+      "snd": "y",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "រ",
+      "name": "rô",
+      "pron": "roh",
+      "snd": "r",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ល",
+      "name": "lô",
+      "pron": "loh",
+      "snd": "l",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "វ",
+      "name": "vô",
+      "pron": "voh",
+      "snd": "v",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ស",
+      "name": "sâ",
+      "pron": "sah",
+      "snd": "s",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ហ",
+      "name": "hâ",
+      "pron": "hah",
+      "snd": "h",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ឡ",
+      "name": "lâ",
+      "pron": "lah",
+      "snd": "l",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "អ",
+      "name": "ʼâ",
+      "pron": "ah",
+      "snd": "a / glottal",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    }
+  ],
+  "vocab": [
+    {
+      "deck": "Food & drink",
+      "en": "water",
+      "t": "ទឹក",
+      "pron": "tək",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "rice / food",
+      "t": "បាយ",
+      "pron": "baay",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "coffee",
+      "t": "កាហ្វេ",
+      "pron": "kaa-fee",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "tea",
+      "t": "តែ",
+      "pron": "tae",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "beer",
+      "t": "ស្រាបៀរ",
+      "pron": "sraa-bie",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "ice",
+      "t": "ទឹកកក",
+      "pron": "tək kɑɑ",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "chicken",
+      "t": "សាច់មាន់",
+      "pron": "sac moan",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "pork",
+      "t": "សាច់ជ្រូក",
+      "pron": "sac cruuk",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "fish",
+      "t": "ត្រី",
+      "pron": "trəy",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "egg",
+      "t": "ស៊ុត",
+      "pron": "sut",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "bread",
+      "t": "នំបុ័ង",
+      "pron": "num pang",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "fruit",
+      "t": "ផ្លែឈើ",
+      "pron": "phlae chəə",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "where?",
+      "t": "ឯណា",
+      "pron": "ae-naa",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "toilet",
+      "t": "បង្គន់",
+      "pron": "bong-kon",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "market",
+      "t": "ផ្សារ",
+      "pron": "phsaa",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "hotel",
+      "t": "សណ្ឋាគារ",
+      "pron": "son-thie-kie",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "road / street",
+      "t": "ផ្លូវ",
+      "pron": "phləv",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "left",
+      "t": "ឆ្វេង",
+      "pron": "chveng",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "right",
+      "t": "ស្តាំ",
+      "pron": "sdam",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "here",
+      "t": "ទីនេះ",
+      "pron": "tii nih",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "there",
+      "t": "ទីនោះ",
+      "pron": "tii nuh",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "car",
+      "t": "ឡាន",
+      "pron": "laan",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "today",
+      "t": "ថ្ងៃនេះ",
+      "pron": "thngay nih",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "tomorrow",
+      "t": "ស្អែក",
+      "pron": "sʼaek",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "yesterday",
+      "t": "ម្សិលមិញ",
+      "pron": "msəl-miɲ",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "now",
+      "t": "ឥឡូវ",
+      "pron": "əy-ləv",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "day",
+      "t": "ថ្ងៃ",
+      "pron": "thngay",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "night",
+      "t": "យប់",
+      "pron": "yup",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to eat",
+      "t": "ញ៉ាំ",
+      "pron": "nyam",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to drink",
+      "t": "ផឹក",
+      "pron": "phək",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to go",
+      "t": "ទៅ",
+      "pron": "tɨv",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to come",
+      "t": "មក",
+      "pron": "mɔɔk",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to want",
+      "t": "ចង់",
+      "pron": "cong",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to have",
+      "t": "មាន",
+      "pron": "mien",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to buy",
+      "t": "ទិញ",
+      "pron": "tɨɲ",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to see",
+      "t": "ឃើញ",
+      "pron": "khəɲ",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "dog",
+      "t": "ឆ្កែ",
+      "pron": "chkae",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "cat",
+      "t": "ឆ្មា",
+      "pron": "chmaa",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "bird",
+      "t": "សត្វស្លាប",
+      "pron": "sat slaap",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "fish",
+      "t": "ត្រី",
+      "pron": "trəy",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "cow",
+      "t": "គោ",
+      "pron": "kou",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "pig",
+      "t": "ជ្រូក",
+      "pron": "cruuk",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "chicken",
+      "t": "មាន់",
+      "pron": "moan",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "elephant",
+      "t": "ដំរី",
+      "pron": "dom-rəy",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "hospital",
+      "t": "មន្ទីរពេទ្យ",
+      "pron": "mon-tii pɛt",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "police",
+      "t": "ប៉ូលីស",
+      "pron": "po-lih",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "pharmacy",
+      "t": "ឱសថស្ថាន",
+      "pron": "ao-sot-sthaan",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "bank",
+      "t": "ធនាគារ",
+      "pron": "thʊ-nie-kie",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "market",
+      "t": "ផ្សារ",
+      "pron": "phsaa",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "temple / pagoda",
+      "t": "វត្ត",
+      "pron": "voat",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "restaurant",
+      "t": "ភោជនីយដ្ឋាន",
+      "pron": "phou-cnii-yo-dthaan",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "beach",
+      "t": "ឆ្នេរសមុទ្រ",
+      "pron": "chnei sɑ-mot",
+      "ex": ""
+    }
+  ],
+  "culture": [
+    {
+      "topic": "The sampeah greeting",
+      "tip": "Greet with the 'sampeah' — palms pressed together at chest height with a slight bow. Higher hands and a deeper bow show more respect. A handshake is also fine with men."
+    },
+    {
+      "topic": "Respect monks",
+      "tip": "Monks are highly revered. Don't touch them; women should never hand anything directly to a monk. Dress modestly and remove shoes near temples."
+    },
+    {
+      "topic": "Head and feet",
+      "tip": "The head is sacred — don't touch anyone's head, even children. The feet are lowest — never point your feet at people or Buddha images."
+    },
+    {
+      "topic": "Use the right hand",
+      "tip": "Give and receive with the right hand (or both hands) — especially money and gifts, and with elders."
+    },
+    {
+      "topic": "Keep calm",
+      "tip": "Stay calm and smiling. Raising your voice or showing anger makes everyone lose face and rarely helps."
+    },
+    {
+      "topic": "Bargaining",
+      "tip": "Haggle politely with a smile at markets and with tuk-tuks (agree the price first). Malls have fixed prices."
+    },
+    {
+      "topic": "Currency",
+      "tip": "Both Cambodian riel and US dollars are used everywhere; you'll often get change in a mix of both."
+    },
+    {
+      "topic": "Tipping",
+      "tip": "Not traditionally required but appreciated — round up, or leave a dollar or two for good service."
+    }
+  ],
+  "pronunciation": [
+    {
+      "sound": "No tones",
+      "desc": "Unlike Thai or Vietnamese, Khmer has NO tones — a big relief. Meaning comes from the consonants and vowels.",
+      "ex": "",
+      "exPron": ""
+    },
+    {
+      "sound": "Two consonant series",
+      "desc": "Each vowel sound differs depending on whether the consonant is in the 'a-series' or 'o-series'. This is the core of Khmer reading.",
+      "ex": "",
+      "exPron": ""
+    },
+    {
+      "sound": "Aspirated vs plain",
+      "desc": "kh, ch, th, ph are 'breathy' (a puff of air); k, c, t, p are plain. The 'h' marks the puff.",
+      "ex": "",
+      "exPron": ""
+    },
+    {
+      "sound": "Subscript consonants",
+      "desc": "A second consonant can be written UNDER the first (a 'foot') to form a cluster — e.g. ស្ត, ្រ.",
+      "ex": "",
+      "exPron": ""
+    },
+    {
+      "sound": "Final consonants",
+      "desc": "Final stops (k, t, p) are unreleased — you stop short without a vowel after.",
+      "ex": "",
+      "exPron": ""
+    },
+    {
+      "sound": "r often softens",
+      "desc": "In casual speech the 'r' is often lightly tapped or nearly dropped.",
+      "ex": "",
+      "exPron": ""
+    },
+    {
+      "sound": "Inherent vowel",
+      "desc": "A bare consonant already carries a built-in vowel ('â' in a-series, 'ô' in o-series).",
+      "ex": "",
+      "exPron": ""
+    }
+  ],
+  "classifiers": [],
+  "grammar": [
+    {
+      "topic": "No verb tenses",
+      "detail": "Verbs never change. Time is shown with helper words: នឹង (will), កំពុង (now), បាន (past).",
+      "ex": "",
+      "exPron": ""
+    },
+    {
+      "topic": "No gender or 'the'",
+      "detail": "No grammatical gender and no articles. Context carries the meaning.",
+      "ex": "",
+      "exPron": ""
+    },
+    {
+      "topic": "Word order SVO",
+      "detail": "Subject – Verb – Object, like English.",
+      "ex": "",
+      "exPron": ""
+    },
+    {
+      "topic": "Adjective after noun",
+      "detail": "Adjectives come AFTER the noun they describe.",
+      "ex": "",
+      "exPron": ""
+    },
+    {
+      "topic": "Classifiers",
+      "detail": "Counting uses a classifier after the number: number + classifier + noun.",
+      "ex": "",
+      "exPron": ""
+    },
+    {
+      "topic": "Politeness with baat / chaa",
+      "detail": "Men end polite sentences with បាទ (baat), women with ចាស (chaa) — also meaning 'yes'.",
+      "ex": "",
+      "exPron": ""
+    },
+    {
+      "topic": "No spaces between words",
+      "detail": "Khmer is written with spaces only between phrases, not every word — so reading takes practice.",
+      "ex": "",
+      "exPron": ""
+    },
+    {
+      "topic": "Pronouns by status",
+      "detail": "The word for 'I/you' changes with age and respect, as in Thai.",
+      "ex": "",
+      "exPron": ""
+    }
+  ],
+  "expressions": [
+    {
+      "en": "Hello",
+      "t": "សួស្តី",
+      "pron": "suo-sdei",
+      "st": "draft"
+    },
+    {
+      "en": "Thank you",
+      "t": "អរគុណ",
+      "pron": "or-kun",
+      "st": "draft"
+    },
+    {
+      "en": "Thank you very much",
+      "t": "អរគុណច្រើន",
+      "pron": "or-kun craen",
+      "st": "draft"
+    },
+    {
+      "en": "Yes (man)",
+      "t": "បាទ",
+      "pron": "baat",
+      "st": "draft"
+    },
+    {
+      "en": "Yes (woman)",
+      "t": "ចាស",
+      "pron": "chaa",
+      "st": "draft"
+    },
+    {
+      "en": "No",
+      "t": "ទេ",
+      "pron": "te",
+      "st": "draft"
+    },
+    {
+      "en": "Sorry / excuse me",
+      "t": "សុំទោស",
+      "pron": "som toh",
+      "st": "draft"
+    },
+    {
+      "en": "Please",
+      "t": "សូម",
+      "pron": "som",
+      "st": "draft"
+    },
+    {
+      "en": "Good / nice",
+      "t": "ល្អ",
+      "pron": "lʼɑ",
+      "st": "draft"
+    },
+    {
+      "en": "No problem / it's ok",
+      "t": "អត់អីទេ",
+      "pron": "ɑt ʼəy te",
+      "st": "draft"
+    },
+    {
+      "en": "I don't know",
+      "t": "ខ្ញុំមិនដឹងទេ",
+      "pron": "khnyom min dəng te",
+      "st": "draft"
+    },
+    {
+      "en": "I don't understand",
+      "t": "ខ្ញុំមិនយល់ទេ",
+      "pron": "khnyom min yʊl te",
+      "st": "draft"
+    },
+    {
+      "en": "Goodbye",
+      "t": "លាសិនហើយ",
+      "pron": "lia sən haey",
+      "st": "draft"
+    },
+    {
+      "en": "Delicious",
+      "t": "ឆ្ងាញ់",
+      "pron": "chngany",
+      "st": "draft"
+    },
+    {
+      "en": "Beautiful",
+      "t": "ស្អាត",
+      "pron": "sʼaat",
+      "st": "draft"
+    },
+    {
+      "en": "A little",
+      "t": "បន្តិច",
+      "pron": "bɑn-təc",
+      "st": "draft"
+    },
+    {
+      "en": "A lot",
+      "t": "ច្រើន",
+      "pron": "craen",
+      "st": "draft"
+    },
+    {
+      "en": "Welcome",
+      "t": "សូមស្វាគមន៍",
+      "pron": "som svie-kum",
+      "st": "draft"
+    }
+  ],
+  "questions": [
+    {
+      "en": "How much?",
+      "t": "ថ្លៃប៉ុន្មាន",
+      "pron": "thlai pon-maan",
+      "st": "draft"
+    },
+    {
+      "en": "Where is the toilet?",
+      "t": "បង្គន់នៅឯណា",
+      "pron": "bong-kon nɨv ae-naa",
+      "st": "draft"
+    },
+    {
+      "en": "Where is...?",
+      "t": "...នៅឯណា",
+      "pron": "nɨv ae-naa",
+      "st": "draft"
+    },
+    {
+      "en": "What is this?",
+      "t": "នេះជាអ្វី",
+      "pron": "nih cie ʼvəy",
+      "st": "draft"
+    },
+    {
+      "en": "Do you speak English?",
+      "t": "អ្នកចេះភាសាអង់គ្លេសទេ",
+      "pron": "neak ceh phie-saa ong-kleh te",
+      "st": "draft"
+    },
+    {
+      "en": "Can you help me?",
+      "t": "ជួយខ្ញុំបានទេ",
+      "pron": "cuoy khnyom baan te",
+      "st": "draft"
+    },
+    {
+      "en": "What time is it?",
+      "t": "ម៉ោងប៉ុន្មាន",
+      "pron": "maong pon-maan",
+      "st": "draft"
+    },
+    {
+      "en": "Is it far?",
+      "t": "ឆ្ងាយទេ",
+      "pron": "chngaay te",
+      "st": "draft"
+    },
+    {
+      "en": "The bill please",
+      "t": "សុំគិតលុយ",
+      "pron": "som kɨt luy",
+      "st": "draft"
+    },
+    {
+      "en": "I want...",
+      "t": "ខ្ញុំចង់បាន...",
+      "pron": "khnyom cong baan",
+      "st": "draft"
+    },
+    {
+      "en": "What's your name?",
+      "t": "អ្នកឈ្មោះអ្វី",
+      "pron": "neak chmuoh ʼvəy",
+      "st": "draft"
+    },
+    {
+      "en": "Where is the hospital?",
+      "t": "មន្ទីរពេទ្យនៅឯណា",
+      "pron": "mon-tii pɛt nɨv ae-naa",
+      "st": "draft"
+    }
+  ]
+}

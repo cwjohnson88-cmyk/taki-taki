@@ -113,6 +113,8 @@ def build(code):
         "version": meta.get("version", 1),
         "pronLabel": meta.get("pronLabel", "Pronunciation"),
         "grammarLabel": meta.get("grammarLabel", "Grammar"),
+        "audio": meta.get("audio", True),  # False = no bundled/TTS audio (e.g. Khmer)
+        "needsReview": meta.get("needsReview", False),
         "asr": meta.get("asr", {}),
         "phrasebook": phrases,
         "survival": survival,

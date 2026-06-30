@@ -63,6 +63,10 @@ flutter:
     - assets/lang_packs/it.pack.json
     - assets/lang_packs/pt.pack.json
     - assets/lang_packs/de.pack.json
+    - assets/lang_packs/tr.pack.json
+    - assets/lang_packs/id.pack.json
+    - assets/lang_packs/vi.pack.json
+    - assets/lang_packs/km.pack.json
     - assets/lang_packs/audio/th/
     - assets/lang_packs/audio/ru/
     - assets/lang_packs/audio/es/
@@ -70,6 +74,9 @@ flutter:
     - assets/lang_packs/audio/it/
     - assets/lang_packs/audio/pt/
     - assets/lang_packs/audio/de/
+    - assets/lang_packs/audio/tr/
+    - assets/lang_packs/audio/id/
+    - assets/lang_packs/audio/vi/
 
 # NOTE: Online ASR/MT/TTS (cloud) dependencies get added ONLY after the vendor is
 # chosen (ask first) and ONLY inside that vendor's adapter.
