@@ -102,18 +102,13 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
 
   Future<void> _say(String key, String raw, {bool stripLatin = true}) async {
     final String text = _clean(raw, stripLatin: stripLatin);
-    debugPrint('[TTSLOG] === TAP key=$key raw="$raw" clean="$text" ===');
-    if (text.isEmpty) {
-      debugPrint('[TTSLOG] cleaned text EMPTY -> nothing to say');
-      return;
-    }
+    if (text.isEmpty) return;
     // Fully tear down the previous clip BEFORE starting the next, so a quick tap
     // (or a very short clip like a single letter) can't be cut off by a stop that
     // lands mid-play.
     await _sub?.cancel();
     _sub = null;
     await _tts.stop();
-    debugPrint('[TTSLOG] stopped previous, starting speak');
     if (!mounted) return;
     setState(() => _playingKey = key);
     void clear() {

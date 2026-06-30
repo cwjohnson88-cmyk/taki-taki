@@ -29,7 +29,6 @@ class HybridSynthesizer implements Synthesizer, Preparable {
   @override
   Stream<SynthEvent> speak(String text, LangCode targetLang,
       {String? voiceGender, double rate = 1.0}) async* {
-    debugPrint('[TTSLOG] hybrid "$text" cloudEnabled=${_cloudEnabled()}');
     if (_cloudEnabled()) {
       bool started = false;
       try {
@@ -38,10 +37,9 @@ class HybridSynthesizer implements Synthesizer, Preparable {
           if (e is SynthStarted) started = true;
           yield e;
         }
-        debugPrint('[TTSLOG] hybrid cloud stream done (started=$started)');
         return;
       } catch (e) {
-        debugPrint('[TTSLOG] hybrid cloud FAILED -> device: $e');
+        debugPrint('[TTS] cloud failed → device fallback: $e');
         if (started) {
           // Audio already played; don't double-speak on the device.
           yield const SynthCompleted();
@@ -49,7 +47,6 @@ class HybridSynthesizer implements Synthesizer, Preparable {
         }
       }
     }
-    debugPrint('[TTSLOG] hybrid -> DEVICE path');
     yield* _device.speak(text, targetLang, voiceGender: voiceGender, rate: rate);
   }
 

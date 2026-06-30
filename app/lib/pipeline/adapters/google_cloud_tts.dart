@@ -74,7 +74,6 @@ class GoogleCloudTts implements Synthesizer, Preparable {
   StreamSubscription<void>? _completeSub;
   StreamSubscription<Duration>? _posSub;
   StreamSubscription<Duration>? _durSub;
-  StreamSubscription<PlayerState>? _stateSub;
   Duration _total = Duration.zero;
   bool _ctxSet = false;
 
@@ -144,7 +143,6 @@ class GoogleCloudTts implements Synthesizer, Preparable {
         if (bundled != null) {
           audio = bundled; // MP3, already full-quality — no gain/silence pass
           ext = 'mp3';
-          debugPrint('[TTSLOG] BUNDLED bytes=${audio.length}');
         } else {
           if (key.isEmpty) throw StateError('Google API key not set');
           // 2) on-device cache if present (offline), else 3) synth + cache.
@@ -156,7 +154,6 @@ class GoogleCloudTts implements Synthesizer, Preparable {
           audio = _prependSilence(audio, 250);
           audio = _appendSilence(audio, 200);
           ext = 'wav';
-          debugPrint('[TTSLOG] synth bytes=${audio.length}');
         }
 
         if (lowLatency && !_lowLatencySet) {
@@ -174,30 +171,21 @@ class GoogleCloudTts implements Synthesizer, Preparable {
         await _completeSub?.cancel();
         await _posSub?.cancel();
         await _durSub?.cancel();
-        await _stateSub?.cancel();
         _total = Duration.zero;
         _completeSub = _player.onPlayerComplete.listen((_) {
-          debugPrint('[TTSLOG] onPlayerComplete');
           if (!out.isClosed) {
             out.add(const SynthCompleted());
             out.close();
           }
         });
-        _stateSub = _player.onPlayerStateChanged.listen((PlayerState s) {
-          debugPrint('[TTSLOG] playerState=$s');
-        });
         // Position/duration updates drive syllable highlighting in Learn/Practice.
-        _durSub = _player.onDurationChanged.listen((Duration d) {
-          _total = d;
-          debugPrint('[TTSLOG] duration=$d');
-        });
+        _durSub = _player.onDurationChanged.listen((Duration d) => _total = d);
         _posSub = _player.onPositionChanged.listen((Duration p) {
           if (!out.isClosed) out.add(SynthProgress(p, _total));
         });
         // A newer tap (or a stop) arrived while we were preparing — don't play
         // this stale clip over it.
         if (myGen != _playGen) {
-          debugPrint('[TTSLOG] superseded (myGen=$myGen cur=$_playGen) — skip play');
           if (!out.isClosed) {
             out.add(const SynthCompleted());
             await out.close();
@@ -208,12 +196,10 @@ class GoogleCloudTts implements Synthesizer, Preparable {
         try {
           await _player.setBalance(balance);
         } catch (_) {}
-        debugPrint('[TTSLOG] calling play() on ${f.path} (${audio.length}b)');
         await _player.play(DeviceFileSource(f.path));
-        debugPrint('[TTSLOG] play() returned -> SynthStarted');
         if (!out.isClosed) out.add(const SynthStarted());
       } catch (e) {
-        debugPrint('[TTSLOG] cloud.speak ERROR: $e');
+        debugPrint('[cloudTTS] $e');
         if (!out.isClosed) {
           out.addError(e);
           await out.close();
@@ -404,8 +390,6 @@ class GoogleCloudTts implements Synthesizer, Preparable {
     _posSub = null;
     await _durSub?.cancel();
     _durSub = null;
-    await _stateSub?.cancel();
-    _stateSub = null;
     await _player.stop();
   }
 
@@ -562,7 +546,6 @@ class GoogleCloudTts implements Synthesizer, Preparable {
       final _Voice voice = await _pickVoice(lang, gender, key);
       final Uint8List raw = await _synthesize(text, voice, key, rate);
       final int pk = _peak(raw);
-      debugPrint('[TTSLOG]   synth "$text" try${attempt + 1} bytes=${raw.length} peak=$pk');
       if (pk > bestPeak) {
         best = raw;
         bestPeak = pk;
@@ -581,12 +564,10 @@ class GoogleCloudTts implements Synthesizer, Preparable {
       final String mt = languageFor(lang).mtCode;
       final String g = gender == 'female' ? 'f' : 'm';
       final String h = _stableHash('$mt|$g|$rate|$text');
-      final String path = 'assets/lang_packs/audio/$mt/$h.mp3';
-      debugPrint('[TTSLOG] bundled-try "$text" -> $path');
-      final ByteData d = await rootBundle.load(path);
+      final ByteData d =
+          await rootBundle.load('assets/lang_packs/audio/$mt/$h.mp3');
       return d.buffer.asUint8List(d.offsetInBytes, d.lengthInBytes);
-    } catch (e) {
-      debugPrint('[TTSLOG] bundled-miss: $e');
+    } catch (_) {
       return null;
     }
   }
@@ -598,14 +579,8 @@ class GoogleCloudTts implements Synthesizer, Preparable {
       try {
         final Uint8List b = await cf.readAsBytes();
         // Reject a poisoned (near-silent) cached clip and re-synthesize it.
-        if (b.length > 44 && _peak(b) >= _kMinPeak) {
-          debugPrint('[TTSLOG]   cache HIT bytes=${b.length}');
-          return b;
-        }
-        debugPrint('[TTSLOG]   cache clip silent/small -> re-synth');
-      } catch (e) {
-        debugPrint('[TTSLOG]   cache read FAILED: $e');
-      }
+        if (b.length > 44 && _peak(b) >= _kMinPeak) return b;
+      } catch (_) {}
     }
     if (!NetStatus.instance.isOnline) {
       throw StateError('offline and clip not cached');
@@ -615,11 +590,7 @@ class GoogleCloudTts implements Synthesizer, Preparable {
     if (_peak(raw) >= _kMinPeak) {
       try {
         await cf.writeAsBytes(raw, flush: true);
-      } catch (e) {
-        debugPrint('[TTSLOG]   cache write FAILED: $e');
-      }
-    } else {
-      debugPrint('[TTSLOG]   synth still silent — playing but NOT caching');
+      } catch (_) {}
     }
     return raw;
   }
