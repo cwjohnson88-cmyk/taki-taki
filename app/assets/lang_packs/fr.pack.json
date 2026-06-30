@@ -1,0 +1,1412 @@
+{
+  "code": "fr",
+  "name": "French",
+  "nativeName": "Français",
+  "script": "latin",
+  "mtCode": "fr",
+  "version": 1,
+  "pronLabel": "Sounds",
+  "grammarLabel": "Gender",
+  "asr": {},
+  "phrasebook": [],
+  "survival": [],
+  "numbers": [
+    {
+      "v": 0,
+      "w": "zéro",
+      "pron": "zay-ROH"
+    },
+    {
+      "v": 1,
+      "w": "un",
+      "pron": "uhn"
+    },
+    {
+      "v": 2,
+      "w": "deux",
+      "pron": "duh"
+    },
+    {
+      "v": 3,
+      "w": "trois",
+      "pron": "twah"
+    },
+    {
+      "v": 4,
+      "w": "quatre",
+      "pron": "KATR"
+    },
+    {
+      "v": 5,
+      "w": "cinq",
+      "pron": "sank"
+    },
+    {
+      "v": 6,
+      "w": "six",
+      "pron": "sees"
+    },
+    {
+      "v": 7,
+      "w": "sept",
+      "pron": "set"
+    },
+    {
+      "v": 8,
+      "w": "huit",
+      "pron": "weet"
+    },
+    {
+      "v": 9,
+      "w": "neuf",
+      "pron": "nuhf"
+    },
+    {
+      "v": 10,
+      "w": "dix",
+      "pron": "dees"
+    },
+    {
+      "v": 11,
+      "w": "onze",
+      "pron": "ohnz"
+    },
+    {
+      "v": 12,
+      "w": "douze",
+      "pron": "dooz"
+    },
+    {
+      "v": 13,
+      "w": "treize",
+      "pron": "trez"
+    },
+    {
+      "v": 14,
+      "w": "quatorze",
+      "pron": "ka-TORZ"
+    },
+    {
+      "v": 15,
+      "w": "quinze",
+      "pron": "kanz"
+    },
+    {
+      "v": 16,
+      "w": "seize",
+      "pron": "sez"
+    },
+    {
+      "v": 17,
+      "w": "dix-sept",
+      "pron": "dee-SET"
+    },
+    {
+      "v": 18,
+      "w": "dix-huit",
+      "pron": "deez-WEET"
+    },
+    {
+      "v": 19,
+      "w": "dix-neuf",
+      "pron": "deez-NUHF"
+    },
+    {
+      "v": 20,
+      "w": "vingt",
+      "pron": "van"
+    },
+    {
+      "v": 30,
+      "w": "trente",
+      "pron": "trahnt"
+    },
+    {
+      "v": 40,
+      "w": "quarante",
+      "pron": "ka-RAHNT"
+    },
+    {
+      "v": 50,
+      "w": "cinquante",
+      "pron": "san-KAHNT"
+    },
+    {
+      "v": 60,
+      "w": "soixante",
+      "pron": "swah-SAHNT"
+    },
+    {
+      "v": 70,
+      "w": "soixante-dix",
+      "pron": "swah-sahnt-DEES",
+      "note": "literally \"sixty-ten\""
+    },
+    {
+      "v": 80,
+      "w": "quatre-vingts",
+      "pron": "katr-VAN",
+      "note": "literally \"four-twenties\""
+    },
+    {
+      "v": 90,
+      "w": "quatre-vingt-dix",
+      "pron": "katr-van-DEES",
+      "note": "literally \"four-twenty-ten\""
+    },
+    {
+      "v": 100,
+      "w": "cent",
+      "pron": "sahn"
+    },
+    {
+      "v": 1000,
+      "w": "mille",
+      "pron": "meel"
+    },
+    {
+      "v": 1000000,
+      "w": "un million",
+      "pron": "uhn meel-YOHN"
+    }
+  ],
+  "alphabet": [
+    {
+      "c": "A",
+      "name": "a",
+      "pron": "ah",
+      "snd": "ah",
+      "ex": {
+        "w": "ami",
+        "m": "friend"
+      }
+    },
+    {
+      "c": "B",
+      "name": "bé",
+      "pron": "beh",
+      "snd": "b",
+      "ex": {
+        "w": "bonjour",
+        "m": "hello"
+      }
+    },
+    {
+      "c": "C",
+      "name": "cé",
+      "pron": "seh",
+      "snd": "k / s",
+      "ex": {
+        "w": "café",
+        "m": "coffee"
+      }
+    },
+    {
+      "c": "D",
+      "name": "dé",
+      "pron": "deh",
+      "snd": "d",
+      "ex": {
+        "w": "dame",
+        "m": "lady"
+      }
+    },
+    {
+      "c": "E",
+      "name": "e",
+      "pron": "uh",
+      "snd": "uh (schwa)",
+      "ex": {
+        "w": "euro",
+        "m": "euro"
+      }
+    },
+    {
+      "c": "F",
+      "name": "effe",
+      "pron": "ef",
+      "snd": "f",
+      "ex": {
+        "w": "femme",
+        "m": "woman"
+      }
+    },
+    {
+      "c": "G",
+      "name": "gé",
+      "pron": "zheh",
+      "snd": "g / zh",
+      "ex": {
+        "w": "gâteau",
+        "m": "cake"
+      }
+    },
+    {
+      "c": "H",
+      "name": "ache",
+      "pron": "ash",
+      "snd": "silent",
+      "ex": {
+        "w": "homme",
+        "m": "man"
+      }
+    },
+    {
+      "c": "I",
+      "name": "i",
+      "pron": "ee",
+      "snd": "ee",
+      "ex": {
+        "w": "île",
+        "m": "island"
+      }
+    },
+    {
+      "c": "J",
+      "name": "ji",
+      "pron": "zhee",
+      "snd": "zh",
+      "ex": {
+        "w": "jardin",
+        "m": "garden"
+      }
+    },
+    {
+      "c": "K",
+      "name": "ka",
+      "pron": "kah",
+      "snd": "k",
+      "ex": {
+        "w": "kilo",
+        "m": "kilo"
+      }
+    },
+    {
+      "c": "L",
+      "name": "elle",
+      "pron": "el",
+      "snd": "l",
+      "ex": {
+        "w": "lune",
+        "m": "moon"
+      }
+    },
+    {
+      "c": "M",
+      "name": "emme",
+      "pron": "em",
+      "snd": "m",
+      "ex": {
+        "w": "maison",
+        "m": "house"
+      }
+    },
+    {
+      "c": "N",
+      "name": "enne",
+      "pron": "en",
+      "snd": "n",
+      "ex": {
+        "w": "nuit",
+        "m": "night"
+      }
+    },
+    {
+      "c": "O",
+      "name": "o",
+      "pron": "oh",
+      "snd": "oh",
+      "ex": {
+        "w": "orange",
+        "m": "orange"
+      }
+    },
+    {
+      "c": "P",
+      "name": "pé",
+      "pron": "peh",
+      "snd": "p",
+      "ex": {
+        "w": "pain",
+        "m": "bread"
+      }
+    },
+    {
+      "c": "Q",
+      "name": "qu",
+      "pron": "kew",
+      "snd": "k",
+      "ex": {
+        "w": "quatre",
+        "m": "four"
+      }
+    },
+    {
+      "c": "R",
+      "name": "erre",
+      "pron": "air",
+      "snd": "r (throat)",
+      "ex": {
+        "w": "rouge",
+        "m": "red"
+      }
+    },
+    {
+      "c": "S",
+      "name": "esse",
+      "pron": "es",
+      "snd": "s / z",
+      "ex": {
+        "w": "soleil",
+        "m": "sun"
+      }
+    },
+    {
+      "c": "T",
+      "name": "té",
+      "pron": "teh",
+      "snd": "t",
+      "ex": {
+        "w": "table",
+        "m": "table"
+      }
+    },
+    {
+      "c": "U",
+      "name": "u",
+      "pron": "ew",
+      "snd": "ew (tight u)",
+      "ex": {
+        "w": "urgence",
+        "m": "emergency"
+      }
+    },
+    {
+      "c": "V",
+      "name": "vé",
+      "pron": "veh",
+      "snd": "v",
+      "ex": {
+        "w": "ville",
+        "m": "city"
+      }
+    },
+    {
+      "c": "W",
+      "name": "double vé",
+      "pron": "DOO-bluh-veh",
+      "snd": "v / w",
+      "ex": {
+        "w": "wagon",
+        "m": "train car"
+      }
+    },
+    {
+      "c": "X",
+      "name": "ixe",
+      "pron": "eeks",
+      "snd": "ks",
+      "ex": {
+        "w": "taxi",
+        "m": "taxi"
+      }
+    },
+    {
+      "c": "Y",
+      "name": "i grec",
+      "pron": "ee-GREK",
+      "snd": "ee / y",
+      "ex": {
+        "w": "yeux",
+        "m": "eyes"
+      }
+    },
+    {
+      "c": "Z",
+      "name": "zède",
+      "pron": "zed",
+      "snd": "z",
+      "ex": {
+        "w": "zéro",
+        "m": "zero"
+      }
+    }
+  ],
+  "vocab": [
+    {
+      "deck": "Food & drink",
+      "en": "water",
+      "t": "eau",
+      "pron": "oh",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "coffee",
+      "t": "café",
+      "pron": "ka-FEH",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "beer",
+      "t": "bière",
+      "pron": "bee-AIR",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "wine",
+      "t": "vin",
+      "pron": "van",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "chicken",
+      "t": "poulet",
+      "pron": "poo-LEH",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "meat",
+      "t": "viande",
+      "pron": "vee-AHND",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "bread",
+      "t": "pain",
+      "pron": "pan",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "rice",
+      "t": "riz",
+      "pron": "ree",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "egg",
+      "t": "œuf",
+      "pron": "uhf",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "milk",
+      "t": "lait",
+      "pron": "leh",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "tea",
+      "t": "thé",
+      "pron": "teh",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "cheese",
+      "t": "fromage",
+      "pron": "fro-MAHZH",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "where?",
+      "t": "où ?",
+      "pron": "oo",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "bathroom",
+      "t": "toilettes",
+      "pron": "twah-LET",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "street",
+      "t": "rue",
+      "pron": "rew",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "bus",
+      "t": "bus",
+      "pron": "bews",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "train",
+      "t": "train",
+      "pron": "tran",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "ticket",
+      "t": "billet",
+      "pron": "bee-YEH",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "airport",
+      "t": "aéroport",
+      "pron": "a-ay-ro-POR",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "hotel",
+      "t": "hôtel",
+      "pron": "oh-TEL",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "left",
+      "t": "gauche",
+      "pron": "gohsh",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "right",
+      "t": "droite",
+      "pron": "drwaht",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "here",
+      "t": "ici",
+      "pron": "ee-SEE",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "there",
+      "t": "là",
+      "pron": "lah",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "today",
+      "t": "aujourd'hui",
+      "pron": "oh-zhoor-DWEE",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "tomorrow",
+      "t": "demain",
+      "pron": "duh-MAN",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "yesterday",
+      "t": "hier",
+      "pron": "ee-AIR",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "now",
+      "t": "maintenant",
+      "pron": "man-tuh-NAHN",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "day",
+      "t": "jour",
+      "pron": "zhoor",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "night",
+      "t": "nuit",
+      "pron": "nwee",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "morning",
+      "t": "matin",
+      "pron": "ma-TAN",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "evening",
+      "t": "soir",
+      "pron": "swahr",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to be",
+      "t": "être",
+      "pron": "EH-truh",
+      "ex": "je suis (I am)"
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to have",
+      "t": "avoir",
+      "pron": "a-VWAHR",
+      "ex": "j'ai (I have)"
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to want",
+      "t": "vouloir",
+      "pron": "voo-LWAHR",
+      "ex": "je veux (I want)"
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to go",
+      "t": "aller",
+      "pron": "a-LEH",
+      "ex": "je vais (I go)"
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to eat",
+      "t": "manger",
+      "pron": "mahn-ZHEH",
+      "ex": "je mange (I eat)"
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to drink",
+      "t": "boire",
+      "pron": "bwahr",
+      "ex": "je bois (I drink)"
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to speak",
+      "t": "parler",
+      "pron": "par-LEH",
+      "ex": "je parle (I speak)"
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to do / make",
+      "t": "faire",
+      "pron": "fair",
+      "ex": "je fais (I do)"
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to come",
+      "t": "venir",
+      "pron": "vuh-NEER",
+      "ex": "je viens (I come)"
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to see",
+      "t": "voir",
+      "pron": "vwahr",
+      "ex": "je vois (I see)"
+    },
+    {
+      "deck": "Fruit",
+      "en": "banana",
+      "t": "banane",
+      "pron": "ba-NAN",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "apple",
+      "t": "pomme",
+      "pron": "pom",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "orange",
+      "t": "orange",
+      "pron": "o-RAHNZH",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "strawberry",
+      "t": "fraise",
+      "pron": "frez",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "watermelon",
+      "t": "pastèque",
+      "pron": "pas-TEK",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "mango",
+      "t": "mangue",
+      "pron": "mahng",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "grape",
+      "t": "raisin",
+      "pron": "reh-ZAN",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "pineapple",
+      "t": "ananas",
+      "pron": "a-na-NAH",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "lemon",
+      "t": "citron",
+      "pron": "see-TROHN",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "peach",
+      "t": "pêche",
+      "pron": "pesh",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "dog",
+      "t": "chien",
+      "pron": "shee-AN",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "cat",
+      "t": "chat",
+      "pron": "shah",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "bird",
+      "t": "oiseau",
+      "pron": "wah-ZOH",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "fish",
+      "t": "poisson",
+      "pron": "pwah-SOHN",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "horse",
+      "t": "cheval",
+      "pron": "shuh-VAL",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "cow",
+      "t": "vache",
+      "pron": "vash",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "hen",
+      "t": "poule",
+      "pron": "pool",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "pig",
+      "t": "cochon",
+      "pron": "ko-SHOHN",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "snake",
+      "t": "serpent",
+      "pron": "sair-PAHN",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "spider",
+      "t": "araignée",
+      "pron": "a-ren-YEH",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "hospital",
+      "t": "hôpital",
+      "pron": "oh-pee-TAL",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "police station",
+      "t": "commissariat",
+      "pron": "ko-mee-sa-ree-AH",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "pharmacy",
+      "t": "pharmacie",
+      "pron": "far-ma-SEE",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "bank",
+      "t": "banque",
+      "pron": "bahnk",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "market",
+      "t": "marché",
+      "pron": "mar-SHEH",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "park",
+      "t": "parc",
+      "pron": "park",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "church",
+      "t": "église",
+      "pron": "eh-GLEEZ",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "restaurant",
+      "t": "restaurant",
+      "pron": "res-toh-RAHN",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "beach",
+      "t": "plage",
+      "pron": "plahzh",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "supermarket",
+      "t": "supermarché",
+      "pron": "soo-pair-mar-SHEH",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "embassy",
+      "t": "ambassade",
+      "pron": "ahm-ba-SAHD",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "train station",
+      "t": "gare",
+      "pron": "gar",
+      "ex": ""
+    }
+  ],
+  "culture": [
+    {
+      "topic": "Tu vs. Vous",
+      "tip": "Two ways to say 'you'. Use 'vous' (formal) with strangers, elders, officials, and anyone you don't know; 'tu' (informal) with friends, family, and children. When unsure, use vous."
+    },
+    {
+      "topic": "Always say Bonjour",
+      "tip": "Greet with 'Bonjour' (or 'Bonsoir' in the evening) before anything else — entering a shop, asking a question. Skipping it comes across as rude in France."
+    },
+    {
+      "topic": "Madame / Monsieur",
+      "tip": "Add 'Madame' or 'Monsieur' when addressing someone: 'Bonjour Madame'. It shows respect and is expected, especially with older people."
+    },
+    {
+      "topic": "La bise",
+      "tip": "Friends and family greet with light cheek kisses (la bise) — usually two, but the number varies by region. A handshake is normal in formal or business settings."
+    },
+    {
+      "topic": "Tipping (pourboire)",
+      "tip": "Service is included by law ('service compris'), so tipping is optional. Round up or leave a euro or two for good service — large tips aren't expected."
+    },
+    {
+      "topic": "Meal times",
+      "tip": "Lunch is usually 12–2 pm and dinner from about 7:30 pm. Many kitchens close between meals, so plan around those windows."
+    },
+    {
+      "topic": "Sunday closures",
+      "tip": "Many shops, especially outside big cities, close on Sundays and sometimes Monday mornings. Buy what you need in advance."
+    },
+    {
+      "topic": "Speak softly",
+      "tip": "In restaurants and on public transport, French people tend to keep their voices low. A loud conversation can draw looks."
+    }
+  ],
+  "pronunciation": [
+    {
+      "sound": "Nasal vowels (an en on in un)",
+      "desc": "Air flows through the nose and the n/m is NOT pronounced. The signature sound of French.",
+      "ex": "bon",
+      "exPron": "bohn"
+    },
+    {
+      "sound": "u (vs ou)",
+      "desc": "A tight rounded vowel — say 'ee' but with your lips rounded. Different from 'ou' which is 'oo'.",
+      "ex": "tu",
+      "exPron": "tew"
+    },
+    {
+      "sound": "r",
+      "desc": "From the back of the throat, like a soft gargle — not the English or Spanish r.",
+      "ex": "rouge",
+      "exPron": "roozh"
+    },
+    {
+      "sound": "é vs è",
+      "desc": "é is a closed 'ay' (café); è is an open 'eh' (très). The accent tells you which.",
+      "ex": "café",
+      "exPron": "ka-FEH"
+    },
+    {
+      "sound": "Silent final letters",
+      "desc": "Most final consonants are silent — especially s, t, d, x — and a final 'e' is silent too.",
+      "ex": "petit",
+      "exPron": "puh-TEE"
+    },
+    {
+      "sound": "Liaison",
+      "desc": "A normally silent final consonant links onto the next word when it starts with a vowel.",
+      "ex": "les amis",
+      "exPron": "lay-za-MEE"
+    },
+    {
+      "sound": "ch",
+      "desc": "Sounds like English 'sh'.",
+      "ex": "chat",
+      "exPron": "shah"
+    },
+    {
+      "sound": "gn",
+      "desc": "Like the 'ny' in canyon.",
+      "ex": "montagne",
+      "exPron": "mohn-TAN-yuh"
+    },
+    {
+      "sound": "j and soft g",
+      "desc": "Like the 's' in 'measure' — a soft 'zh'.",
+      "ex": "jour",
+      "exPron": "zhoor"
+    },
+    {
+      "sound": "h",
+      "desc": "Always silent — never pronounced.",
+      "ex": "heure",
+      "exPron": "uhr"
+    },
+    {
+      "sound": "ou",
+      "desc": "Like English 'oo' in 'food'.",
+      "ex": "vous",
+      "exPron": "voo"
+    },
+    {
+      "sound": "ai and ei",
+      "desc": "Both sound like an open 'eh'.",
+      "ex": "lait",
+      "exPron": "leh"
+    }
+  ],
+  "classifiers": [],
+  "grammar": [
+    {
+      "topic": "le / la",
+      "detail": "'the' — le for masculine nouns, la for feminine. Both shorten to l' before a vowel.",
+      "ex": "le livre / la maison",
+      "exPron": "luh LEEVR / la meh-ZOHN"
+    },
+    {
+      "topic": "les",
+      "detail": "'the' for plural — same for both genders.",
+      "ex": "les amis",
+      "exPron": "lay-za-MEE"
+    },
+    {
+      "topic": "un / une",
+      "detail": "'a / an' — un for masculine, une for feminine.",
+      "ex": "un café / une bière",
+      "exPron": "uhn ka-FEH / ewn bee-AIR"
+    },
+    {
+      "topic": "du / de la",
+      "detail": "'some' — du for masculine, de la for feminine (de l' before a vowel).",
+      "ex": "du pain / de la viande",
+      "exPron": "dew pan / duh la vee-AHND"
+    },
+    {
+      "topic": "Gender isn't obvious",
+      "detail": "Unlike Spanish, French word endings rarely reveal gender — learn each noun WITH its article (le/la).",
+      "ex": "le problème / la table",
+      "exPron": "luh pro-BLEM / la TABL"
+    },
+    {
+      "topic": "Adjectives agree",
+      "detail": "Add -e to most adjectives for feminine, and -s for plural.",
+      "ex": "petit / petite",
+      "exPron": "puh-TEE / puh-TEET"
+    },
+    {
+      "topic": "People change form",
+      "detail": "Job and nationality words have a masculine and a feminine form.",
+      "ex": "un acteur / une actrice",
+      "exPron": "uhn ak-TUHR / ewn ak-TREES"
+    },
+    {
+      "topic": "My / your agree",
+      "detail": "'my' = mon (masc.) / ma (fem.) / mes (plural).",
+      "ex": "mon sac / ma clé",
+      "exPron": "mohn sak / ma kleh"
+    },
+    {
+      "topic": "This / that",
+      "detail": "ce (masc.) / cette (fem.) / ces (plural).",
+      "ex": "ce train / cette rue",
+      "exPron": "suh tran / set rew"
+    },
+    {
+      "topic": "Liaison after articles",
+      "detail": "les and des link their final s as a 'z' onto a following vowel.",
+      "ex": "les hôtels",
+      "exPron": "lay-zoh-TEL"
+    }
+  ],
+  "expressions": [
+    {
+      "en": "Of course!",
+      "t": "Bien sûr !",
+      "pron": "bee-AN sewr",
+      "st": "verified"
+    },
+    {
+      "en": "Really? / Seriously?",
+      "t": "Vraiment ?",
+      "pron": "vreh-MAHN",
+      "st": "verified"
+    },
+    {
+      "en": "Me too",
+      "t": "Moi aussi",
+      "pron": "mwah oh-SEE",
+      "st": "verified"
+    },
+    {
+      "en": "Me neither",
+      "t": "Moi non plus",
+      "pron": "mwah nohn plew",
+      "st": "verified"
+    },
+    {
+      "en": "I agree",
+      "t": "Je suis d'accord",
+      "pron": "zhuh swee da-KOR",
+      "st": "verified"
+    },
+    {
+      "en": "I don't know",
+      "t": "Je ne sais pas",
+      "pron": "zhuh nuh seh pah",
+      "st": "verified"
+    },
+    {
+      "en": "I think so",
+      "t": "Je crois que oui",
+      "pron": "zhuh krwah kuh wee",
+      "st": "verified"
+    },
+    {
+      "en": "I don't think so",
+      "t": "Je crois que non",
+      "pron": "zhuh krwah kuh nohn",
+      "st": "verified"
+    },
+    {
+      "en": "It depends",
+      "t": "Ça dépend",
+      "pron": "sah day-PAHN",
+      "st": "verified"
+    },
+    {
+      "en": "More or less",
+      "t": "Plus ou moins",
+      "pron": "plew-zoo-MWAN",
+      "st": "verified"
+    },
+    {
+      "en": "Don't worry",
+      "t": "Ne t'inquiète pas",
+      "pron": "nuh tan-kee-ET pah",
+      "st": "verified"
+    },
+    {
+      "en": "It doesn't matter",
+      "t": "Ça ne fait rien",
+      "pron": "sah nuh feh ree-AN",
+      "st": "verified"
+    },
+    {
+      "en": "What a shame",
+      "t": "Quel dommage",
+      "pron": "kel do-MAHZH",
+      "st": "verified"
+    },
+    {
+      "en": "Great! / Awesome!",
+      "t": "Génial !",
+      "pron": "zhay-nee-AL",
+      "st": "verified"
+    },
+    {
+      "en": "Good luck",
+      "t": "Bonne chance",
+      "pron": "bon shahns",
+      "st": "verified"
+    },
+    {
+      "en": "Congratulations",
+      "t": "Félicitations",
+      "pron": "fay-lee-see-ta-SYOHN",
+      "st": "verified"
+    },
+    {
+      "en": "Welcome",
+      "t": "Bienvenue",
+      "pron": "bee-AN-vuh-NEW",
+      "st": "verified"
+    },
+    {
+      "en": "What's wrong?",
+      "t": "Qu'est-ce qui ne va pas ?",
+      "pron": "kes kee nuh vah pah",
+      "st": "verified"
+    },
+    {
+      "en": "Maybe",
+      "t": "Peut-être",
+      "pron": "puh-TET-ruh",
+      "st": "verified"
+    },
+    {
+      "en": "OK / That's fine",
+      "t": "D'accord",
+      "pron": "da-KOR",
+      "st": "verified"
+    },
+    {
+      "en": "It's going well",
+      "t": "Ça va",
+      "pron": "sah vah",
+      "st": "verified"
+    },
+    {
+      "en": "Let's see",
+      "t": "Voyons",
+      "pron": "vwah-YOHN",
+      "st": "verified"
+    },
+    {
+      "en": "Hurry up!",
+      "t": "Dépêche-toi !",
+      "pron": "day-PESH-twah",
+      "st": "verified"
+    },
+    {
+      "en": "Calm down",
+      "t": "Calme-toi",
+      "pron": "kalm-twah",
+      "st": "verified"
+    },
+    {
+      "en": "No problem",
+      "t": "Pas de problème",
+      "pron": "pah duh pro-BLEM",
+      "st": "verified"
+    },
+    {
+      "en": "With pleasure",
+      "t": "Avec plaisir",
+      "pron": "a-vek pleh-ZEER",
+      "st": "verified"
+    },
+    {
+      "en": "Not bad",
+      "t": "Pas mal",
+      "pron": "pah mal",
+      "st": "verified"
+    }
+  ],
+  "questions": [
+    {
+      "en": "How much is it?",
+      "t": "C'est combien ?",
+      "pron": "seh kohn-bee-AN",
+      "st": "verified"
+    },
+    {
+      "en": "Where is the bathroom?",
+      "t": "Où sont les toilettes ?",
+      "pron": "oo sohn lay twah-LET",
+      "st": "verified"
+    },
+    {
+      "en": "Where is...?",
+      "t": "Où est... ?",
+      "pron": "oo eh",
+      "st": "verified"
+    },
+    {
+      "en": "Do you have...?",
+      "t": "Avez-vous... ?",
+      "pron": "a-vay-VOO",
+      "st": "verified"
+    },
+    {
+      "en": "What is this?",
+      "t": "Qu'est-ce que c'est ?",
+      "pron": "kes-kuh-SEH",
+      "st": "verified"
+    },
+    {
+      "en": "What time is it?",
+      "t": "Quelle heure est-il ?",
+      "pron": "kel uhr eh-TEEL",
+      "st": "verified"
+    },
+    {
+      "en": "How do I get to...?",
+      "t": "Comment aller à... ?",
+      "pron": "ko-MAHN a-LEH ah",
+      "st": "verified"
+    },
+    {
+      "en": "Is it far?",
+      "t": "C'est loin ?",
+      "pron": "seh lwan",
+      "st": "verified"
+    },
+    {
+      "en": "Can you help me?",
+      "t": "Pouvez-vous m'aider ?",
+      "pron": "poo-vay-VOO meh-DEH",
+      "st": "verified"
+    },
+    {
+      "en": "Do you speak English?",
+      "t": "Parlez-vous anglais ?",
+      "pron": "par-lay-VOO ahn-GLEH",
+      "st": "verified"
+    },
+    {
+      "en": "Where can I get a taxi?",
+      "t": "Où puis-je prendre un taxi ?",
+      "pron": "oo pweezh PRAHN-druh uhn tak-SEE",
+      "st": "verified"
+    },
+    {
+      "en": "The bill, please?",
+      "t": "L'addition, s'il vous plaît ?",
+      "pron": "la-dee-SYOHN seel voo PLEH",
+      "st": "verified"
+    },
+    {
+      "en": "Can I pay by card?",
+      "t": "Je peux payer par carte ?",
+      "pron": "zhuh puh peh-YEH par KART",
+      "st": "verified"
+    },
+    {
+      "en": "Is there wifi?",
+      "t": "Y a-t-il du wifi ?",
+      "pron": "ee a-TEEL dew wee-FEE",
+      "st": "verified"
+    },
+    {
+      "en": "What's your name?",
+      "t": "Comment vous appelez-vous ?",
+      "pron": "ko-MAHN voo-za-play-VOO",
+      "st": "verified"
+    },
+    {
+      "en": "How much per night?",
+      "t": "Combien par nuit ?",
+      "pron": "kohn-bee-AN par NWEE",
+      "st": "verified"
+    },
+    {
+      "en": "Where is the train station?",
+      "t": "Où est la gare ?",
+      "pron": "oo eh la GAR",
+      "st": "verified"
+    },
+    {
+      "en": "Can you take a photo?",
+      "t": "Pouvez-vous prendre une photo ?",
+      "pron": "poo-vay-VOO PRAHN-druh ewn fo-TOH",
+      "st": "verified"
+    },
+    {
+      "en": "What do you recommend?",
+      "t": "Que recommandez-vous ?",
+      "pron": "kuh ruh-ko-mahn-day-VOO",
+      "st": "verified"
+    },
+    {
+      "en": "I would like...",
+      "t": "Je voudrais...",
+      "pron": "zhuh voo-DREH",
+      "st": "verified"
+    }
+  ]
+}

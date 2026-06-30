@@ -30,14 +30,20 @@ MIN_PEAK = 1500          # below this = degraded/silent synth -> retry
 MAX_TRIES = 5
 THROTTLE = 0.4           # seconds between cloud calls (stay under rate limits)
 # lang code -> (mtCode, ttsLocale)
-LANGS = {"th": ("th", "th-TH"), "ru": ("ru", "ru-RU"), "es-MX": ("es", "es-US")}
+LANGS = {"th": ("th", "th-TH"), "ru": ("ru", "ru-RU"), "es-MX": ("es", "es-US"),
+         "fr": ("fr", "fr-FR")}
 # Force ONE voice tier for a language (consistency). Default = Chirp3-HD (newest,
 # most uniform). Empty = no override.
 PREFER_TIER = {}
 # Texts a Chirp3-HD voice renders SILENT (bare vowels) — synth the DOUBLED form
 # (which voices) then trim to the first single vowel, so the whole language stays
 # on ONE consistent Chirp3-HD voice instead of mixing in a 2nd voice.
-DOUBLE_TRIM = {"ru": {"а", "и", "ы", "э"}}
+DOUBLE_TRIM = {"ru": {"а", "и", "ы", "э"},
+               # French letter-names Chirp3-HD renders near-silent when very short.
+               "fr": {"a", "qu", "ka"}}
+# Synthesize a louder phonetic spelling but FILE it under the real text's hash, for
+# letters a voice renders near-silent even when doubled (e.g. French "e" = a faint schwa).
+PHONETIC = {"fr": {"e": "euh"}}
 
 
 def fnv1a(s: str) -> str:
@@ -227,6 +233,7 @@ def main():
 
     prefer = PREFER_TIER.get(lang)
     dbl = DOUBLE_TRIM.get(lang, set())
+    phon = PHONETIC.get(lang, {})
     done = skipped = failed = 0
     for g in GENDERS:
         voices = pick_voices(mt, locale, g, key, prefer)[:4]  # best 4 tiers to try
@@ -239,7 +246,12 @@ def main():
                 continue
             # Bare vowels Chirp3 won't voice: synth the doubled form (which voices)
             # and trim to one vowel — keeps the whole language on ONE voice.
-            synth_text = (t + t) if t in dbl else t
+            if t in phon:
+                synth_text = phon[t]      # louder phonetic spelling, real-text hash
+            elif t in dbl:
+                synth_text = t + t        # doubled so a short clip voices, then trimmed
+            else:
+                synth_text = t
             # ONE voice for the whole language (uniformity). NEVER fall to another
             # voice — instead retry the same voice patiently to ride out the cloud's
             # rate-limited near-silence (build-time, so we can wait).
@@ -263,7 +275,7 @@ def main():
                 failed += 1
                 print(f"    FAILED loud synth: {t!r} (peak {bestpk})")
                 continue
-            if t in dbl:
+            if t in dbl and t not in phon:
                 best = trim_first_vowel(best, tmp_wav)  # doubled -> single vowel
             with open(tmp_wav, "wb") as f:
                 f.write(best)
