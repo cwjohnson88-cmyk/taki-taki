@@ -39,11 +39,16 @@ class TakiFrame extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final double topPad = MediaQuery.of(context).padding.top;
-    final Color band = headerColor ?? color;
+    final Color src = headerColor ?? color;
+    // "Highlighted", not solid: a soft pale tint of the function color for the
+    // band, with the title/controls in a strong (darkened) version of that same
+    // color — same hue, much easier on the eyes than a stark saturated block.
+    final Color band = Color.lerp(src, Colors.white, 0.84)!;
+    final Color onBand = Color.lerp(src, Colors.black, 0.30)!;
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.light.copyWith(
+      value: SystemUiOverlayStyle.dark.copyWith(
         statusBarColor: Colors.transparent,
-        statusBarIconBrightness: Brightness.light,
+        statusBarIconBrightness: Brightness.dark,
       ),
       child: Scaffold(
         backgroundColor: T.bg,
@@ -68,11 +73,11 @@ class TakiFrame extends StatelessWidget {
                             textAlign: TextAlign.center,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontFamily: 'Sora',
                               fontWeight: FontWeight.w800,
                               fontSize: 19,
-                              color: Colors.white,
+                              color: onBand,
                             ),
                           ),
                         ),
@@ -80,6 +85,7 @@ class TakiFrame extends StatelessWidget {
                           alignment: Alignment.centerLeft,
                           child: _RoundIconButton(
                             icon: Icons.arrow_back_rounded,
+                            color: onBand,
                             onTap:
                                 onBack ?? () => Navigator.of(context).maybePop(),
                           ),
@@ -104,7 +110,7 @@ class TakiFrame extends StatelessWidget {
                               fontFamily: 'Manrope',
                               fontSize: 13,
                               fontWeight: FontWeight.w600,
-                              color: Colors.white.withValues(alpha: 0.85))),
+                              color: onBand.withValues(alpha: 0.85))),
                     ),
                 ],
               ),
@@ -118,9 +124,11 @@ class TakiFrame extends StatelessWidget {
 }
 
 class _RoundIconButton extends StatelessWidget {
-  const _RoundIconButton({required this.icon, required this.onTap});
+  const _RoundIconButton(
+      {required this.icon, required this.onTap, this.color = Colors.white});
   final IconData icon;
   final VoidCallback onTap;
+  final Color color;
 
   @override
   Widget build(BuildContext context) {
@@ -128,7 +136,7 @@ class _RoundIconButton extends StatelessWidget {
       width: 52,
       child: IconButton(
         onPressed: onTap,
-        icon: Icon(icon, color: Colors.white, size: 26),
+        icon: Icon(icon, color: color, size: 26),
         splashRadius: 24,
       ),
     );

@@ -226,7 +226,7 @@ class _TakeTurnsScreenState extends State<TakeTurnsScreen> {
                             Expanded(
                               child: TakiMetaCard(
                                 color: _c,
-                                filled: true,
+                                tint: true,
                                 meta: 'Translation · '
                                     '${languageName(machine.currentTurn?.targetLang ?? machine.theirLang)}',
                                 text: machine.targetText,
@@ -293,8 +293,10 @@ class _GuestGender extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bool female = machine.partnerGender == Gender.female;
+    final Color c = takiFn('quickchat').base;
+    final Color on = Color.lerp(c, Colors.black, 0.30)!;
     return Material(
-      color: Colors.white.withValues(alpha: 0.22),
+      color: c.withValues(alpha: 0.14),
       borderRadius: BorderRadius.circular(14),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -306,11 +308,11 @@ class _GuestGender extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Icon(female ? Icons.female_rounded : Icons.male_rounded,
-                  size: 18, color: Colors.white),
+                  size: 18, color: on),
               const SizedBox(width: 4),
-              const Text('Guest',
+              Text('Guest',
                   style: TextStyle(
-                      color: Colors.white,
+                      color: on,
                       fontFamily: 'Manrope',
                       fontSize: 13,
                       fontWeight: FontWeight.w800)),
