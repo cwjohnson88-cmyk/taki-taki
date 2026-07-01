@@ -203,6 +203,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
               widget.prefs.country.isEmpty ? 'Choose' : widget.prefs.country,
               _pickCountry),
           const SizedBox(height: 26),
+          _label('APPEARANCE'),
+          const SizedBox(height: 10),
+          _appearanceToggle(),
+          const SizedBox(height: 26),
           _label('LANGUAGES'),
           _hint(cloudOn
               ? 'Cloud is ON — high-quality online, on-device offline.'
@@ -280,6 +284,20 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
         ],
       ),
+    );
+  }
+
+  Widget _appearanceToggle() {
+    const List<String> modes = ['system', 'light', 'dark'];
+    final int sel = modes.indexOf(widget.prefs.themeMode.value).clamp(0, 2);
+    return TakiSegmented(
+      color: _c,
+      options: const ['System', 'Light', 'Dark'],
+      selected: sel,
+      onSelect: (int i) async {
+        await widget.prefs.setThemeMode(modes[i]);
+        if (mounted) setState(() {}); // reflect immediately on this screen
+      },
     );
   }
 

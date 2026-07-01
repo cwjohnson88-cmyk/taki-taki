@@ -5,6 +5,7 @@
 /// across launches too.
 library;
 
+import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class AppPrefs {
@@ -20,6 +21,16 @@ class AppPrefs {
   static const String _kVolumeBoost = 'volume_boost';
   static const String _kListenEarbudMic = 'listen_earbud_mic';
   static const String _kListenLangs = 'listen_langs';
+  static const String _kThemeMode = 'theme_mode';
+
+  /// Appearance: 'system' (follow OS) | 'light' | 'dark'. Reactive so the app
+  /// root can rebuild when the user changes it in Settings.
+  late final ValueNotifier<String> themeMode =
+      ValueNotifier<String>(_prefs.getString(_kThemeMode) ?? 'system');
+  Future<void> setThemeMode(String m) async {
+    themeMode.value = m;
+    await _prefs.setString(_kThemeMode, m);
+  }
 
   /// Default for the OTHER side until the user changes it.
   static const String defaultTheirLang = 'th';

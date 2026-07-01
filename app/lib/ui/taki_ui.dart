@@ -44,6 +44,7 @@ class TakiFrame extends StatelessWidget {
   Widget build(BuildContext context) {
     final double topPad = MediaQuery.of(context).padding.top;
     final Color src = headerColor ?? color;
+    final bool rtl = Directionality.of(context) == TextDirection.rtl;
     // "Highlighted", not solid: a soft tint of the function color for the band,
     // with the title/controls in a readable version of that same hue — pale/dark
     // in light mode, deep/bright in dark mode (see T.band / T.on).
@@ -88,9 +89,11 @@ class TakiFrame extends StatelessWidget {
                           ),
                         ),
                         Align(
-                          alignment: Alignment.centerLeft,
+                          alignment: AlignmentDirectional.centerStart,
                           child: _RoundIconButton(
-                            icon: Icons.arrow_back_rounded,
+                            icon: rtl
+                                ? Icons.arrow_forward_rounded
+                                : Icons.arrow_back_rounded,
                             color: onBand,
                             onTap:
                                 onBack ?? () => Navigator.of(context).maybePop(),
@@ -98,9 +101,10 @@ class TakiFrame extends StatelessWidget {
                         ),
                         if (trailing != null)
                           Align(
-                            alignment: Alignment.centerRight,
+                            alignment: AlignmentDirectional.centerEnd,
                             child: Padding(
-                              padding: const EdgeInsets.only(right: 10),
+                              padding:
+                                  const EdgeInsetsDirectional.only(end: 10),
                               child: trailing,
                             ),
                           ),

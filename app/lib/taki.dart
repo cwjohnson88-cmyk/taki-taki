@@ -59,6 +59,12 @@ abstract final class T {
   static const double gutter = 16;
 }
 
+/// Whether a UI language code is written right-to-left (drives app-wide RTL).
+bool isRtlLang(String? code) {
+  final String c = (code ?? '').toLowerCase().split(RegExp(r'[-_]')).first;
+  return c == 'ar' || c == 'he' || c == 'iw' || c == 'fa' || c == 'ur';
+}
+
 /// A function's identity: label, icon, gradient top, and the base color that
 /// "carries into" its screen (header band, primary buttons, accents).
 class TakiFn {

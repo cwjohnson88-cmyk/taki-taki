@@ -120,7 +120,7 @@ class HomeHubScreen extends StatelessWidget {
         children: [
           const TakiLogo(size: 46, animateBlink: true),
           const SizedBox(width: 10),
-          const TakiWordmark(fontSize: 20, iColor1: T.indigo, iColor2: T.cyan),
+          TakiWordmark(fontSize: 20, iColor1: T.indigo, iColor2: T.cyan),
           const Spacer(),
           IconButton(
             onPressed: () =>

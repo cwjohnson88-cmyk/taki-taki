@@ -207,27 +207,45 @@ class _TranslationAppState extends State<TranslationApp>
   @override
   Widget build(BuildContext context) {
     final TurnMachine? machine = _machine;
-    // Flip the whole palette to match the OS setting before the tree builds.
-    T.dark = _brightness == Brightness.dark;
-    return MaterialApp(
-      title: 'Taki·Taki',
-      debugShowCheckedModeBanner: false,
-      navigatorKey: _navKey,
-      theme: takiTheme(),
-      darkTheme: takiTheme(dark: true),
-      themeMode: ThemeMode.system,
-      home: _showSplash
-          ? SplashScreen(
-              onDone: () {
-                if (mounted) setState(() => _showSplash = false);
-              })
-          : (machine == null
-              ? FirstRunScreen(onPicked: _onFirstRunPicked)
-              : HomeHubScreen(
-                  machine: machine,
-                  prefs: widget.prefs,
-                  phrasebook: widget.phrasebook,
-                )),
+    // The whole UI mirrors when the owner's language is right-to-left (Arabic…).
+    final bool rtl = isRtlLang(widget.prefs.nativeLang ?? widget.prefs.myLang);
+    // Appearance follows the Settings choice (System / Light / Dark).
+    return ValueListenableBuilder<String>(
+      valueListenable: widget.prefs.themeMode,
+      builder: (BuildContext context, String mode, _) {
+        final bool sysDark = _brightness == Brightness.dark;
+        final bool isDark =
+            mode == 'dark' ? true : (mode == 'light' ? false : sysDark);
+        final ThemeMode tm = mode == 'dark'
+            ? ThemeMode.dark
+            : (mode == 'light' ? ThemeMode.light : ThemeMode.system);
+        // Flip the whole palette before the tree builds.
+        T.dark = isDark;
+        return MaterialApp(
+          title: 'Taki·Taki',
+          debugShowCheckedModeBanner: false,
+          navigatorKey: _navKey,
+          theme: takiTheme(),
+          darkTheme: takiTheme(dark: true),
+          themeMode: tm,
+          builder: (BuildContext context, Widget? child) => Directionality(
+            textDirection: rtl ? TextDirection.rtl : TextDirection.ltr,
+            child: child!,
+          ),
+          home: _showSplash
+              ? SplashScreen(
+                  onDone: () {
+                    if (mounted) setState(() => _showSplash = false);
+                  })
+              : (machine == null
+                  ? FirstRunScreen(onPicked: _onFirstRunPicked)
+                  : HomeHubScreen(
+                      machine: machine,
+                      prefs: widget.prefs,
+                      phrasebook: widget.phrasebook,
+                    )),
+        );
+      },
     );
   }
 }

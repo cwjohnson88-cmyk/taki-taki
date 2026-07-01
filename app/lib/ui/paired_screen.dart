@@ -1020,7 +1020,9 @@ class _PairedScreenState extends State<PairedScreen> {
   /// A chat bubble: mine = tinted cyan on the right, theirs = surface on the left.
   Widget _bubble(_Msg m) {
     return Align(
-      alignment: m.mine ? Alignment.centerRight : Alignment.centerLeft,
+      alignment: m.mine
+          ? AlignmentDirectional.centerEnd
+          : AlignmentDirectional.centerStart,
       child: Container(
         margin: const EdgeInsets.only(bottom: 10),
         padding: const EdgeInsets.all(12),
