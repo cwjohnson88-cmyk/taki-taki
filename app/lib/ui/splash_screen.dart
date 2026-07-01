@@ -36,7 +36,7 @@ class _SplashScreenState extends State<SplashScreen>
     // Start the 3s hold only once the splash is actually on screen, so it's a
     // full three seconds of the branded splash (not counting the OS launch frame).
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      _timer = Timer(const Duration(seconds: 3), widget.onDone);
+      _timer = Timer(const Duration(seconds: 4), widget.onDone);
     });
   }
 
@@ -125,7 +125,10 @@ class _SweepWordmark extends StatelessWidget {
     return Stack(
       alignment: Alignment.center,
       children: [
-        const TakiWordmark(fontSize: fs, color: Colors.white, dot: T.cyan),
+        // Base sits slightly below full white so the sweeping band clearly flashes
+        // brighter as it passes (white-on-white would be invisible).
+        TakiWordmark(
+            fontSize: fs, color: Colors.white.withValues(alpha: 0.68), dot: T.cyan),
         AnimatedBuilder(
           animation: sweep,
           builder: (context, _) {
@@ -138,12 +141,14 @@ class _SweepWordmark extends StatelessWidget {
                 colors: const [
                   Colors.transparent,
                   Colors.white,
+                  Colors.white,
                   Colors.transparent,
                 ],
                 stops: [
-                  (c - 0.16).clamp(0.0, 1.0),
-                  c.clamp(0.0, 1.0),
-                  (c + 0.16).clamp(0.0, 1.0),
+                  (c - 0.20).clamp(0.0, 1.0),
+                  (c - 0.03).clamp(0.0, 1.0),
+                  (c + 0.03).clamp(0.0, 1.0),
+                  (c + 0.20).clamp(0.0, 1.0),
                 ],
               ).createShader(r),
               // A white silhouette of the wordmark; the shader keeps only the

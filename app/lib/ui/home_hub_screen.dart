@@ -233,27 +233,31 @@ class _FnTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: Colors.transparent,
-      borderRadius: BorderRadius.circular(T.rTile),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(T.rTile),
-        child: Ink(
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: const Alignment(-0.3, -1),
-              end: const Alignment(0.3, 1),
-              colors: [fn.top, fn.base],
-            ),
-            borderRadius: BorderRadius.circular(T.rTile),
-            boxShadow: [
-              BoxShadow(
-                  color: fn.base.withValues(alpha: 0.33),
-                  blurRadius: 14,
-                  offset: const Offset(0, 6)),
-            ],
-          ),
+    final BorderRadius radius = BorderRadius.circular(T.rTile);
+    // Outer box paints the rounded gradient + a soft rounded drop shadow. The
+    // inner Material is clipped to the SAME radius so the ink ripple can't spill
+    // into the corners — no leftover square nubs.
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: const Alignment(-0.3, -1),
+          end: const Alignment(0.3, 1),
+          colors: [fn.top, fn.base],
+        ),
+        borderRadius: radius,
+        boxShadow: [
+          BoxShadow(
+              color: fn.base.withValues(alpha: 0.33),
+              blurRadius: 14,
+              offset: const Offset(0, 6)),
+        ],
+      ),
+      child: Material(
+        type: MaterialType.transparency,
+        borderRadius: radius,
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
           child: Padding(
             padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
             child: Column(
