@@ -440,552 +440,2082 @@
       "en": "water",
       "t": "eau",
       "pron": "oh",
-      "ex": ""
+      "ex": "",
+      "gl": {
+        "ar": "ماء",
+        "zh": "水",
+        "fr": "eau",
+        "de": "Wasser",
+        "hi": "पानी",
+        "id": "air",
+        "it": "acqua",
+        "ja": "水",
+        "ko": "물",
+        "pt": "água",
+        "ru": "вода",
+        "es": "agua",
+        "th": "น้ำ",
+        "tr": "su",
+        "vi": "Nước"
+      }
     },
     {
       "deck": "Food & drink",
       "en": "coffee",
       "t": "café",
       "pron": "ka-FEH",
-      "ex": ""
+      "ex": "",
+      "gl": {
+        "ar": "قهوة",
+        "zh": "咖啡",
+        "fr": "café",
+        "de": "Kaffee",
+        "hi": "कॉफी",
+        "id": "kopi",
+        "it": "caffè",
+        "ja": "コーヒー",
+        "ko": "커피",
+        "pt": "café",
+        "ru": "кофе",
+        "es": "café",
+        "th": "กาแฟ",
+        "tr": "Kahve",
+        "vi": "cà phê"
+      }
     },
     {
       "deck": "Food & drink",
       "en": "beer",
       "t": "bière",
       "pron": "bee-AIR",
-      "ex": ""
+      "ex": "",
+      "gl": {
+        "ar": "جعة",
+        "zh": "啤酒",
+        "fr": "bière",
+        "de": "Bier",
+        "hi": "बियर",
+        "id": "bir",
+        "it": "birra",
+        "ja": "ビール",
+        "ko": "맥주",
+        "pt": "cerveja",
+        "ru": "пиво",
+        "es": "cerveza",
+        "th": "เบียร์",
+        "tr": "bira",
+        "vi": "bia"
+      }
     },
     {
       "deck": "Food & drink",
       "en": "wine",
       "t": "vin",
       "pron": "van",
-      "ex": ""
+      "ex": "",
+      "gl": {
+        "ar": "خمر",
+        "zh": "葡萄酒",
+        "fr": "vin",
+        "de": "Wein",
+        "hi": "शराब",
+        "id": "anggur",
+        "it": "vino",
+        "ja": "ワイン",
+        "ko": "와인",
+        "pt": "vinho",
+        "ru": "вино",
+        "es": "vino",
+        "th": "ไวน์",
+        "tr": "şarap",
+        "vi": "rượu "
+      }
     },
     {
       "deck": "Food & drink",
       "en": "chicken",
       "t": "poulet",
       "pron": "poo-LEH",
-      "ex": ""
+      "ex": "",
+      "gl": {
+        "ar": "فرخة",
+        "zh": "鸡",
+        "fr": "poulet",
+        "de": "Huhn",
+        "hi": "मुर्गा",
+        "id": "ayam",
+        "it": "pollo",
+        "ja": "チキン",
+        "ko": "닭",
+        "pt": "frango",
+        "ru": "курица",
+        "es": "pollo",
+        "th": "ไก่",
+        "tr": "tavuk",
+        "vi": "thịt gà"
+      }
     },
     {
       "deck": "Food & drink",
       "en": "meat",
       "t": "viande",
       "pron": "vee-AHND",
-      "ex": ""
+      "ex": "",
+      "gl": {
+        "ar": "لحمة",
+        "zh": "肉",
+        "fr": "viande",
+        "de": "Fleisch",
+        "hi": "मांस",
+        "id": "daging",
+        "it": "carne",
+        "ja": "肉",
+        "ko": "고기",
+        "pt": "carne",
+        "ru": "мясо",
+        "es": "carne",
+        "th": "เนื้อ",
+        "tr": "et",
+        "vi": "thịt"
+      }
     },
     {
       "deck": "Food & drink",
       "en": "bread",
       "t": "pain",
       "pron": "pan",
-      "ex": ""
+      "ex": "",
+      "gl": {
+        "ar": "خبز",
+        "zh": "面包",
+        "fr": "pain",
+        "de": "brot",
+        "hi": "रोटी",
+        "id": "roti",
+        "it": "pane",
+        "ja": "パン",
+        "ko": "빵",
+        "pt": "pão",
+        "ru": "хлеб",
+        "es": "pan",
+        "th": "ขนมปัง",
+        "tr": "ekmek",
+        "vi": "bánh mỳ"
+      }
     },
     {
       "deck": "Food & drink",
       "en": "rice",
       "t": "riz",
       "pron": "ree",
-      "ex": ""
+      "ex": "",
+      "gl": {
+        "ar": "أرز",
+        "zh": "米",
+        "fr": "riz",
+        "de": "Reis",
+        "hi": "चावल",
+        "id": "beras",
+        "it": "riso",
+        "ja": "米",
+        "ko": "쌀",
+        "pt": "arroz",
+        "ru": "рис",
+        "es": "arroz",
+        "th": "ข้าว",
+        "tr": "pirinç",
+        "vi": "cơm"
+      }
     },
     {
       "deck": "Food & drink",
       "en": "egg",
       "t": "œuf",
       "pron": "uhf",
-      "ex": ""
+      "ex": "",
+      "gl": {
+        "ar": "بيضة",
+        "zh": "蛋",
+        "fr": "œuf",
+        "de": "Ei",
+        "hi": "अंडा",
+        "id": "telur",
+        "it": "uovo",
+        "ja": "卵",
+        "ko": "계란",
+        "pt": "ovo",
+        "ru": "яйцо",
+        "es": "huevo",
+        "th": "ไข่",
+        "tr": "yumurta",
+        "vi": "trứng"
+      }
     },
     {
       "deck": "Food & drink",
       "en": "milk",
       "t": "lait",
       "pron": "leh",
-      "ex": ""
+      "ex": "",
+      "gl": {
+        "ar": "لبن",
+        "zh": "牛奶",
+        "fr": "lait",
+        "de": "Milch",
+        "hi": "दूध",
+        "id": "susu",
+        "it": "latte",
+        "ja": "牛乳",
+        "ko": "우유",
+        "pt": "leite",
+        "ru": "молоко",
+        "es": "leche",
+        "th": "น้ำนม",
+        "tr": "süt",
+        "vi": "sữa"
+      }
     },
     {
       "deck": "Food & drink",
       "en": "tea",
       "t": "thé",
       "pron": "teh",
-      "ex": ""
+      "ex": "",
+      "gl": {
+        "ar": "شاي",
+        "zh": "茶",
+        "fr": "thé",
+        "de": "Tee",
+        "hi": "चाय",
+        "id": "teh",
+        "it": "tè",
+        "ja": "お茶",
+        "ko": "차",
+        "pt": "chá",
+        "ru": "чай",
+        "es": "té",
+        "th": "ชา",
+        "tr": "çay",
+        "vi": "trà"
+      }
     },
     {
       "deck": "Food & drink",
       "en": "cheese",
       "t": "fromage",
       "pron": "fro-MAHZH",
-      "ex": ""
+      "ex": "",
+      "gl": {
+        "ar": "الجبن",
+        "zh": "奶酪",
+        "fr": "fromage",
+        "de": "Käse",
+        "hi": "पनीर",
+        "id": "keju",
+        "it": "formaggio",
+        "ja": "チーズ",
+        "ko": "치즈",
+        "pt": "queijo",
+        "ru": "сыр",
+        "es": "queso",
+        "th": "ชีส",
+        "tr": "peynir",
+        "vi": "phô mai"
+      }
     },
     {
       "deck": "Getting around",
       "en": "where?",
       "t": "où ?",
       "pron": "oo",
-      "ex": ""
+      "ex": "",
+      "gl": {
+        "ar": "أين؟",
+        "zh": "在哪里？",
+        "fr": "où?",
+        "de": "Wo?",
+        "hi": "कहाँ?",
+        "id": "Di mana?",
+        "it": "Dove?",
+        "ja": "どこ？",
+        "ko": "어디?",
+        "pt": "onde?",
+        "ru": "где?",
+        "es": "¿dónde?",
+        "th": "ที่ไหน?",
+        "tr": "Neresi?",
+        "vi": "Ở đâu?"
+      }
     },
     {
       "deck": "Getting around",
       "en": "bathroom",
       "t": "toilettes",
       "pron": "twah-LET",
-      "ex": ""
+      "ex": "",
+      "gl": {
+        "ar": "حمام",
+        "zh": "浴室",
+        "fr": "salle de bain",
+        "de": "Badezimmer",
+        "hi": "स्नानघर",
+        "id": "kamar mandi",
+        "it": "bagno",
+        "ja": "バスルーム",
+        "ko": "화장실",
+        "pt": "banheiro",
+        "ru": "ванная комната",
+        "es": "baño",
+        "th": "ห้องน้ำ",
+        "tr": "banyo",
+        "vi": "phòng tắm"
+      }
     },
     {
       "deck": "Getting around",
       "en": "street",
       "t": "rue",
       "pron": "rew",
-      "ex": ""
+      "ex": "",
+      "gl": {
+        "ar": "شارع",
+        "zh": "街道",
+        "fr": "rue",
+        "de": "Straße",
+        "hi": "गली",
+        "id": "jalan",
+        "it": "strada",
+        "ja": "通り",
+        "ko": "거리",
+        "pt": "rua",
+        "ru": "улица",
+        "es": "calle",
+        "th": "ถนน",
+        "tr": "sokak",
+        "vi": "đường phố"
+      }
     },
     {
       "deck": "Getting around",
       "en": "bus",
       "t": "bus",
       "pron": "bews",
-      "ex": ""
+      "ex": "",
+      "gl": {
+        "ar": "حافلة",
+        "zh": "公共汽车",
+        "fr": "bus",
+        "de": "Bus",
+        "hi": "बस",
+        "id": "bis",
+        "it": "autobus",
+        "ja": "バス",
+        "ko": "버스",
+        "pt": "ônibus",
+        "ru": "автобус",
+        "es": "autobús",
+        "th": "รสบัส",
+        "tr": "otobüs",
+        "vi": "xe buýt"
+      }
     },
     {
       "deck": "Getting around",
       "en": "train",
       "t": "train",
       "pron": "tran",
-      "ex": ""
+      "ex": "",
+      "gl": {
+        "ar": "يدرب",
+        "zh": "火车",
+        "fr": "former",
+        "de": "Zug",
+        "hi": "रेलगाड़ी",
+        "id": "kereta",
+        "it": "treno",
+        "ja": "電車",
+        "ko": "기차",
+        "pt": "trem",
+        "ru": "тренироваться",
+        "es": "tren",
+        "th": "รถไฟ",
+        "tr": "tren",
+        "vi": "xe lửa"
+      }
     },
     {
       "deck": "Getting around",
       "en": "ticket",
       "t": "billet",
       "pron": "bee-YEH",
-      "ex": ""
+      "ex": "",
+      "gl": {
+        "ar": "تذكرة",
+        "zh": "票",
+        "fr": "billet",
+        "de": "Ticket",
+        "hi": "टिकट",
+        "id": "tiket",
+        "it": "biglietto",
+        "ja": "チケット",
+        "ko": "표",
+        "pt": "bilhete",
+        "ru": "билет",
+        "es": "boleto",
+        "th": "ตั๋ว",
+        "tr": "bilet",
+        "vi": "vé"
+      }
     },
     {
       "deck": "Getting around",
       "en": "airport",
       "t": "aéroport",
       "pron": "a-ay-ro-POR",
-      "ex": ""
+      "ex": "",
+      "gl": {
+        "ar": "مطار",
+        "zh": "飞机场",
+        "fr": "aéroport",
+        "de": "Flughafen",
+        "hi": "एयरपोर्ट",
+        "id": "bandara",
+        "it": "aeroporto",
+        "ja": "空港",
+        "ko": "공항",
+        "pt": "aeroporto",
+        "ru": "аэропорт",
+        "es": "aeropuerto",
+        "th": "สนามบิน",
+        "tr": "havalimanı",
+        "vi": "sân bay"
+      }
     },
     {
       "deck": "Getting around",
       "en": "hotel",
       "t": "hôtel",
       "pron": "oh-TEL",
-      "ex": ""
+      "ex": "",
+      "gl": {
+        "ar": "الفندق",
+        "zh": "酒店",
+        "fr": "hôtel",
+        "de": "Hotel",
+        "hi": "होटल",
+        "id": "hotel",
+        "it": "hotel",
+        "ja": "ホテル",
+        "ko": "호텔",
+        "pt": "hotel",
+        "ru": "отель",
+        "es": "hotel",
+        "th": "โรงแรม",
+        "tr": "otel",
+        "vi": "khách sạn"
+      }
     },
     {
       "deck": "Getting around",
       "en": "left",
       "t": "gauche",
       "pron": "gohsh",
-      "ex": ""
+      "ex": "",
+      "gl": {
+        "ar": "غادر",
+        "zh": "左边",
+        "fr": "gauche",
+        "de": "links",
+        "hi": "बाएं",
+        "id": "kiri",
+        "it": "Sinistra",
+        "ja": "左",
+        "ko": "왼쪽",
+        "pt": "esquerda",
+        "ru": "левый",
+        "es": "izquierda",
+        "th": "ซ้าย",
+        "tr": "sol",
+        "vi": "bên trái"
+      }
     },
     {
       "deck": "Getting around",
       "en": "right",
       "t": "droite",
       "pron": "drwaht",
-      "ex": ""
+      "ex": "",
+      "gl": {
+        "ar": "يمين",
+        "zh": "正确的",
+        "fr": "droite",
+        "de": "Rechts",
+        "hi": "सही",
+        "id": "Kanan",
+        "it": "Giusto",
+        "ja": "右",
+        "ko": "오른쪽",
+        "pt": "certo",
+        "ru": "верно",
+        "es": "bien",
+        "th": "ขวา",
+        "tr": "Sağ",
+        "vi": "Phải"
+      }
     },
     {
       "deck": "Getting around",
       "en": "here",
       "t": "ici",
       "pron": "ee-SEE",
-      "ex": ""
+      "ex": "",
+      "gl": {
+        "ar": "هنا",
+        "zh": "这里",
+        "fr": "ici",
+        "de": "Hier",
+        "hi": "यहाँ",
+        "id": "Di Sini",
+        "it": "Qui",
+        "ja": "ここ",
+        "ko": "여기",
+        "pt": "aqui",
+        "ru": "здесь",
+        "es": "aquí",
+        "th": "ที่นี่",
+        "tr": "Burada",
+        "vi": "đây"
+      }
     },
     {
       "deck": "Getting around",
       "en": "there",
       "t": "là",
       "pron": "lah",
-      "ex": ""
+      "ex": "",
+      "gl": {
+        "ar": "هناك",
+        "zh": "那里",
+        "fr": "là",
+        "de": "Dort",
+        "hi": "वहाँ",
+        "id": "di sana",
+        "it": "Là",
+        "ja": "そこには",
+        "ko": "거기",
+        "pt": "lá",
+        "ru": "там",
+        "es": "allá",
+        "th": "ที่นั่น",
+        "tr": "Orası",
+        "vi": "ở đó"
+      }
     },
     {
       "deck": "Time",
       "en": "today",
       "t": "aujourd'hui",
       "pron": "oh-zhoor-DWEE",
-      "ex": ""
+      "ex": "",
+      "gl": {
+        "ar": "اليوم",
+        "zh": "今天",
+        "fr": "aujourd'hui",
+        "de": "Heute",
+        "hi": "आज",
+        "id": "Hari ini",
+        "it": "Oggi",
+        "ja": "今日",
+        "ko": "오늘",
+        "pt": "hoje",
+        "ru": "сегодня",
+        "es": "hoy",
+        "th": "วันนี้",
+        "tr": "Bugün",
+        "vi": "Hôm nay"
+      }
     },
     {
       "deck": "Time",
       "en": "tomorrow",
       "t": "demain",
       "pron": "duh-MAN",
-      "ex": ""
+      "ex": "",
+      "gl": {
+        "ar": "غداً",
+        "zh": "明天",
+        "fr": "demain",
+        "de": "morgen",
+        "hi": "कल",
+        "id": "besok",
+        "it": "Domani",
+        "ja": "明日",
+        "ko": "내일",
+        "pt": "amanhã",
+        "ru": "завтра",
+        "es": "mañana",
+        "th": "พรุ่งนี้",
+        "tr": "Yarın",
+        "vi": "Ngày mai"
+      }
     },
     {
       "deck": "Time",
       "en": "yesterday",
       "t": "hier",
       "pron": "ee-AIR",
-      "ex": ""
+      "ex": "",
+      "gl": {
+        "ar": "أمس",
+        "zh": "昨天",
+        "fr": "hier",
+        "de": "gestern",
+        "hi": "कल",
+        "id": "Kemarin",
+        "it": "Ieri",
+        "ja": "昨日",
+        "ko": "어제",
+        "pt": "ontem",
+        "ru": "вчера",
+        "es": "ayer",
+        "th": "เมื่อวาน",
+        "tr": "Dün",
+        "vi": "Hôm qua"
+      }
     },
     {
       "deck": "Time",
       "en": "now",
       "t": "maintenant",
       "pron": "man-tuh-NAHN",
-      "ex": ""
+      "ex": "",
+      "gl": {
+        "ar": "الآن",
+        "zh": "现在",
+        "fr": "maintenant",
+        "de": "Jetzt",
+        "hi": "अब",
+        "id": "Sekarang",
+        "it": "Ora",
+        "ja": "今",
+        "ko": "지금",
+        "pt": "agora",
+        "ru": "сейчас",
+        "es": "ahora",
+        "th": "ตอนนี้",
+        "tr": "Şimdi",
+        "vi": "Hiện nay"
+      }
     },
     {
       "deck": "Time",
       "en": "day",
       "t": "jour",
       "pron": "zhoor",
-      "ex": ""
+      "ex": "",
+      "gl": {
+        "ar": "يوم",
+        "zh": "天",
+        "fr": "jour",
+        "de": "Tag",
+        "hi": "दिन",
+        "id": "hari",
+        "it": "giorno",
+        "ja": "日",
+        "ko": "낮",
+        "pt": "dia",
+        "ru": "день",
+        "es": "día",
+        "th": "วัน",
+        "tr": "gün",
+        "vi": "ngày"
+      }
     },
     {
       "deck": "Time",
       "en": "night",
       "t": "nuit",
       "pron": "nwee",
-      "ex": ""
+      "ex": "",
+      "gl": {
+        "ar": "ليلة",
+        "zh": "夜晚",
+        "fr": "nuit",
+        "de": "Nacht",
+        "hi": "रात",
+        "id": "malam",
+        "it": "notte",
+        "ja": "夜",
+        "ko": "밤",
+        "pt": "noite",
+        "ru": "ночь",
+        "es": "noche",
+        "th": "กลางคืน",
+        "tr": "gece",
+        "vi": "đêm"
+      }
     },
     {
       "deck": "Time",
       "en": "morning",
       "t": "matin",
       "pron": "ma-TAN",
-      "ex": ""
+      "ex": "",
+      "gl": {
+        "ar": "صباح",
+        "zh": "早晨",
+        "fr": "matin",
+        "de": "Morgen",
+        "hi": "सुबह",
+        "id": "Pagi",
+        "it": "Mattina",
+        "ja": "朝",
+        "ko": "아침",
+        "pt": "manhã",
+        "ru": "утро",
+        "es": "mañana",
+        "th": "เช้า",
+        "tr": "Sabah",
+        "vi": "buổi sáng"
+      }
     },
     {
       "deck": "Time",
       "en": "evening",
       "t": "soir",
       "pron": "swahr",
-      "ex": ""
+      "ex": "",
+      "gl": {
+        "ar": "مساء",
+        "zh": "晚上",
+        "fr": "soirée",
+        "de": "Abend",
+        "hi": "शाम",
+        "id": "malam",
+        "it": "sera",
+        "ja": "夕方",
+        "ko": "저녁",
+        "pt": "noite",
+        "ru": "вечер",
+        "es": "noche",
+        "th": "ตอนเย็น",
+        "tr": "akşam",
+        "vi": "buổi tối"
+      }
     },
     {
       "deck": "Common verbs",
       "en": "to be",
       "t": "être",
       "pron": "EH-truh",
-      "ex": "je suis (I am)"
+      "ex": "je suis (I am)",
+      "gl": {
+        "ar": "يكون",
+        "zh": "是",
+        "fr": "être",
+        "de": "zu sein",
+        "hi": "होना",
+        "id": "menjadi",
+        "it": "essere",
+        "ja": "である",
+        "ko": "장차 ~ 가 되는",
+        "pt": "ser",
+        "ru": "быть",
+        "es": "ser",
+        "th": "จะเป็น",
+        "tr": "olmak",
+        "vi": "để được"
+      }
     },
     {
       "deck": "Common verbs",
       "en": "to have",
       "t": "avoir",
       "pron": "a-VWAHR",
-      "ex": "j'ai (I have)"
+      "ex": "j'ai (I have)",
+      "gl": {
+        "ar": "أن يكون لديك",
+        "zh": "拥有",
+        "fr": "avoir",
+        "de": "haben",
+        "hi": "रखने के लिए",
+        "id": "memiliki",
+        "it": "Che hanno",
+        "ja": "持つ",
+        "ko": "가지다",
+        "pt": "ter",
+        "ru": "иметь",
+        "es": "tener",
+        "th": "ที่จะมี",
+        "tr": "sahip olmak",
+        "vi": "để có"
+      }
     },
     {
       "deck": "Common verbs",
       "en": "to want",
       "t": "vouloir",
       "pron": "voo-LWAHR",
-      "ex": "je veux (I want)"
+      "ex": "je veux (I want)",
+      "gl": {
+        "ar": "أن ترغب",
+        "zh": "想要",
+        "fr": "vouloir",
+        "de": "wollen",
+        "hi": "चाहने के लिए",
+        "id": "ingin",
+        "it": "volere",
+        "ja": "欲しい",
+        "ko": "원하다",
+        "pt": "querer",
+        "ru": "желать",
+        "es": "querer",
+        "th": "ต้องการ",
+        "tr": "istemek",
+        "vi": "muốn"
+      }
     },
     {
       "deck": "Common verbs",
       "en": "to go",
       "t": "aller",
       "pron": "a-LEH",
-      "ex": "je vais (I go)"
+      "ex": "je vais (I go)",
+      "gl": {
+        "ar": "للذهاب",
+        "zh": "去",
+        "fr": "aller",
+        "de": "zum Mitnehmen",
+        "hi": "चल देना",
+        "id": "untuk pergi",
+        "it": "andare",
+        "ja": "持ち帰り",
+        "ko": "가다",
+        "pt": "ir",
+        "ru": "на дорогу",
+        "es": "ir",
+        "th": "ไป",
+        "tr": "gitmek",
+        "vi": "đi"
+      }
     },
     {
       "deck": "Common verbs",
       "en": "to eat",
       "t": "manger",
       "pron": "mahn-ZHEH",
-      "ex": "je mange (I eat)"
+      "ex": "je mange (I eat)",
+      "gl": {
+        "ar": "للأكل",
+        "zh": "吃",
+        "fr": "manger",
+        "de": "zum Essen",
+        "hi": "को खाने के",
+        "id": "untuk makan",
+        "it": "mangiare",
+        "ja": "食べる",
+        "ko": "먹다",
+        "pt": "para comer",
+        "ru": "есть",
+        "es": "para comer",
+        "th": "กิน",
+        "tr": "yemek",
+        "vi": "để ăn"
+      }
     },
     {
       "deck": "Common verbs",
       "en": "to drink",
       "t": "boire",
       "pron": "bwahr",
-      "ex": "je bois (I drink)"
+      "ex": "je bois (I drink)",
+      "gl": {
+        "ar": "للشرب",
+        "zh": "喝",
+        "fr": "boire",
+        "de": "zum Trinken",
+        "hi": "पीने के लिए",
+        "id": "untuk minum",
+        "it": "bere",
+        "ja": "飲む",
+        "ko": "마시다",
+        "pt": "para beber",
+        "ru": "пить",
+        "es": "beber",
+        "th": "ดื่ม",
+        "tr": "içmek",
+        "vi": "để uống"
+      }
     },
     {
       "deck": "Common verbs",
       "en": "to speak",
       "t": "parler",
       "pron": "par-LEH",
-      "ex": "je parle (I speak)"
+      "ex": "je parle (I speak)",
+      "gl": {
+        "ar": "للتحدث",
+        "zh": "说话",
+        "fr": "parler",
+        "de": "sprechen",
+        "hi": "बात करने के लिए",
+        "id": "untuk berbicara",
+        "it": "parlare",
+        "ja": "話す",
+        "ko": "말하다",
+        "pt": "falar",
+        "ru": "говорить",
+        "es": "hablar",
+        "th": "พูด",
+        "tr": "konuşmak",
+        "vi": "để nói"
+      }
     },
     {
       "deck": "Common verbs",
       "en": "to do / make",
       "t": "faire",
       "pron": "fair",
-      "ex": "je fais (I do)"
+      "ex": "je fais (I do)",
+      "gl": {
+        "ar": "أن يفعل / يصنع",
+        "zh": "做/制作",
+        "fr": "faire / réaliser",
+        "de": "zu tun / machen",
+        "hi": "करना / बनाना",
+        "id": "melakukan / membuat",
+        "it": "fare / realizzare",
+        "ja": "する／作る",
+        "ko": "하다 / 만들다",
+        "pt": "fazer / realizar",
+        "ru": "делать / создавать",
+        "es": "hacer / realizar",
+        "th": "ทำ / สร้าง",
+        "tr": "yapmak / oluşturmak",
+        "vi": "làm/thực hiện"
+      }
     },
     {
       "deck": "Common verbs",
       "en": "to come",
       "t": "venir",
       "pron": "vuh-NEER",
-      "ex": "je viens (I come)"
+      "ex": "je viens (I come)",
+      "gl": {
+        "ar": "إلى اللقاء",
+        "zh": "即将到来",
+        "fr": "à venir",
+        "de": "wird kommen",
+        "hi": "आने के",
+        "id": "akan datang",
+        "it": "a venire",
+        "ja": "近日公開",
+        "ko": "오다",
+        "pt": "por vir",
+        "ru": "придёт",
+        "es": "venir",
+        "th": "ที่จะมาถึง",
+        "tr": "gelecek",
+        "vi": "sắp tới"
+      }
     },
     {
       "deck": "Common verbs",
       "en": "to see",
       "t": "voir",
       "pron": "vwahr",
-      "ex": "je vois (I see)"
+      "ex": "je vois (I see)",
+      "gl": {
+        "ar": "لترى",
+        "zh": "查看",
+        "fr": "voir",
+        "de": "um zu sehen",
+        "hi": "देखने के लिए",
+        "id": "untuk melihat",
+        "it": "da vedere",
+        "ja": "見る",
+        "ko": "보기 위해",
+        "pt": "ver",
+        "ru": "чтобы увидеть",
+        "es": "ver",
+        "th": "เพื่อดู",
+        "tr": "görmek için",
+        "vi": "để xem"
+      }
     },
     {
       "deck": "Fruit",
       "en": "banana",
       "t": "banane",
       "pron": "ba-NAN",
-      "ex": ""
+      "ex": "",
+      "gl": {
+        "ar": "موز",
+        "zh": "香蕉",
+        "fr": "banane",
+        "de": "Banane",
+        "hi": "केला",
+        "id": "pisang",
+        "it": "banana",
+        "ja": "バナナ",
+        "ko": "바나나",
+        "pt": "banana",
+        "ru": "банан",
+        "es": "banana",
+        "th": "กล้วย",
+        "tr": "muz",
+        "vi": "chuối"
+      }
     },
     {
       "deck": "Fruit",
       "en": "apple",
       "t": "pomme",
       "pron": "pom",
-      "ex": ""
+      "ex": "",
+      "gl": {
+        "ar": "تفاحة",
+        "zh": "苹果",
+        "fr": "pomme",
+        "de": "Apfel",
+        "hi": "सेब",
+        "id": "apel",
+        "it": "mela",
+        "ja": "りんご",
+        "ko": "사과",
+        "pt": "maçã",
+        "ru": "яблоко",
+        "es": "manzana",
+        "th": "แอปเปิล",
+        "tr": "elma",
+        "vi": "quả táo"
+      }
     },
     {
       "deck": "Fruit",
       "en": "orange",
       "t": "orange",
       "pron": "o-RAHNZH",
-      "ex": ""
+      "ex": "",
+      "gl": {
+        "ar": "البرتقالي",
+        "zh": "橙子",
+        "fr": "orange",
+        "de": "orange",
+        "hi": "नारंगी",
+        "id": "oranye",
+        "it": "arancia",
+        "ja": "オレンジ",
+        "ko": "주황색",
+        "pt": "laranja",
+        "ru": "апельсин",
+        "es": "naranja",
+        "th": "ส้ม",
+        "tr": "turuncu",
+        "vi": "quả cam"
+      }
     },
     {
       "deck": "Fruit",
       "en": "strawberry",
       "t": "fraise",
       "pron": "frez",
-      "ex": ""
+      "ex": "",
+      "gl": {
+        "ar": "الفراولة",
+        "zh": "草莓",
+        "fr": "fraise",
+        "de": "Erdbeere",
+        "hi": "स्ट्रॉबेरी",
+        "id": "stroberi",
+        "it": "fragola",
+        "ja": "いちご",
+        "ko": "딸기",
+        "pt": "morango",
+        "ru": "клубника",
+        "es": "fresa",
+        "th": "สตรอว์เบอร์รี",
+        "tr": "çilek",
+        "vi": "quả dâu"
+      }
     },
     {
       "deck": "Fruit",
       "en": "watermelon",
       "t": "pastèque",
       "pron": "pas-TEK",
-      "ex": ""
+      "ex": "",
+      "gl": {
+        "ar": "بطيخ",
+        "zh": "西瓜",
+        "fr": "pastèque",
+        "de": "Wassermelone",
+        "hi": "तरबूज",
+        "id": "semangka",
+        "it": "anguria",
+        "ja": "スイカ",
+        "ko": "수박",
+        "pt": "melancia",
+        "ru": "арбуз",
+        "es": "sandía",
+        "th": "แตงโม",
+        "tr": "karpuz",
+        "vi": "dưa hấu"
+      }
     },
     {
       "deck": "Fruit",
       "en": "mango",
       "t": "mangue",
       "pron": "mahng",
-      "ex": ""
+      "ex": "",
+      "gl": {
+        "ar": "مانجو",
+        "zh": "芒果",
+        "fr": "mangue",
+        "de": "Mango",
+        "hi": "आम",
+        "id": "buah mangga",
+        "it": "Mango",
+        "ja": "マンゴー",
+        "ko": "망고",
+        "pt": "manga",
+        "ru": "манго",
+        "es": "mango",
+        "th": "มะม่วง",
+        "tr": "Mango",
+        "vi": "quả xoài"
+      }
     },
     {
       "deck": "Fruit",
       "en": "grape",
       "t": "raisin",
       "pron": "reh-ZAN",
-      "ex": ""
+      "ex": "",
+      "gl": {
+        "ar": "عنب",
+        "zh": "葡萄",
+        "fr": "raisin",
+        "de": "Traube",
+        "hi": "अंगूर",
+        "id": "anggur",
+        "it": "uva",
+        "ja": "グレープ",
+        "ko": "포도",
+        "pt": "uva",
+        "ru": "виноград",
+        "es": "uva",
+        "th": "องุ่น",
+        "tr": "üzüm",
+        "vi": "quả nho"
+      }
     },
     {
       "deck": "Fruit",
       "en": "pineapple",
       "t": "ananas",
       "pron": "a-na-NAH",
-      "ex": ""
+      "ex": "",
+      "gl": {
+        "ar": "أناناس",
+        "zh": "菠萝",
+        "fr": "ananas",
+        "de": "Ananas",
+        "hi": "अनानास",
+        "id": "nanas",
+        "it": "ananas",
+        "ja": "パイナップル",
+        "ko": "파인애플",
+        "pt": "abacaxi",
+        "ru": "ананас",
+        "es": "piña",
+        "th": "สัปปะรด",
+        "tr": "ananas",
+        "vi": "quả dứa"
+      }
     },
     {
       "deck": "Fruit",
       "en": "lemon",
       "t": "citron",
       "pron": "see-TROHN",
-      "ex": ""
+      "ex": "",
+      "gl": {
+        "ar": "ليمون",
+        "zh": "柠檬",
+        "fr": "citron",
+        "de": "Zitrone",
+        "hi": "नींबू",
+        "id": "jeruk nipis",
+        "it": "limone",
+        "ja": "レモン",
+        "ko": "레몬",
+        "pt": "limão",
+        "ru": "лимон",
+        "es": "limón",
+        "th": "มะนาว",
+        "tr": "limon",
+        "vi": "chanh vàng"
+      }
     },
     {
       "deck": "Fruit",
       "en": "peach",
       "t": "pêche",
       "pron": "pesh",
-      "ex": ""
+      "ex": "",
+      "gl": {
+        "ar": "خَوخ",
+        "zh": "桃",
+        "fr": "pêche",
+        "de": "Pfirsich",
+        "hi": "आड़ू",
+        "id": "persik",
+        "it": "pesca",
+        "ja": "桃",
+        "ko": "복숭아",
+        "pt": "pêssego",
+        "ru": "персик",
+        "es": "durazno",
+        "th": "พีช",
+        "tr": "şeftali",
+        "vi": "quả đào"
+      }
     },
     {
       "deck": "Animals",
       "en": "dog",
       "t": "chien",
       "pron": "shee-AN",
-      "ex": ""
+      "ex": "",
+      "gl": {
+        "ar": "كلب",
+        "zh": "狗",
+        "fr": "chien",
+        "de": "Hund",
+        "hi": "कुत्ता",
+        "id": "anjing",
+        "it": "cane",
+        "ja": "犬",
+        "ko": "개",
+        "pt": "cachorro",
+        "ru": "собака",
+        "es": "perro",
+        "th": "สุนัข",
+        "tr": "köpek",
+        "vi": "chó"
+      }
     },
     {
       "deck": "Animals",
       "en": "cat",
       "t": "chat",
       "pron": "shah",
-      "ex": ""
+      "ex": "",
+      "gl": {
+        "ar": "قطة",
+        "zh": "猫",
+        "fr": "chat",
+        "de": "Katze",
+        "hi": "बिल्ली",
+        "id": "kucing",
+        "it": "gatto",
+        "ja": "猫",
+        "ko": "고양이",
+        "pt": "gato",
+        "ru": "кот",
+        "es": "gato",
+        "th": "แมว",
+        "tr": "kedi",
+        "vi": "con mèo"
+      }
     },
     {
       "deck": "Animals",
       "en": "bird",
       "t": "oiseau",
       "pron": "wah-ZOH",
-      "ex": ""
+      "ex": "",
+      "gl": {
+        "ar": "طائر",
+        "zh": "鸟",
+        "fr": "oiseau",
+        "de": "Vogel",
+        "hi": "चिड़िया",
+        "id": "burung",
+        "it": "uccello",
+        "ja": "鳥",
+        "ko": "새",
+        "pt": "pássaro",
+        "ru": "птица",
+        "es": "pájaro",
+        "th": "นก",
+        "tr": "kuş",
+        "vi": "chim"
+      }
     },
     {
       "deck": "Animals",
       "en": "fish",
       "t": "poisson",
       "pron": "pwah-SOHN",
-      "ex": ""
+      "ex": "",
+      "gl": {
+        "ar": "سمكة",
+        "zh": "鱼",
+        "fr": "poisson",
+        "de": "Fisch",
+        "hi": "मछली",
+        "id": "ikan",
+        "it": "pescare",
+        "ja": "魚",
+        "ko": "물고기",
+        "pt": "peixe",
+        "ru": "рыба",
+        "es": "pez",
+        "th": "ปลา",
+        "tr": "balık",
+        "vi": "cá"
+      }
     },
     {
       "deck": "Animals",
       "en": "horse",
       "t": "cheval",
       "pron": "shuh-VAL",
-      "ex": ""
+      "ex": "",
+      "gl": {
+        "ar": "حصان",
+        "zh": "马",
+        "fr": "cheval",
+        "de": "Pferd",
+        "hi": "घोड़ा",
+        "id": "kuda",
+        "it": "cavallo",
+        "ja": "馬",
+        "ko": "말",
+        "pt": "cavalo",
+        "ru": "лошадь",
+        "es": "caballo",
+        "th": "ม้า",
+        "tr": "atış",
+        "vi": "ngựa"
+      }
     },
     {
       "deck": "Animals",
       "en": "cow",
       "t": "vache",
       "pron": "vash",
-      "ex": ""
+      "ex": "",
+      "gl": {
+        "ar": "بقرة",
+        "zh": "奶牛",
+        "fr": "vache",
+        "de": "Kuh",
+        "hi": "गाय",
+        "id": "sapi",
+        "it": "mucca",
+        "ja": "牛",
+        "ko": "암소",
+        "pt": "vaca",
+        "ru": "корова",
+        "es": "vaca",
+        "th": "วัว",
+        "tr": "inek",
+        "vi": "con bò"
+      }
     },
     {
       "deck": "Animals",
       "en": "hen",
       "t": "poule",
       "pron": "pool",
-      "ex": ""
+      "ex": "",
+      "gl": {
+        "ar": "دجاجة",
+        "zh": "母鸡",
+        "fr": "poule",
+        "de": "Henne",
+        "hi": "ब",
+        "id": "induk ayam",
+        "it": "gallina",
+        "ja": "雌鶏",
+        "ko": "암탉",
+        "pt": "galinha",
+        "ru": "курица",
+        "es": "gallina",
+        "th": "ไก่",
+        "tr": "tavuk",
+        "vi": "gà mái"
+      }
     },
     {
       "deck": "Animals",
       "en": "pig",
       "t": "cochon",
       "pron": "ko-SHOHN",
-      "ex": ""
+      "ex": "",
+      "gl": {
+        "ar": "خنزير",
+        "zh": "猪",
+        "fr": "cochon",
+        "de": "Schwein",
+        "hi": "सुअर",
+        "id": "babi",
+        "it": "maiale",
+        "ja": "豚",
+        "ko": "돼지",
+        "pt": "porco",
+        "ru": "свинья",
+        "es": "cerdo",
+        "th": "หมู",
+        "tr": "domuz",
+        "vi": "con lợn"
+      }
     },
     {
       "deck": "Animals",
       "en": "snake",
       "t": "serpent",
       "pron": "sair-PAHN",
-      "ex": ""
+      "ex": "",
+      "gl": {
+        "ar": "ثعبان",
+        "zh": "蛇",
+        "fr": "serpent",
+        "de": "Schlange",
+        "hi": "साँप",
+        "id": "ular",
+        "it": "serpente",
+        "ja": "蛇",
+        "ko": "뱀",
+        "pt": "cobra",
+        "ru": "змея",
+        "es": "serpiente",
+        "th": "งู",
+        "tr": "yılan",
+        "vi": "rắn"
+      }
     },
     {
       "deck": "Animals",
       "en": "spider",
       "t": "araignée",
       "pron": "a-ren-YEH",
-      "ex": ""
+      "ex": "",
+      "gl": {
+        "ar": "عنكبوت",
+        "zh": "蜘蛛",
+        "fr": "araignée",
+        "de": "Spinne",
+        "hi": "मकड़ी",
+        "id": "laba-laba",
+        "it": "ragno",
+        "ja": "スパイダー",
+        "ko": "거미",
+        "pt": "aranha",
+        "ru": "паук",
+        "es": "araña",
+        "th": "แมงมุม",
+        "tr": "örümcek",
+        "vi": "nhện"
+      }
     },
     {
       "deck": "Places",
       "en": "hospital",
       "t": "hôpital",
       "pron": "oh-pee-TAL",
-      "ex": ""
+      "ex": "",
+      "gl": {
+        "ar": "مستشفى",
+        "zh": "医院",
+        "fr": "hôpital",
+        "de": "Krankenhaus",
+        "hi": "अस्पताल",
+        "id": "RSUD",
+        "it": "Ospedale",
+        "ja": "病院",
+        "ko": "병원",
+        "pt": "hospital",
+        "ru": "больница",
+        "es": "hospital",
+        "th": "โรงพยาบาล",
+        "tr": "hastane",
+        "vi": "bệnh viện"
+      }
     },
     {
       "deck": "Places",
       "en": "police station",
       "t": "commissariat",
       "pron": "ko-mee-sa-ree-AH",
-      "ex": ""
+      "ex": "",
+      "gl": {
+        "ar": "مركز الشرطة",
+        "zh": "警察局",
+        "fr": "poste de police",
+        "de": "Polizeistation",
+        "hi": "पुलिस स्टेशन",
+        "id": "kantor polisi",
+        "it": "stazione di polizia",
+        "ja": "警察署",
+        "ko": "경찰서",
+        "pt": "delegacia de polícia",
+        "ru": "полицейский участок",
+        "es": "comisaría de policía",
+        "th": "สถานีตำรวจ",
+        "tr": "polis karakolu",
+        "vi": "đồn cảnh sát"
+      }
     },
     {
       "deck": "Places",
       "en": "pharmacy",
       "t": "pharmacie",
       "pron": "far-ma-SEE",
-      "ex": ""
+      "ex": "",
+      "gl": {
+        "ar": "صيدلية",
+        "zh": "药店",
+        "fr": "pharmacie",
+        "de": "Apotheke",
+        "hi": "फार्मेसी",
+        "id": "farmasi",
+        "it": "farmacia",
+        "ja": "薬局",
+        "ko": "약국",
+        "pt": "farmácia",
+        "ru": "аптека",
+        "es": "farmacia",
+        "th": "ร้านขายยา",
+        "tr": "eczane",
+        "vi": "nhà thuốc"
+      }
     },
     {
       "deck": "Places",
       "en": "bank",
       "t": "banque",
       "pron": "bahnk",
-      "ex": ""
+      "ex": "",
+      "gl": {
+        "ar": "بنك",
+        "zh": "银行",
+        "fr": "banque",
+        "de": "Bank",
+        "hi": "किनारा",
+        "id": "bank",
+        "it": "banca",
+        "ja": "銀行",
+        "ko": "은행",
+        "pt": "banco",
+        "ru": "банк",
+        "es": "banco",
+        "th": "ธนาคาร",
+        "tr": "banka",
+        "vi": "ngân hàng"
+      }
     },
     {
       "deck": "Places",
       "en": "market",
       "t": "marché",
       "pron": "mar-SHEH",
-      "ex": ""
+      "ex": "",
+      "gl": {
+        "ar": "سوق",
+        "zh": "市场",
+        "fr": "marché",
+        "de": "Markt",
+        "hi": "बाज़ार",
+        "id": "pasar",
+        "it": "mercato",
+        "ja": "市場",
+        "ko": "시장",
+        "pt": "mercado",
+        "ru": "рынок",
+        "es": "mercado",
+        "th": "ตลาด",
+        "tr": "pazar",
+        "vi": "chợ"
+      }
     },
     {
       "deck": "Places",
       "en": "park",
       "t": "parc",
       "pron": "park",
-      "ex": ""
+      "ex": "",
+      "gl": {
+        "ar": "حديقة",
+        "zh": "公园",
+        "fr": "parc",
+        "de": "Park",
+        "hi": "पार्क",
+        "id": "taman",
+        "it": "parco",
+        "ja": "公園",
+        "ko": "공원",
+        "pt": "parque",
+        "ru": "парк",
+        "es": "parque",
+        "th": "สวน",
+        "tr": "park",
+        "vi": "công viên"
+      }
     },
     {
       "deck": "Places",
       "en": "church",
       "t": "église",
       "pron": "eh-GLEEZ",
-      "ex": ""
+      "ex": "",
+      "gl": {
+        "ar": "كنيسة",
+        "zh": "教会",
+        "fr": "église",
+        "de": "Kirche",
+        "hi": "गिरजाघर",
+        "id": "gereja",
+        "it": "Chiesa",
+        "ja": "教会",
+        "ko": "교회",
+        "pt": "igreja",
+        "ru": "церковь",
+        "es": "iglesia",
+        "th": "คริสตจักร",
+        "tr": "kilise",
+        "vi": "nhà thờ"
+      }
     },
     {
       "deck": "Places",
       "en": "restaurant",
       "t": "restaurant",
       "pron": "res-toh-RAHN",
-      "ex": ""
+      "ex": "",
+      "gl": {
+        "ar": "مطعم",
+        "zh": "餐厅",
+        "fr": "restaurant",
+        "de": "Restaurant",
+        "hi": "रेस्टोरेंट",
+        "id": "restoran",
+        "it": "ristorante",
+        "ja": "レストラン",
+        "ko": "식당",
+        "pt": "restaurante",
+        "ru": "ресторан",
+        "es": "restaurante",
+        "th": "ร้านอาหาร",
+        "tr": "restoran",
+        "vi": "nhà hàng"
+      }
     },
     {
       "deck": "Places",
       "en": "beach",
       "t": "plage",
       "pron": "plahzh",
-      "ex": ""
+      "ex": "",
+      "gl": {
+        "ar": "شاطئ",
+        "zh": "海滩",
+        "fr": "plage",
+        "de": "Strand",
+        "hi": "समुद्र तट",
+        "id": "pantai",
+        "it": "spiaggia",
+        "ja": "ビーチ",
+        "ko": "해변",
+        "pt": "praia",
+        "ru": "пляж",
+        "es": "playa",
+        "th": "ชายหาด",
+        "tr": "sahil",
+        "vi": "bãi biển"
+      }
     },
     {
       "deck": "Places",
       "en": "supermarket",
       "t": "supermarché",
       "pron": "soo-pair-mar-SHEH",
-      "ex": ""
+      "ex": "",
+      "gl": {
+        "ar": "سوبر ماركت",
+        "zh": "超级市场",
+        "fr": "supermarché",
+        "de": "Supermarkt",
+        "hi": "सुपरमार्केट",
+        "id": "supermarket",
+        "it": "supermercato",
+        "ja": "スーパーマーケット",
+        "ko": "슈퍼마켓",
+        "pt": "supermercado",
+        "ru": "супермаркет",
+        "es": "supermercado",
+        "th": "ซูเปอร์มาร์เก็ต",
+        "tr": "süpermarket",
+        "vi": "siêu thị"
+      }
     },
     {
       "deck": "Places",
       "en": "embassy",
       "t": "ambassade",
       "pron": "ahm-ba-SAHD",
-      "ex": ""
+      "ex": "",
+      "gl": {
+        "ar": "سفارة",
+        "zh": "大使馆",
+        "fr": "ambassade",
+        "de": "Botschaft",
+        "hi": "दूतावास",
+        "id": "kedutaan",
+        "it": "ambasciata",
+        "ja": "大使館",
+        "ko": "대사관",
+        "pt": "embaixada",
+        "ru": "посольство",
+        "es": "embajada",
+        "th": "สถานทูต",
+        "tr": "elçilik",
+        "vi": "đại sứ quán"
+      }
     },
     {
       "deck": "Places",
       "en": "train station",
       "t": "gare",
       "pron": "gar",
-      "ex": ""
+      "ex": "",
+      "gl": {
+        "ar": "محطة القطار",
+        "zh": "火车站",
+        "fr": "gare",
+        "de": "Bahnhof",
+        "hi": "रेलवे स्टेशन",
+        "id": "stasiun kereta",
+        "it": "stazione ferroviaria",
+        "ja": "駅",
+        "ko": "기차역",
+        "pt": "estação ferroviária",
+        "ru": "железнодорожный вокзал",
+        "es": "estación de tren",
+        "th": "สถานีรถไฟ",
+        "tr": "tren istasyonu",
+        "vi": "nhà ga xe lửa"
+      }
     }
   ],
   "culture": [
     {
       "topic": "Tu vs. Vous",
-      "tip": "Two ways to say 'you'. Use 'vous' (formal) with strangers, elders, officials, and anyone you don't know; 'tu' (informal) with friends, family, and children. When unsure, use vous."
+      "tip": "Two ways to say 'you'. Use 'vous' (formal) with strangers, elders, officials, and anyone you don't know; 'tu' (informal) with friends, family, and children. When unsure, use vous.",
+      "gl": {
+        "ar": "Tu vs. Vous",
+        "zh": "你 vs. 你",
+        "fr": "Tu vs. Vous",
+        "de": "Tu vs. Vous",
+        "hi": "Tu vs. Vous",
+        "id": "Tu vs. Vous",
+        "it": "Tu vs. Vous",
+        "ja": "Tu 対 Vous",
+        "ko": "Tu vs. Vous",
+        "pt": "Tu vs. Vous",
+        "ru": "Tu vs. Vous",
+        "es": "Tu vs. Vous",
+        "th": "Tu vs. Vous",
+        "tr": "Tu vs. Vous",
+        "vi": "Tu vs. Vous"
+      },
+      "gl2": {
+        "ar": "هناك طريقتان لقول \"أنتَ/أنتِ\". استخدم \"vous\" (صيغة رسمية) مع الغرباء وكبار السن والمسؤولين وأي شخص لا تعرفه؛ و\"tu\" (صيغة غير رسمية) مع الأصدقاء والعائلة والأطفال. عند الشك، استخدم \"vous\".",
+        "zh": "有两种方式可以表示“你”。对陌生人、长辈、官员以及任何你不认识的人，使用“vous”（正式）；对朋友、家人和孩子，使用“tu”（非正式）。如果不确定，请使用“vous”。",
+        "fr": "Deux façons de dire « vous ». Utilisez « vous » (formel) avec les inconnus, les personnes âgées, les représentants officiels et toute personne que vous ne connaissez pas ; « tu » (informel) avec vos amis, votre famille et les enfants. En cas de doute, utilisez « vous ».",
+        "de": "Es gibt zwei Möglichkeiten, „du“ zu sagen. Verwenden Sie „vous“ (formell) gegenüber Fremden, Älteren, Beamten und allen, die Sie nicht kennen; „tu“ (informell) gegenüber Freunden, Familie und Kindern. Im Zweifelsfall verwenden Sie „vous“.",
+        "hi": "'आप' कहने के दो तरीके हैं। अजनबियों, बड़ों, अधिकारियों और किसी भी अपरिचित व्यक्ति के साथ 'vous' (औपचारिक) का प्रयोग करें; दोस्तों, परिवार और बच्चों के साथ 'tu' (अनौपचारिक) का प्रयोग करें। जब आप अनिश्चित हों, तो 'vous' का प्रयोग करें।",
+        "id": "Ada dua cara untuk mengatakan 'kamu'. Gunakan 'vous' (formal) dengan orang asing, orang yang lebih tua, pejabat, dan siapa pun yang tidak Anda kenal; 'tu' (informal) dengan teman, keluarga, dan anak-anak. Jika ragu, gunakan vous.",
+        "it": "Ci sono due modi per dire \"tu\". Usa \"vous\" (formale) con gli estranei, gli anziani, le autorità e chiunque non conosci; \"tu\" (informale) con amici, familiari e bambini. In caso di dubbio, usa \"vous\".",
+        "ja": "「あなた」を表す方法は2つあります。見知らぬ人、年長者、役人、知らない人には「vous」（丁寧語）を、友人、家族、子供には「tu」（くだけた表現）を使います。迷ったときは「vous」を使います。",
+        "ko": "'당신'을 뜻하는 두 가지 표현이 있습니다. 낯선 사람, 연장자, 공무원, 그리고 잘 모르는 사람에게는 'vous'(존칭)를 사용하고, 친구, 가족, 아이들에게는 'tu'(비격식)를 사용합니다. 어떤 표현을 써야 할지 확실하지 않을 때는 'vous'를 사용하세요.",
+        "pt": "Existem duas maneiras de dizer \"você\". Use \"vous\" (formal) com estranhos, pessoas mais velhas, autoridades e qualquer pessoa que você não conheça; \"tu\" (informal) com amigos, familiares e crianças. Na dúvida, use \"vous\".",
+        "ru": "Есть два способа обратиться к вам. Используйте «vous» (формальное обращение) с незнакомыми людьми, пожилыми людьми, чиновниками и всеми, кого вы не знаете; «tu» (неформальное обращение) с друзьями, семьей и детьми. Если вы не уверены, используйте «vous».",
+        "es": "Hay dos maneras de decir «tú». Usa «vous» (formal) con desconocidos, ancianos, funcionarios y cualquier persona que no conozcas; «tu» (informal) con amigos, familiares y niños. Si tienes dudas, usa «vous».",
+        "th": "มีสองวิธีในการพูดคำว่า 'คุณ' ใช้ 'vous' (แบบทางการ) กับคนแปลกหน้า ผู้ใหญ่ เจ้าหน้าที่ และทุกคนที่คุณไม่รู้จัก ใช้ 'tu' (แบบไม่เป็นทางการ) กับเพื่อน ครอบครัว และเด็กๆ หากไม่แน่ใจ ให้ใช้ 'vous'",
+        "tr": "'Sen' demenin iki yolu var. Tanımadığınız kişilerle, yaşlılarla, yetkililerle ve resmi olmayanlarla 'vous'; arkadaşlarınızla, ailenizle ve çocuklarınızla 'tu' (gayriresmî) kullanın. Emin olmadığınız durumlarda 'vous' kullanın.",
+        "vi": "Có hai cách để nói \"bạn\". Dùng \"vous\" (trang trọng) với người lạ, người lớn tuổi, quan chức và bất kỳ ai bạn không quen biết; dùng \"tu\" (thân mật) với bạn bè, gia đình và trẻ em. Khi không chắc chắn, hãy dùng \"vous\"."
+      }
     },
     {
       "topic": "Always say Bonjour",
-      "tip": "Greet with 'Bonjour' (or 'Bonsoir' in the evening) before anything else — entering a shop, asking a question. Skipping it comes across as rude in France."
+      "tip": "Greet with 'Bonjour' (or 'Bonsoir' in the evening) before anything else — entering a shop, asking a question. Skipping it comes across as rude in France.",
+      "gl": {
+        "ar": "قل دائماً بونجور",
+        "zh": "永远说Bonjour",
+        "fr": "Dites toujours bonjour",
+        "de": "Sag immer Bonjour.",
+        "hi": "हमेशा बोनजोर कहें",
+        "id": "Selalu ucapkan Bonjour",
+        "it": "Di' sempre Bonjour",
+        "ja": "必ず「ボンジュール」と言いましょう",
+        "ko": "항상 \"Bonjour\"라고 인사하세요.",
+        "pt": "Sempre diga Bonjour",
+        "ru": "Всегда говорите Bonjour.",
+        "es": "Siempre di Bonjour",
+        "th": "กล่าวคำว่า Bonjour เสมอ",
+        "tr": "Her zaman Bonjour deyin.",
+        "vi": "Luôn luôn nói Bonjour"
+      },
+      "gl2": {
+        "ar": "ألقِ التحية بكلمة \"بونجور\" (أو \"بونسوار\" في المساء) قبل أي شيء آخر - عند دخول متجر أو طرح سؤال. يُعتبر تجاهل ذلك قلة ذوق في فرنسا.",
+        "zh": "在法国，做任何事情之前——比如进商店、问问题——都要先说“Bonjour”（晚上是“Bonsoir”）。不说“Bonjour”会被认为是不礼貌的。",
+        "fr": "Saluez d'abord avec « Bonjour » (ou « Bonsoir » le soir) avant toute chose – que ce soit en entrant dans un magasin ou en posant une question. Omettre cette salutation est perçu comme impoli en France.",
+        "de": "Begrüßen Sie andere mit „Bonjour“ (abends mit „Bonsoir“), bevor Sie etwas anderes tun – ein Geschäft betreten oder eine Frage stellen. Dies zu unterlassen, gilt in Frankreich als unhöflich.",
+        "hi": "किसी भी काम से पहले, चाहे दुकान में प्रवेश करना हो या कोई सवाल पूछना हो, 'बोनजोर' (या शाम को 'बोनसॉयर') कहकर अभिवादन करें। फ्रांस में ऐसा न करना असभ्य माना जाता है।",
+        "id": "Sapa orang lain dengan 'Bonjour' (atau 'Bonsoir' di malam hari) sebelum melakukan hal lain — saat memasuki toko, atau mengajukan pertanyaan. Melewatkan sapaan ini dianggap tidak sopan di Prancis.",
+        "it": "Prima di qualsiasi altra cosa, che si tratti di entrare in un negozio o di fare una domanda, è consuetudine salutare con \"Bonjour\" (o \"Bonsoir\" la sera). In Francia, omettere questo saluto è considerato maleducato.",
+        "ja": "お店に入るときや質問をするときなど、何をするにもまず「ボンジュール」（夜は「ボンソワール」）と挨拶しましょう。フランスでは挨拶を省略すると失礼にあたります。",
+        "ko": "프랑스에서는 가게에 들어가거나 질문을 하기 전에 무엇보다 먼저 'Bonjour'(저녁에는 'Bonsoir')라고 인사하는 것이 좋습니다. 인사를 생략하는 것은 무례하게 여겨집니다.",
+        "pt": "Cumprimente com \"Bonjour\" (ou \"Bonsoir\" à noite) antes de qualquer outra coisa — ao entrar em uma loja, ao fazer uma pergunta. Ignorar isso é considerado rude na França.",
+        "ru": "Прежде чем что-либо делать — заходить в магазин или задавать вопрос — поздоровайтесь словом «Bonjour» (или «Bonsoir» вечером). Во Франции это считается невежливым.",
+        "es": "Antes de nada, ya sea al entrar en una tienda o al hacer una pregunta, salude con «Bonjour» (o «Bonsoir» por la noche). En Francia, no saludar se considera de mala educación.",
+        "th": "ควรกล่าวคำทักทายว่า 'Bonjour' (หรือ 'Bonsoir' ในช่วงเย็น) ก่อนที่จะทำอย่างอื่น เช่น เข้าร้านค้า หรือถามคำถาม การไม่กล่าวคำทักทายนี้ถือว่าไม่สุภาพในฝรั่งเศส",
+        "tr": "Fransa'da bir dükkana girerken veya soru sorarken öncelikle 'Bonjour' (akşamları 'Bonsoir') ile selam verin. Bunu atlamanız kaba olarak algılanır.",
+        "vi": "Hãy chào hỏi bằng \"Bonjour\" (hoặc \"Bonsoir\" vào buổi tối) trước khi làm bất cứ điều gì khác — khi vào cửa hàng, khi hỏi một câu hỏi. Bỏ qua lời chào này sẽ bị coi là bất lịch sự ở Pháp."
+      }
     },
     {
       "topic": "Madame / Monsieur",
-      "tip": "Add 'Madame' or 'Monsieur' when addressing someone: 'Bonjour Madame'. It shows respect and is expected, especially with older people."
+      "tip": "Add 'Madame' or 'Monsieur' when addressing someone: 'Bonjour Madame'. It shows respect and is expected, especially with older people.",
+      "gl": {
+        "ar": "سيدتي / سيدي",
+        "zh": "女士/先生",
+        "fr": "Madame / Monsieur",
+        "de": "Madame / Monsieur",
+        "hi": "महोदया/महोदय",
+        "id": "Nyonya / Tuan",
+        "it": "Signora/Signore",
+        "ja": "マダム／ムッシュ",
+        "ko": "부인/무슈",
+        "pt": "Senhora / Senhor",
+        "ru": "Мадам / Месье",
+        "es": "Señora / Señor",
+        "th": "มาดาม / มงซิเออร์",
+        "tr": "Bayan / Bay",
+        "vi": "Thưa bà/ông"
+      },
+      "gl2": {
+        "ar": "أضف كلمة \"سيدتي\" أو \"سيدي\" عند مخاطبة شخص ما: \"بونجور سيدتي\". هذا يدل على الاحترام وهو أمر متوقع، خاصة مع كبار السن.",
+        "zh": "称呼别人时，加上“女士”或“先生”：“Bonjour Madame”。这表示尊重，尤其对长辈更是如此。",
+        "fr": "Ajoutez « Madame » ou « Monsieur » lorsque vous vous adressez à quelqu'un : « Bonjour Madame ». C'est une marque de respect et c'est attendu, surtout avec les personnes âgées.",
+        "de": "Verwenden Sie beim Ansprechen von Personen die Anrede „Madame“ oder „Monsieur“: „Bonjour Madame“. Dies zeugt von Respekt und wird erwartet, insbesondere gegenüber älteren Menschen.",
+        "hi": "किसी को संबोधित करते समय 'मैडम' या 'मोंसियर' का प्रयोग करें: 'बोनजोर मैडम'। यह सम्मान दर्शाता है और इसकी अपेक्षा की जाती है, विशेष रूप से बुजुर्गों के साथ।",
+        "id": "Tambahkan 'Madame' atau 'Monsieur' saat menyapa seseorang: 'Bonjour Madame'. Ini menunjukkan rasa hormat dan merupakan hal yang diharapkan, terutama kepada orang yang lebih tua.",
+        "it": "Aggiungete \"Madame\" o \"Monsieur\" quando vi rivolgete a qualcuno: \"Bonjour Madame\". È segno di rispetto ed è una consuetudine, soprattutto con le persone anziane.",
+        "ja": "相手に話しかけるときは、「Bonjour Madame」のように「Madame」または「Monsieur」を付け加えましょう。これは敬意を示すものであり、特に年配の方に対しては当然のこととされています。",
+        "ko": "누군가를 부를 때는 'Bonjour Madame'처럼 'Madame' 또는 'Monsieur'를 붙여 말하는 것이 좋습니다. 이는 존경을 나타내는 말이며, 특히 연장자에게는 더욱 예의 바른 표현입니다.",
+        "pt": "Ao dirigir-se a alguém, acrescente \"Madame\" ou \"Monsieur\": \"Bonjour Madame\". Isso demonstra respeito e é esperado, especialmente com pessoas mais velhas.",
+        "ru": "При обращении к кому-либо добавляйте «мадам» или «месье»: «Bonjour Madame». Это проявление уважения и ожидаемое поведение, особенно по отношению к пожилым людям.",
+        "es": "Al dirigirse a alguien, añada «Madame» o «Monsieur»: «Bonjour Madame». Esto demuestra respeto y es lo habitual, sobre todo con personas mayores.",
+        "th": "เมื่อกล่าวทักทายผู้อื่น ควรเติมคำว่า 'คุณผู้หญิง' หรือ 'คุณผู้ชาย' เช่น 'บงจูร์ มาดาม' (Bonjour Madame) การทำเช่นนี้แสดงถึงความเคารพและเป็นสิ่งที่ควรทำ โดยเฉพาะอย่างยิ่งกับผู้สูงอายุ",
+        "tr": "Birine hitap ederken 'Madam' veya 'Monsieur' ekleyin: 'Bonjour Madame'. Bu, saygı göstergesidir ve özellikle yaşlı kişilerle iletişimde beklenir.",
+        "vi": "Khi xưng hô với ai đó, hãy thêm \"Madame\" hoặc \"Monsieur\": \"Bonjour Madame\". Điều này thể hiện sự tôn trọng và là điều được mong đợi, đặc biệt là với người lớn tuổi."
+      }
     },
     {
       "topic": "La bise",
-      "tip": "Friends and family greet with light cheek kisses (la bise) — usually two, but the number varies by region. A handshake is normal in formal or business settings."
+      "tip": "Friends and family greet with light cheek kisses (la bise) — usually two, but the number varies by region. A handshake is normal in formal or business settings.",
+      "gl": {
+        "ar": "القبلة",
+        "zh": "拉比斯",
+        "fr": "La bise",
+        "de": "La bise",
+        "hi": "ला बिसे",
+        "id": "Bisikan",
+        "it": "La bise",
+        "ja": "ラ・ビーズ",
+        "ko": "라 비즈",
+        "pt": "La bise",
+        "ru": "Ла бисе",
+        "es": "La bise",
+        "th": "ลา บิเซ่",
+        "tr": "La bise",
+        "vi": "La bise"
+      },
+      "gl2": {
+        "ar": "يتبادل الأصدقاء والعائلة التحية بقبلات خفيفة على الخدين (la bise) - عادةً قبلتين، لكن العدد يختلف باختلاف المنطقة. أما المصافحة فهي أمر طبيعي في المناسبات الرسمية أو التجارية.",
+        "zh": "亲朋好友之间会以轻吻脸颊（la bise）来问候——通常是两次，但次数因地区而异。在正式或商务场合，握手才是常见的礼节。",
+        "fr": "Entre amis et en famille, on se salue d'une légère bise — généralement deux, mais le nombre varie selon les régions. Une poignée de main est de rigueur dans un contexte formel ou professionnel.",
+        "de": "Freunde und Familie begrüßen sich mit leichten Wangenküssen (la bise) – üblicherweise zwei, die Anzahl variiert jedoch je nach Region. In formellen oder geschäftlichen Situationen ist ein Händedruck üblich.",
+        "hi": "दोस्त और परिवार के सदस्य गालों पर हल्के चुंबन (ला बिसे) से अभिवादन करते हैं - आमतौर पर दो बार, लेकिन यह संख्या क्षेत्र के अनुसार भिन्न हो सकती है। औपचारिक या व्यावसायिक समारोहों में हाथ मिलाना सामान्य बात है।",
+        "id": "Teman dan keluarga saling menyapa dengan ciuman ringan di pipi (la bise) — biasanya dua kali, tetapi jumlahnya bervariasi tergantung wilayah. Jabat tangan adalah hal yang biasa dalam situasi formal atau bisnis.",
+        "it": "Amici e familiari si salutano con un leggero bacio sulla guancia (la bise), solitamente due, ma il numero varia a seconda della regione. La stretta di mano è normale in contesti formali o lavorativi.",
+        "ja": "友人や家族は、頬に軽くキス（ラ・ビーズ）をして挨拶を交わします。通常は2回ですが、地域によって回数は異なります。フォーマルな場面やビジネスの場では、握手をするのが一般的です。",
+        "ko": "친구와 가족은 볼에 가볍게 입맞춤(라 비즈)을 하며 인사를 나누는데, 보통 두 번이지만 지역에 따라 횟수는 다릅니다. 공식적인 자리나 비즈니스 상황에서는 악수가 일반적입니다.",
+        "pt": "Amigos e familiares se cumprimentam com leves beijos na bochecha (la bise) — geralmente dois, mas o número varia conforme a região. Um aperto de mãos é normal em ambientes formais ou de negócios.",
+        "ru": "Друзья и родственники приветствуют друг друга легкими поцелуями в щеку (la bise) — обычно двумя, но количество может варьироваться в зависимости от региона. Рукопожатие является нормой в официальной или деловой обстановке.",
+        "es": "Entre amigos y familiares se saludan con besos suaves en la mejilla (la bise), generalmente dos, aunque la cantidad varía según la región. En entornos formales o de negocios, es habitual darse la mano.",
+        "th": "เพื่อนและครอบครัวทักทายกันด้วยการจูบเบาๆ ที่แก้ม (la bise) — โดยปกติจะจูบสองครั้ง แต่จำนวนอาจแตกต่างกันไปตามภูมิภาค การจับมือเป็นเรื่องปกติในสถานการณ์ที่เป็นทางการหรือทางธุรกิจ",
+        "tr": "Arkadaşlar ve aile üyeleri genellikle yanaklarından hafifçe öperek (la bise) selamlaşırlar; bu genellikle iki öpücüktür, ancak sayı bölgeye göre değişir. Resmi veya iş ortamlarında el sıkışmak normaldir.",
+        "vi": "Bạn bè và người thân chào hỏi nhau bằng những nụ hôn nhẹ lên má (la bise) — thường là hai nụ hôn, nhưng số lượng có thể khác nhau tùy vùng miền. Bắt tay là cử chỉ thông thường trong các dịp trang trọng hoặc kinh doanh."
+      }
     },
     {
       "topic": "Tipping (pourboire)",
-      "tip": "Service is included by law ('service compris'), so tipping is optional. Round up or leave a euro or two for good service — large tips aren't expected."
+      "tip": "Service is included by law ('service compris'), so tipping is optional. Round up or leave a euro or two for good service — large tips aren't expected.",
+      "gl": {
+        "ar": "الإكرامية (بوربوار)",
+        "zh": "小费（pourboire）",
+        "fr": "Pourboire",
+        "de": "Trinkgeld (pourboire)",
+        "hi": "टिपिंग (पोरबोइरे)",
+        "id": "Memberi tip (pourboire)",
+        "it": "Mancia (pourboire)",
+        "ja": "チップ（pourboire）",
+        "ko": "팁핑(pourboire)",
+        "pt": "Tipping (pourboire)",
+        "ru": "Чаевые (pourboire)",
+        "es": "Verter (pourboire)",
+        "th": "การให้ทิป (pourboire)",
+        "tr": "Tipping (pourboire)",
+        "vi": "Tiền boa (pourboire)"
+      },
+      "gl2": {
+        "ar": "الخدمة مشمولة بالقانون، لذا فإن الإكرامية اختيارية. يمكنك تقريب المبلغ لأعلى أو ترك يورو أو اثنين مقابل الخدمة الجيدة - الإكراميات الكبيرة غير متوقعة.",
+        "zh": "服务费已包含在法律规定的“服务费总额”中，因此小费并非强制要求。如果服务周到，可以酌情给一两欧元小费，或者凑整一些——无需支付高额小费。",
+        "fr": "Le service étant inclus de plein droit, le pourboire est facultatif. Arrondissez au montant supérieur ou laissez un ou deux euros pour un bon service ; les pourboires importants ne sont pas attendus.",
+        "de": "Die Bedienung ist im Preis inbegriffen („service compris“), daher ist Trinkgeld optional. Runden Sie den Betrag auf oder geben Sie ein oder zwei Euro für guten Service – hohe Trinkgelder werden nicht erwartet.",
+        "hi": "सेवा शुल्क कानून द्वारा शामिल है ('सर्विस कॉम्प्रिस'), इसलिए टिप देना वैकल्पिक है। अच्छी सेवा के लिए एक-दो यूरो अतिरिक्त दें या छोड़ दें - बड़ी टिप की अपेक्षा नहीं की जाती है।",
+        "id": "Layanan sudah termasuk dalam harga menurut hukum ('service compris'), jadi memberi tip bersifat opsional. Bulatkan ke atas atau berikan satu atau dua euro untuk layanan yang baik — tip besar tidak diharapkan.",
+        "it": "Il servizio è incluso per legge, quindi la mancia è facoltativa. Arrotondate per eccesso o lasciate uno o due euro per un buon servizio: non sono previste mance generose.",
+        "ja": "サービスは法律で料金に含まれているため（「service compris」）、チップは任意です。良いサービスを受けた場合は、料金を切り上げるか、1～2ユーロ程度渡してください。高額のチップは期待されていません。",
+        "ko": "서비스는 법적으로 요금에 포함되어 있으므로 팁은 선택 사항입니다. 좋은 서비스를 받았다면 1~2유로 정도를 남겨주시거나 금액을 반올림해 주시면 됩니다. 많은 팁은 기대하지 않으셔도 됩니다.",
+        "pt": "O serviço está incluído por lei (\"service compris\"), portanto, a gorjeta é opcional. Arredonde para cima ou deixe um ou dois euros por um bom serviço — gorjetas grandes não são esperadas.",
+        "ru": "По закону обслуживание включено в стоимость («service compris»), поэтому чаевые необязательны. За хорошее обслуживание можно округлить сумму в большую сторону или оставить один-два евро — большие чаевые не ожидаются.",
+        "es": "El servicio está incluido por ley («service compris»), por lo que dar propina es opcional. Redondea la cuenta o deja uno o dos euros por un buen servicio; no se esperan propinas generosas.",
+        "th": "ค่าบริการรวมอยู่ในราคาแล้วตามกฎหมาย ('service compris') ดังนั้นการให้ทิปจึงเป็นเรื่องไม่บังคับ หากให้บริการดี ควรปัดเศษขึ้นหรือให้ทิปสักหนึ่งหรือสองยูโร ไม่จำเป็นต้องให้ทิปจำนวนมาก",
+        "tr": "Hizmet bedeli kanunen dahildir ('service compris'), bu nedenle bahşiş vermek isteğe bağlıdır. İyi hizmet için bahşiş miktarını yuvarlayın veya bir iki euro bırakın; büyük bahşişler beklenmez.",
+        "vi": "Dịch vụ đã được bao gồm theo luật ('service compris'), vì vậy việc boa tiền là tùy chọn. Hãy làm tròn số tiền hoặc để lại một hoặc hai euro nếu dịch vụ tốt — không mong đợi tiền boa lớn."
+      }
     },
     {
       "topic": "Meal times",
-      "tip": "Lunch is usually 12–2 pm and dinner from about 7:30 pm. Many kitchens close between meals, so plan around those windows."
+      "tip": "Lunch is usually 12–2 pm and dinner from about 7:30 pm. Many kitchens close between meals, so plan around those windows.",
+      "gl": {
+        "ar": "أوقات الوجبات",
+        "zh": "用餐时间",
+        "fr": "Heures des repas",
+        "de": "Mahlzeiten",
+        "hi": "भोजन का समय",
+        "id": "Waktu makan",
+        "it": "Orari dei pasti",
+        "ja": "食事時間",
+        "ko": "식사 시간",
+        "pt": "Horários das refeições",
+        "ru": "Время приема пищи",
+        "es": "Horarios de las comidas",
+        "th": "เวลาอาหาร",
+        "tr": "Yemek saatleri",
+        "vi": "Giờ ăn"
+      },
+      "gl2": {
+        "ar": "عادةً ما يكون الغداء من الساعة 12 ظهراً إلى 2 ظهراً، والعشاء من حوالي الساعة 7:30 مساءً. تغلق العديد من المطابخ بين الوجبات، لذا خطط وفقاً لهذه الأوقات.",
+        "zh": "午餐时间通常是中午12点到下午2点，晚餐时间大约从晚上7点半开始。很多餐厅的厨房会在两餐之间休息，所以要根据这些时间段安排用餐。",
+        "fr": "Le déjeuner a généralement lieu entre midi et 14 h, et le dîner vers 19 h 30. De nombreuses cuisines ferment entre les repas ; tenez-en compte pour organiser votre repas.",
+        "de": "Das Mittagessen findet üblicherweise zwischen 12 und 14 Uhr statt, das Abendessen ab etwa 19:30 Uhr. Viele Küchen schließen zwischen den Mahlzeiten, planen Sie Ihre Essenszeiten also entsprechend.",
+        "hi": "दोपहर का भोजन आमतौर पर 12 से 2 बजे के बीच होता है और रात का भोजन लगभग 7:30 बजे से शुरू होता है। कई रसोईघर भोजन के बीच बंद रहते हैं, इसलिए अपनी योजना इन समय-सीमाओं के अनुसार बनाएं।",
+        "id": "Makan siang biasanya pukul 12–14 dan makan malam sekitar pukul 19.30. Banyak dapur tutup di antara waktu makan, jadi rencanakan makan Anda sesuai dengan rentang waktu tersebut.",
+        "it": "Il pranzo è solitamente dalle 12:00 alle 14:00 e la cena dalle 19:30 circa. Molte cucine chiudono tra un pasto e l'altro, quindi è bene organizzarsi in base a questi orari.",
+        "ja": "昼食は通常12時から14時まで、夕食は19時半頃からです。多くのレストランでは食事と食事の間は厨房が閉まるので、その時間帯を考慮して計画を立てましょう。",
+        "ko": "점심은 보통 12시부터 2시까지이고, 저녁은 7시 30분경부터입니다. 많은 식당들이 식사 시간 사이에는 문을 닫으므로, 그 시간을 고려하여 계획을 세우세요.",
+        "pt": "O almoço costuma ser servido entre 12h e 14h, e o jantar a partir das 19h30. Muitas cozinhas fecham entre as refeições, então planeje seu horário levando isso em consideração.",
+        "ru": "Обед обычно подается с 12:00 до 14:00, а ужин — примерно с 19:30. Многие кухни закрываются между приемами пищи, поэтому планируйте свой обед с учетом этих временных промежутков.",
+        "es": "El almuerzo suele ser de 12:00 a 14:00 y la cena a partir de las 19:30. Muchas cocinas cierran entre comidas, así que planifique teniendo en cuenta esos horarios.",
+        "th": "อาหารกลางวันมักจะเสิร์ฟเวลา 12.00-14.00 น. และอาหารเย็นเริ่มประมาณ 19.30 น. ครัวหลายแห่งจะปิดระหว่างมื้ออาหาร ดังนั้นควรวางแผนการเดินทางให้สอดคล้องกับช่วงเวลาดังกล่าว",
+        "tr": "Öğle yemeği genellikle 12-14 saatleri arasında, akşam yemeği ise yaklaşık 19:30'dan itibaren yenir. Birçok mutfak öğünler arasında kapalıdır, bu nedenle yemek planınızı bu zaman aralıklarına göre yapın.",
+        "vi": "Bữa trưa thường diễn ra từ 12 giờ trưa đến 2 giờ chiều và bữa tối từ khoảng 7 giờ 30 tối. Nhiều nhà bếp đóng cửa giữa các bữa ăn, vì vậy hãy lên kế hoạch dựa trên khung giờ đó."
+      }
     },
     {
       "topic": "Sunday closures",
-      "tip": "Many shops, especially outside big cities, close on Sundays and sometimes Monday mornings. Buy what you need in advance."
+      "tip": "Many shops, especially outside big cities, close on Sundays and sometimes Monday mornings. Buy what you need in advance.",
+      "gl": {
+        "ar": "إغلاق يوم الأحد",
+        "zh": "周日休息",
+        "fr": "Fermeture le dimanche",
+        "de": "Sonntags geschlossen",
+        "hi": "रविवार को बंद रहेगा",
+        "id": "Tutup pada hari Minggu",
+        "it": "Chiusura la domenica",
+        "ja": "日曜休業",
+        "ko": "일요일 휴무",
+        "pt": "Fechado aos domingos",
+        "ru": "Закрытие по воскресеньям",
+        "es": "Cierres los domingos",
+        "th": "ปิดทำการวันอาทิตย์",
+        "tr": "Pazar günleri kapalı",
+        "vi": "Đóng cửa vào Chủ nhật"
+      },
+      "gl2": {
+        "ar": "تغلق العديد من المتاجر، وخاصة خارج المدن الكبرى، أبوابها أيام الأحد وأحياناً صباح الاثنين. لذا، اشترِ ما تحتاجه مسبقاً.",
+        "zh": "许多商店，尤其是在大城市以外的地区，周日和有时周一上午都会关门。请提前购买所需物品。",
+        "fr": "De nombreux magasins, surtout en dehors des grandes villes, ferment le dimanche et parfois le lundi matin. Achetez ce dont vous avez besoin à l'avance.",
+        "de": "Viele Geschäfte, insbesondere außerhalb der Großstädte, haben sonntags und manchmal auch montagmorgens geschlossen. Kaufen Sie daher alles Notwendige im Voraus ein.",
+        "hi": "कई दुकानें, खासकर बड़े शहरों के बाहर, रविवार को और कभी-कभी सोमवार की सुबह बंद रहती हैं। इसलिए, अपनी ज़रूरत का सामान पहले से ही खरीद लें।",
+        "id": "Banyak toko, terutama di luar kota-kota besar, tutup pada hari Minggu dan terkadang Senin pagi. Belilah apa yang Anda butuhkan terlebih dahulu.",
+        "it": "Molti negozi, soprattutto al di fuori delle grandi città, sono chiusi la domenica e a volte anche il lunedì mattina. Acquistate in anticipo tutto il necessario.",
+        "ja": "特に大都市圏以外では、多くの店が日曜日、場合によっては月曜日の午前中も休業しています。必要なものは事前に購入しておきましょう。",
+        "ko": "특히 대도시 외곽 지역의 많은 상점들은 일요일과 월요일 오전에도 문을 닫습니다. 필요한 물건은 미리 사두세요.",
+        "pt": "Muitas lojas, especialmente fora das grandes cidades, fecham aos domingos e, às vezes, nas manhãs de segunda-feira. Compre o que precisar com antecedência.",
+        "ru": "Многие магазины, особенно за пределами крупных городов, закрываются по воскресеньям, а иногда и по понедельникам утром. Покупайте все необходимое заранее.",
+        "es": "Muchas tiendas, sobre todo fuera de las grandes ciudades, cierran los domingos y a veces también los lunes por la mañana. Compra lo que necesites con antelación.",
+        "th": "ร้านค้าหลายแห่ง โดยเฉพาะในพื้นที่นอกเมืองใหญ่ มักปิดทำการในวันอาทิตย์ และบางครั้งก็ปิดในเช้าวันจันทร์ด้วย ดังนั้นควรซื้อของที่ต้องการล่วงหน้า",
+        "tr": "Özellikle büyük şehirlerin dışındaki birçok dükkan Pazar günleri ve bazen Pazartesi sabahları kapalıdır. İhtiyacınız olan şeyleri önceden satın alın.",
+        "vi": "Nhiều cửa hàng, đặc biệt là ở ngoại ô các thành phố lớn, đóng cửa vào Chủ nhật và đôi khi cả sáng thứ Hai. Hãy mua những thứ cần thiết trước."
+      }
     },
     {
       "topic": "Speak softly",
-      "tip": "In restaurants and on public transport, French people tend to keep their voices low. A loud conversation can draw looks."
+      "tip": "In restaurants and on public transport, French people tend to keep their voices low. A loud conversation can draw looks.",
+      "gl": {
+        "ar": "تحدث بهدوء",
+        "zh": "轻声说话",
+        "fr": "Parlez doucement",
+        "de": "Sprich leise",
+        "hi": "धीरे से बोलो",
+        "id": "Bicaralah dengan lembut",
+        "it": "Parla a bassa voce",
+        "ja": "静かに話してください",
+        "ko": "조용히 말하세요",
+        "pt": "Fale baixo",
+        "ru": "Говорите тихо.",
+        "es": "Habla en voz baja",
+        "th": "พูดเบาๆ",
+        "tr": "Yavaşça konuşun",
+        "vi": "Nói nhỏ"
+      },
+      "gl2": {
+        "ar": "في المطاعم ووسائل النقل العام، يميل الفرنسيون إلى خفض أصواتهم. فالمحادثة الصاخبة قد تلفت الأنظار.",
+        "zh": "在餐厅和公共交通工具上，法国人通常都轻声细语。大声喧哗会引来旁人的目光。",
+        "fr": "Au restaurant et dans les transports en commun, les Français ont tendance à parler à voix basse. Une conversation bruyante peut attirer les regards.",
+        "de": "In Restaurants und öffentlichen Verkehrsmitteln neigen Franzosen dazu, leise zu sprechen. Laute Gespräche können Blicke auf sich ziehen.",
+        "hi": "रेस्तरां और सार्वजनिक परिवहन में, फ्रांसीसी लोग आमतौर पर धीमी आवाज़ में बात करते हैं। ज़ोर से बात करने पर लोग उन्हें घूरने लगते हैं।",
+        "id": "Di restoran dan di transportasi umum, orang Prancis cenderung berbicara dengan suara pelan. Percakapan yang keras dapat menarik perhatian.",
+        "it": "Nei ristoranti e sui mezzi pubblici, i francesi tendono a parlare a bassa voce. Una conversazione ad alta voce può attirare sguardi indiscreti.",
+        "ja": "フランス人はレストランや公共交通機関では、声を小さくして話す傾向がある。大きな声で話すと、周囲の視線を集めることがある。",
+        "ko": "프랑스 사람들은 식당이나 대중교통에서 목소리를 낮추는 경향이 있습니다. 큰 소리로 이야기하면 주변 사람들의 시선을 끌 수 있기 때문입니다.",
+        "pt": "Em restaurantes e no transporte público, os franceses costumam falar em voz baixa. Uma conversa em voz alta pode chamar a atenção.",
+        "ru": "В ресторанах и общественном транспорте французы, как правило, говорят тихо. Громкий разговор может привлечь к ним взгляды.",
+        "es": "En los restaurantes y en el transporte público, los franceses suelen hablar en voz baja. Una conversación en voz alta puede llamar la atención.",
+        "th": "ในร้านอาหารและบนระบบขนส่งสาธารณะ ชาวฝรั่งเศสมักจะพูดด้วยเสียงเบา การสนทนาเสียงดังอาจทำให้คนมองมาที่พวกเขาได้",
+        "tr": "Restoranlarda ve toplu taşıma araçlarında Fransızlar genellikle seslerini alçak tutarlar. Yüksek sesle konuşmak dikkat çekebilir.",
+        "vi": "Tại các nhà hàng và trên phương tiện giao thông công cộng, người Pháp thường nói nhỏ. Nói chuyện to tiếng có thể thu hút sự chú ý."
+      }
     }
   ],
   "pronunciation": [
@@ -993,73 +2523,277 @@
       "sound": "Nasal vowels (an en on in un)",
       "desc": "Air flows through the nose and the n/m is NOT pronounced. The signature sound of French.",
       "ex": "bon",
-      "exPron": "bohn"
+      "exPron": "bohn",
+      "gl": {
+        "ar": "يمر الهواء عبر الأنف ولا يُنطق حرفا النون والميم. إنه الصوت المميز للغة الفرنسية.",
+        "zh": "气流经鼻腔时，n/m 音不发音。这是法语的标志性发音。",
+        "fr": "L'air passe par le nez et les sons « n » et « m » ne sont pas prononcés. La sonorité caractéristique du français.",
+        "de": "Die Luft strömt durch die Nase, und das n/m wird nicht ausgesprochen. Der typische Laut des Französischen.",
+        "hi": "नाक से हवा गुजरती है और n/m का उच्चारण नहीं किया जाता है। यह फ्रेंच की विशिष्ट ध्वनि है।",
+        "id": "Udara mengalir melalui hidung dan huruf n/m TIDAK diucapkan. Itulah ciri khas suara bahasa Prancis.",
+        "it": "L'aria passa attraverso il naso e la n/m NON viene pronunciata. Il suono caratteristico del francese.",
+        "ja": "空気は鼻を通って流れ、n/mは発音されません。フランス語特有の音です。",
+        "ko": "코를 통해 공기가 흐르고 'n/m' 발음은 나지 않습니다. 프랑스어의 특징적인 발음입니다.",
+        "pt": "O ar flui pelo nariz e o n/m NÃO é pronunciado. O som característico do francês.",
+        "ru": "Воздух проходит через нос, и звук «н/м» НЕ произносится. Характерный звук французского языка.",
+        "es": "El aire fluye a través de la nariz y la n/m NO se pronuncia. El sonido característico del francés.",
+        "th": "อากาศไหลผ่านจมูก และเสียง n/m จะไม่ชัดเจน นี่คือเอกลักษณ์ของภาษาฝรั่งเศส",
+        "tr": "Hava burundan geçer ve n/m harfleri telaffuz edilmez. Fransızcanın karakteristik sesi.",
+        "vi": "Luồng không khí đi qua mũi và âm n/m KHÔNG được phát âm. Đó là âm thanh đặc trưng của tiếng Pháp."
+      }
     },
     {
       "sound": "u (vs ou)",
       "desc": "A tight rounded vowel — say 'ee' but with your lips rounded. Different from 'ou' which is 'oo'.",
       "ex": "tu",
-      "exPron": "tew"
+      "exPron": "tew",
+      "gl": {
+        "ar": "حرف علة مدور ومُحكم - قل \"ee\" ولكن مع ضم الشفتين. يختلف عن \"ou\" الذي يُنطق \"oo\".",
+        "zh": "一个紧实的圆唇元音——发“ee”的音，但嘴唇要圆润。与“ou”（发“oo”的音）不同。",
+        "fr": "Une voyelle serrée et arrondie — prononcez « i » en arrondissant les lèvres. Différente de « ou » qui se prononce « ou ».",
+        "de": "Ein enger, gerundeter Vokal – sprich „ee“, aber mit gerundeten Lippen. Anders als „ou“, das wie „oo“ ausgesprochen wird.",
+        "hi": "एक कसी हुई गोल स्वर ध्वनि — होंठों को गोल करके 'ई' का उच्चारण करें। यह 'ऊ' से भिन्न है, जिसका उच्चारण 'ऊ' होता है।",
+        "id": "Vokal bulat yang rapat — ucapkan 'ee' tetapi dengan bibir membulat. Berbeda dengan 'ou' yang diucapkan 'oo'.",
+        "it": "Una vocale stretta e arrotondata: si pronuncia come \"ee\", ma con le labbra arrotondate. Diversa da \"ou\", che si pronuncia come \"oo\".",
+        "ja": "唇を丸めて発音する、しっかりと丸めた母音。「イー」のように発音します。「ウー」とは異なります。",
+        "ko": "입술을 둥글게 오므려 발음하는 딱딱한 원순 모음입니다. '이'처럼 발음하지만 입술을 둥글게 해야 합니다. '우'처럼 발음하는 '오'와는 다릅니다.",
+        "pt": "Uma vogal fechada e arredondada — diga 'ee', mas com os lábios arredondados. Diferente de 'ou', que é 'oo'.",
+        "ru": "Плотный округленный гласный звук — произносится как «и», но с округленными губами. Отличается от «у», который произносится как «у».",
+        "es": "Una vocal cerrada y redondeada: di \"ee\" pero con los labios redondeados. Diferente de \"ou\", que es \"oo\".",
+        "th": "สระกลมแน่น — ออกเสียงเหมือน 'ee' แต่ให้ริมฝีปากกลม ต่างจาก 'ou' ซึ่งออกเสียงว่า 'oo'",
+        "tr": "Sıkı ve yuvarlak bir sesli harf — 'ee' diye telaffuz edin ama dudaklarınızı yuvarlaklaştırın. 'Ou'dan farklıdır, o 'oo' şeklinde telaffuz edilir.",
+        "vi": "Một nguyên âm tròn môi, khép chặt — phát âm 'ee' nhưng với môi tròn lại. Khác với 'ou' được phát âm là 'oo'."
+      }
     },
     {
       "sound": "r",
       "desc": "From the back of the throat, like a soft gargle — not the English or Spanish r.",
       "ex": "rouge",
-      "exPron": "roozh"
+      "exPron": "roozh",
+      "gl": {
+        "ar": "من مؤخرة الحلق، مثل الغرغرة الخفيفة - وليس حرف الراء الإنجليزي أو الإسباني.",
+        "zh": "从喉咙后部发出，像轻轻的漱口声——不是英语或西班牙语的 r 音。",
+        "fr": "Du fond de la gorge, comme un gargarisme doux — pas le r anglais ou espagnol.",
+        "de": "Aus dem hinteren Rachenraum, wie ein sanftes Gurgeln – nicht das englische oder spanische r.",
+        "hi": "गले के पिछले हिस्से से, एक नरम गरारे की तरह - अंग्रेजी या स्पेनिश 'र' की तरह नहीं।",
+        "id": "Dari bagian belakang tenggorokan, seperti berkumur lembut — bukan huruf r dalam bahasa Inggris atau Spanyol.",
+        "it": "Dal fondo della gola, come un leggero gargarismo, non la r inglese o spagnola.",
+        "ja": "喉の奥から、柔らかいうがいのような音で発音します。英語やスペイン語のrではありません。",
+        "ko": "목구멍 뒤쪽에서 부드럽게 가글하는 소리처럼 들립니다. 영어나 스페인어의 'r' 발음과는 다릅니다.",
+        "pt": "Vindo do fundo da garganta, como um gargarejo suave — não o \"r\" inglês ou espanhol.",
+        "ru": "Из задней части горла, как мягкое полоскание горла — не английское или испанское r.",
+        "es": "Desde la parte posterior de la garganta, como un suave gárgaras, no la r inglesa o española.",
+        "th": "ออกเสียงจากด้านหลังลำคอ เหมือนเสียงกลั้วคอเบาๆ ไม่ใช่เสียง r แบบในภาษาอังกฤษหรือสเปน",
+        "tr": "Boğazın arkasından, hafif bir gargara sesi gibi - İngilizce veya İspanyolca'daki \"r\" sesi gibi değil.",
+        "vi": "Phát âm từ phía sau cổ họng, giống như tiếng súc miệng nhẹ nhàng — không phải âm \"r\" trong tiếng Anh hay tiếng Tây Ban Nha."
+      }
     },
     {
       "sound": "é vs è",
       "desc": "é is a closed 'ay' (café); è is an open 'eh' (très). The accent tells you which.",
       "ex": "café",
-      "exPron": "ka-FEH"
+      "exPron": "ka-FEH",
+      "gl": {
+        "ar": "يُنطق حرف é كحرف 'ay' مغلق (كما في كلمة café)؛ بينما يُنطق حرف è كحرف 'eh' مفتوح (كما في كلمة très). ويُشير التشكيل إلى أيّهما.",
+        "zh": "é 是闭音“ay”（café）；è 是开音“eh”（très）。重音符号告诉你哪个是哪个。",
+        "fr": "« É » se prononce « ay » fermé (café) ; « è » se prononce « eh » ouvert (très). L'accent permet de le distinguer.",
+        "de": "é ist ein geschlossenes „ay“ (café); è ist ein offenes „eh“ (très). Der Akzent verrät es.",
+        "hi": "é एक बंद 'ay' (café) है; è एक खुला 'eh' (très) है। उच्चारण से आपको पता चल जाएगा कि कौन सा है।",
+        "id": "é adalah 'ay' tertutup (café); è adalah 'eh' terbuka (très). Tanda aksen menunjukkan yang mana.",
+        "it": "é è una vocale chiusa (café); è una vocale aperta (très). L'accento indica quale delle due è corretta.",
+        "ja": "é は閉じた「ay」（café）で、è は開いた「eh」（très）です。アクセント記号でどちらになるかがわかります。",
+        "ko": "é는 닫힌 '에이'(café)이고, è는 열린 '에'(très)입니다. 악센트 기호로 어떤 발음인지 알 수 있습니다.",
+        "pt": "é é um 'ay' fechado (café); è é um 'eh' aberto (très). O acento indica qual é qual.",
+        "ru": "é обозначает закрытое «ay» (café); è обозначает открытое «eh» (très). Ударение указывает на то, какое именно.",
+        "es": "é es una 'ay' cerrada (café); è es una 'eh' abierta (très). El acento indica cuál es cuál.",
+        "th": "é คือเสียงสระปิด 'ay' (café); è คือเสียงสระเปิด 'eh' (très) เครื่องหมายเน้นเสียงจะบอกว่าเป็นเสียงใด",
+        "tr": "é, kapalı bir 'ay' (café) sesidir; è ise açık bir 'eh' (très) sesidir. Vurgu işareti hangisi olduğunu gösterir.",
+        "vi": "é là âm đóng 'ay' (café); è là âm mở 'eh' (très). Dấu nhấn sẽ cho biết đó là âm nào."
+      }
     },
     {
       "sound": "Silent final letters",
       "desc": "Most final consonants are silent — especially s, t, d, x — and a final 'e' is silent too.",
       "ex": "petit",
-      "exPron": "puh-TEE"
+      "exPron": "puh-TEE",
+      "gl": {
+        "ar": "معظم الحروف الساكنة النهائية صامتة - وخاصة s و t و d و x - وحرف 'e' النهائي صامت أيضًا.",
+        "zh": "大多数词尾辅音不发音——尤其是 s、t、d、x——词尾的“e”也不发音。",
+        "fr": "La plupart des consonnes finales sont muettes — en particulier s, t, d, x — et le 'e' final est également muet.",
+        "de": "Die meisten Endkonsonanten sind stumm – insbesondere s, t, d, x – und auch ein finales 'e' ist stumm.",
+        "hi": "अधिकांश अंतिम व्यंजन मूक होते हैं — विशेषकर s, t, d, x — और अंतिम 'e' भी मूक होता है।",
+        "id": "Sebagian besar konsonan akhir tidak diucapkan — terutama s, t, d, x — dan huruf 'e' di akhir kata juga tidak diucapkan.",
+        "it": "La maggior parte delle consonanti finali sono mute, soprattutto s, t, d, x, e anche la 'e' finale è muta.",
+        "ja": "ほとんどの語末子音は発音されない。特にs、t、d、xは発音されない。また、語末の「e」も発音されない。",
+        "ko": "대부분의 어미 자음, 특히 s, t, d, x는 묵음이며, 어미 'e' 또한 묵음입니다.",
+        "pt": "A maioria das consoantes finais são mudas — especialmente s, t, d, x — e o 'e' final também é mudo.",
+        "ru": "Большинство конечных согласных не произносятся — особенно s, t, d, x — и конечная буква «е» тоже не произносится.",
+        "es": "La mayoría de las consonantes finales son mudas —especialmente la s, la t, la d, la x— y la 'e' final también es muda.",
+        "th": "พยัญชนะท้ายส่วนใหญ่ไม่ออกเสียง โดยเฉพาะ s, t, d, x และ 'e' ตัวสุดท้ายก็ไม่ออกเสียงเช่นกัน",
+        "tr": "Çoğu son ünsüz sessizdir — özellikle s, t, d, x — ve sondaki 'e' de sessizdir.",
+        "vi": "Hầu hết các phụ âm cuối đều câm — đặc biệt là s, t, d, x — và âm 'e' cuối cũng câm."
+      }
     },
     {
       "sound": "Liaison",
       "desc": "A normally silent final consonant links onto the next word when it starts with a vowel.",
       "ex": "les amis",
-      "exPron": "lay-za-MEE"
+      "exPron": "lay-za-MEE",
+      "gl": {
+        "ar": "عادةً ما يتم ربط الحرف الساكن الأخير الصامت بالكلمة التالية عندما تبدأ بحرف متحرك.",
+        "zh": "当一个单词以元音开头时，通常不发音的词尾辅音会与下一个单词连接起来。",
+        "fr": "Une consonne finale normalement muette se lie au mot suivant lorsqu'elle commence par une voyelle.",
+        "de": "Ein normalerweise stummer Endkonsonant verbindet sich mit dem nächsten Wort, wenn dieses mit einem Vokal beginnt.",
+        "hi": "सामान्यतः मौन रहने वाला अंतिम व्यंजन अगले शब्द से तब जुड़ता है जब वह स्वर से शुरू होता है।",
+        "id": "Konsonan akhir yang biasanya tidak diucapkan akan terhubung ke kata berikutnya ketika kata tersebut diawali dengan huruf vokal.",
+        "it": "Una consonante finale normalmente muta si collega alla parola successiva quando questa inizia con una vocale.",
+        "ja": "通常は発音されない語末の子音は、母音で始まる次の単語と連結する。",
+        "ko": "일반적으로 묵음인 어미 자음은 다음 단어가 모음으로 시작할 때 다음 단어와 연결됩니다.",
+        "pt": "Uma consoante final normalmente muda liga-se à palavra seguinte quando começa com uma vogal.",
+        "ru": "Обычно непроизносимая конечная согласная соединяется со следующим словом, когда оно начинается с гласной.",
+        "es": "Una consonante final normalmente muda enlaza con la siguiente palabra cuando esta comienza con una vocal.",
+        "th": "พยัญชนะท้ายคำที่ปกติจะไม่ออกเสียง จะเชื่อมต่อกับคำถัดไปเมื่อคำนั้นขึ้นต้นด้วยสระ",
+        "tr": "Normalde sessiz olan son ünsüz, bir sonraki kelime bir sesli harfle başladığında ona bağlanır.",
+        "vi": "Một phụ âm cuối thường câm sẽ nối liền với từ tiếp theo khi nó bắt đầu bằng một nguyên âm."
+      }
     },
     {
       "sound": "ch",
       "desc": "Sounds like English 'sh'.",
       "ex": "chat",
-      "exPron": "shah"
+      "exPron": "shah",
+      "gl": {
+        "ar": "يبدو كصوت حرف \"ش\" الإنجليزي.",
+        "zh": "听起来像英语的“sh”。",
+        "fr": "Cela ressemble au son « ch » anglais.",
+        "de": "Klingt wie das englische „sch“.",
+        "hi": "यह अंग्रेजी के 'sh' जैसा लगता है।",
+        "id": "Terdengar seperti bunyi 'sh' dalam bahasa Inggris.",
+        "it": "Suona come la \"sh\" inglese.",
+        "ja": "英語の「sh」のような音です。",
+        "ko": "영어 'sh' 발음처럼 들리네요.",
+        "pt": "Parece o som do \"sh\" em inglês.",
+        "ru": "Звучит как английское 'sh'.",
+        "es": "Suena como la 'sh' inglesa.",
+        "th": "ออกเสียงคล้ายเสียง 'sh' ในภาษาอังกฤษ",
+        "tr": "İngilizcedeki 'ş' sesine benziyor.",
+        "vi": "Nghe giống như âm 'sh' trong tiếng Anh."
+      }
     },
     {
       "sound": "gn",
       "desc": "Like the 'ny' in canyon.",
       "ex": "montagne",
-      "exPron": "mohn-TAN-yuh"
+      "exPron": "mohn-TAN-yuh",
+      "gl": {
+        "ar": "مثل حرف \"ny\" في كلمة canyon.",
+        "zh": "就像 Canyon 中的“ny”一样。",
+        "fr": "Comme le « ny » de canyon.",
+        "de": "Wie das „ny“ in Canyon.",
+        "hi": "जैसे कैन्यन में 'ny' होता है।",
+        "id": "Seperti 'ny' dalam kata canyon.",
+        "it": "Come la \"ny\" in canyon.",
+        "ja": "キャニオンの「ny」のように。",
+        "ko": "캐니언(canyon)의 'ny'처럼요.",
+        "pt": "Como o 'ny' em canyon.",
+        "ru": "Как буква «ny» в слове «canyon».",
+        "es": "Como la 'ny' en cañón.",
+        "th": "เหมือนกับตัว 'ny' ในคำว่า canyon",
+        "tr": "Kanyon kelimesindeki 'ny' gibi.",
+        "vi": "Giống như chữ 'ny' trong từ canyon."
+      }
     },
     {
       "sound": "j and soft g",
       "desc": "Like the 's' in 'measure' — a soft 'zh'.",
       "ex": "jour",
-      "exPron": "zhoor"
+      "exPron": "zhoor",
+      "gl": {
+        "ar": "مثل حرف \"s\" في كلمة \"measure\" - وهو حرف \"zh\" خفيف.",
+        "zh": "就像“measure”中的“s”——一个轻柔的“zh”音。",
+        "fr": "Comme le « s » de « measure » — un « zh » doux.",
+        "de": "Wie das 's' in 'measure' – ein weiches 'zh'.",
+        "hi": "जैसे 'measure' में 's' का उच्चारण नरम 'zh' की तरह होता है।",
+        "id": "Seperti huruf 's' dalam kata 'measure' — bunyi 'zh' yang lembut.",
+        "it": "Come la 's' in 'measure' (misura) — una 'zh' dolce.",
+        "ja": "「measure」の「s」のように、柔らかい「zh」の音です。",
+        "ko": "'measure'의 's'처럼 부드러운 'zh' 발음입니다.",
+        "pt": "Como o 's' em 'measure' — um 'zh' suave.",
+        "ru": "Как звук «с» в слове «measure» — мягкий «ж».",
+        "es": "Como la 's' en 'measure' (medida), una 'zh' suave.",
+        "th": "เหมือนกับเสียง 's' ในคำว่า 'measure' — เป็นเสียง 'zh' ที่นุ่มนวล",
+        "tr": "'Measure' kelimesindeki 's' gibi, yumuşak bir 'zh' sesi.",
+        "vi": "Giống như âm 's' trong từ 'measure' — một âm 'zh' nhẹ."
+      }
     },
     {
       "sound": "h",
       "desc": "Always silent — never pronounced.",
       "ex": "heure",
-      "exPron": "uhr"
+      "exPron": "uhr",
+      "gl": {
+        "ar": "صامت دائمًا - لا يُنطق به أبدًا.",
+        "zh": "始终沉默——从不开口。",
+        "fr": "Toujours silencieux — jamais prononcé.",
+        "de": "Immer still – nie ausgesprochen.",
+        "hi": "हमेशा मौन रहता है — कभी बोलता नहीं।",
+        "id": "Selalu diam — tidak pernah bersuara.",
+        "it": "Sempre silenzioso, mai pronunciato.",
+        "ja": "常に無音で、決して発音されない。",
+        "ko": "항상 침묵하며, 결코 발음되지 않는다.",
+        "pt": "Sempre silencioso — nunca pronunciado.",
+        "ru": "Всегда молчаливо — никогда не произносится вслух.",
+        "es": "Siempre silencioso, nunca pronunciado.",
+        "th": "เงียบเสมอ — ไม่เคยเปล่งเสียงออกมา",
+        "tr": "Her zaman sessizdir, asla telaffuz etmez.",
+        "vi": "Luôn im lặng — không bao giờ phát ra tiếng."
+      }
     },
     {
       "sound": "ou",
       "desc": "Like English 'oo' in 'food'.",
       "ex": "vous",
-      "exPron": "voo"
+      "exPron": "voo",
+      "gl": {
+        "ar": "مثل حرف \"oo\" الإنجليزي في كلمة \"food\".",
+        "zh": "就像英语单词“food”中的“oo”一样。",
+        "fr": "Comme le « ou » anglais dans « food ».",
+        "de": "Wie das englische 'oo' in 'food'.",
+        "hi": "अंग्रेजी शब्द 'food' में 'oo' की तरह।",
+        "id": "Seperti huruf 'oo' dalam bahasa Inggris pada kata 'food'.",
+        "it": "Come la vocale 'oo' inglese in 'food'.",
+        "ja": "英語の「food」の「oo」のような音です。",
+        "ko": "영어 'food'의 'oo' 발음과 같습니다.",
+        "pt": "Como o 'oo' em inglês em 'food' (comida).",
+        "ru": "Как английское «oo» в слове «food».",
+        "es": "Como la 'oo' en inglés en 'food'.",
+        "th": "เหมือนกับเสียง 'oo' ในคำว่า 'food' ในภาษาอังกฤษ",
+        "tr": "İngilizcedeki 'food' kelimesindeki 'oo' gibi.",
+        "vi": "Giống như âm 'oo' trong tiếng Anh khi phát âm từ 'food'."
+      }
     },
     {
       "sound": "ai and ei",
       "desc": "Both sound like an open 'eh'.",
       "ex": "lait",
-      "exPron": "leh"
+      "exPron": "leh",
+      "gl": {
+        "ar": "كلاهما يبدو وكأنه صوت \"إيه\" مفتوح.",
+        "zh": "两者听起来都像一个开放的“eh”。",
+        "fr": "Les deux sonnent comme un « eh » ouvert.",
+        "de": "Beide klingen wie ein offenes „eh“.",
+        "hi": "दोनों का उच्चारण खुले हुए 'एह' जैसा लगता है।",
+        "id": "Keduanya terdengar seperti 'eh' yang terbuka.",
+        "it": "Entrambi suonano come un \"eh\" aperto.",
+        "ja": "どちらも「えー」のように聞こえる。",
+        "ko": "둘 다 'eh' 발음처럼 들립니다.",
+        "pt": "Ambos soam como um \"eh\" aberto.",
+        "ru": "Оба варианта звучат как открытое «э».",
+        "es": "Ambos suenan como un \"eh\" abierto.",
+        "th": "ทั้งสองคำฟังดูเหมือนเสียง \"เอ๊ะ\" แบบเปิด",
+        "tr": "İkisi de açık bir 'eh' gibi geliyor kulağa.",
+        "vi": "Cả hai đều nghe giống như một âm \"eh\" mở."
+      }
     }
   ],
   "classifiers": [],
@@ -1068,61 +2802,401 @@
       "topic": "le / la",
       "detail": "'the' — le for masculine nouns, la for feminine. Both shorten to l' before a vowel.",
       "ex": "le livre / la maison",
-      "exPron": "luh LEEVR / la meh-ZOHN"
+      "exPron": "luh LEEVR / la meh-ZOHN",
+      "gl": {
+        "ar": "le /la",
+        "zh": "le / la",
+        "fr": "le / la",
+        "de": "le / la",
+        "hi": "ले / ला",
+        "id": "le / la",
+        "it": "il/la",
+        "ja": "le / la",
+        "ko": "르 / 라",
+        "pt": "le / la",
+        "ru": "ле / ла",
+        "es": "le / la",
+        "th": "เล / ลา",
+        "tr": "le / la",
+        "vi": "le / la"
+      },
+      "gl2": {
+        "ar": "'the' — le للأسماء المذكرة، la للأسماء المؤنثة. وكلاهما يُختصر إلى l' قبل حرف العلة.",
+        "zh": "定冠词“the”——阳性名词用“le”，阴性名词用“la”。两者在元音前都缩写为“l'”。",
+        "fr": "« le » — le pour les noms masculins, la pour les noms féminins. Les deux se raccourcissent en l' devant une voyelle.",
+        "de": "'the' – le für männliche Substantive, la für weibliche. Beide werden vor einem Vokal zu l' verkürzt.",
+        "hi": "'द' — पुल्लिंग संज्ञाओं के लिए 'ले', स्त्रीलिंग संज्ञाओं के लिए 'ला'। दोनों स्वर से पहले 'ल' में संक्षिप्त हो जाते हैं।",
+        "id": "'the' — le untuk kata benda maskulin, la untuk kata benda feminin. Keduanya disingkat menjadi l' sebelum vokal.",
+        "it": "'the' — le per i sostantivi maschili, la per quelli femminili. Entrambi si abbreviano in l' prima di una vocale.",
+        "ja": "「the」は、男性名詞の場合は le、女性名詞の場合は la とします。どちらも母音の前では l' に短縮されます。",
+        "ko": "'the'는 남성 명사일 때는 'le', 여성 명사일 때는 'la'로 표기합니다. 둘 다 모음 앞에서는 'l'로 줄어듭니다.",
+        "pt": "'o/a' — le para substantivos masculinos, la para femininos. Ambos se abreviam para l' antes de uma vogal.",
+        "ru": "«the» — le для существительных мужского рода, la для существительных женского рода. Оба сокращаются до l' перед гласной.",
+        "es": "'the' — le para sustantivos masculinos, la para femeninos. Ambos se acortan a l' antes de una vocal.",
+        "th": "'the' — ใช้ le สำหรับคำนามเพศชาย และ la สำหรับคำนามเพศหญิง ทั้งสองแบบจะย่อเป็น l' เมื่ออยู่หน้าสระ",
+        "tr": "'the' - eril isimler için le, dişil isimler için la. Her ikisi de sesli harften önce l' olarak kısalır.",
+        "vi": "'the' — le dành cho danh từ giống đực, la dành cho danh từ giống cái. Cả hai đều được rút gọn thành l' trước nguyên âm."
+      }
     },
     {
       "topic": "les",
       "detail": "'the' for plural — same for both genders.",
       "ex": "les amis",
-      "exPron": "lay-za-MEE"
+      "exPron": "lay-za-MEE",
+      "gl": {
+        "ar": "ليس",
+        "zh": "莱斯",
+        "fr": "moins",
+        "de": "les",
+        "hi": "लेस",
+        "id": "les",
+        "it": "meno",
+        "ja": "レス",
+        "ko": "레스",
+        "pt": "les",
+        "ru": "лес",
+        "es": "los",
+        "th": "เลส",
+        "tr": "les",
+        "vi": "les"
+      },
+      "gl2": {
+        "ar": "تُستخدم كلمة \"the\" للجمع - وينطبق الأمر نفسه على كلا الجنسين.",
+        "zh": "复数形式用“the”——男女通用。",
+        "fr": "« le/la/les » au pluriel — même chose pour les deux genres.",
+        "de": "'the' für Plural – gilt für beide Geschlechter.",
+        "hi": "'the' का प्रयोग बहुवचन के लिए किया जाता है — यह दोनों लिंगों के लिए समान है।",
+        "id": "'the' untuk bentuk jamak — sama untuk kedua jenis kelamin.",
+        "it": "'the' per plurale — uguale per entrambi i generi.",
+        "ja": "複数形の場合は「the」を付ける。男女どちらでも同じ。",
+        "ko": "복수형에는 'the'를 사용하며, 남녀 모두에게 동일하게 적용됩니다.",
+        "pt": "'O/A' para o plural — igual para ambos os gêneros.",
+        "ru": "Артикль 'the' используется во множественном числе — одинаково для обоих полов.",
+        "es": "'the' para plural — igual para ambos géneros.",
+        "th": "ใช้ 'the' สำหรับคำนามพหูพจน์ — ใช้ได้ทั้งกับเพศชายและหญิง",
+        "tr": "Çoğul için 'the' kullanılır - bu, her iki cinsiyet için de aynıdır.",
+        "vi": "'the' được dùng cho số nhiều — áp dụng cho cả nam và nữ."
+      }
     },
     {
       "topic": "un / une",
       "detail": "'a / an' — un for masculine, une for feminine.",
       "ex": "un café / une bière",
-      "exPron": "uhn ka-FEH / ewn bee-AIR"
+      "exPron": "uhn ka-FEH / ewn bee-AIR",
+      "gl": {
+        "ar": "un / une",
+        "zh": "一/一",
+        "fr": "un / une",
+        "de": "un / une",
+        "hi": "un / une",
+        "id": "un / une",
+        "it": "un / uno",
+        "ja": "un / une",
+        "ko": "un / une",
+        "pt": "um/uma",
+        "ru": "ун / ун",
+        "es": "un / una",
+        "th": "อุน / อูน",
+        "tr": "un / une",
+        "vi": "un / une"
+      },
+      "gl2": {
+        "ar": "\"a / an\" — un للمذكر، une للمؤنث.",
+        "zh": "'a / an' — un 代表男性，une 代表女性。",
+        "fr": "'a / an' — un pour le masculin, une pour le féminin.",
+        "de": "'a / an' – un für männlich, une für weiblich.",
+        "hi": "'ए/एएन' - पुल्लिंग के लिए अन, स्त्रीलिंग के लिए यूने।",
+        "id": "'a / an' — un untuk maskulin, une untuk feminin.",
+        "it": "'a / an': un per il maschile, une per il femminile.",
+        "ja": "「a / an」 - 男性を表す un、女性を表す une。",
+        "ko": "'a / an' — un은 남성형, une은 여성형입니다.",
+        "pt": "'a / an' — un para masculino, une para feminino.",
+        "ru": "'a/an' — un для мужского рода, une для женского рода.",
+        "es": "'a / an' — un para masculino, une para femenino.",
+        "th": "'a / an' — un สำหรับเพศชาย, une สำหรับเพศหญิง",
+        "tr": "'a / an' - eril için un, dişil için une.",
+        "vi": "'a / an' - un dành cho nam tính, une dành cho nữ tính."
+      }
     },
     {
       "topic": "du / de la",
       "detail": "'some' — du for masculine, de la for feminine (de l' before a vowel).",
       "ex": "du pain / de la viande",
-      "exPron": "dew pan / duh la vee-AHND"
+      "exPron": "dew pan / duh la vee-AHND",
+      "gl": {
+        "ar": "du / de la",
+        "zh": "du / de la",
+        "fr": "du / de la",
+        "de": "du / de la",
+        "hi": "du / de la",
+        "id": "du / de la",
+        "it": "du / de la",
+        "ja": "du / de la",
+        "ko": "두 / 드 라",
+        "pt": "do/da la",
+        "ru": "ду / де ла",
+        "es": "del / de la",
+        "th": "ดู / เดอ ลา",
+        "tr": "du / de la",
+        "vi": "du / de la"
+      },
+      "gl2": {
+        "ar": "'some' — du للمذكر، de la للمؤنث (de l' قبل حرف متحرك).",
+        "zh": "'some' — du 表示阳性，de la 表示阴性（de l' 在元音前）。",
+        "fr": "'some' — du pour masculin, de la pour féminin (de l' devant une voyelle).",
+        "de": "'some' — du für männlich, de la für weiblich (de l' vor einem Vokal).",
+        "hi": "'कुछ' — पुल्लिंग के लिए du, स्त्रीलिंग के लिए de la (स्वर से पहले de l)।",
+        "id": "'beberapa' — du untuk maskulin, de la untuk feminin (de l' sebelum vokal).",
+        "it": "'alcuni' — du per il maschile, de la per il femminile (de l' prima di una vocale).",
+        "ja": "「some」は、男性名詞の場合は du、女性名詞の場合は de la (母音の前には de l' ) とします。",
+        "ko": "'일부' — 남성형은 du, 여성형은 de la (모음 앞에는 de l').",
+        "pt": "'alguns' — du para masculino, de la para feminino (de l' antes de uma vogal).",
+        "ru": "«некоторые» — du для мужского рода, de la для женского рода (de l' перед гласной).",
+        "es": "'some' — du para masculino, de la para femenino (de l' antes de una vocal).",
+        "th": "'บางส่วน' — du สำหรับเพศชาย, de la สำหรับเพศหญิง (de l' นำหน้าสระ)",
+        "tr": "'Bazı' — eril için du, dişil için de la (ünlüden önce de l').",
+        "vi": "'một số' — du dành cho giống đực, de la dành cho giống cái (de l' trước nguyên âm)."
+      }
     },
     {
       "topic": "Gender isn't obvious",
       "detail": "Unlike Spanish, French word endings rarely reveal gender — learn each noun WITH its article (le/la).",
       "ex": "le problème / la table",
-      "exPron": "luh pro-BLEM / la TABL"
+      "exPron": "luh pro-BLEM / la TABL",
+      "gl": {
+        "ar": "الجنس ليس واضحاً",
+        "zh": "性别并不明显",
+        "fr": "Le genre n'est pas évident.",
+        "de": "Das Geschlecht ist nicht offensichtlich",
+        "hi": "लिंग स्पष्ट नहीं है",
+        "id": "Jenis kelamin tidak terlihat jelas.",
+        "it": "Il genere non è ovvio",
+        "ja": "性別は明らかではない",
+        "ko": "성별은 명확하지 않다",
+        "pt": "O gênero não é óbvio.",
+        "ru": "Гендер не всегда очевиден.",
+        "es": "El género no es obvio",
+        "th": "เพศไม่ชัดเจน",
+        "tr": "Cinsiyet belirgin değil.",
+        "vi": "Giới tính không rõ ràng"
+      },
+      "gl2": {
+        "ar": "على عكس اللغة الإسبانية، نادراً ما تكشف نهايات الكلمات الفرنسية عن الجنس - تعلم كل اسم مع أداة التعريف الخاصة به (le/la).",
+        "zh": "与西班牙语不同，法语单词的词尾很少透露性别——要学习每个名词及其冠词（le/la）。",
+        "fr": "Contrairement à l'espagnol, les terminaisons des mots français révèlent rarement le genre — apprenez chaque nom AVEC son article (le/la).",
+        "de": "Im Gegensatz zum Spanischen verrät das Französische selten das Genus – lernen Sie jedes Nomen MIT seinem Artikel (le/la).",
+        "hi": "स्पैनिश के विपरीत, फ्रेंच में शब्दों के अंत में लिंग का पता शायद ही कभी चलता है - प्रत्येक संज्ञा को उसके आर्टिकल (le/la) के साथ सीखें।",
+        "id": "Tidak seperti bahasa Spanyol, akhiran kata dalam bahasa Prancis jarang mengungkapkan jenis kelamin — pelajari setiap kata benda BESERTA artikelnya (le/la).",
+        "it": "A differenza dello spagnolo, le desinenze delle parole francesi raramente rivelano il genere: impara ogni sostantivo CON il suo articolo (le/la).",
+        "ja": "スペイン語とは異なり、フランス語の語尾は性別を示すことはほとんどないため、各名詞を冠詞（le/la）とともに覚えるようにしましょう。",
+        "ko": "스페인어와 달리 프랑스어 단어의 어미는 성을 나타내는 경우가 드물기 때문에 각 명사를 관사(le/la)와 함께 외워야 합니다.",
+        "pt": "Diferentemente do espanhol, as terminações das palavras em francês raramente revelam o gênero — aprenda cada substantivo COM seu artigo (le/la).",
+        "ru": "В отличие от испанского, французские окончания слов редко указывают на род — изучайте каждое существительное ВМЕСТЕ с его артиклем (le/la).",
+        "es": "A diferencia del español, las terminaciones de las palabras en francés rara vez revelan el género; aprende cada sustantivo CON su artículo (le/la).",
+        "th": "ต่างจากภาษาสเปน คำลงท้ายของภาษาฝรั่งเศสมักไม่บ่งบอกเพศของคำนาม ดังนั้นจึงควรเรียนรู้คำนามแต่ละคำพร้อมกับคำนำหน้า (le/la)",
+        "tr": "İspanyolcadan farklı olarak, Fransızca kelime sonları nadiren cinsiyeti gösterir; bu nedenle her ismi artikeliyle birlikte (le/la) öğrenin.",
+        "vi": "Khác với tiếng Tây Ban Nha, đuôi từ tiếng Pháp hiếm khi tiết lộ giống — hãy học mỗi danh từ CÙNG với mạo từ của nó (le/la)."
+      }
     },
     {
       "topic": "Adjectives agree",
       "detail": "Add -e to most adjectives for feminine, and -s for plural.",
       "ex": "petit / petite",
-      "exPron": "puh-TEE / puh-TEET"
+      "exPron": "puh-TEE / puh-TEET",
+      "gl": {
+        "ar": "الصفات تتفق",
+        "zh": "形容词保持一致",
+        "fr": "Les adjectifs s'accordent",
+        "de": "Adjektive stimmen überein",
+        "hi": "विशेषण सहमत होते हैं",
+        "id": "Kata sifat yang sesuai",
+        "it": "Gli aggettivi concordano",
+        "ja": "形容詞は一致する",
+        "ko": "형용사가 일치합니다",
+        "pt": "Os adjetivos concordam",
+        "ru": "Прилагательные согласуются",
+        "es": "Los adjetivos concuerdan",
+        "th": "คำคุณศัพท์สอดคล้องกัน",
+        "tr": "Sıfatlar uyumludur.",
+        "vi": "Tính từ đồng nghĩa"
+      },
+      "gl2": {
+        "ar": "أضف -e إلى معظم الصفات المؤنثة، و-s للجمع.",
+        "zh": "大多数形容词加 -e 表示阴性，加 -s 表示复数。",
+        "fr": "Ajoutez -e à la plupart des adjectifs pour le féminin, et -s pour le pluriel.",
+        "de": "Füge bei den meisten Adjektiven ein -e für die weibliche Form und ein -s für die Pluralform hinzu.",
+        "hi": "अधिकांश विशेषणों में स्त्रीलिंग के लिए -e और बहुवचन के लिए -s जोड़ें।",
+        "id": "Tambahkan -e pada sebagian besar kata sifat untuk bentuk feminin, dan -s untuk bentuk jamak.",
+        "it": "Aggiungi -e alla maggior parte degli aggettivi per il femminile e -s per il plurale.",
+        "ja": "ほとんどの形容詞は、女性形にするには語尾に-eを、複数形にするには語尾に-sを付けます。",
+        "ko": "대부분의 형용사에 여성형을 붙이려면 -e를, 복수형을 붙이려면 -s를 붙입니다.",
+        "pt": "Acrescente -e à maioria dos adjetivos para indicar o feminino e -s para o plural.",
+        "ru": "К большинству прилагательных женского рода добавляется -e, а к множественному числу -s.",
+        "es": "Añade -e a la mayoría de los adjetivos para formar el femenino y -s para el plural.",
+        "th": "เติม -e ต่อท้ายคำคุณศัพท์ส่วนใหญ่สำหรับคำนามเพศหญิง และเติม -s สำหรับคำนามพหูพจน์",
+        "tr": "Çoğu sıfatın sonuna dişil için -e, çoğul için ise -s eklenir.",
+        "vi": "Thêm -e vào hầu hết các tính từ để chỉ giống cái, và -s để chỉ số nhiều."
+      }
     },
     {
       "topic": "People change form",
       "detail": "Job and nationality words have a masculine and a feminine form.",
       "ex": "un acteur / une actrice",
-      "exPron": "uhn ak-TUHR / ewn ak-TREES"
+      "exPron": "uhn ak-TUHR / ewn ak-TREES",
+      "gl": {
+        "ar": "يتغير الناس",
+        "zh": "人们改变形态",
+        "fr": "Les gens changent de forme",
+        "de": "Menschen verändern ihre Form",
+        "hi": "लोग अपना रूप बदलते हैं",
+        "id": "Manusia berubah bentuk",
+        "it": "Le persone cambiano forma",
+        "ja": "人は形を変える",
+        "ko": "사람들은 형태를 바꾼다.",
+        "pt": "As pessoas mudam de forma.",
+        "ru": "Люди меняют форму",
+        "es": "Las personas cambian de forma",
+        "th": "มนุษย์เปลี่ยนรูปร่าง",
+        "tr": "İnsanlar şekil değiştirir.",
+        "vi": "Con người thay đổi hình dạng"
+      },
+      "gl2": {
+        "ar": "للكلمات المتعلقة بالوظيفة والجنسية صيغة مذكرة وأخرى مؤنثة.",
+        "zh": "职业和国籍相关的词语有阳性和阴性形式。",
+        "fr": "Les mots désignant un métier et une nationalité ont une forme masculine et une forme féminine.",
+        "de": "Berufs- und Nationalitätsbezeichnungen haben eine männliche und eine weibliche Form.",
+        "hi": "नौकरी और राष्ट्रीयता से संबंधित शब्दों के पुल्लिंग और स्त्रीलिंग रूप होते हैं।",
+        "id": "Kata-kata yang berkaitan dengan pekerjaan dan kewarganegaraan memiliki bentuk maskulin dan feminin.",
+        "it": "I termini che indicano professione e nazionalità hanno una forma maschile e una femminile.",
+        "ja": "職業や国籍を表す言葉には、男性形と女性形がある。",
+        "ko": "직업과 국적을 나타내는 단어에는 남성형과 여성형이 있습니다.",
+        "pt": "Palavras que designam profissão e nacionalidade possuem uma forma masculina e uma forma feminina.",
+        "ru": "Слова, обозначающие род занятий и национальность, имеют мужскую и женскую форму.",
+        "es": "Las palabras que designan una profesión o nacionalidad tienen una forma masculina y otra femenina.",
+        "th": "คำที่เกี่ยวข้องกับอาชีพและสัญชาติมีทั้งรูปเพศชายและเพศหญิง",
+        "tr": "Meslek ve milliyet kelimelerinin eril ve dişil biçimleri vardır.",
+        "vi": "Các từ chỉ nghề nghiệp và quốc tịch có dạng giống đực và giống cái."
+      }
     },
     {
       "topic": "My / your agree",
       "detail": "'my' = mon (masc.) / ma (fem.) / mes (plural).",
       "ex": "mon sac / ma clé",
-      "exPron": "mohn sak / ma kleh"
+      "exPron": "mohn sak / ma kleh",
+      "gl": {
+        "ar": "موافقتي / موافقتك",
+        "zh": "我的/你的同意",
+        "fr": "Mon/Votre accord",
+        "de": "Meine/Ihre Zustimmung",
+        "hi": "मेरी/आपकी सहमति",
+        "id": "Saya/Anda setuju",
+        "it": "Il mio/il tuo consenso",
+        "ja": "私／あなたは同意します",
+        "ko": "나/당신이 동의합니다",
+        "pt": "Concordo/Concordo com você",
+        "ru": "Моё / ваше согласие",
+        "es": "Mi/tu acuerdo",
+        "th": "ฉัน/คุณเห็นด้วย",
+        "tr": "Benim/sizin kabul ediyorum",
+        "vi": "Tôi/bạn đồng ý"
+      },
+      "gl2": {
+        "ar": "'my' = mon (مذكر) / ma (مؤنث) / mes (جمع).",
+        "zh": "'my' = mon（阳性）/ ma（阴性）/ mes（复数）。",
+        "fr": "'mon' = mon (masc.) / ma (fem.) / mes (pluriel).",
+        "de": "'my' = mon (männlich) / ma (weiblich) / mes (Plural).",
+        "hi": "'my' = mon (पुल्लिंग) / ma (स्त्रीलिंग) / mes (बहुवचन)।",
+        "id": "'my' = mon (maskulin) / ma (feminin) / mes (jamak).",
+        "it": "'mio' = mon (maschile) / ma (femminile) / mes (plurale).",
+        "ja": "「my」＝mon（男性）／ma（女性）／mes（複数）。",
+        "ko": "'나의' = mon(남성) / ma(여성) / mes(복수).",
+        "pt": "'my' = mon (masc.) / ma (fem.) / mes (plural).",
+        "ru": "'мой' = mon (мужской род) / ma (женский род) / mes (множественное число).",
+        "es": "'my' = mon (masc.) / ma (fem.) / mes (plural).",
+        "th": "'ของฉัน' = mon (เพศชาย) / ma (เพศหญิง) / mes (พหูพจน์)",
+        "tr": "'benim' = mon (eril) / ma (dişil) / mes (çoğul).",
+        "vi": "'my' = mon (giống đực) / ma (giống cái) / mes (số nhiều)."
+      }
     },
     {
       "topic": "This / that",
       "detail": "ce (masc.) / cette (fem.) / ces (plural).",
       "ex": "ce train / cette rue",
-      "exPron": "suh tran / set rew"
+      "exPron": "suh tran / set rew",
+      "gl": {
+        "ar": "هذا / ذاك",
+        "zh": "这个/那个",
+        "fr": "Ceci / cela",
+        "de": "Dies / das",
+        "hi": "यह की",
+        "id": "Ini/itu",
+        "it": "Questo/quello",
+        "ja": "これ／あれ",
+        "ko": "이것/저것",
+        "pt": "Isto/aquilo",
+        "ru": "Это / то",
+        "es": "Esto / aquello",
+        "th": "อันนี้/อันนั้น",
+        "tr": "Bu / şu",
+        "vi": "Cái này / cái kia"
+      },
+      "gl2": {
+        "ar": "ce (masc.) / cette (فيم.) / ces (جمع).",
+        "zh": "ce（阳性）/ cette（阴性）/ ces（复数）。",
+        "fr": "ce (masc.) / cette (fem.) / ces (pluriel).",
+        "de": "ce (mask.) / cette (fem.) / ces (Plural).",
+        "hi": "सीई (मास्क.) / सेटे (महिला.) / सीईएस (बहुवचन).",
+        "id": "ce (masc.) / cette (fem.) / ces (jamak).",
+        "it": "ce (masc.) / cette (femm.) / ces (plurale).",
+        "ja": "ce (男性) / cette (女性) / ces (複数形)。",
+        "ko": "ce(masc.) / cette(fem.) / ces(복수형).",
+        "pt": "ce (masc.) / cette (fem.) / ces (plural).",
+        "ru": "ce (маск.) / cette (жен.) / ces (множественное число).",
+        "es": "ce (masc.) / cette (fem.) / ces (plural).",
+        "th": "ce (masc.) / cette (เพศหญิง) / ces (พหูพจน์)",
+        "tr": "ce (masc.) / cette (dişi) / ces (çoğul).",
+        "vi": "ce (masc.) / cette (nữ) / ces (số nhiều)."
+      }
     },
     {
       "topic": "Liaison after articles",
       "detail": "les and des link their final s as a 'z' onto a following vowel.",
       "ex": "les hôtels",
-      "exPron": "lay-zoh-TEL"
+      "exPron": "lay-zoh-TEL",
+      "gl": {
+        "ar": "التواصل بعد نشر المقالات",
+        "zh": "文章后的联络",
+        "fr": "Liaison après les articles",
+        "de": "Verbindungsstelle nach Artikeln",
+        "hi": "लेखों के बाद संपर्क",
+        "id": "Koordinasi setelah artikel",
+        "it": "Collegamento dopo gli articoli",
+        "ja": "記事掲載後の連絡",
+        "ko": "기사 이후 연락",
+        "pt": "Ligação após os artigos",
+        "ru": "Связь после публикации статей",
+        "es": "Enlace después de los artículos",
+        "th": "การประสานงานหลังบทความ",
+        "tr": "Makalelerden sonraki irtibat",
+        "vi": "Liên lạc sau khi bài viết được đăng tải"
+      },
+      "gl2": {
+        "ar": "يربط الحرفان les و des حرف s الأخير كحرف z على حرف العلة التالي.",
+        "zh": "les 和 des 的最后一个 s 以“z”的形式连接到后面的元音上。",
+        "fr": "Les et des lient leur s final comme un 'z' à la voyelle suivante.",
+        "de": "Bei den Wörtern les und des wird das abschließende s zu einem 'z' an den folgenden Vokal angehängt.",
+        "hi": "les और des अपने अंतिम s को एक 'z' के रूप में अगले स्वर से जोड़ते हैं।",
+        "id": "les dan des menggabungkan huruf s terakhirnya menjadi 'z' pada vokal berikutnya.",
+        "it": "Le parole \"les\" e \"des\" uniscono la loro \"s\" finale, trasformandola in una \"z\", alla vocale successiva.",
+        "ja": "les と des は、語尾の s を「z」のように連結して、次の母音に繋げます。",
+        "ko": "les와 des는 마지막 s를 뒤따르는 모음에 'z'로 연결합니다.",
+        "pt": "Os sufixos \"les\" e \"des\" ligam o \"s\" final como um \"z\" à vogal seguinte.",
+        "ru": "В словах les и des конечная буква s соединяется с последующей гласной буквой 'z'.",
+        "es": "Les y des unen su s final como una 'z' a la vocal siguiente.",
+        "th": "les และ des เชื่อมตัว s ตัวสุดท้ายเข้ากับสระที่ตามมาด้วยเสียง 'z'",
+        "tr": "\"Les\" ve \"des\" ekleri, sondaki \"s\" harfini kendilerinden sonra gelen bir sesli harfe \"z\" gibi bağlarlar.",
+        "vi": "Các từ \"les\" và \"des\" nối âm cuối \"s\" thành âm \"z\" với nguyên âm tiếp theo."
+      }
     }
   ],
   "expressions": [
@@ -1130,163 +3204,622 @@
       "en": "Of course!",
       "t": "Bien sûr !",
       "pron": "bee-AN sewr",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "ar": "بالطبع!",
+        "zh": "当然！",
+        "fr": "Bien sûr!",
+        "de": "Natürlich!",
+        "hi": "बिल्कुल!",
+        "id": "Tentu saja!",
+        "it": "Ovviamente!",
+        "ja": "もちろん！",
+        "ko": "물론!",
+        "pt": "Claro!",
+        "ru": "Конечно!",
+        "es": "¡Por supuesto!",
+        "th": "แน่นอน!",
+        "tr": "Elbette!",
+        "vi": "Tất nhiên rồi!"
+      }
     },
     {
       "en": "Really? / Seriously?",
       "t": "Vraiment ?",
       "pron": "vreh-MAHN",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "ar": "حقاً؟ / بجدية؟",
+        "zh": "真的吗？/ 认真的吗？",
+        "fr": "Vraiment ? / Sérieusement ?",
+        "de": "Wirklich? / Im Ernst?",
+        "hi": "वास्तव में गंभीरता से?",
+        "id": "Benarkah? / Serius?",
+        "it": "Davvero? / Sul serio?",
+        "ja": "本当？／マジで？",
+        "ko": "정말요? / 진심이세요?",
+        "pt": "Sério? / Mesmo?",
+        "ru": "Правда? / Серьёзно?",
+        "es": "¿De verdad? / ¿En serio?",
+        "th": "จริงเหรอ? / จริงจังเหรอ?",
+        "tr": "Gerçekten mi? / Ciddi misin?",
+        "vi": "Thật sao? / Nghiêm túc chứ?"
+      }
     },
     {
       "en": "Me too",
       "t": "Moi aussi",
       "pron": "mwah oh-SEE",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "ar": "أنا أيضاً",
+        "zh": "我也是",
+        "fr": "Moi aussi",
+        "de": "Ich auch",
+        "hi": "मैं भी",
+        "id": "Saya juga",
+        "it": "Anche io",
+        "ja": "私も",
+        "ko": "저도요",
+        "pt": "Eu também",
+        "ru": "Я тоже",
+        "es": "Yo también",
+        "th": "ฉันด้วย",
+        "tr": "Ben de",
+        "vi": "Tôi cũng vậy"
+      }
     },
     {
       "en": "Me neither",
       "t": "Moi non plus",
       "pron": "mwah nohn plew",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "ar": "وأنا كذلك",
+        "zh": "我也不",
+        "fr": "Moi non plus",
+        "de": "Ich auch nicht",
+        "hi": "न ही मैं",
+        "id": "Saya juga tidak.",
+        "it": "Neanche io",
+        "ja": "私も",
+        "ko": "저도 마찬가지예요.",
+        "pt": "Nem eu",
+        "ru": "И я нет",
+        "es": "Yo tampoco",
+        "th": "ฉันก็เหมือนกัน",
+        "tr": "Ben de değil",
+        "vi": "Tôi cũng vậy"
+      }
     },
     {
       "en": "I agree",
       "t": "Je suis d'accord",
       "pron": "zhuh swee da-KOR",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "ar": "أنا موافق",
+        "zh": "我同意",
+        "fr": "Je suis d'accord",
+        "de": "Ich stimme zu",
+        "hi": "मैं सहमत हूं",
+        "id": "Saya setuju",
+        "it": "Sono d'accordo",
+        "ja": "同意します",
+        "ko": "동의합니다",
+        "pt": "Concordo",
+        "ru": "Я согласен",
+        "es": "Estoy de acuerdo",
+        "th": "ฉันเห็นด้วย",
+        "tr": "Kabul ediyorum",
+        "vi": "Tôi đồng ý"
+      }
     },
     {
       "en": "I don't know",
       "t": "Je ne sais pas",
       "pron": "zhuh nuh seh pah",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "ar": "لا أعرف",
+        "zh": "我不知道",
+        "fr": "Je ne sais pas",
+        "de": "Ich weiß nicht",
+        "hi": "मुझें नहीं पता",
+        "id": "Saya tidak tahu",
+        "it": "Non lo so",
+        "ja": "わからない",
+        "ko": "모르겠습니다",
+        "pt": "Não sei",
+        "ru": "Я не знаю",
+        "es": "No sé",
+        "th": "ฉันไม่รู้",
+        "tr": "Bilmiyorum",
+        "vi": "Tôi không biết"
+      }
     },
     {
       "en": "I think so",
       "t": "Je crois que oui",
       "pron": "zhuh krwah kuh wee",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "ar": "أعتقد ذلك",
+        "zh": "我也这么认为。",
+        "fr": "Je pense que oui",
+        "de": "Ich glaube schon",
+        "hi": "मुझे भी ऐसा ही लगता है",
+        "id": "Saya kira demikian",
+        "it": "credo di si",
+        "ja": "そう思います",
+        "ko": "그렇게 생각해요",
+        "pt": "Eu penso que sim",
+        "ru": "я так думаю",
+        "es": "Creo que sí",
+        "th": "ฉันคิดอย่างนั้น",
+        "tr": "Bence de",
+        "vi": "Tôi nghĩ vậy"
+      }
     },
     {
       "en": "I don't think so",
       "t": "Je crois que non",
       "pron": "zhuh krwah kuh nohn",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "ar": "أنا لا أعتقد ذلك",
+        "zh": "我不这么认为。",
+        "fr": "Je ne pense pas",
+        "de": "Ich glaube nicht.",
+        "hi": "मुझे ऐसा नहीं लगता",
+        "id": "saya kira tidak demikian",
+        "it": "Non credo",
+        "ja": "私はそうは思わない",
+        "ko": "저는 그렇게 생각하지 않아요.",
+        "pt": "Eu não acho",
+        "ru": "Я так не думаю.",
+        "es": "No me parece",
+        "th": "ฉันไม่คิดอย่างนั้น",
+        "tr": "Öyle düşünmüyorum",
+        "vi": "Tôi không nghĩ vậy."
+      }
     },
     {
       "en": "It depends",
       "t": "Ça dépend",
       "pron": "sah day-PAHN",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "ar": "الأمر يعتمد",
+        "zh": "这取决于",
+        "fr": "Ça dépend",
+        "de": "Es kommt darauf an",
+        "hi": "यह निर्भर करता है",
+        "id": "Tergantung",
+        "it": "Dipende",
+        "ja": "場合によります",
+        "ko": "상황에 따라 다릅니다.",
+        "pt": "Depende",
+        "ru": "Это зависит",
+        "es": "Eso depende",
+        "th": "ขึ้นอยู่กับสถานการณ์",
+        "tr": "Duruma göre değişir",
+        "vi": "Điều đó còn tùy thuộc vào từng trường hợp."
+      }
     },
     {
       "en": "More or less",
       "t": "Plus ou moins",
       "pron": "plew-zoo-MWAN",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "ar": "تقريبًا",
+        "zh": "或多或少",
+        "fr": "Plus ou moins",
+        "de": "Mehr oder weniger",
+        "hi": "करीब करीब",
+        "id": "Lebih kurang",
+        "it": "Più o meno",
+        "ja": "だいたい",
+        "ko": "대략",
+        "pt": "Mais ou menos",
+        "ru": "Более или менее",
+        "es": "Más o menos",
+        "th": "ประมาณนั้น",
+        "tr": "Aşağı yukarı",
+        "vi": "Ít nhiều là như vậy."
+      }
     },
     {
       "en": "Don't worry",
       "t": "Ne t'inquiète pas",
       "pron": "nuh tan-kee-ET pah",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "ar": "لا تقلق",
+        "zh": "不用担心",
+        "fr": "Ne t'inquiète pas",
+        "de": "Mach dir keine Sorge",
+        "hi": "चिंता मत करो",
+        "id": "Jangan khawatir",
+        "it": "Non preoccuparti",
+        "ja": "心配しないで",
+        "ko": "괜찮아요",
+        "pt": "Não se preocupe",
+        "ru": "Не волнуйся",
+        "es": "No te preocupes",
+        "th": "ไม่ต้องกังวล",
+        "tr": "Merak etme",
+        "vi": "Đừng lo"
+      }
     },
     {
       "en": "It doesn't matter",
       "t": "Ça ne fait rien",
       "pron": "sah nuh feh ree-AN",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "ar": "لا يهم",
+        "zh": "没关系",
+        "fr": "Cela n'a pas d'importance",
+        "de": "Das spielt keine Rolle.",
+        "hi": "कोई फर्क नहीं पड़ता कि",
+        "id": "Tidak masalah",
+        "it": "Non importa",
+        "ja": "それは問題ではありません",
+        "ko": "상관없어요",
+        "pt": "Não importa",
+        "ru": "Это не имеет значения.",
+        "es": "No importa",
+        "th": "ไม่สำคัญ",
+        "tr": "Önemli değil",
+        "vi": "Điều đó không quan trọng"
+      }
     },
     {
       "en": "What a shame",
       "t": "Quel dommage",
       "pron": "kel do-MAHZH",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "ar": "يا للعار",
+        "zh": "真丢脸",
+        "fr": "Quelle honte",
+        "de": "Schade",
+        "hi": "कितनी शर्म की बात है",
+        "id": "Sungguh disayangkan",
+        "it": "Che peccato",
+        "ja": "残念だ",
+        "ko": "정말 안타깝네요",
+        "pt": "Que pena",
+        "ru": "Какая жалость",
+        "es": "Qué vergüenza",
+        "th": "น่าเสียดายจัง",
+        "tr": "Ne ayıp",
+        "vi": "Thật đáng tiếc"
+      }
     },
     {
       "en": "Great! / Awesome!",
       "t": "Génial !",
       "pron": "zhay-nee-AL",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "ar": "رائع! / مذهل!",
+        "zh": "太棒了！/真棒！",
+        "fr": "Super ! / Génial !",
+        "de": "Großartig! / Fantastisch!",
+        "hi": "बेहद कमाल का!",
+        "id": "Bagus! / Luar biasa!",
+        "it": "Fantastico! / Meraviglioso!",
+        "ja": "素晴らしい！／最高！",
+        "ko": "훌륭해요! / 최고예요!",
+        "pt": "Ótimo! / Incrível!",
+        "ru": "Отлично! / Замечательно!",
+        "es": "¡Genial! / ¡Impresionante!",
+        "th": "เยี่ยม! / สุดยอด!",
+        "tr": "Harika! / Muhteşem!",
+        "vi": "Tuyệt vời! / Xuất sắc!"
+      }
     },
     {
       "en": "Good luck",
       "t": "Bonne chance",
       "pron": "bon shahns",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "ar": "حظ سعيد",
+        "zh": "祝你好运",
+        "fr": "Bonne chance",
+        "de": "Viel Glück",
+        "hi": "आपको कामयाबी मिले",
+        "id": "Semoga beruntung",
+        "it": "Buona fortuna",
+        "ja": "幸運を",
+        "ko": "행운을 빌어요",
+        "pt": "Boa sorte",
+        "ru": "Удачи",
+        "es": "Buena suerte",
+        "th": "ขอให้โชคดี",
+        "tr": "İyi şanlar",
+        "vi": "Chúc may mắn"
+      }
     },
     {
       "en": "Congratulations",
       "t": "Félicitations",
       "pron": "fay-lee-see-ta-SYOHN",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "ar": "تهانينا",
+        "zh": "恭喜！",
+        "fr": "Félicitations",
+        "de": "Glückwunsch",
+        "hi": "बधाई हो",
+        "id": "Selamat",
+        "it": "Congratulazioni",
+        "ja": "おめでとう",
+        "ko": "축하해요",
+        "pt": "Parabéns",
+        "ru": "Поздравляем!",
+        "es": "Felicidades",
+        "th": "ยินดีด้วย",
+        "tr": "Tebrikler",
+        "vi": "Chúc mừng"
+      }
     },
     {
       "en": "Welcome",
       "t": "Bienvenue",
       "pron": "bee-AN-vuh-NEW",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "ar": "مرحباً",
+        "zh": "欢迎",
+        "fr": "Accueillir",
+        "de": "Willkommen",
+        "hi": "स्वागत",
+        "id": "Selamat datang",
+        "it": "Benvenuto",
+        "ja": "いらっしゃいませ",
+        "ko": "환영",
+        "pt": "Bem-vindo",
+        "ru": "Добро пожаловать",
+        "es": "Bienvenido",
+        "th": "ยินดีต้อนรับ",
+        "tr": "Hoş geldin",
+        "vi": "Chào mừng"
+      }
     },
     {
       "en": "What's wrong?",
       "t": "Qu'est-ce qui ne va pas ?",
       "pron": "kes kee nuh vah pah",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "ar": "ما هو الخطأ؟",
+        "zh": "怎么了？",
+        "fr": "Qu'est-ce qui ne va pas?",
+        "de": "Was ist los?",
+        "hi": "क्या गलत?",
+        "id": "Ada apa?",
+        "it": "Cosa c'è che non va?",
+        "ja": "どうしたの？",
+        "ko": "무슨 문제라도 있나요?",
+        "pt": "O que está errado?",
+        "ru": "В чем дело?",
+        "es": "¿Qué ocurre?",
+        "th": "เกิดอะไรขึ้น?",
+        "tr": "Sorun nedir?",
+        "vi": "Có chuyện gì vậy?"
+      }
     },
     {
       "en": "Maybe",
       "t": "Peut-être",
       "pron": "puh-TET-ruh",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "ar": "ربما",
+        "zh": "或许",
+        "fr": "Peut être",
+        "de": "Vielleicht",
+        "hi": "शायद",
+        "id": "Mungkin",
+        "it": "Forse",
+        "ja": "多分",
+        "ko": "아마도",
+        "pt": "Talvez",
+        "ru": "Может быть",
+        "es": "Tal vez",
+        "th": "อาจจะ",
+        "tr": "Belki",
+        "vi": "Có lẽ"
+      }
     },
     {
       "en": "OK / That's fine",
       "t": "D'accord",
       "pron": "da-KOR",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "ar": "حسنًا / لا بأس",
+        "zh": "好的/没问题",
+        "fr": "OK / Ça me va",
+        "de": "Okay / Das ist in Ordnung.",
+        "hi": "ठीक है ठीक है",
+        "id": "Oke / Tidak apa-apa",
+        "it": "OK / Va bene",
+        "ja": "はい、それで結構です",
+        "ko": "네, 괜찮습니다.",
+        "pt": "OK / Tudo bem",
+        "ru": "Хорошо / Это нормально",
+        "es": "Vale / Está bien",
+        "th": "โอเค / ไม่เป็นไร",
+        "tr": "Tamam / Sorun yok",
+        "vi": "Được rồi / Không sao cả"
+      }
     },
     {
       "en": "It's going well",
       "t": "Ça va",
       "pron": "sah vah",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "ar": "الأمور تسير على ما يرام",
+        "zh": "一切顺利",
+        "fr": "Ça se passe bien",
+        "de": "Es läuft gut",
+        "hi": "ठीक चल रहा है",
+        "id": "Semuanya berjalan dengan baik.",
+        "it": "Sta andando bene",
+        "ja": "順調に進んでいます",
+        "ko": "잘 진행되고 있어요",
+        "pt": "Está indo bem",
+        "ru": "Всё идёт хорошо.",
+        "es": "Todo va bien",
+        "th": "ทุกอย่างเป็นไปด้วยดี",
+        "tr": "İşler yolunda gidiyor.",
+        "vi": "Mọi việc đang diễn ra tốt đẹp."
+      }
     },
     {
       "en": "Let's see",
       "t": "Voyons",
       "pron": "vwah-YOHN",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "ar": "لنرى",
+        "zh": "让我们来看看",
+        "fr": "Voyons",
+        "de": "Mal sehen",
+        "hi": "चलो देखते हैं",
+        "id": "Mari kita lihat",
+        "it": "Vediamo",
+        "ja": "見てみましょう",
+        "ko": "어디 보자",
+        "pt": "Vamos ver",
+        "ru": "Давайте посмотрим",
+        "es": "Vamos a ver",
+        "th": "มาดูกัน",
+        "tr": "Görelim",
+        "vi": "Hãy xem nào"
+      }
     },
     {
       "en": "Hurry up!",
       "t": "Dépêche-toi !",
       "pron": "day-PESH-twah",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "ar": "أسرع!",
+        "zh": "赶快！",
+        "fr": "Dépêche-toi!",
+        "de": "Beeil dich!",
+        "hi": "जल्दी करो!",
+        "id": "Ayo cepat!",
+        "it": "Affrettarsi!",
+        "ja": "急いで！",
+        "ko": "서둘러요!",
+        "pt": "Se apresse!",
+        "ru": "Торопиться!",
+        "es": "¡Apresúrate!",
+        "th": "รีบหน่อย!",
+        "tr": "Acele etmek!",
+        "vi": "Nhanh lên!"
+      }
     },
     {
       "en": "Calm down",
       "t": "Calme-toi",
       "pron": "kalm-twah",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "ar": "اهدأ",
+        "zh": "冷静下来",
+        "fr": "Calme-toi",
+        "de": "Beruhige dich",
+        "hi": "शांत हो",
+        "id": "Tenang",
+        "it": "Calmati",
+        "ja": "落ち着け",
+        "ko": "진정하다",
+        "pt": "Acalmar",
+        "ru": "Успокоиться",
+        "es": "Cálmate",
+        "th": "ใจเย็นๆ",
+        "tr": "Sakin ol",
+        "vi": "Bình tĩnh nào"
+      }
     },
     {
       "en": "No problem",
       "t": "Pas de problème",
       "pron": "pah duh pro-BLEM",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "ar": "لا مشكلة",
+        "zh": "没问题",
+        "fr": "Aucun problème",
+        "de": "Kein Problem",
+        "hi": "कोई बात नहीं",
+        "id": "Tidak masalah",
+        "it": "Nessun problema",
+        "ja": "問題ない",
+        "ko": "괜찮아요",
+        "pt": "Sem problemas",
+        "ru": "Без проблем",
+        "es": "Ningún problema",
+        "th": "ไม่มีปัญหา",
+        "tr": "Sorun değil",
+        "vi": "Không có gì"
+      }
     },
     {
       "en": "With pleasure",
       "t": "Avec plaisir",
       "pron": "a-vek pleh-ZEER",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "ar": "بكل سرور",
+        "zh": "荣幸",
+        "fr": "Avec plaisir",
+        "de": "Mit Vergnügen",
+        "hi": "क्यों नहीं",
+        "id": "Dengan senang hati",
+        "it": "Con piacere",
+        "ja": "喜んで",
+        "ko": "기꺼이",
+        "pt": "Com prazer",
+        "ru": "С удовольствием",
+        "es": "Con mucho gusto",
+        "th": "ด้วยความยินดี",
+        "tr": "Memnuniyetle",
+        "vi": "Rất vui lòng"
+      }
     },
     {
       "en": "Not bad",
       "t": "Pas mal",
       "pron": "pah mal",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "ar": "ليس سيئًا",
+        "zh": "不错",
+        "fr": "Pas mal",
+        "de": "Nicht schlecht",
+        "hi": "इतना खराब भी नहीं",
+        "id": "Tidak buruk",
+        "it": "Non male",
+        "ja": "悪くない",
+        "ko": "나쁘지 않네",
+        "pt": "Nada mal",
+        "ru": "Неплохо",
+        "es": "Nada mal",
+        "th": "ไม่เลวเลย",
+        "tr": "Fena değil",
+        "vi": "Không tệ"
+      }
     }
   ],
   "questions": [
@@ -1294,121 +3827,461 @@
       "en": "How much is it?",
       "t": "C'est combien ?",
       "pron": "seh kohn-bee-AN",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "ar": "كم سعره؟",
+        "zh": "多少钱？",
+        "fr": "Combien ça coûte?",
+        "de": "Wie viel kostet das?",
+        "hi": "यह कितने का है?",
+        "id": "Berapa harganya?",
+        "it": "Quanto costa?",
+        "ja": "いくらですか？",
+        "ko": "얼마예요?",
+        "pt": "Quanto isso custa?",
+        "ru": "Сколько это стоит?",
+        "es": "¿Cuánto cuesta?",
+        "th": "ราคาเท่าไหร่ครับ/คะ?",
+        "tr": "Ne kadar?",
+        "vi": "Giá bao nhiêu?"
+      }
     },
     {
       "en": "Where is the bathroom?",
       "t": "Où sont les toilettes ?",
       "pron": "oo sohn lay twah-LET",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "ar": "أين الحمام؟",
+        "zh": "厕所在哪里？",
+        "fr": "Où se trouvent les toilettes?",
+        "de": "Wo ist die Toilette?",
+        "hi": "बाथरूम कहां है?",
+        "id": "Di mana kamar mandinya?",
+        "it": "Dov'è il bagno?",
+        "ja": "化粧室はどこですか？",
+        "ko": "화장실은 어디에 있나요?",
+        "pt": "Onde fica o banheiro?",
+        "ru": "Где здесь ванная комната?",
+        "es": "¿Dónde está el baño?",
+        "th": "ห้องน้ำอยู่ตรงไหน?",
+        "tr": "Banyo nerede?",
+        "vi": "Phòng tắm ở đâu?"
+      }
     },
     {
       "en": "Where is...?",
       "t": "Où est... ?",
       "pron": "oo eh",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "ar": "أين...؟",
+        "zh": "……在哪里？",
+        "fr": "Où est...?",
+        "de": "Wo ist...?",
+        "hi": "कहाँ है...?",
+        "id": "Di mana...?",
+        "it": "Dove si trova...?",
+        "ja": "…はどこにありますか？",
+        "ko": "…는 어디에 있나요?",
+        "pt": "Onde está...?",
+        "ru": "Где находится...?",
+        "es": "Dónde es...?",
+        "th": "อยู่ที่ไหน...?",
+        "tr": "Nerede...?",
+        "vi": "Ở đâu...?"
+      }
     },
     {
       "en": "Do you have...?",
       "t": "Avez-vous... ?",
       "pron": "a-vay-VOO",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "ar": "هل لديك...؟",
+        "zh": "你有...？",
+        "fr": "As-tu...?",
+        "de": "Haben Sie...?",
+        "hi": "क्या आपके पास है...?",
+        "id": "Apakah Anda punya...?",
+        "it": "Avete...?",
+        "ja": "持っていますか...？",
+        "ko": "혹시 가지고 계신가요...?",
+        "pt": "Você tem...?",
+        "ru": "У вас есть...?",
+        "es": "Tiene...?",
+        "th": "คุณมี...?",
+        "tr": "Sende var mı...?",
+        "vi": "Bạn có...?"
+      }
     },
     {
       "en": "What is this?",
       "t": "Qu'est-ce que c'est ?",
       "pron": "kes-kuh-SEH",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "ar": "ما هذا؟",
+        "zh": "这是什么？",
+        "fr": "Qu'est-ce que c'est?",
+        "de": "Was ist das?",
+        "hi": "यह क्या है?",
+        "id": "Apa ini?",
+        "it": "Cos'è questo?",
+        "ja": "これは何ですか？",
+        "ko": "이게 뭔가요?",
+        "pt": "O que é isso?",
+        "ru": "Что это?",
+        "es": "¿Qué es esto?",
+        "th": "นี่คืออะไร?",
+        "tr": "Bu nedir?",
+        "vi": "Đây là cái gì vậy?"
+      }
     },
     {
       "en": "What time is it?",
       "t": "Quelle heure est-il ?",
       "pron": "kel uhr eh-TEEL",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "ar": "أي ساعة؟",
+        "zh": "现在是几奌？",
+        "fr": "Quelle heure est-il?",
+        "de": "Wie spät ist es?",
+        "hi": "ये वक़्त क्या है?",
+        "id": "Jam berapa sekarang?",
+        "it": "Che ore sono?",
+        "ja": "今何時ですか？",
+        "ko": "지금 몇 시예요?",
+        "pt": "Que horas são?",
+        "ru": "Который сейчас час?",
+        "es": "¿Qué hora es?",
+        "th": "ตอนนี้กี่โมงแล้ว?",
+        "tr": "Saat kaç?",
+        "vi": "Bây giờ là mấy giờ rồi?"
+      }
     },
     {
       "en": "How do I get to...?",
       "t": "Comment aller à... ?",
       "pron": "ko-MAHN a-LEH ah",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "ar": "كيف يمكنني الذهاب إلى...؟",
+        "zh": "我怎么去...？",
+        "fr": "Comment puis-je aller à...?",
+        "de": "Wie komme ich nach...?",
+        "hi": "मैं ... तक कैसे पहुंच सकता हूं...?",
+        "id": "Bagaimana cara saya sampai ke...?",
+        "it": "Come faccio ad arrivare a...?",
+        "ja": "にはどうやって行きますか...？",
+        "ko": "...에 어떻게 가나요?",
+        "pt": "Como faço para chegar até...?",
+        "ru": "Как мне добраться до...?",
+        "es": "Cómo llego a...?",
+        "th": "ฉันจะไปที่นั่นได้อย่างไร...?",
+        "tr": "Nasıl ... yapabilirim...?",
+        "vi": "Tôi phải làm thế nào để đến được...?"
+      }
     },
     {
       "en": "Is it far?",
       "t": "C'est loin ?",
       "pron": "seh lwan",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "ar": "هل هي بعيدة؟",
+        "zh": "远吗？",
+        "fr": "Est-ce loin ?",
+        "de": "Ist es weit?",
+        "hi": "क्या यह दूर है?",
+        "id": "Apakah jauh?",
+        "it": "È lontano?",
+        "ja": "遠いですか？",
+        "ko": "멀어요?",
+        "pt": "É longe?",
+        "ru": "Это далеко?",
+        "es": "¿Está lejos?",
+        "th": "ไกลไหม?",
+        "tr": "Uzak mı?",
+        "vi": "Có xa không?"
+      }
     },
     {
       "en": "Can you help me?",
       "t": "Pouvez-vous m'aider ?",
       "pron": "poo-vay-VOO meh-DEH",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "ar": "هل يمكنك مساعدتي؟",
+        "zh": "你能帮助我吗？",
+        "fr": "Pouvez-vous m'aider?",
+        "de": "Können Sie mir helfen?",
+        "hi": "क्या आप मेरी मदद कर सकते हैं?",
+        "id": "Bisakah kamu membantuku?",
+        "it": "Mi potete aiutare?",
+        "ja": "手伝ってもらえますか？",
+        "ko": "도와주시겠어요?",
+        "pt": "Pode me ajudar?",
+        "ru": "Вы можете помочь мне?",
+        "es": "¿Me puedes ayudar?",
+        "th": "คุณช่วยฉันได้ไหม?",
+        "tr": "Bana yardım eder misiniz?",
+        "vi": "Bạn có thể giúp tôi không?"
+      }
     },
     {
       "en": "Do you speak English?",
       "t": "Parlez-vous anglais ?",
       "pron": "par-lay-VOO ahn-GLEH",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "ar": "هل تتكلم بالإنجليزية؟",
+        "zh": "你会说英语吗？",
+        "fr": "Parles-tu anglais?",
+        "de": "Sprechen Sie Englisch?",
+        "hi": "क्या आप अंग्रेज़ी बोलते हैं?",
+        "id": "Apa anda bicara bahasa Inggris?",
+        "it": "Lei parla inglese?",
+        "ja": "あなたは英語を話しますか？",
+        "ko": "영어 할 줄 아세요?",
+        "pt": "Você fala inglês?",
+        "ru": "Вы говорите по-английски?",
+        "es": "¿Hablas inglés?",
+        "th": "คุณพูดภาษาอังกฤษได้ไหม?",
+        "tr": "İngilizce biliyor musunuz?",
+        "vi": "Bạn có nói tiếng Anh không?"
+      }
     },
     {
       "en": "Where can I get a taxi?",
       "t": "Où puis-je prendre un taxi ?",
       "pron": "oo pweezh PRAHN-druh uhn tak-SEE",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "ar": "أين يمكنني أن أجد سيارة أجرة؟",
+        "zh": "我在哪里可以打到出租车？",
+        "fr": "Où puis-je prendre un taxi?",
+        "de": "Wo bekomme ich ein Taxi?",
+        "hi": "मुझे टैक्सी कहां मिल सकती है?",
+        "id": "Di mana saya bisa mendapatkan taksi?",
+        "it": "Dove posso trovare un taxi?",
+        "ja": "タクシーはどこでつかまりますか？",
+        "ko": "택시는 어디서 탈 수 있나요?",
+        "pt": "Onde posso pegar um táxi?",
+        "ru": "Где я могу поймать такси?",
+        "es": "¿Dónde puedo conseguir un taxi?",
+        "th": "ฉันจะเรียกแท็กซี่ได้ที่ไหน?",
+        "tr": "Nereden taksi bulabilirim?",
+        "vi": "Tôi có thể bắt taxi ở đâu?"
+      }
     },
     {
       "en": "The bill, please?",
       "t": "L'addition, s'il vous plaît ?",
       "pron": "la-dee-SYOHN seel voo PLEH",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "ar": "الفاتورة من فضلك؟",
+        "zh": "请问账单在哪？",
+        "fr": "L'addition, s'il vous plaît ?",
+        "de": "Die Rechnung, bitte?",
+        "hi": "कृपया बिल दें?",
+        "id": "Tagihannya, пожалуйста?",
+        "it": "Il conto, per favore?",
+        "ja": "お会計をお願いします。",
+        "ko": "계산서 주세요.",
+        "pt": "A conta, por favor?",
+        "ru": "Счёт, пожалуйста?",
+        "es": "¿La cuenta, por favor?",
+        "th": "ขอใบเสร็จหน่อยครับ/ค่ะ?",
+        "tr": "Hesap lütfen?",
+        "vi": "Cho tôi tính tiền được không?"
+      }
     },
     {
       "en": "Can I pay by card?",
       "t": "Je peux payer par carte ?",
       "pron": "zhuh puh peh-YEH par KART",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "ar": "هل يمكنني الدفع بالبطاقة؟",
+        "zh": "我可以用信用卡支付吗？",
+        "fr": "Puis-je payer par carte ?",
+        "de": "Kann ich mit Karte bezahlen?",
+        "hi": "क्या मैं कार्ड से भुगतान कर सकता हूँ?",
+        "id": "Bisakah saya membayar dengan kartu?",
+        "it": "Posso pagare con carta?",
+        "ja": "カードで支払うことはできますか？",
+        "ko": "카드로 결제할 수 있나요?",
+        "pt": "Posso pagar com cartão?",
+        "ru": "Можно ли оплатить картой?",
+        "es": "¿Puedo pagar con tarjeta?",
+        "th": "ฉันสามารถชำระด้วยบัตรได้ไหม?",
+        "tr": "Kartla ödeme yapabilir miyim?",
+        "vi": "Tôi có thể thanh toán bằng thẻ được không?"
+      }
     },
     {
       "en": "Is there wifi?",
       "t": "Y a-t-il du wifi ?",
       "pron": "ee a-TEEL dew wee-FEE",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "ar": "‏هل يوجد Wi-Fi؟",
+        "zh": "有无线网络吗？",
+        "fr": "Y a-t-il le Wi-Fi?",
+        "de": "Gibt es WLAN?",
+        "hi": "क्या Wi-Fi मौजूद है?",
+        "id": "Ada Wi-Fi?",
+        "it": "C'è il Wi-Fi?",
+        "ja": "Wi-Fiはありますか？",
+        "ko": "Wi-Fi가 되나요?",
+        "pt": "Tem Wi-Fi aqui?",
+        "ru": "Здесь есть Wi-Fi?",
+        "es": "¿Hay conexión Wi-Fi?",
+        "th": "มี Wi-Fi ไหม?",
+        "tr": "Kablosuz bağlantı var mı?",
+        "vi": "Ở đó có Wi-Fi không?"
+      }
     },
     {
       "en": "What's your name?",
       "t": "Comment vous appelez-vous ?",
       "pron": "ko-MAHN voo-za-play-VOO",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "ar": "ما اسمك؟",
+        "zh": "你叫什么名字？",
+        "fr": "Quel est ton nom?",
+        "de": "Wie heißen Sie?",
+        "hi": "तुम्हारा नाम क्या है?",
+        "id": "Siapa namamu?",
+        "it": "Come ti chiami?",
+        "ja": "あなたの名前は何ですか？",
+        "ko": "이름이 뭐에요?",
+        "pt": "Qual o seu nome?",
+        "ru": "Как тебя зовут?",
+        "es": "¿Cómo te llamas?",
+        "th": "คุณชื่ออะไร?",
+        "tr": "Adınız ne?",
+        "vi": "Bạn tên là gì?"
+      }
     },
     {
       "en": "How much per night?",
       "t": "Combien par nuit ?",
       "pron": "kohn-bee-AN par NWEE",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "ar": "وكم في الليل؟",
+        "zh": "一晚多少钱？",
+        "fr": "Combien par nuit?",
+        "de": "Wie viel pro Nacht?",
+        "hi": "एक रात का क्या शुल्क है?",
+        "id": "Berapa harga per malamnya?",
+        "it": "Quanto a notte?",
+        "ja": "一晩いくらですか？",
+        "ko": "하룻밤에 얼마인가요?",
+        "pt": "Quanto por noite?",
+        "ru": "Сколько за ночь?",
+        "es": "¿Cuánto por noche?",
+        "th": "ราคาต่อคืนเท่าไหร่?",
+        "tr": "Gecelik ücret ne kadar?",
+        "vi": "Giá mỗi đêm là bao nhiêu?"
+      }
     },
     {
       "en": "Where is the train station?",
       "t": "Où est la gare ?",
       "pron": "oo eh la GAR",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "ar": "أين تقع محطة القطار؟",
+        "zh": "火车站在哪里？",
+        "fr": "Où se trouve la gare ?",
+        "de": "Wo befindet sich der Bahnhof?",
+        "hi": "रेलवे स्टेशन कहां है?",
+        "id": "Di mana letak stasiun kereta api?",
+        "it": "Dove si trova la stazione ferroviaria?",
+        "ja": "駅はどこですか？",
+        "ko": "기차역은 어디에 있나요?",
+        "pt": "Onde fica a estação de trem?",
+        "ru": "Где находится железнодорожный вокзал?",
+        "es": "¿Dónde está la estación de tren?",
+        "th": "สถานีรถไฟอยู่ที่ไหน?",
+        "tr": "Tren istasyonu nerede?",
+        "vi": "Ga tàu ở đâu?"
+      }
     },
     {
       "en": "Can you take a photo?",
       "t": "Pouvez-vous prendre une photo ?",
       "pron": "poo-vay-VOO PRAHN-druh ewn fo-TOH",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "ar": "هل يمكنك التقاط صورة؟",
+        "zh": "你能拍张照片吗？",
+        "fr": "Pouvez-vous prendre une photo ?",
+        "de": "Kannst du ein Foto machen?",
+        "hi": "क्या आप एक फोटो खींच सकते हैं?",
+        "id": "Bisakah kamu mengambil foto?",
+        "it": "Puoi scattare una foto?",
+        "ja": "写真を撮ってもらえますか？",
+        "ko": "사진 찍을 수 있어요?",
+        "pt": "Você pode tirar uma foto?",
+        "ru": "Вы можете сделать фото?",
+        "es": "¿Puedes tomar una foto?",
+        "th": "คุณถ่ายรูปได้ไหม?",
+        "tr": "Fotoğraf çekebilir misiniz?",
+        "vi": "Bạn có thể chụp ảnh không?"
+      }
     },
     {
       "en": "What do you recommend?",
       "t": "Que recommandez-vous ?",
       "pron": "kuh ruh-ko-mahn-day-VOO",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "ar": "بماذا تنصح؟",
+        "zh": "你有什么建议吗？",
+        "fr": "Que recommandez-vous?",
+        "de": "Was empfehlen Sie?",
+        "hi": "आपका क्या सुझाव हैं?",
+        "id": "Menu apa yang Anda sarankan?",
+        "it": "Che cosa mi consiglia?",
+        "ja": "おすすめは何ですか？",
+        "ko": "추천 메뉴가 무엇인가요?",
+        "pt": "O que você recomenda?",
+        "ru": "Что вы порекомендуете?",
+        "es": "¿Qué me recomienda?",
+        "th": "คุณแนะนำเมนูใด",
+        "tr": "Ne tavsiye edersiniz?",
+        "vi": "Bạn đề xuất món gì?"
+      }
     },
     {
       "en": "I would like...",
       "t": "Je voudrais...",
       "pron": "zhuh voo-DREH",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "ar": "أود...",
+        "zh": "我想...",
+        "fr": "Je voudrais...",
+        "de": "Ich möchte...",
+        "hi": "मैं चाहूंगा...",
+        "id": "Saya ingin...",
+        "it": "Vorrei...",
+        "ja": "をお願いします...",
+        "ko": "저는 ~하고 싶습니다...",
+        "pt": "Gostaria...",
+        "ru": "Я хотел бы...",
+        "es": "Me gustaría...",
+        "th": "ฉันอยากจะ...",
+        "tr": "Ben isterim...",
+        "vi": "Tôi muốn..."
+      }
     }
   ]
 }

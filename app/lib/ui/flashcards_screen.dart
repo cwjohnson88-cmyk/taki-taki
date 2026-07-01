@@ -229,7 +229,7 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
                             style: TextStyle(
                                 color: T.subtext, fontSize: 12)),
                         if (a.exMeaning.isNotEmpty)
-                          Text(a.exMeaning,
+                          Text(gloss(a.gl, a.exMeaning, I18n.lang),
                               style: TextStyle(
                                   color: T.subtext, fontSize: 11)),
                       ],
@@ -262,7 +262,7 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
             final String key = 'w${i++}';
             items.add(_rowCard(
               target: v.target,
-              en: v.en,
+              en: gloss(v.gl, v.en, I18n.lang),
               pron: v.pron,
               selected: _playingKey == key,
               onTap: () => _say(key, v.target),
@@ -276,7 +276,7 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
           final String key = 'x${e.key}';
           return _rowCard(
             target: x.target,
-            en: x.en,
+            en: gloss(x.gl, x.en, I18n.lang),
             pron: x.pron,
             selected: _playingKey == key,
             onTap: () => _say(key, x.target),
@@ -288,7 +288,7 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
           final String key = 'q${e.key}';
           return _rowCard(
             target: x.target,
-            en: x.en,
+            en: gloss(x.gl, x.en, I18n.lang),
             pron: x.pron,
             selected: _playingKey == key,
             onTap: () => _say(key, x.target),
@@ -299,8 +299,8 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
           final GrammarNote g = e.value;
           final String key = 'g${e.key}';
           return _rowCard(
-            target: g.topic,
-            en: g.detail,
+            target: gloss(g.gl, g.topic, I18n.lang),
+            en: gloss(g.gl2, g.detail, I18n.lang),
             sub: g.ex.isEmpty
                 ? null
                 : (g.exPron.isEmpty ? g.ex : '${g.ex}  (${g.exPron})'),
@@ -314,9 +314,9 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
           final String key = 'c${e.key}';
           return _rowCard(
             big: c.classifier,
-            en: c.use,
+            en: gloss(c.gl, c.use, I18n.lang),
             pron: c.pron,
-            sub: c.ex.isEmpty ? null : '${c.ex}  (${c.exEn})',
+            sub: c.ex.isEmpty ? null : '${c.ex}  (${gloss(c.gl2, c.exEn, I18n.lang)})',
             selected: _playingKey == key,
             onTap: () => _say(key, c.ex.isEmpty ? c.classifier : c.ex),
           );
@@ -327,7 +327,7 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
           final String key = 't${e.key}';
           return _rowCard(
             target: t.sound,
-            en: t.desc,
+            en: gloss(t.gl, t.desc, I18n.lang),
             sub: t.ex.isEmpty ? null : '${t.ex}  (${t.exPron})',
             selected: _playingKey == key,
             onTap: () => _say(key, t.ex.isEmpty ? t.sound : t.ex),
@@ -346,13 +346,13 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(c.topic,
+                      Text(gloss(c.gl, c.topic, I18n.lang),
                           style: TextStyle(
                               color: T.text,
                               fontSize: 16,
                               fontWeight: FontWeight.w700)),
                       const SizedBox(height: 4),
-                      Text(c.tip,
+                      Text(gloss(c.gl2, c.tip, I18n.lang),
                           style: TextStyle(
                               color: T.subtext, fontSize: 14, height: 1.35)),
                     ],

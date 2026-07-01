@@ -1,16 +1,28 @@
 /// In-app model for a language pack (see docs/language-pack-spec.md). Loads the
 /// built <code>.pack.json (bundled asset for now; downloaded packs later) and
 /// exposes the learning decks the Flashcards UI renders.
+///
+/// Each card's English gloss (the meaning shown to the learner) carries an
+/// optional `gl` (and `gl2`) map of build-time translations keyed by language
+/// code, so the meaning renders in the learner's own language. See
+/// tools/translate_pack_glosses.py + docs/i18n-localization-plan.md (Part B).
 library;
 
 import 'dart:convert';
 
 import 'package:flutter/services.dart' show rootBundle;
 
+/// The gloss for [english] in [lang] (falls back to the English gloss). [g] is a
+/// card's build-time translation map (`gl`/`gl2`), keyed by normalized code.
+String gloss(Map<String, String>? g, String english, String lang) =>
+    (g == null ? null : g[lang]) ?? english;
+
 class AlphabetCard {
-  const AlphabetCard(
-      this.glyph, this.name, this.pron, this.sound, this.exWord, this.exMeaning);
+  const AlphabetCard(this.glyph, this.name, this.pron, this.sound, this.exWord,
+      this.exMeaning,
+      {this.gl});
   final String glyph, name, pron, sound, exWord, exMeaning;
+  final Map<String, String>? gl; // exMeaning translations
 }
 
 class NumberCard {
@@ -20,23 +32,31 @@ class NumberCard {
 }
 
 class VocabCard {
-  const VocabCard(this.deck, this.en, this.target, this.pron, this.example);
+  const VocabCard(this.deck, this.en, this.target, this.pron, this.example,
+      {this.gl});
   final String deck, en, target, pron, example;
+  final Map<String, String>? gl; // en (meaning) translations
 }
 
 class ClassifierCard {
-  const ClassifierCard(this.classifier, this.pron, this.use, this.ex, this.exEn);
+  const ClassifierCard(this.classifier, this.pron, this.use, this.ex, this.exEn,
+      {this.gl, this.gl2});
   final String classifier, pron, use, ex, exEn;
+  final Map<String, String>? gl; // use
+  final Map<String, String>? gl2; // exEn
 }
 
 class CultureNote {
-  const CultureNote(this.topic, this.tip);
+  const CultureNote(this.topic, this.tip, {this.gl, this.gl2});
   final String topic, tip;
+  final Map<String, String>? gl; // topic
+  final Map<String, String>? gl2; // tip
 }
 
 class ToneNote {
-  const ToneNote(this.sound, this.desc, this.ex, this.exPron);
+  const ToneNote(this.sound, this.desc, this.ex, this.exPron, {this.gl});
   final String sound, desc, ex, exPron;
+  final Map<String, String>? gl; // desc
 }
 
 class PhraseCard {
@@ -45,13 +65,17 @@ class PhraseCard {
 }
 
 class GrammarNote {
-  const GrammarNote(this.topic, this.detail, this.ex, this.exPron);
+  const GrammarNote(this.topic, this.detail, this.ex, this.exPron,
+      {this.gl, this.gl2});
   final String topic, detail, ex, exPron;
+  final Map<String, String>? gl; // topic
+  final Map<String, String>? gl2; // detail
 }
 
 class ExpressionCard {
-  const ExpressionCard(this.en, this.target, this.pron, this.status);
+  const ExpressionCard(this.en, this.target, this.pron, this.status, {this.gl});
   final String en, target, pron, status;
+  final Map<String, String>? gl; // en (meaning) translations
 }
 
 class LanguagePack {
@@ -102,6 +126,15 @@ class LanguagePack {
 
   static String _s(Map<dynamic, dynamic> j, String k) => (j[k] ?? '').toString();
 
+  /// Parse a `{lang: text}` gloss-translation map (or null if absent).
+  static Map<String, String>? _m(Map<dynamic, dynamic> j, String k) {
+    final dynamic v = j[k];
+    if (v is! Map) return null;
+    final Map<String, String> out = <String, String>{};
+    v.forEach((dynamic kk, dynamic vv) => out[kk.toString()] = vv.toString());
+    return out.isEmpty ? null : out;
+  }
+
   factory LanguagePack.fromJson(Map<String, dynamic> j) {
     List<Map<String, dynamic>> list(String k) =>
         ((j[k] ?? const <dynamic>[]) as List<dynamic>)
@@ -120,9 +153,14 @@ class LanguagePack {
           ? 'Grammar'
           : _s(j, 'grammarLabel'),
       alphabet: list('alphabet')
-          .map((e) => AlphabetCard(_s(e, 'c'), _s(e, 'name'), _s(e, 'pron'),
-              _s(e, 'snd'), _s((e['ex'] ?? {}) as Map, 'w'),
-              _s((e['ex'] ?? {}) as Map, 'm')))
+          .map((e) => AlphabetCard(
+              _s(e, 'c'),
+              _s(e, 'name'),
+              _s(e, 'pron'),
+              _s(e, 'snd'),
+              _s((e['ex'] ?? {}) as Map, 'w'),
+              _s((e['ex'] ?? {}) as Map, 'm'),
+              gl: _m(e, 'gl')))
           .toList(),
       numbers: list('numbers')
           .map((e) => NumberCard(
@@ -131,30 +169,37 @@ class LanguagePack {
           .toList(),
       vocab: list('vocab')
           .map((e) => VocabCard(_s(e, 'deck'), _s(e, 'en'), _s(e, 't'),
-              _s(e, 'pron'), _s(e, 'ex')))
+              _s(e, 'pron'), _s(e, 'ex'),
+              gl: _m(e, 'gl')))
           .toList(),
       classifiers: list('classifiers')
           .map((e) => ClassifierCard(_s(e, 'c'), _s(e, 'pron'), _s(e, 'use'),
-              _s(e, 'ex'), _s(e, 'exEn')))
+              _s(e, 'ex'), _s(e, 'exEn'),
+              gl: _m(e, 'gl'), gl2: _m(e, 'gl2')))
           .toList(),
       grammar: list('grammar')
-          .map((e) => GrammarNote(_s(e, 'topic'), _s(e, 'detail'),
-              _s(e, 'ex'), _s(e, 'exPron')))
+          .map((e) => GrammarNote(_s(e, 'topic'), _s(e, 'detail'), _s(e, 'ex'),
+              _s(e, 'exPron'),
+              gl: _m(e, 'gl'), gl2: _m(e, 'gl2')))
           .toList(),
       expressions: list('expressions')
           .map((e) => ExpressionCard(
-              _s(e, 'en'), _s(e, 't'), _s(e, 'pron'), _s(e, 'st')))
+              _s(e, 'en'), _s(e, 't'), _s(e, 'pron'), _s(e, 'st'),
+              gl: _m(e, 'gl')))
           .toList(),
       questions: list('questions')
           .map((e) => ExpressionCard(
-              _s(e, 'en'), _s(e, 't'), _s(e, 'pron'), _s(e, 'st')))
+              _s(e, 'en'), _s(e, 't'), _s(e, 'pron'), _s(e, 'st'),
+              gl: _m(e, 'gl')))
           .toList(),
       culture: list('culture')
-          .map((e) => CultureNote(_s(e, 'topic'), _s(e, 'tip')))
+          .map((e) => CultureNote(_s(e, 'topic'), _s(e, 'tip'),
+              gl: _m(e, 'gl'), gl2: _m(e, 'gl2')))
           .toList(),
       pronunciation: list('pronunciation')
           .map((e) => ToneNote(
-              _s(e, 'sound'), _s(e, 'desc'), _s(e, 'ex'), _s(e, 'exPron')))
+              _s(e, 'sound'), _s(e, 'desc'), _s(e, 'ex'), _s(e, 'exPron'),
+              gl: _m(e, 'gl')))
           .toList(),
       phrasebook: list('phrasebook')
           .map((e) => PhraseCard(_s(e, 'en'), _s(e, 't'), _s(e, 'pron'),
