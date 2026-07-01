@@ -40,10 +40,20 @@ class _TakeTurnsScreenState extends State<TakeTurnsScreen> {
   TurnMachine get machine => widget.machine;
   SavedStore? _saved;
 
+  /// Which language is being typed inline into its meta card (null = neither).
+  String? _typingLang;
+  final TextEditingController _typeCtl = TextEditingController();
+
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) => machine.prepareSession());
+  }
+
+  @override
+  void dispose() {
+    _typeCtl.dispose();
+    super.dispose();
   }
 
   Future<void> _pickLanguage(
@@ -55,95 +65,22 @@ class _TakeTurnsScreenState extends State<TakeTurnsScreen> {
     if (selected != null) onPick(selected);
   }
 
-  /// Offline / no-mic fallback: type a message, pick which language it's in, and
-  /// it translates + speaks the same as a spoken turn.
-  Future<void> _typeMessage() async {
-    final TextEditingController ctl = TextEditingController();
-    bool mine = true; // typing in my language → translate to theirs
-    final String? text = await showDialog<String>(
-      context: context,
-      builder: (BuildContext ctx) => StatefulBuilder(
-        builder: (BuildContext ctx, void Function(void Function()) setL) {
-          Widget pick(String label, bool active, VoidCallback onTap) => Expanded(
-                child: InkWell(
-                  onTap: onTap,
-                  borderRadius: BorderRadius.circular(T.rPill),
-                  child: Container(
-                    margin: const EdgeInsets.symmetric(horizontal: 3),
-                    padding: const EdgeInsets.symmetric(vertical: 9),
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      color: active ? _c : Colors.transparent,
-                      borderRadius: BorderRadius.circular(T.rPill),
-                      border: Border.all(color: _c, width: 2),
-                    ),
-                    child: Text(label,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                            color: active ? Colors.white : _c,
-                            fontSize: 14,
-                            fontWeight: FontWeight.w700)),
-                  ),
-                ),
-              );
-          return AlertDialog(
-            backgroundColor: T.surface,
-            shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(T.rCard)),
-            title: Text(tr('qc_typeAMessage'),
-                style: TextStyle(color: T.text, fontWeight: FontWeight.w800)),
-            content: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Row(children: [
-                  pick(languageName(machine.myLang), mine,
-                      () => setL(() => mine = true)),
-                  pick(languageName(machine.theirLang), !mine,
-                      () => setL(() => mine = false)),
-                ]),
-                const SizedBox(height: 12),
-                TextField(
-                  controller: ctl,
-                  autofocus: true,
-                  minLines: 1,
-                  maxLines: 4,
-                  textCapitalization: TextCapitalization.sentences,
-                  style: TextStyle(color: T.text),
-                  onSubmitted: (String v) => Navigator.pop(ctx, v.trim()),
-                  decoration: InputDecoration(
-                    hintText: tr('qc_typeHere'),
-                    hintStyle: TextStyle(color: T.subtext),
-                    enabledBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(T.rCard),
-                        borderSide: BorderSide(color: T.border)),
-                    focusedBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(T.rCard),
-                        borderSide: BorderSide(color: _c, width: 2)),
-                  ),
-                ),
-              ],
-            ),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.pop(ctx),
-                child: Text(tr('cancel'),
-                    style: TextStyle(color: T.subtext)),
-              ),
-              TextButton(
-                onPressed: () => Navigator.pop(ctx, ctl.text.trim()),
-                child: Text(tr('send'),
-                    style: TextStyle(color: _c, fontWeight: FontWeight.w800)),
-              ),
-            ],
-          );
-        },
-      ),
-    );
-    if (text == null || text.isEmpty) return;
+  /// Offline / no-mic fallback: tap either meta card (while empty and idle)
+  /// to type directly into it instead of speaking — no separate dialog.
+  void _startTyping(String lang) {
+    _typeCtl.clear();
+    setState(() => _typingLang = lang);
+  }
+
+  Future<void> _submitTyped(String lang, String text) async {
+    setState(() => _typingLang = null);
+    final String t = text.trim();
+    if (t.isEmpty) return;
     await machine.submitTyped(
-      mine ? TurnDirection.mineToTheirs : TurnDirection.theirsToMine,
-      text,
+      lang == machine.myLang
+          ? TurnDirection.mineToTheirs
+          : TurnDirection.theirsToMine,
+      t,
     );
   }
 
@@ -171,6 +108,8 @@ class _TakeTurnsScreenState extends State<TakeTurnsScreen> {
       listenable: machine,
       builder: (context, _) {
         final bool idle = machine.state == TurnState.idle;
+        final String srcLang = machine.currentTurn?.sourceLang ?? machine.myLang;
+        final String tgtLang = machine.currentTurn?.targetLang ?? machine.theirLang;
         return TakiFrame(
           color: _c,
           title: tr('fn_quickchat'),
@@ -213,17 +152,21 @@ class _TakeTurnsScreenState extends State<TakeTurnsScreen> {
                             Expanded(
                               child: TakiMetaCard(
                                 color: _c,
-                                meta: trv('qc_heard', {
-                                  'lang': languageName(
-                                      machine.currentTurn?.sourceLang ??
-                                          machine.myLang)
-                                }),
+                                meta: trv('qc_heard',
+                                    {'lang': languageName(srcLang)}),
                                 text: machine.sourceText,
                                 expand: true,
-                                onReplay: () => machine.replay(
-                                    machine.sourceText,
-                                    machine.currentTurn?.sourceLang ??
-                                        machine.myLang),
+                                onReplay: () =>
+                                    machine.replay(machine.sourceText, srcLang),
+                                editController:
+                                    idle && _typingLang == srcLang
+                                        ? _typeCtl
+                                        : null,
+                                onEditSubmitted: (String v) =>
+                                    _submitTyped(srcLang, v),
+                                emptyHint: idle ? tr('qc_tapToType') : null,
+                                onTapEmpty:
+                                    idle ? () => _startTyping(srcLang) : null,
                               ),
                             ),
                             const SizedBox(height: 12),
@@ -231,17 +174,21 @@ class _TakeTurnsScreenState extends State<TakeTurnsScreen> {
                               child: TakiMetaCard(
                                 color: _c,
                                 tint: true,
-                                meta: trv('qc_translation', {
-                                  'lang': languageName(
-                                      machine.currentTurn?.targetLang ??
-                                          machine.theirLang)
-                                }),
+                                meta: trv('qc_translation',
+                                    {'lang': languageName(tgtLang)}),
                                 text: machine.targetText,
                                 expand: true,
-                                onReplay: () => machine.replay(
-                                    machine.targetText,
-                                    machine.currentTurn?.targetLang ??
-                                        machine.theirLang),
+                                onReplay: () =>
+                                    machine.replay(machine.targetText, tgtLang),
+                                editController:
+                                    idle && _typingLang == tgtLang
+                                        ? _typeCtl
+                                        : null,
+                                onEditSubmitted: (String v) =>
+                                    _submitTyped(tgtLang, v),
+                                emptyHint: idle ? tr('qc_tapToType') : null,
+                                onTapEmpty:
+                                    idle ? () => _startTyping(tgtLang) : null,
                               ),
                             ),
                           ],
@@ -255,31 +202,17 @@ class _TakeTurnsScreenState extends State<TakeTurnsScreen> {
                         child: Text(machine.errorMessage!,
                             style: const TextStyle(color: T.recText)),
                       ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        if (idle && machine.history.isNotEmpty)
-                          TextButton.icon(
-                            onPressed: _saveTranscript,
-                            icon: Icon(Icons.bookmark_add_outlined,
-                                color: _c, size: 22),
-                            label: Text(tr('save'),
-                                style: TextStyle(
-                                    color: _c,
-                                    fontSize: 15,
-                                    fontWeight: FontWeight.w700)),
-                          ),
-                        TextButton.icon(
-                          onPressed: idle ? _typeMessage : null,
-                          icon: Icon(Icons.keyboard_rounded, color: _c, size: 20),
-                          label: Text(tr('qc_typeInstead'),
-                              style: TextStyle(
-                                  color: _c,
-                                  fontSize: 15,
-                                  fontWeight: FontWeight.w700)),
-                        ),
-                      ],
-                    ),
+                    if (idle && machine.history.isNotEmpty)
+                      TextButton.icon(
+                        onPressed: _saveTranscript,
+                        icon: Icon(Icons.bookmark_add_outlined,
+                            color: _c, size: 22),
+                        label: Text(tr('save'),
+                            style: TextStyle(
+                                color: _c,
+                                fontSize: 15,
+                                fontWeight: FontWeight.w700)),
+                      ),
                     Padding(
                       padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
                       child: _TalkButtons(machine: machine, color: _c),

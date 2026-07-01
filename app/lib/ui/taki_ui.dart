@@ -309,6 +309,10 @@ class TakiMetaCard extends StatelessWidget {
     this.big = true,
     this.onReplay,
     this.expand = false,
+    this.editController,
+    this.onEditSubmitted,
+    this.emptyHint,
+    this.onTapEmpty,
   });
 
   final Color color;
@@ -320,6 +324,19 @@ class TakiMetaCard extends StatelessWidget {
   final VoidCallback? onReplay;
   final bool expand;
 
+  /// When set, the card shows an inline, autofocused text field instead of
+  /// static text — tap the empty card ([onTapEmpty]) to type directly into it
+  /// rather than opening a separate dialog.
+  final TextEditingController? editController;
+  final ValueChanged<String>? onEditSubmitted;
+
+  /// Shown in place of the default "…" placeholder while [text] is empty and
+  /// not editing — e.g. "Tap to type".
+  final String? emptyHint;
+
+  /// Tapped when the card is empty, idle, and not already editing.
+  final VoidCallback? onTapEmpty;
+
   @override
   Widget build(BuildContext context) {
     final Color bg = filled
@@ -329,7 +346,8 @@ class TakiMetaCard extends StatelessWidget {
             : T.surface;
     final Color metaColor = filled ? Colors.white.withValues(alpha: 0.85) : color;
     final Color textColor = filled ? Colors.white : T.text;
-    final bool canReplay = onReplay != null && text.isNotEmpty;
+    final bool editing = editController != null;
+    final bool canReplay = !editing && onReplay != null && text.isNotEmpty;
 
     final Widget inner = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -359,7 +377,11 @@ class TakiMetaCard extends StatelessWidget {
     );
 
     return InkWell(
-      onTap: canReplay ? onReplay : null,
+      onTap: editing
+          ? null
+          : canReplay
+              ? onReplay
+              : (text.isEmpty ? onTapEmpty : null),
       borderRadius: BorderRadius.circular(T.rCard),
       child: Container(
         width: double.infinity,
@@ -374,15 +396,38 @@ class TakiMetaCard extends StatelessWidget {
     );
   }
 
-  Widget _body(Color textColor) => Text(
-        text.isEmpty ? '…' : text,
-        style: TextStyle(
-            fontFamily: 'Manrope',
-            fontSize: big ? 21 : 15,
-            height: 1.35,
-            fontWeight: big ? FontWeight.w700 : FontWeight.w600,
-            color: textColor),
+  Widget _body(Color textColor) {
+    final TextStyle style = TextStyle(
+        fontFamily: 'Manrope',
+        fontSize: big ? 21 : 15,
+        height: 1.35,
+        fontWeight: big ? FontWeight.w700 : FontWeight.w600,
+        color: textColor);
+    if (editController != null) {
+      return TextField(
+        controller: editController,
+        autofocus: true,
+        minLines: 1,
+        maxLines: 4,
+        textCapitalization: TextCapitalization.sentences,
+        textInputAction: TextInputAction.send,
+        style: style,
+        cursorColor: textColor,
+        onSubmitted: onEditSubmitted,
+        decoration: InputDecoration(
+          isDense: true,
+          border: InputBorder.none,
+          hintText: emptyHint,
+          hintStyle: style.copyWith(color: textColor.withValues(alpha: 0.45)),
+        ),
       );
+    }
+    if (text.isEmpty && emptyHint != null) {
+      return Text(emptyHint!,
+          style: style.copyWith(color: textColor.withValues(alpha: 0.45)));
+    }
+    return Text(text.isEmpty ? '…' : text, style: style);
+  }
 }
 
 /// A segmented two-option toggle (e.g. Host / Join, Female / Male). The active

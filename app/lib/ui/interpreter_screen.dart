@@ -581,8 +581,7 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(active ? Icons.lock_rounded : Icons.lock_open_rounded,
-                    size: 15, color: active ? Colors.white : _c),
+                _speakerIcon(active, active ? Colors.white : _c),
                 const SizedBox(width: 6),
                 Text(label,
                     maxLines: 1,
@@ -595,6 +594,24 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
             ),
           ),
         ),
+      ),
+    );
+  }
+
+  /// Speaker = the interpreter is listening for this language. Off = a red
+  /// "no" circle-slash over the speaker — this side is muted, so the other
+  /// (remaining active) language is assumed for every turn.
+  Widget _speakerIcon(bool on, Color color) {
+    if (on) return Icon(Icons.volume_up_rounded, size: 15, color: color);
+    return SizedBox(
+      width: 16,
+      height: 16,
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          Icon(Icons.volume_up_rounded, size: 12, color: color),
+          Icon(Icons.block, size: 16, color: T.recDot),
+        ],
       ),
     );
   }
