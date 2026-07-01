@@ -538,7 +538,7 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         SizedBox(
-          height: 46,
+          height: 56,
           child: ListView(
             scrollDirection: Axis.horizontal,
             shrinkWrap: true,
@@ -563,7 +563,7 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
 
   Widget _chip(String label, bool active, VoidCallback onTap) {
     return Padding(
-      padding: const EdgeInsets.only(right: 8, top: 7, bottom: 4),
+      padding: const EdgeInsets.only(right: 8, top: 6, bottom: 6),
       child: Material(
         color: active ? _c : T.surface,
         borderRadius: BorderRadius.circular(T.rPill),
@@ -571,7 +571,7 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
         child: InkWell(
           onTap: onTap,
           child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 9),
             alignment: Alignment.center,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(T.rPill),
@@ -584,9 +584,11 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
                     size: 15, color: active ? Colors.white : _c),
                 const SizedBox(width: 6),
                 Text(label,
+                    maxLines: 1,
                     style: TextStyle(
                         color: active ? Colors.white : _c,
                         fontSize: 16,
+                        height: 1.1,
                         fontWeight: FontWeight.w800)),
               ],
             ),
