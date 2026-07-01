@@ -43,7 +43,7 @@ class TakiFrame extends StatelessWidget {
     // "Highlighted", not solid: a soft pale tint of the function color for the
     // band, with the title/controls in a strong (darkened) version of that same
     // color — same hue, much easier on the eyes than a stark saturated block.
-    final Color band = Color.lerp(src, Colors.white, 0.84)!;
+    final Color band = Color.lerp(src, Colors.white, 0.74)!;
     final Color onBand = Color.lerp(src, Colors.black, 0.30)!;
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.dark.copyWith(
@@ -238,7 +238,7 @@ class TakiLangBar extends StatelessWidget {
       decoration: BoxDecoration(
         color: T.surface,
         borderRadius: BorderRadius.circular(T.rCard),
-        border: Border.all(color: T.border),
+        border: Border.all(color: color, width: 1.5),
       ),
       child: Row(
         children: [
@@ -354,7 +354,7 @@ class TakiMetaCard extends StatelessWidget {
         decoration: BoxDecoration(
           color: bg,
           borderRadius: BorderRadius.circular(T.rCard),
-          border: filled ? null : Border.all(color: T.border),
+          border: filled ? null : Border.all(color: color, width: 1.5),
         ),
         child: inner,
       ),
@@ -395,7 +395,7 @@ class TakiSegmented extends StatelessWidget {
       decoration: BoxDecoration(
         color: T.surface,
         borderRadius: BorderRadius.circular(T.rPill),
-        border: Border.all(color: T.border),
+        border: Border.all(color: color, width: 1.5),
       ),
       child: Row(
         children: [
@@ -455,7 +455,7 @@ class TakiTabPill extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 9),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(T.rPill),
-              border: active ? null : Border.all(color: T.border),
+              border: active ? null : Border.all(color: color, width: 1.5),
             ),
             child: Text(label,
                 style: TextStyle(
