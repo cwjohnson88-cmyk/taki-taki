@@ -16,8 +16,9 @@ import 'package:flutter/material.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import '../app_prefs.dart';
-import '../brand.dart';
 import '../languages.dart';
+import '../taki.dart';
+import 'taki_ui.dart';
 import '../pipeline/adapters/google_cloud_translator.dart';
 import '../pipeline/adapters/google_cloud_tts.dart';
 import '../pipeline/adapters/hybrid_synthesizer.dart';
@@ -51,6 +52,7 @@ class SeminarScreen extends StatefulWidget {
 }
 
 class _SeminarScreenState extends State<SeminarScreen> {
+  static final Color _c = takiFn('seminar').base; // amber
   PeerLink? _link;
   StreamSubscription<PeerEvent>? _linkSub;
   _Stage _stage = _Stage.role;
@@ -120,8 +122,8 @@ class _SeminarScreenState extends State<SeminarScreen> {
   }
 
   Future<void> _pickLang() async {
-    final String? code = await kLanguageSheet(context,
-        current: _lang, title: 'Language');
+    final String? code = await takiLanguageSheet(context,
+        current: _lang, accent: _c, title: 'Language');
     if (code != null) setState(() => _lang = code);
   }
 
@@ -350,9 +352,10 @@ class _SeminarScreenState extends State<SeminarScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return KFrame(
+    final Color on = Color.lerp(_c, Colors.black, 0.30)!;
+    return TakiFrame(
+      color: _c,
       title: 'Seminar',
-      onBack: () => Navigator.of(context).pop(),
       trailing: _stage == _Stage.listening
           ? InkWell(
               onTap: () {
@@ -360,8 +363,15 @@ class _SeminarScreenState extends State<SeminarScreen> {
                 if (!_readAloud) _synth.stop();
               },
               borderRadius: BorderRadius.circular(24),
-              child: Icon(_readAloud ? Icons.headset_mic : Icons.subtitles,
-                  color: K.gold, size: 44),
+              child: Padding(
+                padding: const EdgeInsets.all(6),
+                child: Icon(
+                    _readAloud
+                        ? Icons.headset_mic_rounded
+                        : Icons.subtitles_rounded,
+                    color: on,
+                    size: 30),
+              ),
             )
           : null,
       body: switch (_stage) {
@@ -376,13 +386,13 @@ class _SeminarScreenState extends State<SeminarScreen> {
   Widget _roleView() {
     return Column(
       children: [
-        const SizedBox(height: 8),
+        const SizedBox(height: 12),
         _langPill(),
         const Spacer(),
-        _bigButton(Icons.campaign, 'Host',
+        _bigButton(Icons.campaign_rounded, 'Host',
             'I\'m speaking — others hear it\nin their own language', _startHosting),
         const Spacer(),
-        _bigButton(Icons.hearing, 'Join',
+        _bigButton(Icons.hearing_rounded, 'Join',
             'Hear a nearby talk\nin my language', _startListening),
         const Spacer(flex: 2),
         if (_status.isNotEmpty)
@@ -390,7 +400,7 @@ class _SeminarScreenState extends State<SeminarScreen> {
             padding: const EdgeInsets.all(14),
             child: Text(_status,
                 textAlign: TextAlign.center,
-                style: const TextStyle(color: K.gold, fontSize: 14)),
+                style: TextStyle(color: _c, fontSize: 14)),
           ),
       ],
     );
@@ -398,26 +408,31 @@ class _SeminarScreenState extends State<SeminarScreen> {
 
   Widget _langPill() {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(14, 6, 14, 6),
-      child: InkWell(
-        onTap: _pickLang,
-        borderRadius: BorderRadius.circular(K.rPill),
-        child: Container(
-          padding: const EdgeInsets.symmetric(vertical: 13, horizontal: 14),
-          decoration: BoxDecoration(
-            color: K.cream,
-            borderRadius: BorderRadius.circular(K.rPill),
-            border: Border.all(color: K.gold, width: K.pillBorder),
-          ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              const Icon(Icons.language, color: K.blue, size: 22),
-              const SizedBox(width: 8),
-              Text('My language: ${languageName(_lang)}',
-                  style: const TextStyle(
-                      color: K.navy, fontSize: 17, fontWeight: FontWeight.w600)),
-            ],
+      padding: const EdgeInsets.fromLTRB(16, 6, 16, 6),
+      child: Material(
+        color: T.surface,
+        borderRadius: BorderRadius.circular(T.rCard),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: _pickLang,
+          child: Container(
+            padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 14),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(T.rCard),
+              border: Border.all(color: _c, width: 1.5),
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(Icons.language_rounded, color: _c, size: 22),
+                const SizedBox(width: 8),
+                Text('My language: ${languageName(_lang)}',
+                    style: const TextStyle(
+                        color: T.text,
+                        fontSize: 17,
+                        fontWeight: FontWeight.w700)),
+              ],
+            ),
           ),
         ),
       ),
@@ -426,29 +441,35 @@ class _SeminarScreenState extends State<SeminarScreen> {
 
   Widget _bigButton(
       IconData icon, String label, String sub, VoidCallback onTap) {
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(K.rTile),
-      child: Container(
-        width: 200,
-        padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 12),
-        decoration: BoxDecoration(
-          color: K.cream,
-          borderRadius: BorderRadius.circular(K.rTile),
-          border: Border.all(color: K.gold, width: K.tileBorder),
-        ),
-        child: Column(
-          children: [
-            Icon(icon, color: K.blue, size: 48),
-            const SizedBox(height: 8),
-            Text(label,
-                style: const TextStyle(
-                    color: K.navy, fontSize: 22, fontWeight: FontWeight.w700)),
-            const SizedBox(height: 4),
-            Text(sub,
-                textAlign: TextAlign.center,
-                style: const TextStyle(color: K.creamMuted, fontSize: 13)),
-          ],
+    return Material(
+      color: T.surface,
+      borderRadius: BorderRadius.circular(T.rTile),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Container(
+          width: 220,
+          padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 12),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(T.rTile),
+            border: Border.all(color: _c, width: 1.5),
+          ),
+          child: Column(
+            children: [
+              Icon(icon, color: _c, size: 48),
+              const SizedBox(height: 8),
+              Text(label,
+                  style: const TextStyle(
+                      fontFamily: 'Sora',
+                      color: T.text,
+                      fontSize: 22,
+                      fontWeight: FontWeight.w800)),
+              const SizedBox(height: 4),
+              Text(sub,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(color: T.subtext, fontSize: 13)),
+            ],
+          ),
         ),
       ),
     );
@@ -458,43 +479,48 @@ class _SeminarScreenState extends State<SeminarScreen> {
     return Column(
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(14, 12, 14, 6),
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 6),
           child: Container(
-            padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 14),
+            padding: const EdgeInsets.symmetric(vertical: 13, horizontal: 14),
             decoration: BoxDecoration(
-              color: K.cream,
-              borderRadius: BorderRadius.circular(K.rPill),
-              border: Border.all(color: K.gold, width: K.pillBorder),
+              color: T.surface,
+              borderRadius: BorderRadius.circular(T.rCard),
+              border: Border.all(color: _c, width: 1.5),
             ),
             child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                const Icon(Icons.campaign, color: K.blue, size: 22),
+                Icon(Icons.campaign_rounded, color: _c, size: 22),
                 const SizedBox(width: 8),
                 Text('Speaking ${languageName(_lang)}',
                     style: const TextStyle(
-                        color: K.navy,
+                        color: T.text,
                         fontSize: 16,
-                        fontWeight: FontWeight.w600)),
+                        fontWeight: FontWeight.w700)),
                 const Spacer(),
-                Icon(Icons.people, color: K.blue, size: 20),
+                Icon(Icons.people_rounded, color: _c, size: 20),
                 const SizedBox(width: 4),
                 Text('${_listeners.length}',
                     style: const TextStyle(
-                        color: K.navy,
+                        color: T.text,
                         fontSize: 16,
-                        fontWeight: FontWeight.w700)),
+                        fontWeight: FontWeight.w800)),
               ],
             ),
+          ),
+        ),
+        SizedBox(
+          height: 30,
+          child: Center(
+            child: _speaking ? const RecordingPill() : const SizedBox.shrink(),
           ),
         ),
         Expanded(child: _transcript(showOriginalOnly: true)),
         if (_partial.isNotEmpty) _partialLine(),
         Padding(
-          padding: const EdgeInsets.fromLTRB(14, 6, 14, 14),
-          child: KActionButton(
-            icon: _speaking ? Icons.stop : Icons.mic,
-            iconColor: _speaking ? K.stop : K.blue,
+          padding: const EdgeInsets.fromLTRB(16, 6, 16, 14),
+          child: TakiButton(
+            color: _speaking ? T.recDot : _c,
+            icon: _speaking ? Icons.stop_rounded : Icons.mic_rounded,
             label: _speaking ? 'Stop' : 'Start speaking',
             onTap: _toggleSpeaking,
           ),
@@ -510,43 +536,45 @@ class _SeminarScreenState extends State<SeminarScreen> {
           padding: const EdgeInsets.all(16),
           child: Text(_status,
               textAlign: TextAlign.center,
-              style: const TextStyle(color: K.navyMuted, fontSize: 15)),
+              style: const TextStyle(color: T.subtext, fontSize: 15)),
         ),
         Expanded(
           child: _found.isEmpty
-              ? const Center(child: CircularProgressIndicator(color: K.gold))
+              ? Center(child: CircularProgressIndicator(color: _c))
               : ListView(
-                  padding: const EdgeInsets.all(14),
+                  padding: const EdgeInsets.all(16),
                   children: [
                     for (final Peer p in _found)
                       Padding(
                         padding: const EdgeInsets.only(bottom: 10),
-                        child: InkWell(
-                          onTap: () => _connectTo(p),
-                          borderRadius: BorderRadius.circular(K.rTile),
-                          child: Container(
-                            padding: const EdgeInsets.all(16),
-                            decoration: BoxDecoration(
-                              color: K.cream,
-                              borderRadius: BorderRadius.circular(K.rTile),
-                              border:
-                                  Border.all(color: K.gold, width: K.pillBorder),
-                            ),
-                            child: Row(
-                              children: [
-                                const Icon(Icons.campaign,
-                                    color: K.blue, size: 28),
-                                const SizedBox(width: 12),
-                                Expanded(
-                                  child: Text(p.name,
-                                      style: const TextStyle(
-                                          color: K.navy,
-                                          fontSize: 17,
-                                          fontWeight: FontWeight.w600)),
-                                ),
-                                const Icon(Icons.chevron_right,
-                                    color: K.gold, size: 24),
-                              ],
+                        child: Material(
+                          color: T.surface,
+                          borderRadius: BorderRadius.circular(T.rCard),
+                          clipBehavior: Clip.antiAlias,
+                          child: InkWell(
+                            onTap: () => _connectTo(p),
+                            child: Container(
+                              padding: const EdgeInsets.all(16),
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(T.rCard),
+                                border: Border.all(color: _c, width: 1.5),
+                              ),
+                              child: Row(
+                                children: [
+                                  Icon(Icons.campaign_rounded,
+                                      color: _c, size: 28),
+                                  const SizedBox(width: 12),
+                                  Expanded(
+                                    child: Text(p.name,
+                                        style: const TextStyle(
+                                            color: T.text,
+                                            fontSize: 17,
+                                            fontWeight: FontWeight.w700)),
+                                  ),
+                                  Icon(Icons.chevron_right_rounded,
+                                      color: _c, size: 24),
+                                ],
+                              ),
                             ),
                           ),
                         ),
@@ -562,23 +590,23 @@ class _SeminarScreenState extends State<SeminarScreen> {
     return Column(
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(14, 12, 14, 4),
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
           child: Row(
             children: [
               Container(
                   width: 9,
                   height: 9,
                   decoration: const BoxDecoration(
-                      color: Color(0xFF5DCAA5), shape: BoxShape.circle)),
+                      color: Color(0xFF16A34A), shape: BoxShape.circle)),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
                     'Listening in ${languageName(_lang)}'
                     '${_hostName.isEmpty ? '' : ' · ${_hostName.replaceFirst('Seminar · ', '')}'}',
                     style: const TextStyle(
-                        color: K.gold,
+                        color: T.subtext,
                         fontSize: 14,
-                        fontWeight: FontWeight.w600)),
+                        fontWeight: FontWeight.w700)),
               ),
             ],
           ),
@@ -590,13 +618,12 @@ class _SeminarScreenState extends State<SeminarScreen> {
               padding: const EdgeInsets.fromLTRB(14, 0, 8, 0),
               child: TextButton.icon(
                 onPressed: _saveNotes,
-                icon:
-                    const Icon(Icons.bookmark_add_outlined, color: K.gold, size: 26),
-                label: const Text('Save notes',
+                icon: Icon(Icons.bookmark_add_outlined, color: _c, size: 24),
+                label: Text('Save notes',
                     style: TextStyle(
-                        color: K.gold,
-                        fontSize: 17,
-                        fontWeight: FontWeight.w600)),
+                        color: _c,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w700)),
               ),
             ),
           ),
@@ -617,13 +644,13 @@ class _SeminarScreenState extends State<SeminarScreen> {
                   : 'Waiting for the speaker… their words will appear here in '
                       '${languageName(_lang)}.',
               textAlign: TextAlign.center,
-              style: const TextStyle(color: K.navyMuted, fontSize: 15)),
+              style: const TextStyle(color: T.subtext, fontSize: 15)),
         ),
       );
     }
     return ListView.builder(
       controller: _scroll,
-      padding: const EdgeInsets.fromLTRB(14, 4, 14, 4),
+      padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
       itemCount: _lines.length,
       itemBuilder: (_, i) {
         final _Line l = _lines[i];
@@ -631,20 +658,20 @@ class _SeminarScreenState extends State<SeminarScreen> {
           margin: const EdgeInsets.only(bottom: 9),
           padding: const EdgeInsets.all(13),
           decoration: BoxDecoration(
-            color: K.cream,
-            borderRadius: BorderRadius.circular(K.rBox),
-            border: Border.all(color: K.gold, width: K.boxBorder),
+            color: T.surface,
+            borderRadius: BorderRadius.circular(T.rCard),
+            border: Border.all(color: _c, width: 1.5),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(showOriginalOnly ? l.original : l.translation,
                   style: const TextStyle(
-                      color: K.navy, fontSize: 18, fontWeight: FontWeight.w600)),
+                      color: T.text, fontSize: 18, fontWeight: FontWeight.w700)),
               if (!showOriginalOnly && l.original.isNotEmpty) ...[
                 const SizedBox(height: 3),
                 Text(l.original,
-                    style: const TextStyle(fontSize: 15, color: K.creamMuted)),
+                    style: const TextStyle(fontSize: 15, color: T.subtext)),
               ],
             ],
           ),
@@ -657,12 +684,12 @@ class _SeminarScreenState extends State<SeminarScreen> {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
       child: Row(children: [
-        const Icon(Icons.mic, color: K.gold, size: 16),
+        Icon(Icons.mic_rounded, color: _c, size: 16),
         const SizedBox(width: 6),
         Expanded(
           child: Text(_partial,
               style: const TextStyle(
-                  color: K.navyMuted,
+                  color: T.subtext,
                   fontStyle: FontStyle.italic,
                   fontSize: 14)),
         ),

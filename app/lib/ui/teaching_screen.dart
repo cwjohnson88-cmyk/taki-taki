@@ -8,8 +8,9 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../app_prefs.dart';
-import '../brand.dart';
 import '../languages.dart';
+import '../taki.dart';
+import 'taki_ui.dart';
 import '../phrasebook/phrasebook.dart';
 import '../phrasebook/thai_gender.dart';
 import '../pipeline/adapters/google_cloud_tts.dart';
@@ -44,6 +45,7 @@ class TeachingScreen extends StatefulWidget {
 }
 
 class _TeachingScreenState extends State<TeachingScreen> {
+  static final Color _c = takiFn('learn').base; // green
   final SpeechRecognizer _recognizer = PlatformSpeechRecognizer();
   // Cloud recognizer for Learn (uncensored — learn any word, profanity included).
   // Used when a Google key is set; falls back to the platform recognizer offline.
@@ -332,33 +334,37 @@ class _TeachingScreenState extends State<TeachingScreen> {
   /// A compact playback button: icon stacked over a single-line label, so the
   /// words always read cleanly (no awkward wrapping) in a tight 3-up row.
   Widget _playBtn(IconData icon, String label, VoidCallback onTap,
-      {Color iconColor = K.blue}) {
+      {Color? iconColor}) {
+    final Color ic = iconColor ?? _c;
     return Expanded(
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(K.rBox),
-        child: Container(
-          padding: const EdgeInsets.symmetric(vertical: 11, horizontal: 4),
-          decoration: BoxDecoration(
-            color: K.cream,
-            borderRadius: BorderRadius.circular(K.rBox),
-            border: Border.all(color: K.gold, width: K.pillBorder),
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(icon, color: iconColor, size: 26),
-              const SizedBox(height: 5),
-              FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Text(label,
-                    maxLines: 1,
-                    style: const TextStyle(
-                        color: K.navy,
-                        fontSize: 15,
-                        fontWeight: FontWeight.w600)),
-              ),
-            ],
+      child: Material(
+        color: T.surface,
+        borderRadius: BorderRadius.circular(T.rCard),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: Container(
+            padding: const EdgeInsets.symmetric(vertical: 11, horizontal: 4),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(T.rCard),
+              border: Border.all(color: _c, width: 1.5),
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(icon, color: ic, size: 26),
+                const SizedBox(height: 5),
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(label,
+                      maxLines: 1,
+                      style: const TextStyle(
+                          color: T.text,
+                          fontSize: 15,
+                          fontWeight: FontWeight.w700)),
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -376,8 +382,9 @@ class _TeachingScreenState extends State<TeachingScreen> {
   }
 
   Future<void> _pickLang({required bool mine}) async {
-    final String? code = await kLanguageSheet(context,
+    final String? code = await takiLanguageSheet(context,
         current: mine ? _myLang : _theirLang,
+        accent: _c,
         title: mine ? 'You speak' : 'You want to learn');
     if (code == null) return;
     setState(() {
@@ -395,25 +402,31 @@ class _TeachingScreenState extends State<TeachingScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return KFrame(
+    final Color on = Color.lerp(_c, Colors.black, 0.30)!;
+    return TakiFrame(
+      color: _c,
       title: 'Learn',
-      onBack: () => Navigator.of(context).pop(),
       trailing: InkWell(
         onTap: _result == null ? null : _bookmark,
         borderRadius: BorderRadius.circular(24),
-        child: Icon(_bookmarked ? Icons.bookmark : Icons.bookmark_border,
-            color: _result == null ? K.navyMuted : K.gold, size: 44),
+        child: Padding(
+          padding: const EdgeInsets.all(6),
+          child: Icon(
+              _bookmarked ? Icons.bookmark_rounded : Icons.bookmark_border_rounded,
+              color: _result == null ? T.subtext : on,
+              size: 30),
+        ),
       ),
       body: Padding(
-        padding: const EdgeInsets.all(14),
+        padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Container(
               decoration: BoxDecoration(
-                color: K.cream,
-                borderRadius: BorderRadius.circular(K.rPill),
-                border: Border.all(color: K.gold, width: K.pillBorder),
+                color: T.surface,
+                borderRadius: BorderRadius.circular(T.rCard),
+                border: Border.all(color: _c, width: 1.5),
               ),
               child: Row(
                 children: [
@@ -425,18 +438,19 @@ class _TeachingScreenState extends State<TeachingScreen> {
                         child: Text('Say ${languageName(_myLang)}',
                             textAlign: TextAlign.center,
                             style: const TextStyle(
-                                color: K.navy,
-                                fontSize: 17,
-                                fontWeight: FontWeight.w600)),
+                                fontFamily: 'Sora',
+                                color: T.text,
+                                fontSize: 16,
+                                fontWeight: FontWeight.w700)),
                       ),
                     ),
                   ),
                   InkWell(
                     onTap: _listening ? null : _swapLangs,
                     borderRadius: BorderRadius.circular(20),
-                    child: const Padding(
-                      padding: EdgeInsets.all(6),
-                      child: Icon(Icons.swap_horiz, color: K.gold, size: 26),
+                    child: Padding(
+                      padding: const EdgeInsets.all(6),
+                      child: Icon(Icons.swap_horiz_rounded, color: _c, size: 26),
                     ),
                   ),
                   Expanded(
@@ -447,9 +461,10 @@ class _TeachingScreenState extends State<TeachingScreen> {
                         child: Text('Learn ${languageName(_theirLang)}',
                             textAlign: TextAlign.center,
                             style: const TextStyle(
-                                color: K.navy,
-                                fontSize: 17,
-                                fontWeight: FontWeight.w600)),
+                                fontFamily: 'Sora',
+                                color: T.text,
+                                fontSize: 16,
+                                fontWeight: FontWeight.w700)),
                       ),
                     ),
                   ),
@@ -459,43 +474,45 @@ class _TeachingScreenState extends State<TeachingScreen> {
             const SizedBox(height: 12),
             Expanded(
               child: _thinking
-                  ? const Center(child: CircularProgressIndicator(color: K.gold))
+                  ? Center(child: CircularProgressIndicator(color: _c))
                   : _error != null
                       ? Center(
                           child: Text(_error!,
                               textAlign: TextAlign.center,
-                              style: const TextStyle(color: K.stop)))
+                              style: const TextStyle(color: T.recText)))
                       : _result != null
                           ? _Lesson(
                               heard: _heard,
                               result: _result!,
                               controller: _hi,
-                              lang: _theirLang)
+                              lang: _theirLang,
+                              color: _c)
                           : Center(
                               child: Column(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
                                   Padding(
-                                    padding:
-                                        const EdgeInsets.symmetric(horizontal: 20),
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 20),
                                     child: Text(
                                         _heard.isEmpty
                                             ? 'Tap "Say a phrase" and speak in ${languageName(_myLang)}.'
                                             : 'You said: $_heard',
                                         textAlign: TextAlign.center,
                                         style: const TextStyle(
-                                            color: K.navyMuted,
+                                            color: T.subtext,
                                             fontSize: 16,
                                             height: 1.4)),
                                   ),
                                   if (_heard.isEmpty) ...[
                                     const SizedBox(height: 24),
                                     SizedBox(
-                                      width: 240,
-                                      child: KActionButton(
-                                        icon: Icons.school,
+                                      width: 260,
+                                      child: TakiButton(
+                                        color: _c,
+                                        filled: false,
+                                        icon: Icons.school_rounded,
                                         label: 'Practice saved phrases',
-                                        thick: false,
                                         onTap: _openPractice,
                                       ),
                                     ),
@@ -508,26 +525,28 @@ class _TeachingScreenState extends State<TeachingScreen> {
             if (_result != null) ...[
               Row(
                 children: [
-                  _playBtn(Icons.volume_up, 'Hear it', () => _play()),
+                  _playBtn(Icons.volume_up_rounded, 'Hear it', () => _play()),
                   const SizedBox(width: 10),
-                  _playBtn(Icons.slow_motion_video,
+                  _playBtn(Icons.slow_motion_video_rounded,
                       'Speed ${_speeds[_speedIdx].$2}', _cycleSpeed),
                   const SizedBox(width: 10),
                   _playBtn(
-                    _breakingDown ? Icons.stop : Icons.format_list_numbered,
+                    _breakingDown
+                        ? Icons.stop_rounded
+                        : Icons.format_list_numbered_rounded,
                     _breakingDown ? 'Stop' : 'Break it up',
                     _breakingDown
                         ? () => setState(() => _breakingDown = false)
                         : _breakDown,
-                    iconColor: _breakingDown ? K.stop : K.blue,
+                    iconColor: _breakingDown ? T.recDot : _c,
                   ),
                 ],
               ),
               const SizedBox(height: 10),
             ],
-            KActionButton(
-              icon: _listening ? Icons.stop : Icons.mic,
-              iconColor: _listening ? K.stop : K.blue,
+            TakiButton(
+              color: _listening ? T.recDot : _c,
+              icon: _listening ? Icons.stop_rounded : Icons.mic_rounded,
               label: _listening ? 'Stop' : 'Say a phrase',
               onTap: _toggleListen,
             ),
@@ -544,11 +563,13 @@ class _Lesson extends StatelessWidget {
     required this.result,
     required this.controller,
     required this.lang,
+    required this.color,
   });
   final String heard;
   final TeachingResult result;
   final SpeechHighlightController controller;
   final String lang;
+  final Color color;
 
   @override
   Widget build(BuildContext context) {
@@ -561,9 +582,9 @@ class _Lesson extends StatelessWidget {
       children: [
         Container(
           decoration: BoxDecoration(
-            color: K.cream,
-            borderRadius: BorderRadius.circular(K.rBox),
-            border: Border.all(color: K.gold, width: K.boxBorder),
+            color: T.surface,
+            borderRadius: BorderRadius.circular(T.rCard),
+            border: Border.all(color: color, width: 1.5),
           ),
           padding: const EdgeInsets.all(15),
           child: Column(
@@ -573,7 +594,7 @@ class _Lesson extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.only(bottom: 8),
                   child: Text(heard,
-                      style: const TextStyle(color: K.creamMuted, fontSize: 13)),
+                      style: const TextStyle(color: T.subtext, fontSize: 13)),
                 ),
               SpokenText(
                   text: result.translation,
@@ -586,12 +607,14 @@ class _Lesson extends StatelessWidget {
                   width: double.infinity,
                   padding: const EdgeInsets.all(10),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFEADFBF),
+                    color: color.withValues(alpha: 0.10),
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: SelectableText(result.pronunciation,
-                      style: const TextStyle(
-                          color: K.blue, fontSize: 16, fontWeight: FontWeight.w600)),
+                      style: TextStyle(
+                          color: Color.lerp(color, Colors.black, 0.25),
+                          fontSize: 16,
+                          fontWeight: FontWeight.w700)),
                 ),
               ],
               if (result.tip.isNotEmpty) ...[
@@ -599,12 +622,12 @@ class _Lesson extends StatelessWidget {
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Icon(Icons.lightbulb_outline, color: K.gold, size: 17),
+                    Icon(Icons.lightbulb_rounded, color: color, size: 18),
                     const SizedBox(width: 7),
                     Expanded(
                       child: Text(result.tip,
                           style: const TextStyle(
-                              color: K.navy, fontSize: 13, height: 1.5)),
+                              color: T.text, fontSize: 13, height: 1.5)),
                     ),
                   ],
                 ),
@@ -613,13 +636,17 @@ class _Lesson extends StatelessWidget {
               Align(
                 alignment: Alignment.centerRight,
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                   decoration: BoxDecoration(
-                    color: K.navy,
+                    color: color.withValues(alpha: 0.12),
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Text(tag,
-                      style: const TextStyle(color: K.gold, fontSize: 11)),
+                      style: TextStyle(
+                          color: Color.lerp(color, Colors.black, 0.25),
+                          fontSize: 11,
+                          fontWeight: FontWeight.w700)),
                 ),
               ),
             ],
