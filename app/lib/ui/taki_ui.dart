@@ -474,6 +474,145 @@ class TakiTabPill extends StatelessWidget {
   }
 }
 
+/// The light Taki MULTI-select language sheet — pick a set (e.g. languages to
+/// listen for). Returns the chosen codes, or null if dismissed.
+Future<List<String>?> takiMultiLanguageSheet(
+  BuildContext context, {
+  required List<String> selected,
+  String title = 'Languages',
+  Color accent = T.indigo,
+}) {
+  final Set<String> chosen = selected.toSet();
+  return showModalBottomSheet<List<String>>(
+    context: context,
+    backgroundColor: T.surface,
+    isScrollControlled: true,
+    shape: const RoundedRectangleBorder(
+      borderRadius: BorderRadius.vertical(top: Radius.circular(T.rSheet)),
+    ),
+    builder: (BuildContext ctx) {
+      return StatefulBuilder(
+        builder: (BuildContext ctx, void Function(void Function()) setL) {
+          return SafeArea(
+            top: false,
+            child: ConstrainedBox(
+              constraints: BoxConstraints(
+                  maxHeight: MediaQuery.of(ctx).size.height * 0.82),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const SizedBox(height: 10),
+                  Container(
+                      width: 40,
+                      height: 4,
+                      decoration: BoxDecoration(
+                          color: T.border,
+                          borderRadius: BorderRadius.circular(2))),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 12, 12, 4),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Text(title,
+                              style: const TextStyle(
+                                  fontFamily: 'Sora',
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.w800,
+                                  color: T.text)),
+                        ),
+                        TextButton(
+                          onPressed: () =>
+                              Navigator.pop(ctx, chosen.toList()..sort()),
+                          child: Text('Done',
+                              style: TextStyle(
+                                  color: accent, fontWeight: FontWeight.w800)),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const Padding(
+                    padding: EdgeInsets.fromLTRB(20, 0, 20, 6),
+                    child: Align(
+                      alignment: Alignment.centerLeft,
+                      child: Text('None selected = any language',
+                          style: TextStyle(color: T.subtext, fontSize: 12)),
+                    ),
+                  ),
+                  Flexible(
+                    child: ListView.separated(
+                      padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+                      itemCount: kSupportedLanguages.length,
+                      separatorBuilder: (_, __) => const SizedBox(height: 6),
+                      itemBuilder: (BuildContext c, int i) {
+                        final AppLanguage l = kSupportedLanguages[i];
+                        final bool on = chosen.contains(l.code);
+                        return Material(
+                          color: on ? accent.withValues(alpha: 0.10) : T.surface,
+                          borderRadius: BorderRadius.circular(T.rCard),
+                          clipBehavior: Clip.antiAlias,
+                          child: InkWell(
+                            onTap: () => setL(() {
+                              if (on) {
+                                chosen.remove(l.code);
+                              } else {
+                                chosen.add(l.code);
+                              }
+                            }),
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 16, vertical: 14),
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(T.rCard),
+                                border: Border.all(
+                                    color: on
+                                        ? accent.withValues(alpha: 0.55)
+                                        : T.border),
+                              ),
+                              child: Row(
+                                children: [
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Text(l.name,
+                                            style: const TextStyle(
+                                                fontFamily: 'Sora',
+                                                fontSize: 16,
+                                                fontWeight: FontWeight.w700,
+                                                color: T.text)),
+                                        if (l.nativeName != l.name)
+                                          Text(l.nativeName,
+                                              style: const TextStyle(
+                                                  fontSize: 13,
+                                                  color: T.subtext)),
+                                      ],
+                                    ),
+                                  ),
+                                  Icon(
+                                      on
+                                          ? Icons.check_circle_rounded
+                                          : Icons.circle_outlined,
+                                      color: on ? accent : T.border,
+                                      size: 24),
+                                ],
+                              ),
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          );
+        },
+      );
+    },
+  );
+}
+
 /// The light Taki language picker bottom sheet. Returns the chosen code or null.
 /// [only] optionally restricts the list (e.g. languages with packs).
 Future<String?> takiLanguageSheet(

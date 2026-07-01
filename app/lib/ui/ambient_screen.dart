@@ -13,8 +13,9 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../app_prefs.dart';
-import '../brand.dart';
 import '../languages.dart';
+import '../taki.dart';
+import 'taki_ui.dart';
 import '../pipeline/adapters/google_cloud_translator.dart';
 import '../pipeline/adapters/google_cloud_tts.dart';
 import '../pipeline/adapters/hybrid_synthesizer.dart';
@@ -53,6 +54,7 @@ class AmbientScreen extends StatefulWidget {
 }
 
 class _AmbientScreenState extends State<AmbientScreen> {
+  static final Color _c = takiFn('listen').base; // blue
   // Short pause threshold → finalize on sentence-level pauses so it stays
   // responsive instead of waiting for the speaker to finish a whole paragraph.
   final SpeechRecognizer _recognizer =
@@ -459,22 +461,25 @@ class _AmbientScreenState extends State<AmbientScreen> {
   Widget _langChip(String label, bool active, VoidCallback onTap) {
     return Padding(
       padding: const EdgeInsets.only(right: 8, top: 7, bottom: 7),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(K.rPill),
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            color: active ? K.gold : Colors.transparent,
-            borderRadius: BorderRadius.circular(K.rPill),
-            border: Border.all(color: K.gold, width: K.boxBorder),
+      child: Material(
+        color: active ? _c : T.surface,
+        borderRadius: BorderRadius.circular(T.rPill),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(T.rPill),
+              border: active ? null : Border.all(color: _c, width: 1.5),
+            ),
+            child: Text(label,
+                style: TextStyle(
+                    color: active ? Colors.white : _c,
+                    fontSize: 16,
+                    fontWeight: FontWeight.w800)),
           ),
-          child: Text(label,
-              style: TextStyle(
-                  color: active ? K.navy : K.cream,
-                  fontSize: 16,
-                  fontWeight: FontWeight.w700)),
         ),
       ),
     );
@@ -483,8 +488,8 @@ class _AmbientScreenState extends State<AmbientScreen> {
   /// Choose which languages to listen for (auto-detect among just these — much
   /// more accurate than guessing among many). Empty = Any language.
   Future<void> _pickListenLangs() async {
-    final List<String>? picked = await kMultiLanguageSheet(context,
-        selected: _listenLangs, title: 'Languages to listen for');
+    final List<String>? picked = await takiMultiLanguageSheet(context,
+        selected: _listenLangs, accent: _c, title: 'Languages to listen for');
     if (picked == null) return;
     await widget.prefs.setListenLangs(picked);
     final bool wasRunning = _running;
@@ -517,8 +522,8 @@ class _AmbientScreenState extends State<AmbientScreen> {
   /// Pick the language to translate INTO (the displayed/spoken side). No capture
   /// restart needed — only the translator/voice target changes.
   Future<void> _pickTarget() async {
-    final String? picked = await kLanguageSheet(context,
-        current: _target, title: 'Translate into');
+    final String? picked = await takiLanguageSheet(context,
+        current: _target, accent: _c, title: 'Translate into');
     if (picked == null || picked == _target) return;
     setState(() {
       _target = picked;
@@ -553,17 +558,23 @@ class _AmbientScreenState extends State<AmbientScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return KFrame(
+    final Color on = Color.lerp(_c, Colors.black, 0.30)!;
+    return TakiFrame(
+      color: _c,
       title: 'Listen',
-      onBack: () => Navigator.of(context).pop(),
       trailing: InkWell(
         onTap: () {
           setState(() => _readAloud = !_readAloud);
           if (!_readAloud) _synth.stop();
         },
         borderRadius: BorderRadius.circular(24),
-        child: Icon(_readAloud ? Icons.headset_mic : Icons.subtitles,
-            color: K.gold, size: 44),
+        child: Padding(
+          padding: const EdgeInsets.all(6),
+          child: Icon(
+              _readAloud ? Icons.headset_mic_rounded : Icons.subtitles_rounded,
+              color: on,
+              size: 30),
+        ),
       ),
       body: Column(
         children: [
@@ -571,9 +582,9 @@ class _AmbientScreenState extends State<AmbientScreen> {
             padding: const EdgeInsets.fromLTRB(14, 14, 14, 6),
             child: Container(
               decoration: BoxDecoration(
-                color: K.cream,
-                borderRadius: BorderRadius.circular(K.rPill),
-                border: Border.all(color: K.gold, width: K.pillBorder),
+                color: T.surface,
+                borderRadius: BorderRadius.circular(T.rCard),
+                border: Border.all(color: _c, width: 1.5),
               ),
               child: Row(
                 children: [
@@ -587,15 +598,14 @@ class _AmbientScreenState extends State<AmbientScreen> {
                             Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                const Icon(Icons.auto_awesome,
-                                    color: K.gold, size: 11),
+                                Icon(Icons.auto_awesome, color: _c, size: 11),
                                 const SizedBox(width: 3),
                                 Text(
                                     _listenLangs.isEmpty
                                         ? 'Hearing (any)'
                                         : 'Hearing (${_listenLangs.length})',
                                     style: const TextStyle(
-                                        color: K.creamMuted, fontSize: 12)),
+                                        color: T.subtext, fontSize: 12)),
                               ],
                             ),
                             const SizedBox(height: 2),
@@ -604,9 +614,10 @@ class _AmbientScreenState extends State<AmbientScreen> {
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: const TextStyle(
-                                    color: K.navy,
+                                    fontFamily: 'Sora',
+                                    color: T.text,
                                     fontSize: 16,
-                                    fontWeight: FontWeight.w600)),
+                                    fontWeight: FontWeight.w700)),
                           ],
                         ),
                       ),
@@ -615,9 +626,9 @@ class _AmbientScreenState extends State<AmbientScreen> {
                   InkWell(
                     onTap: _swapLangs,
                     borderRadius: BorderRadius.circular(20),
-                    child: const Padding(
-                      padding: EdgeInsets.all(6),
-                      child: Icon(Icons.swap_horiz, color: K.gold, size: 26),
+                    child: Padding(
+                      padding: const EdgeInsets.all(6),
+                      child: Icon(Icons.swap_horiz_rounded, color: _c, size: 26),
                     ),
                   ),
                   Expanded(
@@ -628,15 +639,16 @@ class _AmbientScreenState extends State<AmbientScreen> {
                         child: Column(
                           children: [
                             const Text('Into',
-                                style: TextStyle(
-                                    color: K.creamMuted, fontSize: 12)),
+                                style:
+                                    TextStyle(color: T.subtext, fontSize: 12)),
                             const SizedBox(height: 2),
                             Text(languageName(_target),
                                 textAlign: TextAlign.center,
                                 style: const TextStyle(
-                                    color: K.navy,
+                                    fontFamily: 'Sora',
+                                    color: T.text,
                                     fontSize: 16,
-                                    fontWeight: FontWeight.w600)),
+                                    fontWeight: FontWeight.w700)),
                           ],
                         ),
                       ),
@@ -646,13 +658,11 @@ class _AmbientScreenState extends State<AmbientScreen> {
               ),
             ),
           ),
-          // Quick language buttons — tap a language to lock it (rock-solid), or
-          // Auto to detect; the pencil edits which languages appear here.
           SizedBox(
             height: 46,
             child: ListView(
               scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.symmetric(horizontal: 12),
+              padding: const EdgeInsets.symmetric(horizontal: 14),
               children: [
                 _langChip('Auto', _lockedLang == null, () => _setLocked(null)),
                 for (final String code in _chipLangs())
@@ -660,17 +670,21 @@ class _AmbientScreenState extends State<AmbientScreen> {
                       () => _setLocked(code)),
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 7),
-                  child: InkWell(
-                    onTap: _pickListenLangs,
-                    borderRadius: BorderRadius.circular(K.rPill),
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 12),
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(K.rPill),
-                        border: Border.all(color: K.gold, width: K.boxBorder),
+                  child: Material(
+                    color: T.surface,
+                    borderRadius: BorderRadius.circular(T.rPill),
+                    clipBehavior: Clip.antiAlias,
+                    child: InkWell(
+                      onTap: _pickListenLangs,
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 12),
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(T.rPill),
+                          border: Border.all(color: _c, width: 1.5),
+                        ),
+                        child: Icon(Icons.edit_rounded, color: _c, size: 20),
                       ),
-                      child: const Icon(Icons.edit, color: K.gold, size: 20),
                     ),
                   ),
                 ),
@@ -680,33 +694,48 @@ class _AmbientScreenState extends State<AmbientScreen> {
           Center(
             child: Padding(
               padding: const EdgeInsets.only(top: 4, bottom: 2),
-              child: InkWell(
-                onTap: _toggleMicSource,
-                borderRadius: BorderRadius.circular(K.rPill),
-                child: Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 18, vertical: 9),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(K.rPill),
-                    border: Border.all(color: K.gold, width: K.boxBorder),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(_earbudMic ? Icons.headset_mic : Icons.smartphone,
-                          color: K.gold, size: 26),
-                      const SizedBox(width: 9),
-                      Text(_earbudMic ? 'Earbud mic' : 'Phone mic',
-                          style: const TextStyle(
-                              color: K.gold,
-                              fontSize: 18,
-                              fontWeight: FontWeight.w700)),
-                      const SizedBox(width: 9),
-                      const Icon(Icons.swap_horiz, color: K.navyMuted, size: 22),
-                    ],
+              child: Material(
+                color: T.surface,
+                borderRadius: BorderRadius.circular(T.rPill),
+                clipBehavior: Clip.antiAlias,
+                child: InkWell(
+                  onTap: _toggleMicSource,
+                  child: Container(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 18, vertical: 9),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(T.rPill),
+                      border: Border.all(color: _c, width: 1.5),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                            _earbudMic
+                                ? Icons.headset_mic_rounded
+                                : Icons.smartphone_rounded,
+                            color: _c,
+                            size: 24),
+                        const SizedBox(width: 9),
+                        Text(_earbudMic ? 'Earbud mic' : 'Phone mic',
+                            style: TextStyle(
+                                color: _c,
+                                fontSize: 17,
+                                fontWeight: FontWeight.w800)),
+                        const SizedBox(width: 9),
+                        const Icon(Icons.swap_horiz_rounded,
+                            color: T.subtext, size: 22),
+                      ],
+                    ),
                   ),
                 ),
               ),
+            ),
+          ),
+          SizedBox(
+            height: 34,
+            child: Center(
+              child: _running ? const RecordingPill() : const SizedBox.shrink(),
             ),
           ),
           if (_lines.isNotEmpty)
@@ -716,13 +745,12 @@ class _AmbientScreenState extends State<AmbientScreen> {
                 padding: const EdgeInsets.fromLTRB(14, 0, 8, 0),
                 child: TextButton.icon(
                   onPressed: _saveTranscript,
-                  icon: const Icon(Icons.bookmark_add_outlined,
-                      color: K.gold, size: 26),
-                  label: const Text('Save transcript',
+                  icon: Icon(Icons.bookmark_add_outlined, color: _c, size: 24),
+                  label: Text('Save transcript',
                       style: TextStyle(
-                          color: K.gold,
-                          fontSize: 17,
-                          fontWeight: FontWeight.w600)),
+                          color: _c,
+                          fontSize: 16,
+                          fontWeight: FontWeight.w700)),
                 ),
               ),
             ),
@@ -731,12 +759,12 @@ class _AmbientScreenState extends State<AmbientScreen> {
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
               child: Row(
                 children: [
-                  const Icon(Icons.mic, color: K.gold, size: 16),
+                  Icon(Icons.mic_rounded, color: _c, size: 16),
                   const SizedBox(width: 6),
                   Expanded(
                     child: Text(_partial,
                         style: const TextStyle(
-                            color: K.navyMuted,
+                            color: T.subtext,
                             fontStyle: FontStyle.italic,
                             fontSize: 14)),
                   ),
@@ -753,7 +781,7 @@ class _AmbientScreenState extends State<AmbientScreen> {
                             ? 'Listening — point the phone at the source.'
                             : 'Tap Start, then point the phone at the source.',
                         textAlign: TextAlign.center,
-                        style: const TextStyle(color: K.navyMuted, fontSize: 15),
+                        style: const TextStyle(color: T.subtext, fontSize: 15),
                       ),
                     ),
                   )
@@ -763,27 +791,30 @@ class _AmbientScreenState extends State<AmbientScreen> {
                     itemCount: _lines.length,
                     itemBuilder: (_, i) {
                       final _Line l = _lines[i];
+                      // Latest line = tinted blue; older = surface.
+                      final bool latest = i == _lines.length - 1;
                       return Container(
                         margin: const EdgeInsets.only(bottom: 9),
                         padding: const EdgeInsets.all(13),
                         decoration: BoxDecoration(
-                          color: K.cream,
-                          borderRadius: BorderRadius.circular(K.rBox),
-                          border: Border.all(color: K.gold, width: K.boxBorder),
+                          color:
+                              latest ? _c.withValues(alpha: 0.10) : T.surface,
+                          borderRadius: BorderRadius.circular(T.rCard),
+                          border: Border.all(color: _c, width: 1.5),
                         ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(l.translation,
                                 style: const TextStyle(
-                                    color: K.navy,
+                                    color: T.text,
                                     fontSize: 18,
-                                    fontWeight: FontWeight.w600)),
+                                    fontWeight: FontWeight.w700)),
                             if (l.source.isNotEmpty) ...[
                               const SizedBox(height: 3),
                               Text(l.source,
                                   style: const TextStyle(
-                                      fontSize: 15, color: K.creamMuted)),
+                                      fontSize: 15, color: T.subtext)),
                             ],
                           ],
                         ),
@@ -793,9 +824,9 @@ class _AmbientScreenState extends State<AmbientScreen> {
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(14, 6, 14, 14),
-            child: KActionButton(
-              icon: _running ? Icons.stop : Icons.hearing,
-              iconColor: _running ? K.stop : K.blue,
+            child: TakiButton(
+              color: _running ? T.recDot : _c,
+              icon: _running ? Icons.stop_rounded : Icons.hearing_rounded,
               label: _running ? 'Stop' : 'Start',
               onTap: _toggle,
             ),

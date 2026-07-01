@@ -15,8 +15,9 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../app_prefs.dart';
-import '../brand.dart';
 import '../languages.dart';
+import '../taki.dart';
+import 'taki_ui.dart';
 import '../pipeline/adapters/google_cloud_translator.dart';
 import '../pipeline/adapters/google_cloud_tts.dart';
 import '../pipeline/adapters/hybrid_translator.dart';
@@ -60,6 +61,7 @@ class _Line {
 }
 
 class _InterpreterScreenState extends State<InterpreterScreen> {
+  static final Color _c = takiFn('interpreter').base; // purple
   late String _langA = widget.langA;
   late String _langB = widget.langB;
 
@@ -348,8 +350,9 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
   }
 
   Future<void> _pickLang(bool left) async {
-    final String? code = await kLanguageSheet(context,
+    final String? code = await takiLanguageSheet(context,
         current: left ? _langA : _langB,
+        accent: _c,
         title: left ? 'Left earbud language' : 'Right earbud language');
     if (code == null) return;
     final bool wasRunning = _running;
@@ -378,9 +381,10 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return KFrame(
+    return TakiFrame(
+      color: _c,
       title: 'Interpreter',
-      onBack: () => Navigator.of(context).pop(),
+      subtitle: 'Hands-free · interpreting both ways',
       body: !_hasKey
           ? const Center(
               child: Padding(
@@ -388,7 +392,7 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
                 child: Text(
                   'The interpreter needs cloud translation.\nAdd a Google key in Settings.',
                   textAlign: TextAlign.center,
-                  style: TextStyle(color: K.navyMuted, fontSize: 16, height: 1.5),
+                  style: TextStyle(color: T.subtext, fontSize: 16, height: 1.5),
                 ),
               ),
             )
@@ -396,18 +400,26 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
               children: [
                 _earBar(),
                 _quickButtons(),
+                SizedBox(
+                  height: 34,
+                  child: Center(
+                    child: _running
+                        ? const RecordingPill()
+                        : const SizedBox.shrink(),
+                  ),
+                ),
                 if (_partial.isNotEmpty)
                   Padding(
                     padding:
                         const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
                     child: Row(
                       children: [
-                        const Icon(Icons.mic, color: K.gold, size: 16),
+                        Icon(Icons.mic_rounded, color: _c, size: 16),
                         const SizedBox(width: 6),
                         Expanded(
                           child: Text(_partial,
                               style: const TextStyle(
-                                  color: K.navyMuted,
+                                  color: T.subtext,
                                   fontStyle: FontStyle.italic,
                                   fontSize: 14)),
                         ),
@@ -425,7 +437,7 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
                                   : 'Each person wears one earbud, phone in the middle.\nTap Start, then just talk.',
                               textAlign: TextAlign.center,
                               style: const TextStyle(
-                                  color: K.navyMuted, fontSize: 15, height: 1.5),
+                                  color: T.subtext, fontSize: 15, height: 1.5),
                             ),
                           ),
                         )
@@ -443,21 +455,21 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
                       padding: const EdgeInsets.fromLTRB(14, 0, 8, 0),
                       child: TextButton.icon(
                         onPressed: _saveTranscript,
-                        icon: const Icon(Icons.bookmark_add_outlined,
-                            color: K.gold, size: 26),
-                        label: const Text('Save transcript',
+                        icon: Icon(Icons.bookmark_add_outlined,
+                            color: _c, size: 24),
+                        label: Text('Save transcript',
                             style: TextStyle(
-                                color: K.gold,
-                                fontSize: 17,
-                                fontWeight: FontWeight.w600)),
+                                color: _c,
+                                fontSize: 16,
+                                fontWeight: FontWeight.w700)),
                       ),
                     ),
                   ),
                 Padding(
                   padding: const EdgeInsets.fromLTRB(14, 6, 14, 14),
-                  child: KActionButton(
-                    icon: _running ? Icons.stop : Icons.hearing,
-                    iconColor: _running ? K.stop : K.blue,
+                  child: TakiButton(
+                    color: _running ? T.recDot : _c,
+                    icon: _running ? Icons.stop_rounded : Icons.hearing_rounded,
                     label: _running ? 'Stop' : 'Start',
                     onTap: _toggle,
                   ),
@@ -472,9 +484,9 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
       padding: const EdgeInsets.fromLTRB(14, 14, 14, 4),
       child: Container(
         decoration: BoxDecoration(
-          color: K.cream,
-          borderRadius: BorderRadius.circular(K.rPill),
-          border: Border.all(color: K.gold, width: K.pillBorder),
+          color: T.surface,
+          borderRadius: BorderRadius.circular(T.rCard),
+          border: Border.all(color: _c, width: 1.5),
         ),
         child: Row(
           children: [
@@ -482,9 +494,9 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
             InkWell(
               onTap: _swapEars,
               borderRadius: BorderRadius.circular(20),
-              child: const Padding(
-                padding: EdgeInsets.all(6),
-                child: Icon(Icons.swap_horiz, color: K.gold, size: 26),
+              child: Padding(
+                padding: const EdgeInsets.all(6),
+                child: Icon(Icons.swap_horiz_rounded, color: _c, size: 26),
               ),
             ),
             Expanded(
@@ -499,18 +511,21 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
     return InkWell(
       onTap: onTap,
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 10),
+        padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 6),
         child: Column(
           children: [
             Text(label,
-                style: const TextStyle(color: K.creamMuted, fontSize: 12)),
+                style: const TextStyle(color: T.subtext, fontSize: 12)),
             const SizedBox(height: 2),
             Text(languageName(code),
                 textAlign: TextAlign.center,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
-                    color: K.navy, fontSize: 16, fontWeight: FontWeight.w600)),
+                    fontFamily: 'Sora',
+                    color: T.text,
+                    fontSize: 16,
+                    fontWeight: FontWeight.w700)),
           ],
         ),
       ),
@@ -527,7 +542,7 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
           child: ListView(
             scrollDirection: Axis.horizontal,
             shrinkWrap: true,
-            padding: const EdgeInsets.symmetric(horizontal: 12),
+            padding: const EdgeInsets.symmetric(horizontal: 14),
             children: [
               _chip(languageName(_langA), _active.contains(_langA),
                   () => _toggleActive(_langA)),
@@ -540,7 +555,7 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
           oneWay
               ? 'One-way — only the lit language is heard (half cost)'
               : 'Both locked in — tap one off for one-way to save',
-          style: const TextStyle(color: K.creamMuted, fontSize: 11),
+          style: const TextStyle(color: T.subtext, fontSize: 11),
         ),
       ],
     );
@@ -549,29 +564,32 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
   Widget _chip(String label, bool active, VoidCallback onTap) {
     return Padding(
       padding: const EdgeInsets.only(right: 8, top: 7, bottom: 4),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(K.rPill),
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            color: active ? K.gold : Colors.transparent,
-            borderRadius: BorderRadius.circular(K.rPill),
-            border: Border.all(color: K.gold, width: K.boxBorder),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(active ? Icons.lock : Icons.lock_open,
-                  size: 15, color: active ? K.navy : K.cream),
-              const SizedBox(width: 6),
-              Text(label,
-                  style: TextStyle(
-                      color: active ? K.navy : K.cream,
-                      fontSize: 16,
-                      fontWeight: FontWeight.w700)),
-            ],
+      child: Material(
+        color: active ? _c : T.surface,
+        borderRadius: BorderRadius.circular(T.rPill),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(T.rPill),
+              border: active ? null : Border.all(color: _c, width: 1.5),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(active ? Icons.lock_rounded : Icons.lock_open_rounded,
+                    size: 15, color: active ? Colors.white : _c),
+                const SizedBox(width: 6),
+                Text(label,
+                    style: TextStyle(
+                        color: active ? Colors.white : _c,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w800)),
+              ],
+            ),
           ),
         ),
       ),
@@ -579,28 +597,30 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
   }
 
   Widget _lineCard(_Line l) {
-    // Tint by which ear the translation went to (left = person A, right = B).
     return Container(
       margin: const EdgeInsets.only(bottom: 9),
       padding: const EdgeInsets.all(13),
       decoration: BoxDecoration(
-        color: K.cream,
-        borderRadius: BorderRadius.circular(K.rBox),
-        border: Border.all(color: K.gold, width: K.boxBorder),
+        color: T.surface,
+        borderRadius: BorderRadius.circular(T.rCard),
+        border: Border.all(color: _c, width: 1.5),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(l.toLeft ? '▶ to LEFT ear' : 'to RIGHT ear ◀',
-              style: const TextStyle(
-                  color: K.blue, fontSize: 11, fontWeight: FontWeight.w700)),
+          Text(l.toLeft ? '▶ TO LEFT EAR' : 'TO RIGHT EAR ◀',
+              style: TextStyle(
+                  color: _c,
+                  fontSize: 10,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: 0.5)),
           const SizedBox(height: 3),
           Text(l.translation,
               style: const TextStyle(
-                  color: K.navy, fontSize: 18, fontWeight: FontWeight.w600)),
+                  color: T.text, fontSize: 18, fontWeight: FontWeight.w700)),
           const SizedBox(height: 3),
           Text(l.original,
-              style: const TextStyle(fontSize: 14, color: K.creamMuted)),
+              style: const TextStyle(fontSize: 14, color: T.subtext)),
         ],
       ),
     );
