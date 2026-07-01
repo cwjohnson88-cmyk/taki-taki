@@ -5,6 +5,8 @@
 /// color-coded, pictographic, instant, calm/professional, sure.
 library;
 
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 /// Theme + brand tokens. Light is primary; dark values provided for the dark pass.
@@ -107,53 +109,81 @@ ThemeData takiTheme() {
 }
 
 /// The two smiley speech bubbles. [leftScale]/[rightScale] drive the splash
-/// "trade sizes" animation (default 1.0 = still, in-app + app icon). [blink]
-/// (0..1) fades the smiley features for the gentle blink-wave (1 = fully shown).
-class TakiLogo extends StatelessWidget {
+/// "trade sizes" animation (default 1.0 = still). [animateBlink] makes the six
+/// smiley features (2 eyes + mouth per face) blink in a gentle left-to-right wave,
+/// like the "…" typing-dots indicator — used on both the splash and the hub.
+class TakiLogo extends StatefulWidget {
   const TakiLogo(
       {super.key,
       this.size = 64,
       this.leftScale = 1,
       this.rightScale = 1,
-      this.blink = 1});
+      this.animateBlink = false});
   final double size;
   final double leftScale;
   final double rightScale;
-  final double blink;
+  final bool animateBlink;
+
+  @override
+  State<TakiLogo> createState() => _TakiLogoState();
+}
+
+class _TakiLogoState extends State<TakiLogo>
+    with SingleTickerProviderStateMixin {
+  AnimationController? _c;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.animateBlink) {
+      _c = AnimationController(
+          vsync: this, duration: const Duration(milliseconds: 1400))
+        ..repeat();
+    }
+  }
+
+  @override
+  void dispose() {
+    _c?.dispose();
+    super.dispose();
+  }
+
+  // Six features (Le, Re, Lmouth, then right face) blink in a traveling wave.
+  List<double> _ops(double phase) => List<double>.generate(6, (int i) {
+        final double v =
+            0.5 + 0.5 * math.cos(2 * math.pi * phase - i * 0.9);
+        return 0.35 + 0.65 * v; // gentle: never fully off
+      });
+
+  Widget _paint(List<double> ops) => SizedBox(
+        width: widget.size,
+        height: widget.size * (66 / 136),
+        child: CustomPaint(
+          painter: _TwoBubbles(
+            leftScale: widget.leftScale,
+            rightScale: widget.rightScale,
+            faceOps: ops,
+          ),
+        ),
+      );
 
   @override
   Widget build(BuildContext context) {
-    // Content viewBox is ~136 x 66; keep that aspect ratio.
-    return SizedBox(
-      width: size,
-      height: size * (66 / 136),
-      child: CustomPaint(
-        painter: _TwoBubbles(
-          leftBody: T.indigo,
-          leftFace: Colors.white,
-          rightBody: T.cyan,
-          rightFace: T.faceDark,
-          leftScale: leftScale,
-          rightScale: rightScale,
-          blink: blink,
-        ),
-      ),
-    );
+    final AnimationController? c = _c;
+    if (c == null) return _paint(const [1, 1, 1, 1, 1, 1]);
+    return AnimatedBuilder(
+        animation: c, builder: (_, __) => _paint(_ops(c.value)));
   }
 }
 
 class _TwoBubbles extends CustomPainter {
   _TwoBubbles({
-    required this.leftBody,
-    required this.leftFace,
-    required this.rightBody,
-    required this.rightFace,
     this.leftScale = 1,
     this.rightScale = 1,
-    this.blink = 1,
+    required this.faceOps, // [Le, Re, Lmouth, Re-eye, Re-eye2, Rmouth]
   });
-  final Color leftBody, leftFace, rightBody, rightFace;
-  final double leftScale, rightScale, blink;
+  final double leftScale, rightScale;
+  final List<double> faceOps;
 
   static const double _vbW = 136;
 
@@ -163,13 +193,23 @@ class _TwoBubbles extends CustomPainter {
     canvas.save();
     canvas.scale(s);
     _bubble(canvas,
-        dx: 0, mirror: false, body: leftBody, face: leftFace, scale: leftScale);
+        dx: 0,
+        mirror: false,
+        body: T.indigo,
+        face: Colors.white,
+        scale: leftScale,
+        eye1: faceOps[0],
+        eye2: faceOps[1],
+        mouth: faceOps[2]);
     _bubble(canvas,
         dx: 66,
         mirror: true,
-        body: rightBody,
-        face: rightFace,
-        scale: rightScale);
+        body: T.cyan,
+        face: T.faceDark,
+        scale: rightScale,
+        eye1: faceOps[3],
+        eye2: faceOps[4],
+        mouth: faceOps[5]);
     canvas.restore();
   }
 
@@ -178,7 +218,10 @@ class _TwoBubbles extends CustomPainter {
       required bool mirror,
       required Color body,
       required Color face,
-      required double scale}) {
+      required double scale,
+      required double eye1,
+      required double eye2,
+      required double mouth}) {
     canvas.save();
     canvas.translate(dx, 0);
     if (scale != 1.0) {
@@ -207,18 +250,18 @@ class _TwoBubbles extends CustomPainter {
     final Path bubble = Path.combine(PathOperation.union, bodyP, tail);
     canvas.drawPath(bubble, Paint()..color = body..isAntiAlias = true);
 
-    // Face (eyes + smile), faded by [blink].
-    final Color f = face.withValues(alpha: face.a * blink.clamp(0, 1));
-    final Paint dot = Paint()..color = f..isAntiAlias = true;
-    canvas.drawCircle(const Offset(27, 22), 3, dot);
-    canvas.drawCircle(const Offset(43, 22), 3, dot);
-    final Path mouth = Path()
+    Color f(double a) => face.withValues(alpha: face.a * a.clamp(0, 1));
+    canvas.drawCircle(
+        const Offset(27, 22), 3, Paint()..color = f(eye1)..isAntiAlias = true);
+    canvas.drawCircle(
+        const Offset(43, 22), 3, Paint()..color = f(eye2)..isAntiAlias = true);
+    final Path m = Path()
       ..moveTo(26, 34)
       ..quadraticBezierTo(35, 44, 44, 34);
     canvas.drawPath(
-        mouth,
+        m,
         Paint()
-          ..color = f
+          ..color = f(mouth)
           ..style = PaintingStyle.stroke
           ..strokeWidth = 3.6
           ..strokeCap = StrokeCap.round
@@ -230,7 +273,7 @@ class _TwoBubbles extends CustomPainter {
   bool shouldRepaint(covariant _TwoBubbles old) =>
       old.leftScale != leftScale ||
       old.rightScale != rightScale ||
-      old.blink != blink;
+      old.faceOps != faceOps;
 }
 
 /// The "Taki·Taki" wordmark — Sora ExtraBold with the middle interpunct in the

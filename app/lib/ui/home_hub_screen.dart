@@ -116,7 +116,7 @@ class HomeHubScreen extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(16, 8, 10, 8),
       child: Row(
         children: [
-          const TakiLogo(size: 34),
+          const TakiLogo(size: 34, animateBlink: true),
           const SizedBox(width: 9),
           const TakiWordmark(fontSize: 20),
           const Spacer(),
