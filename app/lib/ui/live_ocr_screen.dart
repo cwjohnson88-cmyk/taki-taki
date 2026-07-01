@@ -17,8 +17,9 @@ import 'package:gal/gal.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 
-import '../brand.dart';
 import '../languages.dart';
+import '../taki.dart';
+import 'taki_ui.dart';
 import '../pipeline/adapters/cloud_vision_ocr.dart';
 import '../pipeline/adapters/frame_to_jpeg.dart';
 import '../pipeline/adapters/google_cloud_translator.dart';
@@ -57,6 +58,7 @@ class LiveOcrScreen extends StatefulWidget {
 
 class _LiveOcrScreenState extends State<LiveOcrScreen>
     with WidgetsBindingObserver {
+  static final Color _c = takiFn('camera').base; // pink
   CameraController? _cam;
   final LiveTextRecognizer _rec = LiveTextRecognizer();
   // On-device recognizer for a captured still (works offline): ML Kit for
@@ -599,8 +601,9 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
   Future<void> _pickFrom() async {
     if (_photoPath != null) await _resumeLive();
     if (!mounted) return;
-    final String? code = await kLanguageSheet(context,
+    final String? code = await takiLanguageSheet(context,
         current: _from,
+        accent: _c,
         title: 'Language to read',
         extraTop: const <MapEntry<String, String>>[
           MapEntry<String, String>('auto', '🌐  Auto-detect language')
@@ -625,8 +628,8 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
   Future<void> _pickInto() async {
     if (_photoPath != null) await _resumeLive();
     if (!mounted) return;
-    final String? code = await kLanguageSheet(context,
-        current: _into, title: 'Show translation in');
+    final String? code = await takiLanguageSheet(context,
+        current: _into, accent: _c, title: 'Show translation in');
     if (code == null || code == _into) return;
     setState(() {
       _into = code;
@@ -694,8 +697,8 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
         child: _error != null
             ? _errorView(_error!)
             : (_cam == null || !_cam!.value.isInitialized)
-                ? const Center(
-                    child: CircularProgressIndicator(color: K.gold))
+                ? Center(
+                    child: CircularProgressIndicator(color: _c))
                 : _photoPath != null
                     ? _capturedView()
                     : Stack(
@@ -724,7 +727,7 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
                                   height: 52,
                                   decoration: BoxDecoration(
                                     shape: BoxShape.circle,
-                                    border: Border.all(color: K.gold, width: 2.5),
+                                    border: Border.all(color: _c, width: 2.5),
                                   ),
                                 ),
                               ),
@@ -733,12 +736,12 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
                           if (_blocks.isEmpty) _hint(),
                           _bottomBar(),
                           if (_capturing)
-                            const Positioned.fill(
+                            Positioned.fill(
                               child: ColoredBox(
-                                color: Color(0x66000000),
+                                color: const Color(0x66000000),
                                 child: Center(
                                     child: CircularProgressIndicator(
-                                        color: K.gold)),
+                                        color: _c)),
                               ),
                             ),
                         ],
@@ -771,15 +774,15 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
                 children: <Widget>[
                   if (_detectedName.isNotEmpty) ...<Widget>[
                     Text('Detected: $_detectedName',
-                        style: const TextStyle(
-                            color: K.gold,
+                        style: TextStyle(
+                            color: _c,
                             fontSize: 14,
                             fontWeight: FontWeight.w700)),
                     const SizedBox(height: 8),
                   ],
                   if (_photoText.isEmpty)
-                    const Text('No text found — try again, closer.',
-                        style: TextStyle(color: K.gold, fontSize: 15))
+                    Text('No text found — try again, closer.',
+                        style: TextStyle(color: _c, fontSize: 15))
                   else ...<Widget>[
                     Text(_photoText,
                         style: const TextStyle(
@@ -792,7 +795,7 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
                                 ? '(language not supported yet)'
                                 : 'Translating…',
                         style: const TextStyle(
-                            color: K.cream,
+                            color: Colors.white,
                             fontSize: 21,
                             fontWeight: FontWeight.w700)),
                   ],
@@ -803,7 +806,7 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
                         style: TextStyle(
                             color: _saveStatus.contains('✓')
                                 ? const Color(0xFF8FD18A)
-                                : K.gold,
+                                : _c,
                             fontSize: 13)),
                   ],
                   const SizedBox(height: 14),
@@ -828,13 +831,13 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
         alignment: Alignment.center,
         padding: const EdgeInsets.symmetric(vertical: 12),
         decoration: BoxDecoration(
-          color: filled ? K.gold : Colors.transparent,
-          borderRadius: BorderRadius.circular(K.rPill),
-          border: Border.all(color: K.gold, width: 2),
+          color: filled ? _c : Colors.transparent,
+          borderRadius: BorderRadius.circular(T.rPill),
+          border: Border.all(color: _c, width: 2),
         ),
         child: Text(label,
-            style: TextStyle(
-                color: filled ? K.navy : K.cream,
+            style: const TextStyle(
+                color: Colors.white,
                 fontSize: 16,
                 fontWeight: FontWeight.w700)),
       ),
@@ -939,14 +942,14 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
         child: Row(
           children: [
             IconButton(
-              icon: const Icon(Icons.chevron_left, color: K.gold, size: 38),
+              icon: Icon(Icons.chevron_left, color: _c, size: 38),
               onPressed: () => Navigator.of(context).pop(),
             ),
             // Same left/right order as the home language bar (your language on
             // the left, the language you're reading on the right).
             Expanded(child: _langTab('Show in', languageName(_into), _pickInto)),
             IconButton(
-              icon: const Icon(Icons.swap_horiz, color: K.gold, size: 28),
+              icon: Icon(Icons.swap_horiz, color: _c, size: 28),
               onPressed: _swap,
             ),
             Expanded(
@@ -968,14 +971,14 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(label,
-              style: const TextStyle(color: K.gold, fontSize: 11)),
+              style: TextStyle(color: _c, fontSize: 11)),
           const SizedBox(height: 1),
           Text(value,
               textAlign: TextAlign.center,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: const TextStyle(
-                  color: K.cream, fontSize: 17, fontWeight: FontWeight.w600)),
+                  color: Colors.white, fontSize: 17, fontWeight: FontWeight.w600)),
         ],
       ),
     );
@@ -999,9 +1002,9 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               color: Colors.white24,
-              border: Border.all(color: K.cream, width: 4),
+              border: Border.all(color: Colors.white, width: 4),
             ),
-            child: const Icon(Icons.camera_alt, color: K.cream, size: 34),
+            child: const Icon(Icons.camera_alt, color: Colors.white, size: 34),
           ),
         ),
       ),
@@ -1044,17 +1047,18 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.photo_camera, color: K.navyMuted, size: 56),
+            const Icon(Icons.photo_camera, color: Colors.white54, size: 56),
             const SizedBox(height: 16),
             Text(msg,
                 textAlign: TextAlign.center,
                 style: const TextStyle(
-                    color: K.cream, fontSize: 17, height: 1.5)),
+                    color: Colors.white, fontSize: 17, height: 1.5)),
             const SizedBox(height: 24),
             SizedBox(
-              width: 200,
-              child: KActionButton(
-                icon: Icons.chevron_left,
+              width: 220,
+              child: TakiButton(
+                color: _c,
+                icon: Icons.chevron_left_rounded,
                 label: 'Back',
                 onTap: () => Navigator.of(context).pop(),
               ),

@@ -621,6 +621,7 @@ Future<String?> takiLanguageSheet(
   String title = 'Language',
   Color accent = T.indigo,
   Iterable<String>? only,
+  List<MapEntry<String, String>> extraTop = const <MapEntry<String, String>>[],
 }) {
   final List<AppLanguage> langs = kSupportedLanguages
       .where((l) => only == null || only.contains(l.code))
@@ -670,10 +671,48 @@ Future<String?> takiLanguageSheet(
               Flexible(
                 child: ListView.separated(
                   padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
-                  itemCount: langs.length,
+                  itemCount: extraTop.length + langs.length,
                   separatorBuilder: (_, __) => const SizedBox(height: 6),
                   itemBuilder: (BuildContext c, int i) {
-                    final AppLanguage l = langs[i];
+                    if (i < extraTop.length) {
+                      final MapEntry<String, String> e = extraTop[i];
+                      final bool on = e.key == current;
+                      return Material(
+                        color: on ? accent.withValues(alpha: 0.10) : T.surface,
+                        borderRadius: BorderRadius.circular(T.rCard),
+                        clipBehavior: Clip.antiAlias,
+                        child: InkWell(
+                          onTap: () => Navigator.pop(ctx, e.key),
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 16, vertical: 14),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(T.rCard),
+                              border: Border.all(
+                                  color: on
+                                      ? accent.withValues(alpha: 0.55)
+                                      : T.border),
+                            ),
+                            child: Row(
+                              children: [
+                                Expanded(
+                                  child: Text(e.value,
+                                      style: const TextStyle(
+                                          fontFamily: 'Sora',
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.w700,
+                                          color: T.text)),
+                                ),
+                                if (on)
+                                  Icon(Icons.check_circle_rounded,
+                                      color: accent, size: 24),
+                              ],
+                            ),
+                          ),
+                        ),
+                      );
+                    }
+                    final AppLanguage l = langs[i - extraTop.length];
                     final bool on = l.code == current;
                     return Material(
                       color: on ? accent.withValues(alpha: 0.10) : T.surface,

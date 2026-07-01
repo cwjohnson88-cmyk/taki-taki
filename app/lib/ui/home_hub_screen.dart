@@ -6,7 +6,7 @@ library;
 import 'package:flutter/material.dart';
 
 import '../app_prefs.dart';
-import '../brand.dart' show kLanguageSheet;
+import 'taki_ui.dart';
 import '../languages.dart';
 import '../phrasebook/phrasebook.dart';
 import '../taki.dart';
@@ -41,8 +41,10 @@ class HomeHubScreen extends StatelessWidget {
   }
 
   Future<void> _pickLanguage(BuildContext context, {required bool mine}) async {
-    final String? code = await kLanguageSheet(context,
-        current: mine ? machine.myLang : machine.theirLang);
+    final String? code = await takiLanguageSheet(context,
+        current: mine ? machine.myLang : machine.theirLang,
+        accent: T.indigo,
+        title: mine ? 'You speak' : 'Translate to');
     if (code == null) return;
     if (mine) {
       await machine.setMyLang(code);

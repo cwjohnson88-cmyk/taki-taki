@@ -10,8 +10,9 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 
 import '../app_prefs.dart';
-import '../brand.dart';
 import '../languages.dart';
+import '../taki.dart';
+import 'taki_ui.dart';
 import '../pipeline/adapters/google_cloud_tts.dart';
 import '../pipeline/adapters/hybrid_synthesizer.dart';
 import '../pipeline/adapters/offline_synthesizer.dart';
@@ -32,6 +33,7 @@ class PracticeScreen extends StatefulWidget {
 }
 
 class _PracticeScreenState extends State<PracticeScreen> {
+  static final Color _c = takiFn('learn').base; // green (practice = Learn family)
   late final GoogleCloudTts _cloudTts = GoogleCloudTts(
       () => widget.prefs.googleApiKey,
       gain: () => widget.prefs.volumeBoost);
@@ -275,19 +277,21 @@ class _PracticeScreenState extends State<PracticeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return KFrame(
+    return TakiFrame(
+      color: _c,
       title: 'Practice',
-      onBack: () => Navigator.of(context).pop(),
       trailing: _total == 0
           ? null
           : Padding(
               padding: const EdgeInsets.only(right: 2),
               child: Text('$_gotItCount/$_total',
-                  style: const TextStyle(
-                      color: K.gold, fontSize: 15, fontWeight: FontWeight.w600)),
+                  style: TextStyle(
+                      color: Color.lerp(_c, Colors.black, 0.30),
+                      fontSize: 15,
+                      fontWeight: FontWeight.w800)),
             ),
       body: _loading
-          ? const Center(child: CircularProgressIndicator(color: K.gold))
+          ? Center(child: CircularProgressIndicator(color: _c))
           : _total == 0
               ? _emptyState()
               : _queue.isEmpty
@@ -302,13 +306,13 @@ class _PracticeScreenState extends State<PracticeScreen> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(Icons.lightbulb_outline, color: K.navyMuted, size: 56),
+              const Icon(Icons.lightbulb_outline_rounded,
+                  color: T.subtext, size: 56),
               const SizedBox(height: 16),
               const Text(
                   'No saved phrases to practice yet.\nSave some from Learn first (tap the bookmark).',
                   textAlign: TextAlign.center,
-                  style: TextStyle(
-                      color: K.navyMuted, fontSize: 16, height: 1.5)),
+                  style: TextStyle(color: T.subtext, fontSize: 16, height: 1.5)),
             ],
           ),
         ),
@@ -320,17 +324,18 @@ class _PracticeScreenState extends State<PracticeScreen> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(Icons.emoji_events, color: K.gold, size: 64),
+              Icon(Icons.emoji_events_rounded, color: _c, size: 64),
               const SizedBox(height: 18),
               Text('You practiced all $_total phrases.',
                   textAlign: TextAlign.center,
                   style: const TextStyle(
-                      color: K.cream, fontSize: 20, fontWeight: FontWeight.w600)),
+                      color: T.text, fontSize: 20, fontWeight: FontWeight.w700)),
               const SizedBox(height: 26),
               SizedBox(
-                width: 220,
-                child: KActionButton(
-                  icon: Icons.refresh,
+                width: 240,
+                child: TakiButton(
+                  color: _c,
+                  icon: Icons.refresh_rounded,
                   label: 'Practice again',
                   onTap: () {
                     setState(() => _loading = true);
@@ -340,11 +345,12 @@ class _PracticeScreenState extends State<PracticeScreen> {
               ),
               const SizedBox(height: 12),
               SizedBox(
-                width: 220,
-                child: KActionButton(
-                  icon: Icons.check,
+                width: 240,
+                child: TakiButton(
+                  color: _c,
+                  filled: false,
+                  icon: Icons.check_rounded,
                   label: 'Done',
-                  thick: false,
                   onTap: () => Navigator.of(context).pop(),
                 ),
               ),
@@ -366,24 +372,23 @@ class _PracticeScreenState extends State<PracticeScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          // Prompt card (always visible).
           Container(
             padding: const EdgeInsets.fromLTRB(18, 20, 18, 20),
             decoration: BoxDecoration(
-              color: K.cream,
-              borderRadius: BorderRadius.circular(K.rTile),
-              border: Border.all(color: K.gold, width: K.pillBorder),
+              color: T.surface,
+              borderRadius: BorderRadius.circular(T.rCard),
+              border: Border.all(color: _c, width: 1.5),
             ),
             child: Column(
               children: [
                 Text('How do you say, in ${languageName(tgt)}:',
                     textAlign: TextAlign.center,
-                    style: const TextStyle(color: K.creamMuted, fontSize: 14)),
+                    style: const TextStyle(color: T.subtext, fontSize: 14)),
                 const SizedBox(height: 8),
                 Text(prompt.isEmpty ? '(${languageName(src)} phrase)' : prompt,
                     textAlign: TextAlign.center,
                     style: const TextStyle(
-                        color: K.navy,
+                        color: T.text,
                         fontSize: 24,
                         fontWeight: FontWeight.w700)),
               ],
@@ -393,61 +398,54 @@ class _PracticeScreenState extends State<PracticeScreen> {
           Expanded(
             child: _revealed
                 ? _answer(translation, pron, tip, tgt)
-                : Center(
+                : const Center(
                     child: Text('Say it in your head, then reveal.',
-                        style: const TextStyle(
-                            color: K.navyMuted, fontSize: 16)),
+                        style: TextStyle(color: T.subtext, fontSize: 16)),
                   ),
           ),
           const SizedBox(height: 10),
           if (!_revealed)
-            KActionButton(
-                icon: Icons.visibility, label: 'Reveal answer', onTap: _reveal)
+            TakiButton(
+                color: _c,
+                icon: Icons.visibility_rounded,
+                label: 'Reveal answer',
+                onTap: _reveal)
           else ...[
             Row(
               children: [
                 Expanded(
-                  child: KPlayButton(
-                    icon: Icons.volume_up,
-                    label: 'Hear it',
-                    onTap: () => _play(),
-                  ),
-                ),
+                    child: _playBtn(Icons.volume_up_rounded, 'Hear it',
+                        () => _play())),
                 const SizedBox(width: 10),
                 Expanded(
-                  child: KPlayButton(
-                    icon: Icons.slow_motion_video,
-                    label: 'Speed ${_speeds[_speedIdx].$2}',
-                    onTap: _cycleSpeed,
-                  ),
-                ),
+                    child: _playBtn(Icons.slow_motion_video_rounded,
+                        'Speed ${_speeds[_speedIdx].$2}', _cycleSpeed)),
                 const SizedBox(width: 10),
                 Expanded(
-                  child: KPlayButton(
-                    icon: _listening ? Icons.stop : Icons.mic,
-                    iconColor: _listening ? K.stop : K.blue,
-                    label: _listening ? 'Stop' : 'Say it',
-                    onTap: _toggleSay,
-                  ),
-                ),
+                    child: _playBtn(
+                        _listening ? Icons.stop_rounded : Icons.mic_rounded,
+                        _listening ? 'Stop' : 'Say it',
+                        _toggleSay,
+                        iconColor: _listening ? T.recDot : _c)),
               ],
             ),
             const SizedBox(height: 10),
             Row(
               children: [
                 Expanded(
-                  child: KActionButton(
-                    icon: Icons.replay,
+                  child: TakiButton(
+                    color: _c,
+                    filled: false,
+                    icon: Icons.replay_rounded,
                     label: 'Again',
-                    thick: false,
-                    background: K.cream,
                     onTap: () => _next(gotIt: false),
                   ),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
-                  child: KActionButton(
-                    icon: Icons.check_circle,
+                  child: TakiButton(
+                    color: _c,
+                    icon: Icons.check_circle_rounded,
                     label: 'Got it',
                     onTap: () => _next(gotIt: true),
                   ),
@@ -460,41 +458,73 @@ class _PracticeScreenState extends State<PracticeScreen> {
     );
   }
 
+  Widget _playBtn(IconData icon, String label, VoidCallback onTap,
+      {Color? iconColor}) {
+    final Color ic = iconColor ?? _c;
+    return Material(
+      color: T.surface,
+      borderRadius: BorderRadius.circular(T.rCard),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.symmetric(vertical: 11, horizontal: 4),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(T.rCard),
+            border: Border.all(color: _c, width: 1.5),
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(icon, color: ic, size: 26),
+              const SizedBox(height: 5),
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(label,
+                    maxLines: 1,
+                    style: const TextStyle(
+                        color: T.text,
+                        fontSize: 15,
+                        fontWeight: FontWeight.w700)),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   Widget _answer(String translation, String pron, String tip, String tgt) {
     final String said = _said.trim();
     final bool? ok = said.isEmpty ? null : _matches(said, translation);
     return ListView(
       children: [
-        // Learn-style lesson card: highlighted translation, pronunciation, tip.
         Container(
           decoration: BoxDecoration(
-            color: K.cream,
-            borderRadius: BorderRadius.circular(K.rBox),
-            border: Border.all(color: K.gold, width: K.boxBorder),
+            color: T.surface,
+            borderRadius: BorderRadius.circular(T.rCard),
+            border: Border.all(color: _c, width: 1.5),
           ),
           padding: const EdgeInsets.all(15),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               SpokenText(
-                  text: translation,
-                  lang: tgt,
-                  controller: _hi,
-                  fontSize: 26),
+                  text: translation, lang: tgt, controller: _hi, fontSize: 26),
               if (pron.isNotEmpty) ...[
                 const SizedBox(height: 10),
                 Container(
                   width: double.infinity,
                   padding: const EdgeInsets.all(10),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFEADFBF),
+                    color: _c.withValues(alpha: 0.10),
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: SelectableText(pron,
-                      style: const TextStyle(
-                          color: K.blue,
+                      style: TextStyle(
+                          color: Color.lerp(_c, Colors.black, 0.25),
                           fontSize: 16,
-                          fontWeight: FontWeight.w600)),
+                          fontWeight: FontWeight.w700)),
                 ),
               ],
               if (tip.isNotEmpty) ...[
@@ -502,13 +532,12 @@ class _PracticeScreenState extends State<PracticeScreen> {
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Icon(Icons.lightbulb_outline,
-                        color: K.gold, size: 17),
+                    Icon(Icons.lightbulb_rounded, color: _c, size: 18),
                     const SizedBox(width: 7),
                     Expanded(
                       child: Text(tip,
                           style: const TextStyle(
-                              color: K.navy, fontSize: 13, height: 1.5)),
+                              color: T.text, fontSize: 13, height: 1.5)),
                     ),
                   ],
                 ),
@@ -521,29 +550,26 @@ class _PracticeScreenState extends State<PracticeScreen> {
           Container(
             padding: const EdgeInsets.all(13),
             decoration: BoxDecoration(
-              color: K.navyPanel,
-              borderRadius: BorderRadius.circular(K.rBox),
+              color: T.surface,
+              borderRadius: BorderRadius.circular(T.rCard),
               border: Border.all(
-                  color: ok == true ? const Color(0xFF5DCAA5) : K.gold,
-                  width: K.boxBorder),
+                  color: ok == true ? const Color(0xFF16A34A) : _c,
+                  width: 1.5),
             ),
             child: Row(
               children: [
-                Icon(ok == true ? Icons.check_circle : Icons.hearing,
-                    color: ok == true ? const Color(0xFF5DCAA5) : K.gold,
-                    size: 22),
+                Icon(ok == true ? Icons.check_circle_rounded : Icons.hearing_rounded,
+                    color: ok == true ? const Color(0xFF16A34A) : _c, size: 22),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(ok == true ? 'Sounds right!' : 'You said:',
-                          style: const TextStyle(
-                              color: K.creamMuted, fontSize: 13)),
+                          style: const TextStyle(color: T.subtext, fontSize: 13)),
                       const SizedBox(height: 2),
                       Text(said,
-                          style: const TextStyle(
-                              color: K.cream, fontSize: 17)),
+                          style: const TextStyle(color: T.text, fontSize: 17)),
                     ],
                   ),
                 ),

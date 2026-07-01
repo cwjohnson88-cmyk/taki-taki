@@ -8,12 +8,12 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
-import '../brand.dart';
+import '../taki.dart';
 import '../languages.dart';
 import '../pipeline/pipeline_events.dart';
 
-/// Active-syllable highlight background (a soft gold; avoids the opacity API).
-const Color _kHi = Color(0xFFEAD9A0);
+/// Active-syllable highlight background (a soft indigo; avoids the opacity API).
+const Color _kHi = Color(0xFFE3E0FB);
 
 /// Whether this language is written without spaces, so each grapheme is roughly
 /// one syllable (Chinese/Japanese/Thai/Korean). Otherwise we highlight per word.
@@ -173,7 +173,7 @@ class SpokenText extends StatelessWidget {
     required this.lang,
     required this.controller,
     this.fontSize = 26,
-    this.color = K.navy,
+    this.color = T.text,
     this.align = WrapAlignment.start,
   });
 
@@ -206,7 +206,7 @@ class SpokenText extends StatelessWidget {
                   borderRadius: BorderRadius.circular(5),
                   border: Border(
                     bottom: BorderSide(
-                      color: i == active ? K.blue : Colors.transparent,
+                      color: i == active ? T.indigo : Colors.transparent,
                       width: 3,
                     ),
                   ),

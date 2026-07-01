@@ -16,8 +16,9 @@ import 'package:flutter/material.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import '../app_prefs.dart';
-import '../brand.dart';
 import '../languages.dart';
+import '../taki.dart';
+import 'taki_ui.dart';
 import '../phrasebook/thai_gender.dart';
 import '../pipeline/adapters/gemini_translator.dart';
 import '../pipeline/adapters/genderizing_translator.dart';
@@ -60,6 +61,7 @@ class PairedScreen extends StatefulWidget {
 }
 
 class _PairedScreenState extends State<PairedScreen> {
+  static final Color _c = takiFn('phonelink').base; // cyan
   final PeerLink _link = NearbyPeerLink.paired();
   // Tap-to-talk uses the platform recognizer (pauseFor 1.5s auto-end).
   final SpeechRecognizer _recognizer =
@@ -591,25 +593,24 @@ class _PairedScreenState extends State<PairedScreen> {
     final bool? leave = await showDialog<bool>(
       context: context,
       builder: (BuildContext ctx) => AlertDialog(
-        backgroundColor: K.navyPanel,
+        backgroundColor: T.surface,
         title: const Text('Leave the conversation?',
-            style: TextStyle(color: K.cream, fontWeight: FontWeight.w600)),
+            style: TextStyle(color: T.text, fontWeight: FontWeight.w800)),
         content: const Text(
             'This disconnects from the other phone.\n\nTo keep talking while you '
             'use another app (Maps, Photos…), press the HOME button instead — the '
             'connection stays alive in the background.',
-            style: TextStyle(color: K.navyMuted, height: 1.4)),
+            style: TextStyle(color: T.subtext, height: 1.4)),
         actions: [
           TextButton(
               onPressed: () => Navigator.pop(ctx, false),
-              child: const Text('Stay',
-                  style: TextStyle(
-                      color: K.gold, fontWeight: FontWeight.w600))),
+              child: Text('Stay',
+                  style: TextStyle(color: _c, fontWeight: FontWeight.w800))),
           TextButton(
               onPressed: () => Navigator.pop(ctx, true),
               child: const Text('Disconnect',
                   style: TextStyle(
-                      color: K.stop, fontWeight: FontWeight.w600))),
+                      color: T.recText, fontWeight: FontWeight.w800))),
         ],
       ),
     );
@@ -626,30 +627,34 @@ class _PairedScreenState extends State<PairedScreen> {
       onPopInvokedWithResult: (bool didPop, Object? result) {
         if (!didPop) _confirmLeave();
       },
-      child: KFrame(
-      title: 'Phone Link',
-      onBack: connected ? _confirmLeave : () => Navigator.of(context).pop(),
-      trailing: _stage == _Stage.connected
-          ? Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Container(
-                    width: 9,
-                    height: 9,
-                    decoration: const BoxDecoration(
-                        color: Color(0xFF5DCAA5), shape: BoxShape.circle)),
-                const SizedBox(width: 5),
-                Text(_peerName.isEmpty ? 'Linked' : _peerName,
-                    style: const TextStyle(color: K.gold, fontSize: 13)),
-              ],
-            )
-          : null,
-      body: switch (_stage) {
-        _Stage.role => _roleView(),
-        _Stage.hosting => _waitingView(),
-        _Stage.joining => _joiningView(),
-        _Stage.connected => _conversationView(),
-      },
+      child: TakiFrame(
+        color: _c,
+        title: 'Phone Link',
+        onBack: connected ? _confirmLeave : () => Navigator.of(context).pop(),
+        trailing: _stage == _Stage.connected
+            ? Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                      width: 9,
+                      height: 9,
+                      decoration: const BoxDecoration(
+                          color: Color(0xFF16A34A), shape: BoxShape.circle)),
+                  const SizedBox(width: 5),
+                  Text(_peerName.isEmpty ? 'Linked' : _peerName,
+                      style: TextStyle(
+                          color: Color.lerp(_c, Colors.black, 0.30),
+                          fontSize: 13,
+                          fontWeight: FontWeight.w700)),
+                ],
+              )
+            : null,
+        body: switch (_stage) {
+          _Stage.role => _roleView(),
+          _Stage.hosting => _waitingView(),
+          _Stage.joining => _joiningView(),
+          _Stage.connected => _conversationView(),
+        },
       ),
     );
   }
@@ -658,24 +663,27 @@ class _PairedScreenState extends State<PairedScreen> {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        InkWell(
-          onTap: onTap,
-          customBorder: const CircleBorder(),
-          child: Container(
-            width: 132,
-            height: 132,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: K.cream,
-              border: Border.all(color: K.gold, width: K.tileBorder),
+        Material(
+          color: T.surface,
+          shape: CircleBorder(side: BorderSide(color: _c, width: 1.5)),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: onTap,
+            customBorder: const CircleBorder(),
+            child: SizedBox(
+              width: 132,
+              height: 132,
+              child: Icon(icon, color: _c, size: 52),
             ),
-            child: Icon(icon, color: K.blue, size: 52),
           ),
         ),
         const SizedBox(height: 10),
         Text(label,
             style: const TextStyle(
-                color: K.cream, fontSize: 18, fontWeight: FontWeight.w600)),
+                fontFamily: 'Sora',
+                color: T.text,
+                fontSize: 18,
+                fontWeight: FontWeight.w800)),
       ],
     );
   }
@@ -687,20 +695,20 @@ class _PairedScreenState extends State<PairedScreen> {
         children: [
           const Text('Connect two phones to talk.\nBoth phones need Bluetooth on.',
               textAlign: TextAlign.center,
-              style: TextStyle(color: K.navyMuted, fontSize: 15)),
+              style: TextStyle(color: T.subtext, fontSize: 15)),
           const Spacer(),
-          _circleButton(Icons.wifi_tethering, 'Host', _host),
-          const Spacer(flex: 2), // wide gap so the two are never mis-tapped
-          _circleButton(Icons.search, 'Join', _join),
+          _circleButton(Icons.wifi_tethering_rounded, 'Host', _host),
+          const Spacer(flex: 2),
+          _circleButton(Icons.search_rounded, 'Join', _join),
           const Spacer(),
           const Text('One phone taps Host, the other taps Join.',
               textAlign: TextAlign.center,
-              style: TextStyle(color: K.navyMuted, fontSize: 14)),
+              style: TextStyle(color: T.subtext, fontSize: 14)),
           if (_status.isNotEmpty) ...[
             const SizedBox(height: 12),
             Text(_status,
                 textAlign: TextAlign.center,
-                style: const TextStyle(color: K.stop, fontSize: 14)),
+                style: const TextStyle(color: T.recText, fontSize: 14)),
           ],
         ],
       ),
@@ -712,13 +720,13 @@ class _PairedScreenState extends State<PairedScreen> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          const CircularProgressIndicator(color: K.gold),
+          CircularProgressIndicator(color: _c),
           const SizedBox(height: 16),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 24),
             child: Text(_status,
                 textAlign: TextAlign.center,
-                style: const TextStyle(color: K.cream)),
+                style: const TextStyle(color: T.text)),
           ),
         ],
       ),
@@ -727,49 +735,54 @@ class _PairedScreenState extends State<PairedScreen> {
 
   Widget _joiningView() {
     return Padding(
-      padding: const EdgeInsets.all(14),
+      padding: const EdgeInsets.all(16),
       child: Column(
         children: [
           Row(children: [
-            const SizedBox(
+            SizedBox(
                 width: 18,
                 height: 18,
-                child: CircularProgressIndicator(strokeWidth: 2, color: K.gold)),
+                child: CircularProgressIndicator(strokeWidth: 2, color: _c)),
             const SizedBox(width: 12),
             Expanded(
-                child: Text(_status, style: const TextStyle(color: K.cream))),
+                child: Text(_status, style: const TextStyle(color: T.text))),
           ]),
           const SizedBox(height: 16),
           Expanded(
             child: _found.isEmpty
                 ? const Center(
                     child: Text('No phones found yet…',
-                        style: TextStyle(color: K.navyMuted)))
+                        style: TextStyle(color: T.subtext)))
                 : ListView(
                     children: [
                       for (final Peer p in _found)
-                        InkWell(
-                          onTap: () => _connectTo(p),
-                          borderRadius: BorderRadius.circular(K.rBox),
-                          child: Container(
-                            margin: const EdgeInsets.only(bottom: 10),
-                            padding: const EdgeInsets.all(14),
-                            decoration: BoxDecoration(
-                              color: K.cream,
-                              borderRadius: BorderRadius.circular(K.rBox),
-                              border: Border.all(color: K.gold, width: K.boxBorder),
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 10),
+                          child: Material(
+                            color: T.surface,
+                            borderRadius: BorderRadius.circular(T.rCard),
+                            clipBehavior: Clip.antiAlias,
+                            child: InkWell(
+                              onTap: () => _connectTo(p),
+                              child: Container(
+                                padding: const EdgeInsets.all(14),
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(T.rCard),
+                                  border: Border.all(color: _c, width: 1.5),
+                                ),
+                                child: Row(children: [
+                                  Icon(Icons.smartphone_rounded, color: _c),
+                                  const SizedBox(width: 12),
+                                  Expanded(
+                                      child: Text(p.name,
+                                          style: const TextStyle(
+                                              color: T.text,
+                                              fontSize: 16,
+                                              fontWeight: FontWeight.w700))),
+                                  Icon(Icons.link_rounded, color: _c),
+                                ]),
+                              ),
                             ),
-                            child: Row(children: [
-                              const Icon(Icons.smartphone, color: K.blue),
-                              const SizedBox(width: 12),
-                              Expanded(
-                                  child: Text(p.name,
-                                      style: const TextStyle(
-                                          color: K.navy,
-                                          fontSize: 16,
-                                          fontWeight: FontWeight.w600))),
-                              const Icon(Icons.link, color: K.gold),
-                            ]),
                           ),
                         ),
                     ],
@@ -793,9 +806,9 @@ class _PairedScreenState extends State<PairedScreen> {
     bool isCur(double v) => (cur - v).abs() < 0.01;
     return PopupMenuButton<double>(
       tooltip: 'Output volume',
-      color: K.navyPanel,
-      icon: Icon(cur > 1.0 ? Icons.volume_up : Icons.volume_down_alt,
-          color: K.blue, size: 26),
+      color: T.surface,
+      icon: Icon(cur > 1.0 ? Icons.volume_up_rounded : Icons.volume_down_rounded,
+          color: _c, size: 26),
       onSelected: (double v) async {
         await widget.prefs.setVolumeBoost(v);
         if (mounted) setState(() {});
@@ -806,11 +819,11 @@ class _PairedScreenState extends State<PairedScreen> {
             value: l.v,
             child: Row(
               children: [
-                Icon(isCur(l.v) ? Icons.check : Icons.volume_up,
-                    color: isCur(l.v) ? K.gold : K.creamMuted, size: 20),
+                Icon(isCur(l.v) ? Icons.check_rounded : Icons.volume_up_rounded,
+                    color: isCur(l.v) ? _c : T.subtext, size: 20),
                 const SizedBox(width: 10),
                 Text('${l.label}${l.v > 1.0 ? '  ${l.v}×' : ''}',
-                    style: const TextStyle(color: K.cream, fontSize: 16)),
+                    style: const TextStyle(color: T.text, fontSize: 16)),
               ],
             ),
           ),
@@ -825,60 +838,72 @@ class _PairedScreenState extends State<PairedScreen> {
           padding: const EdgeInsets.fromLTRB(14, 14, 14, 6),
           child: Container(
             decoration: BoxDecoration(
-              color: K.cream,
-              borderRadius: BorderRadius.circular(K.rPill),
-              border: Border.all(color: K.gold, width: K.pillBorder),
+              color: T.surface,
+              borderRadius: BorderRadius.circular(T.rCard),
+              border: Border.all(color: _c, width: 1.5),
             ),
-            padding: const EdgeInsets.fromLTRB(14, 6, 8, 6),
+            padding: const EdgeInsets.fromLTRB(14, 4, 8, 4),
             child: Row(
               children: [
-                const Icon(Icons.headphones, color: K.blue, size: 24),
+                Icon(Icons.headphones_rounded, color: _c, size: 24),
                 const SizedBox(width: 9),
                 const Text('Hands-free',
                     style: TextStyle(
-                        color: K.navy, fontSize: 16, fontWeight: FontWeight.w600)),
+                        color: T.text,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w700)),
                 const Spacer(),
                 _volumeMenu(),
                 Switch(
                   value: _handsFree,
-                  activeThumbColor: K.cream,
-                  activeTrackColor: K.blue,
+                  activeThumbColor: Colors.white,
+                  activeTrackColor: _c,
                   onChanged: _peerLang.isEmpty ? null : _setHandsFree,
                 ),
               ],
             ),
           ),
         ),
-        if (_partnerTalking)
-          KStatusBanner(
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const SizedBox(
-                    width: 13,
-                    height: 13,
-                    child: CircularProgressIndicator(strokeWidth: 2, color: K.gold)),
-                const SizedBox(width: 9),
-                Text('${_peerName.isEmpty ? 'Partner' : _peerName} is talking…',
-                    style: const TextStyle(
-                        color: K.cream, fontSize: 14, fontWeight: FontWeight.w600)),
-              ],
-            ),
+        // COMPLIANCE: mic live (hold-to-talk recording or hands-free listening).
+        SizedBox(
+          height: 32,
+          child: Center(
+            child: (_listening && !_playing)
+                ? const RecordingPill()
+                : _partnerTalking
+                    ? Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          SizedBox(
+                              width: 13,
+                              height: 13,
+                              child: CircularProgressIndicator(
+                                  strokeWidth: 2, color: _c)),
+                          const SizedBox(width: 9),
+                          Text(
+                              '${_peerName.isEmpty ? 'Partner' : _peerName} is talking…',
+                              style: const TextStyle(
+                                  color: T.subtext,
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w700)),
+                        ],
+                      )
+                    : const SizedBox.shrink(),
           ),
+        ),
         if (_msgs.isNotEmpty)
           Align(
             alignment: Alignment.centerRight,
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(14, 2, 8, 0),
+              padding: const EdgeInsets.fromLTRB(14, 0, 8, 0),
               child: TextButton.icon(
                 onPressed: _saveTranscript,
-                icon: const Icon(Icons.bookmark_add_outlined,
-                    color: K.gold, size: 26),
-                label: const Text('Save transcript',
+                icon: Icon(Icons.bookmark_add_outlined, color: _c, size: 24),
+                label: Text('Save transcript',
                     style: TextStyle(
-                        color: K.gold,
-                        fontSize: 17,
-                        fontWeight: FontWeight.w600)),
+                        color: _c,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w700)),
               ),
             ),
           ),
@@ -890,19 +915,16 @@ class _PairedScreenState extends State<PairedScreen> {
                     child: Text(
                         'Connected. Your partner hears you in ${_peerLang.isEmpty ? 'their language' : languageName(_peerLang)}.',
                         textAlign: TextAlign.center,
-                        style: const TextStyle(color: K.navyMuted, fontSize: 15)),
+                        style: const TextStyle(color: T.subtext, fontSize: 15)),
                   ),
                 )
               : ListView.builder(
                   controller: _scroll,
-                  padding: const EdgeInsets.symmetric(horizontal: 14),
+                  padding: const EdgeInsets.fromLTRB(14, 4, 14, 4),
                   itemCount: _msgs.length,
                   itemBuilder: (_, i) {
                     final _Msg m = _msgs[i];
-                    return KBubble(
-                        mine: m.mine,
-                        primary: m.translation,
-                        secondary: m.original);
+                    return _bubble(m);
                   },
                 ),
         ),
@@ -910,12 +932,14 @@ class _PairedScreenState extends State<PairedScreen> {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
             child: Row(children: [
-              const Icon(Icons.mic, color: K.gold, size: 16),
+              Icon(Icons.mic_rounded, color: _c, size: 16),
               const SizedBox(width: 6),
               Expanded(
                 child: Text(_partial,
                     style: const TextStyle(
-                        color: K.navyMuted, fontStyle: FontStyle.italic, fontSize: 14)),
+                        color: T.subtext,
+                        fontStyle: FontStyle.italic,
+                        fontSize: 14)),
               ),
             ]),
           ),
@@ -926,20 +950,20 @@ class _PairedScreenState extends State<PairedScreen> {
                   width: double.infinity,
                   padding: const EdgeInsets.symmetric(vertical: 16),
                   decoration: BoxDecoration(
-                    color: K.cream,
-                    borderRadius: BorderRadius.circular(K.rTile),
-                    border: Border.all(color: K.gold, width: K.boxBorder),
+                    color: T.surface,
+                    borderRadius: BorderRadius.circular(T.rTile),
+                    border: Border.all(color: _c, width: 1.5),
                   ),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Icon(
                           _playing
-                              ? Icons.volume_up
+                              ? Icons.volume_up_rounded
                               : _listening
-                                  ? Icons.mic
-                                  : Icons.hourglass_empty,
-                          color: _playing ? K.gold : K.blue,
+                                  ? Icons.mic_rounded
+                                  : Icons.hourglass_empty_rounded,
+                          color: _c,
                           size: 26),
                       const SizedBox(width: 10),
                       Text(
@@ -949,9 +973,9 @@ class _PairedScreenState extends State<PairedScreen> {
                                   ? 'Listening — just talk'
                                   : 'Ready',
                           style: const TextStyle(
-                              color: K.navy,
+                              color: T.text,
                               fontSize: 17,
-                              fontWeight: FontWeight.w600)),
+                              fontWeight: FontWeight.w700)),
                     ],
                   ),
                 )
@@ -965,24 +989,24 @@ class _PairedScreenState extends State<PairedScreen> {
                       width: double.infinity,
                       padding: const EdgeInsets.symmetric(vertical: 17),
                       decoration: BoxDecoration(
-                        color: _listening ? K.blue : K.cream,
-                        borderRadius: BorderRadius.circular(K.rTile),
-                        border: Border.all(color: K.gold, width: K.tileBorder),
+                        color: _listening ? _c : T.surface,
+                        borderRadius: BorderRadius.circular(T.rTile),
+                        border: Border.all(color: _c, width: 1.5),
                       ),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Icon(_listening ? Icons.mic : Icons.mic_none,
-                              color: _listening ? K.cream : K.blue, size: 33),
+                          Icon(_listening ? Icons.mic_rounded : Icons.mic_none_rounded,
+                              color: _listening ? Colors.white : _c, size: 33),
                           const SizedBox(width: 10),
                           Text(
                               _listening
                                   ? 'Recording — release to send'
                                   : 'Hold to talk',
                               style: TextStyle(
-                                  color: _listening ? K.cream : K.navy,
+                                  color: _listening ? Colors.white : T.text,
                                   fontSize: 19,
-                                  fontWeight: FontWeight.w600)),
+                                  fontWeight: FontWeight.w800)),
                         ],
                       ),
                     ),
@@ -990,6 +1014,37 @@ class _PairedScreenState extends State<PairedScreen> {
                 ),
         ),
       ],
+    );
+  }
+
+  /// A chat bubble: mine = tinted cyan on the right, theirs = surface on the left.
+  Widget _bubble(_Msg m) {
+    return Align(
+      alignment: m.mine ? Alignment.centerRight : Alignment.centerLeft,
+      child: Container(
+        margin: const EdgeInsets.only(bottom: 10),
+        padding: const EdgeInsets.all(12),
+        constraints: BoxConstraints(
+            maxWidth: MediaQuery.of(context).size.width * 0.80),
+        decoration: BoxDecoration(
+          color: m.mine ? _c.withValues(alpha: 0.12) : T.surface,
+          borderRadius: BorderRadius.circular(T.rCard),
+          border: Border.all(color: m.mine ? _c : T.border, width: 1.5),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(m.translation,
+                style: const TextStyle(
+                    color: T.text, fontSize: 18, fontWeight: FontWeight.w700)),
+            if (m.original.isNotEmpty) ...[
+              const SizedBox(height: 4),
+              Text(m.original,
+                  style: const TextStyle(color: T.subtext, fontSize: 14)),
+            ],
+          ],
+        ),
+      ),
     );
   }
 }
