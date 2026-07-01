@@ -116,9 +116,9 @@ class HomeHubScreen extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(16, 8, 10, 8),
       child: Row(
         children: [
-          const TakiLogo(size: 34, animateBlink: true),
-          const SizedBox(width: 9),
-          const TakiWordmark(fontSize: 20),
+          const TakiLogo(size: 46, animateBlink: true),
+          const SizedBox(width: 10),
+          const TakiWordmark(fontSize: 20, iColor1: T.indigo, iColor2: T.cyan),
           const Spacer(),
           IconButton(
             onPressed: () =>
@@ -265,7 +265,7 @@ class _FnTile extends StatelessWidget {
               children: [
                 Expanded(
                     child: Center(
-                        child: Icon(fn.icon, color: Colors.white, size: 34))),
+                        child: Icon(fn.icon, color: Colors.white, size: 42))),
                 Text(fn.label,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,

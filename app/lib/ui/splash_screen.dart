@@ -36,7 +36,7 @@ class _SplashScreenState extends State<SplashScreen>
     // Start the 3s hold only once the splash is actually on screen, so it's a
     // full three seconds of the branded splash (not counting the OS launch frame).
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      _timer = Timer(const Duration(seconds: 4), widget.onDone);
+      _timer = Timer(const Duration(seconds: 5), widget.onDone);
     });
   }
 

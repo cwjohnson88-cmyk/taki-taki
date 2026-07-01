@@ -75,10 +75,12 @@ const List<TakiFn> kFunctions = [
       Color(0xFFDB2777)),
   TakiFn('listen', 'Listen', Icons.hearing_rounded, Color(0xFF5C97F7),
       Color(0xFF1D4ED8)),
-  TakiFn('learn', 'Learn', Icons.school_rounded, Color(0xFF3FD27E),
-      Color(0xFF15A34A)),
+  // Message (orange) and Learn (green) sit across from each other — deliberately
+  // Message on the left, Learn on the right, to break up the color runs.
   TakiFn('message', 'Message', Icons.translate_rounded, Color(0xFFFB9A3C),
       Color(0xFFEA580C)),
+  TakiFn('learn', 'Learn', Icons.school_rounded, Color(0xFF3FD27E),
+      Color(0xFF15A34A)),
   TakiFn('saved', 'Saved', Icons.bookmark_rounded, Color(0xFF2AD4C0),
       Color(0xFF0D9488)),
   TakiFn('flashcards', 'Flashcards', Icons.style_rounded, Color(0xFFF5605A),
@@ -277,13 +279,21 @@ class _TwoBubbles extends CustomPainter {
 }
 
 /// The "Taki·Taki" wordmark — Sora ExtraBold with the middle interpunct in the
-/// brand accent color.
+/// brand accent color. Optionally the two "i"s can be tinted ([iColor1] for the
+/// first Taki, [iColor2] for the second) to echo the two bubble colors.
 class TakiWordmark extends StatelessWidget {
   const TakiWordmark(
-      {super.key, this.fontSize = 22, this.color = T.text, this.dot = T.indigo});
+      {super.key,
+      this.fontSize = 22,
+      this.color = T.text,
+      this.dot = T.indigo,
+      this.iColor1,
+      this.iColor2});
   final double fontSize;
   final Color color;
   final Color dot;
+  final Color? iColor1; // tint for the first "i" (default: same as [color])
+  final Color? iColor2; // tint for the second "i"
 
   @override
   Widget build(BuildContext context) {
@@ -297,9 +307,11 @@ class TakiWordmark extends StatelessWidget {
     );
     return RichText(
       text: TextSpan(style: base, children: [
-        const TextSpan(text: 'Taki'),
+        const TextSpan(text: 'Tak'),
+        TextSpan(text: 'i', style: iColor1 == null ? null : TextStyle(color: iColor1)),
         TextSpan(text: '·', style: TextStyle(color: dot)),
-        const TextSpan(text: 'Taki'),
+        const TextSpan(text: 'Tak'),
+        TextSpan(text: 'i', style: iColor2 == null ? null : TextStyle(color: iColor2)),
       ]),
     );
   }
