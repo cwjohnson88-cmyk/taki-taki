@@ -286,7 +286,7 @@ class _PracticeScreenState extends State<PracticeScreen> {
               padding: const EdgeInsets.only(right: 2),
               child: Text('$_gotItCount/$_total',
                   style: TextStyle(
-                      color: Color.lerp(_c, Colors.black, 0.30),
+                      color: T.on(_c),
                       fontSize: 15,
                       fontWeight: FontWeight.w800)),
             ),
@@ -306,10 +306,10 @@ class _PracticeScreenState extends State<PracticeScreen> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(Icons.lightbulb_outline_rounded,
+              Icon(Icons.lightbulb_outline_rounded,
                   color: T.subtext, size: 56),
               const SizedBox(height: 16),
-              const Text(
+              Text(
                   'No saved phrases to practice yet.\nSave some from Learn first (tap the bookmark).',
                   textAlign: TextAlign.center,
                   style: TextStyle(color: T.subtext, fontSize: 16, height: 1.5)),
@@ -328,7 +328,7 @@ class _PracticeScreenState extends State<PracticeScreen> {
               const SizedBox(height: 18),
               Text('You practiced all $_total phrases.',
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
+                  style: TextStyle(
                       color: T.text, fontSize: 20, fontWeight: FontWeight.w700)),
               const SizedBox(height: 26),
               SizedBox(
@@ -383,11 +383,11 @@ class _PracticeScreenState extends State<PracticeScreen> {
               children: [
                 Text('How do you say, in ${languageName(tgt)}:',
                     textAlign: TextAlign.center,
-                    style: const TextStyle(color: T.subtext, fontSize: 14)),
+                    style: TextStyle(color: T.subtext, fontSize: 14)),
                 const SizedBox(height: 8),
                 Text(prompt.isEmpty ? '(${languageName(src)} phrase)' : prompt,
                     textAlign: TextAlign.center,
-                    style: const TextStyle(
+                    style: TextStyle(
                         color: T.text,
                         fontSize: 24,
                         fontWeight: FontWeight.w700)),
@@ -398,7 +398,7 @@ class _PracticeScreenState extends State<PracticeScreen> {
           Expanded(
             child: _revealed
                 ? _answer(translation, pron, tip, tgt)
-                : const Center(
+                : Center(
                     child: Text('Say it in your head, then reveal.',
                         style: TextStyle(color: T.subtext, fontSize: 16)),
                   ),
@@ -482,7 +482,7 @@ class _PracticeScreenState extends State<PracticeScreen> {
                 fit: BoxFit.scaleDown,
                 child: Text(label,
                     maxLines: 1,
-                    style: const TextStyle(
+                    style: TextStyle(
                         color: T.text,
                         fontSize: 15,
                         fontWeight: FontWeight.w700)),
@@ -522,7 +522,7 @@ class _PracticeScreenState extends State<PracticeScreen> {
                   ),
                   child: SelectableText(pron,
                       style: TextStyle(
-                          color: Color.lerp(_c, Colors.black, 0.25),
+                          color: T.on(_c),
                           fontSize: 16,
                           fontWeight: FontWeight.w700)),
                 ),
@@ -536,7 +536,7 @@ class _PracticeScreenState extends State<PracticeScreen> {
                     const SizedBox(width: 7),
                     Expanded(
                       child: Text(tip,
-                          style: const TextStyle(
+                          style: TextStyle(
                               color: T.text, fontSize: 13, height: 1.5)),
                     ),
                   ],
@@ -566,10 +566,10 @@ class _PracticeScreenState extends State<PracticeScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(ok == true ? 'Sounds right!' : 'You said:',
-                          style: const TextStyle(color: T.subtext, fontSize: 13)),
+                          style: TextStyle(color: T.subtext, fontSize: 13)),
                       const SizedBox(height: 2),
                       Text(said,
-                          style: const TextStyle(color: T.text, fontSize: 17)),
+                          style: TextStyle(color: T.text, fontSize: 17)),
                     ],
                   ),
                 ),

@@ -358,7 +358,7 @@ class _TeachingScreenState extends State<TeachingScreen> {
                   fit: BoxFit.scaleDown,
                   child: Text(label,
                       maxLines: 1,
-                      style: const TextStyle(
+                      style: TextStyle(
                           color: T.text,
                           fontSize: 15,
                           fontWeight: FontWeight.w700)),
@@ -402,7 +402,7 @@ class _TeachingScreenState extends State<TeachingScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final Color on = Color.lerp(_c, Colors.black, 0.30)!;
+    final Color on = T.on(_c);
     return TakiFrame(
       color: _c,
       title: 'Learn',
@@ -437,7 +437,7 @@ class _TeachingScreenState extends State<TeachingScreen> {
                         padding: const EdgeInsets.symmetric(vertical: 13),
                         child: Text('Say ${languageName(_myLang)}',
                             textAlign: TextAlign.center,
-                            style: const TextStyle(
+                            style: TextStyle(
                                 fontFamily: 'Sora',
                                 color: T.text,
                                 fontSize: 16,
@@ -460,7 +460,7 @@ class _TeachingScreenState extends State<TeachingScreen> {
                         padding: const EdgeInsets.symmetric(vertical: 13),
                         child: Text('Learn ${languageName(_theirLang)}',
                             textAlign: TextAlign.center,
-                            style: const TextStyle(
+                            style: TextStyle(
                                 fontFamily: 'Sora',
                                 color: T.text,
                                 fontSize: 16,
@@ -499,7 +499,7 @@ class _TeachingScreenState extends State<TeachingScreen> {
                                             ? 'Tap "Say a phrase" and speak in ${languageName(_myLang)}.'
                                             : 'You said: $_heard',
                                         textAlign: TextAlign.center,
-                                        style: const TextStyle(
+                                        style: TextStyle(
                                             color: T.subtext,
                                             fontSize: 16,
                                             height: 1.4)),
@@ -594,7 +594,7 @@ class _Lesson extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.only(bottom: 8),
                   child: Text(heard,
-                      style: const TextStyle(color: T.subtext, fontSize: 13)),
+                      style: TextStyle(color: T.subtext, fontSize: 13)),
                 ),
               SpokenText(
                   text: result.translation,
@@ -612,7 +612,7 @@ class _Lesson extends StatelessWidget {
                   ),
                   child: SelectableText(result.pronunciation,
                       style: TextStyle(
-                          color: Color.lerp(color, Colors.black, 0.25),
+                          color: T.on(color),
                           fontSize: 16,
                           fontWeight: FontWeight.w700)),
                 ),
@@ -626,7 +626,7 @@ class _Lesson extends StatelessWidget {
                     const SizedBox(width: 7),
                     Expanded(
                       child: Text(result.tip,
-                          style: const TextStyle(
+                          style: TextStyle(
                               color: T.text, fontSize: 13, height: 1.5)),
                     ),
                   ],
@@ -644,7 +644,7 @@ class _Lesson extends StatelessWidget {
                   ),
                   child: Text(tag,
                       style: TextStyle(
-                          color: Color.lerp(color, Colors.black, 0.25),
+                          color: T.on(color),
                           fontSize: 11,
                           fontWeight: FontWeight.w700)),
                 ),

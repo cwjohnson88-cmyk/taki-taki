@@ -123,7 +123,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   decoration: BoxDecoration(
                       color: T.border,
                       borderRadius: BorderRadius.circular(2))),
-              const Padding(
+              Padding(
                 padding: EdgeInsets.fromLTRB(20, 14, 20, 8),
                 child: Align(
                   alignment: Alignment.centerLeft,
@@ -256,14 +256,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text('Offline voice pack',
+                Text('Offline voice pack',
                     style: TextStyle(
                         color: T.text,
                         fontSize: 16,
                         fontWeight: FontWeight.w700)),
                 const SizedBox(height: 2),
                 Text(status,
-                    style: const TextStyle(color: T.subtext, fontSize: 13)),
+                    style: TextStyle(color: T.subtext, fontSize: 13)),
               ],
             ),
           ),
@@ -286,7 +286,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Widget _label(String text) => Padding(
         padding: const EdgeInsets.only(left: 4, bottom: 2),
         child: Text(text,
-            style: const TextStyle(
+            style: TextStyle(
                 color: T.subtext,
                 fontSize: 12,
                 fontWeight: FontWeight.w800,
@@ -296,7 +296,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Widget _hint(String text) => Padding(
         padding: const EdgeInsets.only(left: 4, top: 2),
         child: Text(text,
-            style: const TextStyle(color: T.subtext, fontSize: 13, height: 1.4)),
+            style: TextStyle(color: T.subtext, fontSize: 13, height: 1.4)),
       );
 
   /// A tappable surface row: icon + title + trailing value + chevron.
@@ -318,7 +318,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               Icon(icon, color: _c, size: 24),
               const SizedBox(width: 12),
               Text(title,
-                  style: const TextStyle(
+                  style: TextStyle(
                       color: T.text,
                       fontSize: 16,
                       fontWeight: FontWeight.w700)),
@@ -327,7 +327,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 child: Text(value,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(color: T.subtext, fontSize: 15)),
+                    style: TextStyle(color: T.subtext, fontSize: 15)),
               ),
               const Icon(Icons.chevron_right_rounded, color: _c, size: 22),
             ],
@@ -425,14 +425,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(title,
-                        style: const TextStyle(
+                        style: TextStyle(
                             color: T.text,
                             fontSize: 16,
                             fontWeight: FontWeight.w700)),
                     const SizedBox(height: 2),
                     Text(subtitle,
                         style:
-                            const TextStyle(color: T.subtext, fontSize: 13)),
+                            TextStyle(color: T.subtext, fontSize: 13)),
                   ],
                 ),
               ),
@@ -448,14 +448,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
     return TextField(
       controller: controller,
       obscureText: _obscure,
-      style: const TextStyle(color: T.text),
+      style: TextStyle(color: T.text),
       decoration: InputDecoration(
         labelText: label,
-        labelStyle: const TextStyle(color: T.subtext),
+        labelStyle: TextStyle(color: T.subtext),
         filled: true,
         fillColor: T.surface,
         enabledBorder: OutlineInputBorder(
-          borderSide: const BorderSide(color: T.border, width: 1.5),
+          borderSide: BorderSide(color: T.border, width: 1.5),
           borderRadius: BorderRadius.circular(T.rCard),
         ),
         focusedBorder: OutlineInputBorder(
@@ -511,13 +511,13 @@ class _CountryRow extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(name,
-                          style: const TextStyle(
+                          style: TextStyle(
                               fontFamily: 'Sora',
                               fontSize: 16,
                               fontWeight: FontWeight.w700,
                               color: T.text)),
                       Text(lang,
-                          style: const TextStyle(
+                          style: TextStyle(
                               fontSize: 13, color: T.subtext)),
                     ],
                   ),
@@ -556,7 +556,7 @@ class _BuddyPassScreenState extends State<BuddyPassScreen> {
       body: ListView(
         padding: const EdgeInsets.all(18),
         children: [
-          const Text(
+          Text(
               'Met someone you want to talk to? Gift them a 7-day full pass. '
               'They install the free Taki·Taki app and scan your code — then you '
               'can both communicate right away.',
@@ -570,7 +570,7 @@ class _BuddyPassScreenState extends State<BuddyPassScreen> {
               onTap: () => setState(() => _bought = true),
             ),
             const SizedBox(height: 12),
-            const Center(
+            Center(
               child: Text('Payment coming soon — this is a preview.',
                   style: TextStyle(color: T.subtext, fontSize: 13)),
             ),
@@ -590,21 +590,21 @@ class _BuddyPassScreenState extends State<BuddyPassScreen> {
                       version: QrVersions.auto,
                       size: 210,
                       backgroundColor: Colors.white,
-                      eyeStyle: const QrEyeStyle(
+                      eyeStyle: QrEyeStyle(
                           eyeShape: QrEyeShape.square, color: T.text),
-                      dataModuleStyle: const QrDataModuleStyle(
+                      dataModuleStyle: QrDataModuleStyle(
                           dataModuleShape: QrDataModuleShape.square,
                           color: T.text),
                     ),
                     const SizedBox(height: 10),
                     Text(_token,
-                        style: const TextStyle(color: T.subtext, fontSize: 12)),
+                        style: TextStyle(color: T.subtext, fontSize: 12)),
                   ],
                 ),
               ),
             ),
             const SizedBox(height: 18),
-            const Text(
+            Text(
                 'Have your friend open Taki·Taki and scan this. Their 7-day full '
                 'access starts when they scan.',
                 textAlign: TextAlign.center,

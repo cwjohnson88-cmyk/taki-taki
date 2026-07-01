@@ -141,7 +141,7 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
                     child: Text(
                       'No flashcard pack installed for ${languageName(widget.lang)} yet.',
                       textAlign: TextAlign.center,
-                      style: const TextStyle(
+                      style: TextStyle(
                           color: T.subtext, fontSize: 16, height: 1.5),
                     ),
                   ),
@@ -211,7 +211,7 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Text(a.glyph,
-                            style: const TextStyle(
+                            style: TextStyle(
                                 color: T.text,
                                 fontSize: 34,
                                 fontWeight: FontWeight.w700)),
@@ -225,11 +225,11 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
                                     fontWeight: FontWeight.w800)),
                           ),
                         Text(a.pron,
-                            style: const TextStyle(
+                            style: TextStyle(
                                 color: T.subtext, fontSize: 12)),
                         if (a.exMeaning.isNotEmpty)
                           Text(a.exMeaning,
-                              style: const TextStyle(
+                              style: TextStyle(
                                   color: T.subtext, fontSize: 11)),
                       ],
                     ),
@@ -346,13 +346,13 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(c.topic,
-                          style: const TextStyle(
+                          style: TextStyle(
                               color: T.text,
                               fontSize: 16,
                               fontWeight: FontWeight.w700)),
                       const SizedBox(height: 4),
                       Text(c.tip,
-                          style: const TextStyle(
+                          style: TextStyle(
                               color: T.subtext, fontSize: 14, height: 1.35)),
                     ],
                   ),
@@ -427,7 +427,7 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
                       child: Text(big,
                           maxLines: 1,
                           softWrap: false,
-                          style: const TextStyle(
+                          style: TextStyle(
                               color: T.text,
                               fontSize: 26,
                               fontWeight: FontWeight.w700)),
@@ -442,21 +442,21 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
                   children: [
                     if (target != null)
                       Text(target,
-                          style: const TextStyle(
+                          style: TextStyle(
                               color: T.text,
                               fontSize: 19,
                               fontWeight: FontWeight.w700)),
                     if (pron != null && pron.isNotEmpty)
                       Text(pron,
-                          style: const TextStyle(color: T.subtext, fontSize: 13)),
+                          style: TextStyle(color: T.subtext, fontSize: 13)),
                     if (en != null && en.isNotEmpty)
                       Text(en,
-                          style: const TextStyle(color: T.subtext, fontSize: 13)),
+                          style: TextStyle(color: T.subtext, fontSize: 13)),
                     if (sub != null)
                       Padding(
                         padding: const EdgeInsets.only(top: 2),
                         child: Text(sub,
-                            style: const TextStyle(
+                            style: TextStyle(
                                 color: T.subtext, fontSize: 13)),
                       ),
                   ],

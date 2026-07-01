@@ -125,7 +125,7 @@ class HomeHubScreen extends StatelessWidget {
           IconButton(
             onPressed: () =>
                 _push(context, SettingsScreen(prefs: prefs, machine: machine)),
-            icon: const Icon(Icons.settings_rounded, color: T.subtext, size: 28),
+            icon: Icon(Icons.settings_rounded, color: T.subtext, size: 28),
           ),
         ],
       ),
@@ -179,7 +179,7 @@ class HomeHubScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Text(label,
-                style: const TextStyle(
+                style: TextStyle(
                     fontFamily: 'Manrope',
                     fontSize: 9,
                     fontWeight: FontWeight.w800,
@@ -189,7 +189,7 @@ class HomeHubScreen extends StatelessWidget {
             Text(value,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
+                style: TextStyle(
                     fontFamily: 'Sora',
                     fontSize: 17,
                     fontWeight: FontWeight.w700,

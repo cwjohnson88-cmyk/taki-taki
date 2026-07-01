@@ -558,7 +558,7 @@ class _AmbientScreenState extends State<AmbientScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final Color on = Color.lerp(_c, Colors.black, 0.30)!;
+    final Color on = T.on(_c);
     return TakiFrame(
       color: _c,
       title: 'Listen',
@@ -604,7 +604,7 @@ class _AmbientScreenState extends State<AmbientScreen> {
                                     _listenLangs.isEmpty
                                         ? 'Hearing (any)'
                                         : 'Hearing (${_listenLangs.length})',
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                         color: T.subtext, fontSize: 12)),
                               ],
                             ),
@@ -613,7 +613,7 @@ class _AmbientScreenState extends State<AmbientScreen> {
                                 textAlign: TextAlign.center,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
-                                style: const TextStyle(
+                                style: TextStyle(
                                     fontFamily: 'Sora',
                                     color: T.text,
                                     fontSize: 16,
@@ -638,13 +638,13 @@ class _AmbientScreenState extends State<AmbientScreen> {
                         padding: const EdgeInsets.symmetric(vertical: 10),
                         child: Column(
                           children: [
-                            const Text('Into',
+                            Text('Into',
                                 style:
                                     TextStyle(color: T.subtext, fontSize: 12)),
                             const SizedBox(height: 2),
                             Text(languageName(_target),
                                 textAlign: TextAlign.center,
-                                style: const TextStyle(
+                                style: TextStyle(
                                     fontFamily: 'Sora',
                                     color: T.text,
                                     fontSize: 16,
@@ -723,7 +723,7 @@ class _AmbientScreenState extends State<AmbientScreen> {
                                 fontSize: 17,
                                 fontWeight: FontWeight.w800)),
                         const SizedBox(width: 9),
-                        const Icon(Icons.swap_horiz_rounded,
+                        Icon(Icons.swap_horiz_rounded,
                             color: T.subtext, size: 22),
                       ],
                     ),
@@ -763,7 +763,7 @@ class _AmbientScreenState extends State<AmbientScreen> {
                   const SizedBox(width: 6),
                   Expanded(
                     child: Text(_partial,
-                        style: const TextStyle(
+                        style: TextStyle(
                             color: T.subtext,
                             fontStyle: FontStyle.italic,
                             fontSize: 14)),
@@ -781,7 +781,7 @@ class _AmbientScreenState extends State<AmbientScreen> {
                             ? 'Listening — point the phone at the source.'
                             : 'Tap Start, then point the phone at the source.',
                         textAlign: TextAlign.center,
-                        style: const TextStyle(color: T.subtext, fontSize: 15),
+                        style: TextStyle(color: T.subtext, fontSize: 15),
                       ),
                     ),
                   )
@@ -806,14 +806,14 @@ class _AmbientScreenState extends State<AmbientScreen> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(l.translation,
-                                style: const TextStyle(
+                                style: TextStyle(
                                     color: T.text,
                                     fontSize: 18,
                                     fontWeight: FontWeight.w700)),
                             if (l.source.isNotEmpty) ...[
                               const SizedBox(height: 3),
                               Text(l.source,
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                       fontSize: 15, color: T.subtext)),
                             ],
                           ],

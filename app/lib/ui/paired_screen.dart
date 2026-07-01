@@ -594,9 +594,9 @@ class _PairedScreenState extends State<PairedScreen> {
       context: context,
       builder: (BuildContext ctx) => AlertDialog(
         backgroundColor: T.surface,
-        title: const Text('Leave the conversation?',
+        title: Text('Leave the conversation?',
             style: TextStyle(color: T.text, fontWeight: FontWeight.w800)),
-        content: const Text(
+        content: Text(
             'This disconnects from the other phone.\n\nTo keep talking while you '
             'use another app (Maps, Photos…), press the HOME button instead — the '
             'connection stays alive in the background.',
@@ -643,7 +643,7 @@ class _PairedScreenState extends State<PairedScreen> {
                   const SizedBox(width: 5),
                   Text(_peerName.isEmpty ? 'Linked' : _peerName,
                       style: TextStyle(
-                          color: Color.lerp(_c, Colors.black, 0.30),
+                          color: T.on(_c),
                           fontSize: 13,
                           fontWeight: FontWeight.w700)),
                 ],
@@ -679,7 +679,7 @@ class _PairedScreenState extends State<PairedScreen> {
         ),
         const SizedBox(height: 10),
         Text(label,
-            style: const TextStyle(
+            style: TextStyle(
                 fontFamily: 'Sora',
                 color: T.text,
                 fontSize: 18,
@@ -693,7 +693,7 @@ class _PairedScreenState extends State<PairedScreen> {
       padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
       child: Column(
         children: [
-          const Text('Connect two phones to talk.\nBoth phones need Bluetooth on.',
+          Text('Connect two phones to talk.\nBoth phones need Bluetooth on.',
               textAlign: TextAlign.center,
               style: TextStyle(color: T.subtext, fontSize: 15)),
           const Spacer(),
@@ -701,7 +701,7 @@ class _PairedScreenState extends State<PairedScreen> {
           const Spacer(flex: 2),
           _circleButton(Icons.search_rounded, 'Join', _join),
           const Spacer(),
-          const Text('One phone taps Host, the other taps Join.',
+          Text('One phone taps Host, the other taps Join.',
               textAlign: TextAlign.center,
               style: TextStyle(color: T.subtext, fontSize: 14)),
           if (_status.isNotEmpty) ...[
@@ -726,7 +726,7 @@ class _PairedScreenState extends State<PairedScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 24),
             child: Text(_status,
                 textAlign: TextAlign.center,
-                style: const TextStyle(color: T.text)),
+                style: TextStyle(color: T.text)),
           ),
         ],
       ),
@@ -745,12 +745,12 @@ class _PairedScreenState extends State<PairedScreen> {
                 child: CircularProgressIndicator(strokeWidth: 2, color: _c)),
             const SizedBox(width: 12),
             Expanded(
-                child: Text(_status, style: const TextStyle(color: T.text))),
+                child: Text(_status, style: TextStyle(color: T.text))),
           ]),
           const SizedBox(height: 16),
           Expanded(
             child: _found.isEmpty
-                ? const Center(
+                ? Center(
                     child: Text('No phones found yet…',
                         style: TextStyle(color: T.subtext)))
                 : ListView(
@@ -775,7 +775,7 @@ class _PairedScreenState extends State<PairedScreen> {
                                   const SizedBox(width: 12),
                                   Expanded(
                                       child: Text(p.name,
-                                          style: const TextStyle(
+                                          style: TextStyle(
                                               color: T.text,
                                               fontSize: 16,
                                               fontWeight: FontWeight.w700))),
@@ -823,7 +823,7 @@ class _PairedScreenState extends State<PairedScreen> {
                     color: isCur(l.v) ? _c : T.subtext, size: 20),
                 const SizedBox(width: 10),
                 Text('${l.label}${l.v > 1.0 ? '  ${l.v}×' : ''}',
-                    style: const TextStyle(color: T.text, fontSize: 16)),
+                    style: TextStyle(color: T.text, fontSize: 16)),
               ],
             ),
           ),
@@ -847,7 +847,7 @@ class _PairedScreenState extends State<PairedScreen> {
               children: [
                 Icon(Icons.headphones_rounded, color: _c, size: 24),
                 const SizedBox(width: 9),
-                const Text('Hands-free',
+                Text('Hands-free',
                     style: TextStyle(
                         color: T.text,
                         fontSize: 16,
@@ -882,7 +882,7 @@ class _PairedScreenState extends State<PairedScreen> {
                           const SizedBox(width: 9),
                           Text(
                               '${_peerName.isEmpty ? 'Partner' : _peerName} is talking…',
-                              style: const TextStyle(
+                              style: TextStyle(
                                   color: T.subtext,
                                   fontSize: 14,
                                   fontWeight: FontWeight.w700)),
@@ -915,7 +915,7 @@ class _PairedScreenState extends State<PairedScreen> {
                     child: Text(
                         'Connected. Your partner hears you in ${_peerLang.isEmpty ? 'their language' : languageName(_peerLang)}.',
                         textAlign: TextAlign.center,
-                        style: const TextStyle(color: T.subtext, fontSize: 15)),
+                        style: TextStyle(color: T.subtext, fontSize: 15)),
                   ),
                 )
               : ListView.builder(
@@ -936,7 +936,7 @@ class _PairedScreenState extends State<PairedScreen> {
               const SizedBox(width: 6),
               Expanded(
                 child: Text(_partial,
-                    style: const TextStyle(
+                    style: TextStyle(
                         color: T.subtext,
                         fontStyle: FontStyle.italic,
                         fontSize: 14)),
@@ -972,7 +972,7 @@ class _PairedScreenState extends State<PairedScreen> {
                               : _listening
                                   ? 'Listening — just talk'
                                   : 'Ready',
-                          style: const TextStyle(
+                          style: TextStyle(
                               color: T.text,
                               fontSize: 17,
                               fontWeight: FontWeight.w700)),
@@ -1035,12 +1035,12 @@ class _PairedScreenState extends State<PairedScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(m.translation,
-                style: const TextStyle(
+                style: TextStyle(
                     color: T.text, fontSize: 18, fontWeight: FontWeight.w700)),
             if (m.original.isNotEmpty) ...[
               const SizedBox(height: 4),
               Text(m.original,
-                  style: const TextStyle(color: T.subtext, fontSize: 14)),
+                  style: TextStyle(color: T.subtext, fontSize: 14)),
             ],
           ],
         ),

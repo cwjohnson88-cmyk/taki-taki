@@ -11,26 +11,39 @@ import 'package:flutter/material.dart';
 
 /// Theme + brand tokens. Light is primary; dark values provided for the dark pass.
 abstract final class T {
-  // Light theme
-  static const Color bg = Color(0xFFEEF0F4); // screen background
-  static const Color surface = Color(0xFFFFFFFF); // cards, sheets, switcher
-  static const Color surface2 = Color(0xFFF4F5F2); // subtle chips
-  static const Color border = Color(0xFFE1E3E8); // hairlines, card borders
-  static const Color text = Color(0xFF15171C); // primary text
-  static const Color subtext = Color(0xFF6B7076); // secondary text
+  /// Current mode — set once from the OS brightness at the app root. The six
+  /// theme tokens below resolve against it, so the whole app flips light/dark.
+  static bool dark = false;
 
-  // Dark theme (for the dark pass)
-  static const Color bgD = Color(0xFF0B0D12);
-  static const Color surfaceD = Color(0xFF161922);
-  static const Color surface2D = Color(0xFF10131B);
-  static const Color borderD = Color(0xFF272C39);
-  static const Color textD = Color(0xFFFFFFFF);
-  static const Color subtextD = Color(0xFF9AA0B5);
+  // Theme tokens (light / dark). These are the ONLY colors that flip.
+  static const Color _bgL = Color(0xFFEEF0F4), _bgD = Color(0xFF0B0D12);
+  static const Color _surfaceL = Color(0xFFFFFFFF), _surfaceD = Color(0xFF161922);
+  static const Color _surface2L = Color(0xFFF4F5F2), _surface2D = Color(0xFF10131B);
+  static const Color _borderL = Color(0xFFE1E3E8), _borderD = Color(0xFF272C39);
+  static const Color _textL = Color(0xFF15171C), _textD = Color(0xFFFFFFFF);
+  static const Color _subtextL = Color(0xFF6B7076), _subtextD = Color(0xFF9AA0B5);
 
-  // Brand
+  static Color get bg => dark ? _bgD : _bgL; // screen background
+  static Color get surface => dark ? _surfaceD : _surfaceL; // cards, sheets
+  static Color get surface2 => dark ? _surface2D : _surface2L; // subtle chips
+  static Color get border => dark ? _borderD : _borderL; // hairlines
+  static Color get text => dark ? _textD : _textL; // primary text
+  static Color get subtext => dark ? _subtextD : _subtextL; // secondary text
+
+  // Brand (constant in both themes)
   static const Color indigo = Color(0xFF6366F1); // logo left bubble / accents
   static const Color cyan = Color(0xFF22D3EE); // logo right bubble / interpunct
   static const Color faceDark = Color(0xFF06283A); // dark smiley face
+
+  /// A readable "on-band" version of a function [c] for headers/accents on a
+  /// tinted band: darkened in light mode, brightened in dark mode.
+  static Color on(Color c) =>
+      Color.lerp(c, dark ? Colors.white : Colors.black, dark ? 0.42 : 0.30)!;
+
+  /// The soft "highlighted" band tint of a function [c] — pale in light mode,
+  /// a deep tint of the same hue in dark mode.
+  static Color band(Color c) =>
+      Color.lerp(c, dark ? _bgD : Colors.white, dark ? 0.70 : 0.74)!;
 
   // Recording indicator (constant in both themes)
   static const Color recBg = Color(0xFFFEE2E2);
@@ -92,21 +105,26 @@ TakiFn takiFn(String key) => kFunctions.firstWhere((f) => f.key == key);
 /// App-wide light theme. Manrope for UI, with Noto Sans Thai as a fallback so
 /// Thai (and other) content never tofus. Sora is used explicitly for the wordmark
 /// and headings.
-ThemeData takiTheme() {
-  final base = ThemeData(brightness: Brightness.light, useMaterial3: true);
+ThemeData takiTheme({bool dark = false}) {
+  final Brightness b = dark ? Brightness.dark : Brightness.light;
+  final base = ThemeData(brightness: b, useMaterial3: true);
   return base.copyWith(
-    scaffoldBackgroundColor: T.bg,
-    colorScheme: ColorScheme.fromSeed(
-            seedColor: T.indigo, brightness: Brightness.light)
-        .copyWith(surface: T.surface, onSurface: T.text),
+    scaffoldBackgroundColor: dark ? T._bgD : T._bgL,
+    colorScheme: ColorScheme.fromSeed(seedColor: T.indigo, brightness: b)
+        .copyWith(
+            surface: dark ? T._surfaceD : T._surfaceL,
+            onSurface: dark ? T._textD : T._textL),
     textTheme: base.textTheme.apply(
       fontFamily: 'Manrope',
       fontFamilyFallback: const ['NotoSansThai'],
-      bodyColor: T.text,
-      displayColor: T.text,
+      bodyColor: dark ? T._textD : T._textL,
+      displayColor: dark ? T._textD : T._textL,
     ),
     progressIndicatorTheme: const ProgressIndicatorThemeData(color: T.indigo),
-    bottomSheetTheme: const BottomSheetThemeData(backgroundColor: T.surface),
+    bottomSheetTheme:
+        BottomSheetThemeData(backgroundColor: dark ? T._surfaceD : T._surfaceL),
+    dialogTheme: DialogThemeData(
+        backgroundColor: dark ? T._surfaceD : T._surfaceL),
   );
 }
 
@@ -285,12 +303,12 @@ class TakiWordmark extends StatelessWidget {
   const TakiWordmark(
       {super.key,
       this.fontSize = 22,
-      this.color = T.text,
+      this.color,
       this.dot = T.indigo,
       this.iColor1,
       this.iColor2});
   final double fontSize;
-  final Color color;
+  final Color? color; // default: theme text color
   final Color dot;
   final Color? iColor1; // tint for the first "i" (default: same as [color])
   final Color? iColor2; // tint for the second "i"
@@ -302,7 +320,7 @@ class TakiWordmark extends StatelessWidget {
       fontWeight: FontWeight.w800,
       fontSize: fontSize,
       letterSpacing: -0.02 * fontSize,
-      color: color,
+      color: color ?? T.text,
       height: 1.0,
     );
     return RichText(

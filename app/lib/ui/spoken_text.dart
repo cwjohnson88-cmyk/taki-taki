@@ -173,7 +173,7 @@ class SpokenText extends StatelessWidget {
     required this.lang,
     required this.controller,
     this.fontSize = 26,
-    this.color = T.text,
+    this.color,
     this.align = WrapAlignment.start,
   });
 
@@ -181,7 +181,7 @@ class SpokenText extends StatelessWidget {
   final String lang;
   final SpeechHighlightController controller;
   final double fontSize;
-  final Color color;
+  final Color? color; // default: theme text color
   final WrapAlignment align;
 
   @override
@@ -214,7 +214,7 @@ class SpokenText extends StatelessWidget {
                 child: Text(
                   units[i],
                   style: TextStyle(
-                    color: color,
+                    color: color ?? T.text,
                     fontSize: fontSize,
                     height: 1.45,
                     fontWeight: i == active ? FontWeight.w800 : FontWeight.w600,

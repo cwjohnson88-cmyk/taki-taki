@@ -35,7 +35,7 @@ class _FirstRunScreenState extends State<FirstRunScreen> {
             const SizedBox(height: 24),
             const TakiLogo(size: 84),
             const SizedBox(height: 18),
-            const Text('What language do you speak?',
+            Text('What language do you speak?',
                 textAlign: TextAlign.center,
                 style: TextStyle(
                     fontFamily: 'Sora',
@@ -43,7 +43,7 @@ class _FirstRunScreenState extends State<FirstRunScreen> {
                     fontWeight: FontWeight.w800,
                     color: T.text)),
             const SizedBox(height: 6),
-            const Text('The app opens in your language. You can change it later.',
+            Text('The app opens in your language. You can change it later.',
                 textAlign: TextAlign.center,
                 style: TextStyle(
                     fontFamily: 'Manrope', fontSize: 14, color: T.subtext)),
@@ -54,7 +54,7 @@ class _FirstRunScreenState extends State<FirstRunScreen> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Text('I am:  ',
+                  Text('I am:  ',
                       style: TextStyle(color: T.subtext, fontSize: 13)),
                   _genderChip('Female', 'female'),
                   const SizedBox(width: 8),
@@ -122,14 +122,14 @@ class _FirstRunScreenState extends State<FirstRunScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(l.name,
-                        style: const TextStyle(
+                        style: TextStyle(
                             fontFamily: 'Sora',
                             fontSize: 17,
                             fontWeight: FontWeight.w700,
                             color: T.text)),
                     if (l.nativeName != l.name)
                       Text(l.nativeName,
-                          style: const TextStyle(
+                          style: TextStyle(
                               fontFamily: 'Manrope',
                               fontSize: 13,
                               color: T.subtext)),

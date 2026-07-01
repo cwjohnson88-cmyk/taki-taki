@@ -352,7 +352,7 @@ class _SeminarScreenState extends State<SeminarScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final Color on = Color.lerp(_c, Colors.black, 0.30)!;
+    final Color on = T.on(_c);
     return TakiFrame(
       color: _c,
       title: 'Seminar',
@@ -427,7 +427,7 @@ class _SeminarScreenState extends State<SeminarScreen> {
                 Icon(Icons.language_rounded, color: _c, size: 22),
                 const SizedBox(width: 8),
                 Text('My language: ${languageName(_lang)}',
-                    style: const TextStyle(
+                    style: TextStyle(
                         color: T.text,
                         fontSize: 17,
                         fontWeight: FontWeight.w700)),
@@ -459,7 +459,7 @@ class _SeminarScreenState extends State<SeminarScreen> {
               Icon(icon, color: _c, size: 48),
               const SizedBox(height: 8),
               Text(label,
-                  style: const TextStyle(
+                  style: TextStyle(
                       fontFamily: 'Sora',
                       color: T.text,
                       fontSize: 22,
@@ -467,7 +467,7 @@ class _SeminarScreenState extends State<SeminarScreen> {
               const SizedBox(height: 4),
               Text(sub,
                   textAlign: TextAlign.center,
-                  style: const TextStyle(color: T.subtext, fontSize: 13)),
+                  style: TextStyle(color: T.subtext, fontSize: 13)),
             ],
           ),
         ),
@@ -492,7 +492,7 @@ class _SeminarScreenState extends State<SeminarScreen> {
                 Icon(Icons.campaign_rounded, color: _c, size: 22),
                 const SizedBox(width: 8),
                 Text('Speaking ${languageName(_lang)}',
-                    style: const TextStyle(
+                    style: TextStyle(
                         color: T.text,
                         fontSize: 16,
                         fontWeight: FontWeight.w700)),
@@ -500,7 +500,7 @@ class _SeminarScreenState extends State<SeminarScreen> {
                 Icon(Icons.people_rounded, color: _c, size: 20),
                 const SizedBox(width: 4),
                 Text('${_listeners.length}',
-                    style: const TextStyle(
+                    style: TextStyle(
                         color: T.text,
                         fontSize: 16,
                         fontWeight: FontWeight.w800)),
@@ -536,7 +536,7 @@ class _SeminarScreenState extends State<SeminarScreen> {
           padding: const EdgeInsets.all(16),
           child: Text(_status,
               textAlign: TextAlign.center,
-              style: const TextStyle(color: T.subtext, fontSize: 15)),
+              style: TextStyle(color: T.subtext, fontSize: 15)),
         ),
         Expanded(
           child: _found.isEmpty
@@ -566,7 +566,7 @@ class _SeminarScreenState extends State<SeminarScreen> {
                                   const SizedBox(width: 12),
                                   Expanded(
                                     child: Text(p.name,
-                                        style: const TextStyle(
+                                        style: TextStyle(
                                             color: T.text,
                                             fontSize: 17,
                                             fontWeight: FontWeight.w700)),
@@ -603,7 +603,7 @@ class _SeminarScreenState extends State<SeminarScreen> {
                 child: Text(
                     'Listening in ${languageName(_lang)}'
                     '${_hostName.isEmpty ? '' : ' · ${_hostName.replaceFirst('Seminar · ', '')}'}',
-                    style: const TextStyle(
+                    style: TextStyle(
                         color: T.subtext,
                         fontSize: 14,
                         fontWeight: FontWeight.w700)),
@@ -644,7 +644,7 @@ class _SeminarScreenState extends State<SeminarScreen> {
                   : 'Waiting for the speaker… their words will appear here in '
                       '${languageName(_lang)}.',
               textAlign: TextAlign.center,
-              style: const TextStyle(color: T.subtext, fontSize: 15)),
+              style: TextStyle(color: T.subtext, fontSize: 15)),
         ),
       );
     }
@@ -666,12 +666,12 @@ class _SeminarScreenState extends State<SeminarScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(showOriginalOnly ? l.original : l.translation,
-                  style: const TextStyle(
+                  style: TextStyle(
                       color: T.text, fontSize: 18, fontWeight: FontWeight.w700)),
               if (!showOriginalOnly && l.original.isNotEmpty) ...[
                 const SizedBox(height: 3),
                 Text(l.original,
-                    style: const TextStyle(fontSize: 15, color: T.subtext)),
+                    style: TextStyle(fontSize: 15, color: T.subtext)),
               ],
             ],
           ),
@@ -688,7 +688,7 @@ class _SeminarScreenState extends State<SeminarScreen> {
         const SizedBox(width: 6),
         Expanded(
           child: Text(_partial,
-              style: const TextStyle(
+              style: TextStyle(
                   color: T.subtext,
                   fontStyle: FontStyle.italic,
                   fontSize: 14)),

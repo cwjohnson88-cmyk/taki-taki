@@ -90,7 +90,7 @@ class _TakeTurnsScreenState extends State<TakeTurnsScreen> {
             backgroundColor: T.surface,
             shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(T.rCard)),
-            title: const Text('Type a message',
+            title: Text('Type a message',
                 style: TextStyle(color: T.text, fontWeight: FontWeight.w800)),
             content: Column(
               mainAxisSize: MainAxisSize.min,
@@ -108,14 +108,14 @@ class _TakeTurnsScreenState extends State<TakeTurnsScreen> {
                   minLines: 1,
                   maxLines: 4,
                   textCapitalization: TextCapitalization.sentences,
-                  style: const TextStyle(color: T.text),
+                  style: TextStyle(color: T.text),
                   onSubmitted: (String v) => Navigator.pop(ctx, v.trim()),
                   decoration: InputDecoration(
                     hintText: 'Type here…',
-                    hintStyle: const TextStyle(color: T.subtext),
+                    hintStyle: TextStyle(color: T.subtext),
                     enabledBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(T.rCard),
-                        borderSide: const BorderSide(color: T.border)),
+                        borderSide: BorderSide(color: T.border)),
                     focusedBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(T.rCard),
                         borderSide: BorderSide(color: _c, width: 2)),
@@ -126,7 +126,7 @@ class _TakeTurnsScreenState extends State<TakeTurnsScreen> {
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(ctx),
-                child: const Text('Cancel',
+                child: Text('Cancel',
                     style: TextStyle(color: T.subtext)),
               ),
               TextButton(
@@ -294,7 +294,7 @@ class _GuestGender extends StatelessWidget {
   Widget build(BuildContext context) {
     final bool female = machine.partnerGender == Gender.female;
     final Color c = takiFn('quickchat').base;
-    final Color on = Color.lerp(c, Colors.black, 0.30)!;
+    final Color on = T.on(c);
     return Material(
       color: c.withValues(alpha: 0.14),
       borderRadius: BorderRadius.circular(14),
@@ -384,10 +384,10 @@ class _PreparingView extends StatelessWidget {
         children: [
           CircularProgressIndicator(color: takiFn('quickchat').base),
           const SizedBox(height: 16),
-          const Text('Preparing offline languages…',
+          Text('Preparing offline languages…',
               style: TextStyle(color: T.text, fontWeight: FontWeight.w700)),
           const SizedBox(height: 4),
-          const Text('One-time download. Works offline afterward.',
+          Text('One-time download. Works offline afterward.',
               style: TextStyle(fontSize: 12, color: T.subtext)),
         ],
       ),

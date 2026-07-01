@@ -417,12 +417,12 @@ class _MessageScreenState extends State<MessageScreen> {
               minLines: null,
               textAlignVertical: TextAlignVertical.top,
               keyboardType: TextInputType.multiline,
-              style: const TextStyle(
+              style: TextStyle(
                   color: T.text,
                   fontSize: 21,
                   height: 1.35,
                   fontWeight: FontWeight.w600),
-              decoration: const InputDecoration(
+              decoration: InputDecoration(
                 border: InputBorder.none,
                 isCollapsed: true,
                 contentPadding: EdgeInsets.only(top: 8),
@@ -474,13 +474,13 @@ class _MessageScreenState extends State<MessageScreen> {
           Expanded(
             child: SingleChildScrollView(
               child: _translating
-                  ? const Text('Translating…',
+                  ? Text('Translating…',
                       style: TextStyle(color: T.subtext, fontSize: 18))
                   : _result.isEmpty
-                      ? const Text('The translation will appear here.',
+                      ? Text('The translation will appear here.',
                           style: TextStyle(color: T.subtext, fontSize: 18))
                       : SelectableText(_result,
-                          style: const TextStyle(
+                          style: TextStyle(
                               color: T.text,
                               fontSize: 24,
                               height: 1.35,

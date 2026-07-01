@@ -141,7 +141,7 @@ class _SavedScreenState extends State<SavedScreen> {
               const SizedBox(height: 14),
               Text(text,
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
+                  style: TextStyle(
                       color: T.subtext, fontSize: 16, height: 1.5)),
             ],
           ),
@@ -199,10 +199,10 @@ class _SavedScreenState extends State<SavedScreen> {
               children: [
                 if (prompt.isNotEmpty)
                   Text(prompt,
-                      style: const TextStyle(color: T.subtext, fontSize: 14)),
+                      style: TextStyle(color: T.subtext, fontSize: 14)),
                 if (prompt.isNotEmpty) const SizedBox(height: 3),
                 Text(translation,
-                    style: const TextStyle(
+                    style: TextStyle(
                         color: T.text,
                         fontSize: 21,
                         fontWeight: FontWeight.w700)),
@@ -232,7 +232,7 @@ class _SavedScreenState extends State<SavedScreen> {
                 onPressed: () => _play(translation, tgt),
               ),
               IconButton(
-                icon: const Icon(Icons.delete_outline_rounded,
+                icon: Icon(Icons.delete_outline_rounded,
                     color: T.subtext, size: 24),
                 onPressed: () async {
                   await _store?.removePhrase(index);
@@ -256,7 +256,7 @@ class _SavedScreenState extends State<SavedScreen> {
             children: [
               takiChatGlyph(size: 64, color: T.subtext),
               const SizedBox(height: 16),
-              const Text(
+              Text(
                   'No saved conversations yet.\nIn Phone Link or Listen, tap "Save transcript" to keep one.',
                   textAlign: TextAlign.center,
                   style: TextStyle(color: T.subtext, fontSize: 16, height: 1.5)),
@@ -280,7 +280,7 @@ class _SavedScreenState extends State<SavedScreen> {
           child: shown.isEmpty
               ? Center(
                   child: Text('No matches for "${_query.trim()}"',
-                      style: const TextStyle(color: T.subtext, fontSize: 15)))
+                      style: TextStyle(color: T.subtext, fontSize: 15)))
               : ListView.builder(
                   padding: const EdgeInsets.fromLTRB(14, 4, 14, 16),
                   itemCount: shown.length,
@@ -314,16 +314,16 @@ class _SavedScreenState extends State<SavedScreen> {
       child: TextField(
         controller: _searchCtl,
         onChanged: (String v) => setState(() => _query = v),
-        style: const TextStyle(color: T.text),
+        style: TextStyle(color: T.text),
         decoration: InputDecoration(
           isDense: true,
           hintText: hint,
-          hintStyle: const TextStyle(color: T.subtext),
+          hintStyle: TextStyle(color: T.subtext),
           prefixIcon: Icon(Icons.search_rounded, color: _c),
           suffixIcon: _query.isEmpty
               ? null
               : IconButton(
-                  icon: const Icon(Icons.clear_rounded, color: T.subtext),
+                  icon: Icon(Icons.clear_rounded, color: T.subtext),
                   onPressed: () {
                     _searchCtl.clear();
                     setState(() => _query = '');
@@ -374,7 +374,7 @@ class _SavedScreenState extends State<SavedScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(title,
-                      style: const TextStyle(
+                      style: TextStyle(
                           color: T.text,
                           fontSize: 17,
                           fontWeight: FontWeight.w700)),
@@ -382,12 +382,12 @@ class _SavedScreenState extends State<SavedScreen> {
                   Text(sub,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(color: T.subtext, fontSize: 14)),
+                      style: TextStyle(color: T.subtext, fontSize: 14)),
                 ],
               ),
             ),
             IconButton(
-              icon: const Icon(Icons.delete_outline_rounded,
+              icon: Icon(Icons.delete_outline_rounded,
                   color: T.subtext, size: 24),
               onPressed: () async {
                 await _store?.removeConversation(index);
@@ -446,13 +446,13 @@ class _SavedScreenState extends State<SavedScreen> {
               child: Text(translation.isEmpty ? '(no text found)' : translation,
                   maxLines: 3,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
+                  style: TextStyle(
                       color: T.text,
                       fontSize: 16,
                       fontWeight: FontWeight.w600)),
             ),
             IconButton(
-              icon: const Icon(Icons.delete_outline_rounded,
+              icon: Icon(Icons.delete_outline_rounded,
                   color: T.subtext, size: 24),
               onPressed: () async {
                 await _store?.removePhoto(index);
@@ -561,7 +561,7 @@ class _ConversationViewState extends State<_ConversationView> {
     final int at = (c['at'] ?? 0) as int;
     final String notes = (c['notes'] ?? '') as String;
     final bool hasHeader = at > 0 || notes.isNotEmpty;
-    final Color on = Color.lerp(_teal, Colors.black, 0.30)!;
+    final Color on = T.on(_teal);
     return TakiFrame(
       color: _teal,
       title: title,
@@ -594,7 +594,7 @@ class _ConversationViewState extends State<_ConversationView> {
                         Icon(Icons.event_rounded, color: _teal, size: 16),
                         const SizedBox(width: 6),
                         Text(formatSavedDate(at),
-                            style: const TextStyle(
+                            style: TextStyle(
                                 color: T.text,
                                 fontSize: 14,
                                 fontWeight: FontWeight.w700)),
@@ -610,7 +610,7 @@ class _ConversationViewState extends State<_ConversationView> {
                         const SizedBox(width: 6),
                         Expanded(
                           child: Text(notes,
-                              style: const TextStyle(
+                              style: TextStyle(
                                   color: T.text, fontSize: 14, height: 1.35)),
                         ),
                       ],
@@ -666,12 +666,12 @@ class _TxBubble extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(primary,
-                style: const TextStyle(
+                style: TextStyle(
                     color: T.text, fontSize: 18, fontWeight: FontWeight.w700)),
             if (secondary.isNotEmpty) ...[
               const SizedBox(height: 4),
               Text(secondary,
-                  style: const TextStyle(color: T.subtext, fontSize: 14)),
+                  style: TextStyle(color: T.subtext, fontSize: 14)),
             ],
           ],
         ),

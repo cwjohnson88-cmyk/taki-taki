@@ -44,15 +44,17 @@ class TakiFrame extends StatelessWidget {
   Widget build(BuildContext context) {
     final double topPad = MediaQuery.of(context).padding.top;
     final Color src = headerColor ?? color;
-    // "Highlighted", not solid: a soft pale tint of the function color for the
-    // band, with the title/controls in a strong (darkened) version of that same
-    // color — same hue, much easier on the eyes than a stark saturated block.
-    final Color band = neutral ? T.surface : Color.lerp(src, Colors.white, 0.74)!;
-    final Color onBand = neutral ? T.text : Color.lerp(src, Colors.black, 0.30)!;
+    // "Highlighted", not solid: a soft tint of the function color for the band,
+    // with the title/controls in a readable version of that same hue — pale/dark
+    // in light mode, deep/bright in dark mode (see T.band / T.on).
+    final Color band = neutral ? T.surface : T.band(src);
+    final Color onBand = neutral ? T.text : T.on(src);
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.dark.copyWith(
+      value: SystemUiOverlayStyle(
         statusBarColor: Colors.transparent,
-        statusBarIconBrightness: Brightness.dark,
+        statusBarIconBrightness:
+            T.dark ? Brightness.light : Brightness.dark,
+        statusBarBrightness: T.dark ? Brightness.dark : Brightness.light,
       ),
       child: Scaffold(
         backgroundColor: T.bg,
@@ -276,7 +278,7 @@ class TakiLangBar extends StatelessWidget {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             textAlign: TextAlign.center,
-            style: const TextStyle(
+            style: TextStyle(
                 fontFamily: 'Sora',
                 fontSize: 16,
                 fontWeight: FontWeight.w700,
@@ -514,7 +516,7 @@ Future<List<String>?> takiMultiLanguageSheet(
                       children: [
                         Expanded(
                           child: Text(title,
-                              style: const TextStyle(
+                              style: TextStyle(
                                   fontFamily: 'Sora',
                                   fontSize: 18,
                                   fontWeight: FontWeight.w800,
@@ -530,7 +532,7 @@ Future<List<String>?> takiMultiLanguageSheet(
                       ],
                     ),
                   ),
-                  const Padding(
+                  Padding(
                     padding: EdgeInsets.fromLTRB(20, 0, 20, 6),
                     child: Align(
                       alignment: Alignment.centerLeft,
@@ -576,14 +578,14 @@ Future<List<String>?> takiMultiLanguageSheet(
                                           CrossAxisAlignment.start,
                                       children: [
                                         Text(l.name,
-                                            style: const TextStyle(
+                                            style: TextStyle(
                                                 fontFamily: 'Sora',
                                                 fontSize: 16,
                                                 fontWeight: FontWeight.w700,
                                                 color: T.text)),
                                         if (l.nativeName != l.name)
                                           Text(l.nativeName,
-                                              style: const TextStyle(
+                                              style: TextStyle(
                                                   fontSize: 13,
                                                   color: T.subtext)),
                                       ],
@@ -655,7 +657,7 @@ Future<String?> takiLanguageSheet(
                   children: [
                     Expanded(
                       child: Text(title,
-                          style: const TextStyle(
+                          style: TextStyle(
                               fontFamily: 'Sora',
                               fontSize: 18,
                               fontWeight: FontWeight.w800,
@@ -663,7 +665,7 @@ Future<String?> takiLanguageSheet(
                     ),
                     IconButton(
                       onPressed: () => Navigator.pop(ctx),
-                      icon: const Icon(Icons.close_rounded, color: T.subtext),
+                      icon: Icon(Icons.close_rounded, color: T.subtext),
                     ),
                   ],
                 ),
@@ -697,7 +699,7 @@ Future<String?> takiLanguageSheet(
                               children: [
                                 Expanded(
                                   child: Text(e.value,
-                                      style: const TextStyle(
+                                      style: TextStyle(
                                           fontFamily: 'Sora',
                                           fontSize: 16,
                                           fontWeight: FontWeight.w700,
@@ -737,14 +739,14 @@ Future<String?> takiLanguageSheet(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(l.name,
-                                        style: const TextStyle(
+                                        style: TextStyle(
                                             fontFamily: 'Sora',
                                             fontSize: 16,
                                             fontWeight: FontWeight.w700,
                                             color: T.text)),
                                     if (l.nativeName != l.name)
                                       Text(l.nativeName,
-                                          style: const TextStyle(
+                                          style: TextStyle(
                                               fontFamily: 'Manrope',
                                               fontSize: 13,
                                               color: T.subtext)),

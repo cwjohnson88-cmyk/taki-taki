@@ -59,17 +59,29 @@ class TranslationApp extends StatefulWidget {
   State<TranslationApp> createState() => _TranslationAppState();
 }
 
-class _TranslationAppState extends State<TranslationApp> {
+class _TranslationAppState extends State<TranslationApp>
+    with WidgetsBindingObserver {
   TurnMachine? _machine;
   bool _showSplash = true; // brand splash on cold launch (3s / tap to skip)
+  // Follow the OS light/dark setting; rebuild when it changes.
+  Brightness _brightness =
+      WidgetsBinding.instance.platformDispatcher.platformBrightness;
   // Bundled offline recognizer (sherpa-onnx) — created once, reused across rebuilds.
   late final SherpaRecognizer _sherpa = SherpaRecognizer(offlineModelStore);
   final GlobalKey<NavigatorState> _navKey = GlobalKey<NavigatorState>();
   StreamSubscription<List<SharedMediaFile>>? _shareSub;
 
   @override
+  void didChangePlatformBrightness() {
+    final Brightness b =
+        WidgetsBinding.instance.platformDispatcher.platformBrightness;
+    if (b != _brightness) setState(() => _brightness = b);
+  }
+
+  @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     if (widget.prefs.hasOwnerLang) {
       // ALWAYS reopen in the chosen native language (in-session swaps don't stick).
       final String my = widget.prefs.nativeLang ?? widget.prefs.myLang!;
@@ -80,6 +92,7 @@ class _TranslationAppState extends State<TranslationApp> {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _shareSub?.cancel();
     super.dispose();
   }
@@ -194,11 +207,15 @@ class _TranslationAppState extends State<TranslationApp> {
   @override
   Widget build(BuildContext context) {
     final TurnMachine? machine = _machine;
+    // Flip the whole palette to match the OS setting before the tree builds.
+    T.dark = _brightness == Brightness.dark;
     return MaterialApp(
       title: 'Taki·Taki',
       debugShowCheckedModeBanner: false,
       navigatorKey: _navKey,
       theme: takiTheme(),
+      darkTheme: takiTheme(dark: true),
+      themeMode: ThemeMode.system,
       home: _showSplash
           ? SplashScreen(
               onDone: () {

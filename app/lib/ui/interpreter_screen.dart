@@ -386,7 +386,7 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
       title: 'Interpreter',
       subtitle: 'Hands-free · interpreting both ways',
       body: !_hasKey
-          ? const Center(
+          ? Center(
               child: Padding(
                 padding: EdgeInsets.all(28),
                 child: Text(
@@ -418,7 +418,7 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
                         const SizedBox(width: 6),
                         Expanded(
                           child: Text(_partial,
-                              style: const TextStyle(
+                              style: TextStyle(
                                   color: T.subtext,
                                   fontStyle: FontStyle.italic,
                                   fontSize: 14)),
@@ -436,7 +436,7 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
                                   ? 'Listening — each person speaks their own language.'
                                   : 'Each person wears one earbud, phone in the middle.\nTap Start, then just talk.',
                               textAlign: TextAlign.center,
-                              style: const TextStyle(
+                              style: TextStyle(
                                   color: T.subtext, fontSize: 15, height: 1.5),
                             ),
                           ),
@@ -515,13 +515,13 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
         child: Column(
           children: [
             Text(label,
-                style: const TextStyle(color: T.subtext, fontSize: 12)),
+                style: TextStyle(color: T.subtext, fontSize: 12)),
             const SizedBox(height: 2),
             Text(languageName(code),
                 textAlign: TextAlign.center,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
+                style: TextStyle(
                     fontFamily: 'Sora',
                     color: T.text,
                     fontSize: 16,
@@ -555,7 +555,7 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
           oneWay
               ? 'One-way — only the lit language is heard (half cost)'
               : 'Both locked in — tap one off for one-way to save',
-          style: const TextStyle(color: T.subtext, fontSize: 11),
+          style: TextStyle(color: T.subtext, fontSize: 11),
         ),
       ],
     );
@@ -618,11 +618,11 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
                   letterSpacing: 0.5)),
           const SizedBox(height: 3),
           Text(l.translation,
-              style: const TextStyle(
+              style: TextStyle(
                   color: T.text, fontSize: 18, fontWeight: FontWeight.w700)),
           const SizedBox(height: 3),
           Text(l.original,
-              style: const TextStyle(fontSize: 14, color: T.subtext)),
+              style: TextStyle(fontSize: 14, color: T.subtext)),
         ],
       ),
     );
