@@ -660,11 +660,13 @@ class _AmbientScreenState extends State<AmbientScreen> {
               ),
             ),
           ),
-          SizedBox(
-            height: 46,
-            child: ListView(
-              scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.symmetric(horizontal: 14),
+          // Not a height-boxed ListView: a fixed cross-axis would force-clip
+          // descenders in translated language names once their line box is
+          // taller than the box (varies by language/font) — size to content.
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.symmetric(horizontal: 14),
+            child: Row(
               children: [
                 _langChip(tr('lis_auto'), _lockedLang == null, () => _setLocked(null)),
                 for (final String code in _chipLangs())

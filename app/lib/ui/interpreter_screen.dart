@@ -538,12 +538,12 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        SizedBox(
-          height: 56,
-          child: ListView(
-            scrollDirection: Axis.horizontal,
-            shrinkWrap: true,
-            padding: const EdgeInsets.symmetric(horizontal: 14),
+        // Not a height-boxed ListView: a fixed cross-axis would force-clip
+        // descenders in translated language names — size to content instead.
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          padding: const EdgeInsets.symmetric(horizontal: 14),
+          child: Row(
             children: [
               _chip(languageName(_langA), _active.contains(_langA),
                   () => _toggleActive(_langA)),

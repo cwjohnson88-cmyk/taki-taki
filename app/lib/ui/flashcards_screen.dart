@@ -171,11 +171,15 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
       if (p.pronunciation.isNotEmpty) MapEntry(_Section.tones, p.pronLabel),
       if (p.culture.isNotEmpty) MapEntry(_Section.culture, tr('fc_culture')),
     ];
-    return SizedBox(
-      height: 52,
-      child: ListView(
-        scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.fromLTRB(14, 8, 6, 8),
+    // SingleChildScrollView + Row (not a height-boxed ListView) so each pill
+    // sizes to its own natural content height — a fixed-height cross axis
+    // would force-clip descenders (e.g. the "p" in "Alphabet") once the
+    // translated label's line box is taller than the box, which varies by
+    // language/font and isn't safe to pin to a magic pixel number.
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      padding: const EdgeInsets.fromLTRB(14, 8, 6, 8),
+      child: Row(
         children: labels
             .map((e) => TakiTabPill(
                   label: e.value,

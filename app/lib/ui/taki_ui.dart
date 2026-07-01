@@ -475,6 +475,7 @@ class TakiTabPill extends StatelessWidget {
                     fontFamily: 'Manrope',
                     fontWeight: FontWeight.w800,
                     fontSize: 14,
+                    height: 1.1, // room for descenders (p/g/y) — don't clip
                     color: active ? Colors.white : T.subtext)),
           ),
         ),
