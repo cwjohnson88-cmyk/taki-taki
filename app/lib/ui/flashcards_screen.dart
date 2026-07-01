@@ -257,7 +257,7 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
         final List<Widget> items = <Widget>[];
         int i = 0;
         p.vocabByDeck.forEach((String deck, List<VocabCard> cards) {
-          items.add(_deckHeader(deck));
+          items.add(_deckHeader(gloss(p.deckGl[deck], deck, I18n.lang)));
           for (final VocabCard v in cards) {
             final String key = 'w${i++}';
             items.add(_rowCard(

@@ -96,10 +96,14 @@ class LanguagePack {
     required this.culture,
     required this.pronunciation,
     required this.phrasebook,
+    this.deckGl = const <String, Map<String, String>>{},
     this.audio = true,
   });
 
   final String code, name, nativeName, script, pronLabel, grammarLabel;
+
+  /// Vocab deck-name → per-language translations (for the Flashcards headers).
+  final Map<String, Map<String, String>> deckGl;
 
   /// False when the pack ships without spoken audio (no bundled clips and no
   /// supported TTS voice — e.g. Khmer). The UI skips playback for these.
@@ -205,6 +209,20 @@ class LanguagePack {
           .map((e) => PhraseCard(_s(e, 'en'), _s(e, 't'), _s(e, 'pron'),
               _s(e, 'cat'), _s(e, 'st')))
           .toList(),
+      deckGl: () {
+        final dynamic dg = j['deckGl'];
+        final Map<String, Map<String, String>> out =
+            <String, Map<String, String>>{};
+        if (dg is Map) {
+          dg.forEach((dynamic k, dynamic v) {
+            if (v is Map) {
+              out[k.toString()] = v.map((dynamic kk, dynamic vv) =>
+                  MapEntry(kk.toString(), vv.toString()));
+            }
+          });
+        }
+        return out;
+      }(),
     );
   }
 

@@ -18,6 +18,16 @@ import urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 I18N_DIR = os.path.normpath(os.path.join(HERE, '..', 'assets', 'i18n'))
 EN = os.path.join(I18N_DIR, 'en.json')
+OVERRIDES = os.path.join(HERE, 'i18n_overrides.json')
+
+
+def load_overrides():
+    """Human-reviewed corrections: {key: {lang: text}}."""
+    try:
+        o = json.load(open(OVERRIDES, encoding='utf-8'))
+        return {k: v for k, v in o.items() if not k.startswith('_')}
+    except FileNotFoundError:
+        return {}
 
 # bundle-name -> Google Translate target code
 TARGETS = {
@@ -86,6 +96,7 @@ def main():
         masked.append(m)
         restores.append(r)
 
+    overrides = load_overrides()
     only = sys.argv[1:]  # optional: build just these bundle codes
     for bundle, target in TARGETS.items():
         if only and bundle not in only:
@@ -96,6 +107,10 @@ def main():
         out = {}
         for k, t, r in zip(keys, translated, restores):
             out[k] = unprotect(t, r)
+        # Human-reviewed corrections win over MT.
+        for k, per in overrides.items():
+            if bundle in per and k in out:
+                out[k] = per[bundle]
         path = os.path.join(I18N_DIR, f'{bundle}.json')
         with open(path, 'w', encoding='utf-8') as f:
             json.dump(out, f, ensure_ascii=False, indent=2)

@@ -96,7 +96,8 @@ def main():
         files = [f for f in files
                  if os.path.basename(f).split('.')[0] in only]
 
-    # 1) collect the global set of unique English glosses across all packs.
+    # 1) collect the global set of unique English glosses across all packs
+    # (+ vocab deck names, so the Flashcards deck headers localize too).
     uniq = set()
     packs = {}
     for f in files:
@@ -111,6 +112,10 @@ def main():
             m = alpha_meaning(c).strip()
             if m:
                 uniq.add(m)
+        for c in p.get('vocab', []) or []:
+            dk = (c.get('deck') or '').strip()
+            if dk:
+                uniq.add(dk)
     strings = sorted(uniq)
     print(f'{len(files)} packs, {len(strings)} unique glosses to translate')
 
@@ -141,6 +146,14 @@ def main():
             m = alpha_meaning(c).strip()
             if m and m in table:
                 c['gl'] = table[m]
+        # pack-level deck-name translations for the Flashcards deck headers.
+        decks = {}
+        for c in p.get('vocab', []) or []:
+            dk = (c.get('deck') or '').strip()
+            if dk and dk in table:
+                decks[dk] = table[dk]
+        if decks:
+            p['deckGl'] = decks
         json.dump(p, open(f, 'w', encoding='utf-8'),
                   ensure_ascii=False, indent=2)
         print(f'  wrote {os.path.basename(f)}')

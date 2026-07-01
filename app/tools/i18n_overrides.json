@@ -1,0 +1,65 @@
+{
+  "_note": "Human-reviewed corrections that OVERRIDE machine translation. Applied by build_i18n.py after MT. Keyed by string key -> language -> corrected text. Add entries here when MT picks the wrong sense (e.g. 'Light/Dark' theme vs illumination). Source: standard OS/platform localization conventions.",
+
+  "settings_appearance": {
+    "de": "DARSTELLUNG",
+    "it": "ASPETTO",
+    "pt": "APARÊNCIA",
+    "ru": "ОФОРМЛЕНИЕ",
+    "zh": "外观",
+    "ja": "外観",
+    "ko": "디스플레이",
+    "ar": "المظهر",
+    "hi": "दिखावट",
+    "id": "TAMPILAN",
+    "tr": "GÖRÜNÜM",
+    "vi": "GIAO DIỆN",
+    "th": "ธีม"
+  },
+  "appearance_system": {
+    "zh": "跟随系统",
+    "ja": "システム",
+    "ko": "시스템",
+    "ar": "النظام",
+    "hi": "सिस्टम",
+    "th": "ระบบ",
+    "vi": "Hệ thống"
+  },
+  "appearance_light": {
+    "es": "Claro",
+    "fr": "Clair",
+    "de": "Hell",
+    "it": "Chiaro",
+    "pt": "Claro",
+    "ru": "Светлая",
+    "zh": "浅色",
+    "ja": "ライト",
+    "ko": "라이트",
+    "ar": "فاتح",
+    "hi": "लाइट",
+    "id": "Terang",
+    "tr": "Açık",
+    "vi": "Sáng",
+    "th": "สว่าง"
+  },
+  "appearance_dark": {
+    "es": "Oscuro",
+    "fr": "Sombre",
+    "de": "Dunkel",
+    "it": "Scuro",
+    "pt": "Escuro",
+    "ru": "Тёмная",
+    "zh": "深色",
+    "ja": "ダーク",
+    "ko": "다크",
+    "ar": "داكن",
+    "hi": "डार्क",
+    "id": "Gelap",
+    "tr": "Koyu",
+    "vi": "Tối",
+    "th": "มืด"
+  },
+  "fn_interpreter": {
+    "de": "Dolmetscher"
+  }
+}
