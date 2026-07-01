@@ -1,16 +1,18 @@
-/// Settings — your gender + language, cloud keys, your languages, and the Kalam
-/// store (upgrade + Buddy-Pass gifting via QR). Purchases are scaffolded for now
-/// (no payment backend yet); the layout + Buddy-Pass QR flow are real.
+/// Settings — your gender + language, cloud keys, your languages, and the Taki·Taki
+/// store (upgrade + Buddy-Pass gifting via QR). Neutral (surface) header. Purchases
+/// are scaffolded for now (no payment backend yet); the layout + Buddy-Pass QR flow
+/// are real.
 library;
 
 import 'package:flutter/material.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
 import '../app_prefs.dart';
-import '../brand.dart';
 import '../languages.dart';
 import '../pipeline/adapters/offline_model_store.dart';
+import '../taki.dart';
 import '../turn/turn_machine.dart';
+import 'taki_ui.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key, required this.prefs, this.machine});
@@ -24,6 +26,7 @@ class SettingsScreen extends StatefulWidget {
 }
 
 class _SettingsScreenState extends State<SettingsScreen> {
+  static const Color _c = T.indigo; // Settings accent
   late final TextEditingController _key =
       TextEditingController(text: widget.prefs.googleApiKey);
   late final TextEditingController _gemini =
@@ -35,8 +38,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   bool _downloadingOffline = false;
   double _offlineProgress = 0;
 
-  String get _myLang =>
-      widget.machine?.myLang ?? widget.prefs.myLang ?? 'en';
+  String get _myLang => widget.machine?.myLang ?? widget.prefs.myLang ?? 'en';
 
   @override
   void initState() {
@@ -89,8 +91,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
   }
 
   Future<void> _pickMyLang() async {
-    final String? code =
-        await kLanguageSheet(context, current: _myLang, title: 'You speak');
+    final String? code = await takiLanguageSheet(context,
+        current: _myLang, title: 'You speak', accent: _c);
     if (code == null) return;
     await widget.machine?.setMyLang(code);
     await widget.prefs.setNativeLang(code); // the app always reopens in this
@@ -101,35 +103,54 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final ({String name, String lang})? picked =
         await showModalBottomSheet<({String name, String lang})>(
       context: context,
+      backgroundColor: T.surface,
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(T.rSheet)),
+      ),
       builder: (ctx) => SafeArea(
-        child: ListView(
-          shrinkWrap: true,
-          children: [
-            const Padding(
-              padding: EdgeInsets.fromLTRB(20, 16, 20, 8),
-              child: Text('Country you are in',
-                  style: TextStyle(
-                      color: K.gold, fontSize: 16, fontWeight: FontWeight.w600)),
-            ),
-            for (final ({String name, String lang}) c in kCountries)
-              ListTile(
-                title: Text(c.name,
-                    style: TextStyle(
-                        color: widget.prefs.country == c.name
-                            ? K.gold
-                            : K.cream,
-                        fontSize: 18,
-                        fontWeight: widget.prefs.country == c.name
-                            ? FontWeight.w600
-                            : FontWeight.w400)),
-                subtitle: Text(languageName(c.lang),
-                    style: const TextStyle(color: K.navyMuted, fontSize: 13)),
-                trailing: widget.prefs.country == c.name
-                    ? const Icon(Icons.check, color: K.gold)
-                    : null,
-                onTap: () => Navigator.of(ctx).pop(c),
+        top: false,
+        child: ConstrainedBox(
+          constraints:
+              BoxConstraints(maxHeight: MediaQuery.of(ctx).size.height * 0.78),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const SizedBox(height: 10),
+              Container(
+                  width: 40,
+                  height: 4,
+                  decoration: BoxDecoration(
+                      color: T.border,
+                      borderRadius: BorderRadius.circular(2))),
+              const Padding(
+                padding: EdgeInsets.fromLTRB(20, 14, 20, 8),
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text('Country you are in',
+                      style: TextStyle(
+                          fontFamily: 'Sora',
+                          color: T.text,
+                          fontSize: 18,
+                          fontWeight: FontWeight.w800)),
+                ),
               ),
-          ],
+              Flexible(
+                child: ListView(
+                  padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+                  children: [
+                    for (final ({String name, String lang}) c in kCountries)
+                      _CountryRow(
+                        name: c.name,
+                        lang: languageName(c.lang),
+                        selected: widget.prefs.country == c.name,
+                        onTap: () => Navigator.of(ctx).pop(c),
+                      ),
+                  ],
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -152,56 +173,61 @@ class _SettingsScreenState extends State<SettingsScreen> {
   @override
   Widget build(BuildContext context) {
     final bool cloudOn = widget.prefs.googleApiKey.isNotEmpty;
-    return KFrame(
+    return TakiFrame(
+      color: _c,
+      neutral: true,
       title: 'Settings',
-      onBack: () => Navigator.of(context).pop(),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          _label('You'),
+          _label('YOU'),
           _hint('Used so you speak with the correct forms (Thai ครับ / ค่ะ).'),
           const SizedBox(height: 10),
-          Row(
-            children: [
-              _genderButton('male', 'Male  ครับ', Icons.male),
-              const SizedBox(width: 12),
-              _genderButton('female', 'Female  ค่ะ', Icons.female),
-            ],
+          TakiSegmented(
+            color: _c,
+            options: const ['Female  ค่ะ', 'Male  ครับ'],
+            selected: _gender == 'female' ? 0 : 1,
+            onSelect: (int i) async {
+              final String v = i == 0 ? 'female' : 'male';
+              setState(() => _gender = v);
+              await widget.prefs.setOwnerGender(v);
+            },
           ),
           const SizedBox(height: 12),
-          _row(Icons.record_voice_over, 'I speak', languageName(_myLang),
-              _pickMyLang),
-          const SizedBox(height: 12),
+          _row(Icons.record_voice_over_rounded, 'I speak',
+              languageName(_myLang), _pickMyLang),
+          const SizedBox(height: 10),
           _row(
-              Icons.public,
+              Icons.public_rounded,
               'Country I am in',
               widget.prefs.country.isEmpty ? 'Choose' : widget.prefs.country,
               _pickCountry),
           const SizedBox(height: 26),
-          _label('Cloud translation'),
+          _label('LANGUAGES'),
           _hint(cloudOn
               ? 'Cloud is ON — high-quality online, on-device offline.'
               : 'Add a Google key for much better online translation + voices.'),
           const SizedBox(height: 12),
           _field(_key, 'Google Cloud API key'),
-          const SizedBox(height: 14),
+          const SizedBox(height: 12),
           _field(_gemini, 'Gemini API key (optional)'),
           const SizedBox(height: 14),
-          KActionButton(icon: Icons.check, label: 'Save keys', onTap: _saveKeys),
-          const SizedBox(height: 26),
-          _label('Languages'),
-          _hint('All languages are included and work offline once prepared.'),
+          TakiButton(
+              color: _c,
+              icon: Icons.check_rounded,
+              label: 'Save keys',
+              height: 52,
+              onTap: _saveKeys),
+          const SizedBox(height: 14),
+          _row(Icons.translate_rounded, 'Get more languages', 'Browse', _soon),
           const SizedBox(height: 10),
-          _row(Icons.translate, 'Get more languages', 'Browse', _soon),
-          const SizedBox(height: 12),
           _offlinePackRow(),
           const SizedBox(height: 26),
-          _label('Kalam store'),
+          _label('STORE'),
           const SizedBox(height: 10),
-          _storeCard(Icons.workspace_premium, 'Upgrade to Full',
-              'Unlock every feature, no limits', _soon),
+          _upgradeCard(),
           const SizedBox(height: 12),
-          _storeCard(Icons.qr_code_2, 'Gift a Buddy-Pass',
+          _storeRow(Icons.qr_code_2_rounded, 'Gift a Buddy-Pass',
               'Give someone a 7-day full pass by QR', _buddyPass),
           const SizedBox(height: 16),
         ],
@@ -218,13 +244,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: K.cream,
-        borderRadius: BorderRadius.circular(K.rTile),
-        border: Border.all(color: K.gold, width: K.tileBorder),
+        color: T.surface,
+        borderRadius: BorderRadius.circular(T.rCard),
+        border: Border.all(color: T.border),
       ),
       child: Row(
         children: [
-          const Icon(Icons.download_for_offline, color: K.blue, size: 28),
+          const Icon(Icons.download_for_offline_rounded, color: _c, size: 28),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
@@ -232,12 +258,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
               children: [
                 const Text('Offline voice pack',
                     style: TextStyle(
-                        color: K.navy,
+                        color: T.text,
                         fontSize: 16,
-                        fontWeight: FontWeight.w600)),
+                        fontWeight: FontWeight.w700)),
                 const SizedBox(height: 2),
                 Text(status,
-                    style: const TextStyle(color: K.creamMuted, fontSize: 13)),
+                    style: const TextStyle(color: T.subtext, fontSize: 13)),
               ],
             ),
           ),
@@ -245,57 +271,65 @@ class _SettingsScreenState extends State<SettingsScreen> {
             const SizedBox(
                 width: 22,
                 height: 22,
-                child: CircularProgressIndicator(strokeWidth: 2, color: K.blue))
+                child: CircularProgressIndicator(strokeWidth: 2, color: _c))
           else if (!_offlineInstalled)
             TextButton(
               onPressed: _downloadOfflinePack,
               child: const Text('Download',
-                  style:
-                      TextStyle(color: K.blue, fontWeight: FontWeight.w700)),
+                  style: TextStyle(color: _c, fontWeight: FontWeight.w800)),
             ),
         ],
       ),
     );
   }
 
-  Widget _label(String text) => Text(text,
-      style: const TextStyle(
-          color: K.cream, fontSize: 18, fontWeight: FontWeight.w600));
-
-  Widget _hint(String text) => Padding(
-        padding: const EdgeInsets.only(top: 4),
-        child:
-            Text(text, style: const TextStyle(color: K.navyMuted, fontSize: 14)),
+  Widget _label(String text) => Padding(
+        padding: const EdgeInsets.only(left: 4, bottom: 2),
+        child: Text(text,
+            style: const TextStyle(
+                color: T.subtext,
+                fontSize: 12,
+                fontWeight: FontWeight.w800,
+                letterSpacing: 0.8)),
       );
 
-  Widget _genderButton(String value, String label, IconData icon) {
-    final bool active = _gender == value;
-    return Expanded(
+  Widget _hint(String text) => Padding(
+        padding: const EdgeInsets.only(left: 4, top: 2),
+        child: Text(text,
+            style: const TextStyle(color: T.subtext, fontSize: 13, height: 1.4)),
+      );
+
+  /// A tappable surface row: icon + title + trailing value + chevron.
+  Widget _row(IconData icon, String title, String value, VoidCallback onTap) {
+    return Material(
+      color: T.surface,
+      borderRadius: BorderRadius.circular(T.rCard),
+      clipBehavior: Clip.antiAlias,
       child: InkWell(
-        // Persist immediately (like "I speak" / "Country" beside it) — otherwise
-        // leaving Settings without tapping "Save keys" reverted the choice.
-        onTap: () async {
-          setState(() => _gender = value);
-          await widget.prefs.setOwnerGender(value);
-        },
-        borderRadius: BorderRadius.circular(K.rTile),
+        onTap: onTap,
         child: Container(
-          padding: const EdgeInsets.symmetric(vertical: 16),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 15),
           decoration: BoxDecoration(
-            color: active ? K.blue : K.cream,
-            borderRadius: BorderRadius.circular(K.rTile),
-            border: Border.all(color: K.gold, width: K.tileBorder),
+            borderRadius: BorderRadius.circular(T.rCard),
+            border: Border.all(color: T.border),
           ),
           child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(icon, color: active ? K.cream : K.blue, size: 24),
-              const SizedBox(width: 8),
-              Text(label,
-                  style: TextStyle(
-                      color: active ? K.cream : K.navy,
+              Icon(icon, color: _c, size: 24),
+              const SizedBox(width: 12),
+              Text(title,
+                  style: const TextStyle(
+                      color: T.text,
                       fontSize: 16,
-                      fontWeight: FontWeight.w600)),
+                      fontWeight: FontWeight.w700)),
+              const Spacer(),
+              Flexible(
+                child: Text(value,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(color: T.subtext, fontSize: 15)),
+              ),
+              const Icon(Icons.chevron_right_rounded, color: _c, size: 22),
             ],
           ),
         ),
@@ -303,70 +337,108 @@ class _SettingsScreenState extends State<SettingsScreen> {
     );
   }
 
-  /// A tappable cream row: icon + title + trailing value + chevron.
-  Widget _row(IconData icon, String title, String value, VoidCallback onTap) {
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(K.rBox),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
-        decoration: BoxDecoration(
-          color: K.cream,
-          borderRadius: BorderRadius.circular(K.rBox),
-          border: Border.all(color: K.gold, width: K.boxBorder),
-        ),
-        child: Row(
-          children: [
-            Icon(icon, color: K.blue, size: 24),
-            const SizedBox(width: 12),
-            Text(title,
-                style: const TextStyle(
-                    color: K.navy, fontSize: 16, fontWeight: FontWeight.w600)),
-            const Spacer(),
-            Text(value,
-                style: const TextStyle(color: K.creamMuted, fontSize: 15)),
-            const Icon(Icons.chevron_right, color: K.gold, size: 22),
-          ],
+  /// Indigo-gradient "Upgrade to Full" promo card.
+  Widget _upgradeCard() {
+    return Material(
+      color: Colors.transparent,
+      borderRadius: BorderRadius.circular(T.rTile),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: _soon,
+        child: Container(
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            gradient: const LinearGradient(
+              begin: Alignment(-0.3, -1),
+              end: Alignment(0.3, 1),
+              colors: [Color(0xFF7C78F2), Color(0xFF4F46E5)],
+            ),
+            borderRadius: BorderRadius.circular(T.rTile),
+            boxShadow: [
+              BoxShadow(
+                  color: _c.withValues(alpha: 0.33),
+                  blurRadius: 14,
+                  offset: const Offset(0, 6)),
+            ],
+          ),
+          child: Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text('Upgrade to Full',
+                        style: TextStyle(
+                            fontFamily: 'Sora',
+                            color: Colors.white,
+                            fontSize: 18,
+                            fontWeight: FontWeight.w800)),
+                    const SizedBox(height: 3),
+                    Text('All 17 packs, no limits, offline',
+                        style: TextStyle(
+                            color: Colors.white.withValues(alpha: 0.9),
+                            fontSize: 13)),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 10),
+              Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(T.rPill)),
+                child: const Text('Go Full · \$19.99',
+                    style: TextStyle(
+                        color: _c,
+                        fontWeight: FontWeight.w800,
+                        fontSize: 14)),
+              ),
+            ],
+          ),
         ),
       ),
     );
   }
 
-  /// A bigger store card: icon + title + subtitle.
-  Widget _storeCard(
+  /// A store row (Buddy-Pass): icon + title + subtitle.
+  Widget _storeRow(
       IconData icon, String title, String subtitle, VoidCallback onTap) {
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(K.rTile),
-      child: Container(
-        padding: const EdgeInsets.all(15),
-        decoration: BoxDecoration(
-          color: K.cream,
-          borderRadius: BorderRadius.circular(K.rTile),
-          border: Border.all(color: K.gold, width: K.pillBorder),
-        ),
-        child: Row(
-          children: [
-            Icon(icon, color: K.blue, size: 32),
-            const SizedBox(width: 14),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(title,
-                      style: const TextStyle(
-                          color: K.navy,
-                          fontSize: 17,
-                          fontWeight: FontWeight.w600)),
-                  const SizedBox(height: 2),
-                  Text(subtitle,
-                      style:
-                          const TextStyle(color: K.creamMuted, fontSize: 14)),
-                ],
+    return Material(
+      color: T.surface,
+      borderRadius: BorderRadius.circular(T.rCard),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.all(15),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(T.rCard),
+            border: Border.all(color: T.border),
+          ),
+          child: Row(
+            children: [
+              Icon(icon, color: _c, size: 30),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(title,
+                        style: const TextStyle(
+                            color: T.text,
+                            fontSize: 16,
+                            fontWeight: FontWeight.w700)),
+                    const SizedBox(height: 2),
+                    Text(subtitle,
+                        style:
+                            const TextStyle(color: T.subtext, fontSize: 13)),
+                  ],
+                ),
               ),
-            ),
-            const Icon(Icons.chevron_right, color: K.gold, size: 24),
-          ],
+              const Icon(Icons.chevron_right_rounded, color: _c, size: 24),
+            ],
+          ),
         ),
       ),
     );
@@ -376,24 +448,85 @@ class _SettingsScreenState extends State<SettingsScreen> {
     return TextField(
       controller: controller,
       obscureText: _obscure,
-      style: const TextStyle(color: K.cream),
+      style: const TextStyle(color: T.text),
       decoration: InputDecoration(
         labelText: label,
-        labelStyle: const TextStyle(color: K.navyMuted),
+        labelStyle: const TextStyle(color: T.subtext),
         filled: true,
-        fillColor: K.navyPanel,
+        fillColor: T.surface,
         enabledBorder: OutlineInputBorder(
-          borderSide: const BorderSide(color: K.gold, width: 2),
-          borderRadius: BorderRadius.circular(12),
+          borderSide: const BorderSide(color: T.border, width: 1.5),
+          borderRadius: BorderRadius.circular(T.rCard),
         ),
         focusedBorder: OutlineInputBorder(
-          borderSide: const BorderSide(color: K.gold, width: 2.5),
-          borderRadius: BorderRadius.circular(12),
+          borderSide: const BorderSide(color: _c, width: 2),
+          borderRadius: BorderRadius.circular(T.rCard),
         ),
         suffixIcon: IconButton(
-          icon: Icon(_obscure ? Icons.visibility : Icons.visibility_off,
-              color: K.gold),
+          icon: Icon(
+              _obscure
+                  ? Icons.visibility_rounded
+                  : Icons.visibility_off_rounded,
+              color: T.subtext),
           onPressed: () => setState(() => _obscure = !_obscure),
+        ),
+      ),
+    );
+  }
+}
+
+class _CountryRow extends StatelessWidget {
+  const _CountryRow(
+      {required this.name,
+      required this.lang,
+      required this.selected,
+      required this.onTap});
+  final String name;
+  final String lang;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    const Color c = T.indigo;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 6),
+      child: Material(
+        color: selected ? c.withValues(alpha: 0.10) : T.surface,
+        borderRadius: BorderRadius.circular(T.rCard),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(T.rCard),
+              border: Border.all(
+                  color: selected ? c.withValues(alpha: 0.55) : T.border),
+            ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(name,
+                          style: const TextStyle(
+                              fontFamily: 'Sora',
+                              fontSize: 16,
+                              fontWeight: FontWeight.w700,
+                              color: T.text)),
+                      Text(lang,
+                          style: const TextStyle(
+                              fontSize: 13, color: T.subtext)),
+                    ],
+                  ),
+                ),
+                if (selected)
+                  const Icon(Icons.check_circle_rounded, color: c, size: 24),
+              ],
+            ),
+          ),
         ),
       ),
     );
@@ -410,43 +543,45 @@ class BuddyPassScreen extends StatefulWidget {
 }
 
 class _BuddyPassScreenState extends State<BuddyPassScreen> {
+  static const Color _c = T.indigo;
   bool _bought = false;
   late final String _token =
-      'KALAM-PASS-7D-${DateTime.now().millisecondsSinceEpoch.toRadixString(36).toUpperCase()}';
+      'TAKI-PASS-7D-${DateTime.now().millisecondsSinceEpoch.toRadixString(36).toUpperCase()}';
 
   @override
   Widget build(BuildContext context) {
-    return KFrame(
+    return TakiFrame(
+      color: _c,
       title: 'Buddy-Pass',
-      onBack: () => Navigator.of(context).pop(),
       body: ListView(
         padding: const EdgeInsets.all(18),
         children: [
           const Text(
               'Met someone you want to talk to? Gift them a 7-day full pass. '
-              'They install the free Kalam app and scan your code — then you can '
-              'both communicate right away.',
-              style: TextStyle(color: K.cream, fontSize: 16, height: 1.5)),
+              'They install the free Taki·Taki app and scan your code — then you '
+              'can both communicate right away.',
+              style: TextStyle(color: T.text, fontSize: 16, height: 1.5)),
           const SizedBox(height: 22),
           if (!_bought) ...[
-            KActionButton(
-              icon: Icons.card_giftcard,
+            TakiButton(
+              color: _c,
+              icon: Icons.card_giftcard_rounded,
               label: 'Buy a 7-day pass',
               onTap: () => setState(() => _bought = true),
             ),
             const SizedBox(height: 12),
             const Center(
               child: Text('Payment coming soon — this is a preview.',
-                  style: TextStyle(color: K.navyMuted, fontSize: 13)),
+                  style: TextStyle(color: T.subtext, fontSize: 13)),
             ),
           ] else ...[
             Center(
               child: Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: K.cream,
-                  borderRadius: BorderRadius.circular(K.rTile),
-                  border: Border.all(color: K.gold, width: K.tileBorder),
+                  color: T.surface,
+                  borderRadius: BorderRadius.circular(T.rTile),
+                  border: Border.all(color: _c, width: 1.5),
                 ),
                 child: Column(
                   children: [
@@ -454,27 +589,26 @@ class _BuddyPassScreenState extends State<BuddyPassScreen> {
                       data: _token,
                       version: QrVersions.auto,
                       size: 210,
-                      backgroundColor: K.cream,
+                      backgroundColor: Colors.white,
                       eyeStyle: const QrEyeStyle(
-                          eyeShape: QrEyeShape.square, color: K.navy),
+                          eyeShape: QrEyeShape.square, color: T.text),
                       dataModuleStyle: const QrDataModuleStyle(
                           dataModuleShape: QrDataModuleShape.square,
-                          color: K.navy),
+                          color: T.text),
                     ),
                     const SizedBox(height: 10),
                     Text(_token,
-                        style: const TextStyle(
-                            color: K.creamMuted, fontSize: 12)),
+                        style: const TextStyle(color: T.subtext, fontSize: 12)),
                   ],
                 ),
               ),
             ),
             const SizedBox(height: 18),
             const Text(
-                'Have your friend open Kalam and scan this. Their 7-day full '
+                'Have your friend open Taki·Taki and scan this. Their 7-day full '
                 'access starts when they scan.',
                 textAlign: TextAlign.center,
-                style: TextStyle(color: K.cream, fontSize: 15, height: 1.5)),
+                style: TextStyle(color: T.text, fontSize: 15, height: 1.5)),
           ],
         ],
       ),

@@ -26,6 +26,7 @@ class TakiFrame extends StatelessWidget {
     this.trailing,
     this.subtitle,
     this.headerColor,
+    this.neutral = false,
   });
 
   final Color color;
@@ -36,6 +37,9 @@ class TakiFrame extends StatelessWidget {
   final String? subtitle;
   final Color? headerColor;
 
+  /// Settings uses a plain surface header (not a function color).
+  final bool neutral;
+
   @override
   Widget build(BuildContext context) {
     final double topPad = MediaQuery.of(context).padding.top;
@@ -43,8 +47,8 @@ class TakiFrame extends StatelessWidget {
     // "Highlighted", not solid: a soft pale tint of the function color for the
     // band, with the title/controls in a strong (darkened) version of that same
     // color — same hue, much easier on the eyes than a stark saturated block.
-    final Color band = Color.lerp(src, Colors.white, 0.74)!;
-    final Color onBand = Color.lerp(src, Colors.black, 0.30)!;
+    final Color band = neutral ? T.surface : Color.lerp(src, Colors.white, 0.74)!;
+    final Color onBand = neutral ? T.text : Color.lerp(src, Colors.black, 0.30)!;
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.dark.copyWith(
         statusBarColor: Colors.transparent,

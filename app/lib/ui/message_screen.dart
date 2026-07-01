@@ -11,8 +11,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../app_prefs.dart';
-import '../brand.dart';
 import '../languages.dart';
+import '../taki.dart';
 import '../pipeline/adapters/file_speech_recognizer.dart';
 import '../pipeline/adapters/google_cloud_translator.dart';
 import '../pipeline/adapters/google_cloud_tts.dart';
@@ -24,6 +24,7 @@ import '../pipeline/pipeline_events.dart';
 import '../pipeline/synthesizer.dart';
 import '../pipeline/translator.dart';
 import '../saved/saved_store.dart';
+import 'taki_ui.dart';
 
 class MessageScreen extends StatefulWidget {
   const MessageScreen({
@@ -49,6 +50,7 @@ class MessageScreen extends StatefulWidget {
 }
 
 class _MessageScreenState extends State<MessageScreen> {
+  static final Color _c = takiFn('message').base; // orange
   final TextEditingController _input = TextEditingController();
   late String _from = widget.theirLang; // language of the message I received
   late String _into = widget.myLang; // my language
@@ -121,8 +123,9 @@ class _MessageScreenState extends State<MessageScreen> {
   }
 
   Future<void> _pickLang({required bool from}) async {
-    final String? code = await kLanguageSheet(context,
+    final String? code = await takiLanguageSheet(context,
         current: from ? _from : _into,
+        accent: _c,
         title: from ? 'Message is in' : 'Translate into');
     if (code == null) return;
     setState(() {
@@ -285,7 +288,8 @@ class _MessageScreenState extends State<MessageScreen> {
   }
 
   Widget _boxIcon(IconData icon, String label, VoidCallback? onTap,
-      {Color color = K.blue}) {
+      {Color? color}) {
+    final Color c = color ?? _c;
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(10),
@@ -296,10 +300,10 @@ class _MessageScreenState extends State<MessageScreen> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(icon, color: color, size: 26),
+              Icon(icon, color: c, size: 24),
               Text(label,
                   style: TextStyle(
-                      color: color, fontSize: 11, fontWeight: FontWeight.w600)),
+                      color: c, fontSize: 11, fontWeight: FontWeight.w700)),
             ],
           ),
         ),
@@ -309,16 +313,17 @@ class _MessageScreenState extends State<MessageScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return KFrame(
+    return TakiFrame(
+      color: _c,
       title: 'Message',
-      onBack: () => Navigator.of(context).pop(),
       body: Padding(
-        padding: const EdgeInsets.fromLTRB(12, 6, 12, 12),
+        padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
         child: Column(
           children: [
-            KLangBar(
+            TakiLangBar(
               left: languageName(_from),
               right: languageName(_into),
+              color: _c,
               onTapLeft: () => _pickLang(from: true),
               onTapRight: () => _pickLang(from: false),
               onSwap: () {
@@ -332,15 +337,56 @@ class _MessageScreenState extends State<MessageScreen> {
                 if (_input.text.trim().isNotEmpty) unawaited(_translate());
               },
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: 6),
             // Their message goes in here.
             Expanded(child: _inputBox()),
             const SizedBox(height: 10),
             // The translation appears here automatically.
             Expanded(child: _resultBox()),
+            const SizedBox(height: 10),
+            _footer(),
           ],
         ),
       ),
+    );
+  }
+
+  Widget _footer() {
+    final bool has = _result.isNotEmpty;
+    return Row(
+      children: [
+        Expanded(
+          child: TakiButton(
+            color: _c,
+            filled: false,
+            height: 50,
+            icon: _speaking ? Icons.volume_up_rounded : Icons.volume_up_outlined,
+            label: 'Read',
+            onTap: has && !_speaking ? _readAloud : null,
+          ),
+        ),
+        const SizedBox(width: 10),
+        Expanded(
+          child: TakiButton(
+            color: _c,
+            filled: false,
+            height: 50,
+            icon: Icons.copy_rounded,
+            label: 'Copy',
+            onTap: has ? _copy : null,
+          ),
+        ),
+        const SizedBox(width: 10),
+        Expanded(
+          child: TakiButton(
+            color: _c,
+            height: 50,
+            icon: Icons.bookmark_add_rounded,
+            label: 'Save',
+            onTap: has ? _save : null,
+          ),
+        ),
+      ],
     );
   }
 
@@ -348,13 +394,21 @@ class _MessageScreenState extends State<MessageScreen> {
     final bool hasText = _input.text.isNotEmpty;
     return Container(
       decoration: BoxDecoration(
-        color: K.cream,
-        borderRadius: BorderRadius.circular(K.rBox),
-        border: Border.all(color: K.gold, width: K.boxBorder),
+        color: T.surface,
+        borderRadius: BorderRadius.circular(T.rCard),
+        border: Border.all(color: _c, width: 1.5),
       ),
-      padding: const EdgeInsets.fromLTRB(14, 10, 8, 4),
+      padding: const EdgeInsets.fromLTRB(14, 12, 8, 4),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          Text('MESSAGE · ${languageName(_from).toUpperCase()}',
+              style: TextStyle(
+                  color: _c,
+                  fontFamily: 'Manrope',
+                  fontSize: 10,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: 0.6)),
           Expanded(
             child: TextField(
               controller: _input,
@@ -364,31 +418,32 @@ class _MessageScreenState extends State<MessageScreen> {
               textAlignVertical: TextAlignVertical.top,
               keyboardType: TextInputType.multiline,
               style: const TextStyle(
-                  color: K.navy,
-                  fontSize: 23,
+                  color: T.text,
+                  fontSize: 21,
                   height: 1.35,
-                  fontWeight: FontWeight.w500),
+                  fontWeight: FontWeight.w600),
               decoration: const InputDecoration(
                 border: InputBorder.none,
                 isCollapsed: true,
+                contentPadding: EdgeInsets.only(top: 8),
                 hintText: 'Tap to type — or paste a message',
-                hintStyle: TextStyle(color: K.creamMuted, fontSize: 19),
+                hintStyle: TextStyle(color: T.subtext, fontSize: 18),
               ),
               onChanged: _onInputChanged,
             ),
           ),
           Row(
             children: [
-              _boxIcon(Icons.content_paste, 'Paste', _pasteFromClipboard),
-              _boxIcon(_transcribing ? Icons.hourglass_top : Icons.mic, 'Voice',
-                  _transcribing ? null : _pickVoice),
+              _boxIcon(Icons.content_paste_rounded, 'Paste', _pasteFromClipboard),
+              _boxIcon(_transcribing ? Icons.hourglass_top_rounded : Icons.mic_rounded,
+                  'Voice', _transcribing ? null : _pickVoice),
               const Spacer(),
               if (hasText)
-                _boxIcon(Icons.clear, 'Clear', () {
+                _boxIcon(Icons.clear_rounded, 'Clear', () {
                   _debounce?.cancel();
                   _input.clear();
                   setState(() => _result = '');
-                }, color: K.creamMuted),
+                }, color: T.subtext),
             ],
           ),
         ],
@@ -400,48 +455,36 @@ class _MessageScreenState extends State<MessageScreen> {
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
-        color: K.cream,
-        borderRadius: BorderRadius.circular(K.rBox),
-        border: Border.all(color: K.gold, width: K.boxBorder),
+        color: _c.withValues(alpha: 0.10),
+        borderRadius: BorderRadius.circular(T.rCard),
+        border: Border.all(color: _c, width: 1.5),
       ),
-      padding: const EdgeInsets.fromLTRB(14, 10, 8, 6),
+      padding: const EdgeInsets.fromLTRB(14, 12, 14, 10),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-              Text(languageName(_into).toUpperCase(),
-                  style: const TextStyle(
-                      color: K.gold,
-                      fontSize: 12,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: 0.5)),
-              const Spacer(),
-              if (_result.isNotEmpty) ...[
-                _boxIcon(Icons.copy, 'Copy', _copy),
-                _boxIcon(
-                    _speaking ? Icons.volume_up : Icons.volume_up_outlined,
-                    'Hear',
-                    _speaking ? null : _readAloud),
-                _boxIcon(Icons.bookmark_add_outlined, 'Save', _save),
-              ],
-            ],
-          ),
-          const SizedBox(height: 4),
+          Text('TRANSLATION · ${languageName(_into).toUpperCase()}',
+              style: TextStyle(
+                  color: _c,
+                  fontFamily: 'Manrope',
+                  fontSize: 10,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: 0.6)),
+          const SizedBox(height: 6),
           Expanded(
             child: SingleChildScrollView(
               child: _translating
                   ? const Text('Translating…',
-                      style: TextStyle(color: K.creamMuted, fontSize: 18))
+                      style: TextStyle(color: T.subtext, fontSize: 18))
                   : _result.isEmpty
                       ? const Text('The translation will appear here.',
-                          style: TextStyle(color: K.creamMuted, fontSize: 18))
+                          style: TextStyle(color: T.subtext, fontSize: 18))
                       : SelectableText(_result,
                           style: const TextStyle(
-                              color: K.navy,
-                              fontSize: 25,
+                              color: T.text,
+                              fontSize: 24,
                               height: 1.35,
-                              fontWeight: FontWeight.w600)),
+                              fontWeight: FontWeight.w700)),
             ),
           ),
         ],
