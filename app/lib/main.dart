@@ -31,11 +31,12 @@ import 'pipeline/adapters/offline_translator.dart';
 import 'pipeline/adapters/sherpa_recognizer.dart';
 import 'pipeline/adapters/phrasebook_translator.dart';
 import 'pipeline/adapters/platform_speech_recognizer.dart';
-import 'brand.dart';
+import 'taki.dart';
 import 'turn/turn_machine.dart';
 import 'ui/first_run_screen.dart';
 import 'ui/home_hub_screen.dart';
 import 'ui/message_screen.dart';
+import 'ui/splash_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -60,6 +61,7 @@ class TranslationApp extends StatefulWidget {
 
 class _TranslationAppState extends State<TranslationApp> {
   TurnMachine? _machine;
+  bool _showSplash = true; // brand splash on cold launch (3s / tap to skip)
   // Bundled offline recognizer (sherpa-onnx) — created once, reused across rebuilds.
   late final SherpaRecognizer _sherpa = SherpaRecognizer(offlineModelStore);
   final GlobalKey<NavigatorState> _navKey = GlobalKey<NavigatorState>();
@@ -193,17 +195,22 @@ class _TranslationAppState extends State<TranslationApp> {
   Widget build(BuildContext context) {
     final TurnMachine? machine = _machine;
     return MaterialApp(
-      title: 'Kalam',
+      title: 'Taki·Taki',
       debugShowCheckedModeBanner: false,
       navigatorKey: _navKey,
-      theme: kalamTheme(),
-      home: machine == null
-          ? FirstRunScreen(onPicked: _onFirstRunPicked)
-          : HomeHubScreen(
-              machine: machine,
-              prefs: widget.prefs,
-              phrasebook: widget.phrasebook,
-            ),
+      theme: takiTheme(),
+      home: _showSplash
+          ? SplashScreen(
+              onDone: () {
+                if (mounted) setState(() => _showSplash = false);
+              })
+          : (machine == null
+              ? FirstRunScreen(onPicked: _onFirstRunPicked)
+              : HomeHubScreen(
+                  machine: machine,
+                  prefs: widget.prefs,
+                  phrasebook: widget.phrasebook,
+                )),
     );
   }
 }

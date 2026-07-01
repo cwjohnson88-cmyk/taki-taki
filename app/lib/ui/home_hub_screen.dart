@@ -1,14 +1,15 @@
-/// Kalam home hub — the app's entry screen. Big language switcher + a grid of
-/// large color-coded icon tiles that launch each mode. Designed stress-first:
-/// big targets, clear icons, legible labels.
+/// Taki·Taki home hub — the entry screen. Logo header, a "you speak / translate
+/// to" switcher, and the rainbow grid of ten color-coded function tiles. Design:
+/// design_handoff_taki_taki/README.md.
 library;
 
 import 'package:flutter/material.dart';
 
 import '../app_prefs.dart';
-import '../brand.dart';
+import '../brand.dart' show kLanguageSheet;
 import '../languages.dart';
 import '../phrasebook/phrasebook.dart';
+import '../taki.dart';
 import '../turn/turn_machine.dart';
 import 'ambient_screen.dart';
 import 'flashcards_screen.dart';
@@ -21,56 +22,6 @@ import 'seminar_screen.dart';
 import 'settings_screen.dart';
 import 'take_turns_screen.dart';
 import 'teaching_screen.dart';
-
-/// A phone silhouette: white (cream) screen, blue border, thicker blue bars top
-/// and bottom, with a cream "home" dot centered in the bottom blue footer.
-class _PhoneShape extends StatelessWidget {
-  const _PhoneShape();
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: 38,
-      height: 64,
-      decoration: BoxDecoration(
-        color: K.cream,
-        borderRadius: BorderRadius.circular(9),
-        border: Border.all(color: K.blue, width: 3),
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          const SizedBox(height: 9, child: ColoredBox(color: K.blue)),
-          const Spacer(),
-          Container(
-            height: 14,
-            color: K.blue,
-            alignment: Alignment.center,
-            child: const SizedBox(
-              width: 7,
-              height: 7,
-              child: DecoratedBox(
-                  decoration:
-                      BoxDecoration(color: K.cream, shape: BoxShape.circle)),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-/// Two (taller) phones with a chain link between them.
-const Widget _phoneLinkIcon = Row(
-  mainAxisSize: MainAxisSize.min,
-  children: [
-    _PhoneShape(),
-    SizedBox(width: 3),
-    Icon(Icons.link, color: K.blue, size: 26),
-    SizedBox(width: 3),
-    _PhoneShape(),
-  ],
-);
 
 class HomeHubScreen extends StatelessWidget {
   const HomeHubScreen({
@@ -100,152 +51,230 @@ class HomeHubScreen extends StatelessWidget {
     }
   }
 
+  Widget _screenFor(BuildContext context, String key) {
+    switch (key) {
+      case 'quickchat':
+        return TakeTurnsScreen(
+            machine: machine, prefs: prefs, phrasebook: phrasebook);
+      case 'phonelink':
+        return PairedScreen(prefs: prefs, myLang: machine.myLang);
+      case 'seminar':
+        return SeminarScreen(prefs: prefs, myLang: machine.myLang);
+      case 'interpreter':
+        return InterpreterScreen(
+            prefs: prefs, langA: machine.myLang, langB: machine.theirLang);
+      case 'camera':
+        return LiveOcrScreen(
+            myLang: machine.myLang,
+            theirLang: machine.theirLang,
+            apiKey: prefs.googleApiKey);
+      case 'listen':
+        return AmbientScreen(
+            prefs: prefs,
+            sourceLang: machine.theirLang,
+            targetLang: machine.myLang);
+      case 'learn':
+        return TeachingScreen(
+            prefs: prefs,
+            phrasebook: phrasebook,
+            myLang: machine.myLang,
+            theirLang: machine.theirLang);
+      case 'message':
+        return MessageScreen(
+            prefs: prefs, myLang: machine.myLang, theirLang: machine.theirLang);
+      case 'saved':
+        return SavedScreen(prefs: prefs);
+      case 'flashcards':
+        return FlashcardsScreen(prefs: prefs, lang: machine.theirLang);
+    }
+    return const SizedBox.shrink();
+  }
+
   @override
   Widget build(BuildContext context) {
     return AnimatedBuilder(
       animation: machine,
       builder: (context, _) {
-        return KFrame(
-          title: 'Kalam',
-          titleWidget: const Text('Kalam',
-              style: TextStyle(
-                  color: K.cream,
-                  fontSize: 22,
-                  fontWeight: FontWeight.w600,
-                  letterSpacing: 1)),
-          trailing: InkWell(
-            onTap: () =>
-                _push(context, SettingsScreen(prefs: prefs, machine: machine)),
-            borderRadius: BorderRadius.circular(24),
-            child: const Icon(Icons.settings, color: K.gold, size: 44),
-          ),
-          body: Column(
-            children: [
-              KLangBar(
-                left: languageName(machine.myLang),
-                right: languageName(machine.theirLang),
-                onTapLeft: () => _pickLanguage(context, mine: true),
-                onTapRight: () => _pickLanguage(context, mine: false),
-                onSwap: machine.swapLanguages,
-              ),
-              Expanded(
-                child: LayoutBuilder(
-                  builder: (context, constraints) {
-                    // Size the tiles so all four rows fit in the frame — no scroll.
-                    const int cols = 2;
-                    const int rows = 5;
-                    const double pad = 12;
-                    const double gap = 12;
-                    final double tileW =
-                        (constraints.maxWidth - pad * 2 - gap * (cols - 1)) / cols;
-                    final double tileH =
-                        (constraints.maxHeight - pad * 2 - gap * (rows - 1)) / rows;
-                    return GridView.count(
-                      physics: const NeverScrollableScrollPhysics(),
-                      padding: const EdgeInsets.all(pad),
-                      crossAxisCount: cols,
-                      mainAxisSpacing: gap,
-                      crossAxisSpacing: gap,
-                      childAspectRatio: tileH <= 0 ? 1.0 : tileW / tileH,
-                      children: [
-                    KTile(
-                      icon: kBubblesIcon(size: 80),
-                      label: 'Quick Chat',
-                      onTap: () => _push(
-                          context,
-                          TakeTurnsScreen(
-                              machine: machine,
-                              prefs: prefs,
-                              phrasebook: phrasebook)),
-                    ),
-                    KTile(
-                      icon: _phoneLinkIcon,
-                      label: 'Phone Link',
-                      onTap: () => _push(context,
-                          PairedScreen(prefs: prefs, myLang: machine.myLang)),
-                    ),
-                    KTile(
-                      icon: const Icon(Icons.campaign, color: K.blue, size: 64),
-                      label: 'Seminar',
-                      onTap: () => _push(context,
-                          SeminarScreen(prefs: prefs, myLang: machine.myLang)),
-                    ),
-                    KTile(
-                      icon: const Icon(Icons.earbuds, color: K.blue, size: 56),
-                      label: 'Interpreter',
-                      onTap: () => _push(
-                          context,
-                          InterpreterScreen(
-                              prefs: prefs,
-                              langA: machine.myLang,
-                              langB: machine.theirLang)),
-                    ),
-                    KTile(
-                      icon: const Icon(Icons.photo_camera, color: K.blue, size: 60),
-                      label: 'Camera',
-                      onTap: () => _push(
-                          context,
-                          LiveOcrScreen(
-                              myLang: machine.myLang,
-                              theirLang: machine.theirLang,
-                              apiKey: prefs.googleApiKey)),
-                    ),
-                    KTile(
-                      icon: const Icon(Icons.hearing, color: K.blue, size: 60),
-                      label: 'Listen',
-                      onTap: () => _push(
-                          context,
-                          AmbientScreen(
-                              prefs: prefs,
-                              sourceLang: machine.theirLang,
-                              targetLang: machine.myLang)),
-                    ),
-                    KTile(
-                      icon: const Icon(Icons.lightbulb_outline,
-                          color: K.blue, size: 60),
-                      label: 'Learn',
-                      onTap: () => _push(
-                          context,
-                          TeachingScreen(
-                              prefs: prefs,
-                              phrasebook: phrasebook,
-                              myLang: machine.myLang,
-                              theirLang: machine.theirLang)),
-                    ),
-                    KTile(
-                      icon: const Icon(Icons.translate, color: K.blue, size: 60),
-                      label: 'Message',
-                      onTap: () => _push(
-                          context,
-                          MessageScreen(
-                              prefs: prefs,
-                              myLang: machine.myLang,
-                              theirLang: machine.theirLang)),
-                    ),
-                    KTile(
-                      icon: const Icon(Icons.bookmarks_outlined,
-                          color: K.blue, size: 56),
-                      label: 'Saved',
-                      onTap: () => _push(context, SavedScreen(prefs: prefs)),
-                    ),
-                    KTile(
-                      icon: const Icon(Icons.style_outlined,
-                          color: K.blue, size: 56),
-                      label: 'Flashcards',
-                      onTap: () => _push(
-                          context,
-                          FlashcardsScreen(
-                              prefs: prefs, lang: machine.theirLang)),
-                    ),
-                      ],
-                    );
-                  },
-                ),
-              ),
-            ],
+        return Scaffold(
+          backgroundColor: T.bg,
+          body: SafeArea(
+            child: Column(
+              children: [
+                _header(context),
+                _switcher(context),
+                Expanded(child: _grid(context)),
+              ],
+            ),
           ),
         );
       },
+    );
+  }
+
+  Widget _header(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 8, 10, 8),
+      child: Row(
+        children: [
+          const TakiLogo(size: 34),
+          const SizedBox(width: 9),
+          const TakiWordmark(fontSize: 20),
+          const Spacer(),
+          IconButton(
+            onPressed: () =>
+                _push(context, SettingsScreen(prefs: prefs, machine: machine)),
+            icon: const Icon(Icons.settings_rounded, color: T.subtext, size: 28),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _switcher(BuildContext context) {
+    return Container(
+      margin: const EdgeInsets.fromLTRB(16, 0, 16, 10),
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 10),
+      decoration: BoxDecoration(
+        color: T.surface,
+        borderRadius: BorderRadius.circular(T.rCard),
+        border: Border.all(color: T.border),
+      ),
+      child: Row(
+        children: [
+          Expanded(
+              child: _switcherSide(
+                  'YOU SPEAK', languageName(machine.myLang),
+                  () => _pickLanguage(context, mine: true))),
+          InkWell(
+            onTap: machine.swapLanguages,
+            borderRadius: BorderRadius.circular(12),
+            child: Container(
+              width: 40,
+              height: 40,
+              decoration: BoxDecoration(
+                  color: const Color(0xFFEEF0FE),
+                  borderRadius: BorderRadius.circular(12)),
+              child: const Icon(Icons.swap_horiz_rounded,
+                  color: T.indigo, size: 24),
+            ),
+          ),
+          Expanded(
+              child: _switcherSide(
+                  'TRANSLATE TO', languageName(machine.theirLang),
+                  () => _pickLanguage(context, mine: false))),
+        ],
+      ),
+    );
+  }
+
+  Widget _switcherSide(String label, String value, VoidCallback onTap) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(10),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Text(label,
+                style: const TextStyle(
+                    fontFamily: 'Manrope',
+                    fontSize: 9,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 0.8,
+                    color: T.subtext)),
+            const SizedBox(height: 2),
+            Text(value,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                    fontFamily: 'Sora',
+                    fontSize: 17,
+                    fontWeight: FontWeight.w700,
+                    color: T.text)),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _grid(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        const int cols = 2, rows = 5;
+        const double pad = 16, gap = 10;
+        final double tileW =
+            (constraints.maxWidth - pad * 2 - gap * (cols - 1)) / cols;
+        final double tileH =
+            (constraints.maxHeight - pad * 2 - gap * (rows - 1)) / rows;
+        return GridView.count(
+          physics: const NeverScrollableScrollPhysics(),
+          padding: const EdgeInsets.all(pad),
+          crossAxisCount: cols,
+          mainAxisSpacing: gap,
+          crossAxisSpacing: gap,
+          childAspectRatio: tileH <= 0 ? 1.0 : tileW / tileH,
+          children: [
+            for (final TakiFn f in kFunctions)
+              _FnTile(fn: f, onTap: () => _push(context, _screenFor(context, f.key))),
+          ],
+        );
+      },
+    );
+  }
+}
+
+/// A rainbow gradient function tile: gradient fill, colored drop shadow, white
+/// icon + white label near the bottom-left.
+class _FnTile extends StatelessWidget {
+  const _FnTile({required this.fn, required this.onTap});
+  final TakiFn fn;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: Colors.transparent,
+      borderRadius: BorderRadius.circular(T.rTile),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(T.rTile),
+        child: Ink(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: const Alignment(-0.3, -1),
+              end: const Alignment(0.3, 1),
+              colors: [fn.top, fn.base],
+            ),
+            borderRadius: BorderRadius.circular(T.rTile),
+            boxShadow: [
+              BoxShadow(
+                  color: fn.base.withValues(alpha: 0.33),
+                  blurRadius: 14,
+                  offset: const Offset(0, 6)),
+            ],
+          ),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                    child: Center(
+                        child: Icon(fn.icon, color: Colors.white, size: 34))),
+                Text(fn.label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                        fontFamily: 'Manrope',
+                        color: Colors.white,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w800)),
+              ],
+            ),
+          ),
+        ),
+      ),
     );
   }
 }
