@@ -1,21 +1,22 @@
-/// Talk (take-turns) — two people share one phone, tapping turns. Styled to the
-/// Kalam look. Wires the [TurnMachine] to: a language switcher, a live dual
-/// transcript (heard + translation), a recording indicator (COMPLIANCE — visible
-/// whenever the mic captures), a guest-gender toggle, and per-direction talk
-/// buttons. Owner gender + other modes live elsewhere (Settings / the hub).
+/// Quick Chat (take-turns) — two people share one phone, tapping turns. Wears the
+/// indigo function color. Wires the [TurnMachine] to: a mini language switcher, a
+/// live dual transcript (heard + translation), the RECORDING pill (COMPLIANCE —
+/// visible whenever the mic captures), a guest-gender chip, and per-direction talk
+/// buttons ("them" outlined, "you" filled). Tap a card to replay it.
 library;
 
 import 'package:flutter/material.dart';
 
 import '../app_prefs.dart';
-import '../brand.dart';
 import '../languages.dart';
 import '../phrasebook/phrasebook.dart';
 import '../phrasebook/thai_gender.dart';
 import '../saved/conversation_saver.dart';
 import '../saved/saved_store.dart';
+import '../taki.dart';
 import '../turn/turn_machine.dart';
 import '../turn/turn_state.dart';
+import 'taki_ui.dart';
 
 class TakeTurnsScreen extends StatefulWidget {
   const TakeTurnsScreen({
@@ -34,6 +35,7 @@ class TakeTurnsScreen extends StatefulWidget {
 }
 
 class _TakeTurnsScreenState extends State<TakeTurnsScreen> {
+  static final Color _c = takiFn('quickchat').base; // indigo
   TurnMachine get machine => widget.machine;
   SavedStore? _saved;
 
@@ -41,6 +43,15 @@ class _TakeTurnsScreenState extends State<TakeTurnsScreen> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) => machine.prepareSession());
+  }
+
+  Future<void> _pickLanguage(
+      {required String title,
+      required String current,
+      required void Function(String) onPick}) async {
+    final String? selected = await takiLanguageSheet(context,
+        current: current, title: title, accent: _c);
+    if (selected != null) onPick(selected);
   }
 
   /// Offline / no-mic fallback: type a message, pick which language it's in, and
@@ -55,34 +66,32 @@ class _TakeTurnsScreenState extends State<TakeTurnsScreen> {
           Widget pick(String label, bool active, VoidCallback onTap) => Expanded(
                 child: InkWell(
                   onTap: onTap,
-                  borderRadius: BorderRadius.circular(K.rPill),
+                  borderRadius: BorderRadius.circular(T.rPill),
                   child: Container(
                     margin: const EdgeInsets.symmetric(horizontal: 3),
                     padding: const EdgeInsets.symmetric(vertical: 9),
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
-                      color: active ? K.gold : Colors.transparent,
-                      borderRadius: BorderRadius.circular(K.rPill),
-                      border: Border.all(color: K.gold, width: K.boxBorder),
+                      color: active ? _c : Colors.transparent,
+                      borderRadius: BorderRadius.circular(T.rPill),
+                      border: Border.all(color: _c, width: 2),
                     ),
                     child: Text(label,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                            color: active ? K.navy : K.creamMuted,
+                            color: active ? Colors.white : _c,
                             fontSize: 14,
                             fontWeight: FontWeight.w700)),
                   ),
                 ),
               );
           return AlertDialog(
-            backgroundColor: K.cream,
+            backgroundColor: T.surface,
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(K.rBox),
-              side: const BorderSide(color: K.gold, width: K.boxBorder),
-            ),
+                borderRadius: BorderRadius.circular(T.rCard)),
             title: const Text('Type a message',
-                style: TextStyle(color: K.navy, fontWeight: FontWeight.w700)),
+                style: TextStyle(color: T.text, fontWeight: FontWeight.w800)),
             content: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -99,17 +108,17 @@ class _TakeTurnsScreenState extends State<TakeTurnsScreen> {
                   minLines: 1,
                   maxLines: 4,
                   textCapitalization: TextCapitalization.sentences,
-                  style: const TextStyle(color: K.navy),
+                  style: const TextStyle(color: T.text),
                   onSubmitted: (String v) => Navigator.pop(ctx, v.trim()),
                   decoration: InputDecoration(
                     hintText: 'Type here…',
-                    hintStyle: const TextStyle(color: K.creamMuted),
+                    hintStyle: const TextStyle(color: T.subtext),
                     enabledBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(K.rBox),
-                        borderSide: const BorderSide(color: K.gold)),
+                        borderRadius: BorderRadius.circular(T.rCard),
+                        borderSide: const BorderSide(color: T.border)),
                     focusedBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(K.rBox),
-                        borderSide: const BorderSide(color: K.blue, width: 2)),
+                        borderRadius: BorderRadius.circular(T.rCard),
+                        borderSide: BorderSide(color: _c, width: 2)),
                   ),
                 ),
               ],
@@ -118,13 +127,12 @@ class _TakeTurnsScreenState extends State<TakeTurnsScreen> {
               TextButton(
                 onPressed: () => Navigator.pop(ctx),
                 child: const Text('Cancel',
-                    style: TextStyle(color: K.navyMuted)),
+                    style: TextStyle(color: T.subtext)),
               ),
               TextButton(
                 onPressed: () => Navigator.pop(ctx, ctl.text.trim()),
-                child: const Text('Send',
-                    style:
-                        TextStyle(color: K.blue, fontWeight: FontWeight.w700)),
+                child: Text('Send',
+                    style: TextStyle(color: _c, fontWeight: FontWeight.w800)),
               ),
             ],
           );
@@ -162,87 +170,112 @@ class _TakeTurnsScreenState extends State<TakeTurnsScreen> {
       listenable: machine,
       builder: (context, _) {
         final bool idle = machine.state == TurnState.idle;
-        return KFrame(
+        return TakiFrame(
+          color: _c,
           title: 'Quick Chat',
-          onBack: () => Navigator.of(context).pop(),
           trailing: _GuestGender(machine: machine),
           body: machine.state == TurnState.preparing
               ? const _PreparingView()
               : Column(
                   children: [
-                    KLangBar(
-                      left: languageName(machine.myLang),
-                      right: languageName(machine.theirLang),
+                    TakiLangBar(
+                      left: languageName(machine.theirLang),
+                      right: languageName(machine.myLang),
+                      color: _c,
                       onTapLeft: idle
-                          ? () => _pickLanguage(context,
-                              title: 'Your language',
-                              current: machine.myLang,
-                              onPick: machine.setMyLang)
-                          : null,
-                      onTapRight: idle
-                          ? () => _pickLanguage(context,
+                          ? () => _pickLanguage(
                               title: 'Their language',
                               current: machine.theirLang,
                               onPick: machine.setTheirLang)
                           : null,
+                      onTapRight: idle
+                          ? () => _pickLanguage(
+                              title: 'Your language',
+                              current: machine.myLang,
+                              onPick: machine.setMyLang)
+                          : null,
                       onSwap: idle ? machine.swapLanguages : null,
                     ),
-                    _RecordingIndicator(isRecording: machine.isRecording),
+                    SizedBox(
+                      height: 34,
+                      child: Center(
+                        child: machine.isRecording
+                            ? const RecordingPill()
+                            : const SizedBox.shrink(),
+                      ),
+                    ),
                     Expanded(
                       child: Padding(
-                        padding: const EdgeInsets.fromLTRB(14, 4, 14, 4),
-                        child: _DualTranscript(
-                          sourceLabel: languageName(
-                              machine.currentTurn?.sourceLang ?? machine.myLang),
-                          targetLabel: languageName(
-                              machine.currentTurn?.targetLang ?? machine.theirLang),
-                          sourceText: machine.sourceText,
-                          targetText: machine.targetText,
-                          onReplaySource: () => machine.replay(machine.sourceText,
-                              machine.currentTurn?.sourceLang ?? machine.myLang),
-                          onReplayTarget: () => machine.replay(machine.targetText,
-                              machine.currentTurn?.targetLang ??
-                                  machine.theirLang),
+                        padding: const EdgeInsets.fromLTRB(16, 2, 16, 4),
+                        child: Column(
+                          children: [
+                            Expanded(
+                              child: TakiMetaCard(
+                                color: _c,
+                                meta: 'Heard · '
+                                    '${languageName(machine.currentTurn?.sourceLang ?? machine.myLang)}',
+                                text: machine.sourceText,
+                                expand: true,
+                                onReplay: () => machine.replay(
+                                    machine.sourceText,
+                                    machine.currentTurn?.sourceLang ??
+                                        machine.myLang),
+                              ),
+                            ),
+                            const SizedBox(height: 12),
+                            Expanded(
+                              child: TakiMetaCard(
+                                color: _c,
+                                filled: true,
+                                meta: 'Translation · '
+                                    '${languageName(machine.currentTurn?.targetLang ?? machine.theirLang)}',
+                                text: machine.targetText,
+                                expand: true,
+                                onReplay: () => machine.replay(
+                                    machine.targetText,
+                                    machine.currentTurn?.targetLang ??
+                                        machine.theirLang),
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                     ),
                     if (machine.errorMessage != null)
                       Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 16, vertical: 2),
                         child: Text(machine.errorMessage!,
-                            style: const TextStyle(color: K.stop)),
+                            style: const TextStyle(color: T.recText)),
                       ),
-                    if (idle && machine.history.isNotEmpty)
-                      Align(
-                        alignment: Alignment.centerRight,
-                        child: Padding(
-                          padding: const EdgeInsets.fromLTRB(14, 0, 8, 0),
-                          child: TextButton.icon(
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        if (idle && machine.history.isNotEmpty)
+                          TextButton.icon(
                             onPressed: _saveTranscript,
-                            icon: const Icon(Icons.bookmark_add_outlined,
-                                color: K.gold, size: 24),
-                            label: const Text('Save transcript',
+                            icon: Icon(Icons.bookmark_add_outlined,
+                                color: _c, size: 22),
+                            label: Text('Save',
                                 style: TextStyle(
-                                    color: K.gold,
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.w600)),
+                                    color: _c,
+                                    fontSize: 15,
+                                    fontWeight: FontWeight.w700)),
                           ),
+                        TextButton.icon(
+                          onPressed: idle ? _typeMessage : null,
+                          icon: Icon(Icons.keyboard_rounded, color: _c, size: 20),
+                          label: Text('Type instead',
+                              style: TextStyle(
+                                  color: _c,
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w700)),
                         ),
-                      ),
-                    Center(
-                      child: TextButton.icon(
-                        onPressed: idle ? _typeMessage : null,
-                        icon: const Icon(Icons.keyboard, color: K.gold, size: 22),
-                        label: const Text('Type instead',
-                            style: TextStyle(
-                                color: K.gold,
-                                fontSize: 15,
-                                fontWeight: FontWeight.w600)),
-                      ),
+                      ],
                     ),
                     Padding(
-                      padding: const EdgeInsets.fromLTRB(14, 0, 14, 14),
-                      child: _TalkButtons(machine: machine),
+                      padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                      child: _TalkButtons(machine: machine, color: _c),
                     ),
                   ],
                 ),
@@ -252,8 +285,7 @@ class _TakeTurnsScreenState extends State<TakeTurnsScreen> {
   }
 }
 
-/// Guest (partner) gender toggle for the header corner — man | woman. Owner's
-/// gender lives in Settings; this sets who you're talking TO for a quick encounter.
+/// Guest (partner) gender chip in the header — tap to toggle who you're talking TO.
 class _GuestGender extends StatelessWidget {
   const _GuestGender({required this.machine});
   final TurnMachine machine;
@@ -261,168 +293,41 @@ class _GuestGender extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bool female = machine.partnerGender == Gender.female;
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        const Text('GUEST',
-            style: TextStyle(color: K.gold, fontSize: 9, letterSpacing: 0.5)),
-        const SizedBox(height: 2),
-        InkWell(
-          onTap: () => machine
-              .setPartnerGender(female ? Gender.male : Gender.female),
-          borderRadius: BorderRadius.circular(10),
-          child: Container(
-            padding: const EdgeInsets.all(6),
-            decoration: BoxDecoration(
-              color: K.gold,
-              borderRadius: BorderRadius.circular(10),
-              border: Border.all(color: K.gold, width: 2),
-            ),
-            child: Icon(female ? Icons.female : Icons.male,
-                size: 34, color: K.blue),
+    return Material(
+      color: Colors.white.withValues(alpha: 0.22),
+      borderRadius: BorderRadius.circular(14),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: () =>
+            machine.setPartnerGender(female ? Gender.male : Gender.female),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(female ? Icons.female_rounded : Icons.male_rounded,
+                  size: 18, color: Colors.white),
+              const SizedBox(width: 4),
+              const Text('Guest',
+                  style: TextStyle(
+                      color: Colors.white,
+                      fontFamily: 'Manrope',
+                      fontSize: 13,
+                      fontWeight: FontWeight.w800)),
+            ],
           ),
         ),
-      ],
-    );
-  }
-}
-
-/// Bottom-sheet language picker.
-Future<void> _pickLanguage(
-  BuildContext context, {
-  required String title,
-  required String current,
-  required void Function(String) onPick,
-}) async {
-  final String? selected =
-      await kLanguageSheet(context, current: current, title: title);
-  if (selected != null) onPick(selected);
-}
-
-/// COMPLIANCE: visible whenever the mic is capturing.
-class _RecordingIndicator extends StatelessWidget {
-  const _RecordingIndicator({required this.isRecording});
-  final bool isRecording;
-
-  @override
-  Widget build(BuildContext context) {
-    if (!isRecording) return const SizedBox(height: 22);
-    return const Padding(
-      padding: EdgeInsets.symmetric(vertical: 3),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(Icons.fiber_manual_record, color: K.stop, size: 13),
-          SizedBox(width: 6),
-          Text('Recording', style: TextStyle(color: K.stop, fontSize: 13)),
-        ],
       ),
     );
   }
 }
 
-class _DualTranscript extends StatelessWidget {
-  const _DualTranscript({
-    required this.sourceLabel,
-    required this.targetLabel,
-    required this.sourceText,
-    required this.targetText,
-    this.onReplaySource,
-    this.onReplayTarget,
-  });
-  final String sourceLabel;
-  final String targetLabel;
-  final String sourceText;
-  final String targetText;
-  final VoidCallback? onReplaySource;
-  final VoidCallback? onReplayTarget;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Expanded(
-            child: _Pane(
-                label: 'Heard · $sourceLabel',
-                text: sourceText,
-                mine: true,
-                onReplay: onReplaySource)),
-        const SizedBox(height: 12),
-        Expanded(
-            child: _Pane(
-                label: 'Translation · $targetLabel',
-                text: targetText,
-                mine: false,
-                onReplay: onReplayTarget)),
-      ],
-    );
-  }
-}
-
-class _Pane extends StatelessWidget {
-  const _Pane(
-      {required this.label,
-      required this.text,
-      required this.mine,
-      this.onReplay});
-  final String label;
-  final String text;
-  final bool mine;
-  final VoidCallback? onReplay;
-
-  @override
-  Widget build(BuildContext context) {
-    final bool canReplay = onReplay != null && text.isNotEmpty;
-    return InkWell(
-      onTap: canReplay ? onReplay : null,
-      borderRadius: BorderRadius.circular(K.rBox),
-      child: Container(
-        width: double.infinity,
-        padding: const EdgeInsets.all(13),
-        decoration: BoxDecoration(
-          color: mine ? K.blue : K.cream,
-          borderRadius: BorderRadius.circular(K.rBox),
-          border: Border.all(color: K.gold, width: K.boxBorder),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Expanded(
-                  child: Text(label,
-                      style: TextStyle(
-                          color:
-                              mine ? const Color(0xFFE3D4A6) : K.creamMuted,
-                          fontSize: 14,
-                          fontWeight: FontWeight.w600)),
-                ),
-                if (canReplay)
-                  Icon(Icons.volume_up,
-                      color: mine ? const Color(0xFFE3D4A6) : K.blue, size: 20),
-              ],
-            ),
-            const SizedBox(height: 6),
-            Expanded(
-              child: SingleChildScrollView(
-                child: Text(text.isEmpty ? '…' : text,
-                    style: TextStyle(
-                        color: mine ? K.cream : K.navy,
-                        fontSize: 20,
-                        fontWeight: FontWeight.w600)),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-/// Two talk buttons (per-direction). Capturing → a single Stop button.
+/// Two talk buttons (per-direction). "Them" outlined, "you" filled. Capturing →
+/// a single Stop button.
 class _TalkButtons extends StatelessWidget {
-  const _TalkButtons({required this.machine});
+  const _TalkButtons({required this.machine, required this.color});
   final TurnMachine machine;
+  final Color color;
 
   @override
   Widget build(BuildContext context) {
@@ -430,9 +335,9 @@ class _TalkButtons extends StatelessWidget {
     final bool capturing = machine.state == TurnState.capturing;
 
     if (capturing) {
-      return KActionButton(
-        icon: Icons.stop,
-        iconColor: K.stop,
+      return TakiButton(
+        color: T.recDot,
+        icon: Icons.stop_rounded,
         label: 'Stop & translate',
         onTap: machine.endTurn,
       );
@@ -441,22 +346,23 @@ class _TalkButtons extends StatelessWidget {
     return Row(
       children: [
         Expanded(
-          child: KActionButton(
-            icon: Icons.mic,
-            label: languageNativeName(machine.myLang),
-            onTap: idle
-                ? () => machine.startTurn(TurnDirection.mineToTheirs)
-                : null,
+          child: TakiButton(
+            color: color,
+            filled: false,
+            icon: Icons.mic_rounded,
+            label: languageNativeName(machine.theirLang),
+            onTap:
+                idle ? () => machine.startTurn(TurnDirection.theirsToMine) : null,
           ),
         ),
         const SizedBox(width: 12),
         Expanded(
-          child: KActionButton(
-            icon: Icons.mic,
-            label: languageNativeName(machine.theirLang),
-            onTap: idle
-                ? () => machine.startTurn(TurnDirection.theirsToMine)
-                : null,
+          child: TakiButton(
+            color: color,
+            icon: Icons.mic_rounded,
+            label: languageNativeName(machine.myLang),
+            onTap:
+                idle ? () => machine.startTurn(TurnDirection.mineToTheirs) : null,
           ),
         ),
       ],
@@ -470,16 +376,17 @@ class _PreparingView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Center(
+    return Center(
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          CircularProgressIndicator(color: K.gold),
-          SizedBox(height: 16),
-          Text('Preparing offline languages…', style: TextStyle(color: K.cream)),
-          SizedBox(height: 4),
-          Text('One-time download. Works offline afterward.',
-              style: TextStyle(fontSize: 12, color: K.navyMuted)),
+          CircularProgressIndicator(color: takiFn('quickchat').base),
+          const SizedBox(height: 16),
+          const Text('Preparing offline languages…',
+              style: TextStyle(color: T.text, fontWeight: FontWeight.w700)),
+          const SizedBox(height: 4),
+          const Text('One-time download. Works offline afterward.',
+              style: TextStyle(fontSize: 12, color: T.subtext)),
         ],
       ),
     );

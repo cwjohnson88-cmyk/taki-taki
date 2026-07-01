@@ -1,0 +1,581 @@
+/// Shared Taki·Taki screen chrome — the reusable building blocks that carry a
+/// function's color into its screen (header band, buttons, mini language bar,
+/// tinted cards, segmented toggles, tabs) plus the light language picker sheet.
+/// Every function screen is built from these so the look stays consistent.
+///
+/// Design source of truth: design_handoff_taki_taki/README.md.
+library;
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+
+import '../languages.dart';
+import '../taki.dart';
+
+/// A function screen scaffold: a colored header band (the function color) with a
+/// back arrow, centered white title, and an optional trailing widget; the body
+/// sits on the neutral [T.bg]. [headerColor] overrides the band (Seminar uses a
+/// darker amber for legible white text).
+class TakiFrame extends StatelessWidget {
+  const TakiFrame({
+    super.key,
+    required this.color,
+    required this.title,
+    required this.body,
+    this.onBack,
+    this.trailing,
+    this.subtitle,
+    this.headerColor,
+  });
+
+  final Color color;
+  final String title;
+  final Widget body;
+  final VoidCallback? onBack;
+  final Widget? trailing;
+  final String? subtitle;
+  final Color? headerColor;
+
+  @override
+  Widget build(BuildContext context) {
+    final double topPad = MediaQuery.of(context).padding.top;
+    final Color band = headerColor ?? color;
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.light.copyWith(
+        statusBarColor: Colors.transparent,
+        statusBarIconBrightness: Brightness.light,
+      ),
+      child: Scaffold(
+        backgroundColor: T.bg,
+        body: Column(
+          children: [
+            Container(
+              width: double.infinity,
+              color: band,
+              padding: EdgeInsets.only(top: topPad + 6, bottom: 12),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  SizedBox(
+                    height: 46,
+                    child: Stack(
+                      alignment: Alignment.center,
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 60),
+                          child: Text(
+                            title,
+                            textAlign: TextAlign.center,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              fontFamily: 'Sora',
+                              fontWeight: FontWeight.w800,
+                              fontSize: 19,
+                              color: Colors.white,
+                            ),
+                          ),
+                        ),
+                        Align(
+                          alignment: Alignment.centerLeft,
+                          child: _RoundIconButton(
+                            icon: Icons.arrow_back_rounded,
+                            onTap:
+                                onBack ?? () => Navigator.of(context).maybePop(),
+                          ),
+                        ),
+                        if (trailing != null)
+                          Align(
+                            alignment: Alignment.centerRight,
+                            child: Padding(
+                              padding: const EdgeInsets.only(right: 10),
+                              child: trailing,
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                  if (subtitle != null)
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 2, 16, 0),
+                      child: Text(subtitle!,
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                              fontFamily: 'Manrope',
+                              fontSize: 13,
+                              fontWeight: FontWeight.w600,
+                              color: Colors.white.withValues(alpha: 0.85))),
+                    ),
+                ],
+              ),
+            ),
+            Expanded(child: body),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _RoundIconButton extends StatelessWidget {
+  const _RoundIconButton({required this.icon, required this.onTap});
+  final IconData icon;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: 52,
+      child: IconButton(
+        onPressed: onTap,
+        icon: Icon(icon, color: Colors.white, size: 26),
+        splashRadius: 24,
+      ),
+    );
+  }
+}
+
+/// A big primary action button in a function [color]. [filled] = solid color with
+/// white content; otherwise a white surface card with a colored border + content.
+class TakiButton extends StatelessWidget {
+  const TakiButton({
+    super.key,
+    required this.color,
+    required this.label,
+    required this.onTap,
+    this.icon,
+    this.filled = true,
+    this.height = 58,
+  });
+
+  final Color color;
+  final String label;
+  final VoidCallback? onTap;
+  final IconData? icon;
+  final bool filled;
+  final double height;
+
+  @override
+  Widget build(BuildContext context) {
+    final bool enabled = onTap != null;
+    final Color fg = filled ? Colors.white : color;
+    final Widget content = Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (icon != null) ...[
+          Icon(icon, color: fg, size: 24),
+          const SizedBox(width: 8),
+        ],
+        Flexible(
+          child: Text(label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                  fontFamily: 'Manrope',
+                  fontWeight: FontWeight.w800,
+                  fontSize: 16,
+                  color: fg)),
+        ),
+      ],
+    );
+    return Opacity(
+      opacity: enabled ? 1 : 0.5,
+      child: Material(
+        color: filled ? color : T.surface,
+        borderRadius: BorderRadius.circular(T.rPill),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: Container(
+            height: height,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(T.rPill),
+              border: filled ? null : Border.all(color: color, width: 2),
+            ),
+            child: content,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// A compact in-screen language switcher: "them ⇄ you" on a surface card. Tapping
+/// a side opens the picker; the middle button swaps. [color] tints the swap chip.
+class TakiLangBar extends StatelessWidget {
+  const TakiLangBar({
+    super.key,
+    required this.left,
+    required this.right,
+    required this.color,
+    this.onTapLeft,
+    this.onTapRight,
+    this.onSwap,
+  });
+
+  final String left;
+  final String right;
+  final Color color;
+  final VoidCallback? onTapLeft;
+  final VoidCallback? onTapRight;
+  final VoidCallback? onSwap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      margin: const EdgeInsets.fromLTRB(16, 10, 16, 6),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+      decoration: BoxDecoration(
+        color: T.surface,
+        borderRadius: BorderRadius.circular(T.rCard),
+        border: Border.all(color: T.border),
+      ),
+      child: Row(
+        children: [
+          Expanded(child: _side(left, onTapLeft)),
+          Material(
+            color: color.withValues(alpha: 0.12),
+            borderRadius: BorderRadius.circular(11),
+            clipBehavior: Clip.antiAlias,
+            child: InkWell(
+              onTap: onSwap,
+              child: SizedBox(
+                width: 38,
+                height: 38,
+                child: Icon(Icons.swap_horiz_rounded, color: color, size: 22),
+              ),
+            ),
+          ),
+          Expanded(child: _side(right, onTapRight)),
+        ],
+      ),
+    );
+  }
+
+  Widget _side(String value, VoidCallback? onTap) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(10),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+        child: Text(value,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            textAlign: TextAlign.center,
+            style: const TextStyle(
+                fontFamily: 'Sora',
+                fontSize: 16,
+                fontWeight: FontWeight.w700,
+                color: T.text)),
+      ),
+    );
+  }
+}
+
+/// A meta-labeled content card. [filled] = solid [color] with white text (your
+/// side); otherwise a white surface card with colored meta (their side / result).
+/// [tint] optionally fills a surface card with a pale wash of the color.
+class TakiMetaCard extends StatelessWidget {
+  const TakiMetaCard({
+    super.key,
+    required this.color,
+    required this.meta,
+    required this.text,
+    this.filled = false,
+    this.tint = false,
+    this.big = true,
+    this.onReplay,
+    this.expand = false,
+  });
+
+  final Color color;
+  final String meta;
+  final String text;
+  final bool filled;
+  final bool tint;
+  final bool big;
+  final VoidCallback? onReplay;
+  final bool expand;
+
+  @override
+  Widget build(BuildContext context) {
+    final Color bg = filled
+        ? color
+        : tint
+            ? color.withValues(alpha: 0.10)
+            : T.surface;
+    final Color metaColor = filled ? Colors.white.withValues(alpha: 0.85) : color;
+    final Color textColor = filled ? Colors.white : T.text;
+    final bool canReplay = onReplay != null && text.isNotEmpty;
+
+    final Widget inner = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Row(
+          children: [
+            Expanded(
+              child: Text(meta.toUpperCase(),
+                  style: TextStyle(
+                      fontFamily: 'Manrope',
+                      fontSize: 10,
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: 0.6,
+                      color: metaColor)),
+            ),
+            if (canReplay)
+              Icon(Icons.volume_up_rounded, color: metaColor, size: 20),
+          ],
+        ),
+        const SizedBox(height: 6),
+        expand
+            ? Expanded(
+                child: SingleChildScrollView(child: _body(textColor)))
+            : _body(textColor),
+      ],
+    );
+
+    return InkWell(
+      onTap: canReplay ? onReplay : null,
+      borderRadius: BorderRadius.circular(T.rCard),
+      child: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(
+          color: bg,
+          borderRadius: BorderRadius.circular(T.rCard),
+          border: filled ? null : Border.all(color: T.border),
+        ),
+        child: inner,
+      ),
+    );
+  }
+
+  Widget _body(Color textColor) => Text(
+        text.isEmpty ? '…' : text,
+        style: TextStyle(
+            fontFamily: 'Manrope',
+            fontSize: big ? 21 : 15,
+            height: 1.35,
+            fontWeight: big ? FontWeight.w700 : FontWeight.w600,
+            color: textColor),
+      );
+}
+
+/// A segmented two-option toggle (e.g. Host / Join, Female / Male). The active
+/// segment fills with [color].
+class TakiSegmented extends StatelessWidget {
+  const TakiSegmented({
+    super.key,
+    required this.color,
+    required this.options,
+    required this.selected,
+    required this.onSelect,
+  });
+
+  final Color color;
+  final List<String> options;
+  final int selected;
+  final ValueChanged<int> onSelect;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(4),
+      decoration: BoxDecoration(
+        color: T.surface,
+        borderRadius: BorderRadius.circular(T.rPill),
+        border: Border.all(color: T.border),
+      ),
+      child: Row(
+        children: [
+          for (int i = 0; i < options.length; i++)
+            Expanded(
+              child: Material(
+                color: i == selected ? color : Colors.transparent,
+                borderRadius: BorderRadius.circular(T.rPill - 4),
+                clipBehavior: Clip.antiAlias,
+                child: InkWell(
+                  onTap: () => onSelect(i),
+                  child: Container(
+                    height: 40,
+                    alignment: Alignment.center,
+                    child: Text(options[i],
+                        style: TextStyle(
+                            fontFamily: 'Manrope',
+                            fontWeight: FontWeight.w800,
+                            fontSize: 14,
+                            color: i == selected ? Colors.white : T.subtext)),
+                  ),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// A single pill for a horizontal tab bar. Active = solid [color]; else surface.
+class TakiTabPill extends StatelessWidget {
+  const TakiTabPill({
+    super.key,
+    required this.label,
+    required this.active,
+    required this.color,
+    required this.onTap,
+  });
+
+  final String label;
+  final bool active;
+  final Color color;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(right: 8),
+      child: Material(
+        color: active ? color : T.surface,
+        borderRadius: BorderRadius.circular(T.rPill),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 9),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(T.rPill),
+              border: active ? null : Border.all(color: T.border),
+            ),
+            child: Text(label,
+                style: TextStyle(
+                    fontFamily: 'Manrope',
+                    fontWeight: FontWeight.w800,
+                    fontSize: 14,
+                    color: active ? Colors.white : T.subtext)),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The light Taki language picker bottom sheet. Returns the chosen code or null.
+/// [only] optionally restricts the list (e.g. languages with packs).
+Future<String?> takiLanguageSheet(
+  BuildContext context, {
+  required String current,
+  String title = 'Language',
+  Color accent = T.indigo,
+  Iterable<String>? only,
+}) {
+  final List<AppLanguage> langs = kSupportedLanguages
+      .where((l) => only == null || only.contains(l.code))
+      .toList();
+  return showModalBottomSheet<String>(
+    context: context,
+    backgroundColor: T.surface,
+    isScrollControlled: true,
+    shape: const RoundedRectangleBorder(
+      borderRadius: BorderRadius.vertical(top: Radius.circular(T.rSheet)),
+    ),
+    builder: (BuildContext ctx) {
+      return SafeArea(
+        top: false,
+        child: ConstrainedBox(
+          constraints: BoxConstraints(
+              maxHeight: MediaQuery.of(ctx).size.height * 0.78),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const SizedBox(height: 10),
+              Container(
+                width: 40,
+                height: 4,
+                decoration: BoxDecoration(
+                    color: T.border, borderRadius: BorderRadius.circular(2)),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 12, 12, 6),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text(title,
+                          style: const TextStyle(
+                              fontFamily: 'Sora',
+                              fontSize: 18,
+                              fontWeight: FontWeight.w800,
+                              color: T.text)),
+                    ),
+                    IconButton(
+                      onPressed: () => Navigator.pop(ctx),
+                      icon: const Icon(Icons.close_rounded, color: T.subtext),
+                    ),
+                  ],
+                ),
+              ),
+              Flexible(
+                child: ListView.separated(
+                  padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+                  itemCount: langs.length,
+                  separatorBuilder: (_, __) => const SizedBox(height: 6),
+                  itemBuilder: (BuildContext c, int i) {
+                    final AppLanguage l = langs[i];
+                    final bool on = l.code == current;
+                    return Material(
+                      color: on ? accent.withValues(alpha: 0.10) : T.surface,
+                      borderRadius: BorderRadius.circular(T.rCard),
+                      clipBehavior: Clip.antiAlias,
+                      child: InkWell(
+                        onTap: () => Navigator.pop(ctx, l.code),
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 16, vertical: 14),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(T.rCard),
+                            border: Border.all(
+                                color: on
+                                    ? accent.withValues(alpha: 0.55)
+                                    : T.border),
+                          ),
+                          child: Row(
+                            children: [
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(l.name,
+                                        style: const TextStyle(
+                                            fontFamily: 'Sora',
+                                            fontSize: 16,
+                                            fontWeight: FontWeight.w700,
+                                            color: T.text)),
+                                    if (l.nativeName != l.name)
+                                      Text(l.nativeName,
+                                          style: const TextStyle(
+                                              fontFamily: 'Manrope',
+                                              fontSize: 13,
+                                              color: T.subtext)),
+                                  ],
+                                ),
+                              ),
+                              if (on)
+                                Icon(Icons.check_circle_rounded,
+                                    color: accent, size: 24),
+                            ],
+                          ),
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    },
+  );
+}
