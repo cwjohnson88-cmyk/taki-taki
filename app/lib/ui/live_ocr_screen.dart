@@ -735,7 +735,6 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
                               ),
                             ),
                           _topBar(),
-                          if (_blocks.isEmpty) _hint(),
                           _bottomBar(),
                           if (_capturing)
                             Positioned.fill(
@@ -1010,28 +1009,6 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
             ),
             child: const Icon(Icons.camera_alt, color: Colors.white, size: 34),
           ),
-        ),
-      ),
-    );
-  }
-
-  Widget _hint() {
-    final String msg = _from == 'auto'
-        ? tr('cam_hintAuto')
-        : tr('cam_hintPoint');
-    return Positioned(
-      left: 0,
-      right: 0,
-      bottom: 130,
-      child: Center(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 30),
-          child: Text(msg,
-              textAlign: TextAlign.center,
-              style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 17,
-                  backgroundColor: Colors.black54)),
         ),
       ),
     );

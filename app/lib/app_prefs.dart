@@ -22,8 +22,10 @@ class AppPrefs {
   static const String _kListenLangs = 'listen_langs';
   static const String _kThemeMode = 'theme_mode';
 
-  /// Appearance: 'system' (follow OS) | 'light' | 'dark'. Reactive so the app
-  /// root can rebuild when the user changes it in Settings.
+  /// Appearance: 'light' | 'dark' (Settings only offers these two). A stored
+  /// 'system' value from before that toggle dropped the option is still
+  /// honored (falls back to OS brightness — see main.dart) until the user
+  /// picks one explicitly. Reactive so the app root can rebuild on change.
   late final ValueNotifier<String> themeMode =
       ValueNotifier<String>(_prefs.getString(_kThemeMode) ?? 'system');
   Future<void> setThemeMode(String m) async {

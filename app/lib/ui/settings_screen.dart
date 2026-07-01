@@ -13,6 +13,7 @@ import '../languages.dart';
 import '../pipeline/adapters/offline_model_store.dart';
 import '../taki.dart';
 import '../turn/turn_machine.dart';
+import 'app_qr_screen.dart';
 import 'taki_ui.dart';
 
 class SettingsScreen extends StatefulWidget {
@@ -119,6 +120,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
         .push(MaterialPageRoute<void>(builder: (_) => const BuddyPassScreen()));
   }
 
+  void _getApp() {
+    Navigator.of(context)
+        .push(MaterialPageRoute<void>(builder: (_) => const AppQrScreen()));
+  }
+
   @override
   Widget build(BuildContext context) {
     final bool cloudOn = widget.prefs.googleApiKey.isNotEmpty;
@@ -172,7 +178,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
           const SizedBox(height: 10),
           _upgradeCard(),
           const SizedBox(height: 12),
-          _storeRow(Icons.qr_code_2_rounded, tr('buddypass_gift'),
+          _storeRow(Icons.qr_code_2_rounded, tr('getapp_row'),
+              tr('getapp_rowSub'), _getApp),
+          const SizedBox(height: 10),
+          _storeRow(Icons.card_giftcard_rounded, tr('buddypass_gift'),
               tr('buddypass_giftSub'), _buddyPass),
           const SizedBox(height: 16),
         ],
@@ -232,8 +241,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
   /// card's caption (like a form section), not as a 4th segmented option —
   /// a plain label directly above a full-width 3-way pill misread as one.
   Widget _appearanceCard() {
-    const List<String> modes = ['system', 'light', 'dark'];
-    final int sel = modes.indexOf(widget.prefs.themeMode.value).clamp(0, 2);
+    const List<String> modes = ['light', 'dark'];
+    // T.dark is already resolved upstream (main.dart) — including the
+    // fallback for a stored 'system' value from before this toggle dropped
+    // that option — so it's the correct "currently selected" bucket here.
+    final int sel = T.dark ? 1 : 0;
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
@@ -253,11 +265,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           const SizedBox(height: 10),
           TakiSegmented(
             color: _c,
-            options: [
-              tr('appearance_system'),
-              tr('appearance_light'),
-              tr('appearance_dark')
-            ],
+            options: [tr('appearance_light'), tr('appearance_dark')],
             selected: sel,
             onSelect: (int i) async {
               await widget.prefs.setThemeMode(modes[i]);
