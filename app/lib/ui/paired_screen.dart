@@ -17,6 +17,7 @@ import 'package:permission_handler/permission_handler.dart';
 
 import '../app_prefs.dart';
 import '../languages.dart';
+import '../i18n/i18n.dart';
 import '../taki.dart';
 import 'taki_ui.dart';
 import '../phrasebook/thai_gender.dart';
@@ -629,7 +630,7 @@ class _PairedScreenState extends State<PairedScreen> {
       },
       child: TakiFrame(
         color: _c,
-        title: 'Phone Link',
+        title: tr('fn_phonelink'),
         onBack: connected ? _confirmLeave : () => Navigator.of(context).pop(),
         trailing: _stage == _Stage.connected
             ? Row(

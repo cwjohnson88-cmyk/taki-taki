@@ -5,6 +5,7 @@ library;
 
 import 'package:flutter/material.dart';
 
+import '../i18n/i18n.dart';
 import '../languages.dart';
 import '../taki.dart';
 
@@ -35,7 +36,7 @@ class _FirstRunScreenState extends State<FirstRunScreen> {
             const SizedBox(height: 24),
             const TakiLogo(size: 84),
             const SizedBox(height: 18),
-            Text('What language do you speak?',
+            Text(tr('firstRun_title'),
                 textAlign: TextAlign.center,
                 style: TextStyle(
                     fontFamily: 'Sora',
@@ -43,7 +44,7 @@ class _FirstRunScreenState extends State<FirstRunScreen> {
                     fontWeight: FontWeight.w800,
                     color: T.text)),
             const SizedBox(height: 6),
-            Text('The app opens in your language. You can change it later.',
+            Text(tr('firstRun_subtitle'),
                 textAlign: TextAlign.center,
                 style: TextStyle(
                     fontFamily: 'Manrope', fontSize: 14, color: T.subtext)),
@@ -54,11 +55,11 @@ class _FirstRunScreenState extends State<FirstRunScreen> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Text('I am:  ',
+                  Text('${tr('firstRun_iam')}  ',
                       style: TextStyle(color: T.subtext, fontSize: 13)),
-                  _genderChip('Female', 'female'),
+                  _genderChip(tr('gender_female'), 'female'),
                   const SizedBox(width: 8),
-                  _genderChip('Male', 'male'),
+                  _genderChip(tr('gender_male'), 'male'),
                 ],
               ),
             ),

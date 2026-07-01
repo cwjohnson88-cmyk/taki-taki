@@ -14,6 +14,7 @@ import '../pipeline/adapters/offline_synthesizer.dart';
 import '../pipeline/synthesizer.dart';
 import '../saved/conversation_saver.dart';
 import '../saved/saved_store.dart';
+import '../i18n/i18n.dart';
 import '../taki.dart';
 import 'practice_screen.dart';
 import 'taki_ui.dart';
@@ -73,7 +74,7 @@ class _SavedScreenState extends State<SavedScreen> {
     final List<Map<String, dynamic>> pics = store?.photos ?? [];
     return TakiFrame(
       color: _c,
-      title: 'Saved',
+      title: tr('fn_saved'),
       body: Column(
         children: [
           Padding(

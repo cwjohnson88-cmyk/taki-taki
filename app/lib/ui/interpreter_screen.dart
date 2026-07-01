@@ -16,6 +16,7 @@ import 'package:flutter/material.dart';
 
 import '../app_prefs.dart';
 import '../languages.dart';
+import '../i18n/i18n.dart';
 import '../taki.dart';
 import 'taki_ui.dart';
 import '../pipeline/adapters/google_cloud_translator.dart';
@@ -383,7 +384,7 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
   Widget build(BuildContext context) {
     return TakiFrame(
       color: _c,
-      title: 'Interpreter',
+      title: tr('fn_interpreter'),
       subtitle: 'Hands-free · interpreting both ways',
       body: !_hasKey
           ? Center(

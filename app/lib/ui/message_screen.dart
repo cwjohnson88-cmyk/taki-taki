@@ -12,6 +12,7 @@ import 'package:flutter/services.dart';
 
 import '../app_prefs.dart';
 import '../languages.dart';
+import '../i18n/i18n.dart';
 import '../taki.dart';
 import '../pipeline/adapters/file_speech_recognizer.dart';
 import '../pipeline/adapters/google_cloud_translator.dart';
@@ -315,7 +316,7 @@ class _MessageScreenState extends State<MessageScreen> {
   Widget build(BuildContext context) {
     return TakiFrame(
       color: _c,
-      title: 'Message',
+      title: tr('fn_message'),
       body: Padding(
         padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
         child: Column(

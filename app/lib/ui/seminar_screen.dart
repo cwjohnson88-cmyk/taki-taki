@@ -17,6 +17,7 @@ import 'package:permission_handler/permission_handler.dart';
 
 import '../app_prefs.dart';
 import '../languages.dart';
+import '../i18n/i18n.dart';
 import '../taki.dart';
 import 'taki_ui.dart';
 import '../pipeline/adapters/google_cloud_translator.dart';
@@ -355,7 +356,7 @@ class _SeminarScreenState extends State<SeminarScreen> {
     final Color on = T.on(_c);
     return TakiFrame(
       color: _c,
-      title: 'Seminar',
+      title: tr('fn_seminar'),
       trailing: _stage == _Stage.listening
           ? InkWell(
               onTap: () {

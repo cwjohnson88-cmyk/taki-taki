@@ -11,6 +11,7 @@ import 'package:flutter/material.dart';
 
 import '../app_prefs.dart';
 import '../languages.dart';
+import '../i18n/i18n.dart';
 import '../taki.dart';
 import 'taki_ui.dart';
 import '../pipeline/adapters/google_cloud_tts.dart';
@@ -279,7 +280,7 @@ class _PracticeScreenState extends State<PracticeScreen> {
   Widget build(BuildContext context) {
     return TakiFrame(
       color: _c,
-      title: 'Practice',
+      title: tr('practice'),
       trailing: _total == 0
           ? null
           : Padding(

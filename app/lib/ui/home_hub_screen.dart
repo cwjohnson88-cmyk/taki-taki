@@ -6,6 +6,7 @@ library;
 import 'package:flutter/material.dart';
 
 import '../app_prefs.dart';
+import '../i18n/i18n.dart';
 import 'taki_ui.dart';
 import '../languages.dart';
 import '../phrasebook/phrasebook.dart';
@@ -44,7 +45,7 @@ class HomeHubScreen extends StatelessWidget {
     final String? code = await takiLanguageSheet(context,
         current: mine ? machine.myLang : machine.theirLang,
         accent: T.indigo,
-        title: mine ? 'You speak' : 'Translate to');
+        title: mine ? tr('picker_youSpeak') : tr('picker_translateTo'));
     if (code == null) return;
     if (mine) {
       await machine.setMyLang(code);
@@ -145,7 +146,7 @@ class HomeHubScreen extends StatelessWidget {
         children: [
           Expanded(
               child: _switcherSide(
-                  'YOU SPEAK', languageName(machine.myLang),
+                  tr('youSpeak'), languageName(machine.myLang),
                   () => _pickLanguage(context, mine: true))),
           InkWell(
             onTap: machine.swapLanguages,
@@ -162,7 +163,7 @@ class HomeHubScreen extends StatelessWidget {
           ),
           Expanded(
               child: _switcherSide(
-                  'TRANSLATE TO', languageName(machine.theirLang),
+                  tr('translateTo'), languageName(machine.theirLang),
                   () => _pickLanguage(context, mine: false))),
         ],
       ),
@@ -279,7 +280,7 @@ class _FnTile extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Expanded(child: Center(child: _glyph())),
-                Text(fn.label,
+                Text(tr('fn_${fn.key}'),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(

@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
 import '../app_prefs.dart';
+import '../i18n/i18n.dart';
 import '../languages.dart';
 import '../pipeline/adapters/offline_model_store.dart';
 import '../taki.dart';
@@ -92,7 +93,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   Future<void> _pickMyLang() async {
     final String? code = await takiLanguageSheet(context,
-        current: _myLang, title: 'You speak', accent: _c);
+        current: _myLang, title: tr('picker_youSpeak'), accent: _c);
     if (code == null) return;
     await widget.machine?.setMyLang(code);
     await widget.prefs.setNativeLang(code); // the app always reopens in this
@@ -127,7 +128,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 padding: EdgeInsets.fromLTRB(20, 14, 20, 8),
                 child: Align(
                   alignment: Alignment.centerLeft,
-                  child: Text('Country you are in',
+                  child: Text(tr('settings_country'),
                       style: TextStyle(
                           fontFamily: 'Sora',
                           color: T.text,
@@ -162,7 +163,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   void _soon() {
     ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Coming soon — store not live yet.')));
+        SnackBar(content: Text(tr('settings_soon'))));
   }
 
   void _buddyPass() {
@@ -176,16 +177,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
     return TakiFrame(
       color: _c,
       neutral: true,
-      title: 'Settings',
+      title: tr('settings_title'),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          _label('YOU'),
-          _hint('Used so you speak with the correct forms (Thai ครับ / ค่ะ).'),
+          _label(tr('settings_you')),
+          _hint(tr('settings_youHint')),
           const SizedBox(height: 10),
           TakiSegmented(
             color: _c,
-            options: const ['Female  ค่ะ', 'Male  ครับ'],
+            options: [tr('gender_female'), tr('gender_male')],
             selected: _gender == 'female' ? 0 : 1,
             onSelect: (int i) async {
               final String v = i == 0 ? 'female' : 'male';
@@ -194,45 +195,45 @@ class _SettingsScreenState extends State<SettingsScreen> {
             },
           ),
           const SizedBox(height: 12),
-          _row(Icons.record_voice_over_rounded, 'I speak',
+          _row(Icons.record_voice_over_rounded, tr('settings_iSpeak'),
               languageName(_myLang), _pickMyLang),
           const SizedBox(height: 10),
           _row(
               Icons.public_rounded,
-              'Country I am in',
-              widget.prefs.country.isEmpty ? 'Choose' : widget.prefs.country,
+              tr('settings_country'),
+              widget.prefs.country.isEmpty ? tr('choose') : widget.prefs.country,
               _pickCountry),
           const SizedBox(height: 26),
-          _label('APPEARANCE'),
+          _label(tr('settings_appearance')),
           const SizedBox(height: 10),
           _appearanceToggle(),
           const SizedBox(height: 26),
-          _label('LANGUAGES'),
+          _label(tr('settings_languages')),
           _hint(cloudOn
-              ? 'Cloud is ON — high-quality online, on-device offline.'
-              : 'Add a Google key for much better online translation + voices.'),
+              ? tr('settings_cloudOn')
+              : tr('settings_cloudOff')),
           const SizedBox(height: 12),
-          _field(_key, 'Google Cloud API key'),
+          _field(_key, tr('settings_googleKey')),
           const SizedBox(height: 12),
-          _field(_gemini, 'Gemini API key (optional)'),
+          _field(_gemini, tr('settings_geminiKey')),
           const SizedBox(height: 14),
           TakiButton(
               color: _c,
               icon: Icons.check_rounded,
-              label: 'Save keys',
+              label: tr('settings_saveKeys'),
               height: 52,
               onTap: _saveKeys),
           const SizedBox(height: 14),
-          _row(Icons.translate_rounded, 'Get more languages', 'Browse', _soon),
+          _row(Icons.translate_rounded, tr('settings_getMore'), tr('browse'), _soon),
           const SizedBox(height: 10),
           _offlinePackRow(),
           const SizedBox(height: 26),
-          _label('STORE'),
+          _label(tr('settings_store')),
           const SizedBox(height: 10),
           _upgradeCard(),
           const SizedBox(height: 12),
-          _storeRow(Icons.qr_code_2_rounded, 'Gift a Buddy-Pass',
-              'Give someone a 7-day full pass by QR', _buddyPass),
+          _storeRow(Icons.qr_code_2_rounded, tr('buddypass_gift'),
+              tr('buddypass_giftSub'), _buddyPass),
           const SizedBox(height: 16),
         ],
       ),
@@ -241,10 +242,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   Widget _offlinePackRow() {
     final String status = _offlineInstalled
-        ? '✓ Installed — voice works with no connection'
+        ? tr('settings_offlineInstalled')
         : _downloadingOffline
-            ? 'Downloading… ${(_offlineProgress * 100).round()}%'
-            : 'Download once (~150 MB) for offline voice (all languages)';
+            ? trv('settings_offlineDownloading', {'pct': '${(_offlineProgress * 100).round()}'})
+            : tr('settings_offlineHint');
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
@@ -260,7 +261,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Offline voice pack',
+                Text(tr('settings_offlinePack'),
                     style: TextStyle(
                         color: T.text,
                         fontSize: 16,
@@ -279,7 +280,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           else if (!_offlineInstalled)
             TextButton(
               onPressed: _downloadOfflinePack,
-              child: const Text('Download',
+              child: Text(tr('settings_download'),
                   style: TextStyle(color: _c, fontWeight: FontWeight.w800)),
             ),
         ],
@@ -292,7 +293,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final int sel = modes.indexOf(widget.prefs.themeMode.value).clamp(0, 2);
     return TakiSegmented(
       color: _c,
-      options: const ['System', 'Light', 'Dark'],
+      options: [tr('appearance_system'), tr('appearance_light'), tr('appearance_dark')],
       selected: sel,
       onSelect: (int i) async {
         await widget.prefs.setThemeMode(modes[i]);
@@ -385,14 +386,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text('Upgrade to Full',
+                    Text(tr('upgrade_title'),
                         style: TextStyle(
                             fontFamily: 'Sora',
                             color: Colors.white,
                             fontSize: 18,
                             fontWeight: FontWeight.w800)),
                     const SizedBox(height: 3),
-                    Text('All 17 packs, no limits, offline',
+                    Text(tr('upgrade_sub'),
                         style: TextStyle(
                             color: Colors.white.withValues(alpha: 0.9),
                             fontSize: 13)),
@@ -406,7 +407,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(T.rPill)),
-                child: const Text('Go Full · \$19.99',
+                child: Text(tr('upgrade_cta'),
                     style: TextStyle(
                         color: _c,
                         fontWeight: FontWeight.w800,
@@ -570,26 +571,23 @@ class _BuddyPassScreenState extends State<BuddyPassScreen> {
   Widget build(BuildContext context) {
     return TakiFrame(
       color: _c,
-      title: 'Buddy-Pass',
+      title: tr('buddypass_title'),
       body: ListView(
         padding: const EdgeInsets.all(18),
         children: [
-          Text(
-              'Met someone you want to talk to? Gift them a 7-day full pass. '
-              'They install the free Taki·Taki app and scan your code — then you '
-              'can both communicate right away.',
+          Text(tr('buddypass_intro'),
               style: TextStyle(color: T.text, fontSize: 16, height: 1.5)),
           const SizedBox(height: 22),
           if (!_bought) ...[
             TakiButton(
               color: _c,
               icon: Icons.card_giftcard_rounded,
-              label: 'Buy a 7-day pass',
+              label: tr('buddypass_buy'),
               onTap: () => setState(() => _bought = true),
             ),
             const SizedBox(height: 12),
             Center(
-              child: Text('Payment coming soon — this is a preview.',
+              child: Text(tr('buddypass_preview'),
                   style: TextStyle(color: T.subtext, fontSize: 13)),
             ),
           ] else ...[
@@ -622,9 +620,7 @@ class _BuddyPassScreenState extends State<BuddyPassScreen> {
               ),
             ),
             const SizedBox(height: 18),
-            Text(
-                'Have your friend open Taki·Taki and scan this. Their 7-day full '
-                'access starts when they scan.',
+            Text(tr('buddypass_scanHint'),
                 textAlign: TextAlign.center,
                 style: TextStyle(color: T.text, fontSize: 15, height: 1.5)),
           ],

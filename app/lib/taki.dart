@@ -9,6 +9,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import 'i18n/i18n.dart';
+
 /// Theme + brand tokens. Light is primary; dark values provided for the dark pass.
 abstract final class T {
   /// Current mode — set once from the OS brightness at the app root. The six
@@ -512,7 +514,7 @@ class _RecordingPillState extends State<RecordingPill>
                     color: T.recDot, shape: BoxShape.circle)),
           ),
           const SizedBox(width: 7),
-          const Text('RECORDING',
+          Text(tr('rec_recording'),
               style: TextStyle(
                   color: T.recText,
                   fontFamily: 'Manrope',

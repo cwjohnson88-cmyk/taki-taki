@@ -14,6 +14,7 @@ import 'package:flutter/material.dart';
 
 import '../app_prefs.dart';
 import '../languages.dart';
+import '../i18n/i18n.dart';
 import '../taki.dart';
 import 'taki_ui.dart';
 import '../pipeline/adapters/google_cloud_translator.dart';
@@ -561,7 +562,7 @@ class _AmbientScreenState extends State<AmbientScreen> {
     final Color on = T.on(_c);
     return TakiFrame(
       color: _c,
-      title: 'Listen',
+      title: tr('fn_listen'),
       trailing: InkWell(
         onTap: () {
           setState(() => _readAloud = !_readAloud);

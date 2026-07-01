@@ -8,6 +8,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../i18n/i18n.dart';
 import '../taki.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -82,7 +83,7 @@ class _SplashScreenState extends State<SplashScreen>
                     const SizedBox(height: 22),
                     _SweepWordmark(sweep: _sweep),
                     const SizedBox(height: 10),
-                    Text('Talk with everyone, everywhere',
+                    Text(tr('tagline'),
                         style: TextStyle(
                             fontFamily: 'Manrope',
                             fontSize: 14,
@@ -96,7 +97,7 @@ class _SplashScreenState extends State<SplashScreen>
                 right: 0,
                 bottom: 26,
                 child: Center(
-                  child: Text('Works offline · 17 languages',
+                  child: Text(tr('worksOffline'),
                       style: TextStyle(
                           fontFamily: 'Manrope',
                           fontSize: 12,

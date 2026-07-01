@@ -13,6 +13,7 @@ import 'package:receive_sharing_intent/receive_sharing_intent.dart';
 
 import 'app_prefs.dart';
 import 'audio/audio_route.dart';
+import 'i18n/i18n.dart';
 import 'languages.dart';
 import 'net/net_status.dart';
 import 'phrasebook/phrasebook.dart';
@@ -41,6 +42,8 @@ import 'ui/splash_screen.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final AppPrefs prefs = await AppPrefs.load();
+  // Render the whole UI in the owner's native language (falls back to English).
+  await I18n.load(prefs.nativeLang ?? prefs.myLang);
   Phrasebook book;
   try {
     book = await Phrasebook.load();

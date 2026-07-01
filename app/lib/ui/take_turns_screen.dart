@@ -13,6 +13,7 @@ import '../phrasebook/phrasebook.dart';
 import '../phrasebook/thai_gender.dart';
 import '../saved/conversation_saver.dart';
 import '../saved/saved_store.dart';
+import '../i18n/i18n.dart';
 import '../taki.dart';
 import '../turn/turn_machine.dart';
 import '../turn/turn_state.dart';
@@ -172,7 +173,7 @@ class _TakeTurnsScreenState extends State<TakeTurnsScreen> {
         final bool idle = machine.state == TurnState.idle;
         return TakiFrame(
           color: _c,
-          title: 'Quick Chat',
+          title: tr('fn_quickchat'),
           trailing: _GuestGender(machine: machine),
           body: machine.state == TurnState.preparing
               ? const _PreparingView()
