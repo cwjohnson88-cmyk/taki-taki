@@ -17,6 +17,7 @@ import 'package:gal/gal.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 
+import '../i18n/i18n.dart';
 import '../languages.dart';
 import '../taki.dart';
 import 'taki_ui.dart';
@@ -383,8 +384,8 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
     if (!_canRead(_into)) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-            content: Text(
-                'Live reading isn\'t available for ${languageName(_into)} — use Camera (photo).')));
+            content: Text(trv('cam_liveUnavailablePhoto',
+                {'lang': languageName(_into)}))));
       }
       return;
     }
@@ -469,7 +470,7 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
         _detectedName = !auto
             ? ''
             : effSource.isEmpty
-                ? 'Unknown language'
+                ? tr('cam_unknownLanguage')
                 : languageName(effSource);
       });
       // Save to the gallery (status shown in the panel).
@@ -512,7 +513,8 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
       }
     }
     if (mounted) {
-      setState(() => _saveStatus = ok ? 'Saved to Photos ✓' : 'Save failed');
+      setState(() =>
+          _saveStatus = ok ? tr('cam_savedToPhotos') : tr('cam_saveFailed'));
     }
   }
 
@@ -604,16 +606,16 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
     final String? code = await takiLanguageSheet(context,
         current: _from,
         accent: _c,
-        title: 'Language to read',
-        extraTop: const <MapEntry<String, String>>[
-          MapEntry<String, String>('auto', '🌐  Auto-detect language')
+        title: tr('cam_languageToRead'),
+        extraTop: <MapEntry<String, String>>[
+          MapEntry<String, String>('auto', tr('cam_autoDetectLanguage'))
         ]);
     if (code == null || code == _from) return;
     if (!_canRead(code)) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-            content: Text(
-                'Live reading isn\'t available for ${languageName(code)} — add a Google key in Settings, or use a photo.')));
+            content: Text(trv('cam_liveUnavailableKey',
+                {'lang': languageName(code)}))));
       }
       return;
     }
@@ -629,7 +631,7 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
     if (_photoPath != null) await _resumeLive();
     if (!mounted) return;
     final String? code = await takiLanguageSheet(context,
-        current: _into, accent: _c, title: 'Show translation in');
+        current: _into, accent: _c, title: tr('cam_showTranslationIn'));
     if (code == null || code == _into) return;
     setState(() {
       _into = code;
@@ -773,7 +775,7 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
                 mainAxisSize: MainAxisSize.min,
                 children: <Widget>[
                   if (_detectedName.isNotEmpty) ...<Widget>[
-                    Text('Detected: $_detectedName',
+                    Text(trv('cam_detected', {'name': _detectedName}),
                         style: TextStyle(
                             color: _c,
                             fontSize: 14,
@@ -781,7 +783,7 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
                     const SizedBox(height: 8),
                   ],
                   if (_photoText.isEmpty)
-                    Text('No text found — try again, closer.',
+                    Text(tr('cam_noTextFound'),
                         style: TextStyle(color: _c, fontSize: 15))
                   else ...<Widget>[
                     Text(_photoText,
@@ -791,9 +793,9 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
                     Text(
                         _photoTrans.isNotEmpty
                             ? _photoTrans
-                            : _detectedName == 'Unknown language'
-                                ? '(language not supported yet)'
-                                : 'Translating…',
+                            : _detectedName == tr('cam_unknownLanguage')
+                                ? tr('cam_notSupportedYet')
+                                : tr('cam_translating'),
                         style: const TextStyle(
                             color: Colors.white,
                             fontSize: 21,
@@ -811,7 +813,7 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
                   ],
                   const SizedBox(height: 14),
                   _photoButton(
-                      label: 'New Photo', filled: true, onTap: _resumeLive),
+                      label: tr('cam_newPhoto'), filled: true, onTap: _resumeLive),
                 ],
               ),
             ),
@@ -947,15 +949,17 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
             ),
             // Same left/right order as the home language bar (your language on
             // the left, the language you're reading on the right).
-            Expanded(child: _langTab('Show in', languageName(_into), _pickInto)),
+            Expanded(
+                child: _langTab(
+                    tr('cam_showIn'), languageName(_into), _pickInto)),
             IconButton(
               icon: Icon(Icons.swap_horiz, color: _c, size: 28),
               onPressed: _swap,
             ),
             Expanded(
                 child: _langTab(
-                    'Reading',
-                    _from == 'auto' ? 'Auto-detect' : languageName(_from),
+                    tr('cam_reading'),
+                    _from == 'auto' ? tr('cam_autoDetect') : languageName(_from),
                     _pickFrom)),
             const SizedBox(width: 6),
           ],
@@ -1013,8 +1017,8 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
 
   Widget _hint() {
     final String msg = _from == 'auto'
-        ? 'Auto-detect — fill the frame with the text and tap the shutter.'
-        : 'Point the camera at the text…';
+        ? tr('cam_hintAuto')
+        : tr('cam_hintPoint');
     return Positioned(
       left: 0,
       right: 0,
@@ -1036,10 +1040,9 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
   Widget _errorView(String code) {
     final String msg = switch (code) {
       'live-unsupported' =>
-        'Live reading for ${languageName(_from)} needs the cloud (paid) version.\n\nAdd a Google key in Settings, or use Camera (photo).',
-      'no-permission' =>
-        'Camera permission is needed for live translate.\nEnable it in Settings.',
-      _ => 'Could not start the camera.',
+        trv('cam_errLiveUnsupported', {'lang': languageName(_from)}),
+      'no-permission' => tr('cam_errNoPermission'),
+      _ => tr('cam_errCameraFailed'),
     };
     return Center(
       child: Padding(
@@ -1059,7 +1062,7 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
               child: TakiButton(
                 color: _c,
                 icon: Icons.chevron_left_rounded,
-                label: 'Back',
+                label: tr('cam_back'),
                 onTap: () => Navigator.of(context).pop(),
               ),
             ),

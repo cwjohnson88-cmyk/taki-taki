@@ -104,7 +104,7 @@ class _MessageScreenState extends State<MessageScreen> {
     final ClipboardData? data = await Clipboard.getData(Clipboard.kTextPlain);
     final String t = data?.text ?? '';
     if (t.isEmpty) {
-      _snack('Nothing to paste — copy a message first.');
+      _snack(tr('msg_nothingToPaste'));
       return;
     }
     _input.text = t;
@@ -127,7 +127,7 @@ class _MessageScreenState extends State<MessageScreen> {
     final String? code = await takiLanguageSheet(context,
         current: from ? _from : _into,
         accent: _c,
-        title: from ? 'Message is in' : 'Translate into');
+        title: from ? tr('msg_messageIsIn') : tr('msg_translateInto'));
     if (code == null) return;
     setState(() {
       if (from) {
@@ -150,7 +150,7 @@ class _MessageScreenState extends State<MessageScreen> {
   /// transcribe it, drop the text in, and translate.
   Future<void> _pickVoice() async {
     if (widget.prefs.googleApiKey.isEmpty) {
-      _snack('Voice-message translation needs the cloud (paid) version.');
+      _snack(tr('msg_voiceNeedsCloud'));
       return;
     }
     if (_transcribing) return;
@@ -165,7 +165,7 @@ class _MessageScreenState extends State<MessageScreen> {
   /// text in, snap From to the heard language, and translate.
   Future<void> _transcribePath(String path) async {
     if (widget.prefs.googleApiKey.isEmpty) {
-      _snack('Voice-message translation needs the cloud (paid) version.');
+      _snack(tr('msg_voiceNeedsCloud'));
       return;
     }
     if (_transcribing) return;
@@ -187,17 +187,16 @@ class _MessageScreenState extends State<MessageScreen> {
       if (detected != null && detected != _into) _from = detected;
       _input.text = t.text;
       if (t.text.isEmpty) {
-        _snack('Couldn\'t hear any speech in that clip.');
+        _snack(tr('msg_noSpeechHeard'));
         setState(() {});
       } else {
         setState(() {});
         await _translate();
       }
     } on UnsupportedAudioFormat {
-      _snack('That audio type isn\'t supported yet. Tip: play it on speaker '
-          'and use Listen.');
+      _snack(tr('msg_audioTypeUnsupported'));
     } catch (e) {
-      _snack('Couldn\'t transcribe that clip.');
+      _snack(tr('msg_transcribeFailed'));
     } finally {
       if (mounted) setState(() => _transcribing = false);
     }
@@ -240,7 +239,7 @@ class _MessageScreenState extends State<MessageScreen> {
     if (!mounted) return;
     setState(() {
       _translating = false;
-      _result = out.isEmpty ? '(could not translate)' : out;
+      _result = out.isEmpty ? tr('msg_couldNotTranslate') : out;
     });
   }
 
@@ -267,7 +266,7 @@ class _MessageScreenState extends State<MessageScreen> {
   void _copy() {
     if (_result.isEmpty) return;
     Clipboard.setData(ClipboardData(text: _result));
-    _snack('Translation copied');
+    _snack(tr('msg_translationCopied'));
   }
 
   Future<void> _save() async {
@@ -284,7 +283,7 @@ class _MessageScreenState extends State<MessageScreen> {
     });
     if (mounted) {
       ScaffoldMessenger.of(context)
-          .showSnackBar(const SnackBar(content: Text('Saved')));
+          .showSnackBar(SnackBar(content: Text(tr('msg_saved'))));
     }
   }
 
@@ -362,7 +361,7 @@ class _MessageScreenState extends State<MessageScreen> {
             filled: false,
             height: 50,
             icon: _speaking ? Icons.volume_up_rounded : Icons.volume_up_outlined,
-            label: 'Read',
+            label: tr('read'),
             onTap: has && !_speaking ? _readAloud : null,
           ),
         ),
@@ -373,7 +372,7 @@ class _MessageScreenState extends State<MessageScreen> {
             filled: false,
             height: 50,
             icon: Icons.copy_rounded,
-            label: 'Copy',
+            label: tr('copy'),
             onTap: has ? _copy : null,
           ),
         ),
@@ -383,7 +382,7 @@ class _MessageScreenState extends State<MessageScreen> {
             color: _c,
             height: 50,
             icon: Icons.bookmark_add_rounded,
-            label: 'Save',
+            label: tr('save'),
             onTap: has ? _save : null,
           ),
         ),
@@ -403,7 +402,7 @@ class _MessageScreenState extends State<MessageScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('MESSAGE · ${languageName(_from).toUpperCase()}',
+          Text(trv('msg_messageLang', {'lang': languageName(_from).toUpperCase()}),
               style: TextStyle(
                   color: _c,
                   fontFamily: 'Manrope',
@@ -427,7 +426,7 @@ class _MessageScreenState extends State<MessageScreen> {
                 border: InputBorder.none,
                 isCollapsed: true,
                 contentPadding: EdgeInsets.only(top: 8),
-                hintText: 'Tap to type — or paste a message',
+                hintText: tr('msg_inputHint'),
                 hintStyle: TextStyle(color: T.subtext, fontSize: 18),
               ),
               onChanged: _onInputChanged,
@@ -435,12 +434,12 @@ class _MessageScreenState extends State<MessageScreen> {
           ),
           Row(
             children: [
-              _boxIcon(Icons.content_paste_rounded, 'Paste', _pasteFromClipboard),
+              _boxIcon(Icons.content_paste_rounded, tr('msg_paste'), _pasteFromClipboard),
               _boxIcon(_transcribing ? Icons.hourglass_top_rounded : Icons.mic_rounded,
-                  'Voice', _transcribing ? null : _pickVoice),
+                  tr('msg_voice'), _transcribing ? null : _pickVoice),
               const Spacer(),
               if (hasText)
-                _boxIcon(Icons.clear_rounded, 'Clear', () {
+                _boxIcon(Icons.clear_rounded, tr('msg_clear'), () {
                   _debounce?.cancel();
                   _input.clear();
                   setState(() => _result = '');
@@ -464,7 +463,7 @@ class _MessageScreenState extends State<MessageScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('TRANSLATION · ${languageName(_into).toUpperCase()}',
+          Text(trv('msg_translationLang', {'lang': languageName(_into).toUpperCase()}),
               style: TextStyle(
                   color: _c,
                   fontFamily: 'Manrope',
@@ -475,10 +474,10 @@ class _MessageScreenState extends State<MessageScreen> {
           Expanded(
             child: SingleChildScrollView(
               child: _translating
-                  ? Text('Translating…',
+                  ? Text(tr('msg_translating'),
                       style: TextStyle(color: T.subtext, fontSize: 18))
                   : _result.isEmpty
-                      ? Text('The translation will appear here.',
+                      ? Text(tr('msg_translationPlaceholder'),
                           style: TextStyle(color: T.subtext, fontSize: 18))
                       : SelectableText(_result,
                           style: TextStyle(

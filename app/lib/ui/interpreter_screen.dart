@@ -227,7 +227,7 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
     );
     if (ok && mounted) {
       ScaffoldMessenger.of(context)
-          .showSnackBar(const SnackBar(content: Text('Transcript saved')));
+          .showSnackBar(SnackBar(content: Text(tr('int_transcriptSaved'))));
     }
   }
 
@@ -354,7 +354,7 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
     final String? code = await takiLanguageSheet(context,
         current: left ? _langA : _langB,
         accent: _c,
-        title: left ? 'Left earbud language' : 'Right earbud language');
+        title: left ? tr('int_leftEarbudLang') : tr('int_rightEarbudLang'));
     if (code == null) return;
     final bool wasRunning = _running;
     if (wasRunning) {
@@ -385,13 +385,13 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
     return TakiFrame(
       color: _c,
       title: tr('fn_interpreter'),
-      subtitle: 'Hands-free · interpreting both ways',
+      subtitle: tr('int_subtitle'),
       body: !_hasKey
           ? Center(
               child: Padding(
                 padding: EdgeInsets.all(28),
                 child: Text(
-                  'The interpreter needs cloud translation.\nAdd a Google key in Settings.',
+                  tr('int_needsCloud'),
                   textAlign: TextAlign.center,
                   style: TextStyle(color: T.subtext, fontSize: 16, height: 1.5),
                 ),
@@ -434,8 +434,8 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
                             padding: const EdgeInsets.all(28),
                             child: Text(
                               _running
-                                  ? 'Listening — each person speaks their own language.'
-                                  : 'Each person wears one earbud, phone in the middle.\nTap Start, then just talk.',
+                                  ? tr('int_listening')
+                                  : tr('int_emptyHint'),
                               textAlign: TextAlign.center,
                               style: TextStyle(
                                   color: T.subtext, fontSize: 15, height: 1.5),
@@ -458,7 +458,7 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
                         onPressed: _saveTranscript,
                         icon: Icon(Icons.bookmark_add_outlined,
                             color: _c, size: 24),
-                        label: Text('Save transcript',
+                        label: Text(tr('int_saveTranscript'),
                             style: TextStyle(
                                 color: _c,
                                 fontSize: 16,
@@ -471,7 +471,7 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
                   child: TakiButton(
                     color: _running ? T.recDot : _c,
                     icon: _running ? Icons.stop_rounded : Icons.hearing_rounded,
-                    label: _running ? 'Stop' : 'Start',
+                    label: _running ? tr('stop') : tr('start'),
                     onTap: _toggle,
                   ),
                 ),
@@ -491,7 +491,7 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
         ),
         child: Row(
           children: [
-            Expanded(child: _earTab('◀ Left earbud', _langA, () => _pickLang(true))),
+            Expanded(child: _earTab(tr('int_leftEarbud'), _langA, () => _pickLang(true))),
             InkWell(
               onTap: _swapEars,
               borderRadius: BorderRadius.circular(20),
@@ -501,7 +501,7 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
               ),
             ),
             Expanded(
-                child: _earTab('Right earbud ▶', _langB, () => _pickLang(false))),
+                child: _earTab(tr('int_rightEarbud'), _langB, () => _pickLang(false))),
           ],
         ),
       ),
@@ -554,8 +554,8 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
         ),
         Text(
           oneWay
-              ? 'One-way — only the lit language is heard (half cost)'
-              : 'Both locked in — tap one off for one-way to save',
+              ? tr('int_oneWayHint')
+              : tr('int_bothLockedHint'),
           style: TextStyle(color: T.subtext, fontSize: 11),
         ),
       ],
@@ -611,7 +611,7 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(l.toLeft ? '▶ TO LEFT EAR' : 'TO RIGHT EAR ◀',
+          Text(l.toLeft ? tr('int_toLeftEar') : tr('int_toRightEar'),
               style: TextStyle(
                   color: _c,
                   fontSize: 10,

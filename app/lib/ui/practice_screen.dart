@@ -311,7 +311,7 @@ class _PracticeScreenState extends State<PracticeScreen> {
                   color: T.subtext, size: 56),
               const SizedBox(height: 16),
               Text(
-                  'No saved phrases to practice yet.\nSave some from Learn first (tap the bookmark).',
+                  tr('prc_emptyState'),
                   textAlign: TextAlign.center,
                   style: TextStyle(color: T.subtext, fontSize: 16, height: 1.5)),
             ],
@@ -327,7 +327,7 @@ class _PracticeScreenState extends State<PracticeScreen> {
             children: [
               Icon(Icons.emoji_events_rounded, color: _c, size: 64),
               const SizedBox(height: 18),
-              Text('You practiced all $_total phrases.',
+              Text(trv('prc_practicedAll', {'n': '$_total'}),
                   textAlign: TextAlign.center,
                   style: TextStyle(
                       color: T.text, fontSize: 20, fontWeight: FontWeight.w700)),
@@ -337,7 +337,7 @@ class _PracticeScreenState extends State<PracticeScreen> {
                 child: TakiButton(
                   color: _c,
                   icon: Icons.refresh_rounded,
-                  label: 'Practice again',
+                  label: tr('prc_practiceAgain'),
                   onTap: () {
                     setState(() => _loading = true);
                     _load();
@@ -351,7 +351,7 @@ class _PracticeScreenState extends State<PracticeScreen> {
                   color: _c,
                   filled: false,
                   icon: Icons.check_rounded,
-                  label: 'Done',
+                  label: tr('done'),
                   onTap: () => Navigator.of(context).pop(),
                 ),
               ),
@@ -382,11 +382,11 @@ class _PracticeScreenState extends State<PracticeScreen> {
             ),
             child: Column(
               children: [
-                Text('How do you say, in ${languageName(tgt)}:',
+                Text(trv('prc_howDoYouSay', {'lang': languageName(tgt)}),
                     textAlign: TextAlign.center,
                     style: TextStyle(color: T.subtext, fontSize: 14)),
                 const SizedBox(height: 8),
-                Text(prompt.isEmpty ? '(${languageName(src)} phrase)' : prompt,
+                Text(prompt.isEmpty ? trv('prc_langPhrase', {'lang': languageName(src)}) : prompt,
                     textAlign: TextAlign.center,
                     style: TextStyle(
                         color: T.text,
@@ -400,7 +400,7 @@ class _PracticeScreenState extends State<PracticeScreen> {
             child: _revealed
                 ? _answer(translation, pron, tip, tgt)
                 : Center(
-                    child: Text('Say it in your head, then reveal.',
+                    child: Text(tr('prc_sayInHead'),
                         style: TextStyle(color: T.subtext, fontSize: 16)),
                   ),
           ),
@@ -409,23 +409,23 @@ class _PracticeScreenState extends State<PracticeScreen> {
             TakiButton(
                 color: _c,
                 icon: Icons.visibility_rounded,
-                label: 'Reveal answer',
+                label: tr('prc_revealAnswer'),
                 onTap: _reveal)
           else ...[
             Row(
               children: [
                 Expanded(
-                    child: _playBtn(Icons.volume_up_rounded, 'Hear it',
+                    child: _playBtn(Icons.volume_up_rounded, tr('prc_hearIt'),
                         () => _play())),
                 const SizedBox(width: 10),
                 Expanded(
                     child: _playBtn(Icons.slow_motion_video_rounded,
-                        'Speed ${_speeds[_speedIdx].$2}', _cycleSpeed)),
+                        trv('prc_speed', {'x': _speeds[_speedIdx].$2}), _cycleSpeed)),
                 const SizedBox(width: 10),
                 Expanded(
                     child: _playBtn(
                         _listening ? Icons.stop_rounded : Icons.mic_rounded,
-                        _listening ? 'Stop' : 'Say it',
+                        _listening ? tr('stop') : tr('prc_sayIt'),
                         _toggleSay,
                         iconColor: _listening ? T.recDot : _c)),
               ],
@@ -438,7 +438,7 @@ class _PracticeScreenState extends State<PracticeScreen> {
                     color: _c,
                     filled: false,
                     icon: Icons.replay_rounded,
-                    label: 'Again',
+                    label: tr('prc_again'),
                     onTap: () => _next(gotIt: false),
                   ),
                 ),
@@ -447,7 +447,7 @@ class _PracticeScreenState extends State<PracticeScreen> {
                   child: TakiButton(
                     color: _c,
                     icon: Icons.check_circle_rounded,
-                    label: 'Got it',
+                    label: tr('prc_gotIt'),
                     onTap: () => _next(gotIt: true),
                   ),
                 ),
@@ -566,7 +566,7 @@ class _PracticeScreenState extends State<PracticeScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(ok == true ? 'Sounds right!' : 'You said:',
+                      Text(ok == true ? tr('prc_soundsRight') : tr('prc_youSaid'),
                           style: TextStyle(color: T.subtext, fontSize: 13)),
                       const SizedBox(height: 2),
                       Text(said,

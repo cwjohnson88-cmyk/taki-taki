@@ -91,7 +91,7 @@ class _TakeTurnsScreenState extends State<TakeTurnsScreen> {
             backgroundColor: T.surface,
             shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(T.rCard)),
-            title: Text('Type a message',
+            title: Text(tr('qc_typeAMessage'),
                 style: TextStyle(color: T.text, fontWeight: FontWeight.w800)),
             content: Column(
               mainAxisSize: MainAxisSize.min,
@@ -112,7 +112,7 @@ class _TakeTurnsScreenState extends State<TakeTurnsScreen> {
                   style: TextStyle(color: T.text),
                   onSubmitted: (String v) => Navigator.pop(ctx, v.trim()),
                   decoration: InputDecoration(
-                    hintText: 'Type here…',
+                    hintText: tr('qc_typeHere'),
                     hintStyle: TextStyle(color: T.subtext),
                     enabledBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(T.rCard),
@@ -127,12 +127,12 @@ class _TakeTurnsScreenState extends State<TakeTurnsScreen> {
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(ctx),
-                child: Text('Cancel',
+                child: Text(tr('cancel'),
                     style: TextStyle(color: T.subtext)),
               ),
               TextButton(
                 onPressed: () => Navigator.pop(ctx, ctl.text.trim()),
-                child: Text('Send',
+                child: Text(tr('send'),
                     style: TextStyle(color: _c, fontWeight: FontWeight.w800)),
               ),
             ],
@@ -161,7 +161,7 @@ class _TakeTurnsScreenState extends State<TakeTurnsScreen> {
     );
     if (ok && mounted) {
       ScaffoldMessenger.of(context)
-          .showSnackBar(const SnackBar(content: Text('Transcript saved')));
+          .showSnackBar(SnackBar(content: Text(tr('qc_transcriptSaved'))));
     }
   }
 
@@ -185,13 +185,13 @@ class _TakeTurnsScreenState extends State<TakeTurnsScreen> {
                       color: _c,
                       onTapLeft: idle
                           ? () => _pickLanguage(
-                              title: 'Their language',
+                              title: tr('qc_theirLanguage'),
                               current: machine.theirLang,
                               onPick: machine.setTheirLang)
                           : null,
                       onTapRight: idle
                           ? () => _pickLanguage(
-                              title: 'Your language',
+                              title: tr('qc_yourLanguage'),
                               current: machine.myLang,
                               onPick: machine.setMyLang)
                           : null,
@@ -213,8 +213,11 @@ class _TakeTurnsScreenState extends State<TakeTurnsScreen> {
                             Expanded(
                               child: TakiMetaCard(
                                 color: _c,
-                                meta: 'Heard · '
-                                    '${languageName(machine.currentTurn?.sourceLang ?? machine.myLang)}',
+                                meta: trv('qc_heard', {
+                                  'lang': languageName(
+                                      machine.currentTurn?.sourceLang ??
+                                          machine.myLang)
+                                }),
                                 text: machine.sourceText,
                                 expand: true,
                                 onReplay: () => machine.replay(
@@ -228,8 +231,11 @@ class _TakeTurnsScreenState extends State<TakeTurnsScreen> {
                               child: TakiMetaCard(
                                 color: _c,
                                 tint: true,
-                                meta: 'Translation · '
-                                    '${languageName(machine.currentTurn?.targetLang ?? machine.theirLang)}',
+                                meta: trv('qc_translation', {
+                                  'lang': languageName(
+                                      machine.currentTurn?.targetLang ??
+                                          machine.theirLang)
+                                }),
                                 text: machine.targetText,
                                 expand: true,
                                 onReplay: () => machine.replay(
@@ -257,7 +263,7 @@ class _TakeTurnsScreenState extends State<TakeTurnsScreen> {
                             onPressed: _saveTranscript,
                             icon: Icon(Icons.bookmark_add_outlined,
                                 color: _c, size: 22),
-                            label: Text('Save',
+                            label: Text(tr('save'),
                                 style: TextStyle(
                                     color: _c,
                                     fontSize: 15,
@@ -266,7 +272,7 @@ class _TakeTurnsScreenState extends State<TakeTurnsScreen> {
                         TextButton.icon(
                           onPressed: idle ? _typeMessage : null,
                           icon: Icon(Icons.keyboard_rounded, color: _c, size: 20),
-                          label: Text('Type instead',
+                          label: Text(tr('qc_typeInstead'),
                               style: TextStyle(
                                   color: _c,
                                   fontSize: 15,
@@ -311,7 +317,7 @@ class _GuestGender extends StatelessWidget {
               Icon(female ? Icons.female_rounded : Icons.male_rounded,
                   size: 18, color: on),
               const SizedBox(width: 4),
-              Text('Guest',
+              Text(tr('qc_guest'),
                   style: TextStyle(
                       color: on,
                       fontFamily: 'Manrope',
@@ -341,7 +347,7 @@ class _TalkButtons extends StatelessWidget {
       return TakiButton(
         color: T.recDot,
         icon: Icons.stop_rounded,
-        label: 'Stop & translate',
+        label: tr('qc_stopAndTranslate'),
         onTap: machine.endTurn,
       );
     }
@@ -385,10 +391,10 @@ class _PreparingView extends StatelessWidget {
         children: [
           CircularProgressIndicator(color: takiFn('quickchat').base),
           const SizedBox(height: 16),
-          Text('Preparing offline languages…',
+          Text(tr('qc_preparingOfflineLanguages'),
               style: TextStyle(color: T.text, fontWeight: FontWeight.w700)),
           const SizedBox(height: 4),
-          Text('One-time download. Works offline afterward.',
+          Text(tr('qc_oneTimeDownload'),
               style: TextStyle(fontSize: 12, color: T.subtext)),
         ],
       ),

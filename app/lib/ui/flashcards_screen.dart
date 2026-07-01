@@ -8,6 +8,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../app_prefs.dart';
+import '../i18n/i18n.dart';
 import '../languages.dart';
 import '../packs/language_pack.dart';
 import '../pipeline/adapters/google_cloud_tts.dart';
@@ -131,7 +132,7 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
     final LanguagePack? p = _pack;
     return TakiFrame(
       color: _c,
-      title: p == null ? 'Flashcards' : '${p.name} cards',
+      title: p == null ? tr('fn_flashcards') : trv('fc_packCards', {'name': p.name}),
       body: _loading
           ? Center(child: CircularProgressIndicator(color: _c))
           : p == null
@@ -139,7 +140,7 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
                   child: Padding(
                     padding: const EdgeInsets.all(28),
                     child: Text(
-                      'No flashcard pack installed for ${languageName(widget.lang)} yet.',
+                      trv('fc_noPack', {'lang': languageName(widget.lang)}),
                       textAlign: TextAlign.center,
                       style: TextStyle(
                           color: T.subtext, fontSize: 16, height: 1.5),
@@ -157,18 +158,18 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
 
   Widget _sectionBar(LanguagePack p) {
     final List<MapEntry<_Section, String>> labels = <MapEntry<_Section, String>>[
-      if (p.alphabet.isNotEmpty) const MapEntry(_Section.alphabet, 'Alphabet'),
-      if (p.numbers.isNotEmpty) const MapEntry(_Section.numbers, 'Numbers'),
-      if (p.vocab.isNotEmpty) const MapEntry(_Section.words, 'Words'),
+      if (p.alphabet.isNotEmpty) MapEntry(_Section.alphabet, tr('fc_alphabet')),
+      if (p.numbers.isNotEmpty) MapEntry(_Section.numbers, tr('fc_numbers')),
+      if (p.vocab.isNotEmpty) MapEntry(_Section.words, tr('fc_words')),
       if (p.expressions.isNotEmpty)
-        const MapEntry(_Section.expressions, 'Expressions'),
+        MapEntry(_Section.expressions, tr('fc_expressions')),
       if (p.questions.isNotEmpty)
-        const MapEntry(_Section.questions, 'Questions'),
+        MapEntry(_Section.questions, tr('fc_questions')),
       if (p.classifiers.isNotEmpty)
-        const MapEntry(_Section.classifiers, 'Classifiers'),
+        MapEntry(_Section.classifiers, tr('fc_classifiers')),
       if (p.grammar.isNotEmpty) MapEntry(_Section.grammar, p.grammarLabel),
       if (p.pronunciation.isNotEmpty) MapEntry(_Section.tones, p.pronLabel),
-      if (p.culture.isNotEmpty) const MapEntry(_Section.culture, 'Culture'),
+      if (p.culture.isNotEmpty) MapEntry(_Section.culture, tr('fc_culture')),
     ];
     return SizedBox(
       height: 52,

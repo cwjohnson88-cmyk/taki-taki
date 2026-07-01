@@ -120,7 +120,7 @@ class _AmbientScreenState extends State<AmbientScreen> {
     );
     if (ok && mounted) {
       ScaffoldMessenger.of(context)
-          .showSnackBar(const SnackBar(content: Text('Transcript saved')));
+          .showSnackBar(SnackBar(content: Text(tr('lis_transcriptSaved'))));
     }
   }
   StreamSubscription<AsrEvent>? _sub;
@@ -490,7 +490,7 @@ class _AmbientScreenState extends State<AmbientScreen> {
   /// more accurate than guessing among many). Empty = Any language.
   Future<void> _pickListenLangs() async {
     final List<String>? picked = await takiMultiLanguageSheet(context,
-        selected: _listenLangs, accent: _c, title: 'Languages to listen for');
+        selected: _listenLangs, accent: _c, title: tr('lis_languagesToListenFor'));
     if (picked == null) return;
     await widget.prefs.setListenLangs(picked);
     final bool wasRunning = _running;
@@ -524,7 +524,7 @@ class _AmbientScreenState extends State<AmbientScreen> {
   /// restart needed — only the translator/voice target changes.
   Future<void> _pickTarget() async {
     final String? picked = await takiLanguageSheet(context,
-        current: _target, accent: _c, title: 'Translate into');
+        current: _target, accent: _c, title: tr('lis_translateInto'));
     if (picked == null || picked == _target) return;
     setState(() {
       _target = picked;
@@ -603,8 +603,9 @@ class _AmbientScreenState extends State<AmbientScreen> {
                                 const SizedBox(width: 3),
                                 Text(
                                     _listenLangs.isEmpty
-                                        ? 'Hearing (any)'
-                                        : 'Hearing (${_listenLangs.length})',
+                                        ? tr('lis_hearingAny')
+                                        : trv('lis_hearingN',
+                                            {'n': '${_listenLangs.length}'}),
                                     style: TextStyle(
                                         color: T.subtext, fontSize: 12)),
                               ],
@@ -639,7 +640,7 @@ class _AmbientScreenState extends State<AmbientScreen> {
                         padding: const EdgeInsets.symmetric(vertical: 10),
                         child: Column(
                           children: [
-                            Text('Into',
+                            Text(tr('lis_into'),
                                 style:
                                     TextStyle(color: T.subtext, fontSize: 12)),
                             const SizedBox(height: 2),
@@ -665,7 +666,7 @@ class _AmbientScreenState extends State<AmbientScreen> {
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: 14),
               children: [
-                _langChip('Auto', _lockedLang == null, () => _setLocked(null)),
+                _langChip(tr('lis_auto'), _lockedLang == null, () => _setLocked(null)),
                 for (final String code in _chipLangs())
                   _langChip(languageName(code), _lockedLang == code,
                       () => _setLocked(code)),
@@ -718,7 +719,7 @@ class _AmbientScreenState extends State<AmbientScreen> {
                             color: _c,
                             size: 24),
                         const SizedBox(width: 9),
-                        Text(_earbudMic ? 'Earbud mic' : 'Phone mic',
+                        Text(_earbudMic ? tr('lis_earbudMic') : tr('lis_phoneMic'),
                             style: TextStyle(
                                 color: _c,
                                 fontSize: 17,
@@ -747,7 +748,7 @@ class _AmbientScreenState extends State<AmbientScreen> {
                 child: TextButton.icon(
                   onPressed: _saveTranscript,
                   icon: Icon(Icons.bookmark_add_outlined, color: _c, size: 24),
-                  label: Text('Save transcript',
+                  label: Text(tr('lis_saveTranscript'),
                       style: TextStyle(
                           color: _c,
                           fontSize: 16,
@@ -779,8 +780,8 @@ class _AmbientScreenState extends State<AmbientScreen> {
                       padding: const EdgeInsets.all(28),
                       child: Text(
                         _running
-                            ? 'Listening — point the phone at the source.'
-                            : 'Tap Start, then point the phone at the source.',
+                            ? tr('lis_listeningPoint')
+                            : tr('lis_tapStartPoint'),
                         textAlign: TextAlign.center,
                         style: TextStyle(color: T.subtext, fontSize: 15),
                       ),
@@ -828,7 +829,7 @@ class _AmbientScreenState extends State<AmbientScreen> {
             child: TakiButton(
               color: _running ? T.recDot : _c,
               icon: _running ? Icons.stop_rounded : Icons.hearing_rounded,
-              label: _running ? 'Stop' : 'Start',
+              label: _running ? tr('stop') : tr('start'),
               onTap: _toggle,
             ),
           ),

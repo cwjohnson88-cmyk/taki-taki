@@ -81,11 +81,11 @@ class _SavedScreenState extends State<SavedScreen> {
             padding: const EdgeInsets.fromLTRB(14, 12, 14, 6),
             child: Row(
               children: [
-                _segment('Phrases', 0, phrases.length),
+                _segment(tr('sav_phrases'), 0, phrases.length),
                 const SizedBox(width: 8),
-                _segment('Chats', 1, convos.length),
+                _segment(tr('sav_chats'), 1, convos.length),
                 const SizedBox(width: 8),
-                _segment('Photos', 2, pics.length),
+                _segment(tr('sav_photos'), 2, pics.length),
               ],
             ),
           ),
@@ -151,8 +151,7 @@ class _SavedScreenState extends State<SavedScreen> {
 
   Widget _phrasesList(List<Map<String, dynamic>> phrases) {
     if (phrases.isEmpty) {
-      return _empty(Icons.lightbulb_outline_rounded,
-          'No saved phrases yet.\nOn the Learn page, tap the bookmark to save a phrase to study.');
+      return _empty(Icons.lightbulb_outline_rounded, tr('sav_noPhrases'));
     }
     return Column(
       children: [
@@ -161,7 +160,7 @@ class _SavedScreenState extends State<SavedScreen> {
           child: TakiButton(
             color: _c,
             icon: Icons.school_rounded,
-            label: 'Practice these phrases',
+            label: tr('sav_practice'),
             height: 52,
             onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(
                 builder: (_) => PracticeScreen(prefs: widget.prefs))),
@@ -258,7 +257,7 @@ class _SavedScreenState extends State<SavedScreen> {
               takiChatGlyph(size: 64, color: T.subtext),
               const SizedBox(height: 16),
               Text(
-                  'No saved conversations yet.\nIn Phone Link or Listen, tap "Save transcript" to keep one.',
+                  tr('sav_noConvos'),
                   textAlign: TextAlign.center,
                   style: TextStyle(color: T.subtext, fontSize: 16, height: 1.5)),
             ],
@@ -276,11 +275,11 @@ class _SavedScreenState extends State<SavedScreen> {
     }
     return Column(
       children: [
-        _searchField('Search name, notes, or words…'),
+        _searchField(tr('sav_searchHint')),
         Expanded(
           child: shown.isEmpty
               ? Center(
-                  child: Text('No matches for "${_query.trim()}"',
+                  child: Text(trv('sav_noMatches', {'q': _query.trim()}),
                       style: TextStyle(color: T.subtext, fontSize: 15)))
               : ListView.builder(
                   padding: const EdgeInsets.fromLTRB(14, 4, 14, 16),
@@ -344,7 +343,7 @@ class _SavedScreenState extends State<SavedScreen> {
   }
 
   Widget _convoCard(Map<String, dynamic> c, int index) {
-    final String title = (c['title'] ?? 'Conversation') as String;
+    final String title = (c['title'] ?? tr('sav_conversation')) as String;
     final List<dynamic> lines = (c['lines'] ?? <dynamic>[]) as List<dynamic>;
     final int at = (c['at'] ?? 0) as int;
     final String sub = at > 0
@@ -404,8 +403,7 @@ class _SavedScreenState extends State<SavedScreen> {
 
   Widget _photosList(List<Map<String, dynamic>> pics) {
     if (pics.isEmpty) {
-      return _empty(Icons.photo_camera_back_outlined,
-          'No saved photos yet.\nIn Camera, take a picture — it\'s saved here with its translation.');
+      return _empty(Icons.photo_camera_back_outlined, tr('sav_noPhotos'));
     }
     return ListView.builder(
       padding: const EdgeInsets.fromLTRB(14, 8, 14, 16),
@@ -444,7 +442,7 @@ class _SavedScreenState extends State<SavedScreen> {
             ),
             const SizedBox(width: 12),
             Expanded(
-              child: Text(translation.isEmpty ? '(no text found)' : translation,
+              child: Text(translation.isEmpty ? tr('sav_noText') : translation,
                   maxLines: 3,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
@@ -482,7 +480,7 @@ class _PhotoView extends StatelessWidget {
     final File f = File(path);
     return TakiFrame(
       color: _teal,
-      title: 'Photo',
+      title: tr('sav_photo'),
       body: ListView(
         padding: const EdgeInsets.all(14),
         children: [
@@ -495,7 +493,7 @@ class _PhotoView extends StatelessWidget {
           if (recognized.isNotEmpty) ...[
             TakiMetaCard(
                 color: _teal,
-                meta: src.isEmpty ? 'Text' : languageName(src),
+                meta: src.isEmpty ? tr('sav_text') : languageName(src),
                 text: recognized,
                 big: false),
             const SizedBox(height: 10),
@@ -503,8 +501,8 @@ class _PhotoView extends StatelessWidget {
           TakiMetaCard(
               color: _teal,
               tint: true,
-              meta: tgt.isEmpty ? 'Translation' : languageName(tgt),
-              text: translation.isEmpty ? '(no text found)' : translation),
+              meta: tgt.isEmpty ? tr('sav_translation') : languageName(tgt),
+              text: translation.isEmpty ? tr('sav_noText') : translation),
         ],
       ),
     );
@@ -533,7 +531,7 @@ class _ConversationViewState extends State<_ConversationView> {
       context,
       name: name,
       notes: notes,
-      dialogTitle: 'Edit conversation',
+      dialogTitle: tr('sav_editConvo'),
     );
     if (res == null) return;
     final String kind = (c['kind'] ?? 'Conversation') as String;
@@ -557,7 +555,7 @@ class _ConversationViewState extends State<_ConversationView> {
 
   @override
   Widget build(BuildContext context) {
-    final String title = (c['title'] ?? 'Conversation') as String;
+    final String title = (c['title'] ?? tr('sav_conversation')) as String;
     final List<dynamic> lines = (c['lines'] ?? <dynamic>[]) as List<dynamic>;
     final int at = (c['at'] ?? 0) as int;
     final String notes = (c['notes'] ?? '') as String;

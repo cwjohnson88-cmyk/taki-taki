@@ -157,7 +157,7 @@ class _PairedScreenState extends State<PairedScreen> {
     );
     if (ok && mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Transcript saved')));
+          SnackBar(content: Text(tr('pl_transcriptSaved'))));
     }
   }
 
@@ -204,7 +204,7 @@ class _PairedScreenState extends State<PairedScreen> {
     // may report "denied" on versions where they don't apply.
     final bool ok = (r[Permission.location]?.isGranted ?? false) ||
         (r[Permission.bluetoothScan]?.isGranted ?? false);
-    if (!ok) setState(() => _status = 'Bluetooth/Location permission is required to pair.');
+    if (!ok) setState(() => _status = tr('pl_permissionRequired'));
     return ok;
   }
 
@@ -213,7 +213,7 @@ class _PairedScreenState extends State<PairedScreen> {
     if (!await _ensurePermissions()) return;
     setState(() {
       _stage = _Stage.hosting;
-      _status = 'Waiting for the other phone to join…';
+      _status = tr('pl_waitingForJoin');
     });
     await _link.advertise(_myName);
   }
@@ -223,7 +223,7 @@ class _PairedScreenState extends State<PairedScreen> {
     if (!await _ensurePermissions()) return;
     setState(() {
       _stage = _Stage.joining;
-      _status = 'Looking for a nearby phone…';
+      _status = tr('pl_lookingForPhone');
       _found.clear();
     });
     await _link.discover(_myName);
@@ -238,7 +238,7 @@ class _PairedScreenState extends State<PairedScreen> {
       case PeerLost(:final id):
         setState(() => _found.removeWhere((p) => p.id == id));
       case PeerConnecting(:final peer):
-        setState(() => _status = 'Connecting to ${peer.name}…');
+        setState(() => _status = trv('pl_connectingTo', {'name': peer.name}));
       case PeerConnected(:final peer):
         _peerId = peer.id;
         setState(() {
@@ -252,7 +252,7 @@ class _PairedScreenState extends State<PairedScreen> {
         BackgroundLink.stop();
         setState(() {
           _stage = _Stage.role;
-          _status = 'Disconnected.';
+          _status = tr('pl_disconnected');
           _peerId = null;
         });
       case PeerData(:final bytes):
@@ -263,7 +263,7 @@ class _PairedScreenState extends State<PairedScreen> {
   }
 
   void _connectTo(Peer p) {
-    setState(() => _status = 'Connecting to ${p.name}…');
+    setState(() => _status = trv('pl_connectingTo', {'name': p.name}));
     _link.connect(_myName, p.id);
   }
 
@@ -286,7 +286,7 @@ class _PairedScreenState extends State<PairedScreen> {
     }
     if (m['hs'] == 1) {
       setState(() {
-        _peerName = (m['name'] as String?) ?? 'Partner';
+        _peerName = (m['name'] as String?) ?? tr('pl_partner');
         _peerLang = (m['lang'] as String?) ?? '';
         _peerGender = genderFromString((m['g'] as String?) ?? 'male');
       });
@@ -361,7 +361,7 @@ class _PairedScreenState extends State<PairedScreen> {
 
   Future<void> _setHandsFree(bool on) async {
     if (on && widget.prefs.googleApiKey.isEmpty) {
-      setState(() => _status = 'Hands-free needs a Google API key (Settings).');
+      setState(() => _status = tr('pl_handsFreeNeedsKey'));
       return;
     }
     setState(() => _handsFree = on);
@@ -595,21 +595,19 @@ class _PairedScreenState extends State<PairedScreen> {
       context: context,
       builder: (BuildContext ctx) => AlertDialog(
         backgroundColor: T.surface,
-        title: Text('Leave the conversation?',
+        title: Text(tr('pl_leaveTitle'),
             style: TextStyle(color: T.text, fontWeight: FontWeight.w800)),
         content: Text(
-            'This disconnects from the other phone.\n\nTo keep talking while you '
-            'use another app (Maps, Photos…), press the HOME button instead — the '
-            'connection stays alive in the background.',
+            tr('pl_leaveBody'),
             style: TextStyle(color: T.subtext, height: 1.4)),
         actions: [
           TextButton(
               onPressed: () => Navigator.pop(ctx, false),
-              child: Text('Stay',
+              child: Text(tr('pl_stay'),
                   style: TextStyle(color: _c, fontWeight: FontWeight.w800))),
           TextButton(
               onPressed: () => Navigator.pop(ctx, true),
-              child: const Text('Disconnect',
+              child: Text(tr('pl_disconnect'),
                   style: TextStyle(
                       color: T.recText, fontWeight: FontWeight.w800))),
         ],
@@ -642,7 +640,7 @@ class _PairedScreenState extends State<PairedScreen> {
                       decoration: const BoxDecoration(
                           color: Color(0xFF16A34A), shape: BoxShape.circle)),
                   const SizedBox(width: 5),
-                  Text(_peerName.isEmpty ? 'Linked' : _peerName,
+                  Text(_peerName.isEmpty ? tr('pl_linked') : _peerName,
                       style: TextStyle(
                           color: T.on(_c),
                           fontSize: 13,
@@ -694,15 +692,15 @@ class _PairedScreenState extends State<PairedScreen> {
       padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
       child: Column(
         children: [
-          Text('Connect two phones to talk.\nBoth phones need Bluetooth on.',
+          Text(tr('pl_connectIntro'),
               textAlign: TextAlign.center,
               style: TextStyle(color: T.subtext, fontSize: 15)),
           const Spacer(),
-          _circleButton(Icons.wifi_tethering_rounded, 'Host', _host),
+          _circleButton(Icons.wifi_tethering_rounded, tr('pl_host'), _host),
           const Spacer(flex: 2),
-          _circleButton(Icons.search_rounded, 'Join', _join),
+          _circleButton(Icons.search_rounded, tr('pl_join'), _join),
           const Spacer(),
-          Text('One phone taps Host, the other taps Join.',
+          Text(tr('pl_hostJoinHint'),
               textAlign: TextAlign.center,
               style: TextStyle(color: T.subtext, fontSize: 14)),
           if (_status.isNotEmpty) ...[
@@ -752,7 +750,7 @@ class _PairedScreenState extends State<PairedScreen> {
           Expanded(
             child: _found.isEmpty
                 ? Center(
-                    child: Text('No phones found yet…',
+                    child: Text(tr('pl_noPhonesFound'),
                         style: TextStyle(color: T.subtext)))
                 : ListView(
                     children: [
@@ -797,16 +795,16 @@ class _PairedScreenState extends State<PairedScreen> {
   /// Discrete output-volume boost dropdown (helps the hard-of-hearing, noisy
   /// places, or quiet Bluetooth routes). Software gain on the spoken translation.
   Widget _volumeMenu() {
-    const List<({String label, double v})> levels = [
-      (label: 'Normal', v: 1.0),
-      (label: 'Loud', v: 1.5),
-      (label: 'Louder', v: 2.0),
-      (label: 'Max', v: 2.5),
+    final List<({String label, double v})> levels = [
+      (label: tr('pl_volNormal'), v: 1.0),
+      (label: tr('pl_volLoud'), v: 1.5),
+      (label: tr('pl_volLouder'), v: 2.0),
+      (label: tr('pl_volMax'), v: 2.5),
     ];
     final double cur = widget.prefs.volumeBoost;
     bool isCur(double v) => (cur - v).abs() < 0.01;
     return PopupMenuButton<double>(
-      tooltip: 'Output volume',
+      tooltip: tr('pl_outputVolume'),
       color: T.surface,
       icon: Icon(cur > 1.0 ? Icons.volume_up_rounded : Icons.volume_down_rounded,
           color: _c, size: 26),
@@ -848,7 +846,7 @@ class _PairedScreenState extends State<PairedScreen> {
               children: [
                 Icon(Icons.headphones_rounded, color: _c, size: 24),
                 const SizedBox(width: 9),
-                Text('Hands-free',
+                Text(tr('pl_handsFree'),
                     style: TextStyle(
                         color: T.text,
                         fontSize: 16,
@@ -882,7 +880,11 @@ class _PairedScreenState extends State<PairedScreen> {
                                   strokeWidth: 2, color: _c)),
                           const SizedBox(width: 9),
                           Text(
-                              '${_peerName.isEmpty ? 'Partner' : _peerName} is talking…',
+                              trv('pl_isTalking', {
+                                'name': _peerName.isEmpty
+                                    ? tr('pl_partner')
+                                    : _peerName
+                              }),
                               style: TextStyle(
                                   color: T.subtext,
                                   fontSize: 14,
@@ -900,7 +902,7 @@ class _PairedScreenState extends State<PairedScreen> {
               child: TextButton.icon(
                 onPressed: _saveTranscript,
                 icon: Icon(Icons.bookmark_add_outlined, color: _c, size: 24),
-                label: Text('Save transcript',
+                label: Text(tr('pl_saveTranscript'),
                     style: TextStyle(
                         color: _c,
                         fontSize: 16,
@@ -914,7 +916,11 @@ class _PairedScreenState extends State<PairedScreen> {
                   child: Padding(
                     padding: const EdgeInsets.all(28),
                     child: Text(
-                        'Connected. Your partner hears you in ${_peerLang.isEmpty ? 'their language' : languageName(_peerLang)}.',
+                        trv('pl_connectedHint', {
+                          'lang': _peerLang.isEmpty
+                              ? tr('pl_theirLanguage')
+                              : languageName(_peerLang)
+                        }),
                         textAlign: TextAlign.center,
                         style: TextStyle(color: T.subtext, fontSize: 15)),
                   ),
@@ -969,10 +975,10 @@ class _PairedScreenState extends State<PairedScreen> {
                       const SizedBox(width: 10),
                       Text(
                           _playing
-                              ? 'Speaking…'
+                              ? tr('pl_speaking')
                               : _listening
-                                  ? 'Listening — just talk'
-                                  : 'Ready',
+                                  ? tr('pl_listeningJustTalk')
+                                  : tr('pl_ready'),
                           style: TextStyle(
                               color: T.text,
                               fontSize: 17,
@@ -1002,8 +1008,8 @@ class _PairedScreenState extends State<PairedScreen> {
                           const SizedBox(width: 10),
                           Text(
                               _listening
-                                  ? 'Recording — release to send'
-                                  : 'Hold to talk',
+                                  ? tr('pl_recordingRelease')
+                                  : tr('pl_holdToTalk'),
                               style: TextStyle(
                                   color: _listening ? Colors.white : T.text,
                                   fontSize: 19,

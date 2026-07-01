@@ -111,7 +111,7 @@ class _TeachingScreenState extends State<TeachingScreen> {
     if (!mounted) return;
     setState(() => _bookmarked = true);
     ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Saved to your study phrases')));
+        SnackBar(content: Text(tr('lrn_savedToStudy'))));
   }
 
   @override
@@ -159,7 +159,7 @@ class _TeachingScreenState extends State<TeachingScreen> {
           if (mounted) {
             setState(() {
               _listening = false;
-              _error = 'Could not hear you: $e';
+              _error = trv('lrn_couldNotHear', {'e': '$e'});
             });
           }
         },
@@ -179,7 +179,7 @@ class _TeachingScreenState extends State<TeachingScreen> {
           if (mounted) {
             setState(() {
               _listening = false;
-              _error = 'Could not hear you: $e';
+              _error = trv('lrn_couldNotHear', {'e': '$e'});
             });
           }
         },
@@ -386,7 +386,7 @@ class _TeachingScreenState extends State<TeachingScreen> {
     final String? code = await takiLanguageSheet(context,
         current: mine ? _myLang : _theirLang,
         accent: _c,
-        title: mine ? 'You speak' : 'You want to learn');
+        title: mine ? tr('lrn_youSpeak') : tr('lrn_youWantToLearn'));
     if (code == null) return;
     setState(() {
       if (mine) {
@@ -436,7 +436,8 @@ class _TeachingScreenState extends State<TeachingScreen> {
                       onTap: () => _pickLang(mine: true),
                       child: Padding(
                         padding: const EdgeInsets.symmetric(vertical: 13),
-                        child: Text('Say ${languageName(_myLang)}',
+                        child: Text(
+                            trv('lrn_sayLang', {'lang': languageName(_myLang)}),
                             textAlign: TextAlign.center,
                             style: TextStyle(
                                 fontFamily: 'Sora',
@@ -459,7 +460,9 @@ class _TeachingScreenState extends State<TeachingScreen> {
                       onTap: () => _pickLang(mine: false),
                       child: Padding(
                         padding: const EdgeInsets.symmetric(vertical: 13),
-                        child: Text('Learn ${languageName(_theirLang)}',
+                        child: Text(
+                            trv('lrn_learnLang',
+                                {'lang': languageName(_theirLang)}),
                             textAlign: TextAlign.center,
                             style: TextStyle(
                                 fontFamily: 'Sora',
@@ -497,8 +500,10 @@ class _TeachingScreenState extends State<TeachingScreen> {
                                         horizontal: 20),
                                     child: Text(
                                         _heard.isEmpty
-                                            ? 'Tap "Say a phrase" and speak in ${languageName(_myLang)}.'
-                                            : 'You said: $_heard',
+                                            ? trv('lrn_tapSayPhrase',
+                                                {'lang': languageName(_myLang)})
+                                            : trv('lrn_youSaid',
+                                                {'text': _heard}),
                                         textAlign: TextAlign.center,
                                         style: TextStyle(
                                             color: T.subtext,
@@ -513,7 +518,7 @@ class _TeachingScreenState extends State<TeachingScreen> {
                                         color: _c,
                                         filled: false,
                                         icon: Icons.school_rounded,
-                                        label: 'Practice saved phrases',
+                                        label: tr('lrn_practiceSaved'),
                                         onTap: _openPractice,
                                       ),
                                     ),
@@ -526,16 +531,19 @@ class _TeachingScreenState extends State<TeachingScreen> {
             if (_result != null) ...[
               Row(
                 children: [
-                  _playBtn(Icons.volume_up_rounded, 'Hear it', () => _play()),
+                  _playBtn(Icons.volume_up_rounded, tr('lrn_hearIt'),
+                      () => _play()),
                   const SizedBox(width: 10),
-                  _playBtn(Icons.slow_motion_video_rounded,
-                      'Speed ${_speeds[_speedIdx].$2}', _cycleSpeed),
+                  _playBtn(
+                      Icons.slow_motion_video_rounded,
+                      trv('lrn_speed', {'x': _speeds[_speedIdx].$2}),
+                      _cycleSpeed),
                   const SizedBox(width: 10),
                   _playBtn(
                     _breakingDown
                         ? Icons.stop_rounded
                         : Icons.format_list_numbered_rounded,
-                    _breakingDown ? 'Stop' : 'Break it up',
+                    _breakingDown ? tr('stop') : tr('lrn_breakItUp'),
                     _breakingDown
                         ? () => setState(() => _breakingDown = false)
                         : _breakDown,
@@ -548,7 +556,7 @@ class _TeachingScreenState extends State<TeachingScreen> {
             TakiButton(
               color: _listening ? T.recDot : _c,
               icon: _listening ? Icons.stop_rounded : Icons.mic_rounded,
-              label: _listening ? 'Stop' : 'Say a phrase',
+              label: _listening ? tr('stop') : tr('lrn_sayAPhrase'),
               onTap: _toggleListen,
             ),
           ],
@@ -575,10 +583,10 @@ class _Lesson extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final String tag = result.source == 'phrasebook'
-        ? 'verified'
+        ? tr('lrn_tagVerified')
         : result.source == 'gemini'
-            ? 'AI guide'
-            : 'translation';
+            ? tr('lrn_tagAiGuide')
+            : tr('lrn_tagTranslation');
     return ListView(
       children: [
         Container(

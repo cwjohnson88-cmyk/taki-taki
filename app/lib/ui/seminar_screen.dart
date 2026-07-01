@@ -124,7 +124,7 @@ class _SeminarScreenState extends State<SeminarScreen> {
 
   Future<void> _pickLang() async {
     final String? code = await takiLanguageSheet(context,
-        current: _lang, accent: _c, title: 'Language');
+        current: _lang, accent: _c, title: tr('sem_languageSheetTitle'));
     if (code != null) setState(() => _lang = code);
   }
 
@@ -141,12 +141,11 @@ class _SeminarScreenState extends State<SeminarScreen> {
 
   Future<void> _startHosting() async {
     if (widget.prefs.googleApiKey.isEmpty) {
-      setState(() => _status =
-          'Hosting needs a Google key (Settings) to recognize the speech.');
+      setState(() => _status = tr('sem_hostingNeedsKey'));
       return;
     }
     if (!await _ensurePermissions()) {
-      setState(() => _status = 'Bluetooth/Location permission needed to host.');
+      setState(() => _status = tr('sem_permsHost'));
       return;
     }
     _link = NearbyPeerLink.seminarHost();
@@ -213,7 +212,7 @@ class _SeminarScreenState extends State<SeminarScreen> {
 
   Future<void> _startListening() async {
     if (!await _ensurePermissions()) {
-      setState(() => _status = 'Bluetooth/Location permission needed to join.');
+      setState(() => _status = tr('sem_permsJoin'));
       return;
     }
     _link = NearbyPeerLink.seminarListener();
@@ -221,7 +220,7 @@ class _SeminarScreenState extends State<SeminarScreen> {
     await _link!.discover('Listener · $_shortName');
     setState(() {
       _stage = _Stage.joining;
-      _status = 'Looking for a nearby seminar…';
+      _status = tr('sem_lookingForSeminar');
     });
   }
 
@@ -241,7 +240,7 @@ class _SeminarScreenState extends State<SeminarScreen> {
       case PeerDisconnected():
         setState(() {
           _stage = _Stage.role;
-          _status = 'The seminar ended.';
+          _status = tr('sem_seminarEnded');
         });
       case PeerData(:final bytes):
         _onText(bytes);
@@ -255,7 +254,7 @@ class _SeminarScreenState extends State<SeminarScreen> {
   void _connectTo(Peer p) {
     _hostName = p.name;
     _link?.connect('Listener · $_shortName', p.id);
-    setState(() => _status = 'Connecting…');
+    setState(() => _status = tr('sem_connecting'));
   }
 
   Future<void> _onText(Uint8List bytes) async {
@@ -289,7 +288,7 @@ class _SeminarScreenState extends State<SeminarScreen> {
           }
         }
       } catch (_) {
-        if (mounted) setState(() => line.translation = '(translation failed)');
+        if (mounted) setState(() => line.translation = tr('sem_translationFailed'));
         return;
       }
     }
@@ -345,7 +344,7 @@ class _SeminarScreenState extends State<SeminarScreen> {
     );
     if (ok && mounted) {
       ScaffoldMessenger.of(context)
-          .showSnackBar(const SnackBar(content: Text('Notes saved')));
+          .showSnackBar(SnackBar(content: Text(tr('sem_notesSaved'))));
     }
   }
 
@@ -390,11 +389,11 @@ class _SeminarScreenState extends State<SeminarScreen> {
         const SizedBox(height: 12),
         _langPill(),
         const Spacer(),
-        _bigButton(Icons.campaign_rounded, 'Host',
-            'I\'m speaking — others hear it\nin their own language', _startHosting),
+        _bigButton(Icons.campaign_rounded, tr('sem_host'),
+            tr('sem_hostSub'), _startHosting),
         const Spacer(),
-        _bigButton(Icons.hearing_rounded, 'Join',
-            'Hear a nearby talk\nin my language', _startListening),
+        _bigButton(Icons.hearing_rounded, tr('sem_join'),
+            tr('sem_joinSub'), _startListening),
         const Spacer(flex: 2),
         if (_status.isNotEmpty)
           Padding(
@@ -427,7 +426,7 @@ class _SeminarScreenState extends State<SeminarScreen> {
               children: [
                 Icon(Icons.language_rounded, color: _c, size: 22),
                 const SizedBox(width: 8),
-                Text('My language: ${languageName(_lang)}',
+                Text(trv('sem_myLanguage', {'lang': languageName(_lang)}),
                     style: TextStyle(
                         color: T.text,
                         fontSize: 17,
@@ -492,7 +491,7 @@ class _SeminarScreenState extends State<SeminarScreen> {
               children: [
                 Icon(Icons.campaign_rounded, color: _c, size: 22),
                 const SizedBox(width: 8),
-                Text('Speaking ${languageName(_lang)}',
+                Text(trv('sem_speaking', {'lang': languageName(_lang)}),
                     style: TextStyle(
                         color: T.text,
                         fontSize: 16,
@@ -522,7 +521,7 @@ class _SeminarScreenState extends State<SeminarScreen> {
           child: TakiButton(
             color: _speaking ? T.recDot : _c,
             icon: _speaking ? Icons.stop_rounded : Icons.mic_rounded,
-            label: _speaking ? 'Stop' : 'Start speaking',
+            label: _speaking ? tr('stop') : tr('sem_startSpeaking'),
             onTap: _toggleSpeaking,
           ),
         ),
@@ -602,8 +601,10 @@ class _SeminarScreenState extends State<SeminarScreen> {
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                    'Listening in ${languageName(_lang)}'
-                    '${_hostName.isEmpty ? '' : ' · ${_hostName.replaceFirst('Seminar · ', '')}'}',
+                    trv('sem_listeningIn', {'lang': languageName(_lang)}) +
+                        (_hostName.isEmpty
+                            ? ''
+                            : ' · ${_hostName.replaceFirst('Seminar · ', '')}'),
                     style: TextStyle(
                         color: T.subtext,
                         fontSize: 14,
@@ -620,7 +621,7 @@ class _SeminarScreenState extends State<SeminarScreen> {
               child: TextButton.icon(
                 onPressed: _saveNotes,
                 icon: Icon(Icons.bookmark_add_outlined, color: _c, size: 24),
-                label: Text('Save notes',
+                label: Text(tr('sem_saveNotes'),
                     style: TextStyle(
                         color: _c,
                         fontSize: 16,
@@ -640,10 +641,8 @@ class _SeminarScreenState extends State<SeminarScreen> {
           padding: const EdgeInsets.all(28),
           child: Text(
               showOriginalOnly
-                  ? 'Tap “Start speaking” — your words are broadcast to everyone '
-                      'who joined, each in their own language.'
-                  : 'Waiting for the speaker… their words will appear here in '
-                      '${languageName(_lang)}.',
+                  ? tr('sem_hostEmpty')
+                  : trv('sem_waiting', {'lang': languageName(_lang)}),
               textAlign: TextAlign.center,
               style: TextStyle(color: T.subtext, fontSize: 15)),
         ),
