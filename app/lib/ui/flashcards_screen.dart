@@ -1,6 +1,6 @@
 /// Flashcards — the learning content of a language pack: alphabet, numbers, word
 /// decks, expressions, questions, grammar, tones/sounds and culture notes. Tap a
-/// card to hear it (TTS). Loads the bundled pack. See docs/language-pack-spec.md.
+/// card to hear it (TTS). Red function color. Loads the bundled pack.
 library;
 
 import 'dart:async';
@@ -8,13 +8,14 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../app_prefs.dart';
-import '../brand.dart';
 import '../languages.dart';
 import '../packs/language_pack.dart';
 import '../pipeline/adapters/google_cloud_tts.dart';
 import '../pipeline/adapters/hybrid_synthesizer.dart';
 import '../pipeline/adapters/offline_synthesizer.dart';
 import '../pipeline/synthesizer.dart';
+import '../taki.dart';
+import 'taki_ui.dart';
 
 class FlashcardsScreen extends StatefulWidget {
   const FlashcardsScreen({super.key, required this.prefs, required this.lang});
@@ -38,6 +39,7 @@ enum _Section {
 }
 
 class _FlashcardsScreenState extends State<FlashcardsScreen> {
+  static final Color _c = takiFn('flashcards').base; // red
   LanguagePack? _pack;
   bool _loading = true;
   bool _nonLatin = false; // strip Latin glosses from speech for non-Latin scripts
@@ -70,9 +72,6 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
         _nonLatin = p != null && p.script.toLowerCase() != 'latin';
         _loading = false;
       });
-      // Audio is now PRE-RENDERED + bundled per pack, so no runtime prefetch is
-      // needed (it only caused cloud rate-limiting). The few non-bundled clips
-      // fall back to a single lazy synth on first tap.
     });
   }
 
@@ -90,9 +89,6 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
   String _clean(String s, {bool stripLatin = true}) {
     s = s.replaceAll(RegExp(r'\([^)]*\)'), ' '); // parenthetical glosses
     s = s.replaceAll(RegExp(r'\s*[/|]\s*'), ', '); // slash -> pause, not "slash"
-    // Drop stray Latin (English glosses) for non-Latin scripts — but NOT for
-    // alphabet names, which must be spoken verbatim (a Latin look-alike letter
-    // name would otherwise be stripped to silence).
     if (_nonLatin && stripLatin) s = s.replaceAll(RegExp(r'[A-Za-z]+'), ' ');
     s = s.replaceAll(RegExp(r'(,\s*)+,'), ', '); // collapse repeated commas
     s = s.replaceAll(RegExp(r'\s+'), ' ').trim();
@@ -103,18 +99,16 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
   Future<void> _say(String key, String raw, {bool stripLatin = true}) async {
     final String text = _clean(raw, stripLatin: stripLatin);
     if (text.isEmpty) return;
-    // No-audio pack (e.g. Khmer — no bundled clips, no TTS voice): just flash the
-    // highlight so the tap feels responsive, but don't fire a doomed TTS request.
+    // No-audio pack (e.g. Khmer): just flash the highlight so the tap feels
+    // responsive, but don't fire a doomed TTS request.
     if (!(_pack?.audio ?? true)) {
       setState(() => _playingKey = key);
       _clearTimer?.cancel();
-      _clearTimer = Timer(const Duration(milliseconds: 600),
-          () { if (mounted && _playingKey == key) setState(() => _playingKey = null); });
+      _clearTimer = Timer(const Duration(milliseconds: 600), () {
+        if (mounted && _playingKey == key) setState(() => _playingKey = null);
+      });
       return;
     }
-    // Fully tear down the previous clip BEFORE starting the next, so a quick tap
-    // (or a very short clip like a single letter) can't be cut off by a stop that
-    // lands mid-play.
     await _sub?.cancel();
     _sub = null;
     await _tts.stop();
@@ -125,8 +119,6 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
       if (mounted && _playingKey == key) setState(() => _playingKey = null);
     }
 
-    // SoundPool doesn't always emit a completion event, so clear the highlight on
-    // a timer too (the audio still plays; this just un-highlights the card).
     _clearTimer?.cancel();
     _clearTimer = Timer(const Duration(seconds: 6), clear);
     _sub = _tts
@@ -137,11 +129,11 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
   @override
   Widget build(BuildContext context) {
     final LanguagePack? p = _pack;
-    return KFrame(
+    return TakiFrame(
+      color: _c,
       title: p == null ? 'Flashcards' : '${p.name} cards',
-      onBack: () => Navigator.of(context).pop(),
       body: _loading
-          ? const Center(child: CircularProgressIndicator(color: K.gold))
+          ? Center(child: CircularProgressIndicator(color: _c))
           : p == null
               ? Center(
                   child: Padding(
@@ -150,7 +142,7 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
                       'No flashcard pack installed for ${languageName(widget.lang)} yet.',
                       textAlign: TextAlign.center,
                       style: const TextStyle(
-                          color: K.navyMuted, fontSize: 16, height: 1.5),
+                          color: T.subtext, fontSize: 16, height: 1.5),
                     ),
                   ),
                 )
@@ -164,8 +156,6 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
   }
 
   Widget _sectionBar(LanguagePack p) {
-    // Only show sections that have content; pronunciation/grammar tabs are
-    // labelled per-pack ("Tones"/"Sounds", "Gender"/"Grammar").
     final List<MapEntry<_Section, String>> labels = <MapEntry<_Section, String>>[
       if (p.alphabet.isNotEmpty) const MapEntry(_Section.alphabet, 'Alphabet'),
       if (p.numbers.isNotEmpty) const MapEntry(_Section.numbers, 'Numbers'),
@@ -181,34 +171,18 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
       if (p.culture.isNotEmpty) const MapEntry(_Section.culture, 'Culture'),
     ];
     return SizedBox(
-      height: 48,
+      height: 52,
       child: ListView(
         scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 10),
-        children: labels.map((e) {
-          final bool active = _section == e.key;
-          return Padding(
-            padding: const EdgeInsets.only(right: 8, top: 8, bottom: 8),
-            child: InkWell(
-              onTap: () => setState(() => _section = e.key),
-              borderRadius: BorderRadius.circular(K.rPill),
-              child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: active ? K.gold : Colors.transparent,
-                  borderRadius: BorderRadius.circular(K.rPill),
-                  border: Border.all(color: K.gold, width: K.boxBorder),
-                ),
-                child: Text(e.value,
-                    style: TextStyle(
-                        color: active ? K.navy : K.cream,
-                        fontSize: 15,
-                        fontWeight: FontWeight.w700)),
-              ),
-            ),
-          );
-        }).toList(),
+        padding: const EdgeInsets.fromLTRB(14, 8, 6, 8),
+        children: labels
+            .map((e) => TakiTabPill(
+                  label: e.value,
+                  active: _section == e.key,
+                  color: _c,
+                  onTap: () => setState(() => _section = e.key),
+                ))
+            .toList(),
       ),
     );
   }
@@ -218,7 +192,7 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
       case _Section.alphabet:
         return GridView.count(
           crossAxisCount: 3,
-          padding: const EdgeInsets.all(12),
+          padding: const EdgeInsets.all(14),
           mainAxisSpacing: 10,
           crossAxisSpacing: 10,
           childAspectRatio: 0.92,
@@ -227,16 +201,10 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
             final String key = 'a${e.key}';
             return _tapCard(
               selected: _playingKey == key,
-              // Speak ONLY the letter's name/sound — never the example word it
-              // represents. (Thai letter names traditionally include their word,
-              // e.g. ก ไก่ — that's correct; Latin/Cyrillic names are bare.)
-              // stripLatin:false so a name is spoken verbatim, never silenced.
               onTap: () => _say(key, a.name, stripLatin: false),
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
                 child: Center(
-                  // scaleDown so the glyph+sound+name+meaning never overflow the
-                  // cell (no Flutter "bottom overflowed" stripe).
                   child: FittedBox(
                     fit: BoxFit.scaleDown,
                     child: Column(
@@ -244,25 +212,25 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
                       children: [
                         Text(a.glyph,
                             style: const TextStyle(
-                                color: K.navy,
+                                color: T.text,
                                 fontSize: 34,
                                 fontWeight: FontWeight.w700)),
                         if (a.sound.isNotEmpty)
                           Padding(
                             padding: const EdgeInsets.only(top: 2),
                             child: Text(a.sound,
-                                style: const TextStyle(
-                                    color: K.gold,
+                                style: TextStyle(
+                                    color: _c,
                                     fontSize: 15,
                                     fontWeight: FontWeight.w800)),
                           ),
                         Text(a.pron,
-                            style:
-                                const TextStyle(color: K.blue, fontSize: 12)),
+                            style: const TextStyle(
+                                color: T.subtext, fontSize: 12)),
                         if (a.exMeaning.isNotEmpty)
                           Text(a.exMeaning,
                               style: const TextStyle(
-                                  color: K.creamMuted, fontSize: 11)),
+                                  color: T.subtext, fontSize: 11)),
                       ],
                     ),
                   ),
@@ -277,7 +245,7 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
           final String key = 'n${e.key}';
           return _rowCard(
             big: '${n.value}',
-            bigWidth: 96, // wide enough that 1000000 stays on ONE line
+            bigWidth: 96,
             target: n.word,
             pron: n.pron,
             selected: _playingKey == key,
@@ -361,32 +329,31 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
             en: t.desc,
             sub: t.ex.isEmpty ? null : '${t.ex}  (${t.exPron})',
             selected: _playingKey == key,
-            // Speak only the example word (cleaned), never the English desc.
             onTap: () => _say(key, t.ex.isEmpty ? t.sound : t.ex),
           );
         }).toList());
       case _Section.culture:
         return _list(p.culture
             .map((c) => Container(
-                  margin: const EdgeInsets.fromLTRB(12, 0, 12, 10),
+                  margin: const EdgeInsets.fromLTRB(14, 0, 14, 10),
                   padding: const EdgeInsets.all(14),
                   decoration: BoxDecoration(
-                    color: K.cream,
-                    borderRadius: BorderRadius.circular(K.rBox),
-                    border: Border.all(color: K.gold, width: K.boxBorder),
+                    color: T.surface,
+                    borderRadius: BorderRadius.circular(T.rCard),
+                    border: Border.all(color: _c, width: 1.5),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(c.topic,
                           style: const TextStyle(
-                              color: K.navy,
+                              color: T.text,
                               fontSize: 16,
                               fontWeight: FontWeight.w700)),
                       const SizedBox(height: 4),
                       Text(c.tip,
                           style: const TextStyle(
-                              color: K.navyMuted, fontSize: 14, height: 1.35)),
+                              color: T.subtext, fontSize: 14, height: 1.35)),
                     ],
                   ),
                 ))
@@ -402,8 +369,11 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
   Widget _deckHeader(String text) => Padding(
         padding: const EdgeInsets.fromLTRB(16, 14, 16, 6),
         child: Text(text.toUpperCase(),
-            style: const TextStyle(
-                color: K.gold, fontSize: 13, fontWeight: FontWeight.w700)),
+            style: TextStyle(
+                color: _c,
+                fontSize: 13,
+                fontWeight: FontWeight.w800,
+                letterSpacing: 0.4)),
       );
 
   Widget _tapCard({
@@ -413,15 +383,15 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
   }) =>
       InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(K.rBox),
+        borderRadius: BorderRadius.circular(T.rCard),
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 120),
           decoration: BoxDecoration(
             // Light up while pressed / playing.
-            color: selected ? Color.lerp(K.cream, K.gold, 0.45) : K.cream,
-            borderRadius: BorderRadius.circular(K.rBox),
-            border: Border.all(
-                color: K.gold, width: selected ? K.boxBorder + 1.5 : K.boxBorder),
+            color: selected ? _c.withValues(alpha: 0.12) : T.surface,
+            borderRadius: BorderRadius.circular(T.rCard),
+            border:
+                Border.all(color: _c, width: selected ? 2.5 : 1.5),
           ),
           child: child,
         ),
@@ -438,7 +408,7 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
     required VoidCallback onTap,
   }) {
     return Container(
-      margin: const EdgeInsets.fromLTRB(12, 0, 12, 10),
+      margin: const EdgeInsets.fromLTRB(14, 0, 14, 10),
       child: _tapCard(
         selected: selected,
         onTap: onTap,
@@ -458,7 +428,7 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
                           maxLines: 1,
                           softWrap: false,
                           style: const TextStyle(
-                              color: K.navy,
+                              color: T.text,
                               fontSize: 26,
                               fontWeight: FontWeight.w700)),
                     ),
@@ -473,28 +443,27 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
                     if (target != null)
                       Text(target,
                           style: const TextStyle(
-                              color: K.navy,
+                              color: T.text,
                               fontSize: 19,
-                              fontWeight: FontWeight.w600)),
+                              fontWeight: FontWeight.w700)),
                     if (pron != null && pron.isNotEmpty)
                       Text(pron,
-                          style: const TextStyle(color: K.blue, fontSize: 13)),
+                          style: const TextStyle(color: T.subtext, fontSize: 13)),
                     if (en != null && en.isNotEmpty)
                       Text(en,
-                          style: const TextStyle(
-                              color: K.creamMuted, fontSize: 13)),
+                          style: const TextStyle(color: T.subtext, fontSize: 13)),
                     if (sub != null)
                       Padding(
                         padding: const EdgeInsets.only(top: 2),
                         child: Text(sub,
                             style: const TextStyle(
-                                color: K.navyMuted, fontSize: 13)),
+                                color: T.subtext, fontSize: 13)),
                       ),
                   ],
                 ),
               ),
-              Icon(selected ? Icons.volume_up : Icons.volume_up_outlined,
-                  color: K.gold, size: 24),
+              Icon(selected ? Icons.volume_up_rounded : Icons.volume_up_outlined,
+                  color: _c, size: 24),
             ],
           ),
         ),

@@ -1,5 +1,5 @@
-/// Saved — your study PHRASES (bookmarked from Learn) and CONVERSATION
-/// transcripts (saved from Phone Link / Listen). On-device only.
+/// Saved — your study PHRASES (bookmarked from Learn), CONVERSATION transcripts,
+/// and PHOTOS. Teal function color. On-device only.
 library;
 
 import 'dart:io';
@@ -7,7 +7,6 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 
 import '../app_prefs.dart';
-import '../brand.dart';
 import '../languages.dart';
 import '../pipeline/adapters/google_cloud_tts.dart';
 import '../pipeline/adapters/hybrid_synthesizer.dart';
@@ -15,7 +14,11 @@ import '../pipeline/adapters/offline_synthesizer.dart';
 import '../pipeline/synthesizer.dart';
 import '../saved/conversation_saver.dart';
 import '../saved/saved_store.dart';
+import '../taki.dart';
 import 'practice_screen.dart';
+import 'taki_ui.dart';
+
+const Color _teal = Color(0xFF0D9488);
 
 class SavedScreen extends StatefulWidget {
   const SavedScreen({super.key, required this.prefs});
@@ -26,6 +29,7 @@ class SavedScreen extends StatefulWidget {
 }
 
 class _SavedScreenState extends State<SavedScreen> {
+  static final Color _c = takiFn('saved').base; // teal
   late final Synthesizer _tts = HybridSynthesizer(
     GoogleCloudTts(() => widget.prefs.googleApiKey,
         gain: () => widget.prefs.volumeBoost),
@@ -34,7 +38,7 @@ class _SavedScreenState extends State<SavedScreen> {
   );
 
   SavedStore? _store;
-  int _tab = 0; // 0 = phrases, 1 = conversations
+  int _tab = 0; // 0 = phrases, 1 = conversations, 2 = photos
   String _query = '';
   final TextEditingController _searchCtl = TextEditingController();
 
@@ -67,13 +71,13 @@ class _SavedScreenState extends State<SavedScreen> {
     final List<Map<String, dynamic>> phrases = store?.phrases ?? [];
     final List<Map<String, dynamic>> convos = store?.conversations ?? [];
     final List<Map<String, dynamic>> pics = store?.photos ?? [];
-    return KFrame(
+    return TakiFrame(
+      color: _c,
       title: 'Saved',
-      onBack: () => Navigator.of(context).pop(),
       body: Column(
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(10, 12, 10, 6),
+            padding: const EdgeInsets.fromLTRB(14, 12, 14, 6),
             child: Row(
               children: [
                 _segment('Phrases', 0, phrases.length),
@@ -86,7 +90,7 @@ class _SavedScreenState extends State<SavedScreen> {
           ),
           Expanded(
             child: store == null
-                ? const Center(child: CircularProgressIndicator(color: K.gold))
+                ? Center(child: CircularProgressIndicator(color: _c))
                 : _tab == 0
                     ? _phrasesList(phrases)
                     : _tab == 1
@@ -101,24 +105,27 @@ class _SavedScreenState extends State<SavedScreen> {
   Widget _segment(String label, int index, int count) {
     final bool active = _tab == index;
     return Expanded(
-      child: InkWell(
-        onTap: () => setState(() => _tab = index),
-        borderRadius: BorderRadius.circular(K.rPill),
-        child: Container(
-          padding: const EdgeInsets.symmetric(vertical: 12),
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            color: active ? K.blue : K.cream,
-            borderRadius: BorderRadius.circular(K.rPill),
-            border: Border.all(color: K.gold, width: K.pillBorder),
+      child: Material(
+        color: active ? _c : T.surface,
+        borderRadius: BorderRadius.circular(T.rPill),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: () => setState(() => _tab = index),
+          child: Container(
+            padding: const EdgeInsets.symmetric(vertical: 12),
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(T.rPill),
+              border: active ? null : Border.all(color: _c, width: 1.5),
+            ),
+            child: Text('$label${count > 0 ? ' ($count)' : ''}',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                    color: active ? Colors.white : T.subtext,
+                    fontSize: 15,
+                    fontWeight: FontWeight.w800)),
           ),
-          child: Text('$label${count > 0 ? ' ($count)' : ''}',
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                  color: active ? K.cream : K.navy,
-                  fontSize: 15,
-                  fontWeight: FontWeight.w600)),
         ),
       ),
     );
@@ -130,12 +137,12 @@ class _SavedScreenState extends State<SavedScreen> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(icon, color: K.navyMuted, size: 54),
+              Icon(icon, color: T.subtext, size: 54),
               const SizedBox(height: 14),
               Text(text,
                   textAlign: TextAlign.center,
                   style: const TextStyle(
-                      color: K.navyMuted, fontSize: 16, height: 1.5)),
+                      color: T.subtext, fontSize: 16, height: 1.5)),
             ],
           ),
         ),
@@ -143,23 +150,25 @@ class _SavedScreenState extends State<SavedScreen> {
 
   Widget _phrasesList(List<Map<String, dynamic>> phrases) {
     if (phrases.isEmpty) {
-      return _empty(Icons.lightbulb_outline,
+      return _empty(Icons.lightbulb_outline_rounded,
           'No saved phrases yet.\nOn the Learn page, tap the bookmark to save a phrase to study.');
     }
     return Column(
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(12, 8, 12, 4),
-          child: KActionButton(
-            icon: Icons.school,
+          padding: const EdgeInsets.fromLTRB(14, 6, 14, 4),
+          child: TakiButton(
+            color: _c,
+            icon: Icons.school_rounded,
             label: 'Practice these phrases',
+            height: 52,
             onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(
                 builder: (_) => PracticeScreen(prefs: widget.prefs))),
           ),
         ),
         Expanded(
           child: ListView.builder(
-            padding: const EdgeInsets.fromLTRB(12, 6, 12, 16),
+            padding: const EdgeInsets.fromLTRB(14, 6, 14, 16),
             itemCount: phrases.length,
             itemBuilder: (context, i) => _phraseCard(phrases[i], i),
           ),
@@ -174,12 +183,12 @@ class _SavedScreenState extends State<SavedScreen> {
     final String prompt = (p['prompt'] ?? '') as String;
     final String tgt = (p['tgt'] ?? 'en') as String;
     return Container(
-      margin: const EdgeInsets.only(bottom: 12),
+      margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.fromLTRB(15, 13, 8, 13),
       decoration: BoxDecoration(
-        color: K.cream,
-        borderRadius: BorderRadius.circular(K.rTile),
-        border: Border.all(color: K.gold, width: K.pillBorder),
+        color: T.surface,
+        borderRadius: BorderRadius.circular(T.rCard),
+        border: Border.all(color: _c, width: 1.5),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -190,28 +199,27 @@ class _SavedScreenState extends State<SavedScreen> {
               children: [
                 if (prompt.isNotEmpty)
                   Text(prompt,
-                      style: const TextStyle(
-                          color: K.creamMuted, fontSize: 14)),
+                      style: const TextStyle(color: T.subtext, fontSize: 14)),
                 if (prompt.isNotEmpty) const SizedBox(height: 3),
                 Text(translation,
                     style: const TextStyle(
-                        color: K.navy,
+                        color: T.text,
                         fontSize: 21,
-                        fontWeight: FontWeight.w600)),
+                        fontWeight: FontWeight.w700)),
                 if (pron.isNotEmpty) ...[
                   const SizedBox(height: 6),
                   Container(
                     padding:
                         const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFEADFBF),
+                      color: _c.withValues(alpha: 0.12),
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Text(pron,
-                        style: const TextStyle(
-                            color: K.blue,
+                        style: TextStyle(
+                            color: _c,
                             fontSize: 15,
-                            fontWeight: FontWeight.w600)),
+                            fontWeight: FontWeight.w700)),
                   ),
                 ],
               ],
@@ -220,12 +228,12 @@ class _SavedScreenState extends State<SavedScreen> {
           Column(
             children: [
               IconButton(
-                icon: const Icon(Icons.volume_up, color: K.blue, size: 28),
+                icon: Icon(Icons.volume_up_rounded, color: _c, size: 28),
                 onPressed: () => _play(translation, tgt),
               ),
               IconButton(
-                icon: const Icon(Icons.delete_outline,
-                    color: K.creamMuted, size: 24),
+                icon: const Icon(Icons.delete_outline_rounded,
+                    color: T.subtext, size: 24),
                 onPressed: () async {
                   await _store?.removePhrase(index);
                   if (mounted) setState(() {});
@@ -246,20 +254,17 @@ class _SavedScreenState extends State<SavedScreen> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              kBubblesIcon(size: 64, color: K.navyMuted),
+              takiChatGlyph(size: 64, color: T.subtext),
               const SizedBox(height: 16),
               const Text(
                   'No saved conversations yet.\nIn Phone Link or Listen, tap "Save transcript" to keep one.',
                   textAlign: TextAlign.center,
-                  style: TextStyle(
-                      color: K.navyMuted, fontSize: 16, height: 1.5)),
+                  style: TextStyle(color: T.subtext, fontSize: 16, height: 1.5)),
             ],
           ),
         ),
       );
     }
-    // Filter by the search query, keeping each item's REAL store index so
-    // edit/delete target the right record.
     final String q = _query.trim().toLowerCase();
     final List<MapEntry<int, Map<String, dynamic>>> shown =
         <MapEntry<int, Map<String, dynamic>>>[];
@@ -275,9 +280,9 @@ class _SavedScreenState extends State<SavedScreen> {
           child: shown.isEmpty
               ? Center(
                   child: Text('No matches for "${_query.trim()}"',
-                      style: const TextStyle(color: K.navyMuted, fontSize: 15)))
+                      style: const TextStyle(color: T.subtext, fontSize: 15)))
               : ListView.builder(
-                  padding: const EdgeInsets.fromLTRB(12, 4, 12, 16),
+                  padding: const EdgeInsets.fromLTRB(14, 4, 14, 16),
                   itemCount: shown.length,
                   itemBuilder: (context, i) =>
                       _convoCard(shown[i].value, shown[i].key),
@@ -305,33 +310,33 @@ class _SavedScreenState extends State<SavedScreen> {
 
   Widget _searchField(String hint) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(12, 2, 12, 6),
+      padding: const EdgeInsets.fromLTRB(14, 2, 14, 6),
       child: TextField(
         controller: _searchCtl,
         onChanged: (String v) => setState(() => _query = v),
-        style: const TextStyle(color: K.navy),
+        style: const TextStyle(color: T.text),
         decoration: InputDecoration(
           isDense: true,
           hintText: hint,
-          hintStyle: const TextStyle(color: K.creamMuted),
-          prefixIcon: const Icon(Icons.search, color: K.gold),
+          hintStyle: const TextStyle(color: T.subtext),
+          prefixIcon: Icon(Icons.search_rounded, color: _c),
           suffixIcon: _query.isEmpty
               ? null
               : IconButton(
-                  icon: const Icon(Icons.clear, color: K.navyMuted),
+                  icon: const Icon(Icons.clear_rounded, color: T.subtext),
                   onPressed: () {
                     _searchCtl.clear();
                     setState(() => _query = '');
                   },
                 ),
           filled: true,
-          fillColor: K.cream,
+          fillColor: T.surface,
           enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(K.rPill),
-              borderSide: const BorderSide(color: K.gold)),
+              borderRadius: BorderRadius.circular(T.rPill),
+              borderSide: BorderSide(color: _c, width: 1.5)),
           focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(K.rPill),
-              borderSide: const BorderSide(color: K.blue, width: 2)),
+              borderRadius: BorderRadius.circular(T.rPill),
+              borderSide: BorderSide(color: _c, width: 2)),
         ),
       ),
     );
@@ -347,22 +352,22 @@ class _SavedScreenState extends State<SavedScreen> {
     return InkWell(
       onTap: () async {
         await Navigator.of(context).push(MaterialPageRoute<void>(
-            builder: (_) => _ConversationView(
-                store: _store!, index: index, convo: c)));
-        if (mounted) setState(() {}); // reflect any edits made in the view
+            builder: (_) =>
+                _ConversationView(store: _store!, index: index, convo: c)));
+        if (mounted) setState(() {});
       },
-      borderRadius: BorderRadius.circular(K.rTile),
+      borderRadius: BorderRadius.circular(T.rCard),
       child: Container(
-        margin: const EdgeInsets.only(bottom: 12),
+        margin: const EdgeInsets.only(bottom: 10),
         padding: const EdgeInsets.fromLTRB(15, 14, 8, 14),
         decoration: BoxDecoration(
-          color: K.cream,
-          borderRadius: BorderRadius.circular(K.rTile),
-          border: Border.all(color: K.gold, width: K.pillBorder),
+          color: T.surface,
+          borderRadius: BorderRadius.circular(T.rCard),
+          border: Border.all(color: _c, width: 1.5),
         ),
         child: Row(
           children: [
-            kBubblesIcon(size: 34),
+            takiChatGlyph(size: 34, color: _c),
             const SizedBox(width: 14),
             Expanded(
               child: Column(
@@ -370,27 +375,26 @@ class _SavedScreenState extends State<SavedScreen> {
                 children: [
                   Text(title,
                       style: const TextStyle(
-                          color: K.navy,
+                          color: T.text,
                           fontSize: 17,
-                          fontWeight: FontWeight.w600)),
+                          fontWeight: FontWeight.w700)),
                   const SizedBox(height: 2),
                   Text(sub,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style:
-                          const TextStyle(color: K.creamMuted, fontSize: 14)),
+                      style: const TextStyle(color: T.subtext, fontSize: 14)),
                 ],
               ),
             ),
             IconButton(
-              icon: const Icon(Icons.delete_outline,
-                  color: K.creamMuted, size: 24),
+              icon: const Icon(Icons.delete_outline_rounded,
+                  color: T.subtext, size: 24),
               onPressed: () async {
                 await _store?.removeConversation(index);
                 if (mounted) setState(() {});
               },
             ),
-            const Icon(Icons.chevron_right, color: K.gold, size: 24),
+            Icon(Icons.chevron_right_rounded, color: _c, size: 24),
           ],
         ),
       ),
@@ -403,7 +407,7 @@ class _SavedScreenState extends State<SavedScreen> {
           'No saved photos yet.\nIn Camera, take a picture — it\'s saved here with its translation.');
     }
     return ListView.builder(
-      padding: const EdgeInsets.fromLTRB(12, 8, 12, 16),
+      padding: const EdgeInsets.fromLTRB(14, 8, 14, 16),
       itemCount: pics.length,
       itemBuilder: (context, i) => _photoCard(pics[i], i),
     );
@@ -416,14 +420,14 @@ class _SavedScreenState extends State<SavedScreen> {
     return InkWell(
       onTap: () => Navigator.of(context).push(
           MaterialPageRoute<void>(builder: (_) => _PhotoView(data: p))),
-      borderRadius: BorderRadius.circular(K.rTile),
+      borderRadius: BorderRadius.circular(T.rCard),
       child: Container(
-        margin: const EdgeInsets.only(bottom: 12),
+        margin: const EdgeInsets.only(bottom: 10),
         padding: const EdgeInsets.all(8),
         decoration: BoxDecoration(
-          color: K.cream,
-          borderRadius: BorderRadius.circular(K.rTile),
-          border: Border.all(color: K.gold, width: K.pillBorder),
+          color: T.surface,
+          borderRadius: BorderRadius.circular(T.rCard),
+          border: Border.all(color: _c, width: 1.5),
         ),
         child: Row(
           children: [
@@ -434,23 +438,22 @@ class _SavedScreenState extends State<SavedScreen> {
                   : Container(
                       width: 70,
                       height: 70,
-                      color: K.navyMuted,
-                      child: const Icon(Icons.broken_image, color: K.cream)),
+                      color: T.subtext,
+                      child: const Icon(Icons.broken_image, color: Colors.white)),
             ),
             const SizedBox(width: 12),
             Expanded(
-              child: Text(
-                  translation.isEmpty ? '(no text found)' : translation,
+              child: Text(translation.isEmpty ? '(no text found)' : translation,
                   maxLines: 3,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
-                      color: K.navy,
+                      color: T.text,
                       fontSize: 16,
                       fontWeight: FontWeight.w600)),
             ),
             IconButton(
-              icon: const Icon(Icons.delete_outline,
-                  color: K.creamMuted, size: 24),
+              icon: const Icon(Icons.delete_outline_rounded,
+                  color: T.subtext, size: 24),
               onPressed: () async {
                 await _store?.removePhoto(index);
                 if (mounted) setState(() {});
@@ -476,60 +479,38 @@ class _PhotoView extends StatelessWidget {
     final String src = (data['src'] ?? '') as String;
     final String tgt = (data['tgt'] ?? '') as String;
     final File f = File(path);
-    return KFrame(
+    return TakiFrame(
+      color: _teal,
       title: 'Photo',
-      onBack: () => Navigator.of(context).pop(),
       body: ListView(
         padding: const EdgeInsets.all(14),
         children: [
           if (f.existsSync())
             ClipRRect(
-              borderRadius: BorderRadius.circular(K.rBox),
+              borderRadius: BorderRadius.circular(T.rCard),
               child: Image.file(f),
             ),
           const SizedBox(height: 14),
           if (recognized.isNotEmpty) ...[
-            _panel(src.isEmpty ? 'Text' : languageName(src), recognized, false),
+            TakiMetaCard(
+                color: _teal,
+                meta: src.isEmpty ? 'Text' : languageName(src),
+                text: recognized,
+                big: false),
             const SizedBox(height: 10),
           ],
-          _panel(tgt.isEmpty ? 'Translation' : languageName(tgt),
-              translation.isEmpty ? '(no text found)' : translation, true),
-        ],
-      ),
-    );
-  }
-
-  Widget _panel(String label, String text, bool mine) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(13),
-      decoration: BoxDecoration(
-        color: mine ? K.blue : K.cream,
-        borderRadius: BorderRadius.circular(K.rBox),
-        border: Border.all(color: K.gold, width: K.boxBorder),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(label,
-              style: TextStyle(
-                  color: mine ? const Color(0xFFE3D4A6) : K.creamMuted,
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600)),
-          const SizedBox(height: 6),
-          SelectableText(text,
-              style: TextStyle(
-                  color: mine ? K.cream : K.navy,
-                  fontSize: mine ? 20 : 17,
-                  fontWeight: FontWeight.w600)),
+          TakiMetaCard(
+              color: _teal,
+              tint: true,
+              meta: tgt.isEmpty ? 'Translation' : languageName(tgt),
+              text: translation.isEmpty ? '(no text found)' : translation),
         ],
       ),
     );
   }
 }
 
-/// Transcript of a saved conversation, with an editable date + name + notes
-/// header.
+/// Transcript of a saved conversation, with an editable date + name + notes header.
 class _ConversationView extends StatefulWidget {
   const _ConversationView(
       {required this.store, required this.index, required this.convo});
@@ -580,15 +561,16 @@ class _ConversationViewState extends State<_ConversationView> {
     final int at = (c['at'] ?? 0) as int;
     final String notes = (c['notes'] ?? '') as String;
     final bool hasHeader = at > 0 || notes.isNotEmpty;
-    return KFrame(
+    final Color on = Color.lerp(_teal, Colors.black, 0.30)!;
+    return TakiFrame(
+      color: _teal,
       title: title,
-      onBack: () => Navigator.of(context).pop(),
       trailing: InkWell(
         onTap: _edit,
         borderRadius: BorderRadius.circular(22),
-        child: const Padding(
-          padding: EdgeInsets.all(6),
-          child: Icon(Icons.edit_outlined, color: K.gold, size: 28),
+        child: Padding(
+          padding: const EdgeInsets.all(6),
+          child: Icon(Icons.edit_outlined, color: on, size: 26),
         ),
       ),
       body: Column(
@@ -599,9 +581,9 @@ class _ConversationViewState extends State<_ConversationView> {
               margin: const EdgeInsets.fromLTRB(14, 12, 14, 4),
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: K.cream,
-                borderRadius: BorderRadius.circular(K.rBox),
-                border: Border.all(color: K.gold, width: K.boxBorder),
+                color: T.surface,
+                borderRadius: BorderRadius.circular(T.rCard),
+                border: Border.all(color: _teal, width: 1.5),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -609,13 +591,13 @@ class _ConversationViewState extends State<_ConversationView> {
                   if (at > 0)
                     Row(
                       children: [
-                        const Icon(Icons.event, color: K.blue, size: 16),
+                        Icon(Icons.event_rounded, color: _teal, size: 16),
                         const SizedBox(width: 6),
                         Text(formatSavedDate(at),
                             style: const TextStyle(
-                                color: K.navy,
+                                color: T.text,
                                 fontSize: 14,
-                                fontWeight: FontWeight.w600)),
+                                fontWeight: FontWeight.w700)),
                       ],
                     ),
                   if (notes.isNotEmpty) ...[
@@ -623,13 +605,13 @@ class _ConversationViewState extends State<_ConversationView> {
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Icon(Icons.sticky_note_2_outlined,
-                            color: K.blue, size: 16),
+                        Icon(Icons.sticky_note_2_outlined,
+                            color: _teal, size: 16),
                         const SizedBox(width: 6),
                         Expanded(
                           child: Text(notes,
                               style: const TextStyle(
-                                  color: K.navy, fontSize: 14, height: 1.35)),
+                                  color: T.text, fontSize: 14, height: 1.35)),
                         ),
                       ],
                     ),
@@ -647,15 +629,52 @@ class _ConversationViewState extends State<_ConversationView> {
                 final bool mine = (line['mine'] ?? false) as bool;
                 final String primary = (line['primary'] ?? '') as String;
                 final String secondary = (line['secondary'] ?? '') as String;
-                return Padding(
-                  padding: const EdgeInsets.only(bottom: 10),
-                  child:
-                      KBubble(primary: primary, secondary: secondary, mine: mine),
-                );
+                return _TxBubble(
+                    primary: primary, secondary: secondary, mine: mine);
               },
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// A transcript bubble: mine = tinted teal on the right, theirs = surface on the left.
+class _TxBubble extends StatelessWidget {
+  const _TxBubble(
+      {required this.primary, required this.secondary, required this.mine});
+  final String primary;
+  final String secondary;
+  final bool mine;
+
+  @override
+  Widget build(BuildContext context) {
+    return Align(
+      alignment: mine ? Alignment.centerRight : Alignment.centerLeft,
+      child: Container(
+        margin: const EdgeInsets.only(bottom: 10),
+        padding: const EdgeInsets.all(12),
+        constraints: BoxConstraints(
+            maxWidth: MediaQuery.of(context).size.width * 0.80),
+        decoration: BoxDecoration(
+          color: mine ? _teal.withValues(alpha: 0.12) : T.surface,
+          borderRadius: BorderRadius.circular(T.rCard),
+          border: Border.all(color: mine ? _teal : T.border, width: 1.5),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(primary,
+                style: const TextStyle(
+                    color: T.text, fontSize: 18, fontWeight: FontWeight.w700)),
+            if (secondary.isNotEmpty) ...[
+              const SizedBox(height: 4),
+              Text(secondary,
+                  style: const TextStyle(color: T.subtext, fontSize: 14)),
+            ],
+          ],
+        ),
       ),
     );
   }
