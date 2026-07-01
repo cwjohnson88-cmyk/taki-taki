@@ -125,7 +125,10 @@ class TakiFrame extends StatelessWidget {
                 ],
               ),
             ),
-            Expanded(child: body),
+            // bottom: true clears the on-screen nav bar / gesture inset so
+            // fixed bottom buttons (talk buttons, save bars, etc.) never sit
+            // flush against or under it.
+            Expanded(child: SafeArea(top: false, child: body)),
           ],
         ),
       ),

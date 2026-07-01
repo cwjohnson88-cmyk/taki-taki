@@ -14,7 +14,6 @@ class AppPrefs {
   static const String _kMyLang = 'my_lang';
   static const String _kTheirLang = 'their_lang';
   static const String _kNativeLang = 'native_lang';
-  static const String _kCountry = 'country';
   static const String _kGender = 'owner_gender';
   static const String _kGoogleKey = 'google_api_key';
   static const String _kGeminiKey = 'gemini_api_key';
@@ -52,12 +51,9 @@ class AppPrefs {
   Future<void> setNativeLang(String code) =>
       _prefs.setString(_kNativeLang, code);
 
-  /// The country the user is currently in (display name) — its primary language
-  /// becomes the other side, so the app opens ready to communicate there.
-  String get country => _prefs.getString(_kCountry) ?? '';
-  Future<void> setCountry(String c) => _prefs.setString(_kCountry, c);
-
-  /// 'male' | 'female' — the owner's gender, for correct Thai pronouns/particles.
+  /// 'male' | 'female' — the speaker's gender, used to voice their turns
+  /// correctly (gendered pronouns/particles, e.g. Thai ครับ/ค่ะ; gendered
+  /// agreement in Spanish/French/etc.) — not specific to any one language.
   String get ownerGender => _prefs.getString(_kGender) ?? 'male';
   Future<void> setOwnerGender(String g) => _prefs.setString(_kGender, g);
 

@@ -40,6 +40,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   double _offlineProgress = 0;
 
   String get _myLang => widget.machine?.myLang ?? widget.prefs.myLang ?? 'en';
+  String get _theirLang => widget.machine?.theirLang ?? widget.prefs.theirLang;
 
   @override
   void initState() {
@@ -100,64 +101,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
     if (mounted) setState(() {});
   }
 
-  Future<void> _pickCountry() async {
-    final ({String name, String lang})? picked =
-        await showModalBottomSheet<({String name, String lang})>(
-      context: context,
-      backgroundColor: T.surface,
-      isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(T.rSheet)),
-      ),
-      builder: (ctx) => SafeArea(
-        top: false,
-        child: ConstrainedBox(
-          constraints:
-              BoxConstraints(maxHeight: MediaQuery.of(ctx).size.height * 0.78),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const SizedBox(height: 10),
-              Container(
-                  width: 40,
-                  height: 4,
-                  decoration: BoxDecoration(
-                      color: T.border,
-                      borderRadius: BorderRadius.circular(2))),
-              Padding(
-                padding: EdgeInsets.fromLTRB(20, 14, 20, 8),
-                child: Align(
-                  alignment: Alignment.centerLeft,
-                  child: Text(tr('settings_country'),
-                      style: TextStyle(
-                          fontFamily: 'Sora',
-                          color: T.text,
-                          fontSize: 18,
-                          fontWeight: FontWeight.w800)),
-                ),
-              ),
-              Flexible(
-                child: ListView(
-                  padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
-                  children: [
-                    for (final ({String name, String lang}) c in kCountries)
-                      _CountryRow(
-                        name: c.name,
-                        lang: languageName(c.lang),
-                        selected: widget.prefs.country == c.name,
-                        onTap: () => Navigator.of(ctx).pop(c),
-                      ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-    if (picked == null) return;
-    await widget.prefs.setCountry(picked.name);
-    await widget.machine?.setTheirLang(picked.lang);
+  Future<void> _pickTheirLang() async {
+    final String? code = await takiLanguageSheet(context,
+        current: _theirLang, title: tr('picker_translateTo'), accent: _c);
+    if (code == null) return;
+    await widget.machine?.setTheirLang(code);
     if (mounted) setState(() {});
   }
 
@@ -181,9 +129,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          _label(tr('settings_you')),
-          _hint(tr('settings_youHint')),
-          const SizedBox(height: 10),
           TakiSegmented(
             color: _c,
             options: [tr('gender_female'), tr('gender_male')],
@@ -198,15 +143,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
           _row(Icons.record_voice_over_rounded, tr('settings_iSpeak'),
               languageName(_myLang), _pickMyLang),
           const SizedBox(height: 10),
-          _row(
-              Icons.public_rounded,
-              tr('settings_country'),
-              widget.prefs.country.isEmpty ? tr('choose') : widget.prefs.country,
-              _pickCountry),
+          _row(Icons.language_rounded, tr('settings_theirLang'),
+              languageName(_theirLang), _pickTheirLang),
           const SizedBox(height: 26),
-          _label(tr('settings_appearance')),
-          const SizedBox(height: 10),
-          _appearanceToggle(),
+          _appearanceCard(),
           const SizedBox(height: 26),
           _label(tr('settings_languages')),
           _hint(cloudOn
@@ -288,17 +228,44 @@ class _SettingsScreenState extends State<SettingsScreen> {
     );
   }
 
-  Widget _appearanceToggle() {
+  /// Label + toggle inside ONE bordered card, so "Appearance" reads as the
+  /// card's caption (like a form section), not as a 4th segmented option —
+  /// a plain label directly above a full-width 3-way pill misread as one.
+  Widget _appearanceCard() {
     const List<String> modes = ['system', 'light', 'dark'];
     final int sel = modes.indexOf(widget.prefs.themeMode.value).clamp(0, 2);
-    return TakiSegmented(
-      color: _c,
-      options: [tr('appearance_system'), tr('appearance_light'), tr('appearance_dark')],
-      selected: sel,
-      onSelect: (int i) async {
-        await widget.prefs.setThemeMode(modes[i]);
-        if (mounted) setState(() {}); // reflect immediately on this screen
-      },
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: T.surface,
+        borderRadius: BorderRadius.circular(T.rCard),
+        border: Border.all(color: T.border),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(tr('settings_appearance'),
+              style: TextStyle(
+                  color: T.subtext,
+                  fontSize: 12,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: 0.8)),
+          const SizedBox(height: 10),
+          TakiSegmented(
+            color: _c,
+            options: [
+              tr('appearance_system'),
+              tr('appearance_light'),
+              tr('appearance_dark')
+            ],
+            selected: sel,
+            onSelect: (int i) async {
+              await widget.prefs.setThemeMode(modes[i]);
+              if (mounted) setState(() {}); // reflect immediately here
+            },
+          ),
+        ],
+      ),
     );
   }
 
@@ -494,63 +461,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
   }
 }
 
-class _CountryRow extends StatelessWidget {
-  const _CountryRow(
-      {required this.name,
-      required this.lang,
-      required this.selected,
-      required this.onTap});
-  final String name;
-  final String lang;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    const Color c = T.indigo;
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 6),
-      child: Material(
-        color: selected ? c.withValues(alpha: 0.10) : T.surface,
-        borderRadius: BorderRadius.circular(T.rCard),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(T.rCard),
-              border: Border.all(
-                  color: selected ? c.withValues(alpha: 0.55) : T.border),
-            ),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(name,
-                          style: TextStyle(
-                              fontFamily: 'Sora',
-                              fontSize: 16,
-                              fontWeight: FontWeight.w700,
-                              color: T.text)),
-                      Text(lang,
-                          style: TextStyle(
-                              fontSize: 13, color: T.subtext)),
-                    ],
-                  ),
-                ),
-                if (selected)
-                  const Icon(Icons.check_circle_rounded, color: c, size: 24),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
 
 /// Buddy-Pass — gift a temporary full pass. Generates a QR the recipient scans
 /// in the free app. Payment is a preview placeholder for now.

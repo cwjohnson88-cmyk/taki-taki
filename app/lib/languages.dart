@@ -94,31 +94,6 @@ const List<AppLanguage> kSupportedLanguages = [
   AppLanguage(code: 'vi', name: 'Vietnamese', nativeName: 'Tiếng Việt', mtCode: 'vi', ttsLocale: 'vi-VN', sttLocale: 'vi_VN', ocrScript: OcrScript.latin),
 ];
 
-/// Common travel countries → the language to communicate in there. Picking a
-/// country in Settings sets the "other side" language so the app opens ready.
-const List<({String name, String lang})> kCountries = [
-  (name: 'Thailand', lang: 'th'),
-  (name: 'China', lang: 'zh'),
-  (name: 'Japan', lang: 'ja'),
-  (name: 'South Korea', lang: 'ko'),
-  (name: 'Mexico', lang: 'es-MX'),
-  (name: 'Spain', lang: 'es-MX'),
-  (name: 'France', lang: 'fr'),
-  (name: 'Germany', lang: 'de'),
-  (name: 'Italy', lang: 'it'),
-  (name: 'Portugal', lang: 'pt'),
-  (name: 'Brazil', lang: 'pt'),
-  (name: 'Russia', lang: 'ru'),
-  (name: 'India', lang: 'hi'),
-  (name: 'Turkey', lang: 'tr'),
-  (name: 'Indonesia', lang: 'id'),
-  (name: 'Vietnam', lang: 'vi'),
-  (name: 'Cambodia', lang: 'km'),
-  (name: 'Saudi Arabia', lang: 'ar'),
-  (name: 'United States', lang: 'en'),
-  (name: 'United Kingdom', lang: 'en'),
-];
-
 /// Look up a language by [code]. Falls back to a best-effort latin entry for
 /// unknown codes so the app degrades gracefully rather than throwing.
 AppLanguage languageFor(String code) {
