@@ -126,9 +126,15 @@ class _SweepWordmark extends StatelessWidget {
       alignment: Alignment.center,
       children: [
         // Base sits slightly below full white so the sweeping band clearly flashes
-        // brighter as it passes (white-on-white would be invisible).
+        // brighter as it passes (white-on-white would be invisible). The two "i"s
+        // carry the brand colors (indigo + cyan) — the locked-in logo treatment,
+        // consistent with the home header.
         TakiWordmark(
-            fontSize: fs, color: Colors.white.withValues(alpha: 0.68), dot: T.cyan),
+            fontSize: fs,
+            color: Colors.white.withValues(alpha: 0.68),
+            dot: T.cyan,
+            iColor1: T.indigo,
+            iColor2: T.cyan),
         AnimatedBuilder(
           animation: sweep,
           builder: (context, _) {
@@ -152,9 +158,15 @@ class _SweepWordmark extends StatelessWidget {
                 ],
               ).createShader(r),
               // A white silhouette of the wordmark; the shader keeps only the
-              // moving band, which overlays the real wordmark as a shine.
+              // moving band, which overlays the real wordmark as a shine. The
+              // "i"s are transparent here so the sweep skips them and their
+              // brand colors stay locked in as the band passes.
               child: const TakiWordmark(
-                  fontSize: fs, color: Colors.white, dot: Colors.white),
+                  fontSize: fs,
+                  color: Colors.white,
+                  dot: Colors.white,
+                  iColor1: Colors.transparent,
+                  iColor2: Colors.transparent),
             );
           },
         ),

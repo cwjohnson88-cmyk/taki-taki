@@ -231,6 +231,19 @@ class _FnTile extends StatelessWidget {
   final TakiFn fn;
   final VoidCallback onTap;
 
+  /// Most tiles use their Material icon; Quick Chat and Phone Link use our own
+  /// custom brand glyphs (hollow talk bubbles / linked phones).
+  Widget _glyph() {
+    switch (fn.key) {
+      case 'quickchat':
+        return takiChatGlyph(size: 46, color: Colors.white);
+      case 'phonelink':
+        return takiPhoneLinkGlyph(height: 40, color: Colors.white);
+      default:
+        return Icon(fn.icon, color: Colors.white, size: 42);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final BorderRadius radius = BorderRadius.circular(T.rTile);
@@ -263,9 +276,7 @@ class _FnTile extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Expanded(
-                    child: Center(
-                        child: Icon(fn.icon, color: Colors.white, size: 42))),
+                Expanded(child: Center(child: _glyph())),
                 Text(fn.label,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,

@@ -317,6 +317,136 @@ class TakiWordmark extends StatelessWidget {
   }
 }
 
+// ── Custom brand glyphs (our own icons, not Material) ────────────────────────
+
+/// A HOLLOW oval comic speech bubble outline (no fill — the tile gradient shows
+/// through), tail toward/away per [tailRight]. Used to build [takiChatGlyph].
+class _ChatBubblePainter extends CustomPainter {
+  const _ChatBubblePainter(this.color, {required this.tailRight});
+  final Color color;
+  final bool tailRight;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final double w = size.width, h = size.height;
+    final double bodyH = h * 0.80; // room for the tail below
+    final double s = tailRight ? 1.0 : -1.0;
+    final double cx = w / 2;
+    final Path body = Path()..addOval(Rect.fromLTWH(0, 0, w, bodyH));
+    final Path tail = Path()
+      ..moveTo(cx + s * w * 0.04, bodyH * 0.86)
+      ..lineTo(cx + s * w * 0.46, h)
+      ..lineTo(cx + s * w * 0.30, bodyH * 0.70)
+      ..close();
+    final Path bubble = Path.combine(PathOperation.union, body, tail);
+    canvas.drawPath(
+        bubble,
+        Paint()
+          ..color = color
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = (w * 0.11).clamp(2.2, 5.0)
+          ..strokeJoin = StrokeJoin.round
+          ..isAntiAlias = true);
+  }
+
+  @override
+  bool shouldRepaint(covariant _ChatBubblePainter old) =>
+      old.color != color || old.tailRight != tailRight;
+}
+
+/// Quick Chat icon: two hollow oval speech bubbles facing each other with a gap
+/// — the "conversation". Our own glyph (recreated from the pre-handoff design).
+Widget takiChatGlyph({double size = 44, Color color = Colors.white}) {
+  final double w = size, h = size * 0.95;
+  return SizedBox(
+    width: w,
+    height: h,
+    child: Stack(
+      clipBehavior: Clip.none,
+      children: [
+        Positioned(
+          left: 0,
+          top: 0,
+          child: SizedBox(
+            width: w * 0.58,
+            height: h * 0.54,
+            child: CustomPaint(painter: _ChatBubblePainter(color, tailRight: false)),
+          ),
+        ),
+        Positioned(
+          right: 0,
+          bottom: 0,
+          child: SizedBox(
+            width: w * 0.52,
+            height: h * 0.48,
+            child: CustomPaint(painter: _ChatBubblePainter(color, tailRight: true)),
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
+/// A single hollow phone silhouette: rounded-rect outline, a speaker bar near the
+/// top, and a round home button near the bottom. Screen is transparent.
+class _TakiPhone extends StatelessWidget {
+  const _TakiPhone({required this.w, required this.color});
+  final double w;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    final double h = w * 1.92;
+    final double bw = (h * 0.05).clamp(2.0, 3.4); // outline / bar weight
+    return Container(
+      width: w,
+      height: h,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(w * 0.28),
+        border: Border.all(color: color, width: bw),
+      ),
+      child: Column(
+        children: [
+          SizedBox(height: h * 0.13),
+          Container(
+            width: w * 0.42,
+            height: bw,
+            decoration: BoxDecoration(
+                color: color, borderRadius: BorderRadius.circular(bw)),
+          ),
+          const Spacer(),
+          Container(
+            width: w * 0.22,
+            height: w * 0.22,
+            decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+          ),
+          SizedBox(height: h * 0.10),
+        ],
+      ),
+    );
+  }
+}
+
+/// Phone Link icon: two phones with a chain link between them. Our own glyph
+/// (recreated from the pre-handoff design), recolored for the gradient tile.
+Widget takiPhoneLinkGlyph({double height = 40, Color color = Colors.white}) {
+  final double pw = height / 1.92;
+  return SizedBox(
+    height: height,
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        _TakiPhone(w: pw, color: color),
+        SizedBox(width: height * 0.05),
+        Icon(Icons.link_rounded, color: color, size: height * 0.52),
+        SizedBox(width: height * 0.05),
+        _TakiPhone(w: pw, color: color),
+      ],
+    ),
+  );
+}
+
 /// The shared RECORDING pill — red pulsing dot + "RECORDING". Compliance: shown
 /// whenever the mic is live.
 class RecordingPill extends StatefulWidget {
