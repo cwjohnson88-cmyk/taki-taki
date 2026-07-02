@@ -273,32 +273,77 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
 
   /// The native-script rendering of [value] (e.g. 10 → ๑๐ for Thai), or null
   /// when the pack's script uses plain Western digits (no separate column).
-  /// For Thai it follows the selected letter style (looped/modern) live.
+  ///
+  /// Layout: numbers of up to four digits sit LEFT-aligned on the shared column
+  /// (single digits line up). Numbers of five+ digits are RIGHT-aligned so their
+  /// last digit lands on the last digit of a four-digit number (1000) — they
+  /// grow leftward, toward the word. For Thai it follows the looped/modern pref.
   Widget? _nativeNumeral(int value) {
     final String? set = _numeralSets[(_pack?.script ?? '').toLowerCase()];
     if (set == null) return null;
-    final StringBuffer sb = StringBuffer();
-    for (final String ch in value.toString().split('')) {
-      final int? d = int.tryParse(ch);
-      sb.write(d == null ? ch : set[d]);
+    String toNative(int v) {
+      final StringBuffer sb = StringBuffer();
+      for (final String ch in v.toString().split('')) {
+        final int? d = int.tryParse(ch);
+        sb.write(d == null ? ch : set[d]);
+      }
+      return sb.toString();
     }
-    final String s = sb.toString();
-    // Same size as the Western numeral on the left (the `big` column) so the
-    // two mirror each other exactly.
+
+    final String s = toNative(value);
+    final String ref = toNative(1000); // 4-digit reference (1000's right edge)
     TextStyle style(String? family) => TextStyle(
         fontFamily: family,
         color: T.text,
         fontSize: 26,
         fontWeight: FontWeight.w700);
+    // A Stack sized (via an invisible 4-digit sizer) to one 4-digit-number wide,
+    // pinned to the shared column. The numeral is Positioned: ≤4-digit at the
+    // column's left edge; 5+ digit shifted LEFT by (its width − the 4-digit
+    // width) so its final digit lands on a 4-digit number's final digit, growing
+    // toward the word. Clip.none lets it paint past the box without an error.
+    Widget cell(String? family) {
+      final TextStyle st = style(family);
+      double left = 0;
+      if (s.length > ref.length) {
+        final TextPainter tpRef = TextPainter(
+            text: TextSpan(text: ref, style: st),
+            textDirection: TextDirection.ltr)
+          ..layout();
+        final TextPainter tpS = TextPainter(
+            text: TextSpan(text: s, style: st),
+            textDirection: TextDirection.ltr)
+          ..layout();
+        left = tpRef.width - tpS.width; // negative → onto 1000's final digit
+        tpRef.dispose();
+        tpS.dispose();
+      }
+      return Stack(
+        clipBehavior: Clip.none,
+        alignment: Alignment.centerLeft,
+        children: <Widget>[
+          Opacity(
+              opacity: 0,
+              child: Text(ref, style: st, maxLines: 1, softWrap: false)),
+          Positioned(
+            left: left,
+            top: 0,
+            bottom: 0,
+            child: Center(
+                child: Text(s, style: st, maxLines: 1, softWrap: false)),
+          ),
+        ],
+      );
+    }
+
     if (widget.lang.startsWith('th')) {
       return ValueListenableBuilder<String>(
         valueListenable: widget.prefs.thaiScript,
-        builder: (BuildContext context, String script, _) => Text(s,
-            style: style(
-                script == 'modern' ? 'NotoSansThai' : 'NotoSansThaiLooped')),
+        builder: (BuildContext context, String script, _) =>
+            cell(script == 'modern' ? 'NotoSansThai' : 'NotoSansThaiLooped'),
       );
     }
-    return Text(s, style: style(null));
+    return cell(null);
   }
 
   Widget _sectionBar(LanguagePack p) {
@@ -611,19 +656,15 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
               if (trailing == null)
                 Expanded(child: info)
               else ...[
-                // The word gets a FIXED-width slot so the native numeral always
-                // starts at the same x — a single left-edge column (positioned
-                // where ๔ sat). Single digits line up exactly; multi-digit numbers
-                // grow rightward from that same edge. Speaker stays pinned right.
+                // The word gets a FIXED-width slot so the native numeral cell
+                // always starts at the same x — the shared left-edge column
+                // (positioned where ๔ sat). The cell itself handles per-length
+                // alignment (see _nativeNumeral). Speaker stays pinned right.
                 SizedBox(width: 96, child: info),
                 Expanded(
                   child: Align(
                     alignment: Alignment.centerLeft,
-                    child: FittedBox(
-                      fit: BoxFit.scaleDown,
-                      alignment: Alignment.centerLeft,
-                      child: trailing,
-                    ),
+                    child: trailing,
                   ),
                 ),
                 const SizedBox(width: 12),
