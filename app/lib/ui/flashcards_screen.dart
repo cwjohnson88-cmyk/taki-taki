@@ -223,6 +223,39 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
     );
   }
 
+  /// The headline glyph on an alphabet card. For Thai we show BOTH scripts at
+  /// once — the traditional looped/scholastic form as the main letter, with the
+  /// modern loopless form set smaller at its lower right, like a Latin uppercase
+  /// paired with its lowercase. Seeing them side by side helps a learner bind
+  /// the two shapes together so either is recognizable on real-world signs. The
+  /// app-wide Looped/Modern preference still governs every other surface.
+  Widget _alphaGlyph(String glyph) {
+    if (!widget.lang.startsWith('th')) {
+      return Text(glyph,
+          style: TextStyle(
+              color: T.text, fontSize: 34, fontWeight: FontWeight.w700));
+    }
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.end,
+      children: [
+        Text(glyph,
+            style: TextStyle(
+                fontFamily: 'NotoSansThaiLooped',
+                color: T.text,
+                fontSize: 34,
+                fontWeight: FontWeight.w700)),
+        const SizedBox(width: 5),
+        Text(glyph,
+            style: TextStyle(
+                fontFamily: 'NotoSansThai',
+                color: T.subtext,
+                fontSize: 21,
+                fontWeight: FontWeight.w600)),
+      ],
+    );
+  }
+
   Widget _sectionBar(LanguagePack p) {
     final List<MapEntry<_Section, String>> labels = <MapEntry<_Section, String>>[
       if (p.alphabet.isNotEmpty) MapEntry(_Section.alphabet, tr('fc_alphabet')),
@@ -283,11 +316,7 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Text(a.glyph,
-                            style: TextStyle(
-                                color: T.text,
-                                fontSize: 34,
-                                fontWeight: FontWeight.w700)),
+                        _alphaGlyph(a.glyph),
                         if (a.sound.isNotEmpty)
                           Padding(
                             padding: const EdgeInsets.only(top: 2),
