@@ -611,22 +611,22 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
               if (trailing == null)
                 Expanded(child: info)
               else ...[
-                // Natural width (no flex padding) so the word keeps its place and
-                // the gaps stay equal on both sides.
-                info,
-                const SizedBox(width: 8),
-                SizedBox(
-                  width: bigWidth,
+                // The word gets a FIXED-width slot so the native numeral always
+                // starts at the same x — a single left-edge column (positioned
+                // where ๔ sat). Single digits line up exactly; multi-digit numbers
+                // grow rightward from that same edge. Speaker stays pinned right.
+                SizedBox(width: 96, child: info),
+                Expanded(
                   child: Align(
-                    alignment: Alignment.centerRight,
+                    alignment: Alignment.centerLeft,
                     child: FittedBox(
                       fit: BoxFit.scaleDown,
-                      alignment: Alignment.centerRight,
+                      alignment: Alignment.centerLeft,
                       child: trailing,
                     ),
                   ),
                 ),
-                const Spacer(),
+                const SizedBox(width: 12),
               ],
               Icon(selected ? Icons.volume_up_rounded : Icons.volume_up_outlined,
                   color: T.fg(_c), size: 24),
