@@ -8,7 +8,6 @@ import 'package:flutter/material.dart';
 import '../app_prefs.dart';
 import '../i18n/i18n.dart';
 import 'taki_ui.dart';
-import '../languages.dart';
 import '../phrasebook/phrasebook.dart';
 import '../taki.dart';
 import '../turn/turn_machine.dart';
@@ -146,7 +145,7 @@ class HomeHubScreen extends StatelessWidget {
         children: [
           Expanded(
               child: _switcherSide(
-                  tr('youSpeak'), languageName(machine.myLang),
+                  tr('youSpeak'), languageLabel(machine.myLang),
                   () => _pickLanguage(context, mine: true))),
           InkWell(
             onTap: machine.swapLanguages,
@@ -163,7 +162,7 @@ class HomeHubScreen extends StatelessWidget {
           ),
           Expanded(
               child: _switcherSide(
-                  tr('translateTo'), languageName(machine.theirLang),
+                  tr('translateTo'), languageLabel(machine.theirLang),
                   () => _pickLanguage(context, mine: false))),
         ],
       ),

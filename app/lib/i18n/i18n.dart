@@ -13,6 +13,8 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart' show rootBundle;
 
+import '../languages.dart';
+
 /// Every UI-locale bundle build_i18n.py produces (assets/i18n/<code>.json).
 const List<String> kI18nBundleCodes = [
   'ar', 'zh', 'fr', 'de', 'hi', 'id', 'it', 'ja', 'ko', 'pt', 'ru', 'es', 'th',
@@ -93,3 +95,15 @@ String tr(String key) => I18n.tr(key);
 
 /// Shorthand: [key] with `{name}` placeholders filled from [vars].
 String trv(String key, Map<String, String> vars) => I18n.trv(key, vars);
+
+/// A language's display name in the CURRENT UI language — e.g. Thai shown as
+/// "タイ語" to a Japanese user, "ภาษาไทย" is `languageNativeName`. Use THIS for
+/// every language label the OWNER reads (home bar, Settings, pickers, headers).
+/// Falls back to the English name when a bundle lacks the key. For a label the
+/// OTHER person reads (their own-language button in Quick Chat), keep
+/// `languageNativeName` so they see it in their own script.
+String languageLabel(String code) {
+  final String key = 'lang_${languageFor(code).mtCode}';
+  final String v = I18n.tr(key);
+  return v == key ? languageName(code) : v;
+}

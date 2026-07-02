@@ -8,7 +8,6 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../app_prefs.dart';
-import '../languages.dart';
 import '../i18n/i18n.dart';
 import '../taki.dart';
 import 'taki_ui.dart';
@@ -437,7 +436,7 @@ class _TeachingScreenState extends State<TeachingScreen> {
                       child: Padding(
                         padding: const EdgeInsets.symmetric(vertical: 13),
                         child: Text(
-                            trv('lrn_sayLang', {'lang': languageName(_myLang)}),
+                            trv('lrn_sayLang', {'lang': languageLabel(_myLang)}),
                             textAlign: TextAlign.center,
                             style: TextStyle(
                                 fontFamily: 'Sora',
@@ -462,7 +461,7 @@ class _TeachingScreenState extends State<TeachingScreen> {
                         padding: const EdgeInsets.symmetric(vertical: 13),
                         child: Text(
                             trv('lrn_learnLang',
-                                {'lang': languageName(_theirLang)}),
+                                {'lang': languageLabel(_theirLang)}),
                             textAlign: TextAlign.center,
                             style: TextStyle(
                                 fontFamily: 'Sora',
@@ -501,7 +500,7 @@ class _TeachingScreenState extends State<TeachingScreen> {
                                     child: Text(
                                         _heard.isEmpty
                                             ? trv('lrn_tapSayPhrase',
-                                                {'lang': languageName(_myLang)})
+                                                {'lang': languageLabel(_myLang)})
                                             : trv('lrn_youSaid',
                                                 {'text': _heard}),
                                         textAlign: TextAlign.center,

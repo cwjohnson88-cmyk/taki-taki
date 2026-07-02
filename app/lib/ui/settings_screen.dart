@@ -9,7 +9,6 @@ import 'package:qr_flutter/qr_flutter.dart';
 
 import '../app_prefs.dart';
 import '../i18n/i18n.dart';
-import '../languages.dart';
 import '../pipeline/adapters/offline_model_store.dart';
 import '../taki.dart';
 import '../turn/turn_machine.dart';
@@ -153,10 +152,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ),
           const SizedBox(height: 12),
           _row(Icons.record_voice_over_rounded, tr('settings_iSpeak'),
-              languageName(_myLang), _pickMyLang),
+              languageLabel(_myLang), _pickMyLang),
           const SizedBox(height: 10),
           _row(Icons.language_rounded, tr('settings_theirLang'),
-              languageName(_theirLang), _pickTheirLang),
+              languageLabel(_theirLang), _pickTheirLang),
           const SizedBox(height: 26),
           _appearanceCard(),
           const SizedBox(height: 10),

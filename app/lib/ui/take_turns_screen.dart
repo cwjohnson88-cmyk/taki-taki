@@ -195,7 +195,7 @@ class _TakeTurnsScreenState extends State<TakeTurnsScreen> {
       _saved!,
       kind: 'Quick Chat',
       langs:
-          '${languageName(machine.myLang)} ⇄ ${languageName(machine.theirLang)}',
+          '${languageLabel(machine.myLang)} ⇄ ${languageLabel(machine.theirLang)}',
       lines: List<Map<String, dynamic>>.from(machine.history),
     );
     if (ok && mounted) {
@@ -235,7 +235,7 @@ class _TakeTurnsScreenState extends State<TakeTurnsScreen> {
         final Widget srcCard = Expanded(
           child: TakiMetaCard(
             color: _c,
-            meta: trv('qc_heard', {'lang': languageName(srcLang)}),
+            meta: trv('qc_heard', {'lang': languageLabel(srcLang)}),
             text: srcDisplay,
             expand: true,
             onReplay: () => machine.replay(srcDisplay, srcLang),
@@ -257,7 +257,7 @@ class _TakeTurnsScreenState extends State<TakeTurnsScreen> {
           child: TakiMetaCard(
             color: _c,
             tint: true,
-            meta: trv('qc_translation', {'lang': languageName(tgtLang)}),
+            meta: trv('qc_translation', {'lang': languageLabel(tgtLang)}),
             text: tgtDisplay,
             expand: true,
             onReplay: () => machine.replay(tgtDisplay, tgtLang),
@@ -293,8 +293,8 @@ class _TakeTurnsScreenState extends State<TakeTurnsScreen> {
               : Column(
                   children: [
                     TakiLangBar(
-                      left: languageName(machine.theirLang),
-                      right: languageName(machine.myLang),
+                      left: languageLabel(machine.theirLang),
+                      right: languageLabel(machine.myLang),
                       color: _c,
                       onTapLeft: idle
                           ? () => _pickLanguage(

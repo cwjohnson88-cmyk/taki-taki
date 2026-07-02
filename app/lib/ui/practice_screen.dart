@@ -10,7 +10,6 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 
 import '../app_prefs.dart';
-import '../languages.dart';
 import '../i18n/i18n.dart';
 import '../taki.dart';
 import 'taki_ui.dart';
@@ -381,11 +380,11 @@ class _PracticeScreenState extends State<PracticeScreen> {
             ),
             child: Column(
               children: [
-                Text(trv('prc_howDoYouSay', {'lang': languageName(tgt)}),
+                Text(trv('prc_howDoYouSay', {'lang': languageLabel(tgt)}),
                     textAlign: TextAlign.center,
                     style: TextStyle(color: T.subtext, fontSize: 14)),
                 const SizedBox(height: 8),
-                Text(prompt.isEmpty ? trv('prc_langPhrase', {'lang': languageName(src)}) : prompt,
+                Text(prompt.isEmpty ? trv('prc_langPhrase', {'lang': languageLabel(src)}) : prompt,
                     textAlign: TextAlign.center,
                     style: TextStyle(
                         color: T.text,

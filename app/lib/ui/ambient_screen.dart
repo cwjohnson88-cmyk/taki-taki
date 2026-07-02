@@ -109,7 +109,7 @@ class _AmbientScreenState extends State<AmbientScreen> {
       context,
       _saved!,
       kind: 'Listen',
-      langs: '${languageName(_source)} → ${languageName(_target)}',
+      langs: '${languageLabel(_source)} → ${languageLabel(_target)}',
       lines: _lines
           .map((l) => <String, dynamic>{
                 'mine': false,
@@ -611,7 +611,7 @@ class _AmbientScreenState extends State<AmbientScreen> {
                               ],
                             ),
                             const SizedBox(height: 2),
-                            Text(languageName(_source),
+                            Text(languageLabel(_source),
                                 textAlign: TextAlign.center,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
@@ -644,7 +644,7 @@ class _AmbientScreenState extends State<AmbientScreen> {
                                 style:
                                     TextStyle(color: T.subtext, fontSize: 12)),
                             const SizedBox(height: 2),
-                            Text(languageName(_target),
+                            Text(languageLabel(_target),
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                     fontFamily: 'Sora',
@@ -670,7 +670,7 @@ class _AmbientScreenState extends State<AmbientScreen> {
               children: [
                 _langChip(tr('lis_auto'), _lockedLang == null, () => _setLocked(null)),
                 for (final String code in _chipLangs())
-                  _langChip(languageName(code), _lockedLang == code,
+                  _langChip(languageLabel(code), _lockedLang == code,
                       () => _setLocked(code)),
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 7),

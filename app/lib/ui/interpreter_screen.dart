@@ -214,7 +214,7 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
       context,
       _saved!,
       kind: 'Interpreter',
-      langs: '${languageName(_langA)} ⇄ ${languageName(_langB)}',
+      langs: '${languageLabel(_langA)} ⇄ ${languageLabel(_langB)}',
       lines: _lines
           .map((_Line l) => <String, dynamic>{
                 // Two speakers on opposite sides: a translation sent to the LEFT
@@ -518,7 +518,7 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
             Text(label,
                 style: TextStyle(color: T.subtext, fontSize: 12)),
             const SizedBox(height: 2),
-            Text(languageName(code),
+            Text(languageLabel(code),
                 textAlign: TextAlign.center,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
@@ -545,9 +545,9 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
           padding: const EdgeInsets.symmetric(horizontal: 14),
           child: Row(
             children: [
-              _chip(languageName(_langA), _active.contains(_langA),
+              _chip(languageLabel(_langA), _active.contains(_langA),
                   () => _toggleActive(_langA)),
-              _chip(languageName(_langB), _active.contains(_langB),
+              _chip(languageLabel(_langB), _active.contains(_langB),
                   () => _toggleActive(_langB)),
             ],
           ),

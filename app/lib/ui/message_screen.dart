@@ -321,8 +321,8 @@ class _MessageScreenState extends State<MessageScreen> {
         child: Column(
           children: [
             TakiLangBar(
-              left: languageName(_from),
-              right: languageName(_into),
+              left: languageLabel(_from),
+              right: languageLabel(_into),
               color: _c,
               onTapLeft: () => _pickLang(from: true),
               onTapRight: () => _pickLang(from: false),
@@ -400,7 +400,7 @@ class _MessageScreenState extends State<MessageScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(trv('msg_messageLang', {'lang': languageName(_from).toUpperCase()}),
+          Text(trv('msg_messageLang', {'lang': languageLabel(_from).toUpperCase()}),
               style: TextStyle(
                   color: T.fg(_c),
                   fontFamily: 'Manrope',
@@ -461,7 +461,7 @@ class _MessageScreenState extends State<MessageScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(trv('msg_translationLang', {'lang': languageName(_into).toUpperCase()}),
+          Text(trv('msg_translationLang', {'lang': languageLabel(_into).toUpperCase()}),
               style: TextStyle(
                   color: T.fg(_c),
                   fontFamily: 'Manrope',

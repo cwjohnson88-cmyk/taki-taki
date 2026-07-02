@@ -9,6 +9,7 @@ library;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../i18n/i18n.dart';
 import '../languages.dart';
 import '../taki.dart';
 
@@ -686,13 +687,13 @@ Future<List<String>?> takiMultiLanguageSheet(
                                       crossAxisAlignment:
                                           CrossAxisAlignment.start,
                                       children: [
-                                        Text(l.name,
+                                        Text(languageLabel(l.code),
                                             style: TextStyle(
                                                 fontFamily: 'Sora',
                                                 fontSize: 16,
                                                 fontWeight: FontWeight.w700,
                                                 color: T.text)),
-                                        if (l.nativeName != l.name)
+                                        if (l.nativeName != languageLabel(l.code))
                                           Text(l.nativeName,
                                               style: TextStyle(
                                                   fontSize: 13,
@@ -847,13 +848,13 @@ Future<String?> takiLanguageSheet(
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    Text(l.name,
+                                    Text(languageLabel(l.code),
                                         style: TextStyle(
                                             fontFamily: 'Sora',
                                             fontSize: 16,
                                             fontWeight: FontWeight.w700,
                                             color: T.text)),
-                                    if (l.nativeName != l.name)
+                                    if (l.nativeName != languageLabel(l.code))
                                       Text(l.nativeName,
                                           style: TextStyle(
                                               fontFamily: 'Manrope',

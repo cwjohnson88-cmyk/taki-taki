@@ -385,7 +385,7 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
             content: Text(trv('cam_liveUnavailablePhoto',
-                {'lang': languageName(_into)}))));
+                {'lang': languageLabel(_into)}))));
       }
       return;
     }
@@ -471,7 +471,7 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
             ? ''
             : effSource.isEmpty
                 ? tr('cam_unknownLanguage')
-                : languageName(effSource);
+                : languageLabel(effSource);
       });
       // Save to the gallery (status shown in the panel).
       unawaited(_trySave(shot.path));
@@ -615,7 +615,7 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
             content: Text(trv('cam_liveUnavailableKey',
-                {'lang': languageName(code)}))));
+                {'lang': languageLabel(code)}))));
       }
       return;
     }
@@ -950,7 +950,7 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
             // the left, the language you're reading on the right).
             Expanded(
                 child: _langTab(
-                    tr('cam_showIn'), languageName(_into), _pickInto)),
+                    tr('cam_showIn'), languageLabel(_into), _pickInto)),
             IconButton(
               icon: Icon(Icons.swap_horiz, color: T.fg(_c), size: 28),
               onPressed: _swap,
@@ -958,7 +958,7 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
             Expanded(
                 child: _langTab(
                     tr('cam_reading'),
-                    _from == 'auto' ? tr('cam_autoDetect') : languageName(_from),
+                    _from == 'auto' ? tr('cam_autoDetect') : languageLabel(_from),
                     _pickFrom)),
             const SizedBox(width: 6),
           ],
@@ -1017,7 +1017,7 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
   Widget _errorView(String code) {
     final String msg = switch (code) {
       'live-unsupported' =>
-        trv('cam_errLiveUnsupported', {'lang': languageName(_from)}),
+        trv('cam_errLiveUnsupported', {'lang': languageLabel(_from)}),
       'no-permission' => tr('cam_errNoPermission'),
       _ => tr('cam_errCameraFailed'),
     };

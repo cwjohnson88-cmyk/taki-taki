@@ -7,7 +7,6 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 
 import '../app_prefs.dart';
-import '../languages.dart';
 import '../pipeline/adapters/google_cloud_tts.dart';
 import '../pipeline/adapters/hybrid_synthesizer.dart';
 import '../pipeline/adapters/offline_synthesizer.dart';
@@ -493,7 +492,7 @@ class _PhotoView extends StatelessWidget {
           if (recognized.isNotEmpty) ...[
             TakiMetaCard(
                 color: _teal,
-                meta: src.isEmpty ? tr('sav_text') : languageName(src),
+                meta: src.isEmpty ? tr('sav_text') : languageLabel(src),
                 text: recognized,
                 big: false),
             const SizedBox(height: 10),
@@ -501,7 +500,7 @@ class _PhotoView extends StatelessWidget {
           TakiMetaCard(
               color: _teal,
               tint: true,
-              meta: tgt.isEmpty ? tr('sav_translation') : languageName(tgt),
+              meta: tgt.isEmpty ? tr('sav_translation') : languageLabel(tgt),
               text: translation.isEmpty ? tr('sav_noText') : translation),
         ],
       ),

@@ -9,6 +9,7 @@ import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../brand.dart';
+import '../i18n/i18n.dart';
 import '../languages.dart';
 import '../pipeline/adapters/mlkit_text_recognizer.dart';
 import '../pipeline/adapters/offline_translator.dart';
@@ -162,7 +163,7 @@ class _OcrScreenState extends State<OcrScreen> {
     if (!isOcrSupported(_displayLang)) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           content: Text(
-              'Camera can\'t read ${languageName(_displayLang)} yet.')));
+              'Camera can\'t read ${languageLabel(_displayLang)} yet.')));
       return;
     }
     setState(() {
@@ -221,7 +222,7 @@ class _OcrScreenState extends State<OcrScreen> {
                                 style: TextStyle(
                                     color: K.creamMuted, fontSize: 12)),
                             const SizedBox(height: 2),
-                            Text(languageName(_ocrLang),
+                            Text(languageLabel(_ocrLang),
                                 textAlign: TextAlign.center,
                                 style: const TextStyle(
                                     color: K.navy,
@@ -251,7 +252,7 @@ class _OcrScreenState extends State<OcrScreen> {
                                 style: TextStyle(
                                     color: K.creamMuted, fontSize: 12)),
                             const SizedBox(height: 2),
-                            Text(languageName(_displayLang),
+                            Text(languageLabel(_displayLang),
                                 textAlign: TextAlign.center,
                                 style: const TextStyle(
                                     color: K.navy,
@@ -270,7 +271,7 @@ class _OcrScreenState extends State<OcrScreen> {
               Padding(
                 padding: const EdgeInsets.only(top: 8),
                 child: Text(
-                  'Camera reading for ${languageName(widget.theirLang)} is coming soon — you can still read other languages.',
+                  'Camera reading for ${languageLabel(widget.theirLang)} is coming soon — you can still read other languages.',
                   style: const TextStyle(color: K.gold, fontSize: 13),
                 ),
               ),
@@ -300,10 +301,10 @@ class _OcrScreenState extends State<OcrScreen> {
                 children: [
                   if (_recognized.isNotEmpty) ...[
                     const SizedBox(height: 12),
-                    _Panel(label: languageName(_ocrLang), text: _recognized, mine: false),
+                    _Panel(label: languageLabel(_ocrLang), text: _recognized, mine: false),
                     const SizedBox(height: 10),
                     _Panel(
-                        label: languageName(_displayLang),
+                        label: languageLabel(_displayLang),
                         text: _translated.isEmpty ? '…' : _translated,
                         mine: true),
                   ],

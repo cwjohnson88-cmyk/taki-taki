@@ -107,7 +107,7 @@ class _SeminarScreenState extends State<SeminarScreen> {
   }
 
   String get _shortName {
-    final String l = languageName(_lang);
+    final String l = languageLabel(_lang);
     return l.length > 14 ? l.substring(0, 14) : l;
   }
 
@@ -339,7 +339,7 @@ class _SeminarScreenState extends State<SeminarScreen> {
       context,
       _saved!,
       kind: 'Seminar',
-      langs: languageName(_lang),
+      langs: languageLabel(_lang),
       lines: _lines
           .map((l) => <String, dynamic>{
                 'mine': false,
@@ -432,7 +432,7 @@ class _SeminarScreenState extends State<SeminarScreen> {
               children: [
                 Icon(Icons.language_rounded, color: T.fg(_c), size: 22),
                 const SizedBox(width: 8),
-                Text(trv('sem_myLanguage', {'lang': languageName(_lang)}),
+                Text(trv('sem_myLanguage', {'lang': languageLabel(_lang)}),
                     style: TextStyle(
                         color: T.text,
                         fontSize: 17,
@@ -497,7 +497,7 @@ class _SeminarScreenState extends State<SeminarScreen> {
               children: [
                 Icon(Icons.campaign_rounded, color: T.fg(_c), size: 22),
                 const SizedBox(width: 8),
-                Text(trv('sem_speaking', {'lang': languageName(_lang)}),
+                Text(trv('sem_speaking', {'lang': languageLabel(_lang)}),
                     style: TextStyle(
                         color: T.text,
                         fontSize: 16,
@@ -607,7 +607,7 @@ class _SeminarScreenState extends State<SeminarScreen> {
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                    trv('sem_listeningIn', {'lang': languageName(_lang)}) +
+                    trv('sem_listeningIn', {'lang': languageLabel(_lang)}) +
                         (_hostName.isEmpty
                             ? ''
                             : ' · ${_hostName.replaceFirst('Seminar · ', '')}'),
@@ -648,7 +648,7 @@ class _SeminarScreenState extends State<SeminarScreen> {
           child: Text(
               showOriginalOnly
                   ? tr('sem_hostEmpty')
-                  : trv('sem_waiting', {'lang': languageName(_lang)}),
+                  : trv('sem_waiting', {'lang': languageLabel(_lang)}),
               textAlign: TextAlign.center,
               style: TextStyle(color: T.subtext, fontSize: 15)),
         ),

@@ -146,7 +146,7 @@ class _PairedScreenState extends State<PairedScreen> {
       _saved!,
       kind: 'Phone Link',
       langs:
-          '${languageName(widget.myLang)} ⇄ ${languageName(_peerLang)}',
+          '${languageLabel(widget.myLang)} ⇄ ${languageLabel(_peerLang)}',
       lines: _msgs
           .map((m) => <String, dynamic>{
                 'mine': m.mine,
@@ -162,7 +162,7 @@ class _PairedScreenState extends State<PairedScreen> {
   }
 
   String get _myName {
-    final String l = languageName(widget.myLang);
+    final String l = languageLabel(widget.myLang);
     return l.length > 14 ? l.substring(0, 14) : l;
   }
 
@@ -922,7 +922,7 @@ class _PairedScreenState extends State<PairedScreen> {
                         trv('pl_connectedHint', {
                           'lang': _peerLang.isEmpty
                               ? tr('pl_theirLanguage')
-                              : languageName(_peerLang)
+                              : languageLabel(_peerLang)
                         }),
                         textAlign: TextAlign.center,
                         style: TextStyle(color: T.subtext, fontSize: 15)),

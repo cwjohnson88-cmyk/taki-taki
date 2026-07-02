@@ -9,7 +9,6 @@ import 'package:flutter/material.dart';
 
 import '../app_prefs.dart';
 import '../i18n/i18n.dart';
-import '../languages.dart';
 import '../packs/language_pack.dart';
 import '../pipeline/adapters/google_cloud_tts.dart';
 import '../pipeline/adapters/hybrid_synthesizer.dart';
@@ -132,7 +131,9 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
     final LanguagePack? p = _pack;
     return TakiFrame(
       color: _c,
-      title: p == null ? tr('fn_flashcards') : trv('fc_packCards', {'name': p.name}),
+      title: p == null
+          ? tr('fn_flashcards')
+          : trv('fc_packCards', {'name': languageLabel(widget.lang)}),
       body: _loading
           ? Center(child: CircularProgressIndicator(color: _c))
           : p == null
@@ -140,7 +141,7 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
                   child: Padding(
                     padding: const EdgeInsets.all(28),
                     child: Text(
-                      trv('fc_noPack', {'lang': languageName(widget.lang)}),
+                      trv('fc_noPack', {'lang': languageLabel(widget.lang)}),
                       textAlign: TextAlign.center,
                       style: TextStyle(
                           color: T.subtext, fontSize: 16, height: 1.5),
