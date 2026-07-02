@@ -254,25 +254,24 @@ class _TeachingScreenState extends State<TeachingScreen> {
     final List<String> units = _units ?? syllabify(r.translation, _theirLang);
     _tts.stop();
     _hi.stop();
-    // Word-separated languages (German, etc.): EXACT timepoint highlight — marks
-    // fall on natural word gaps so the audio is fine. Per-character languages
-    // (Thai/CJK): marks between every glyph make Google read letter-by-letter, so
-    // use NATURAL synthesis + an estimated highlight instead.
-    if (!perCharLang(_theirLang)) {
-      final MarkedSpeech? marked = await _cloudTts.prepareMarked(
-          units, _theirLang,
-          voiceGender: genderToString(_gender), rate: rt);
-      if (!mounted) return;
-      if (marked != null) {
-        _cloudTts.playFile(marked.path).listen((SynthEvent e) {
-          if (e is SynthStarted) {
-            _hi.startMarked(marked.startSec);
-          } else if (e is SynthCompleted) {
-            _hi.stop();
-          }
-        }, onError: (_) => _hi.stop());
-        return;
-      }
+    // EXACT per-unit timepoints (Google SSML marks) keep the highlight locked to
+    // the audio — used for EVERY language now: word-level units mean the marks
+    // fall on word gaps (Thai/CJK too), so the voice still reads naturally and
+    // the highlight can't race ahead. Falls back to an estimate only if the
+    // markable synth fails.
+    final MarkedSpeech? marked = await _cloudTts.prepareMarked(
+        units, _theirLang,
+        voiceGender: genderToString(_gender), rate: rt);
+    if (!mounted) return;
+    if (marked != null) {
+      _cloudTts.playFile(marked.path).listen((SynthEvent e) {
+        if (e is SynthStarted) {
+          _hi.startMarked(marked.startSec);
+        } else if (e is SynthCompleted) {
+          _hi.stop();
+        }
+      }, onError: (_) => _hi.stop());
+      return;
     }
     if (!mounted) return;
     _hi.startProgress(units, rate: rt);

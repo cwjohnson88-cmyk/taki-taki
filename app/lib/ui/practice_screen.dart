@@ -142,22 +142,21 @@ class _PracticeScreenState extends State<PracticeScreen> {
     final List<String> units = _units ?? syllabify(text, tgt);
     _tts.stop();
     _hi.stop();
-    // Per-character languages (Thai/CJK) read letter-by-letter with marks → use
-    // natural synthesis + estimate; word langs get the exact timepoint highlight.
-    if (!perCharLang(tgt)) {
-      final MarkedSpeech? marked = await _cloudTts.prepareMarked(units, tgt,
-          voiceGender: _gender(), rate: rt);
-      if (!mounted) return;
-      if (marked != null) {
-        _cloudTts.playFile(marked.path).listen((SynthEvent e) {
-          if (e is SynthStarted) {
-            _hi.startMarked(marked.startSec);
-          } else if (e is SynthCompleted) {
-            _hi.stop();
-          }
-        }, onError: (_) => _hi.stop());
-        return;
-      }
+    // EXACT per-unit timepoints (Google SSML marks) keep the highlight locked to
+    // the audio for EVERY language — word-level units mean the marks fall on word
+    // gaps (Thai/CJK too), so it reads naturally and never races ahead.
+    final MarkedSpeech? marked = await _cloudTts.prepareMarked(units, tgt,
+        voiceGender: _gender(), rate: rt);
+    if (!mounted) return;
+    if (marked != null) {
+      _cloudTts.playFile(marked.path).listen((SynthEvent e) {
+        if (e is SynthStarted) {
+          _hi.startMarked(marked.startSec);
+        } else if (e is SynthCompleted) {
+          _hi.stop();
+        }
+      }, onError: (_) => _hi.stop());
+      return;
     }
     if (!mounted) return;
     _hi.startProgress(units, rate: rt);
