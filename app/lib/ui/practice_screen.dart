@@ -26,8 +26,16 @@ import '../text/word_segmenter.dart';
 import 'spoken_text.dart';
 
 class PracticeScreen extends StatefulWidget {
-  const PracticeScreen({super.key, required this.prefs});
+  const PracticeScreen({super.key, required this.prefs, this.only, this.onDelete});
   final AppPrefs prefs;
+
+  /// When set, practice ONLY these phrases (e.g. a single one tapped in Saved)
+  /// instead of the whole saved deck.
+  final List<Map<String, dynamic>>? only;
+
+  /// When set, a delete action appears (used when opened from Saved for one
+  /// phrase) — called to remove it from the store; the screen then pops.
+  final VoidCallback? onDelete;
 
   @override
   State<PracticeScreen> createState() => _PracticeScreenState();
@@ -71,6 +79,8 @@ class _PracticeScreenState extends State<PracticeScreen> {
   // Say-it self-check.
   bool _listening = false;
   String _said = '';
+  Set<int> _litUnits = <int>{}; // word indices said correctly
+  bool _allCorrect = false; // every speakable word said right
   String _lastPartial = '';
   bool _turnDone = false;
   StreamSubscription<AsrEvent>? _asrSub;
@@ -100,6 +110,21 @@ class _PracticeScreenState extends State<PracticeScreen> {
   }
 
   void _load() {
+    // Single-phrase mode (tapped in Saved): practice just what was passed in.
+    if (widget.only != null) {
+      setState(() {
+        _queue
+          ..clear()
+          ..addAll(widget.only!);
+        _total = widget.only!.length;
+        _gotItCount = 0;
+        _revealed = false;
+        _said = '';
+        _loading = false;
+      });
+      _resegment();
+      return;
+    }
     SavedStore.load().then((SavedStore s) {
       if (!mounted) return;
       final List<Map<String, dynamic>> list = List.of(s.phrases)
@@ -116,6 +141,34 @@ class _PracticeScreenState extends State<PracticeScreen> {
       });
       _resegment();
     });
+  }
+
+  Future<void> _confirmDelete() async {
+    final bool ok = await showDialog<bool>(
+          context: context,
+          builder: (BuildContext ctx) => AlertDialog(
+            backgroundColor: T.surface,
+            title: Text(tr('sav_deletePhrase'),
+                style: TextStyle(color: T.text)),
+            content: Text(tr('sav_deletePhraseBody'),
+                style: TextStyle(color: T.subtext)),
+            actions: [
+              TextButton(
+                  onPressed: () => Navigator.of(ctx).pop(false),
+                  child: Text(tr('cancel'), style: TextStyle(color: T.subtext))),
+              TextButton(
+                  onPressed: () => Navigator.of(ctx).pop(true),
+                  child: Text(tr('delete'),
+                      style: const TextStyle(
+                          color: Color(0xFFE5484D),
+                          fontWeight: FontWeight.w800))),
+            ],
+          ),
+        ) ??
+        false;
+    if (!ok) return;
+    widget.onDelete?.call();
+    if (mounted) Navigator.of(context).pop();
   }
 
   @override
@@ -191,6 +244,8 @@ class _PracticeScreenState extends State<PracticeScreen> {
       }
       _revealed = false;
       _said = '';
+      _litUnits = <int>{};
+      _allCorrect = false;
     });
     _resegment();
   }
@@ -206,6 +261,8 @@ class _PracticeScreenState extends State<PracticeScreen> {
     setState(() {
       _listening = true;
       _said = '';
+      _litUnits = <int>{};
+      _allCorrect = false;
     });
     final String lang = (c['tgt'] ?? 'en') as String;
     if (_useCloudAsr) {
@@ -283,36 +340,53 @@ class _PracticeScreenState extends State<PracticeScreen> {
       setState(() {
         _listening = false;
         _said = text.trim();
+        _scoreSaid();
       });
     }
   }
 
-  /// Loose comparison: ignore case, spaces, and punctuation.
-  bool _matches(String a, String b) {
-    String norm(String s) => s
-        .toLowerCase()
-        .replaceAll(RegExp(r'[\s\p{P}]', unicode: true), '');
-    final String x = norm(a);
-    final String y = norm(b);
-    if (x.isEmpty || y.isEmpty) return false;
-    return x == y || x.contains(y) || y.contains(x);
+  /// Per-word self-check: light up each target word that appears in what was
+  /// said; flag when every speakable word (ignoring punctuation) was correct.
+  void _scoreSaid() {
+    final List<String> units = _units ?? const <String>[];
+    final String said = _normSay(_said);
+    final Set<int> lit = <int>{};
+    final List<int> speakable = <int>[];
+    for (int i = 0; i < units.length; i++) {
+      final String u = _normSay(units[i]);
+      if (u.isEmpty) continue; // punctuation-only unit — nothing to say
+      speakable.add(i);
+      if (said.contains(u)) lit.add(i);
+    }
+    _litUnits = lit;
+    _allCorrect = speakable.isNotEmpty && speakable.every(lit.contains);
   }
+
+  String _normSay(String s) => s
+      .toLowerCase()
+      .replaceAll(RegExp(r'[\s\p{P}]', unicode: true), '');
 
   @override
   Widget build(BuildContext context) {
     return TakiFrame(
       color: _c,
       title: tr('practice'),
-      trailing: _total == 0
-          ? null
-          : Padding(
-              padding: const EdgeInsets.only(right: 2),
-              child: Text('$_gotItCount/$_total',
-                  style: TextStyle(
-                      color: T.on(_c),
-                      fontSize: 15,
-                      fontWeight: FontWeight.w800)),
-            ),
+      trailing: widget.onDelete != null
+          ? IconButton(
+              icon: const Icon(Icons.delete_outline_rounded,
+                  color: Color(0xFFE5484D), size: 26),
+              onPressed: _confirmDelete,
+            )
+          : (_total == 0
+              ? null
+              : Padding(
+                  padding: const EdgeInsets.only(right: 2),
+                  child: Text('$_gotItCount/$_total',
+                      style: TextStyle(
+                          color: T.on(_c),
+                          fontSize: 15,
+                          fontWeight: FontWeight.w800)),
+                )),
       body: _loading
           ? Center(child: CircularProgressIndicator(color: _c))
           : _total == 0
@@ -517,7 +591,6 @@ class _PracticeScreenState extends State<PracticeScreen> {
 
   Widget _answer(String translation, String pron, String tip, String tgt) {
     final String said = _said.trim();
-    final bool? ok = said.isEmpty ? null : _matches(said, translation);
     return ListView(
       children: [
         Container(
@@ -536,6 +609,7 @@ class _PracticeScreenState extends State<PracticeScreen> {
                   controller: _hi,
                   units: _units,
                   accent: _c,
+                  lit: said.isEmpty ? null : _litUnits,
                   fontSize: 26),
               if (pron.isNotEmpty) ...[
                 const SizedBox(height: 10),
@@ -579,19 +653,25 @@ class _PracticeScreenState extends State<PracticeScreen> {
               color: T.surface,
               borderRadius: BorderRadius.circular(T.rCard),
               border: Border.all(
-                  color: ok == true ? const Color(0xFF16A34A) : _c,
+                  color: _allCorrect ? const Color(0xFF16A34A) : _c,
                   width: 1.5),
             ),
             child: Row(
               children: [
-                Icon(ok == true ? Icons.check_circle_rounded : Icons.hearing_rounded,
-                    color: ok == true ? const Color(0xFF16A34A) : T.fg(_c), size: 22),
+                Icon(
+                    _allCorrect
+                        ? Icons.check_circle_rounded
+                        : Icons.hearing_rounded,
+                    color: _allCorrect
+                        ? const Color(0xFF16A34A)
+                        : T.fg(_c),
+                    size: 22),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(ok == true ? tr('prc_soundsRight') : tr('prc_youSaid'),
+                      Text(_allCorrect ? tr('prc_soundsRight') : tr('prc_youSaid'),
                           style: TextStyle(color: T.subtext, fontSize: 13)),
                       const SizedBox(height: 2),
                       Text(said,

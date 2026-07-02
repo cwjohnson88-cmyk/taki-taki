@@ -172,6 +172,7 @@ class SpokenText extends StatelessWidget {
     required this.controller,
     this.units,
     this.accent,
+    this.lit,
     this.fontSize = 26,
     this.color,
     this.align = WrapAlignment.start,
@@ -180,6 +181,10 @@ class SpokenText extends StatelessWidget {
   final String text;
   final String lang;
   final SpeechHighlightController controller;
+
+  /// Indices of units the learner has said CORRECTLY (Say-it self-check). They
+  /// stay lit with a solid accent glow so partial credit is visible.
+  final Set<int>? lit;
 
   /// Pre-segmented word units (from the async word_segmenter). When null we fall
   /// back to a synchronous split — fine for space-delimited languages, but for
@@ -212,32 +217,50 @@ class SpokenText extends StatelessWidget {
           runSpacing: 8,
           children: <Widget>[
             for (int i = 0; i < units.length; i++)
-              AnimatedContainer(
-                duration: const Duration(milliseconds: 90),
-                padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 1),
-                decoration: BoxDecoration(
-                  color: i == active
-                      ? hi.withValues(alpha: 0.22)
-                      : Colors.transparent,
-                  borderRadius: BorderRadius.circular(5),
-                  border: Border(
-                    bottom: BorderSide(
-                      color: i == active ? hi : Colors.transparent,
-                      width: 3,
+              Builder(builder: (BuildContext context) {
+                final bool isLit = lit?.contains(i) ?? false;
+                return AnimatedContainer(
+                  duration: const Duration(milliseconds: 160),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 3, vertical: 1),
+                  decoration: BoxDecoration(
+                    // A correctly-said word stays lit (solid wash + glow); the
+                    // word being spoken gets the lighter moving highlight.
+                    color: isLit
+                        ? hi.withValues(alpha: 0.38)
+                        : (i == active
+                            ? hi.withValues(alpha: 0.22)
+                            : Colors.transparent),
+                    borderRadius: BorderRadius.circular(5),
+                    border: Border(
+                      bottom: BorderSide(
+                        color: (isLit || i == active) ? hi : Colors.transparent,
+                        width: 3,
+                      ),
+                    ),
+                    boxShadow: isLit
+                        ? <BoxShadow>[
+                            BoxShadow(
+                                color: hi.withValues(alpha: 0.55),
+                                blurRadius: 10,
+                                spreadRadius: 0.5)
+                          ]
+                        : null,
+                  ),
+                  child: Text(
+                    units[i],
+                    textDirection: dir,
+                    style: TextStyle(
+                      color: isLit ? T.fg(hi) : (color ?? T.text),
+                      fontSize: fontSize,
+                      height: 1.45,
+                      fontWeight: (isLit || i == active)
+                          ? FontWeight.w800
+                          : FontWeight.w600,
                     ),
                   ),
-                ),
-                child: Text(
-                  units[i],
-                  textDirection: dir,
-                  style: TextStyle(
-                    color: color ?? T.text,
-                    fontSize: fontSize,
-                    height: 1.45,
-                    fontWeight: i == active ? FontWeight.w800 : FontWeight.w600,
-                  ),
-                ),
-              ),
+                );
+              }),
           ],
         );
       },

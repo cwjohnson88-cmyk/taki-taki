@@ -153,21 +153,26 @@ class _SavedScreenState extends State<SavedScreen> {
       return _empty(Icons.lightbulb_outline_rounded, tr('sav_noPhrases'));
     }
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(14, 6, 14, 4),
-          child: TakiButton(
-            color: _c,
-            icon: Icons.school_rounded,
-            label: tr('sav_practice'),
-            height: 52,
-            onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(
-                builder: (_) => PracticeScreen(prefs: widget.prefs))),
+          padding: const EdgeInsets.fromLTRB(18, 12, 18, 6),
+          child: Row(
+            children: [
+              Icon(Icons.school_rounded, color: T.fg(_c), size: 18),
+              const SizedBox(width: 8),
+              Text(tr('sav_practice'),
+                  style: TextStyle(
+                      color: T.subtext,
+                      fontSize: 13,
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: 0.4)),
+            ],
           ),
         ),
         Expanded(
           child: ListView.builder(
-            padding: const EdgeInsets.fromLTRB(14, 6, 14, 16),
+            padding: const EdgeInsets.fromLTRB(14, 4, 14, 16),
             itemCount: phrases.length,
             itemBuilder: (context, i) => _phraseCard(phrases[i], i),
           ),
@@ -181,19 +186,32 @@ class _SavedScreenState extends State<SavedScreen> {
     final String pron = (p['pronunciation'] ?? '') as String;
     final String prompt = (p['prompt'] ?? '') as String;
     final String tgt = (p['tgt'] ?? 'en') as String;
-    return Container(
-      margin: const EdgeInsets.only(bottom: 10),
-      padding: const EdgeInsets.fromLTRB(15, 13, 8, 13),
-      decoration: BoxDecoration(
-        color: T.surface,
-        borderRadius: BorderRadius.circular(T.rCard),
-        border: Border.all(color: _c, width: 1.5),
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Expanded(
-            child: Column(
+    return InkWell(
+      borderRadius: BorderRadius.circular(T.rCard),
+      // Tap the phrase (anywhere but the speaker) to open it for practice.
+      onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(
+        builder: (_) => PracticeScreen(
+          prefs: widget.prefs,
+          only: <Map<String, dynamic>>[p],
+          onDelete: () async {
+            await _store?.removePhrase(index);
+            if (mounted) setState(() {});
+          },
+        ),
+      )),
+      child: Container(
+        margin: const EdgeInsets.only(bottom: 10),
+        padding: const EdgeInsets.fromLTRB(15, 13, 8, 13),
+        decoration: BoxDecoration(
+          color: T.surface,
+          borderRadius: BorderRadius.circular(T.rCard),
+          border: Border.all(color: _c, width: 1.5),
+        ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 if (prompt.isNotEmpty)
@@ -224,23 +242,12 @@ class _SavedScreenState extends State<SavedScreen> {
               ],
             ),
           ),
-          Column(
-            children: [
-              IconButton(
-                icon: Icon(Icons.volume_up_rounded, color: T.fg(_c), size: 28),
-                onPressed: () => _play(translation, tgt),
-              ),
-              IconButton(
-                icon: Icon(Icons.delete_outline_rounded,
-                    color: T.subtext, size: 24),
-                onPressed: () async {
-                  await _store?.removePhrase(index);
-                  if (mounted) setState(() {});
-                },
-              ),
-            ],
-          ),
-        ],
+            IconButton(
+              icon: Icon(Icons.volume_up_rounded, color: T.fg(_c), size: 28),
+              onPressed: () => _play(translation, tgt),
+            ),
+          ],
+        ),
       ),
     );
   }
