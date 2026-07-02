@@ -73,6 +73,11 @@ flutter:
     - family: NotoSansThai
       fonts:
         - asset: assets/fonts/NotoSansThai.ttf
+    # Traditional "looped" (มีหัว) Thai — the scholastic / official-signage style,
+    # the default for Thai text. NotoSansThai (loopless/modern) is the alternate.
+    - family: NotoSansThaiLooped
+      fonts:
+        - asset: assets/fonts/NotoSansThaiLooped.ttf
   assets:
     - assets/
     - assets/i18n/

@@ -20,9 +20,15 @@ String gloss(Map<String, String>? g, String english, String lang) =>
 class AlphabetCard {
   const AlphabetCard(this.glyph, this.name, this.pron, this.sound, this.exWord,
       this.exMeaning,
-      {this.gl});
+      {this.gl, this.say = ''});
   final String glyph, name, pron, sound, exWord, exMeaning;
   final Map<String, String>? gl; // exMeaning translations
+
+  /// Optional TTS override for the letter name. When a lone consonant expands
+  /// to its full spoken name AND the pack's [name] also appends the mnemonic
+  /// word, the word doubles (e.g. Thai ส "so suea" + เสือ → "so suea suea").
+  /// Set [say] to a clean phonetic spelling to speak the name exactly once.
+  final String say;
 }
 
 class NumberCard {
@@ -164,7 +170,8 @@ class LanguagePack {
               _s(e, 'snd'),
               _s((e['ex'] ?? {}) as Map, 'w'),
               _s((e['ex'] ?? {}) as Map, 'm'),
-              gl: _m(e, 'gl')))
+              gl: _m(e, 'gl'),
+              say: _s(e, 'say')))
           .toList(),
       numbers: list('numbers')
           .map((e) => NumberCard(

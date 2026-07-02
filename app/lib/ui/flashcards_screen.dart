@@ -149,10 +149,77 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
                 )
               : Column(
                   children: [
+                    if (widget.lang.startsWith('th')) _thaiFontToggle(),
                     _sectionBar(p),
                     Expanded(child: _body(p)),
                   ],
                 ),
+    );
+  }
+
+  /// Thai only: switch the whole app's Thai letters between the traditional
+  /// looped/scholastic style (default — official signage) and a modern
+  /// loopless style. Each option previews itself in its own font so the
+  /// difference is visible; the choice is a global pref (see AppPrefs).
+  Widget _thaiFontToggle() {
+    return ValueListenableBuilder<String>(
+      valueListenable: widget.prefs.thaiScript,
+      builder: (BuildContext context, String script, _) {
+        Widget opt(String value, String font, String label) {
+          final bool active = script == value;
+          return Expanded(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 4),
+              child: Material(
+                color: active ? _c : T.surface,
+                borderRadius: BorderRadius.circular(T.rPill),
+                clipBehavior: Clip.antiAlias,
+                child: InkWell(
+                  onTap: () => widget.prefs.setThaiScript(value),
+                  child: Container(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(T.rPill),
+                      border: active ? null : Border.all(color: _c, width: 1.5),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        // Preview the actual style: ก ข ฃ in the option's font.
+                        Text('ก ข ฃ',
+                            style: TextStyle(
+                                fontFamily: font,
+                                fontSize: 18,
+                                fontWeight: FontWeight.w700,
+                                color: active ? Colors.white : T.fg(_c))),
+                        const SizedBox(width: 8),
+                        Text(label,
+                            style: TextStyle(
+                                fontFamily: 'Manrope',
+                                fontSize: 12,
+                                fontWeight: FontWeight.w800,
+                                color: active ? Colors.white : T.fg(_c))),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          );
+        }
+
+        return Padding(
+          padding: const EdgeInsets.fromLTRB(14, 10, 14, 0),
+          child: Row(
+            children: [
+              opt('looped', 'NotoSansThaiLooped', tr('fc_thaiLooped')),
+              opt('modern', 'NotoSansThai', tr('fc_thaiModern')),
+            ],
+          ),
+        );
+      },
     );
   }
 
@@ -206,7 +273,8 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
             final String key = 'a${e.key}';
             return _tapCard(
               selected: _playingKey == key,
-              onTap: () => _say(key, a.name, stripLatin: false),
+              onTap: () =>
+                  _say(key, a.say.isNotEmpty ? a.say : a.name, stripLatin: false),
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
                 child: Center(

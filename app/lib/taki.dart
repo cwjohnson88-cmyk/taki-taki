@@ -116,10 +116,12 @@ const List<TakiFn> kFunctions = [
 
 TakiFn takiFn(String key) => kFunctions.firstWhere((f) => f.key == key);
 
-/// App-wide light theme. Manrope for UI, with Noto Sans Thai as a fallback so
-/// Thai (and other) content never tofus. Sora is used explicitly for the wordmark
-/// and headings.
-ThemeData takiTheme({bool dark = false}) {
+/// App-wide light theme. Manrope for UI, with a Thai font as a fallback so Thai
+/// (and other) content never tofus. Sora is used explicitly for the wordmark and
+/// headings. [thaiFont] is the chosen Thai style ('NotoSansThaiLooped' scholastic
+/// default, or 'NotoSansThai' modern) — the modern face is kept as a secondary
+/// fallback so any glyph the looped face lacks still renders.
+ThemeData takiTheme({bool dark = false, String thaiFont = 'NotoSansThaiLooped'}) {
   final Brightness b = dark ? Brightness.dark : Brightness.light;
   final base = ThemeData(brightness: b, useMaterial3: true);
   return base.copyWith(
@@ -130,7 +132,7 @@ ThemeData takiTheme({bool dark = false}) {
             onSurface: dark ? T._textD : T._textL),
     textTheme: base.textTheme.apply(
       fontFamily: 'Manrope',
-      fontFamilyFallback: const ['NotoSansThai'],
+      fontFamilyFallback: <String>[thaiFont, 'NotoSansThai'],
       bodyColor: dark ? T._textD : T._textL,
       displayColor: dark ? T._textD : T._textL,
     ),

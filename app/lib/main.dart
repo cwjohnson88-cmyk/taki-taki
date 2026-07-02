@@ -212,10 +212,16 @@ class _TranslationAppState extends State<TranslationApp>
     final TurnMachine? machine = _machine;
     // The whole UI mirrors when the owner's language is right-to-left (Arabic…).
     final bool rtl = isRtlLang(widget.prefs.nativeLang ?? widget.prefs.myLang);
-    // Appearance follows the Settings choice (System / Light / Dark).
+    // Appearance follows the Settings choice (System / Light / Dark); the Thai
+    // letter style (looped/modern) also rebuilds the theme so it applies live.
     return ValueListenableBuilder<String>(
       valueListenable: widget.prefs.themeMode,
       builder: (BuildContext context, String mode, _) {
+        return ValueListenableBuilder<String>(
+          valueListenable: widget.prefs.thaiScript,
+          builder: (BuildContext context, String script, __) {
+        final String thaiFont = widget.prefs.thaiFontFamily;
+        assert(script.isNotEmpty); // listened-to value drives the rebuild
         final bool sysDark = _brightness == Brightness.dark;
         final bool isDark =
             mode == 'dark' ? true : (mode == 'light' ? false : sysDark);
@@ -228,8 +234,8 @@ class _TranslationAppState extends State<TranslationApp>
           title: 'Taki·Taki',
           debugShowCheckedModeBanner: false,
           navigatorKey: _navKey,
-          theme: takiTheme(),
-          darkTheme: takiTheme(dark: true),
+          theme: takiTheme(thaiFont: thaiFont),
+          darkTheme: takiTheme(dark: true, thaiFont: thaiFont),
           themeMode: tm,
           builder: (BuildContext context, Widget? child) => Directionality(
             textDirection: rtl ? TextDirection.rtl : TextDirection.ltr,
@@ -247,6 +253,8 @@ class _TranslationAppState extends State<TranslationApp>
                       prefs: widget.prefs,
                       phrasebook: widget.phrasebook,
                     )),
+        );
+          },
         );
       },
     );

@@ -14,6 +14,7 @@ import '../pipeline/adapters/offline_model_store.dart';
 import '../taki.dart';
 import '../turn/turn_machine.dart';
 import 'app_qr_screen.dart';
+import 'guide_screen.dart';
 import 'taki_ui.dart';
 
 class SettingsScreen extends StatefulWidget {
@@ -125,6 +126,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
         .push(MaterialPageRoute<void>(builder: (_) => const AppQrScreen()));
   }
 
+  void _openGuide() {
+    Navigator.of(context)
+        .push(MaterialPageRoute<void>(builder: (_) => const GuideScreen()));
+  }
+
   @override
   Widget build(BuildContext context) {
     final bool cloudOn = widget.prefs.googleApiKey.isNotEmpty;
@@ -153,6 +159,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
               languageName(_theirLang), _pickTheirLang),
           const SizedBox(height: 26),
           _appearanceCard(),
+          const SizedBox(height: 10),
+          _storeRow(Icons.help_outline_rounded, tr('settings_guide'),
+              tr('settings_guideSub'), _openGuide),
           const SizedBox(height: 26),
           _label(tr('settings_languages')),
           _hint(cloudOn

@@ -21,6 +21,7 @@ class AppPrefs {
   static const String _kListenEarbudMic = 'listen_earbud_mic';
   static const String _kListenLangs = 'listen_langs';
   static const String _kThemeMode = 'theme_mode';
+  static const String _kThaiScript = 'thai_script';
 
   /// Appearance: 'light' | 'dark' (Settings only offers these two). A stored
   /// 'system' value from before that toggle dropped the option is still
@@ -32,6 +33,20 @@ class AppPrefs {
     themeMode.value = m;
     await _prefs.setString(_kThemeMode, m);
   }
+
+  /// Thai letter style: 'looped' (มีหัว — traditional/scholastic, the DEFAULT,
+  /// what official signage uses) | 'modern' (loopless/geometric). Applies to all
+  /// Thai text app-wide; reactive so the app root rebuilds the theme on change.
+  late final ValueNotifier<String> thaiScript =
+      ValueNotifier<String>(_prefs.getString(_kThaiScript) ?? 'looped');
+  Future<void> setThaiScript(String s) async {
+    thaiScript.value = s;
+    await _prefs.setString(_kThaiScript, s);
+  }
+
+  /// The bundled font family for the current Thai style.
+  String get thaiFontFamily =>
+      thaiScript.value == 'modern' ? 'NotoSansThai' : 'NotoSansThaiLooped';
 
   /// Default for the OTHER side until the user changes it.
   static const String defaultTheirLang = 'th';
