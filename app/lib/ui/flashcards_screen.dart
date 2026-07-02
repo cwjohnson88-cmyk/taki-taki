@@ -286,7 +286,7 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
     TextStyle style(String? family) => TextStyle(
         fontFamily: family,
         color: T.text,
-        fontSize: 26,
+        fontSize: 36,
         fontWeight: FontWeight.w700);
     if (widget.lang.startsWith('th')) {
       return ValueListenableBuilder<String>(
@@ -554,6 +554,24 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
     bool selected = false,
     required VoidCallback onTap,
   }) {
+    final Widget info = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (target != null)
+          Text(target,
+              style: TextStyle(
+                  color: T.text, fontSize: 19, fontWeight: FontWeight.w700)),
+        if (pron != null && pron.isNotEmpty)
+          Text(pron, style: TextStyle(color: T.subtext, fontSize: 13)),
+        if (en != null && en.isNotEmpty)
+          Text(en, style: TextStyle(color: T.subtext, fontSize: 13)),
+        if (sub != null)
+          Padding(
+            padding: const EdgeInsets.only(top: 2),
+            child: Text(sub, style: TextStyle(color: T.subtext, fontSize: 13)),
+          ),
+      ],
+    );
     return Container(
       margin: const EdgeInsets.fromLTRB(14, 0, 14, 10),
       child: _tapCard(
@@ -583,35 +601,14 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
                 ),
                 const SizedBox(width: 8),
               ],
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    if (target != null)
-                      Text(target,
-                          style: TextStyle(
-                              color: T.text,
-                              fontSize: 19,
-                              fontWeight: FontWeight.w700)),
-                    if (pron != null && pron.isNotEmpty)
-                      Text(pron,
-                          style: TextStyle(color: T.subtext, fontSize: 13)),
-                    if (en != null && en.isNotEmpty)
-                      Text(en,
-                          style: TextStyle(color: T.subtext, fontSize: 13)),
-                    if (sub != null)
-                      Padding(
-                        padding: const EdgeInsets.only(top: 2),
-                        child: Text(sub,
-                            style: TextStyle(
-                                color: T.subtext, fontSize: 13)),
-                      ),
-                  ],
-                ),
-              ),
-              if (trailing != null) ...[
-                trailing,
-                const SizedBox(width: 12),
+              // With a trailing glyph (Numbers), let the word take its natural
+              // width and give the glyph its OWN flexible span so it sits dead
+              // centre between the word and the speaker. Otherwise the word fills.
+              if (trailing == null)
+                Expanded(child: info)
+              else ...[
+                Flexible(child: info),
+                Expanded(child: Center(child: trailing)),
               ],
               Icon(selected ? Icons.volume_up_rounded : Icons.volume_up_outlined,
                   color: T.fg(_c), size: 24),
