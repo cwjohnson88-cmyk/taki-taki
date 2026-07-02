@@ -160,6 +160,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
           const SizedBox(height: 26),
           _appearanceCard(),
           const SizedBox(height: 10),
+          _censorCard(),
+          const SizedBox(height: 10),
           _storeRow(Icons.help_outline_rounded, tr('settings_guide'),
               tr('settings_guideSub'), _openGuide),
           const SizedBox(height: 26),
@@ -282,6 +284,44 @@ class _SettingsScreenState extends State<SettingsScreen> {
             },
           ),
         ],
+      ),
+    );
+  }
+
+  /// Censor toggle for the LIVE talk modes (Quick Chat, Phone Link, Seminar).
+  /// ON by default so a traveler never says a swear by accident; OFF speaks/hears
+  /// every word. Camera, Learn and Message are always uncensored.
+  Widget _censorCard() {
+    return ValueListenableBuilder<bool>(
+      valueListenable: widget.prefs.censor,
+      builder: (BuildContext context, bool on, _) => Container(
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(
+          color: T.surface,
+          borderRadius: BorderRadius.circular(T.rCard),
+          border: Border.all(color: T.border),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(tr('settings_censor').toUpperCase(),
+                style: TextStyle(
+                    color: T.subtext,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 0.8)),
+            const SizedBox(height: 4),
+            Text(tr('settings_censorSub'),
+                style: TextStyle(color: T.subtext, fontSize: 13, height: 1.35)),
+            const SizedBox(height: 10),
+            TakiSegmented(
+              color: _c,
+              options: [tr('censor_on'), tr('censor_off')],
+              selected: on ? 0 : 1,
+              onSelect: (int i) => widget.prefs.setCensor(i == 0),
+            ),
+          ],
+        ),
       ),
     );
   }

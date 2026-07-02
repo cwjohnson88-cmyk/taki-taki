@@ -24,6 +24,7 @@ class AppPrefs {
   static const String _kListenLangs = 'listen_langs';
   static const String _kThemeMode = 'theme_mode';
   static const String _kThaiScript = 'thai_script';
+  static const String _kCensor = 'censor';
 
   /// Appearance: 'light' | 'dark' (Settings only offers these two). A stored
   /// 'system' value from before that toggle dropped the option is still
@@ -49,6 +50,17 @@ class AppPrefs {
   /// The bundled font family for the current Thai style.
   String get thaiFontFamily =>
       thaiScript.value == 'modern' ? 'NotoSansThai' : 'NotoSansThaiLooped';
+
+  /// Censor strong language in the LIVE conversation modes (Quick Chat, Phone
+  /// Link, Seminar) so you don't say something offensive by accident. ON by
+  /// default; turn OFF to speak/hear every word (Learn, Message, and the Camera
+  /// are always uncensored — you're reading, not broadcasting). Reactive.
+  late final ValueNotifier<bool> censor =
+      ValueNotifier<bool>(_prefs.getBool(_kCensor) ?? true);
+  Future<void> setCensor(bool v) async {
+    censor.value = v;
+    await _prefs.setBool(_kCensor, v);
+  }
 
   /// Default for the OTHER side until the user changes it.
   static const String defaultTheirLang = 'th';

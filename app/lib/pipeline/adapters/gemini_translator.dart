@@ -66,6 +66,22 @@ class GeminiTranslator implements Translator {
                   ]
                 }
               ],
+              // A translator must render EXACTLY what was said — never refuse or
+              // soften. Disable Gemini's content blocks so controversial words
+              // (drugs, slurs, medical/legal terms) translate faithfully instead
+              // of coming back empty and forcing a fallback.
+              'safetySettings': const <Map<String, String>>[
+                {'category': 'HARM_CATEGORY_HARASSMENT', 'threshold': 'BLOCK_NONE'},
+                {'category': 'HARM_CATEGORY_HATE_SPEECH', 'threshold': 'BLOCK_NONE'},
+                {
+                  'category': 'HARM_CATEGORY_SEXUALLY_EXPLICIT',
+                  'threshold': 'BLOCK_NONE'
+                },
+                {
+                  'category': 'HARM_CATEGORY_DANGEROUS_CONTENT',
+                  'threshold': 'BLOCK_NONE'
+                },
+              ],
               // Disable 2.5-Flash's "thinking" phase — it's the bulk of the
               // latency and a short translation doesn't need reasoning. Keeps the
               // gender-aware accuracy while cutting response time sharply.

@@ -534,10 +534,13 @@ class _PairedScreenState extends State<PairedScreen> {
   Future<void> _translateAndSend(String text) async {
     final String raw = text.trim();
     if (raw.isEmpty || _peerLang.isEmpty || _peerId == null) return;
-    // Content filter: YOU see a slur you said as "f***" (so you notice); your
-    // partner gets it REMOVED entirely — no original, no translation, no hint.
-    final String myDisplay = maskProfanityDisplay(raw, widget.myLang);
-    final String forPeer = stripProfanity(raw, widget.myLang);
+    // Content filter (Settings toggle, ON by default): YOU see a slur you said
+    // as "f***" (so you notice); your partner gets it REMOVED entirely. When the
+    // censor is OFF, everything passes through verbatim.
+    final bool censor = widget.prefs.censor.value;
+    final String myDisplay =
+        censor ? maskProfanityDisplay(raw, widget.myLang) : raw;
+    final String forPeer = censor ? stripProfanity(raw, widget.myLang) : raw;
     if (forPeer.trim().isEmpty) {
       setState(() => _msgs.add(_Msg(true, myDisplay, '')));
       _autoScroll();
@@ -551,8 +554,8 @@ class _PairedScreenState extends State<PairedScreen> {
       }
     } catch (_) {}
     // Target-side filter: a clean source can translate to a swear in the peer's
-    // language — strip it so they're not offended.
-    translation = stripProfanity(translation, _peerLang);
+    // language — strip it so they're not offended (only when censoring).
+    if (censor) translation = stripProfanity(translation, _peerLang);
     if (translation.isEmpty) return;
     setState(() => _msgs.add(_Msg(true, myDisplay, translation)));
     _autoScroll();

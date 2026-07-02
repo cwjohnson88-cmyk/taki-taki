@@ -194,6 +194,7 @@ class _TranslationAppState extends State<TranslationApp>
       theirLang: their,
       onLanguagesChanged: (m, t) => widget.prefs.setLanguages(m, t),
       ownerGender: () => genderFromString(widget.prefs.ownerGender),
+      censorOutgoing: () => widget.prefs.censor.value,
     );
   }
 

@@ -42,6 +42,7 @@ class TurnMachine extends ChangeNotifier {
     required this.theirLang,
     this.onLanguagesChanged,
     this.ownerGender,
+    this.censorOutgoing,
   });
 
   final SpeechRecognizer _recognizer;
@@ -59,6 +60,10 @@ class TurnMachine extends ChangeNotifier {
   /// The owner's gender — used to pick a matching TTS voice when the owner is
   /// the one speaking (so the listener hears a male/female voice as set).
   final Gender Function()? ownerGender;
+
+  /// Whether to censor strong language in YOUR outgoing turns (Settings toggle).
+  /// Defaults to ON when not supplied. When false, nothing is masked/stripped.
+  final bool Function()? censorOutgoing;
 
   /// The other person's gender — auto-detected from how they speak (their own
   /// Thai gender markers), or set manually. null = unknown. Used where the
@@ -345,8 +350,9 @@ class TurnMachine extends ChangeNotifier {
     // Outgoing content filter (Quick Chat). YOU see a slur you said as "f***" so
     // you notice; the other person gets it REMOVED entirely (no hint). Incoming
     // speech (theirs→mine) is left intact so you understand it; Learn isn't filtered.
+    final bool censor = censorOutgoing?.call() ?? true;
     String translateText = text;
-    if (turn.direction == TurnDirection.mineToTheirs) {
+    if (censor && turn.direction == TurnDirection.mineToTheirs) {
       sourceText = maskProfanityDisplay(text, turn.sourceLang); // my side
       translateText = stripProfanity(text, turn.sourceLang); // their side
     } else {
@@ -388,9 +394,10 @@ class TurnMachine extends ChangeNotifier {
         // Target-side filter: a benign source can translate to a swear in the
         // other language (e.g. an insult that only exists there). Strip it from
         // what THEY hear — only on your-side turns; their speech to you is intact.
-        String filter(String t) => turn.direction == TurnDirection.mineToTheirs
-            ? stripProfanity(t, turn.targetLang)
-            : t;
+        String filter(String t) =>
+            censor && turn.direction == TurnDirection.mineToTheirs
+                ? stripProfanity(t, turn.targetLang)
+                : t;
         switch (e) {
           case MtPartial(:final text):
             targetText = filter(text);

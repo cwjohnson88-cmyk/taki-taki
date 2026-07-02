@@ -32,6 +32,7 @@ import '../pipeline/peer_link.dart';
 import '../pipeline/pipeline_events.dart';
 import '../pipeline/synthesizer.dart';
 import '../pipeline/translator.dart';
+import '../safety/profanity.dart';
 import '../saved/conversation_saver.dart';
 import '../saved/saved_store.dart';
 
@@ -197,7 +198,12 @@ class _SeminarScreenState extends State<SeminarScreen> {
     }
   }
 
-  void _broadcast(String text) {
+  void _broadcast(String raw) {
+    // Content filter (Settings toggle, ON by default): strip strong language so
+    // the audience never hears the host swear by accident. OFF = broadcast as-is.
+    final String text =
+        widget.prefs.censor.value ? stripProfanity(raw, _lang) : raw;
+    if (text.trim().isEmpty) return;
     setState(() => _lines.add(_Line(text, ''))); // host sees its own transcript
     _autoScroll();
     // Include the host's gender so each listener speaks it in the right voice.
