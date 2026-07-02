@@ -52,26 +52,43 @@ class _TakeTurnsScreenState extends State<TakeTurnsScreen> {
   String _loadedText = '';
 
   /// Live translation preview shown in the OTHER card while typing — updated
-  /// on a short debounce; the actual turn (history + auto-speak) only commits
-  /// after a longer pause (or the keyboard's send action). Never requires Enter.
+  /// on a short debounce. The actual turn (history + auto-speak) only commits
+  /// when the box is CLOSED (keyboard dismissed / send / switching boxes) —
+  /// never on a timer, so the box can't collapse out from under you mid-word.
   String _livePreview = '';
   Timer? _previewTimer;
-  Timer? _commitTimer;
   static const Duration _previewDebounce = Duration(milliseconds: 350);
-  static const Duration _commitDebounce = Duration(milliseconds: 1300);
+
+  /// Focus for the active box's field. When it loses focus (keyboard dismissed
+  /// / tapped away), that's the "closed the box" signal → commit + exit.
+  final FocusNode _typeFocus = FocusNode();
+
+  /// True during a programmatic box switch so the transient focus drop between
+  /// the old field and the new (autofocused) field doesn't fire a spurious
+  /// commit/exit through the focus listener.
+  bool _switching = false;
 
   @override
   void initState() {
     super.initState();
+    _typeFocus.addListener(_onFocusChange);
     WidgetsBinding.instance.addPostFrameCallback((_) => machine.prepareSession());
   }
 
   @override
   void dispose() {
     _previewTimer?.cancel();
-    _commitTimer?.cancel();
+    _typeFocus.removeListener(_onFocusChange);
+    _typeFocus.dispose();
     _typeCtl.dispose();
     super.dispose();
+  }
+
+  /// Keyboard dismissed / focus left the field while a box was being edited →
+  /// treat that as "closed the box": commit whatever's there and exit editing.
+  void _onFocusChange() {
+    if (_switching || _typeFocus.hasFocus || _typingLang == null) return;
+    _finishTyping(_typingLang!, _typeCtl.text);
   }
 
   Future<void> _pickLanguage(
@@ -91,7 +108,6 @@ class _TakeTurnsScreenState extends State<TakeTurnsScreen> {
   void _startTyping(String lang, String current) {
     if (_typingLang == lang) return; // already the active box
     _previewTimer?.cancel();
-    _commitTimer?.cancel();
     final String pending = _typeCtl.text.trim();
     final String? leaving = _typingLang;
     // Only push the box we're leaving if the user actually edited it.
@@ -104,19 +120,20 @@ class _TakeTurnsScreenState extends State<TakeTurnsScreen> {
     _typeCtl.text = current;
     _typeCtl.selection =
         TextSelection.collapsed(offset: current.length); // cursor at end
+    // Suppress the focus listener during the field swap between the two cards.
+    _switching = true;
     setState(() {
       _typingLang = lang;
       _livePreview = '';
     });
+    WidgetsBinding.instance.addPostFrameCallback((_) => _switching = false);
   }
 
-  /// Auto-translate as you type: a short debounce updates the live preview in
-  /// the other card; a longer pause commits the turn (history + auto-speak) —
-  /// no Enter/Send required, though the keyboard's send action still commits
-  /// immediately for anyone who wants to.
+  /// Translate-as-you-type: a short debounce refreshes the live preview in the
+  /// other card. It does NOT commit — committing happens only when the box is
+  /// closed (see [_onFocusChange] / [_finishTyping]).
   void _onTypingChanged(String srcLang, String otherLang, String value) {
     _previewTimer?.cancel();
-    _commitTimer?.cancel();
     final String text = value.trim();
     if (text.isEmpty) {
       setState(() => _livePreview = '');
@@ -125,15 +142,13 @@ class _TakeTurnsScreenState extends State<TakeTurnsScreen> {
         final String out = await machine.previewTranslate(text, srcLang, otherLang);
         if (mounted && _typingLang == srcLang) setState(() => _livePreview = out);
       });
-      _commitTimer = Timer(_commitDebounce, () => _finishTyping(srcLang, value));
     }
   }
 
-  /// The box finished (pause elapsed, or the keyboard's send action fired) —
-  /// exit its editing UI (only if a switch hasn't already moved on) and commit.
+  /// The box was closed (keyboard dismissed, or the send action fired) — exit
+  /// its editing UI and commit whatever was typed.
   void _finishTyping(String lang, String text) {
     _previewTimer?.cancel();
-    _commitTimer?.cancel();
     if (_typingLang == lang) {
       setState(() {
         _typingLang = null;
@@ -225,6 +240,7 @@ class _TakeTurnsScreenState extends State<TakeTurnsScreen> {
             expand: true,
             onReplay: () => machine.replay(srcDisplay, srcLang),
             editController: editingSrc ? _typeCtl : null,
+            editFocusNode: editingSrc ? _typeFocus : null,
             onEditChanged: (String v) => _onTypingChanged(srcLang, tgtLang, v),
             onEditSubmitted: (String v) => _finishTyping(srcLang, v),
             // Phrased in THIS card's own language, not the owner's UI
@@ -235,6 +251,7 @@ class _TakeTurnsScreenState extends State<TakeTurnsScreen> {
                 ? () => _startTyping(srcLang, srcDisplay)
                 : null,
             hintLocale: localeFor(srcLang),
+            foreground: T.text, // white on dark (borders stay blue)
           ),
         );
         final Widget tgtCard = Expanded(
@@ -246,6 +263,7 @@ class _TakeTurnsScreenState extends State<TakeTurnsScreen> {
             expand: true,
             onReplay: () => machine.replay(tgtDisplay, tgtLang),
             editController: editingTgt ? _typeCtl : null,
+            editFocusNode: editingTgt ? _typeFocus : null,
             onEditChanged: (String v) => _onTypingChanged(tgtLang, srcLang, v),
             onEditSubmitted: (String v) => _finishTyping(tgtLang, v),
             emptyHint: I18n.trIn('qc_tapToType', tgtLang),
@@ -253,6 +271,7 @@ class _TakeTurnsScreenState extends State<TakeTurnsScreen> {
                 ? () => _startTyping(tgtLang, tgtDisplay)
                 : null,
             hintLocale: localeFor(tgtLang),
+            foreground: T.text, // white on dark (borders stay blue)
           ),
         );
         // Fixed order — the boxes NEVER move. "Heard" (your side) always on
@@ -320,10 +339,10 @@ class _TakeTurnsScreenState extends State<TakeTurnsScreen> {
                       TextButton.icon(
                         onPressed: _saveTranscript,
                         icon: Icon(Icons.bookmark_add_outlined,
-                            color: _c, size: 22),
+                            color: T.text, size: 22),
                         label: Text(tr('save'),
                             style: TextStyle(
-                                color: _c,
+                                color: T.text,
                                 fontSize: 15,
                                 fontWeight: FontWeight.w700)),
                       ),
@@ -405,6 +424,7 @@ class _TalkButtons extends StatelessWidget {
           child: TakiButton(
             color: color,
             filled: false,
+            foreground: T.text, // white label/mic on dark; border stays blue
             icon: Icons.mic_rounded,
             label: languageNativeName(machine.theirLang),
             onTap:

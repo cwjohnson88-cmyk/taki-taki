@@ -256,9 +256,13 @@ class TurnMachine extends ChangeNotifier {
       return;
     }
     _enter(TurnState.speaking);
-    // Same voice gender as the live read of this turn.
-    final String? voiceGender =
-        _lastSpeaker == null ? null : genderToString(_lastSpeaker!);
+    // Same voice gender as the live read of this turn. NEVER pass null — the
+    // TTS engine would then pick whatever voice sorts first (often female),
+    // which is exactly the "female slipped in" bug. Fall back to the last
+    // speaker, then the owner's gender, then male, so a male owner + male
+    // guest can never get a female voice by accident.
+    final String voiceGender =
+        genderToString(_lastSpeaker ?? ownerGender?.call() ?? Gender.male);
     _ttsSub = _synthesizer.speak(text, lang, voiceGender: voiceGender).listen(
       (SynthEvent e) {
         if (e is SynthCompleted) _finish();

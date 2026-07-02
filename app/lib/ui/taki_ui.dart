@@ -174,6 +174,7 @@ class TakiButton extends StatelessWidget {
     this.icon,
     this.filled = true,
     this.height = 58,
+    this.foreground,
   });
 
   final Color color;
@@ -183,10 +184,14 @@ class TakiButton extends StatelessWidget {
   final bool filled;
   final double height;
 
+  /// Overrides the label/icon color on an OUTLINED button (the border stays
+  /// [color]). Used where the default colored-on-dark text is too low-contrast.
+  final Color? foreground;
+
   @override
   Widget build(BuildContext context) {
     final bool enabled = onTap != null;
-    final Color fg = filled ? Colors.white : color;
+    final Color fg = filled ? Colors.white : (foreground ?? color);
     final Widget content = Row(
       mainAxisAlignment: MainAxisAlignment.center,
       mainAxisSize: MainAxisSize.min,
@@ -317,11 +322,13 @@ class TakiMetaCard extends StatelessWidget {
     this.onReplay,
     this.expand = false,
     this.editController,
+    this.editFocusNode,
     this.onEditSubmitted,
     this.onEditChanged,
     this.emptyHint,
     this.onEdit,
     this.hintLocale,
+    this.foreground,
   });
 
   final Color color;
@@ -337,6 +344,10 @@ class TakiMetaCard extends StatelessWidget {
   /// static text — tap the card ([onEdit]) to type directly into it rather
   /// than opening a separate dialog.
   final TextEditingController? editController;
+
+  /// Focus for the inline editor — the screen watches it to detect when the
+  /// keyboard is dismissed (box closed) so it can commit the typed text.
+  final FocusNode? editFocusNode;
   final ValueChanged<String>? onEditSubmitted;
 
   /// Fired on every keystroke while editing — drives live auto-translate.
@@ -357,6 +368,10 @@ class TakiMetaCard extends StatelessWidget {
   /// language enabled as a keyboard.
   final Locale? hintLocale;
 
+  /// Forces the meta label, body text, and speaker icon to this color instead
+  /// of the accent — for screens that want white text on the dark surface.
+  final Color? foreground;
+
   @override
   Widget build(BuildContext context) {
     final Color bg = filled
@@ -364,8 +379,11 @@ class TakiMetaCard extends StatelessWidget {
         : tint
             ? color.withValues(alpha: 0.10)
             : T.surface;
-    final Color metaColor = filled ? Colors.white.withValues(alpha: 0.85) : color;
-    final Color textColor = filled ? Colors.white : T.text;
+    // [foreground], when given, forces the meta label + speaker icon to that
+    // color instead of the accent (used where colored-on-dark is too dim).
+    final Color metaColor = foreground ??
+        (filled ? Colors.white.withValues(alpha: 0.85) : color);
+    final Color textColor = filled ? Colors.white : (foreground ?? T.text);
     final bool editing = editController != null;
     final bool canReplay = !editing && onReplay != null && text.isNotEmpty;
 
@@ -438,6 +456,7 @@ class TakiMetaCard extends StatelessWidget {
     if (editController != null) {
       return TextField(
         controller: editController,
+        focusNode: editFocusNode,
         autofocus: true,
         minLines: 1,
         maxLines: 4,
