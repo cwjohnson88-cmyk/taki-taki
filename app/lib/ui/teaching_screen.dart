@@ -259,14 +259,18 @@ class _TeachingScreenState extends State<TeachingScreen> {
     // fall on word gaps (Thai/CJK too), so the voice still reads naturally and
     // the highlight can't race ahead. Falls back to an estimate only if the
     // markable synth fails.
-    final MarkedSpeech? marked = await _cloudTts.prepareMarked(
-        units, _theirLang,
+    MarkedSpeech? marked = await _cloudTts.prepareMarked(units, _theirLang,
+        voiceGender: genderToString(_gender), rate: rt);
+    // No timepoint voice for this gender (e.g. male Thai) → correct-gender
+    // natural voice with a duration-proportional highlight.
+    marked ??= await _cloudTts.prepareTimed(units, _theirLang,
         voiceGender: genderToString(_gender), rate: rt);
     if (!mounted) return;
     if (marked != null) {
-      _cloudTts.playFile(marked.path).listen((SynthEvent e) {
+      final MarkedSpeech m = marked;
+      _cloudTts.playFile(m.path).listen((SynthEvent e) {
         if (e is SynthStarted) {
-          _hi.startMarked(marked.startSec);
+          _hi.startMarked(m.startSec);
         } else if (e is SynthCompleted) {
           _hi.stop();
         }

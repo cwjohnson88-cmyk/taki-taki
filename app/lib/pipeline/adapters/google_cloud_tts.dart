@@ -302,6 +302,70 @@ class GoogleCloudTts implements Synthesizer, Preparable {
     }
   }
 
+  /// For a language+gender that has NO timepoint-capable voice (e.g. male Thai:
+  /// every male Thai voice is Chirp3-HD, which returns no SSML marks): synthesize
+  /// the NATURAL voice in the correct gender to a file and spread its REAL
+  /// duration across [units] proportionally to each unit's length, so the
+  /// highlight still tracks the audio in the right voice. Returns null on failure
+  /// so the caller can fall back to the pure estimate.
+  Future<MarkedSpeech?> prepareTimed(List<String> units, LangCode lang,
+      {String? voiceGender, double rate = 1.0}) async {
+    try {
+      final String key = _apiKey();
+      if (key.isEmpty || units.isEmpty) return null;
+      final String mt = languageFor(lang).mtCode;
+      final bool perChar =
+          mt == 'zh' || mt == 'ja' || mt == 'th' || mt == 'ko';
+      final String text = units.join(perChar ? '' : ' ');
+      final Uint8List rawSrc = await _rawAudio(text, lang, voiceGender, key, rate);
+      if (rawSrc.length <= 44) return null;
+      Uint8List audio = Uint8List.fromList(rawSrc); // copy — never mutate cache
+      final double g = gain?.call() ?? 1.0;
+      if (g > 1.0) audio = _amplifyWav(audio, g);
+      final double dur = _wavDurationSec(audio);
+      if (dur <= 0) return null;
+      final Directory dir = await getTemporaryDirectory();
+      final File f = File('${dir.path}/cloud_tts_timed.wav');
+      await f.writeAsBytes(audio, flush: true);
+      final List<int> weights = units
+          .map((String u) => u.runes.isEmpty ? 1 : u.runes.length)
+          .toList();
+      final int totalW = weights.fold<int>(0, (int a, int b) => a + b);
+      final List<double> starts = <double>[];
+      double acc = 0;
+      for (final int w in weights) {
+        starts.add(totalW <= 0 ? 0 : dur * (acc / totalW));
+        acc += w;
+      }
+      return MarkedSpeech(f.path, starts);
+    } catch (e) {
+      debugPrint('[timedTTS] $e');
+      return null;
+    }
+  }
+
+  /// Seconds of audio in a LINEAR16 WAV (data chunk size / byte rate).
+  double _wavDurationSec(Uint8List wav) {
+    if (wav.length < 44) return 0;
+    final ByteData bd = ByteData.sublistView(wav);
+    int pos = 12, sampleRate = 24000, channels = 1, bits = 16, dataSize = 0;
+    while (pos + 8 <= wav.length) {
+      final String id = String.fromCharCodes(wav, pos, pos + 4);
+      final int size = bd.getUint32(pos + 4, Endian.little);
+      if (id == 'fmt ') {
+        channels = bd.getUint16(pos + 10, Endian.little);
+        sampleRate = bd.getUint32(pos + 12, Endian.little);
+        bits = bd.getUint16(pos + 22, Endian.little);
+      } else if (id == 'data') {
+        dataSize = size;
+        break;
+      }
+      pos += 8 + size + (size.isOdd ? 1 : 0);
+    }
+    final int byteRate = sampleRate * channels * (bits ~/ 8);
+    return byteRate <= 0 ? 0 : dataSize / byteRate;
+  }
+
   /// Play an already-prepared file (e.g. from [prepareMarked]), emitting the same
   /// lifecycle events as [speak].
   Stream<SynthEvent> playFile(String path) {
@@ -363,12 +427,13 @@ class GoogleCloudTts implements Synthesizer, Preparable {
         : gender == 'male'
             ? 'MALE'
             : null;
-    List<_Voice> cands = voices
+    final List<_Voice> cands = voices
         .where((v) => rank(v.name) < 9 && (want == null || v.gender == want))
         .toList();
-    if (cands.isEmpty) {
-      cands = voices.where((v) => rank(v.name) < 9).toList();
-    }
+    // No timepoint-capable voice for the REQUESTED gender (e.g. Thai has only
+    // female Neural2/Standard). Return null rather than a wrong-gender voice —
+    // the caller then synthesizes the correct-gender natural voice with an
+    // estimated (duration-proportional) highlight instead. Gender wins.
     if (cands.isEmpty) return null;
     cands.sort((a, b) {
       final int ar = a.languageCode.toLowerCase() == ttsLocale ? 0 : 1;
