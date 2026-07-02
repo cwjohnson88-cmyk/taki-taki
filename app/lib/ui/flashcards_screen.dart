@@ -260,6 +260,45 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
     );
   }
 
+  /// Scripts that have their OWN set of digit glyphs (0-9) distinct from the
+  /// Western/Arabic numerals. A number card shows the native form so learners
+  /// recognize digits on real signage, menus, and prices.
+  static const Map<String, String> _numeralSets = <String, String>{
+    'thai': '๐๑๒๓๔๕๖๗๘๙',
+    'arabic': '٠١٢٣٤٥٦٧٨٩', // Arabic-Indic
+    'devanagari': '०१२३४५६७८९',
+    'khmer': '០១២៣៤៥៦៧៨៩',
+    'bengali': '০১২৩৪৫৬৭৮৯',
+  };
+
+  /// The native-script rendering of [value] (e.g. 10 → ๑๐ for Thai), or null
+  /// when the pack's script uses plain Western digits (no separate column).
+  /// For Thai it follows the selected letter style (looped/modern) live.
+  Widget? _nativeNumeral(int value) {
+    final String? set = _numeralSets[(_pack?.script ?? '').toLowerCase()];
+    if (set == null) return null;
+    final StringBuffer sb = StringBuffer();
+    for (final String ch in value.toString().split('')) {
+      final int? d = int.tryParse(ch);
+      sb.write(d == null ? ch : set[d]);
+    }
+    final String s = sb.toString();
+    TextStyle style(String? family) => TextStyle(
+        fontFamily: family,
+        color: T.text,
+        fontSize: 26,
+        fontWeight: FontWeight.w700);
+    if (widget.lang.startsWith('th')) {
+      return ValueListenableBuilder<String>(
+        valueListenable: widget.prefs.thaiScript,
+        builder: (BuildContext context, String script, _) => Text(s,
+            style: style(
+                script == 'modern' ? 'NotoSansThai' : 'NotoSansThaiLooped')),
+      );
+    }
+    return Text(s, style: style(null));
+  }
+
   Widget _sectionBar(LanguagePack p) {
     final List<MapEntry<_Section, String>> labels = <MapEntry<_Section, String>>[
       if (p.alphabet.isNotEmpty) MapEntry(_Section.alphabet, tr('fc_alphabet')),
@@ -354,6 +393,7 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
             bigWidth: 96,
             target: n.word,
             pron: n.pron,
+            trailing: _nativeNumeral(n.value),
             selected: _playingKey == key,
             onTap: () => _say(key, n.word),
           );
@@ -510,6 +550,7 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
     String? en,
     String? pron,
     String? sub,
+    Widget? trailing,
     bool selected = false,
     required VoidCallback onTap,
   }) {
@@ -568,6 +609,10 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
                   ],
                 ),
               ),
+              if (trailing != null) ...[
+                trailing,
+                const SizedBox(width: 12),
+              ],
               Icon(selected ? Icons.volume_up_rounded : Icons.volume_up_outlined,
                   color: T.fg(_c), size: 24),
             ],
