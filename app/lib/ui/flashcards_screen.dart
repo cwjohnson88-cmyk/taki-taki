@@ -15,6 +15,7 @@ import '../pipeline/adapters/hybrid_synthesizer.dart';
 import '../pipeline/adapters/offline_synthesizer.dart';
 import '../pipeline/synthesizer.dart';
 import '../taki.dart';
+import 'number_lab.dart';
 import 'taki_ui.dart';
 
 class FlashcardsScreen extends StatefulWidget {
@@ -94,6 +95,18 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
     s = s.replaceAll(RegExp(r'\s+'), ' ').trim();
     s = s.replaceAll(RegExp(r'^[\s,]+|[\s,]+$'), '');
     return s;
+  }
+
+  /// Speak arbitrary text in the target language (Number-lab converter/calc).
+  /// The cloud voice reads digits in the target locale, so "42" is spoken as the
+  /// language's word for it.
+  Future<void> _speakRaw(String text) async {
+    final String t = text.trim();
+    if (t.isEmpty || !(_pack?.audio ?? true)) return;
+    await _tts.stop();
+    await _tts
+        .speak(t, widget.lang, voiceGender: widget.prefs.ownerGender)
+        .drain<void>();
   }
 
   Future<void> _say(String key, String raw, {bool stripLatin = true}) async {
@@ -433,19 +446,29 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
           }).toList(),
         );
       case _Section.numbers:
-        return _list(p.numbers.asMap().entries.map((e) {
-          final NumberCard n = e.value;
-          final String key = 'n${e.key}';
-          return _rowCard(
-            big: '${n.value}',
-            bigWidth: 96,
-            target: n.word,
-            pron: n.pron,
-            trailing: _nativeNumeral(n.value),
-            selected: _playingKey == key,
-            onTap: () => _say(key, n.word),
-          );
-        }).toList());
+        final List<Widget> items = <Widget>[
+          NumberLab(
+            lang: widget.lang,
+            prefs: widget.prefs,
+            numeralSet: _numeralSets[p.script.toLowerCase()],
+            accent: _c,
+            speak: _speakRaw,
+          ),
+          ...p.numbers.asMap().entries.map((e) {
+            final NumberCard n = e.value;
+            final String key = 'n${e.key}';
+            return _rowCard(
+              big: '${n.value}',
+              bigWidth: 96,
+              target: n.word,
+              pron: n.pron,
+              trailing: _nativeNumeral(n.value),
+              selected: _playingKey == key,
+              onTap: () => _say(key, n.word),
+            );
+          }),
+        ];
+        return _list(items);
       case _Section.words:
         final List<Widget> items = <Widget>[];
         int i = 0;
