@@ -22,6 +22,7 @@ import '../pipeline/pipeline_events.dart';
 import '../pipeline/speech_recognizer.dart';
 import '../pipeline/synthesizer.dart';
 import '../saved/saved_store.dart';
+import '../text/word_segmenter.dart';
 import 'spoken_text.dart';
 
 class PracticeScreen extends StatefulWidget {
@@ -56,6 +57,7 @@ class _PracticeScreenState extends State<PracticeScreen> {
   int _gotItCount = 0;
   final List<Map<String, dynamic>> _queue = [];
   bool _revealed = false;
+  List<String>? _units; // current phrase split into words (Thai/CJK via ICU)
 
   final SpeechHighlightController _hi = SpeechHighlightController();
   static const List<(double, String)> _speeds = [
@@ -75,6 +77,21 @@ class _PracticeScreenState extends State<PracticeScreen> {
   Timer? _watchdog;
 
   Map<String, dynamic>? get _current => _queue.isEmpty ? null : _queue.first;
+
+  /// Split the current phrase into words (async, via the platform segmenter) so
+  /// the highlight moves word-by-word for Thai/CJK. Reset first so a stale
+  /// segmentation from the previous card never shows.
+  void _resegment() {
+    _units = null;
+    final Map<String, dynamic>? c = _current;
+    if (c == null) return;
+    final String text = ((c['translation'] ?? '') as String).trim();
+    final String tgt = (c['tgt'] ?? 'en') as String;
+    if (text.isEmpty) return;
+    segmentWords(text, tgt).then((List<String> u) {
+      if (mounted) setState(() => _units = u);
+    });
+  }
 
   @override
   void initState() {
@@ -97,6 +114,7 @@ class _PracticeScreenState extends State<PracticeScreen> {
         _said = '';
         _loading = false;
       });
+      _resegment();
     });
   }
 
@@ -121,7 +139,7 @@ class _PracticeScreenState extends State<PracticeScreen> {
     if (text.isEmpty) return;
     final String tgt = (c['tgt'] ?? 'en') as String;
     final double rt = rate ?? _speeds[_speedIdx].$1;
-    final List<String> units = syllabify(text, tgt);
+    final List<String> units = _units ?? syllabify(text, tgt);
     _tts.stop();
     _hi.stop();
     // Per-character languages (Thai/CJK) read letter-by-letter with marks → use
@@ -170,6 +188,7 @@ class _PracticeScreenState extends State<PracticeScreen> {
       _revealed = false;
       _said = '';
     });
+    _resegment();
   }
 
   // ---- Say-it (self-check) ----
@@ -508,7 +527,12 @@ class _PracticeScreenState extends State<PracticeScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               SpokenText(
-                  text: translation, lang: tgt, controller: _hi, fontSize: 26),
+                  text: translation,
+                  lang: tgt,
+                  controller: _hi,
+                  units: _units,
+                  accent: _c,
+                  fontSize: 26),
               if (pron.isNotEmpty) ...[
                 const SizedBox(height: 10),
                 Container(

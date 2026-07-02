@@ -23,6 +23,7 @@ import '../pipeline/speech_recognizer.dart';
 import '../pipeline/synthesizer.dart';
 import '../saved/saved_store.dart';
 import '../teaching/teacher.dart';
+import '../text/word_segmenter.dart';
 import 'practice_screen.dart';
 import 'spoken_text.dart';
 
@@ -78,6 +79,7 @@ class _TeachingScreenState extends State<TeachingScreen> {
   StreamSubscription<AsrEvent>? _asrSub;
   Timer? _watchdog;
   TeachingResult? _result;
+  List<String>? _units; // the translation split into words (Thai/CJK: via ICU)
   String? _error;
   SavedStore? _saved;
   bool _bookmarked = false;
@@ -231,9 +233,14 @@ class _TeachingScreenState extends State<TeachingScreen> {
     final TeachingResult r =
         await _teacher.teach(text, _myLang, _theirLang, _gender);
     if (!mounted) return;
+    // Split into words BEFORE showing, so Thai/CJK never flash a per-glyph
+    // highlight; word_segmenter falls back gracefully if the platform can't.
+    final List<String> units = await segmentWords(r.translation, _theirLang);
+    if (!mounted) return;
     setState(() {
       _thinking = false;
       _result = r;
+      _units = units;
       _bookmarked = false;
     });
     _play();
@@ -244,7 +251,7 @@ class _TeachingScreenState extends State<TeachingScreen> {
     if (r == null || r.translation.isEmpty) return;
     _breakingDown = false;
     final double rt = rate ?? _speeds[_speedIdx].$1;
-    final List<String> units = syllabify(r.translation, _theirLang);
+    final List<String> units = _units ?? syllabify(r.translation, _theirLang);
     _tts.stop();
     _hi.stop();
     // Word-separated languages (German, etc.): EXACT timepoint highlight — marks
@@ -295,7 +302,7 @@ class _TeachingScreenState extends State<TeachingScreen> {
     final TeachingResult? r = _result;
     if (r == null || r.translation.isEmpty) return;
     // Same units the highlight uses, so each lights up as it's spoken.
-    final List<String> units = syllabify(r.translation.trim(), _theirLang);
+    final List<String> units = _units ?? syllabify(r.translation.trim(), _theirLang);
     _tts.stop();
     setState(() => _breakingDown = true);
     final bool perChar = perCharLang(_theirLang);
@@ -489,7 +496,8 @@ class _TeachingScreenState extends State<TeachingScreen> {
                               result: _result!,
                               controller: _hi,
                               lang: _theirLang,
-                              color: _c)
+                              color: _c,
+                              units: _units)
                           : Center(
                               child: Column(
                                 mainAxisSize: MainAxisSize.min,
@@ -571,12 +579,14 @@ class _Lesson extends StatelessWidget {
     required this.controller,
     required this.lang,
     required this.color,
+    this.units,
   });
   final String heard;
   final TeachingResult result;
   final SpeechHighlightController controller;
   final String lang;
   final Color color;
+  final List<String>? units;
 
   @override
   Widget build(BuildContext context) {
@@ -607,6 +617,8 @@ class _Lesson extends StatelessWidget {
                   text: result.translation,
                   lang: lang,
                   controller: controller,
+                  units: units,
+                  accent: color,
                   fontSize: 26),
               if (result.pronunciation.isNotEmpty) ...[
                 const SizedBox(height: 10),

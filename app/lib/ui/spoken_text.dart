@@ -12,14 +12,12 @@ import '../taki.dart';
 import '../languages.dart';
 import '../pipeline/pipeline_events.dart';
 
-/// Active-syllable highlight background (a soft indigo; avoids the opacity API).
-const Color _kHi = Color(0xFFE3E0FB);
-
-/// Whether this language is written without spaces, so each grapheme is roughly
-/// one syllable (Chinese/Japanese/Thai/Korean). Otherwise we highlight per word.
+/// Whether this language is written without spaces (Chinese/Japanese/Thai).
+/// These need dictionary word-splitting for the highlight; see word_segmenter.
+/// (Korean uses spaces, so it splits naturally and isn't listed.)
 bool perCharLang(String lang) {
   final String mt = languageFor(lang).mtCode;
-  return mt == 'zh' || mt == 'ja' || mt == 'th' || mt == 'ko';
+  return mt == 'zh' || mt == 'ja' || mt == 'th';
 }
 
 /// Split [text] into highlight units: per grapheme for space-less scripts,
@@ -172,6 +170,8 @@ class SpokenText extends StatelessWidget {
     required this.text,
     required this.lang,
     required this.controller,
+    this.units,
+    this.accent,
     this.fontSize = 26,
     this.color,
     this.align = WrapAlignment.start,
@@ -180,39 +180,56 @@ class SpokenText extends StatelessWidget {
   final String text;
   final String lang;
   final SpeechHighlightController controller;
+
+  /// Pre-segmented word units (from the async word_segmenter). When null we fall
+  /// back to a synchronous split — fine for space-delimited languages, but for
+  /// Thai/CJK the caller should pass real words so it doesn't light up per glyph.
+  final List<String>? units;
+
+  /// Highlight accent — the page's function color (Learn = green). The active
+  /// word gets a light see-through wash of it + a solid underline of it.
+  final Color? accent;
   final double fontSize;
   final Color? color; // default: theme text color
   final WrapAlignment align;
 
   @override
   Widget build(BuildContext context) {
-    final List<String> units = syllabify(text, lang);
-    final bool perChar = perCharLang(lang);
+    final List<String> units = this.units ?? syllabify(text, lang);
+    final Color hi = accent ?? T.indigo;
+    // Right-to-left scripts (Arabic, Hebrew, Urdu, Farsi) must both READ and
+    // HIGHLIGHT right→left, so the word order follows the spoken order.
+    final TextDirection dir =
+        isRtlLang(lang) ? TextDirection.rtl : TextDirection.ltr;
     return AnimatedBuilder(
       animation: controller,
       builder: (BuildContext context, _) {
         final int active = controller.activeIndex;
         return Wrap(
           alignment: align,
-          spacing: perChar ? 1 : 7,
+          textDirection: dir,
+          spacing: 8, // clear gap BETWEEN words (Thai/CJK have none of their own)
           runSpacing: 8,
           children: <Widget>[
             for (int i = 0; i < units.length; i++)
               AnimatedContainer(
                 duration: const Duration(milliseconds: 90),
-                padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 1),
+                padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 1),
                 decoration: BoxDecoration(
-                  color: i == active ? _kHi : Colors.transparent,
+                  color: i == active
+                      ? hi.withValues(alpha: 0.22)
+                      : Colors.transparent,
                   borderRadius: BorderRadius.circular(5),
                   border: Border(
                     bottom: BorderSide(
-                      color: i == active ? T.indigo : Colors.transparent,
+                      color: i == active ? hi : Colors.transparent,
                       width: 3,
                     ),
                   ),
                 ),
                 child: Text(
                   units[i],
+                  textDirection: dir,
                   style: TextStyle(
                     color: color ?? T.text,
                     fontSize: fontSize,
