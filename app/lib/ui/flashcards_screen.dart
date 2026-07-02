@@ -283,10 +283,12 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
       sb.write(d == null ? ch : set[d]);
     }
     final String s = sb.toString();
+    // Same size as the Western numeral on the left (the `big` column) so the
+    // two mirror each other exactly.
     TextStyle style(String? family) => TextStyle(
         fontFamily: family,
         color: T.text,
-        fontSize: 36,
+        fontSize: 26,
         fontWeight: FontWeight.w700);
     if (widget.lang.startsWith('th')) {
       return ValueListenableBuilder<String>(
@@ -601,14 +603,30 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
                 ),
                 const SizedBox(width: 8),
               ],
-              // With a trailing glyph (Numbers), let the word take its natural
-              // width and give the glyph its OWN flexible span so it sits dead
-              // centre between the word and the speaker. Otherwise the word fills.
+              // With a trailing glyph (Numbers) MIRROR the left column: the word
+              // keeps its natural width and the glyph gets an identical fixed box
+              // — but right-aligned — so it sits the SAME size and the SAME
+              // distance from the word as the Western numeral on the left. A
+              // Spacer then keeps the speaker pinned to the far right.
               if (trailing == null)
                 Expanded(child: info)
               else ...[
-                Flexible(child: info),
-                Expanded(child: Center(child: trailing)),
+                // Natural width (no flex padding) so the word keeps its place and
+                // the gaps stay equal on both sides.
+                info,
+                const SizedBox(width: 8),
+                SizedBox(
+                  width: bigWidth,
+                  child: Align(
+                    alignment: Alignment.centerRight,
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerRight,
+                      child: trailing,
+                    ),
+                  ),
+                ),
+                const Spacer(),
               ],
               Icon(selected ? Icons.volume_up_rounded : Icons.volume_up_outlined,
                   color: T.fg(_c), size: 24),
