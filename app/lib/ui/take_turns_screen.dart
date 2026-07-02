@@ -46,6 +46,11 @@ class _TakeTurnsScreenState extends State<TakeTurnsScreen> {
   String? _typingLang;
   final TextEditingController _typeCtl = TextEditingController();
 
+  /// The text that was loaded into [_typeCtl] when editing began — used to tell
+  /// whether the user actually changed anything, so switching away from an
+  /// untouched box doesn't needlessly re-commit/re-speak it.
+  String _loadedText = '';
+
   /// Live translation preview shown in the OTHER card while typing — updated
   /// on a short debounce; the actual turn (history + auto-speak) only commits
   /// after a longer pause (or the keyboard's send action). Never requires Enter.
@@ -78,20 +83,27 @@ class _TakeTurnsScreenState extends State<TakeTurnsScreen> {
     if (selected != null) onPick(selected);
   }
 
-  /// Offline / no-mic fallback: tap either meta card at any time to type
-  /// directly into it instead of speaking — no separate dialog. Switching to
-  /// the OTHER card while one has unsent text commits that text first (fire
-  /// and forget) rather than discarding it or blocking the switch.
-  void _startTyping(String lang) {
+  /// Tap a box to type directly into it (in that box's language). [current] is
+  /// the box's existing text, loaded into the field so it can be edited or
+  /// deleted. Switching to the OTHER box commits any *changed* text from the
+  /// box being left (fire and forget) — it never blocks or discards the switch,
+  /// and the boxes themselves never move.
+  void _startTyping(String lang, String current) {
     if (_typingLang == lang) return; // already the active box
     _previewTimer?.cancel();
     _commitTimer?.cancel();
     final String pending = _typeCtl.text.trim();
     final String? leaving = _typingLang;
-    if (leaving != null && pending.isNotEmpty) {
-      _commitText(leaving, pending); // doesn't touch _typingLang — we're about
-    } // to set it to the new box below.
-    _typeCtl.clear();
+    // Only push the box we're leaving if the user actually edited it.
+    if (leaving != null &&
+        pending.isNotEmpty &&
+        pending != _loadedText.trim()) {
+      _commitText(leaving, pending); // doesn't touch _typingLang — set below.
+    }
+    _loadedText = current;
+    _typeCtl.text = current;
+    _typeCtl.selection =
+        TextSelection.collapsed(offset: current.length); // cursor at end
     setState(() {
       _typingLang = lang;
       _livePreview = '';
@@ -218,13 +230,11 @@ class _TakeTurnsScreenState extends State<TakeTurnsScreen> {
             // Phrased in THIS card's own language, not the owner's UI
             // language — the guest's box should read "Tap to type" in Thai.
             emptyHint: I18n.trIn('qc_tapToType', srcLang),
-            onTapEmpty: canStartTyping && !editingSrc
-                ? () => _startTyping(srcLang)
+            // Tap loads whatever's shown so it can be edited/deleted.
+            onEdit: canStartTyping && !editingSrc
+                ? () => _startTyping(srcLang, srcDisplay)
                 : null,
             hintLocale: localeFor(srcLang),
-            onTypeNew: canStartTyping && !editingSrc
-                ? () => _startTyping(srcLang)
-                : null,
           ),
         );
         final Widget tgtCard = Expanded(
@@ -239,27 +249,27 @@ class _TakeTurnsScreenState extends State<TakeTurnsScreen> {
             onEditChanged: (String v) => _onTypingChanged(tgtLang, srcLang, v),
             onEditSubmitted: (String v) => _finishTyping(tgtLang, v),
             emptyHint: I18n.trIn('qc_tapToType', tgtLang),
-            onTapEmpty: canStartTyping && !editingTgt
-                ? () => _startTyping(tgtLang)
+            onEdit: canStartTyping && !editingTgt
+                ? () => _startTyping(tgtLang, tgtDisplay)
                 : null,
             hintLocale: localeFor(tgtLang),
-            onTypeNew: canStartTyping && !editingTgt
-                ? () => _startTyping(tgtLang)
-                : null,
           ),
         );
-        // Whichever card is being edited renders FIRST (top) so it's always
-        // clear of the keyboard and never resizes — the keyboard (we disable
-        // Scaffold's own resize below) just overlaps the OTHER, inactive card
-        // instead of squeezing both.
-        final List<Widget> cardOrder = _typingLang == tgtLang
-            ? [tgtCard, const SizedBox(height: 12), srcCard]
-            : [srcCard, const SizedBox(height: 12), tgtCard];
+        // Fixed order — the boxes NEVER move. "Heard" (your side) always on
+        // top, "Translation" always on the bottom, whichever one is being
+        // typed into.
+        final List<Widget> cardOrder = [
+          srcCard,
+          const SizedBox(height: 12),
+          tgtCard,
+        ];
 
         return TakiFrame(
           color: _c,
           title: tr('fn_quickchat'),
           trailing: _GuestGender(machine: machine),
+          // Don't shrink the boxes when the keyboard opens — they keep their
+          // size and the keyboard simply overlays the lower area.
           resizeToAvoidBottomInset: _typingLang == null,
           body: machine.state == TurnState.preparing
               ? const _PreparingView()

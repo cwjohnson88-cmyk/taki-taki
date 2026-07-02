@@ -320,9 +320,8 @@ class TakiMetaCard extends StatelessWidget {
     this.onEditSubmitted,
     this.onEditChanged,
     this.emptyHint,
-    this.onTapEmpty,
+    this.onEdit,
     this.hintLocale,
-    this.onTypeNew,
   });
 
   final Color color;
@@ -335,8 +334,8 @@ class TakiMetaCard extends StatelessWidget {
   final bool expand;
 
   /// When set, the card shows an inline, autofocused text field instead of
-  /// static text — tap the empty card ([onTapEmpty]) to type directly into it
-  /// rather than opening a separate dialog.
+  /// static text — tap the card ([onEdit]) to type directly into it rather
+  /// than opening a separate dialog.
   final TextEditingController? editController;
   final ValueChanged<String>? onEditSubmitted;
 
@@ -347,14 +346,11 @@ class TakiMetaCard extends StatelessWidget {
   /// not editing — e.g. "Tap to type".
   final String? emptyHint;
 
-  /// Tapped when the card is empty, idle, and not already editing.
-  final VoidCallback? onTapEmpty;
-
-  /// A small always-there keyboard button to start typing a FRESH message
-  /// into this card even when it's still showing the last turn's text (where
-  /// tapping the body replays it instead) — otherwise there'd be no way back
-  /// into typing once a card is no longer empty.
-  final VoidCallback? onTypeNew;
+  /// Tapping anywhere on the card (when it's not already the active editor)
+  /// starts editing THIS box — regardless of whether it's empty or shows a
+  /// previous turn. Replay is a separate affordance (the speaker icon), so a
+  /// plain tap always means "type here", never "play this".
+  final VoidCallback? onEdit;
 
   /// Hints the on-screen keyboard to switch to this language's layout
   /// (`TextField.hintLocales`) — honored only if the user already has that
@@ -388,22 +384,8 @@ class TakiMetaCard extends StatelessWidget {
                       letterSpacing: 0.6,
                       color: metaColor)),
             ),
-            if (!editing && onTypeNew != null)
-              InkWell(
-                onTap: onTypeNew,
-                borderRadius: BorderRadius.circular(20),
-                // 40x40 tap target (Material's ~48dp minimum, less a hair for
-                // the tight meta row) — the visible glyph stays small, but a
-                // finger (or a test tap) needs real room to land reliably.
-                child: SizedBox(
-                  width: 40,
-                  height: 40,
-                  child: Center(
-                    child: Icon(Icons.keyboard_rounded,
-                        color: metaColor.withValues(alpha: 0.8), size: 18),
-                  ),
-                ),
-              ),
+            // Replay lives ONLY on this icon (a 40x40 tap target) — the card
+            // body's tap is reserved for editing, so a plain tap never plays.
             if (canReplay)
               InkWell(
                 onTap: onReplay,
@@ -428,11 +410,10 @@ class TakiMetaCard extends StatelessWidget {
     );
 
     return InkWell(
-      onTap: editing
-          ? null
-          : canReplay
-              ? onReplay
-              : (text.isEmpty ? onTapEmpty : null),
+      // Tapping the body always means "edit this box" (never replay) — the
+      // speaker icon above handles replay. Null only while it's already the
+      // active editor.
+      onTap: editing ? null : onEdit,
       borderRadius: BorderRadius.circular(T.rCard),
       child: Container(
         width: double.infinity,
