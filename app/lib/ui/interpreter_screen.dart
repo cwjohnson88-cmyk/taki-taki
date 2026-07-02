@@ -415,7 +415,7 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
                         const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
                     child: Row(
                       children: [
-                        Icon(Icons.mic_rounded, color: _c, size: 16),
+                        Icon(Icons.mic_rounded, color: T.fg(_c), size: 16),
                         const SizedBox(width: 6),
                         Expanded(
                           child: Text(_partial,
@@ -457,10 +457,10 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
                       child: TextButton.icon(
                         onPressed: _saveTranscript,
                         icon: Icon(Icons.bookmark_add_outlined,
-                            color: _c, size: 24),
+                            color: T.fg(_c), size: 24),
                         label: Text(tr('int_saveTranscript'),
                             style: TextStyle(
-                                color: _c,
+                                color: T.fg(_c),
                                 fontSize: 16,
                                 fontWeight: FontWeight.w700)),
                       ),
@@ -497,7 +497,7 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
               borderRadius: BorderRadius.circular(20),
               child: Padding(
                 padding: const EdgeInsets.all(6),
-                child: Icon(Icons.swap_horiz_rounded, color: _c, size: 26),
+                child: Icon(Icons.swap_horiz_rounded, color: T.fg(_c), size: 26),
               ),
             ),
             Expanded(
@@ -581,12 +581,12 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                _speakerIcon(active, active ? Colors.white : _c),
+                _speakerIcon(active, active ? Colors.white : T.fg(_c)),
                 const SizedBox(width: 6),
                 Text(label,
                     maxLines: 1,
                     style: TextStyle(
-                        color: active ? Colors.white : _c,
+                        color: active ? Colors.white : T.fg(_c),
                         fontSize: 16,
                         height: 1.1,
                         fontWeight: FontWeight.w800)),
@@ -630,7 +630,7 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
         children: [
           Text(l.toLeft ? tr('int_toLeftEar') : tr('int_toRightEar'),
               style: TextStyle(
-                  color: _c,
+                  color: T.fg(_c),
                   fontSize: 10,
                   fontWeight: FontWeight.w800,
                   letterSpacing: 0.5)),

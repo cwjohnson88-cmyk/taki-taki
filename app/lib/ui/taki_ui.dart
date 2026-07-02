@@ -191,7 +191,8 @@ class TakiButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bool enabled = onTap != null;
-    final Color fg = filled ? Colors.white : (foreground ?? color);
+    // Outlined: white label/icon on dark, accent on light (border stays accent).
+    final Color fg = filled ? Colors.white : (foreground ?? T.fg(color));
     final Widget content = Row(
       mainAxisAlignment: MainAxisAlignment.center,
       mainAxisSize: MainAxisSize.min,
@@ -277,7 +278,8 @@ class TakiLangBar extends StatelessWidget {
               child: SizedBox(
                 width: 38,
                 height: 38,
-                child: Icon(Icons.swap_horiz_rounded, color: color, size: 22),
+                child: Icon(Icons.swap_horiz_rounded,
+                    color: T.fg(color), size: 22),
               ),
             ),
           ),
@@ -379,10 +381,11 @@ class TakiMetaCard extends StatelessWidget {
         : tint
             ? color.withValues(alpha: 0.10)
             : T.surface;
-    // [foreground], when given, forces the meta label + speaker icon to that
-    // color instead of the accent (used where colored-on-dark is too dim).
+    // Meta label + speaker icon: white on dark, accent on light (T.fg) so
+    // they always contrast with the surface. [foreground] can still force a
+    // specific color; filled cards keep white-on-color.
     final Color metaColor = foreground ??
-        (filled ? Colors.white.withValues(alpha: 0.85) : color);
+        (filled ? Colors.white.withValues(alpha: 0.85) : T.fg(color));
     final Color textColor = filled ? Colors.white : (foreground ?? T.text);
     final bool editing = editController != null;
     final bool canReplay = !editing && onReplay != null && text.isNotEmpty;

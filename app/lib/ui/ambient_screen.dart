@@ -477,7 +477,7 @@ class _AmbientScreenState extends State<AmbientScreen> {
             ),
             child: Text(label,
                 style: TextStyle(
-                    color: active ? Colors.white : _c,
+                    color: active ? Colors.white : T.fg(_c),
                     fontSize: 16,
                     fontWeight: FontWeight.w800)),
           ),
@@ -599,7 +599,7 @@ class _AmbientScreenState extends State<AmbientScreen> {
                             Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                Icon(Icons.auto_awesome, color: _c, size: 11),
+                                Icon(Icons.auto_awesome, color: T.fg(_c), size: 11),
                                 const SizedBox(width: 3),
                                 Text(
                                     _listenLangs.isEmpty
@@ -630,7 +630,7 @@ class _AmbientScreenState extends State<AmbientScreen> {
                     borderRadius: BorderRadius.circular(20),
                     child: Padding(
                       padding: const EdgeInsets.all(6),
-                      child: Icon(Icons.swap_horiz_rounded, color: _c, size: 26),
+                      child: Icon(Icons.swap_horiz_rounded, color: T.fg(_c), size: 26),
                     ),
                   ),
                   Expanded(
@@ -687,7 +687,7 @@ class _AmbientScreenState extends State<AmbientScreen> {
                           borderRadius: BorderRadius.circular(T.rPill),
                           border: Border.all(color: _c, width: 1.5),
                         ),
-                        child: Icon(Icons.edit_rounded, color: _c, size: 20),
+                        child: Icon(Icons.edit_rounded, color: T.fg(_c), size: 20),
                       ),
                     ),
                   ),
@@ -718,12 +718,12 @@ class _AmbientScreenState extends State<AmbientScreen> {
                             _earbudMic
                                 ? Icons.headset_mic_rounded
                                 : Icons.smartphone_rounded,
-                            color: _c,
+                            color: T.fg(_c),
                             size: 24),
                         const SizedBox(width: 9),
                         Text(_earbudMic ? tr('lis_earbudMic') : tr('lis_phoneMic'),
                             style: TextStyle(
-                                color: _c,
+                                color: T.fg(_c),
                                 fontSize: 17,
                                 fontWeight: FontWeight.w800)),
                         const SizedBox(width: 9),
@@ -749,10 +749,10 @@ class _AmbientScreenState extends State<AmbientScreen> {
                 padding: const EdgeInsets.fromLTRB(14, 0, 8, 0),
                 child: TextButton.icon(
                   onPressed: _saveTranscript,
-                  icon: Icon(Icons.bookmark_add_outlined, color: _c, size: 24),
+                  icon: Icon(Icons.bookmark_add_outlined, color: T.fg(_c), size: 24),
                   label: Text(tr('lis_saveTranscript'),
                       style: TextStyle(
-                          color: _c,
+                          color: T.fg(_c),
                           fontSize: 16,
                           fontWeight: FontWeight.w700)),
                 ),
@@ -763,7 +763,7 @@ class _AmbientScreenState extends State<AmbientScreen> {
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
               child: Row(
                 children: [
-                  Icon(Icons.mic_rounded, color: _c, size: 16),
+                  Icon(Icons.mic_rounded, color: T.fg(_c), size: 16),
                   const SizedBox(width: 6),
                   Expanded(
                     child: Text(_partial,

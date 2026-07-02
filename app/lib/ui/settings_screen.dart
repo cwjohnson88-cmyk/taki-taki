@@ -204,7 +204,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       ),
       child: Row(
         children: [
-          const Icon(Icons.download_for_offline_rounded, color: _c, size: 28),
+          Icon(Icons.download_for_offline_rounded, color: T.fg(_c), size: 28),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
@@ -230,7 +230,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             TextButton(
               onPressed: _downloadOfflinePack,
               child: Text(tr('settings_download'),
-                  style: TextStyle(color: _c, fontWeight: FontWeight.w800)),
+                  style: TextStyle(color: T.fg(_c), fontWeight: FontWeight.w800)),
             ),
         ],
       ),
@@ -309,7 +309,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ),
           child: Row(
             children: [
-              Icon(icon, color: _c, size: 24),
+              Icon(icon, color: T.fg(_c), size: 24),
               const SizedBox(width: 12),
               Text(title,
                   style: TextStyle(
@@ -323,7 +323,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(color: T.subtext, fontSize: 15)),
               ),
-              const Icon(Icons.chevron_right_rounded, color: _c, size: 22),
+              Icon(Icons.chevron_right_rounded, color: T.fg(_c), size: 22),
             ],
           ),
         ),
@@ -412,7 +412,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ),
           child: Row(
             children: [
-              Icon(icon, color: _c, size: 30),
+              Icon(icon, color: T.fg(_c), size: 30),
               const SizedBox(width: 14),
               Expanded(
                 child: Column(
@@ -430,7 +430,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   ],
                 ),
               ),
-              const Icon(Icons.chevron_right_rounded, color: _c, size: 24),
+              Icon(Icons.chevron_right_rounded, color: T.fg(_c), size: 24),
             ],
           ),
         ),

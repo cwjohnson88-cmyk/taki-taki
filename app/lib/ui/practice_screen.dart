@@ -325,7 +325,7 @@ class _PracticeScreenState extends State<PracticeScreen> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(Icons.emoji_events_rounded, color: _c, size: 64),
+              Icon(Icons.emoji_events_rounded, color: T.fg(_c), size: 64),
               const SizedBox(height: 18),
               Text(trv('prc_practicedAll', {'n': '$_total'}),
                   textAlign: TextAlign.center,
@@ -349,7 +349,6 @@ class _PracticeScreenState extends State<PracticeScreen> {
                 width: 240,
                 child: TakiButton(
                   color: _c,
-                  filled: false,
                   icon: Icons.check_rounded,
                   label: tr('done'),
                   onTap: () => Navigator.of(context).pop(),
@@ -427,7 +426,7 @@ class _PracticeScreenState extends State<PracticeScreen> {
                         _listening ? Icons.stop_rounded : Icons.mic_rounded,
                         _listening ? tr('stop') : tr('prc_sayIt'),
                         _toggleSay,
-                        iconColor: _listening ? T.recDot : _c)),
+                        iconColor: _listening ? T.recDot : T.fg(_c))),
               ],
             ),
             const SizedBox(height: 10),
@@ -436,7 +435,6 @@ class _PracticeScreenState extends State<PracticeScreen> {
                 Expanded(
                   child: TakiButton(
                     color: _c,
-                    filled: false,
                     icon: Icons.replay_rounded,
                     label: tr('prc_again'),
                     onTap: () => _next(gotIt: false),
@@ -461,7 +459,7 @@ class _PracticeScreenState extends State<PracticeScreen> {
 
   Widget _playBtn(IconData icon, String label, VoidCallback onTap,
       {Color? iconColor}) {
-    final Color ic = iconColor ?? _c;
+    final Color ic = iconColor ?? T.fg(_c);
     return Material(
       color: T.surface,
       borderRadius: BorderRadius.circular(T.rCard),
@@ -533,7 +531,7 @@ class _PracticeScreenState extends State<PracticeScreen> {
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Icon(Icons.lightbulb_rounded, color: _c, size: 18),
+                    Icon(Icons.lightbulb_rounded, color: T.fg(_c), size: 18),
                     const SizedBox(width: 7),
                     Expanded(
                       child: Text(tip,
@@ -560,7 +558,7 @@ class _PracticeScreenState extends State<PracticeScreen> {
             child: Row(
               children: [
                 Icon(ok == true ? Icons.check_circle_rounded : Icons.hearing_rounded,
-                    color: ok == true ? const Color(0xFF16A34A) : _c, size: 22),
+                    color: ok == true ? const Color(0xFF16A34A) : T.fg(_c), size: 22),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Column(

@@ -336,7 +336,7 @@ class _TeachingScreenState extends State<TeachingScreen> {
   /// words always read cleanly (no awkward wrapping) in a tight 3-up row.
   Widget _playBtn(IconData icon, String label, VoidCallback onTap,
       {Color? iconColor}) {
-    final Color ic = iconColor ?? _c;
+    final Color ic = iconColor ?? T.fg(_c);
     return Expanded(
       child: Material(
         color: T.surface,
@@ -452,7 +452,7 @@ class _TeachingScreenState extends State<TeachingScreen> {
                     borderRadius: BorderRadius.circular(20),
                     child: Padding(
                       padding: const EdgeInsets.all(6),
-                      child: Icon(Icons.swap_horiz_rounded, color: _c, size: 26),
+                      child: Icon(Icons.swap_horiz_rounded, color: T.fg(_c), size: 26),
                     ),
                   ),
                   Expanded(
@@ -516,7 +516,6 @@ class _TeachingScreenState extends State<TeachingScreen> {
                                       width: 260,
                                       child: TakiButton(
                                         color: _c,
-                                        filled: false,
                                         icon: Icons.school_rounded,
                                         label: tr('lrn_practiceSaved'),
                                         onTap: _openPractice,
@@ -547,7 +546,7 @@ class _TeachingScreenState extends State<TeachingScreen> {
                     _breakingDown
                         ? () => setState(() => _breakingDown = false)
                         : _breakDown,
-                    iconColor: _breakingDown ? T.recDot : _c,
+                    iconColor: _breakingDown ? T.recDot : T.fg(_c),
                   ),
                 ],
               ),
@@ -631,7 +630,7 @@ class _Lesson extends StatelessWidget {
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Icon(Icons.lightbulb_rounded, color: color, size: 18),
+                    Icon(Icons.lightbulb_rounded, color: T.fg(color), size: 18),
                     const SizedBox(width: 7),
                     Expanded(
                       child: Text(result.tip,

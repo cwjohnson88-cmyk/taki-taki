@@ -289,7 +289,7 @@ class _MessageScreenState extends State<MessageScreen> {
 
   Widget _boxIcon(IconData icon, String label, VoidCallback? onTap,
       {Color? color}) {
-    final Color c = color ?? _c;
+    final Color c = color ?? T.fg(_c); // white on dark, orange on light
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(10),
@@ -358,7 +358,6 @@ class _MessageScreenState extends State<MessageScreen> {
         Expanded(
           child: TakiButton(
             color: _c,
-            filled: false,
             height: 50,
             icon: _speaking ? Icons.volume_up_rounded : Icons.volume_up_outlined,
             label: tr('read'),
@@ -369,7 +368,6 @@ class _MessageScreenState extends State<MessageScreen> {
         Expanded(
           child: TakiButton(
             color: _c,
-            filled: false,
             height: 50,
             icon: Icons.copy_rounded,
             label: tr('copy'),
@@ -404,7 +402,7 @@ class _MessageScreenState extends State<MessageScreen> {
         children: [
           Text(trv('msg_messageLang', {'lang': languageName(_from).toUpperCase()}),
               style: TextStyle(
-                  color: _c,
+                  color: T.fg(_c),
                   fontFamily: 'Manrope',
                   fontSize: 10,
                   fontWeight: FontWeight.w800,
@@ -465,7 +463,7 @@ class _MessageScreenState extends State<MessageScreen> {
         children: [
           Text(trv('msg_translationLang', {'lang': languageName(_into).toUpperCase()}),
               style: TextStyle(
-                  color: _c,
+                  color: T.fg(_c),
                   fontFamily: 'Manrope',
                   fontSize: 10,
                   fontWeight: FontWeight.w800,

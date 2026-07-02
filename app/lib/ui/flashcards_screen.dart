@@ -225,7 +225,7 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
                             padding: const EdgeInsets.only(top: 2),
                             child: Text(a.sound,
                                 style: TextStyle(
-                                    color: _c,
+                                    color: T.fg(_c),
                                     fontSize: 15,
                                     fontWeight: FontWeight.w800)),
                           ),
@@ -375,7 +375,7 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
         padding: const EdgeInsets.fromLTRB(16, 14, 16, 6),
         child: Text(text.toUpperCase(),
             style: TextStyle(
-                color: _c,
+                color: T.fg(_c),
                 fontSize: 13,
                 fontWeight: FontWeight.w800,
                 letterSpacing: 0.4)),
@@ -468,7 +468,7 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
                 ),
               ),
               Icon(selected ? Icons.volume_up_rounded : Icons.volume_up_outlined,
-                  color: _c, size: 24),
+                  color: T.fg(_c), size: 24),
             ],
           ),
         ),

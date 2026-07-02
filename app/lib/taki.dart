@@ -42,6 +42,12 @@ abstract final class T {
   static Color on(Color c) =>
       Color.lerp(c, dark ? Colors.white : Colors.black, dark ? 0.42 : 0.30)!;
 
+  /// Readable foreground for accent-colored text/icons that sit on the dark or
+  /// light SURFACE (not on a colored band): plain white in dark mode (max
+  /// contrast, per the "everything visible" rule), the accent [c] in light
+  /// mode (where the colored accent already reads fine on white).
+  static Color fg(Color c) => dark ? Colors.white : c;
+
   /// The soft "highlighted" band tint of a function [c] — pale in light mode,
   /// a deep tint of the same hue in dark mode.
   static Color band(Color c) =>

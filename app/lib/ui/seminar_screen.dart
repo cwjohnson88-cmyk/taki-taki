@@ -400,7 +400,7 @@ class _SeminarScreenState extends State<SeminarScreen> {
             padding: const EdgeInsets.all(14),
             child: Text(_status,
                 textAlign: TextAlign.center,
-                style: TextStyle(color: _c, fontSize: 14)),
+                style: TextStyle(color: T.fg(_c), fontSize: 14)),
           ),
       ],
     );
@@ -424,7 +424,7 @@ class _SeminarScreenState extends State<SeminarScreen> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(Icons.language_rounded, color: _c, size: 22),
+                Icon(Icons.language_rounded, color: T.fg(_c), size: 22),
                 const SizedBox(width: 8),
                 Text(trv('sem_myLanguage', {'lang': languageName(_lang)}),
                     style: TextStyle(
@@ -456,7 +456,7 @@ class _SeminarScreenState extends State<SeminarScreen> {
           ),
           child: Column(
             children: [
-              Icon(icon, color: _c, size: 48),
+              Icon(icon, color: T.fg(_c), size: 48),
               const SizedBox(height: 8),
               Text(label,
                   style: TextStyle(
@@ -489,7 +489,7 @@ class _SeminarScreenState extends State<SeminarScreen> {
             ),
             child: Row(
               children: [
-                Icon(Icons.campaign_rounded, color: _c, size: 22),
+                Icon(Icons.campaign_rounded, color: T.fg(_c), size: 22),
                 const SizedBox(width: 8),
                 Text(trv('sem_speaking', {'lang': languageName(_lang)}),
                     style: TextStyle(
@@ -497,7 +497,7 @@ class _SeminarScreenState extends State<SeminarScreen> {
                         fontSize: 16,
                         fontWeight: FontWeight.w700)),
                 const Spacer(),
-                Icon(Icons.people_rounded, color: _c, size: 20),
+                Icon(Icons.people_rounded, color: T.fg(_c), size: 20),
                 const SizedBox(width: 4),
                 Text('${_listeners.length}',
                     style: TextStyle(
@@ -562,7 +562,7 @@ class _SeminarScreenState extends State<SeminarScreen> {
                               child: Row(
                                 children: [
                                   Icon(Icons.campaign_rounded,
-                                      color: _c, size: 28),
+                                      color: T.fg(_c), size: 28),
                                   const SizedBox(width: 12),
                                   Expanded(
                                     child: Text(p.name,
@@ -572,7 +572,7 @@ class _SeminarScreenState extends State<SeminarScreen> {
                                             fontWeight: FontWeight.w700)),
                                   ),
                                   Icon(Icons.chevron_right_rounded,
-                                      color: _c, size: 24),
+                                      color: T.fg(_c), size: 24),
                                 ],
                               ),
                             ),
@@ -620,10 +620,10 @@ class _SeminarScreenState extends State<SeminarScreen> {
               padding: const EdgeInsets.fromLTRB(14, 0, 8, 0),
               child: TextButton.icon(
                 onPressed: _saveNotes,
-                icon: Icon(Icons.bookmark_add_outlined, color: _c, size: 24),
+                icon: Icon(Icons.bookmark_add_outlined, color: T.fg(_c), size: 24),
                 label: Text(tr('sem_saveNotes'),
                     style: TextStyle(
-                        color: _c,
+                        color: T.fg(_c),
                         fontSize: 16,
                         fontWeight: FontWeight.w700)),
               ),
@@ -684,7 +684,7 @@ class _SeminarScreenState extends State<SeminarScreen> {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
       child: Row(children: [
-        Icon(Icons.mic_rounded, color: _c, size: 16),
+        Icon(Icons.mic_rounded, color: T.fg(_c), size: 16),
         const SizedBox(width: 6),
         Expanded(
           child: Text(_partial,

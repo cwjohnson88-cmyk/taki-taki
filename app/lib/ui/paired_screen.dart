@@ -604,7 +604,7 @@ class _PairedScreenState extends State<PairedScreen> {
           TextButton(
               onPressed: () => Navigator.pop(ctx, false),
               child: Text(tr('pl_stay'),
-                  style: TextStyle(color: _c, fontWeight: FontWeight.w800))),
+                  style: TextStyle(color: T.fg(_c), fontWeight: FontWeight.w800))),
           TextButton(
               onPressed: () => Navigator.pop(ctx, true),
               child: Text(tr('pl_disconnect'),
@@ -672,7 +672,7 @@ class _PairedScreenState extends State<PairedScreen> {
             child: SizedBox(
               width: 132,
               height: 132,
-              child: Icon(icon, color: _c, size: 52),
+              child: Icon(icon, color: T.fg(_c), size: 52),
             ),
           ),
         ),
@@ -770,7 +770,7 @@ class _PairedScreenState extends State<PairedScreen> {
                                   border: Border.all(color: _c, width: 1.5),
                                 ),
                                 child: Row(children: [
-                                  Icon(Icons.smartphone_rounded, color: _c),
+                                  Icon(Icons.smartphone_rounded, color: T.fg(_c)),
                                   const SizedBox(width: 12),
                                   Expanded(
                                       child: Text(p.name,
@@ -778,7 +778,7 @@ class _PairedScreenState extends State<PairedScreen> {
                                               color: T.text,
                                               fontSize: 16,
                                               fontWeight: FontWeight.w700))),
-                                  Icon(Icons.link_rounded, color: _c),
+                                  Icon(Icons.link_rounded, color: T.fg(_c)),
                                 ]),
                               ),
                             ),
@@ -807,7 +807,7 @@ class _PairedScreenState extends State<PairedScreen> {
       tooltip: tr('pl_outputVolume'),
       color: T.surface,
       icon: Icon(cur > 1.0 ? Icons.volume_up_rounded : Icons.volume_down_rounded,
-          color: _c, size: 26),
+          color: T.fg(_c), size: 26),
       onSelected: (double v) async {
         await widget.prefs.setVolumeBoost(v);
         if (mounted) setState(() {});
@@ -819,7 +819,7 @@ class _PairedScreenState extends State<PairedScreen> {
             child: Row(
               children: [
                 Icon(isCur(l.v) ? Icons.check_rounded : Icons.volume_up_rounded,
-                    color: isCur(l.v) ? _c : T.subtext, size: 20),
+                    color: isCur(l.v) ? T.fg(_c) : T.subtext, size: 20),
                 const SizedBox(width: 10),
                 Text('${l.label}${l.v > 1.0 ? '  ${l.v}×' : ''}',
                     style: TextStyle(color: T.text, fontSize: 16)),
@@ -844,7 +844,7 @@ class _PairedScreenState extends State<PairedScreen> {
             padding: const EdgeInsets.fromLTRB(14, 4, 8, 4),
             child: Row(
               children: [
-                Icon(Icons.headphones_rounded, color: _c, size: 24),
+                Icon(Icons.headphones_rounded, color: T.fg(_c), size: 24),
                 const SizedBox(width: 9),
                 Text(tr('pl_handsFree'),
                     style: TextStyle(
@@ -901,10 +901,10 @@ class _PairedScreenState extends State<PairedScreen> {
               padding: const EdgeInsets.fromLTRB(14, 0, 8, 0),
               child: TextButton.icon(
                 onPressed: _saveTranscript,
-                icon: Icon(Icons.bookmark_add_outlined, color: _c, size: 24),
+                icon: Icon(Icons.bookmark_add_outlined, color: T.fg(_c), size: 24),
                 label: Text(tr('pl_saveTranscript'),
                     style: TextStyle(
-                        color: _c,
+                        color: T.fg(_c),
                         fontSize: 16,
                         fontWeight: FontWeight.w700)),
               ),
@@ -939,7 +939,7 @@ class _PairedScreenState extends State<PairedScreen> {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
             child: Row(children: [
-              Icon(Icons.mic_rounded, color: _c, size: 16),
+              Icon(Icons.mic_rounded, color: T.fg(_c), size: 16),
               const SizedBox(width: 6),
               Expanded(
                 child: Text(_partial,
@@ -970,7 +970,7 @@ class _PairedScreenState extends State<PairedScreen> {
                               : _listening
                                   ? Icons.mic_rounded
                                   : Icons.hourglass_empty_rounded,
-                          color: _c,
+                          color: T.fg(_c),
                           size: 26),
                       const SizedBox(width: 10),
                       Text(
@@ -1004,7 +1004,7 @@ class _PairedScreenState extends State<PairedScreen> {
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Icon(_listening ? Icons.mic_rounded : Icons.mic_none_rounded,
-                              color: _listening ? Colors.white : _c, size: 33),
+                              color: _listening ? Colors.white : T.fg(_c), size: 33),
                           const SizedBox(width: 10),
                           Text(
                               _listening

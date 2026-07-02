@@ -1,8 +1,8 @@
 /// Quick Chat (take-turns) — two people share one phone, tapping turns. Wears the
 /// indigo function color. Wires the [TurnMachine] to: a mini language switcher, a
 /// live dual transcript (heard + translation), the RECORDING pill (COMPLIANCE —
-/// visible whenever the mic captures), a guest-gender chip, and per-direction talk
-/// buttons ("them" outlined, "you" filled). Tap a card to replay it.
+/// visible whenever the mic captures), a guest-gender chip, and two filled
+/// per-direction talk buttons. Tap a card to type into it.
 library;
 
 import 'dart:async';
@@ -251,7 +251,6 @@ class _TakeTurnsScreenState extends State<TakeTurnsScreen> {
                 ? () => _startTyping(srcLang, srcDisplay)
                 : null,
             hintLocale: localeFor(srcLang),
-            foreground: T.text, // white on dark (borders stay blue)
           ),
         );
         final Widget tgtCard = Expanded(
@@ -271,7 +270,6 @@ class _TakeTurnsScreenState extends State<TakeTurnsScreen> {
                 ? () => _startTyping(tgtLang, tgtDisplay)
                 : null,
             hintLocale: localeFor(tgtLang),
-            foreground: T.text, // white on dark (borders stay blue)
           ),
         );
         // Fixed order — the boxes NEVER move. "Heard" (your side) always on
@@ -423,8 +421,6 @@ class _TalkButtons extends StatelessWidget {
         Expanded(
           child: TakiButton(
             color: color,
-            filled: false,
-            foreground: T.text, // white label/mic on dark; border stays blue
             icon: Icons.mic_rounded,
             label: languageNativeName(machine.theirLang),
             onTap:

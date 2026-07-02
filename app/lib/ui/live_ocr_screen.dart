@@ -943,7 +943,7 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
         child: Row(
           children: [
             IconButton(
-              icon: Icon(Icons.chevron_left, color: _c, size: 38),
+              icon: Icon(Icons.chevron_left, color: T.fg(_c), size: 38),
               onPressed: () => Navigator.of(context).pop(),
             ),
             // Same left/right order as the home language bar (your language on
@@ -952,7 +952,7 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
                 child: _langTab(
                     tr('cam_showIn'), languageName(_into), _pickInto)),
             IconButton(
-              icon: Icon(Icons.swap_horiz, color: _c, size: 28),
+              icon: Icon(Icons.swap_horiz, color: T.fg(_c), size: 28),
               onPressed: _swap,
             ),
             Expanded(
@@ -974,7 +974,7 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(label,
-              style: TextStyle(color: _c, fontSize: 11)),
+              style: TextStyle(color: T.fg(_c), fontSize: 11)),
           const SizedBox(height: 1),
           Text(value,
               textAlign: TextAlign.center,

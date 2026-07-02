@@ -217,7 +217,7 @@ class _SavedScreenState extends State<SavedScreen> {
                     ),
                     child: Text(pron,
                         style: TextStyle(
-                            color: _c,
+                            color: T.fg(_c),
                             fontSize: 15,
                             fontWeight: FontWeight.w700)),
                   ),
@@ -228,7 +228,7 @@ class _SavedScreenState extends State<SavedScreen> {
           Column(
             children: [
               IconButton(
-                icon: Icon(Icons.volume_up_rounded, color: _c, size: 28),
+                icon: Icon(Icons.volume_up_rounded, color: T.fg(_c), size: 28),
                 onPressed: () => _play(translation, tgt),
               ),
               IconButton(
@@ -319,7 +319,7 @@ class _SavedScreenState extends State<SavedScreen> {
           isDense: true,
           hintText: hint,
           hintStyle: TextStyle(color: T.subtext),
-          prefixIcon: Icon(Icons.search_rounded, color: _c),
+          prefixIcon: Icon(Icons.search_rounded, color: T.fg(_c)),
           suffixIcon: _query.isEmpty
               ? null
               : IconButton(
@@ -367,7 +367,7 @@ class _SavedScreenState extends State<SavedScreen> {
         ),
         child: Row(
           children: [
-            takiChatGlyph(size: 34, color: _c),
+            takiChatGlyph(size: 34, color: T.fg(_c)),
             const SizedBox(width: 14),
             Expanded(
               child: Column(
@@ -394,7 +394,7 @@ class _SavedScreenState extends State<SavedScreen> {
                 if (mounted) setState(() {});
               },
             ),
-            Icon(Icons.chevron_right_rounded, color: _c, size: 24),
+            Icon(Icons.chevron_right_rounded, color: T.fg(_c), size: 24),
           ],
         ),
       ),
@@ -590,7 +590,7 @@ class _ConversationViewState extends State<_ConversationView> {
                   if (at > 0)
                     Row(
                       children: [
-                        Icon(Icons.event_rounded, color: _teal, size: 16),
+                        Icon(Icons.event_rounded, color: T.fg(_teal), size: 16),
                         const SizedBox(width: 6),
                         Text(formatSavedDate(at),
                             style: TextStyle(
@@ -605,7 +605,7 @@ class _ConversationViewState extends State<_ConversationView> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Icon(Icons.sticky_note_2_outlined,
-                            color: _teal, size: 16),
+                            color: T.fg(_teal), size: 16),
                         const SizedBox(width: 6),
                         Expanded(
                           child: Text(notes,
