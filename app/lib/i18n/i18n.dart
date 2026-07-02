@@ -13,10 +13,20 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart' show rootBundle;
 
+/// Every UI-locale bundle build_i18n.py produces (assets/i18n/<code>.json).
+const List<String> kI18nBundleCodes = [
+  'ar', 'zh', 'fr', 'de', 'hi', 'id', 'it', 'ja', 'ko', 'pt', 'ru', 'es', 'th',
+  'tr', 'vi',
+];
+
 class I18n {
   static Map<String, String> _base = const <String, String>{}; // English
   static Map<String, String> _over = const <String, String>{}; // native lang
   static String _lang = 'en';
+  // Every bundle, preloaded, so trIn() can look up ANY conversation language's
+  // phrase synchronously (e.g. a Quick Chat box showing Thai needs its "Tap to
+  // type" in Thai, regardless of the owner's own UI language).
+  static final Map<String, Map<String, String>> _all = <String, Map<String, String>>{};
 
   static String get lang => _lang;
 
@@ -24,15 +34,29 @@ class I18n {
   /// a bundle exists). Safe to call again when the language changes.
   static Future<void> load(String? code) async {
     _base = await _read('en');
+    _all['en'] = _base;
     final String c = _norm(code);
     if (c == 'en') {
       _over = const <String, String>{};
       _lang = 'en';
-      return;
+    } else {
+      final Map<String, String> o = await _read(c);
+      _over = o;
+      _lang = o.isEmpty ? 'en' : c;
     }
-    final Map<String, String> o = await _read(c);
-    _over = o;
-    _lang = o.isEmpty ? 'en' : c;
+    // Small JSON files, one-time cost — lets trIn() stay synchronous.
+    for (final String b in kI18nBundleCodes) {
+      _all[b] ??= await _read(b);
+    }
+  }
+
+  /// The translation of [key] as it reads in [langCode] SPECIFICALLY — not
+  /// the app's own UI language. Falls back to English if that language has
+  /// no bundle (e.g. a language pack without full UI localization yet).
+  static String trIn(String key, String langCode) {
+    final String c = _norm(langCode);
+    final Map<String, String>? bundle = _all[c];
+    return bundle?[key] ?? _base[key] ?? key;
   }
 
   /// Normalize an app language code to its i18n bundle name (regional variants

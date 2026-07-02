@@ -18,6 +18,8 @@
 /// what the device has installed; the MT model downloads on demand.
 library;
 
+import 'package:flutter/widgets.dart' show Locale;
+
 /// Writing systems, used to route OCR to the right engine.
 enum OcrScript { latin, chinese, japanese, korean, devanagari, thai, cyrillic, arabic, khmer }
 
@@ -109,6 +111,15 @@ AppLanguage languageFor(String code) {
     sttLocale: code.replaceAll('-', '_'),
     ocrScript: OcrScript.latin,
   );
+}
+
+/// A [Locale] hint for the on-screen keyboard (`TextField.hintLocales`) — a
+/// standard Flutter/Android IME signal ("switch to this language's layout"),
+/// honored only if the user already has that language enabled as a keyboard.
+/// Derived from [AppLanguage.ttsLocale] (dash form, e.g. "th-TH").
+Locale localeFor(String code) {
+  final List<String> parts = languageFor(code).ttsLocale.split('-');
+  return parts.length > 1 ? Locale(parts[0], parts[1]) : Locale(parts[0]);
 }
 
 /// Best app language code for a BCP-47 STT code Google returns (e.g. 'ru-RU' ->

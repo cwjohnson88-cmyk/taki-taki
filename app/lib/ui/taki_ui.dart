@@ -27,6 +27,7 @@ class TakiFrame extends StatelessWidget {
     this.subtitle,
     this.headerColor,
     this.neutral = false,
+    this.resizeToAvoidBottomInset = true,
   });
 
   final Color color;
@@ -39,6 +40,11 @@ class TakiFrame extends StatelessWidget {
 
   /// Settings uses a plain surface header (not a function color).
   final bool neutral;
+
+  /// False for screens that manage their own keyboard-avoidance (e.g. Quick
+  /// Chat keeps its meta cards a fixed size and reorders instead of letting
+  /// the whole body compress when the keyboard opens).
+  final bool resizeToAvoidBottomInset;
 
   @override
   Widget build(BuildContext context) {
@@ -59,6 +65,7 @@ class TakiFrame extends StatelessWidget {
       ),
       child: Scaffold(
         backgroundColor: T.bg,
+        resizeToAvoidBottomInset: resizeToAvoidBottomInset,
         body: Column(
           children: [
             Container(
@@ -311,8 +318,11 @@ class TakiMetaCard extends StatelessWidget {
     this.expand = false,
     this.editController,
     this.onEditSubmitted,
+    this.onEditChanged,
     this.emptyHint,
     this.onTapEmpty,
+    this.hintLocale,
+    this.onTypeNew,
   });
 
   final Color color;
@@ -330,12 +340,26 @@ class TakiMetaCard extends StatelessWidget {
   final TextEditingController? editController;
   final ValueChanged<String>? onEditSubmitted;
 
+  /// Fired on every keystroke while editing — drives live auto-translate.
+  final ValueChanged<String>? onEditChanged;
+
   /// Shown in place of the default "…" placeholder while [text] is empty and
   /// not editing — e.g. "Tap to type".
   final String? emptyHint;
 
   /// Tapped when the card is empty, idle, and not already editing.
   final VoidCallback? onTapEmpty;
+
+  /// A small always-there keyboard button to start typing a FRESH message
+  /// into this card even when it's still showing the last turn's text (where
+  /// tapping the body replays it instead) — otherwise there'd be no way back
+  /// into typing once a card is no longer empty.
+  final VoidCallback? onTypeNew;
+
+  /// Hints the on-screen keyboard to switch to this language's layout
+  /// (`TextField.hintLocales`) — honored only if the user already has that
+  /// language enabled as a keyboard.
+  final Locale? hintLocale;
 
   @override
   Widget build(BuildContext context) {
@@ -364,6 +388,18 @@ class TakiMetaCard extends StatelessWidget {
                       letterSpacing: 0.6,
                       color: metaColor)),
             ),
+            if (!editing && onTypeNew != null)
+              InkWell(
+                onTap: onTypeNew,
+                borderRadius: BorderRadius.circular(8),
+                child: Padding(
+                  padding: const EdgeInsets.all(2),
+                  child: Icon(Icons.keyboard_rounded,
+                      color: metaColor.withValues(alpha: 0.8), size: 18),
+                ),
+              ),
+            if (!editing && onTypeNew != null && canReplay)
+              const SizedBox(width: 10),
             if (canReplay)
               Icon(Icons.volume_up_rounded, color: metaColor, size: 20),
           ],
@@ -411,8 +447,10 @@ class TakiMetaCard extends StatelessWidget {
         maxLines: 4,
         textCapitalization: TextCapitalization.sentences,
         textInputAction: TextInputAction.send,
+        hintLocales: hintLocale == null ? null : [hintLocale!],
         style: style,
         cursorColor: textColor,
+        onChanged: onEditChanged,
         onSubmitted: onEditSubmitted,
         decoration: InputDecoration(
           isDense: true,

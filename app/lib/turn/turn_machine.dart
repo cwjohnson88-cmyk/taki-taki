@@ -230,6 +230,22 @@ class TurnMachine extends ChangeNotifier {
     await _onRecognized(text.trim());
   }
 
+  /// Lightweight, side-effect-free translate for a LIVE preview while the
+  /// user is still typing (Quick Chat auto-translate). Unlike [submitTyped]
+  /// this never touches turn state, history, or auto-speak — each call is
+  /// independent, so the caller can just fire one per debounced keystroke and
+  /// ignore stale results (guard with a request-id/generation counter).
+  Future<String> previewTranslate(
+      String text, LangCode from, LangCode to) async {
+    if (text.trim().isEmpty) return '';
+    String out = '';
+    await for (final MtEvent e in _translator.translate(text.trim(), from, to)) {
+      if (e is MtPartial) out = e.text;
+      if (e is MtFinal) out = e.text;
+    }
+    return out;
+  }
+
   /// Replay arbitrary [text] in [lang] — tap a transcript bubble to hear it
   /// again. Only when idle, so it can't collide with a live turn.
   Future<void> replay(String text, LangCode lang) async {

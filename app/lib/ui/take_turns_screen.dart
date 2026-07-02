@@ -5,6 +5,8 @@
 /// buttons ("them" outlined, "you" filled). Tap a card to replay it.
 library;
 
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../app_prefs.dart';
@@ -44,6 +46,15 @@ class _TakeTurnsScreenState extends State<TakeTurnsScreen> {
   String? _typingLang;
   final TextEditingController _typeCtl = TextEditingController();
 
+  /// Live translation preview shown in the OTHER card while typing — updated
+  /// on a short debounce; the actual turn (history + auto-speak) only commits
+  /// after a longer pause (or the keyboard's send action). Never requires Enter.
+  String _livePreview = '';
+  Timer? _previewTimer;
+  Timer? _commitTimer;
+  static const Duration _previewDebounce = Duration(milliseconds: 350);
+  static const Duration _commitDebounce = Duration(milliseconds: 1300);
+
   @override
   void initState() {
     super.initState();
@@ -52,6 +63,8 @@ class _TakeTurnsScreenState extends State<TakeTurnsScreen> {
 
   @override
   void dispose() {
+    _previewTimer?.cancel();
+    _commitTimer?.cancel();
     _typeCtl.dispose();
     super.dispose();
   }
@@ -68,13 +81,44 @@ class _TakeTurnsScreenState extends State<TakeTurnsScreen> {
   /// Offline / no-mic fallback: tap either meta card (while empty and idle)
   /// to type directly into it instead of speaking — no separate dialog.
   void _startTyping(String lang) {
+    _previewTimer?.cancel();
+    _commitTimer?.cancel();
     _typeCtl.clear();
-    setState(() => _typingLang = lang);
+    setState(() {
+      _typingLang = lang;
+      _livePreview = '';
+    });
+  }
+
+  /// Auto-translate as you type: a short debounce updates the live preview in
+  /// the other card; a longer pause commits the turn (history + auto-speak) —
+  /// no Enter/Send required, though the keyboard's send action still commits
+  /// immediately for anyone who wants to.
+  void _onTypingChanged(String srcLang, String otherLang, String value) {
+    _previewTimer?.cancel();
+    _commitTimer?.cancel();
+    final String text = value.trim();
+    if (text.isEmpty) {
+      setState(() => _livePreview = '');
+    } else {
+      _previewTimer = Timer(_previewDebounce, () async {
+        final String out = await machine.previewTranslate(text, srcLang, otherLang);
+        if (mounted && _typingLang == srcLang) setState(() => _livePreview = out);
+      });
+      _commitTimer = Timer(_commitDebounce, () {
+        if (mounted && _typingLang == srcLang) _submitTyped(srcLang, value);
+      });
+    }
   }
 
   Future<void> _submitTyped(String lang, String text) async {
-    setState(() => _typingLang = null);
+    _previewTimer?.cancel();
+    _commitTimer?.cancel();
     final String t = text.trim();
+    setState(() {
+      _typingLang = null;
+      _livePreview = '';
+    });
     if (t.isEmpty) return;
     await machine.submitTyped(
       lang == machine.myLang
@@ -110,10 +154,71 @@ class _TakeTurnsScreenState extends State<TakeTurnsScreen> {
         final bool idle = machine.state == TurnState.idle;
         final String srcLang = machine.currentTurn?.sourceLang ?? machine.myLang;
         final String tgtLang = machine.currentTurn?.targetLang ?? machine.theirLang;
+        final bool editingSrc = idle && _typingLang == srcLang;
+        final bool editingTgt = idle && _typingLang == tgtLang;
+        // While one card is being typed into, the OTHER shows the live,
+        // debounced preview instead of the last committed turn's text.
+        final String srcDisplay =
+            editingTgt && _livePreview.isNotEmpty ? _livePreview : machine.sourceText;
+        final String tgtDisplay =
+            editingSrc && _livePreview.isNotEmpty ? _livePreview : machine.targetText;
+
+        final Widget srcCard = Expanded(
+          child: TakiMetaCard(
+            color: _c,
+            meta: trv('qc_heard', {'lang': languageName(srcLang)}),
+            text: srcDisplay,
+            expand: true,
+            onReplay: () => machine.replay(srcDisplay, srcLang),
+            editController: editingSrc ? _typeCtl : null,
+            onEditChanged: (String v) => _onTypingChanged(srcLang, tgtLang, v),
+            onEditSubmitted: (String v) => _submitTyped(srcLang, v),
+            // Phrased in THIS card's own language, not the owner's UI
+            // language — the guest's box should read "Tap to type" in Thai.
+            emptyHint: idle ? I18n.trIn('qc_tapToType', srcLang) : null,
+            onTapEmpty: idle && _typingLang == null
+                ? () => _startTyping(srcLang)
+                : null,
+            hintLocale: localeFor(srcLang),
+            onTypeNew: idle && _typingLang == null
+                ? () => _startTyping(srcLang)
+                : null,
+          ),
+        );
+        final Widget tgtCard = Expanded(
+          child: TakiMetaCard(
+            color: _c,
+            tint: true,
+            meta: trv('qc_translation', {'lang': languageName(tgtLang)}),
+            text: tgtDisplay,
+            expand: true,
+            onReplay: () => machine.replay(tgtDisplay, tgtLang),
+            editController: editingTgt ? _typeCtl : null,
+            onEditChanged: (String v) => _onTypingChanged(tgtLang, srcLang, v),
+            onEditSubmitted: (String v) => _submitTyped(tgtLang, v),
+            emptyHint: idle ? I18n.trIn('qc_tapToType', tgtLang) : null,
+            onTapEmpty: idle && _typingLang == null
+                ? () => _startTyping(tgtLang)
+                : null,
+            hintLocale: localeFor(tgtLang),
+            onTypeNew: idle && _typingLang == null
+                ? () => _startTyping(tgtLang)
+                : null,
+          ),
+        );
+        // Whichever card is being edited renders FIRST (top) so it's always
+        // clear of the keyboard and never resizes — the keyboard (we disable
+        // Scaffold's own resize below) just overlaps the OTHER, inactive card
+        // instead of squeezing both.
+        final List<Widget> cardOrder = _typingLang == tgtLang
+            ? [tgtCard, const SizedBox(height: 12), srcCard]
+            : [srcCard, const SizedBox(height: 12), tgtCard];
+
         return TakiFrame(
           color: _c,
           title: tr('fn_quickchat'),
           trailing: _GuestGender(machine: machine),
+          resizeToAvoidBottomInset: _typingLang == null,
           body: machine.state == TurnState.preparing
               ? const _PreparingView()
               : Column(
@@ -148,50 +253,7 @@ class _TakeTurnsScreenState extends State<TakeTurnsScreen> {
                       child: Padding(
                         padding: const EdgeInsets.fromLTRB(16, 2, 16, 4),
                         child: Column(
-                          children: [
-                            Expanded(
-                              child: TakiMetaCard(
-                                color: _c,
-                                meta: trv('qc_heard',
-                                    {'lang': languageName(srcLang)}),
-                                text: machine.sourceText,
-                                expand: true,
-                                onReplay: () =>
-                                    machine.replay(machine.sourceText, srcLang),
-                                editController:
-                                    idle && _typingLang == srcLang
-                                        ? _typeCtl
-                                        : null,
-                                onEditSubmitted: (String v) =>
-                                    _submitTyped(srcLang, v),
-                                emptyHint: idle ? tr('qc_tapToType') : null,
-                                onTapEmpty:
-                                    idle ? () => _startTyping(srcLang) : null,
-                              ),
-                            ),
-                            const SizedBox(height: 12),
-                            Expanded(
-                              child: TakiMetaCard(
-                                color: _c,
-                                tint: true,
-                                meta: trv('qc_translation',
-                                    {'lang': languageName(tgtLang)}),
-                                text: machine.targetText,
-                                expand: true,
-                                onReplay: () =>
-                                    machine.replay(machine.targetText, tgtLang),
-                                editController:
-                                    idle && _typingLang == tgtLang
-                                        ? _typeCtl
-                                        : null,
-                                onEditSubmitted: (String v) =>
-                                    _submitTyped(tgtLang, v),
-                                emptyHint: idle ? tr('qc_tapToType') : null,
-                                onTapEmpty:
-                                    idle ? () => _startTyping(tgtLang) : null,
-                              ),
-                            ),
-                          ],
+                          children: cardOrder,
                         ),
                       ),
                     ),
