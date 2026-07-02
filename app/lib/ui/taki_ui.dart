@@ -391,17 +391,32 @@ class TakiMetaCard extends StatelessWidget {
             if (!editing && onTypeNew != null)
               InkWell(
                 onTap: onTypeNew,
-                borderRadius: BorderRadius.circular(8),
-                child: Padding(
-                  padding: const EdgeInsets.all(2),
-                  child: Icon(Icons.keyboard_rounded,
-                      color: metaColor.withValues(alpha: 0.8), size: 18),
+                borderRadius: BorderRadius.circular(20),
+                // 40x40 tap target (Material's ~48dp minimum, less a hair for
+                // the tight meta row) — the visible glyph stays small, but a
+                // finger (or a test tap) needs real room to land reliably.
+                child: SizedBox(
+                  width: 40,
+                  height: 40,
+                  child: Center(
+                    child: Icon(Icons.keyboard_rounded,
+                        color: metaColor.withValues(alpha: 0.8), size: 18),
+                  ),
                 ),
               ),
-            if (!editing && onTypeNew != null && canReplay)
-              const SizedBox(width: 10),
             if (canReplay)
-              Icon(Icons.volume_up_rounded, color: metaColor, size: 20),
+              InkWell(
+                onTap: onReplay,
+                borderRadius: BorderRadius.circular(20),
+                child: SizedBox(
+                  width: 40,
+                  height: 40,
+                  child: Center(
+                    child: Icon(Icons.volume_up_rounded,
+                        color: metaColor, size: 20),
+                  ),
+                ),
+              ),
           ],
         ),
         const SizedBox(height: 6),

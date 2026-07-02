@@ -10,7 +10,7 @@ void main() {
     expect(es.ttsLocale, isNot(mx.ttsLocale)); // different TTS voice
     expect(es.sttLocale, isNot(mx.sttLocale)); // different ASR accent
     expect(mx.sttLocale, 'es_MX');
-    expect(mx.name, 'Spanish (Latin America)');
+    expect(mx.name, 'Spanish'); // only Spanish variant left after Spain (es) was dropped
   });
 
   test('Thai is available with its own locales', () {

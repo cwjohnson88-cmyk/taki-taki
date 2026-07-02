@@ -78,11 +78,19 @@ class _TakeTurnsScreenState extends State<TakeTurnsScreen> {
     if (selected != null) onPick(selected);
   }
 
-  /// Offline / no-mic fallback: tap either meta card (while empty and idle)
-  /// to type directly into it instead of speaking — no separate dialog.
+  /// Offline / no-mic fallback: tap either meta card at any time to type
+  /// directly into it instead of speaking — no separate dialog. Switching to
+  /// the OTHER card while one has unsent text commits that text first (fire
+  /// and forget) rather than discarding it or blocking the switch.
   void _startTyping(String lang) {
+    if (_typingLang == lang) return; // already the active box
     _previewTimer?.cancel();
     _commitTimer?.cancel();
+    final String pending = _typeCtl.text.trim();
+    final String? leaving = _typingLang;
+    if (leaving != null && pending.isNotEmpty) {
+      _commitText(leaving, pending); // doesn't touch _typingLang — we're about
+    } // to set it to the new box below.
     _typeCtl.clear();
     setState(() {
       _typingLang = lang;
@@ -105,21 +113,44 @@ class _TakeTurnsScreenState extends State<TakeTurnsScreen> {
         final String out = await machine.previewTranslate(text, srcLang, otherLang);
         if (mounted && _typingLang == srcLang) setState(() => _livePreview = out);
       });
-      _commitTimer = Timer(_commitDebounce, () {
-        if (mounted && _typingLang == srcLang) _submitTyped(srcLang, value);
-      });
+      _commitTimer = Timer(_commitDebounce, () => _finishTyping(srcLang, value));
     }
   }
 
-  Future<void> _submitTyped(String lang, String text) async {
+  /// The box finished (pause elapsed, or the keyboard's send action fired) —
+  /// exit its editing UI (only if a switch hasn't already moved on) and commit.
+  void _finishTyping(String lang, String text) {
     _previewTimer?.cancel();
     _commitTimer?.cancel();
+    if (_typingLang == lang) {
+      setState(() {
+        _typingLang = null;
+        _livePreview = '';
+      });
+    }
+    _commitText(lang, text);
+  }
+
+  Future<void> _commitText(String lang, String text) async {
     final String t = text.trim();
-    setState(() {
-      _typingLang = null;
-      _livePreview = '';
-    });
     if (t.isEmpty) return;
+    // The machine may still be finishing a PREVIOUS commit (e.g. the box the
+    // user just switched away from) — wait for idle instead of letting
+    // submitTyped's own idle guard silently drop this one.
+    if (machine.state != TurnState.idle) {
+      final Completer<void> idle = Completer<void>();
+      void onChange() {
+        if (machine.state == TurnState.idle && !idle.isCompleted) {
+          idle.complete();
+        }
+      }
+
+      machine.addListener(onChange);
+      await idle.future
+          .timeout(const Duration(seconds: 6), onTimeout: () {})
+          .whenComplete(() => machine.removeListener(onChange));
+    }
+    if (!mounted) return;
     await machine.submitTyped(
       lang == machine.myLang
           ? TurnDirection.mineToTheirs
@@ -151,11 +182,22 @@ class _TakeTurnsScreenState extends State<TakeTurnsScreen> {
     return ListenableBuilder(
       listenable: machine,
       builder: (context, _) {
+        // Gates the language bar / swap / save-transcript actions below — a
+        // real live-turn state check (unrelated to the typing-session gating
+        // just below, which intentionally does NOT require full idle).
         final bool idle = machine.state == TurnState.idle;
         final String srcLang = machine.currentTurn?.sourceLang ?? machine.myLang;
         final String tgtLang = machine.currentTurn?.targetLang ?? machine.theirLang;
-        final bool editingSrc = idle && _typingLang == srcLang;
-        final bool editingTgt = idle && _typingLang == tgtLang;
+        // Editing UI tracks the LOCAL typing session, not machine.state — a
+        // previous box's commit may still be finishing (translating/speaking)
+        // in the background while the user has already switched to type into
+        // the other box, and that switch must never be blocked or reverted.
+        final bool editingSrc = _typingLang == srcLang;
+        final bool editingTgt = _typingLang == tgtLang;
+        // Only an actual live voice capture blocks starting to type — typing
+        // is fine to start while a PREVIOUS text turn is still translating/
+        // speaking in the background (that commit finishes independently).
+        final bool canStartTyping = machine.state != TurnState.capturing;
         // While one card is being typed into, the OTHER shows the live,
         // debounced preview instead of the last committed turn's text.
         final String srcDisplay =
@@ -172,15 +214,15 @@ class _TakeTurnsScreenState extends State<TakeTurnsScreen> {
             onReplay: () => machine.replay(srcDisplay, srcLang),
             editController: editingSrc ? _typeCtl : null,
             onEditChanged: (String v) => _onTypingChanged(srcLang, tgtLang, v),
-            onEditSubmitted: (String v) => _submitTyped(srcLang, v),
+            onEditSubmitted: (String v) => _finishTyping(srcLang, v),
             // Phrased in THIS card's own language, not the owner's UI
             // language — the guest's box should read "Tap to type" in Thai.
-            emptyHint: idle ? I18n.trIn('qc_tapToType', srcLang) : null,
-            onTapEmpty: idle && _typingLang == null
+            emptyHint: I18n.trIn('qc_tapToType', srcLang),
+            onTapEmpty: canStartTyping && !editingSrc
                 ? () => _startTyping(srcLang)
                 : null,
             hintLocale: localeFor(srcLang),
-            onTypeNew: idle && _typingLang == null
+            onTypeNew: canStartTyping && !editingSrc
                 ? () => _startTyping(srcLang)
                 : null,
           ),
@@ -195,13 +237,13 @@ class _TakeTurnsScreenState extends State<TakeTurnsScreen> {
             onReplay: () => machine.replay(tgtDisplay, tgtLang),
             editController: editingTgt ? _typeCtl : null,
             onEditChanged: (String v) => _onTypingChanged(tgtLang, srcLang, v),
-            onEditSubmitted: (String v) => _submitTyped(tgtLang, v),
-            emptyHint: idle ? I18n.trIn('qc_tapToType', tgtLang) : null,
-            onTapEmpty: idle && _typingLang == null
+            onEditSubmitted: (String v) => _finishTyping(tgtLang, v),
+            emptyHint: I18n.trIn('qc_tapToType', tgtLang),
+            onTapEmpty: canStartTyping && !editingTgt
                 ? () => _startTyping(tgtLang)
                 : null,
             hintLocale: localeFor(tgtLang),
-            onTypeNew: idle && _typingLang == null
+            onTypeNew: canStartTyping && !editingTgt
                 ? () => _startTyping(tgtLang)
                 : null,
           ),
