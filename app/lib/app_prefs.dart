@@ -8,6 +8,8 @@ library;
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'i18n/i18n.dart';
+
 class AppPrefs {
   AppPrefs(this._prefs);
 
@@ -65,8 +67,19 @@ class AppPrefs {
   /// The user's HOME language — the app always reopens in this regardless of any
   /// in-session swaps. Set on first run and in Settings ("I speak").
   String? get nativeLang => _prefs.getString(_kNativeLang);
-  Future<void> setNativeLang(String code) =>
-      _prefs.setString(_kNativeLang, code);
+
+  /// Bumps whenever the home language changes so the app root re-renders the
+  /// whole UI in the new language immediately (no restart). See main.dart.
+  late final ValueNotifier<String> uiLang =
+      ValueNotifier<String>(nativeLang ?? myLang ?? 'en');
+
+  /// Set the HOME language: persist it, reload the UI string bundle, and notify
+  /// so every screen re-renders in the new language right away.
+  Future<void> setNativeLang(String code) async {
+    await _prefs.setString(_kNativeLang, code);
+    await I18n.load(code); // swap the active UI-string overlay
+    uiLang.value = code; // trigger the app-wide rebuild (main.dart listens)
+  }
 
   /// 'male' | 'female' — the speaker's gender, used to voice their turns
   /// correctly (gendered pronouns/particles, e.g. Thai ครับ/ค่ะ; gendered

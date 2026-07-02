@@ -210,13 +210,20 @@ class _TranslationAppState extends State<TranslationApp>
   @override
   Widget build(BuildContext context) {
     final TurnMachine? machine = _machine;
-    // The whole UI mirrors when the owner's language is right-to-left (Arabic…).
-    final bool rtl = isRtlLang(widget.prefs.nativeLang ?? widget.prefs.myLang);
-    // Appearance follows the Settings choice (System / Light / Dark); the Thai
-    // letter style (looped/modern) also rebuilds the theme so it applies live.
+    // Re-render the whole app when the home language changes in Settings — so
+    // the UI language (and text direction) switches live, without a restart.
     return ValueListenableBuilder<String>(
-      valueListenable: widget.prefs.themeMode,
-      builder: (BuildContext context, String mode, _) {
+      valueListenable: widget.prefs.uiLang,
+      builder: (BuildContext context, String uiLangCode, ____) {
+        assert(uiLangCode.isNotEmpty); // listened-to value drives the rebuild
+        // The whole UI mirrors when the owner's language is right-to-left (Arabic…).
+        final bool rtl =
+            isRtlLang(widget.prefs.nativeLang ?? widget.prefs.myLang);
+        // Appearance follows the Settings choice (System / Light / Dark); the Thai
+        // letter style (looped/modern) also rebuilds the theme so it applies live.
+        return ValueListenableBuilder<String>(
+          valueListenable: widget.prefs.themeMode,
+          builder: (BuildContext context, String mode, _) {
         return ValueListenableBuilder<String>(
           valueListenable: widget.prefs.thaiScript,
           builder: (BuildContext context, String script, __) {
@@ -256,6 +263,8 @@ class _TranslationAppState extends State<TranslationApp>
         );
           },
         );
+      },
+    );
       },
     );
   }

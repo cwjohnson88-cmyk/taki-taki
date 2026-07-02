@@ -224,35 +224,39 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
   }
 
   /// The headline glyph on an alphabet card. For Thai we show BOTH scripts at
-  /// once — the traditional looped/scholastic form as the main letter, with the
-  /// modern loopless form set smaller at its lower right, like a Latin uppercase
-  /// paired with its lowercase. Seeing them side by side helps a learner bind
-  /// the two shapes together so either is recognizable on real-world signs. The
-  /// app-wide Looped/Modern preference still governs every other surface.
+  /// once so a learner binds the two shapes together and recognizes either on
+  /// real-world signs: the SELECTED style (Looped/Modern pref) is dominant —
+  /// big and white as the main letter — while the other shrinks to a small gray
+  /// companion at its lower right, like a Latin uppercase paired with its
+  /// lowercase. Tapping the toggle flips which one is dominant, live. The pref
+  /// still governs every other surface app-wide.
   Widget _alphaGlyph(String glyph) {
     if (!widget.lang.startsWith('th')) {
       return Text(glyph,
           style: TextStyle(
               color: T.text, fontSize: 34, fontWeight: FontWeight.w700));
     }
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.end,
-      children: [
-        Text(glyph,
+    return ValueListenableBuilder<String>(
+      valueListenable: widget.prefs.thaiScript,
+      builder: (BuildContext context, String script, _) {
+        final bool modernDominant = script == 'modern';
+        Widget form(String font, bool dominant) => Text(glyph,
             style: TextStyle(
-                fontFamily: 'NotoSansThaiLooped',
-                color: T.text,
-                fontSize: 34,
-                fontWeight: FontWeight.w700)),
-        const SizedBox(width: 5),
-        Text(glyph,
-            style: TextStyle(
-                fontFamily: 'NotoSansThai',
-                color: T.subtext,
-                fontSize: 21,
-                fontWeight: FontWeight.w600)),
-      ],
+                fontFamily: font,
+                color: dominant ? T.text : T.subtext,
+                fontSize: dominant ? 34 : 21,
+                fontWeight: dominant ? FontWeight.w700 : FontWeight.w600));
+        final Widget looped = form('NotoSansThaiLooped', !modernDominant);
+        final Widget modern = form('NotoSansThai', modernDominant);
+        // Dominant form leads (main, big); the other trails smaller at lower right.
+        return Row(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: modernDominant
+              ? <Widget>[modern, const SizedBox(width: 5), looped]
+              : <Widget>[looped, const SizedBox(width: 5), modern],
+        );
+      },
     );
   }
 
