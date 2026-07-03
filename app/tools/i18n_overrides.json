@@ -1,6 +1,5 @@
 {
   "_note": "Human-reviewed corrections that OVERRIDE machine translation. Applied by build_i18n.py after MT. Keyed by string key -> language -> corrected text. Add entries here when MT picks the wrong sense (e.g. 'Light/Dark' theme vs illumination). Source: standard OS/platform localization conventions.",
-
   "settings_appearance": {
     "de": "DARSTELLUNG",
     "it": "ASPETTO",
@@ -14,7 +13,8 @@
     "id": "TAMPILAN",
     "tr": "GÖRÜNÜM",
     "vi": "GIAO DIỆN",
-    "th": "ธีม"
+    "th": "ธีม",
+    "nl": "WEERGAVE"
   },
   "appearance_light": {
     "es": "Claro",
@@ -31,7 +31,9 @@
     "id": "Terang",
     "tr": "Açık",
     "vi": "Sáng",
-    "th": "สว่าง"
+    "th": "สว่าง",
+    "pl": "Jasny",
+    "tl": "Maliwanag"
   },
   "appearance_dark": {
     "es": "Oscuro",
@@ -84,5 +86,64 @@
     "hi": "अलग करें",
     "zh": "拆分",
     "th": "แยกพยางค์"
+  },
+  "save": {
+    "nl": "Opslaan",
+    "pl": "Zapisz"
+  },
+  "close": {
+    "nl": "Sluiten",
+    "sv": "Stäng",
+    "pl": "Zamknij"
+  },
+  "cam_back": {
+    "nl": "Terug"
+  },
+  "cam_reading": {
+    "nl": "Lezen",
+    "sv": "Läser"
+  },
+  "censor_on": {
+    "nl": "Aan",
+    "pl": "Wł."
+  },
+  "lang_zh": {
+    "nl": "Chinees"
+  },
+  "lang_ja": {
+    "nl": "Japans"
+  },
+  "practice": {
+    "nl": "Oefenen",
+    "pl": "Ćwicz"
+  },
+  "fc_thaiLooped": {
+    "nl": "Met lussen"
+  },
+  "cancel": {
+    "sv": "Avbryt",
+    "pl": "Anuluj"
+  },
+  "done": {
+    "sv": "Klar"
+  },
+  "stop": {
+    "pl": "Stop"
+  },
+  "copy": {
+    "pl": "Kopiuj"
+  },
+  "delete": {
+    "pl": "Usuń"
+  },
+  "read": {
+    "pl": "Czytaj"
+  },
+  "browse": {
+    "pl": "Przeglądaj"
+  },
+  "censor_off": {
+    "pl": "Wył.",
+    "tl": "Naka-off"
   }
 }

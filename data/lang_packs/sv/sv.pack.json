@@ -1,0 +1,1422 @@
+{
+  "code": "sv",
+  "name": "Swedish",
+  "nativeName": "Svenska",
+  "script": "latin",
+  "mtCode": "sv",
+  "version": 1,
+  "pronLabel": "Sounds",
+  "grammarLabel": "Grammar",
+  "audio": true,
+  "needsReview": false,
+  "asr": {},
+  "phrasebook": [],
+  "survival": [],
+  "numbers": [
+    {
+      "v": 0,
+      "w": "noll",
+      "pron": "noll"
+    },
+    {
+      "v": 1,
+      "w": "ett",
+      "pron": "ett"
+    },
+    {
+      "v": 2,
+      "w": "två",
+      "pron": "tvaw"
+    },
+    {
+      "v": 3,
+      "w": "tre",
+      "pron": "treh"
+    },
+    {
+      "v": 4,
+      "w": "fyra",
+      "pron": "FEE-rah"
+    },
+    {
+      "v": 5,
+      "w": "fem",
+      "pron": "fem"
+    },
+    {
+      "v": 6,
+      "w": "sex",
+      "pron": "sex"
+    },
+    {
+      "v": 7,
+      "w": "sju",
+      "pron": "hwoo"
+    },
+    {
+      "v": 8,
+      "w": "åtta",
+      "pron": "OTT-ah"
+    },
+    {
+      "v": 9,
+      "w": "nio",
+      "pron": "NEE-oo"
+    },
+    {
+      "v": 10,
+      "w": "tio",
+      "pron": "TEE-oo"
+    },
+    {
+      "v": 11,
+      "w": "elva",
+      "pron": "EL-vah"
+    },
+    {
+      "v": 12,
+      "w": "tolv",
+      "pron": "tolv"
+    },
+    {
+      "v": 13,
+      "w": "tretton",
+      "pron": "TRETT-on"
+    },
+    {
+      "v": 14,
+      "w": "fjorton",
+      "pron": "FYOOR-ton"
+    },
+    {
+      "v": 15,
+      "w": "femton",
+      "pron": "FEM-ton"
+    },
+    {
+      "v": 16,
+      "w": "sexton",
+      "pron": "SEX-ton"
+    },
+    {
+      "v": 17,
+      "w": "sjutton",
+      "pron": "HWOO-ton"
+    },
+    {
+      "v": 18,
+      "w": "arton",
+      "pron": "AHR-ton"
+    },
+    {
+      "v": 19,
+      "w": "nitton",
+      "pron": "NITT-on"
+    },
+    {
+      "v": 20,
+      "w": "tjugo",
+      "pron": "SHOO-goo"
+    },
+    {
+      "v": 30,
+      "w": "trettio",
+      "pron": "TRETT-ee-oo"
+    },
+    {
+      "v": 40,
+      "w": "fyrtio",
+      "pron": "FUR-tee-oo"
+    },
+    {
+      "v": 50,
+      "w": "femtio",
+      "pron": "FEM-tee-oo"
+    },
+    {
+      "v": 60,
+      "w": "sextio",
+      "pron": "SEX-tee-oo"
+    },
+    {
+      "v": 70,
+      "w": "sjuttio",
+      "pron": "HWOO-tee-oo"
+    },
+    {
+      "v": 80,
+      "w": "åttio",
+      "pron": "OTT-ee-oo"
+    },
+    {
+      "v": 90,
+      "w": "nittio",
+      "pron": "NITT-ee-oo"
+    },
+    {
+      "v": 100,
+      "w": "hundra",
+      "pron": "HOON-drah"
+    },
+    {
+      "v": 1000,
+      "w": "tusen",
+      "pron": "TOO-sen"
+    },
+    {
+      "v": 1000000,
+      "w": "miljon",
+      "pron": "mil-YOON"
+    }
+  ],
+  "alphabet": [
+    {
+      "c": "A a",
+      "name": "a",
+      "pron": "ah",
+      "snd": "ah (long) / a (short)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "B b",
+      "name": "be",
+      "pron": "beh",
+      "snd": "b",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "C c",
+      "name": "ce",
+      "pron": "seh",
+      "snd": "s / k",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "D d",
+      "name": "de",
+      "pron": "deh",
+      "snd": "d",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "E e",
+      "name": "e",
+      "pron": "eh",
+      "snd": "eh / ee",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "F f",
+      "name": "ef",
+      "pron": "ef",
+      "snd": "f",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "G g",
+      "name": "ge",
+      "pron": "geh",
+      "snd": "g / y (before e/i/y)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "H h",
+      "name": "hå",
+      "pron": "haw",
+      "snd": "h",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "I i",
+      "name": "i",
+      "pron": "ee",
+      "snd": "ee / ih",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "J j",
+      "name": "ji",
+      "pron": "yee",
+      "snd": "y",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "K k",
+      "name": "kå",
+      "pron": "kaw",
+      "snd": "k / sh (before e/i/y)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "L l",
+      "name": "el",
+      "pron": "el",
+      "snd": "l",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "M m",
+      "name": "em",
+      "pron": "em",
+      "snd": "m",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "N n",
+      "name": "en",
+      "pron": "en",
+      "snd": "n",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "O o",
+      "name": "o",
+      "pron": "oo",
+      "snd": "oo / oh",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "P p",
+      "name": "pe",
+      "pron": "peh",
+      "snd": "p",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Q q",
+      "name": "ku",
+      "pron": "kew",
+      "snd": "k",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "R r",
+      "name": "er",
+      "pron": "air",
+      "snd": "r (rolled)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "S s",
+      "name": "es",
+      "pron": "es",
+      "snd": "s",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "T t",
+      "name": "te",
+      "pron": "teh",
+      "snd": "t",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "U u",
+      "name": "u",
+      "pron": "ew",
+      "snd": "ew (tight)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "V v",
+      "name": "ve",
+      "pron": "veh",
+      "snd": "v",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "W w",
+      "name": "dubbel-ve",
+      "pron": "DOOB-el-veh",
+      "snd": "v",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "X x",
+      "name": "ex",
+      "pron": "ex",
+      "snd": "ks",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Y y",
+      "name": "y",
+      "pron": "yew",
+      "snd": "ew / y (rounded ee)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Z z",
+      "name": "säta",
+      "pron": "SAI-tah",
+      "snd": "s",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Å å",
+      "name": "å",
+      "pron": "aw",
+      "snd": "aw (as in 'law')",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Ä ä",
+      "name": "ä",
+      "pron": "ai",
+      "snd": "eh (open)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Ö ö",
+      "name": "ö",
+      "pron": "ur",
+      "snd": "ur (rounded)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    }
+  ],
+  "vocab": [
+    {
+      "deck": "Food & drink",
+      "en": "water",
+      "t": "vatten",
+      "pron": "VATT-en",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "coffee",
+      "t": "kaffe",
+      "pron": "KAFF-eh",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "tea",
+      "t": "te",
+      "pron": "teh",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "beer",
+      "t": "öl",
+      "pron": "url",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "chicken",
+      "t": "kyckling",
+      "pron": "SHICK-ling",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "meat",
+      "t": "kött",
+      "pron": "shurt",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "bread",
+      "t": "bröd",
+      "pron": "brurd",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "rice (cooked)",
+      "t": "ris",
+      "pron": "rees",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "egg",
+      "t": "ägg",
+      "pron": "egg",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "noodle soup",
+      "t": "nudelsoppa",
+      "pron": "NOO-del-sopp-ah",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "milk",
+      "t": "mjölk",
+      "pron": "myurlk",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "fish",
+      "t": "fisk",
+      "pron": "fisk",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "where?",
+      "t": "var?",
+      "pron": "vahr",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "bathroom",
+      "t": "toalett",
+      "pron": "too-ah-LETT",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "street",
+      "t": "gata",
+      "pron": "GAH-tah",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "bus",
+      "t": "buss",
+      "pron": "booss",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "train",
+      "t": "tåg",
+      "pron": "tawg",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "ticket",
+      "t": "biljett",
+      "pron": "bil-YETT",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "airport",
+      "t": "flygplats",
+      "pron": "FLYG-plats",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "hotel",
+      "t": "hotell",
+      "pron": "hoo-TELL",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "left",
+      "t": "vänster",
+      "pron": "VEN-ster",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "right",
+      "t": "höger",
+      "pron": "HUR-ger",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "here",
+      "t": "här",
+      "pron": "hair",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "there",
+      "t": "där",
+      "pron": "dair",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "today",
+      "t": "idag",
+      "pron": "ee-DAHG",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "tomorrow",
+      "t": "imorgon",
+      "pron": "ee-MORR-on",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "yesterday",
+      "t": "igår",
+      "pron": "ee-GAWR",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "now",
+      "t": "nu",
+      "pron": "noo",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "day",
+      "t": "dag",
+      "pron": "dahg",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "night",
+      "t": "natt",
+      "pron": "natt",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "morning",
+      "t": "morgon",
+      "pron": "MORR-on",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "evening",
+      "t": "kväll",
+      "pron": "kvell",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to eat",
+      "t": "äta",
+      "pron": "AI-tah",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to drink",
+      "t": "dricka",
+      "pron": "DRICK-ah",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to go",
+      "t": "gå",
+      "pron": "gaw",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to come",
+      "t": "komma",
+      "pron": "KOMM-ah",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to want",
+      "t": "vilja",
+      "pron": "VIL-yah",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to have",
+      "t": "ha",
+      "pron": "hah",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to speak",
+      "t": "tala",
+      "pron": "TAH-lah",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to see",
+      "t": "se",
+      "pron": "seh",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to buy",
+      "t": "köpa",
+      "pron": "SHUR-pah",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to know",
+      "t": "veta",
+      "pron": "VEE-tah",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "banana",
+      "t": "banan",
+      "pron": "bah-NAHN",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "apple",
+      "t": "äpple",
+      "pron": "EPP-leh",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "orange",
+      "t": "apelsin",
+      "pron": "ah-pel-SEEN",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "strawberry",
+      "t": "jordgubbe",
+      "pron": "YOORD-goob-eh",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "watermelon",
+      "t": "vattenmelon",
+      "pron": "VATT-en-meh-loon",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "mango",
+      "t": "mango",
+      "pron": "MANG-oo",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "grape",
+      "t": "vindruva",
+      "pron": "VEEN-droo-vah",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "pineapple",
+      "t": "ananas",
+      "pron": "AH-nah-nass",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "lime",
+      "t": "lime",
+      "pron": "lime",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "coconut",
+      "t": "kokosnöt",
+      "pron": "KOO-koos-nurt",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "dog",
+      "t": "hund",
+      "pron": "hoond",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "cat",
+      "t": "katt",
+      "pron": "katt",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "bird",
+      "t": "fågel",
+      "pron": "FAW-gel",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "fish",
+      "t": "fisk",
+      "pron": "fisk",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "horse",
+      "t": "häst",
+      "pron": "hest",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "cow",
+      "t": "ko",
+      "pron": "koo",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "chicken",
+      "t": "höna",
+      "pron": "HUR-nah",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "pig",
+      "t": "gris",
+      "pron": "grees",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "snake",
+      "t": "orm",
+      "pron": "orm",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "buffalo",
+      "t": "buffel",
+      "pron": "BOOFF-el",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "hospital",
+      "t": "sjukhus",
+      "pron": "SHOOK-hoos",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "police station",
+      "t": "polisstation",
+      "pron": "poo-LEES-stah-shoon",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "pharmacy",
+      "t": "apotek",
+      "pron": "ah-poo-TEEK",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "bank",
+      "t": "bank",
+      "pron": "bank",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "market",
+      "t": "marknad",
+      "pron": "MARK-nahd",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "park",
+      "t": "park",
+      "pron": "park",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "temple",
+      "t": "tempel",
+      "pron": "TEM-pel",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "restaurant",
+      "t": "restaurang",
+      "pron": "res-tah-RANG",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "beach",
+      "t": "strand",
+      "pron": "strand",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "supermarket",
+      "t": "stormarknad",
+      "pron": "STOOR-mark-nahd",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "embassy",
+      "t": "ambassad",
+      "pron": "am-bah-SAHD",
+      "ex": ""
+    }
+  ],
+  "culture": [
+    {
+      "topic": "Fika",
+      "tip": "'Fika' is the sacred coffee-and-something-sweet break, often with a cinnamon bun. It's social, not just caffeine — say yes if you're invited."
+    },
+    {
+      "topic": "Lagom",
+      "tip": "'Lagom' means 'just the right amount' — not too much, not too little. This ideal of moderation and balance runs through daily life."
+    },
+    {
+      "topic": "Take a number",
+      "tip": "At pharmacies, bakeries, and many counters you take a paper number ('kölapp') and wait your turn. Look for the ticket machine on the way in."
+    },
+    {
+      "topic": "Shoes off",
+      "tip": "Always take your shoes off when entering someone's home unless told otherwise. It's a firm and near-universal custom."
+    },
+    {
+      "topic": "Cashless & Swish",
+      "tip": "Sweden is nearly cashless — cards work almost everywhere and locals pay each other with the Swish app. Many places won't accept cash at all."
+    },
+    {
+      "topic": "Punctuality",
+      "tip": "Being on time is expected for both work and social plans. If you'll be even a few minutes late, send a quick message."
+    },
+    {
+      "topic": "Allemansrätten",
+      "tip": "The 'right of public access' lets anyone roam, hike, and camp on most open land. Respect it: don't disturb, don't destroy, and pack out your trash."
+    },
+    {
+      "topic": "Personal space",
+      "tip": "Swedes value quiet and personal space. Queues are orderly, voices stay low on public transport, and small talk with strangers is uncommon."
+    }
+  ],
+  "pronunciation": [
+    {
+      "sound": "sj / skj / stj",
+      "desc": "The famous Swedish sound — a breathy 'hw' or 'sh' made far back in the mouth. Varies by region.",
+      "ex": "sju",
+      "exPron": "hwoo"
+    },
+    {
+      "sound": "sk (before e/i/y/ä/ö)",
+      "desc": "Softens to the same sh/hw sound; before other vowels it stays a hard 'sk'.",
+      "ex": "sköld",
+      "exPron": "shurld"
+    },
+    {
+      "sound": "k (before e/i/y/ä/ö)",
+      "desc": "Softens to a 'sh'-like sound (like the start of 'shoe').",
+      "ex": "kyckling",
+      "exPron": "SHICK-ling"
+    },
+    {
+      "sound": "g (before e/i/y/ä/ö)",
+      "desc": "Softens to a 'y' sound.",
+      "ex": "ge",
+      "exPron": "yeh"
+    },
+    {
+      "sound": "å",
+      "desc": "Like the 'aw' in 'law' or 'more'.",
+      "ex": "gå",
+      "exPron": "gaw"
+    },
+    {
+      "sound": "ä",
+      "desc": "An open 'eh', like the 'e' in 'bed' (a bit more open before r).",
+      "ex": "här",
+      "exPron": "hair"
+    },
+    {
+      "sound": "ö",
+      "desc": "A rounded 'ur' — say 'er' with your lips pushed forward and rounded.",
+      "ex": "öl",
+      "exPron": "url"
+    },
+    {
+      "sound": "u",
+      "desc": "A tight, rounded 'ew' — not the English 'oo'. Purse your lips.",
+      "ex": "hus",
+      "exPron": "hoos"
+    },
+    {
+      "sound": "y",
+      "desc": "Say 'ee' with tightly rounded lips — between English 'ee' and 'ew'.",
+      "ex": "ny",
+      "exPron": "new"
+    },
+    {
+      "sound": "Pitch accent",
+      "desc": "Swedish has a musical up-and-down tone; some words differ only by melody (anden = 'the duck' vs 'the spirit').",
+      "ex": "anden",
+      "exPron": "AN-den"
+    },
+    {
+      "sound": "rs",
+      "desc": "When 'r' meets 's', they merge into a 'sh' sound.",
+      "ex": "kurs",
+      "exPron": "koosh"
+    },
+    {
+      "sound": "Long vs short vowels",
+      "desc": "A stressed vowel is long before one consonant, short before two. This changes the whole word.",
+      "ex": "vit vs vitt",
+      "exPron": "veet / vitt"
+    }
+  ],
+  "classifiers": [],
+  "grammar": [
+    {
+      "topic": "en / ett",
+      "detail": "'a / an' has two genders: 'en' (common, ~80% of nouns) and 'ett' (neuter). Learn every noun with its article.",
+      "ex": "en bil / ett hus",
+      "exPron": "en beel / ett hoos"
+    },
+    {
+      "topic": "The definite suffix",
+      "detail": "'the' is not a separate word — it's tacked on the end: -en/-et (and -na in plural). en bil -> bilen (the car); ett hus -> huset (the house).",
+      "ex": "bilen / huset",
+      "exPron": "BEEL-en / HOO-set"
+    },
+    {
+      "topic": "Verb comes second (V2)",
+      "detail": "In a normal statement the verb is always the second element; the rest reorders around it.",
+      "ex": "Idag åker jag hem",
+      "exPron": "ee-DAHG AW-ker yah hem"
+    },
+    {
+      "topic": "Question inversion",
+      "detail": "For yes/no questions, just swap the subject and verb.",
+      "ex": "Talar du svenska?",
+      "exPron": "TAH-lar doo SVEN-skah"
+    },
+    {
+      "topic": "Plural groups",
+      "detail": "Plurals vary by group: -or, -ar, -er, -n, or no ending. en flicka -> flickor; ett äpple -> äpplen.",
+      "ex": "flickor / äpplen",
+      "exPron": "FLICK-oor / EPP-len"
+    },
+    {
+      "topic": "No continuous tense",
+      "detail": "There's no '-ing' form. 'Jag äter' means both 'I eat' and 'I am eating'.",
+      "ex": "Jag äter nu",
+      "exPron": "yah AI-ter noo"
+    },
+    {
+      "topic": "Adjective agreement",
+      "detail": "Adjectives add -t with ett-words and -a in the plural or the definite form.",
+      "ex": "en röd bil / ett rött hus",
+      "exPron": "en rurd beel / ett rurt hoos"
+    },
+    {
+      "topic": "Double definite",
+      "detail": "With 'the + adjective + noun' you mark it twice: the article 'den/det/de' AND the noun suffix.",
+      "ex": "den röda bilen",
+      "exPron": "den RUR-dah BEEL-en"
+    },
+    {
+      "topic": "Possessives",
+      "detail": "min/mitt/mina (my), din/ditt/dina (your) agree with the noun's gender and number.",
+      "ex": "min bil / mitt hus",
+      "exPron": "min beel / mitt hoos"
+    },
+    {
+      "topic": "The s-genitive",
+      "detail": "Possession just adds -s (no apostrophe): Annas bok = Anna's book.",
+      "ex": "Annas bok",
+      "exPron": "ANN-ass book"
+    }
+  ],
+  "expressions": [
+    {
+      "en": "Of course!",
+      "t": "Självklart!",
+      "pron": "SHELV-klart",
+      "st": "verified"
+    },
+    {
+      "en": "Really?",
+      "t": "Verkligen?",
+      "pron": "VAIRK-lee-en",
+      "st": "verified"
+    },
+    {
+      "en": "Me too",
+      "t": "Jag också",
+      "pron": "yah OK-so",
+      "st": "verified"
+    },
+    {
+      "en": "I agree",
+      "t": "Jag håller med",
+      "pron": "yah HOLL-er meed",
+      "st": "verified"
+    },
+    {
+      "en": "I don't know",
+      "t": "Jag vet inte",
+      "pron": "yah veet IN-teh",
+      "st": "verified"
+    },
+    {
+      "en": "I think so",
+      "t": "Jag tror det",
+      "pron": "yah troor deh",
+      "st": "verified"
+    },
+    {
+      "en": "It depends",
+      "t": "Det beror på",
+      "pron": "deh beh-ROOR paw",
+      "st": "verified"
+    },
+    {
+      "en": "Roughly / more or less",
+      "t": "Mer eller mindre",
+      "pron": "meer ELL-er MIN-dreh",
+      "st": "verified"
+    },
+    {
+      "en": "Don't worry",
+      "t": "Oroa dig inte",
+      "pron": "OO-roo-ah day IN-teh",
+      "st": "verified"
+    },
+    {
+      "en": "Never mind / it's ok",
+      "t": "Det gör inget",
+      "pron": "deh yur ING-et",
+      "st": "verified"
+    },
+    {
+      "en": "What a shame",
+      "t": "Vad synd",
+      "pron": "vahd synd",
+      "st": "verified"
+    },
+    {
+      "en": "Great!",
+      "t": "Toppen!",
+      "pron": "TOPP-en",
+      "st": "verified"
+    },
+    {
+      "en": "Good luck",
+      "t": "Lycka till",
+      "pron": "LYCK-ah till",
+      "st": "verified"
+    },
+    {
+      "en": "Congratulations",
+      "t": "Grattis",
+      "pron": "GRATT-iss",
+      "st": "verified"
+    },
+    {
+      "en": "Welcome",
+      "t": "Välkommen",
+      "pron": "vel-KOMM-en",
+      "st": "verified"
+    },
+    {
+      "en": "What's wrong?",
+      "t": "Vad är det?",
+      "pron": "vahd air deh",
+      "st": "verified"
+    },
+    {
+      "en": "Maybe",
+      "t": "Kanske",
+      "pron": "KAN-sheh",
+      "st": "verified"
+    },
+    {
+      "en": "OK / Alright",
+      "t": "Okej",
+      "pron": "oo-KAY",
+      "st": "verified"
+    },
+    {
+      "en": "Let's go!",
+      "t": "Nu kör vi!",
+      "pron": "noo shur vee",
+      "st": "verified"
+    },
+    {
+      "en": "Hurry up!",
+      "t": "Skynda dig!",
+      "pron": "SHIN-dah day",
+      "st": "verified"
+    },
+    {
+      "en": "Calm down",
+      "t": "Lugna dig",
+      "pron": "LOONG-nah day",
+      "st": "verified"
+    },
+    {
+      "en": "No problem",
+      "t": "Inga problem",
+      "pron": "ING-ah proo-BLEEM",
+      "st": "verified"
+    },
+    {
+      "en": "Thank you",
+      "t": "Tack",
+      "pron": "tack",
+      "st": "verified"
+    },
+    {
+      "en": "You're welcome",
+      "t": "Varsågod",
+      "pron": "VAR-shaw-good",
+      "st": "verified"
+    },
+    {
+      "en": "Sorry / excuse me",
+      "t": "Ursäkta",
+      "pron": "oo-SHEK-tah",
+      "st": "verified"
+    }
+  ],
+  "questions": [
+    {
+      "en": "How much is it?",
+      "t": "Hur mycket kostar det?",
+      "pron": "hoor MYCK-eh KOSS-tar deh",
+      "st": "verified"
+    },
+    {
+      "en": "Where is the bathroom?",
+      "t": "Var är toaletten?",
+      "pron": "vahr air too-ah-LETT-en",
+      "st": "verified"
+    },
+    {
+      "en": "Where is...?",
+      "t": "Var är...?",
+      "pron": "vahr air",
+      "st": "verified"
+    },
+    {
+      "en": "Do you have...?",
+      "t": "Har du...?",
+      "pron": "hahr doo",
+      "st": "verified"
+    },
+    {
+      "en": "What is this?",
+      "t": "Vad är det här?",
+      "pron": "vahd air deh HAIR",
+      "st": "verified"
+    },
+    {
+      "en": "What time is it?",
+      "t": "Vad är klockan?",
+      "pron": "vahd air KLOCK-an",
+      "st": "verified"
+    },
+    {
+      "en": "How do I get to...?",
+      "t": "Hur kommer jag till...?",
+      "pron": "hoor KOMM-er yah till",
+      "st": "verified"
+    },
+    {
+      "en": "Is it far?",
+      "t": "Är det långt?",
+      "pron": "air deh longt",
+      "st": "verified"
+    },
+    {
+      "en": "Can you help me?",
+      "t": "Kan du hjälpa mig?",
+      "pron": "kan doo YEL-pah may",
+      "st": "verified"
+    },
+    {
+      "en": "Do you speak English?",
+      "t": "Talar du engelska?",
+      "pron": "TAH-lar doo ENG-el-skah",
+      "st": "verified"
+    },
+    {
+      "en": "Where can I get a taxi?",
+      "t": "Var kan jag få en taxi?",
+      "pron": "vahr kan yah faw en TAX-ee",
+      "st": "verified"
+    },
+    {
+      "en": "The bill, please?",
+      "t": "Kan jag få notan?",
+      "pron": "kan yah faw NOO-tan",
+      "st": "verified"
+    },
+    {
+      "en": "Can I pay by card?",
+      "t": "Kan jag betala med kort?",
+      "pron": "kan yah beh-TAH-lah meed koort",
+      "st": "verified"
+    },
+    {
+      "en": "Is there wifi?",
+      "t": "Finns det wifi?",
+      "pron": "finns deh VEE-fee",
+      "st": "verified"
+    },
+    {
+      "en": "What's your name?",
+      "t": "Vad heter du?",
+      "pron": "vahd HEE-ter doo",
+      "st": "verified"
+    },
+    {
+      "en": "How much per night?",
+      "t": "Hur mycket per natt?",
+      "pron": "hoor MYCK-eh pair natt",
+      "st": "verified"
+    },
+    {
+      "en": "Where is the bus station?",
+      "t": "Var ligger busstationen?",
+      "pron": "vahr LIGG-er BOOSS-stah-shoo-nen",
+      "st": "verified"
+    },
+    {
+      "en": "Can you take a photo?",
+      "t": "Kan du ta en bild?",
+      "pron": "kan doo tah en bild",
+      "st": "verified"
+    },
+    {
+      "en": "What do you recommend?",
+      "t": "Vad rekommenderar du?",
+      "pron": "vahd reh-koo-men-DEE-rar doo",
+      "st": "verified"
+    },
+    {
+      "en": "I would like...",
+      "t": "Jag skulle vilja ha...",
+      "pron": "yah SKOOL-eh VIL-yah hah",
+      "st": "verified"
+    }
+  ]
+}

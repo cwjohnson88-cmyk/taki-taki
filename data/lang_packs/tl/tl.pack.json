@@ -1,0 +1,1437 @@
+{
+  "code": "tl",
+  "name": "Tagalog",
+  "nativeName": "Tagalog",
+  "script": "latin",
+  "mtCode": "tl",
+  "version": 1,
+  "pronLabel": "Sounds",
+  "grammarLabel": "Grammar",
+  "audio": true,
+  "needsReview": false,
+  "asr": {},
+  "phrasebook": [],
+  "survival": [],
+  "numbers": [
+    {
+      "v": 0,
+      "w": "wala",
+      "pron": "wa-LA",
+      "note": "Spanish 'sero' also used; 'wala' means none/zero"
+    },
+    {
+      "v": 1,
+      "w": "isa",
+      "pron": "i-SA",
+      "note": "Spanish 'uno' used for prices/time"
+    },
+    {
+      "v": 2,
+      "w": "dalawa",
+      "pron": "da-la-WA",
+      "note": "Spanish 'dos' used for prices/time"
+    },
+    {
+      "v": 3,
+      "w": "tatlo",
+      "pron": "tat-LO",
+      "note": "Spanish 'tres' used for prices/time"
+    },
+    {
+      "v": 4,
+      "w": "apat",
+      "pron": "A-pat",
+      "note": "Spanish 'kwatro' used for prices/time"
+    },
+    {
+      "v": 5,
+      "w": "lima",
+      "pron": "li-MA",
+      "note": "Spanish 'singko' used for prices/time"
+    },
+    {
+      "v": 6,
+      "w": "anim",
+      "pron": "A-nim",
+      "note": "Spanish 'sais' used for prices/time"
+    },
+    {
+      "v": 7,
+      "w": "pito",
+      "pron": "pi-TO",
+      "note": "Spanish 'siyete' used for prices/time"
+    },
+    {
+      "v": 8,
+      "w": "walo",
+      "pron": "wa-LO",
+      "note": "Spanish 'otso' used for prices/time"
+    },
+    {
+      "v": 9,
+      "w": "siyam",
+      "pron": "si-YAM",
+      "note": "Spanish 'nwebe' used for prices/time"
+    },
+    {
+      "v": 10,
+      "w": "sampu",
+      "pron": "sam-PU",
+      "note": "Spanish 'diyes' used for prices/time"
+    },
+    {
+      "v": 11,
+      "w": "labing-isa",
+      "pron": "LA-bing i-SA",
+      "note": "Spanish 'onse'"
+    },
+    {
+      "v": 12,
+      "w": "labindalawa",
+      "pron": "LA-bin-da-la-WA",
+      "note": "Spanish 'dose'"
+    },
+    {
+      "v": 13,
+      "w": "labintatlo",
+      "pron": "LA-bin-tat-LO",
+      "note": "Spanish 'trese'"
+    },
+    {
+      "v": 14,
+      "w": "labing-apat",
+      "pron": "LA-bing A-pat",
+      "note": "Spanish 'katorse'"
+    },
+    {
+      "v": 15,
+      "w": "labinlima",
+      "pron": "LA-bin-li-MA",
+      "note": "Spanish 'kinse'"
+    },
+    {
+      "v": 16,
+      "w": "labing-anim",
+      "pron": "LA-bing A-nim",
+      "note": "Spanish 'disisais'"
+    },
+    {
+      "v": 17,
+      "w": "labimpito",
+      "pron": "LA-bim-pi-TO",
+      "note": "Spanish 'disisiyete'"
+    },
+    {
+      "v": 18,
+      "w": "labingwalo",
+      "pron": "LA-bing-wa-LO",
+      "note": "Spanish 'disiotso'"
+    },
+    {
+      "v": 19,
+      "w": "labinsiyam",
+      "pron": "LA-bin-si-YAM",
+      "note": "Spanish 'disinwebe'"
+    },
+    {
+      "v": 20,
+      "w": "dalawampu",
+      "pron": "da-la-wam-PU",
+      "note": "Spanish 'beynte'"
+    },
+    {
+      "v": 30,
+      "w": "tatlumpu",
+      "pron": "tat-lum-PU",
+      "note": "Spanish 'treynta'"
+    },
+    {
+      "v": 40,
+      "w": "apatnapu",
+      "pron": "A-pat-na-PU",
+      "note": "Spanish 'kwarenta'"
+    },
+    {
+      "v": 50,
+      "w": "limampu",
+      "pron": "li-mam-PU",
+      "note": "Spanish 'singkwenta'"
+    },
+    {
+      "v": 60,
+      "w": "animnapu",
+      "pron": "A-nim-na-PU",
+      "note": "Spanish 'sesenta'"
+    },
+    {
+      "v": 70,
+      "w": "pitumpu",
+      "pron": "pi-tum-PU",
+      "note": "Spanish 'setenta'"
+    },
+    {
+      "v": 80,
+      "w": "walumpu",
+      "pron": "wa-lum-PU",
+      "note": "Spanish 'otsenta'"
+    },
+    {
+      "v": 90,
+      "w": "siyamnapu",
+      "pron": "si-yam-na-PU",
+      "note": "Spanish 'nobenta'"
+    },
+    {
+      "v": 100,
+      "w": "isang daan",
+      "pron": "I-sang da-AN",
+      "note": "Spanish 'siyento' used for prices"
+    },
+    {
+      "v": 1000,
+      "w": "isang libo",
+      "pron": "I-sang LI-bo",
+      "note": "Spanish 'mil' used for prices"
+    },
+    {
+      "v": 1000000,
+      "w": "isang milyon",
+      "pron": "I-sang mil-YON",
+      "note": "From Spanish 'millon'"
+    }
+  ],
+  "alphabet": [
+    {
+      "c": "A a",
+      "name": "ey",
+      "pron": "ay",
+      "snd": "ah",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "B b",
+      "name": "bi",
+      "pron": "bee",
+      "snd": "b",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "C c",
+      "name": "si",
+      "pron": "see",
+      "snd": "s / k (loanwords)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "D d",
+      "name": "di",
+      "pron": "dee",
+      "snd": "d",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "E e",
+      "name": "i",
+      "pron": "ee",
+      "snd": "eh",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "F f",
+      "name": "ef",
+      "pron": "ef",
+      "snd": "f (loanwords)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "G g",
+      "name": "dyi",
+      "pron": "jee",
+      "snd": "g (hard)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "H h",
+      "name": "eyts",
+      "pron": "aychs",
+      "snd": "h",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "I i",
+      "name": "ay",
+      "pron": "eye",
+      "snd": "ee",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "J j",
+      "name": "dyey",
+      "pron": "jay",
+      "snd": "dy / h (loanwords)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "K k",
+      "name": "key",
+      "pron": "key",
+      "snd": "k",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "L l",
+      "name": "el",
+      "pron": "el",
+      "snd": "l",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "M m",
+      "name": "em",
+      "pron": "em",
+      "snd": "m",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "N n",
+      "name": "en",
+      "pron": "en",
+      "snd": "n",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "O o",
+      "name": "o",
+      "pron": "oh",
+      "snd": "oh",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "P p",
+      "name": "pi",
+      "pron": "pee",
+      "snd": "p",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Q q",
+      "name": "kyu",
+      "pron": "kyoo",
+      "snd": "k / kw (loanwords)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "R r",
+      "name": "ar",
+      "pron": "ahr",
+      "snd": "r (tapped)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "S s",
+      "name": "es",
+      "pron": "es",
+      "snd": "s",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "T t",
+      "name": "ti",
+      "pron": "tee",
+      "snd": "t",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "U u",
+      "name": "yu",
+      "pron": "yoo",
+      "snd": "oo",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "V v",
+      "name": "vi",
+      "pron": "vee",
+      "snd": "v (loanwords)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "W w",
+      "name": "dobolyu",
+      "pron": "DA-bol-yoo",
+      "snd": "w",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "X x",
+      "name": "eks",
+      "pron": "eks",
+      "snd": "ks (loanwords)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Y y",
+      "name": "way",
+      "pron": "why",
+      "snd": "y",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Z z",
+      "name": "zi",
+      "pron": "zee",
+      "snd": "z (loanwords)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Ñ ñ",
+      "name": "enye",
+      "pron": "en-YEH",
+      "snd": "ny (from Spanish)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "NG ng",
+      "name": "enji / nang",
+      "pron": "EN-jee",
+      "snd": "ng (single nasal sound)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    }
+  ],
+  "vocab": [
+    {
+      "deck": "Food & drink",
+      "en": "water",
+      "t": "tubig",
+      "pron": "TU-big",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "coffee",
+      "t": "kape",
+      "pron": "ka-PE",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "tea",
+      "t": "tsaa",
+      "pron": "tsa-A",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "beer",
+      "t": "serbesa",
+      "pron": "ser-BE-sa",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "chicken",
+      "t": "manok",
+      "pron": "ma-NOK",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "meat",
+      "t": "karne",
+      "pron": "kar-NE",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "bread",
+      "t": "tinapay",
+      "pron": "ti-na-PAY",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "rice (cooked)",
+      "t": "kanin",
+      "pron": "KA-nin",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "egg",
+      "t": "itlog",
+      "pron": "it-LOG",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "noodle soup",
+      "t": "mami",
+      "pron": "MA-mi",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "milk",
+      "t": "gatas",
+      "pron": "GA-tas",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "fish",
+      "t": "isda",
+      "pron": "is-DA",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "where?",
+      "t": "saan?",
+      "pron": "sa-AN",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "bathroom",
+      "t": "banyo",
+      "pron": "BAN-yo",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "street",
+      "t": "kalye",
+      "pron": "KAL-ye",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "bus",
+      "t": "bus",
+      "pron": "bas",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "train",
+      "t": "tren",
+      "pron": "tren",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "ticket",
+      "t": "tiket",
+      "pron": "TI-ket",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "airport",
+      "t": "paliparan",
+      "pron": "pa-li-PA-ran",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "hotel",
+      "t": "otel",
+      "pron": "o-TEL",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "left",
+      "t": "kaliwa",
+      "pron": "ka-li-WA",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "right",
+      "t": "kanan",
+      "pron": "KA-nan",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "here",
+      "t": "dito",
+      "pron": "DI-to",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "there",
+      "t": "doon",
+      "pron": "do-ON",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "today",
+      "t": "ngayon",
+      "pron": "nga-YON",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "tomorrow",
+      "t": "bukas",
+      "pron": "BU-kas",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "yesterday",
+      "t": "kahapon",
+      "pron": "ka-HA-pon",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "now",
+      "t": "ngayon",
+      "pron": "nga-YON",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "day",
+      "t": "araw",
+      "pron": "A-raw",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "night",
+      "t": "gabi",
+      "pron": "ga-BI",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "morning",
+      "t": "umaga",
+      "pron": "u-MA-ga",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "evening",
+      "t": "gabi",
+      "pron": "ga-BI",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to eat",
+      "t": "kumain",
+      "pron": "ku-MA-in",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to drink",
+      "t": "uminom",
+      "pron": "u-mi-NOM",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to go",
+      "t": "pumunta",
+      "pron": "pu-mun-TA",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to come",
+      "t": "dumating",
+      "pron": "du-ma-TING",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to want",
+      "t": "gusto",
+      "pron": "gus-TO",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to have",
+      "t": "magkaroon",
+      "pron": "mag-ka-ro-ON",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to speak",
+      "t": "magsalita",
+      "pron": "mag-sa-li-TA",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to see",
+      "t": "makita",
+      "pron": "ma-KI-ta",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to buy",
+      "t": "bumili",
+      "pron": "bu-mi-LI",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to know",
+      "t": "malaman",
+      "pron": "ma-LA-man",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "banana",
+      "t": "saging",
+      "pron": "SA-ging",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "apple",
+      "t": "mansanas",
+      "pron": "man-SA-nas",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "orange",
+      "t": "dalandan",
+      "pron": "da-lan-DAN",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "strawberry",
+      "t": "istroberi",
+      "pron": "is-tro-BE-ri",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "watermelon",
+      "t": "pakwan",
+      "pron": "pak-WAN",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "mango",
+      "t": "mangga",
+      "pron": "MANG-ga",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "grape",
+      "t": "ubas",
+      "pron": "U-bas",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "pineapple",
+      "t": "pinya",
+      "pron": "PIN-ya",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "lime",
+      "t": "dayap",
+      "pron": "DA-yap",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "coconut",
+      "t": "niyog",
+      "pron": "ni-YOG",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "dog",
+      "t": "aso",
+      "pron": "A-so",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "cat",
+      "t": "pusa",
+      "pron": "PU-sa",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "bird",
+      "t": "ibon",
+      "pron": "I-bon",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "fish",
+      "t": "isda",
+      "pron": "is-DA",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "horse",
+      "t": "kabayo",
+      "pron": "ka-BA-yo",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "cow",
+      "t": "baka",
+      "pron": "BA-ka",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "chicken",
+      "t": "manok",
+      "pron": "ma-NOK",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "pig",
+      "t": "baboy",
+      "pron": "BA-boy",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "snake",
+      "t": "ahas",
+      "pron": "A-has",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "buffalo",
+      "t": "kalabaw",
+      "pron": "ka-la-BAW",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "hospital",
+      "t": "ospital",
+      "pron": "os-pi-TAL",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "police station",
+      "t": "himpilan ng pulis",
+      "pron": "him-PI-lan nang pu-LIS",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "pharmacy",
+      "t": "botika",
+      "pron": "bo-TI-ka",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "bank",
+      "t": "bangko",
+      "pron": "BANG-ko",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "market",
+      "t": "palengke",
+      "pron": "pa-LENG-ke",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "park",
+      "t": "parke",
+      "pron": "PAR-ke",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "temple",
+      "t": "templo",
+      "pron": "TEM-plo",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "restaurant",
+      "t": "restawran",
+      "pron": "res-taw-RAN",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "beach",
+      "t": "dalampasigan",
+      "pron": "da-lam-pa-SI-gan",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "supermarket",
+      "t": "supermarket",
+      "pron": "SU-per-mar-ket",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "embassy",
+      "t": "embahada",
+      "pron": "em-ba-HA-da",
+      "ex": ""
+    }
+  ],
+  "culture": [
+    {
+      "topic": "Po and opo",
+      "tip": "Add 'po' to sentences and say 'opo' for 'yes' when speaking to elders or anyone older — it signals respect and is expected, not optional."
+    },
+    {
+      "topic": "Mano",
+      "tip": "To greet an elder respectfully, take the back of their hand and touch it to your forehead. This gesture is called 'mano' or 'pagmamano'."
+    },
+    {
+      "topic": "Hospitality",
+      "tip": "Filipinos are famously warm and generous. You'll often be offered food or drink — accepting even a little is polite, and hosts may insist you eat more."
+    },
+    {
+      "topic": "Filipino time",
+      "tip": "Social gatherings often start later than the stated time; arriving 15-30 minutes late to casual events is common. Business and flights, though, run on the clock."
+    },
+    {
+      "topic": "Pointing with lips",
+      "tip": "People often point by pursing their lips toward something rather than using a finger. Watch for it when asking directions."
+    },
+    {
+      "topic": "Shoes off",
+      "tip": "Remove your shoes before entering many homes. Look for a pile of footwear at the door and follow suit."
+    },
+    {
+      "topic": "Fiestas and faith",
+      "tip": "The Philippines is majority Catholic, and towns hold vibrant annual fiestas honoring their patron saint — expect processions, food, and open houses welcoming visitors."
+    },
+    {
+      "topic": "Tipping and Taglish",
+      "tip": "Tipping isn't mandatory but rounding up or leaving small change ('tip') is appreciated. Locals freely mix English and Tagalog ('Taglish'), so feel free to use English words too."
+    }
+  ],
+  "pronunciation": [
+    {
+      "sound": "Read as written",
+      "desc": "Tagalog is highly phonetic — words are pronounced exactly as spelled, so once you know the letters you can read anything.",
+      "ex": "salamat",
+      "exPron": "sa-la-MAT"
+    },
+    {
+      "sound": "Pure vowels",
+      "desc": "The five vowels a, e, i, o, u are pure and short, Spanish-style: a='ah', e='eh', i='ee', o='oh', u='oo'. No silent or gliding vowels.",
+      "ex": "araw",
+      "exPron": "A-raw"
+    },
+    {
+      "sound": "The NG sound",
+      "desc": "'ng' is a single nasal sound (like the end of English 'sing') and can start a word — practice saying it up front.",
+      "ex": "ngipin",
+      "exPron": "NGI-pin"
+    },
+    {
+      "sound": "Glottal stop",
+      "desc": "A tiny catch in the throat can end a word (marked in dictionaries but not always written). It separates otherwise identical words.",
+      "ex": "bata",
+      "exPron": "ba-TA"
+    },
+    {
+      "sound": "Stress matters",
+      "desc": "Stress can change meaning entirely. 'BA-ba' (chin) versus 'ba-BA' (to go down) — put the emphasis where shown.",
+      "ex": "baba",
+      "exPron": "ba-BA"
+    },
+    {
+      "sound": "Hard G",
+      "desc": "'g' is always hard as in 'go', never soft like in 'gem'.",
+      "ex": "gabi",
+      "exPron": "ga-BI"
+    },
+    {
+      "sound": "Tapped R",
+      "desc": "'r' is a light tap of the tongue, similar to Spanish, not the English gliding r.",
+      "ex": "araw",
+      "exPron": "A-raw"
+    },
+    {
+      "sound": "F, V, Z",
+      "desc": "Native Tagalog has no f, v, or z sounds — they appear only in loanwords and are often softened toward p, b, and s.",
+      "ex": "kape",
+      "exPron": "ka-PE"
+    },
+    {
+      "sound": "The 'po' particle",
+      "desc": "'po' is not a word you translate but a short politeness marker you sprinkle in; say it lightly as 'poh'.",
+      "ex": "Salamat po",
+      "exPron": "sa-la-MAT po"
+    },
+    {
+      "sound": "Even syllables",
+      "desc": "Syllables are clear and evenly timed; don't swallow endings the way English does. Each vowel gets its own beat.",
+      "ex": "maganda",
+      "exPron": "ma-gan-DA"
+    }
+  ],
+  "classifiers": [],
+  "grammar": [
+    {
+      "topic": "Verb comes first",
+      "detail": "Tagalog word order is usually verb-first (VSO): the verb starts the sentence, then the doer and the rest.",
+      "ex": "Kumain ako ng kanin",
+      "exPron": "ku-MA-in a-KO nang KA-nin"
+    },
+    {
+      "topic": "Markers ang / ng / sa",
+      "detail": "Little words mark roles: 'ang' marks the focus/subject, 'ng' marks the object or possessor, 'sa' marks location or direction.",
+      "ex": "Kumain ang bata ng mansanas",
+      "exPron": "ku-MA-in ang ba-TA nang man-SA-nas"
+    },
+    {
+      "topic": "Focus system",
+      "detail": "Verbs change form to spotlight who or what the sentence is about (doer, object, place). This 'focus' is the heart of Tagalog and shifts the affixes.",
+      "ex": "Binili ko ang libro",
+      "exPron": "bi-ni-LI ko ang lib-RO"
+    },
+    {
+      "topic": "No gender",
+      "detail": "Nouns and pronouns have no gender — 'siya' means both he and she.",
+      "ex": "Maganda siya",
+      "exPron": "ma-gan-DA si-YA"
+    },
+    {
+      "topic": "Po and ho",
+      "detail": "Insert 'po' (or the softer 'ho') into a sentence to be polite or respectful, especially with elders.",
+      "ex": "Salamat po",
+      "exPron": "sa-la-MAT po"
+    },
+    {
+      "topic": "Pronouns",
+      "detail": "Core pronouns: ako (I), ikaw/ka (you), siya (he/she), tayo/kami (we), kayo (you all), sila (they).",
+      "ex": "Ikaw ba?",
+      "exPron": "i-KAW ba"
+    },
+    {
+      "topic": "Aspect not tense",
+      "detail": "Verbs mark aspect, not time: completed, ongoing (incompleted), or not-yet-begun (contemplated), rather than past/present/future.",
+      "ex": "Kakain pa ako",
+      "exPron": "ka-KA-in pa a-KO"
+    },
+    {
+      "topic": "Linker na / -ng",
+      "detail": "Words are joined with the linker 'na', which becomes '-ng' after a vowel — it connects adjectives to nouns.",
+      "ex": "magandang umaga",
+      "exPron": "ma-gan-DANG u-MA-ga"
+    },
+    {
+      "topic": "May and mayroon",
+      "detail": "To say 'there is' or 'have', use 'may' before a noun, or 'mayroon' when standing more on its own.",
+      "ex": "May tanong ako",
+      "exPron": "may ta-NONG a-KO"
+    },
+    {
+      "topic": "Ma- adjectives",
+      "detail": "Many adjectives are formed with the prefix 'ma-' added to a root: ganda (beauty) becomes maganda (beautiful).",
+      "ex": "mabait",
+      "exPron": "ma-BA-it"
+    },
+    {
+      "topic": "Reduplication",
+      "detail": "Repeating a syllable or word shows plural, intensity, or ongoing action: 'araw-araw' means every day.",
+      "ex": "araw-araw",
+      "exPron": "A-raw A-raw"
+    }
+  ],
+  "expressions": [
+    {
+      "en": "Of course!",
+      "t": "Syempre!",
+      "pron": "SYEM-preh",
+      "st": "verified"
+    },
+    {
+      "en": "Really?",
+      "t": "Talaga?",
+      "pron": "ta-la-GA",
+      "st": "verified"
+    },
+    {
+      "en": "Me too",
+      "t": "Ako rin",
+      "pron": "a-KO rin",
+      "st": "verified"
+    },
+    {
+      "en": "I agree",
+      "t": "Sang-ayon ako",
+      "pron": "sang-A-yon a-KO",
+      "st": "verified"
+    },
+    {
+      "en": "I don't know",
+      "t": "Hindi ko alam",
+      "pron": "hin-DEE ko a-LAM",
+      "st": "verified"
+    },
+    {
+      "en": "I think so",
+      "t": "Sa tingin ko",
+      "pron": "sa ti-NGIN ko",
+      "st": "verified"
+    },
+    {
+      "en": "It depends",
+      "t": "Depende",
+      "pron": "de-PEN-de",
+      "st": "verified"
+    },
+    {
+      "en": "Roughly / more or less",
+      "t": "Humigit-kumulang",
+      "pron": "hu-MI-git ku-MU-lang",
+      "st": "verified"
+    },
+    {
+      "en": "Don't worry",
+      "t": "Huwag kang mag-alala",
+      "pron": "HU-wag kang mag-a-la-LA",
+      "st": "verified"
+    },
+    {
+      "en": "Never mind / it's ok",
+      "t": "Okay lang",
+      "pron": "o-KEY lang",
+      "st": "verified"
+    },
+    {
+      "en": "What a shame",
+      "t": "Sayang",
+      "pron": "SA-yang",
+      "st": "verified"
+    },
+    {
+      "en": "Great!",
+      "t": "Ang galing!",
+      "pron": "ang ga-LING",
+      "st": "verified"
+    },
+    {
+      "en": "Good luck",
+      "t": "Good luck / Suwertehin ka sana",
+      "pron": "su-wer-TE-hin ka SA-na",
+      "st": "verified"
+    },
+    {
+      "en": "Congratulations",
+      "t": "Binabati kita",
+      "pron": "bi-na-BA-ti ki-TA",
+      "st": "verified"
+    },
+    {
+      "en": "Welcome",
+      "t": "Maligayang pagdating",
+      "pron": "ma-li-GA-yang pag-da-TING",
+      "st": "verified"
+    },
+    {
+      "en": "What's wrong?",
+      "t": "Anong problema?",
+      "pron": "a-NONG prob-LE-ma",
+      "st": "verified"
+    },
+    {
+      "en": "Maybe",
+      "t": "Siguro",
+      "pron": "si-gu-RO",
+      "st": "verified"
+    },
+    {
+      "en": "OK / Alright",
+      "t": "Sige",
+      "pron": "SI-ge",
+      "st": "verified"
+    },
+    {
+      "en": "Let's go!",
+      "t": "Tara na!",
+      "pron": "ta-RA na",
+      "st": "verified"
+    },
+    {
+      "en": "Hurry up!",
+      "t": "Bilisan mo!",
+      "pron": "bi-li-SAN mo",
+      "st": "verified"
+    },
+    {
+      "en": "Calm down",
+      "t": "Kalma lang",
+      "pron": "KAL-ma lang",
+      "st": "verified"
+    },
+    {
+      "en": "No problem",
+      "t": "Walang problema",
+      "pron": "wa-LANG prob-LE-ma",
+      "st": "verified"
+    },
+    {
+      "en": "Thank you",
+      "t": "Salamat po",
+      "pron": "sa-la-MAT po",
+      "st": "verified"
+    },
+    {
+      "en": "You're welcome",
+      "t": "Walang anuman",
+      "pron": "wa-LANG a-nu-MAN",
+      "st": "verified"
+    },
+    {
+      "en": "Sorry / excuse me",
+      "t": "Pasensya na po / Excuse me po",
+      "pron": "pa-SEN-sya na po",
+      "st": "verified"
+    }
+  ],
+  "questions": [
+    {
+      "en": "How much is it?",
+      "t": "Magkano po?",
+      "pron": "mag-KA-no po",
+      "st": "verified"
+    },
+    {
+      "en": "Where is the bathroom?",
+      "t": "Nasaan po ang banyo?",
+      "pron": "na-SA-an po ang BAN-yo",
+      "st": "verified"
+    },
+    {
+      "en": "Where is...?",
+      "t": "Nasaan ang...?",
+      "pron": "na-SA-an ang",
+      "st": "verified"
+    },
+    {
+      "en": "Do you have...?",
+      "t": "Meron ba kayong...?",
+      "pron": "ME-ron ba ka-YONG",
+      "st": "verified"
+    },
+    {
+      "en": "What is this?",
+      "t": "Ano ito?",
+      "pron": "a-NO i-TO",
+      "st": "verified"
+    },
+    {
+      "en": "What time is it?",
+      "t": "Anong oras na po?",
+      "pron": "a-NONG O-ras na po",
+      "st": "verified"
+    },
+    {
+      "en": "How do I get to...?",
+      "t": "Paano pumunta sa...?",
+      "pron": "pa-A-no pu-mun-TA sa",
+      "st": "verified"
+    },
+    {
+      "en": "Is it far?",
+      "t": "Malayo ba?",
+      "pron": "ma-LA-yo ba",
+      "st": "verified"
+    },
+    {
+      "en": "Can you help me?",
+      "t": "Pwede mo ba akong tulungan?",
+      "pron": "PWE-de mo ba a-KONG tu-lu-NGAN",
+      "st": "verified"
+    },
+    {
+      "en": "Do you speak English?",
+      "t": "Marunong ka ba mag-Ingles?",
+      "pron": "ma-RU-nong ka ba mag-ing-LES",
+      "st": "verified"
+    },
+    {
+      "en": "Where can I get a taxi?",
+      "t": "Saan ako pwedeng kumuha ng taxi?",
+      "pron": "sa-AN a-KO PWE-deng ku-MU-ha nang TAK-si",
+      "st": "verified"
+    },
+    {
+      "en": "The bill, please?",
+      "t": "Yung bill po, please?",
+      "pron": "yung bill po",
+      "st": "verified"
+    },
+    {
+      "en": "Can I pay by card?",
+      "t": "Pwede bang magbayad gamit ang card?",
+      "pron": "PWE-de bang mag-BA-yad ga-MIT ang kard",
+      "st": "verified"
+    },
+    {
+      "en": "Is there wifi?",
+      "t": "May wifi ba?",
+      "pron": "may WAY-fay ba",
+      "st": "verified"
+    },
+    {
+      "en": "What's your name?",
+      "t": "Anong pangalan mo?",
+      "pron": "a-NONG pa-NGA-lan mo",
+      "st": "verified"
+    },
+    {
+      "en": "How much per night?",
+      "t": "Magkano kada gabi?",
+      "pron": "mag-KA-no KA-da ga-BI",
+      "st": "verified"
+    },
+    {
+      "en": "Where is the bus station?",
+      "t": "Nasaan ang istasyon ng bus?",
+      "pron": "na-SA-an ang is-tas-YON nang bas",
+      "st": "verified"
+    },
+    {
+      "en": "Can you take a photo?",
+      "t": "Pwede mo bang kunan ng litrato?",
+      "pron": "PWE-de mo bang KU-nan nang li-TRA-to",
+      "st": "verified"
+    },
+    {
+      "en": "What do you recommend?",
+      "t": "Ano ang inirerekomenda mo?",
+      "pron": "a-NO ang i-ni-re-re-ko-men-DA mo",
+      "st": "verified"
+    },
+    {
+      "en": "I would like...",
+      "t": "Gusto ko po ng...",
+      "pron": "gus-TO ko po nang",
+      "st": "verified"
+    }
+  ]
+}

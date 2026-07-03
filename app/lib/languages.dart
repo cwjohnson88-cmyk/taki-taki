@@ -82,6 +82,7 @@ const List<AppLanguage> kSupportedLanguages = [
   AppLanguage(code: 'en', name: 'English', nativeName: 'English', mtCode: 'en', ttsLocale: 'en-US', sttLocale: 'en_US', ocrScript: OcrScript.latin),
   AppLanguage(code: 'fr', name: 'French', nativeName: 'Français', mtCode: 'fr', ttsLocale: 'fr-FR', sttLocale: 'fr_FR', ocrScript: OcrScript.latin),
   AppLanguage(code: 'de', name: 'German', nativeName: 'Deutsch', mtCode: 'de', ttsLocale: 'de-DE', sttLocale: 'de_DE', ocrScript: OcrScript.latin),
+  AppLanguage(code: 'nl', name: 'Dutch', nativeName: 'Nederlands', mtCode: 'nl', ttsLocale: 'nl-NL', sttLocale: 'nl_NL', ocrScript: OcrScript.latin),
   AppLanguage(code: 'hi', name: 'Hindi', nativeName: 'हिन्दी', mtCode: 'hi', ttsLocale: 'hi-IN', sttLocale: 'hi_IN', ocrScript: OcrScript.devanagari),
   AppLanguage(code: 'id', name: 'Indonesian', nativeName: 'Bahasa Indonesia', mtCode: 'id', ttsLocale: 'id-ID', sttLocale: 'id_ID', ocrScript: OcrScript.latin),
   AppLanguage(code: 'it', name: 'Italian', nativeName: 'Italiano', mtCode: 'it', ttsLocale: 'it-IT', sttLocale: 'it_IT', ocrScript: OcrScript.latin),
@@ -94,6 +95,9 @@ const List<AppLanguage> kSupportedLanguages = [
   AppLanguage(code: 'th', name: 'Thai', nativeName: 'ไทย', mtCode: 'th', ttsLocale: 'th-TH', sttLocale: 'th_TH', ocrScript: OcrScript.thai),
   AppLanguage(code: 'tr', name: 'Turkish', nativeName: 'Türkçe', mtCode: 'tr', ttsLocale: 'tr-TR', sttLocale: 'tr_TR', ocrScript: OcrScript.latin),
   AppLanguage(code: 'vi', name: 'Vietnamese', nativeName: 'Tiếng Việt', mtCode: 'vi', ttsLocale: 'vi-VN', sttLocale: 'vi_VN', ocrScript: OcrScript.latin),
+  AppLanguage(code: 'sv', name: 'Swedish', nativeName: 'Svenska', mtCode: 'sv', ttsLocale: 'sv-SE', sttLocale: 'sv_SE', ocrScript: OcrScript.latin),
+  AppLanguage(code: 'pl', name: 'Polish', nativeName: 'Polski', mtCode: 'pl', ttsLocale: 'pl-PL', sttLocale: 'pl_PL', ocrScript: OcrScript.latin),
+  AppLanguage(code: 'tl', name: 'Tagalog', nativeName: 'Tagalog', mtCode: 'tl', ttsLocale: 'fil-PH', sttLocale: 'fil_PH', ocrScript: OcrScript.latin),
 ];
 
 /// Look up a language by [code]. Falls back to a best-effort latin entry for

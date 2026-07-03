@@ -1,0 +1,1397 @@
+{
+  "code": "nl",
+  "name": "Dutch",
+  "nativeName": "Nederlands",
+  "script": "latin",
+  "mtCode": "nl",
+  "version": 1,
+  "pronLabel": "Sounds",
+  "grammarLabel": "Grammar",
+  "audio": true,
+  "needsReview": false,
+  "asr": {},
+  "phrasebook": [],
+  "survival": [],
+  "numbers": [
+    {
+      "v": 0,
+      "w": "nul",
+      "pron": "nul"
+    },
+    {
+      "v": 1,
+      "w": "een",
+      "pron": "ayn"
+    },
+    {
+      "v": 2,
+      "w": "twee",
+      "pron": "tvay"
+    },
+    {
+      "v": 3,
+      "w": "drie",
+      "pron": "dree"
+    },
+    {
+      "v": 4,
+      "w": "vier",
+      "pron": "veer"
+    },
+    {
+      "v": 5,
+      "w": "vijf",
+      "pron": "vayf"
+    },
+    {
+      "v": 6,
+      "w": "zes",
+      "pron": "zes"
+    },
+    {
+      "v": 7,
+      "w": "zeven",
+      "pron": "ZAY-vun"
+    },
+    {
+      "v": 8,
+      "w": "acht",
+      "pron": "akht"
+    },
+    {
+      "v": 9,
+      "w": "negen",
+      "pron": "NAY-khun"
+    },
+    {
+      "v": 10,
+      "w": "tien",
+      "pron": "teen"
+    },
+    {
+      "v": 11,
+      "w": "elf",
+      "pron": "elf"
+    },
+    {
+      "v": 12,
+      "w": "twaalf",
+      "pron": "tvahlf"
+    },
+    {
+      "v": 13,
+      "w": "dertien",
+      "pron": "DER-teen"
+    },
+    {
+      "v": 14,
+      "w": "veertien",
+      "pron": "VAYR-teen"
+    },
+    {
+      "v": 15,
+      "w": "vijftien",
+      "pron": "VAYF-teen"
+    },
+    {
+      "v": 16,
+      "w": "zestien",
+      "pron": "ZES-teen"
+    },
+    {
+      "v": 17,
+      "w": "zeventien",
+      "pron": "ZAY-vun-teen"
+    },
+    {
+      "v": 18,
+      "w": "achttien",
+      "pron": "AKH-teen"
+    },
+    {
+      "v": 19,
+      "w": "negentien",
+      "pron": "NAY-khun-teen"
+    },
+    {
+      "v": 20,
+      "w": "twintig",
+      "pron": "TVIN-tukh",
+      "note": "21+ put the unit first: eenentwintig = \"one-and-twenty\""
+    },
+    {
+      "v": 30,
+      "w": "dertig",
+      "pron": "DER-tukh"
+    },
+    {
+      "v": 40,
+      "w": "veertig",
+      "pron": "VAYR-tukh"
+    },
+    {
+      "v": 50,
+      "w": "vijftig",
+      "pron": "VAYF-tukh"
+    },
+    {
+      "v": 60,
+      "w": "zestig",
+      "pron": "ZES-tukh"
+    },
+    {
+      "v": 70,
+      "w": "zeventig",
+      "pron": "ZAY-vun-tukh"
+    },
+    {
+      "v": 80,
+      "w": "tachtig",
+      "pron": "TAKH-tukh"
+    },
+    {
+      "v": 90,
+      "w": "negentig",
+      "pron": "NAY-khun-tukh"
+    },
+    {
+      "v": 100,
+      "w": "honderd",
+      "pron": "HON-durt"
+    },
+    {
+      "v": 1000,
+      "w": "duizend",
+      "pron": "DOW-zunt"
+    },
+    {
+      "v": 1000000,
+      "w": "miljoen",
+      "pron": "mil-YOON"
+    }
+  ],
+  "alphabet": [
+    {
+      "c": "A a",
+      "name": "a",
+      "pron": "ah",
+      "snd": "ah",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "B b",
+      "name": "be",
+      "pron": "bay",
+      "snd": "b",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "C c",
+      "name": "ce",
+      "pron": "say",
+      "snd": "s / k",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "D d",
+      "name": "de",
+      "pron": "day",
+      "snd": "d",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "E e",
+      "name": "e",
+      "pron": "ay",
+      "snd": "eh / uh",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "F f",
+      "name": "ef",
+      "pron": "ef",
+      "snd": "f",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "G g",
+      "name": "ge",
+      "pron": "khay",
+      "snd": "kh (throaty)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "H h",
+      "name": "ha",
+      "pron": "hah",
+      "snd": "h",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "I i",
+      "name": "i",
+      "pron": "ee",
+      "snd": "ih / ee",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "J j",
+      "name": "je",
+      "pron": "yay",
+      "snd": "y",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "K k",
+      "name": "ka",
+      "pron": "kah",
+      "snd": "k",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "L l",
+      "name": "el",
+      "pron": "el",
+      "snd": "l",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "M m",
+      "name": "em",
+      "pron": "em",
+      "snd": "m",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "N n",
+      "name": "en",
+      "pron": "en",
+      "snd": "n",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "O o",
+      "name": "o",
+      "pron": "oh",
+      "snd": "oh",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "P p",
+      "name": "pe",
+      "pron": "pay",
+      "snd": "p",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Q q",
+      "name": "ku",
+      "pron": "kew",
+      "snd": "kw",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "R r",
+      "name": "er",
+      "pron": "air",
+      "snd": "r (rolled/throat)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "S s",
+      "name": "es",
+      "pron": "es",
+      "snd": "s",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "T t",
+      "name": "te",
+      "pron": "tay",
+      "snd": "t",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "U u",
+      "name": "u",
+      "pron": "ew",
+      "snd": "ew",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "V v",
+      "name": "ve",
+      "pron": "vay",
+      "snd": "v / f",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "W w",
+      "name": "we",
+      "pron": "vay",
+      "snd": "v (soft)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "X x",
+      "name": "ix",
+      "pron": "iks",
+      "snd": "ks",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Y y",
+      "name": "Griekse ij",
+      "pron": "KHREEK-suh ay",
+      "snd": "ee / y",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Z z",
+      "name": "zet",
+      "pron": "zet",
+      "snd": "z",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "IJ ij",
+      "name": "lange ij",
+      "pron": "LAHNG-uh ay",
+      "snd": "ay",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    }
+  ],
+  "vocab": [
+    {
+      "deck": "Food & drink",
+      "en": "water",
+      "t": "water",
+      "pron": "VAH-ter",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "coffee",
+      "t": "koffie",
+      "pron": "KOF-fee",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "tea",
+      "t": "thee",
+      "pron": "tay",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "beer",
+      "t": "bier",
+      "pron": "beer",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "chicken",
+      "t": "kip",
+      "pron": "kip",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "meat",
+      "t": "vlees",
+      "pron": "vlays",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "bread",
+      "t": "brood",
+      "pron": "broht",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "rice (cooked)",
+      "t": "rijst",
+      "pron": "rayst",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "egg",
+      "t": "ei",
+      "pron": "ay",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "noodle soup",
+      "t": "noedelsoep",
+      "pron": "NOO-dul-soop",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "milk",
+      "t": "melk",
+      "pron": "melk",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "fish",
+      "t": "vis",
+      "pron": "vis",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "where?",
+      "t": "waar?",
+      "pron": "vahr",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "bathroom",
+      "t": "toilet",
+      "pron": "twah-LET",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "street",
+      "t": "straat",
+      "pron": "straht",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "bus",
+      "t": "bus",
+      "pron": "bus",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "train",
+      "t": "trein",
+      "pron": "trayn",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "ticket",
+      "t": "kaartje",
+      "pron": "KAHR-chuh",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "airport",
+      "t": "luchthaven",
+      "pron": "LUKHT-hah-vun",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "hotel",
+      "t": "hotel",
+      "pron": "hoh-TEL",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "left",
+      "t": "links",
+      "pron": "links",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "right",
+      "t": "rechts",
+      "pron": "rekhts",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "here",
+      "t": "hier",
+      "pron": "heer",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "there",
+      "t": "daar",
+      "pron": "dahr",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "today",
+      "t": "vandaag",
+      "pron": "van-DAHKH",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "tomorrow",
+      "t": "morgen",
+      "pron": "MOR-khun",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "yesterday",
+      "t": "gisteren",
+      "pron": "KHIS-tuh-run",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "now",
+      "t": "nu",
+      "pron": "new",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "day",
+      "t": "dag",
+      "pron": "dakh",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "night",
+      "t": "nacht",
+      "pron": "nakht",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "morning",
+      "t": "ochtend",
+      "pron": "OKH-tunt",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "evening",
+      "t": "avond",
+      "pron": "AH-vont",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to eat",
+      "t": "eten",
+      "pron": "AY-tun",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to drink",
+      "t": "drinken",
+      "pron": "DRIN-kun",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to go",
+      "t": "gaan",
+      "pron": "khahn",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to come",
+      "t": "komen",
+      "pron": "KOH-mun",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to want",
+      "t": "willen",
+      "pron": "VIL-lun",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to have",
+      "t": "hebben",
+      "pron": "HEB-bun",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to speak",
+      "t": "spreken",
+      "pron": "SPRAY-kun",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to see",
+      "t": "zien",
+      "pron": "zeen",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to buy",
+      "t": "kopen",
+      "pron": "KOH-pun",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to know",
+      "t": "weten",
+      "pron": "VAY-tun",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "banana",
+      "t": "banaan",
+      "pron": "bah-NAHN",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "apple",
+      "t": "appel",
+      "pron": "AH-pul",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "orange",
+      "t": "sinaasappel",
+      "pron": "SEE-nahs-ah-pul",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "strawberry",
+      "t": "aardbei",
+      "pron": "AHRT-bay",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "watermelon",
+      "t": "watermeloen",
+      "pron": "VAH-tur-muh-loon",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "mango",
+      "t": "mango",
+      "pron": "MAHNG-oh",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "grape",
+      "t": "druif",
+      "pron": "drowf",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "pineapple",
+      "t": "ananas",
+      "pron": "AH-nah-nas",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "lime",
+      "t": "limoen",
+      "pron": "lee-MOON",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "coconut",
+      "t": "kokosnoot",
+      "pron": "KOH-kos-noht",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "dog",
+      "t": "hond",
+      "pron": "hont",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "cat",
+      "t": "kat",
+      "pron": "kat",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "bird",
+      "t": "vogel",
+      "pron": "VOH-khul",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "fish",
+      "t": "vis",
+      "pron": "vis",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "horse",
+      "t": "paard",
+      "pron": "pahrt",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "cow",
+      "t": "koe",
+      "pron": "koo",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "chicken",
+      "t": "kip",
+      "pron": "kip",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "pig",
+      "t": "varken",
+      "pron": "VAR-kun",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "snake",
+      "t": "slang",
+      "pron": "slang",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "buffalo",
+      "t": "buffel",
+      "pron": "BUF-ful",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "hospital",
+      "t": "ziekenhuis",
+      "pron": "ZEE-kun-hows",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "police station",
+      "t": "politiebureau",
+      "pron": "poh-LEET-see-bew-roh",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "pharmacy",
+      "t": "apotheek",
+      "pron": "ah-poh-TAYK",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "bank",
+      "t": "bank",
+      "pron": "bank",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "market",
+      "t": "markt",
+      "pron": "markt",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "park",
+      "t": "park",
+      "pron": "park",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "temple",
+      "t": "tempel",
+      "pron": "TEM-pul",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "restaurant",
+      "t": "restaurant",
+      "pron": "res-toh-RAHN",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "beach",
+      "t": "strand",
+      "pron": "strant",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "supermarket",
+      "t": "supermarkt",
+      "pron": "SEW-pur-markt",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "embassy",
+      "t": "ambassade",
+      "pron": "am-bah-SAH-duh",
+      "ex": ""
+    }
+  ],
+  "culture": [
+    {
+      "topic": "Directness",
+      "tip": "The Dutch are famously direct — blunt, honest feedback isn't rudeness, it's respect. Say what you mean plainly and expect the same back."
+    },
+    {
+      "topic": "Go Dutch",
+      "tip": "Splitting the bill evenly, or paying only your own share, is completely normal — even on a date. 'Going Dutch' is named for it."
+    },
+    {
+      "topic": "Bikes rule",
+      "tip": "Bikes have their own lanes and the right of way. Always look before stepping onto a fietspad (bike path)."
+    },
+    {
+      "topic": "Card",
+      "tip": "not cash"
+    },
+    {
+      "topic": "Plan ahead",
+      "tip": "Appointments matter. The Dutch put everything 'in de agenda' (in the calendar) — dropping by unannounced is unusual."
+    },
+    {
+      "topic": "Tipping",
+      "tip": "Service is included. Rounding up or about 5-10% for good service is plenty; there's no obligation."
+    },
+    {
+      "topic": "Congratulate everyone",
+      "tip": "At a birthday party you congratulate everyone present, not just the birthday person: 'Gefeliciteerd!'"
+    },
+    {
+      "topic": "Gezelligheid",
+      "tip": "'Gezellig' — cozy, warm togetherness — is the heart of Dutch social life, with no exact English equivalent."
+    }
+  ],
+  "pronunciation": [
+    {
+      "sound": "g and ch",
+      "desc": "Both are a throaty 'kh' scraped at the back of the throat — the signature Dutch sound. Softer in the south.",
+      "ex": "goedemorgen",
+      "exPron": "KHOO-duh-mor-khun"
+    },
+    {
+      "sound": "ui",
+      "desc": "A tricky diphthong: round your lips and say a dark 'ow/oy' from the back of the mouth.",
+      "ex": "huis",
+      "exPron": "hows"
+    },
+    {
+      "sound": "ij and ei",
+      "desc": "Both spellings sound the same — like English 'ay' leaning toward 'eye'.",
+      "ex": "wijn",
+      "exPron": "vayn"
+    },
+    {
+      "sound": "oe",
+      "desc": "Like the 'oo' in 'boot'.",
+      "ex": "koe",
+      "exPron": "koo"
+    },
+    {
+      "sound": "eu",
+      "desc": "Like the 'u' in British 'fur' — a rounded 'ur'.",
+      "ex": "neus",
+      "exPron": "nurs"
+    },
+    {
+      "sound": "u (single)",
+      "desc": "A tight 'ew' — say 'ee' with your lips rounded.",
+      "ex": "nu",
+      "exPron": "new"
+    },
+    {
+      "sound": "w",
+      "desc": "A soft 'v', lighter than an English 'w'.",
+      "ex": "water",
+      "exPron": "VAH-ter"
+    },
+    {
+      "sound": "v and z",
+      "desc": "Softer than in English at the start of a word; v drifts toward 'f'.",
+      "ex": "vis",
+      "exPron": "vis"
+    },
+    {
+      "sound": "sch",
+      "desc": "An 's' followed by the throaty 'kh': 's-kh'.",
+      "ex": "school",
+      "exPron": "skhohl"
+    },
+    {
+      "sound": "final -en",
+      "desc": "The -n is usually dropped in speech, so -en just sounds like 'uh'.",
+      "ex": "lopen",
+      "exPron": "LOH-puh"
+    },
+    {
+      "sound": "double vowels",
+      "desc": "Doubled vowels (aa, ee, oo) are long; single vowels are short.",
+      "ex": "maan",
+      "exPron": "mahn"
+    }
+  ],
+  "classifiers": [],
+  "grammar": [
+    {
+      "topic": "de / het",
+      "detail": "'the' is either 'de' (most nouns) or 'het' (neuter). Learn every noun with its article — de man, het huis.",
+      "ex": "de man / het huis",
+      "exPron": "duh man / het hows"
+    },
+    {
+      "topic": "een",
+      "detail": "'a / an' is 'een', said unstressed as 'un'. The number 'one' is spelled the same but stressed 'ayn'.",
+      "ex": "een huis",
+      "exPron": "un hows"
+    },
+    {
+      "topic": "Verb comes second",
+      "detail": "In a normal statement the verb is the second element; the rest reorders around it.",
+      "ex": "Vandaag ga ik naar huis",
+      "exPron": "van-DAHKH khah ik nahr hows"
+    },
+    {
+      "topic": "Verb to the end",
+      "detail": "In a sub-clause (after omdat, dat, als...) the verb jumps to the very end.",
+      "ex": "...omdat ik moe ben",
+      "exPron": "om-dat ik moo ben"
+    },
+    {
+      "topic": "Plurals -en / -s",
+      "detail": "Most plurals add -en; many add -s (especially after -el, -er, -en).",
+      "ex": "huis -> huizen",
+      "exPron": "HOW-zun"
+    },
+    {
+      "topic": "Diminutive -je",
+      "detail": "Adding -je makes a thing small or cute — and the word always becomes a 'het' word.",
+      "ex": "een biertje",
+      "exPron": "un BEER-chuh"
+    },
+    {
+      "topic": "Possessives",
+      "detail": "mijn (my), jouw/je (your), zijn (his), haar (her), ons/onze (our).",
+      "ex": "mijn tas",
+      "exPron": "mayn tas"
+    },
+    {
+      "topic": "niet vs geen",
+      "detail": "'niet' negates a verb or adjective; 'geen' negates a noun (no / not a).",
+      "ex": "ik heb geen geld",
+      "exPron": "ik hep khayn khelt"
+    },
+    {
+      "topic": "Modal sends verb to end",
+      "detail": "Modals (kan, wil, moet, mag) push the main verb to the end as an infinitive.",
+      "ex": "ik wil koffie drinken",
+      "exPron": "ik vil KOF-fee DRIN-kun"
+    },
+    {
+      "topic": "Adjective + e",
+      "detail": "An adjective before a noun usually adds -e, except a 'het' word with 'een'.",
+      "ex": "een grote stad / een groot huis",
+      "exPron": "un KHROH-tuh stat"
+    }
+  ],
+  "expressions": [
+    {
+      "en": "Of course!",
+      "t": "Natuurlijk!",
+      "pron": "nah-TEUR-luk",
+      "st": "verified"
+    },
+    {
+      "en": "Really?",
+      "t": "Echt?",
+      "pron": "ekht",
+      "st": "verified"
+    },
+    {
+      "en": "Me too",
+      "t": "Ik ook",
+      "pron": "ik oak",
+      "st": "verified"
+    },
+    {
+      "en": "I agree",
+      "t": "Ik ben het eens",
+      "pron": "ik ben het AYNS",
+      "st": "verified"
+    },
+    {
+      "en": "I don't know",
+      "t": "Ik weet het niet",
+      "pron": "ik VAYT het neet",
+      "st": "verified"
+    },
+    {
+      "en": "I think so",
+      "t": "Ik denk het wel",
+      "pron": "ik denk het vel",
+      "st": "verified"
+    },
+    {
+      "en": "It depends",
+      "t": "Het hangt ervan af",
+      "pron": "het hangt ER-van af",
+      "st": "verified"
+    },
+    {
+      "en": "Roughly / more or less",
+      "t": "Min of meer",
+      "pron": "min of mayr",
+      "st": "verified"
+    },
+    {
+      "en": "Don't worry",
+      "t": "Maak je geen zorgen",
+      "pron": "mahk yuh khayn ZOR-khun",
+      "st": "verified"
+    },
+    {
+      "en": "Never mind / it's ok",
+      "t": "Laat maar",
+      "pron": "laht mahr",
+      "st": "verified"
+    },
+    {
+      "en": "What a shame",
+      "t": "Wat jammer",
+      "pron": "vat YAH-mer",
+      "st": "verified"
+    },
+    {
+      "en": "Great!",
+      "t": "Geweldig!",
+      "pron": "khuh-VEL-dukh",
+      "st": "verified"
+    },
+    {
+      "en": "Good luck",
+      "t": "Succes",
+      "pron": "suk-SES",
+      "st": "verified"
+    },
+    {
+      "en": "Congratulations",
+      "t": "Gefeliciteerd",
+      "pron": "khuh-fay-lee-see-TAYRT",
+      "st": "verified"
+    },
+    {
+      "en": "Welcome",
+      "t": "Welkom",
+      "pron": "VEL-kom",
+      "st": "verified"
+    },
+    {
+      "en": "What's wrong?",
+      "t": "Wat is er?",
+      "pron": "vat is er",
+      "st": "verified"
+    },
+    {
+      "en": "Maybe",
+      "t": "Misschien",
+      "pron": "mis-KHEEN",
+      "st": "verified"
+    },
+    {
+      "en": "OK / Alright",
+      "t": "Oké",
+      "pron": "oh-KAY",
+      "st": "verified"
+    },
+    {
+      "en": "Let's go!",
+      "t": "Laten we gaan!",
+      "pron": "LAH-tuh vuh khahn",
+      "st": "verified"
+    },
+    {
+      "en": "Hurry up!",
+      "t": "Schiet op!",
+      "pron": "skheet op",
+      "st": "verified"
+    },
+    {
+      "en": "Calm down",
+      "t": "Rustig",
+      "pron": "RUS-tukh",
+      "st": "verified"
+    },
+    {
+      "en": "No problem",
+      "t": "Geen probleem",
+      "pron": "khayn proh-BLAYM",
+      "st": "verified"
+    },
+    {
+      "en": "Thank you",
+      "t": "Dank je",
+      "pron": "dank yuh",
+      "st": "verified"
+    },
+    {
+      "en": "You're welcome",
+      "t": "Graag gedaan",
+      "pron": "khrahkh khuh-DAHN",
+      "st": "verified"
+    },
+    {
+      "en": "Sorry / excuse me",
+      "t": "Sorry / Pardon",
+      "pron": "SOR-ree / par-DON",
+      "st": "verified"
+    }
+  ],
+  "questions": [
+    {
+      "en": "How much is it?",
+      "t": "Hoeveel kost het?",
+      "pron": "HOO-vayl kost het",
+      "st": "verified"
+    },
+    {
+      "en": "Where is the bathroom?",
+      "t": "Waar is het toilet?",
+      "pron": "vahr is het twah-LET",
+      "st": "verified"
+    },
+    {
+      "en": "Where is...?",
+      "t": "Waar is...?",
+      "pron": "vahr is",
+      "st": "verified"
+    },
+    {
+      "en": "Do you have...?",
+      "t": "Heeft u...?",
+      "pron": "hayft ew",
+      "st": "verified"
+    },
+    {
+      "en": "What is this?",
+      "t": "Wat is dit?",
+      "pron": "vat is dit",
+      "st": "verified"
+    },
+    {
+      "en": "What time is it?",
+      "t": "Hoe laat is het?",
+      "pron": "hoo laht is het",
+      "st": "verified"
+    },
+    {
+      "en": "How do I get to...?",
+      "t": "Hoe kom ik bij...?",
+      "pron": "hoo kom ik bay",
+      "st": "verified"
+    },
+    {
+      "en": "Is it far?",
+      "t": "Is het ver?",
+      "pron": "is het ver",
+      "st": "verified"
+    },
+    {
+      "en": "Can you help me?",
+      "t": "Kunt u mij helpen?",
+      "pron": "kunt ew may HEL-pun",
+      "st": "verified"
+    },
+    {
+      "en": "Do you speak English?",
+      "t": "Spreekt u Engels?",
+      "pron": "spraykt ew ENG-uls",
+      "st": "verified"
+    },
+    {
+      "en": "Where can I get a taxi?",
+      "t": "Waar kan ik een taxi nemen?",
+      "pron": "vahr kan ik un TAK-see NAY-mun",
+      "st": "verified"
+    },
+    {
+      "en": "The bill, please?",
+      "t": "De rekening graag?",
+      "pron": "duh RAY-kuh-ning khrahkh",
+      "st": "verified"
+    },
+    {
+      "en": "Can I pay by card?",
+      "t": "Kan ik met kaart betalen?",
+      "pron": "kan ik met kahrt buh-TAH-lun",
+      "st": "verified"
+    },
+    {
+      "en": "Is there wifi?",
+      "t": "Is er wifi?",
+      "pron": "is er VEE-fee",
+      "st": "verified"
+    },
+    {
+      "en": "What's your name?",
+      "t": "Hoe heet u?",
+      "pron": "hoo hayt ew",
+      "st": "verified"
+    },
+    {
+      "en": "How much per night?",
+      "t": "Hoeveel per nacht?",
+      "pron": "HOO-vayl per nakht",
+      "st": "verified"
+    },
+    {
+      "en": "Where is the bus station?",
+      "t": "Waar is het busstation?",
+      "pron": "vahr is het BUS-stah-shon",
+      "st": "verified"
+    },
+    {
+      "en": "Can you take a photo?",
+      "t": "Kunt u een foto maken?",
+      "pron": "kunt ew un FOH-toh MAH-kun",
+      "st": "verified"
+    },
+    {
+      "en": "What do you recommend?",
+      "t": "Wat kunt u aanraden?",
+      "pron": "vat kunt ew AHN-rah-dun",
+      "st": "verified"
+    },
+    {
+      "en": "I would like...",
+      "t": "Ik wil graag...",
+      "pron": "ik vil khrahkh",
+      "st": "verified"
+    }
+  ]
+}

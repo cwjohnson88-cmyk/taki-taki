@@ -24,6 +24,7 @@ TARGETS = {
     'ar': 'ar', 'zh': 'zh-CN', 'fr': 'fr', 'de': 'de', 'hi': 'hi',
     'id': 'id', 'it': 'it', 'ja': 'ja', 'ko': 'ko', 'pt': 'pt',
     'ru': 'ru', 'es': 'es', 'th': 'th', 'tr': 'tr', 'vi': 'vi',
+    'nl': 'nl', 'sv': 'sv', 'pl': 'pl', 'tl': 'tl',
 }
 
 # (section, field, gl-key) — which English gloss goes into which card map.
@@ -127,7 +128,13 @@ def main():
         restores.append(r)
     # table[english] = {lang: translated}
     table = {s: {} for s in strings}
+    # Optional: restrict to specific target bundles (comma-separated) so an
+    # incremental language add only fills the NEW languages and never re-translates
+    # (and clobbers) glosses that were hand/Gemini-reviewed for other languages.
+    only_targets = {t for t in os.environ.get('GLOSS_TARGETS', '').split(',') if t}
     for bundle, target in TARGETS.items():
+        if only_targets and bundle not in only_targets:
+            continue
         done = []
         for i in range(0, len(masked), 100):
             done += translate_batch(masked[i:i + 100], target, key)
@@ -135,25 +142,23 @@ def main():
             table[s][bundle] = unprotect(t, r)
         print(f'  translated → {bundle}')
 
-    # 3) attach gl/gl2 to every card and write packs back.
+    # 3) attach gl/gl2 to every card and write packs back. MERGE (never overwrite):
+    # only the freshly-translated bundles are updated; existing gloss langs are kept.
     for f, p in packs.items():
         for sect, field, glkey in FIELDS:
             for c in p.get(sect, []) or []:
                 v = (c.get(field) or '').strip()
-                if v and v in table:
-                    c[glkey] = table[v]
+                if v and v in table and table[v]:
+                    c.setdefault(glkey, {}).update(table[v])
         for c in p.get('alphabet', []) or []:
             m = alpha_meaning(c).strip()
-            if m and m in table:
-                c['gl'] = table[m]
+            if m and m in table and table[m]:
+                c.setdefault('gl', {}).update(table[m])
         # pack-level deck-name translations for the Flashcards deck headers.
-        decks = {}
         for c in p.get('vocab', []) or []:
             dk = (c.get('deck') or '').strip()
-            if dk and dk in table:
-                decks[dk] = table[dk]
-        if decks:
-            p['deckGl'] = decks
+            if dk and dk in table and table[dk]:
+                p.setdefault('deckGl', {}).setdefault(dk, {}).update(table[dk])
         json.dump(p, open(f, 'w', encoding='utf-8'),
                   ensure_ascii=False, indent=2)
         print(f'  wrote {os.path.basename(f)}')

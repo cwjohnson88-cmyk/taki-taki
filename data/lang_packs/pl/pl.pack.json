@@ -1,0 +1,1516 @@
+{
+  "code": "pl",
+  "name": "Polish",
+  "nativeName": "Polski",
+  "script": "latin",
+  "mtCode": "pl",
+  "version": 1,
+  "pronLabel": "Sounds",
+  "grammarLabel": "Grammar",
+  "audio": true,
+  "needsReview": false,
+  "asr": {},
+  "phrasebook": [],
+  "survival": [],
+  "numbers": [
+    {
+      "v": 0,
+      "w": "zero",
+      "pron": "ZEH-ro"
+    },
+    {
+      "v": 1,
+      "w": "jeden",
+      "pron": "YEH-den"
+    },
+    {
+      "v": 2,
+      "w": "dwa",
+      "pron": "dvah"
+    },
+    {
+      "v": 3,
+      "w": "trzy",
+      "pron": "tshih"
+    },
+    {
+      "v": 4,
+      "w": "cztery",
+      "pron": "CHTEH-rih"
+    },
+    {
+      "v": 5,
+      "w": "pięć",
+      "pron": "pyench"
+    },
+    {
+      "v": 6,
+      "w": "sześć",
+      "pron": "sheshch"
+    },
+    {
+      "v": 7,
+      "w": "siedem",
+      "pron": "SHEH-dem"
+    },
+    {
+      "v": 8,
+      "w": "osiem",
+      "pron": "O-shem"
+    },
+    {
+      "v": 9,
+      "w": "dziewięć",
+      "pron": "JEH-vyench"
+    },
+    {
+      "v": 10,
+      "w": "dziesięć",
+      "pron": "JEH-shench"
+    },
+    {
+      "v": 11,
+      "w": "jedenaście",
+      "pron": "yeh-deh-NASH-cheh"
+    },
+    {
+      "v": 12,
+      "w": "dwanaście",
+      "pron": "dvah-NASH-cheh"
+    },
+    {
+      "v": 13,
+      "w": "trzynaście",
+      "pron": "tshih-NASH-cheh"
+    },
+    {
+      "v": 14,
+      "w": "czternaście",
+      "pron": "chter-NASH-cheh"
+    },
+    {
+      "v": 15,
+      "w": "piętnaście",
+      "pron": "pyent-NASH-cheh"
+    },
+    {
+      "v": 16,
+      "w": "szesnaście",
+      "pron": "shes-NASH-cheh"
+    },
+    {
+      "v": 17,
+      "w": "siedemnaście",
+      "pron": "sheh-dem-NASH-cheh"
+    },
+    {
+      "v": 18,
+      "w": "osiemnaście",
+      "pron": "o-shem-NASH-cheh"
+    },
+    {
+      "v": 19,
+      "w": "dziewiętnaście",
+      "pron": "jeh-vyent-NASH-cheh"
+    },
+    {
+      "v": 20,
+      "w": "dwadzieścia",
+      "pron": "dvah-JESH-chah"
+    },
+    {
+      "v": 30,
+      "w": "trzydzieści",
+      "pron": "tshih-JESH-chee"
+    },
+    {
+      "v": 40,
+      "w": "czterdzieści",
+      "pron": "chter-JESH-chee"
+    },
+    {
+      "v": 50,
+      "w": "pięćdziesiąt",
+      "pron": "pyench-JEH-shont"
+    },
+    {
+      "v": 60,
+      "w": "sześćdziesiąt",
+      "pron": "sheshch-JEH-shont"
+    },
+    {
+      "v": 70,
+      "w": "siedemdziesiąt",
+      "pron": "sheh-dem-JEH-shont"
+    },
+    {
+      "v": 80,
+      "w": "osiemdziesiąt",
+      "pron": "o-shem-JEH-shont"
+    },
+    {
+      "v": 90,
+      "w": "dziewięćdziesiąt",
+      "pron": "jeh-vyench-JEH-shont"
+    },
+    {
+      "v": 100,
+      "w": "sto",
+      "pron": "sto"
+    },
+    {
+      "v": 1000,
+      "w": "tysiąc",
+      "pron": "TIH-shonts"
+    },
+    {
+      "v": 1000000,
+      "w": "milion",
+      "pron": "MEE-lyon"
+    }
+  ],
+  "alphabet": [
+    {
+      "c": "A a",
+      "name": "a",
+      "pron": "ah",
+      "snd": "ah",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Ą ą",
+      "name": "ą",
+      "pron": "own",
+      "snd": "nasal 'on' (as in French bon)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "B b",
+      "name": "be",
+      "pron": "beh",
+      "snd": "b",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "C c",
+      "name": "ce",
+      "pron": "tseh",
+      "snd": "ts",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Ć ć",
+      "name": "cie",
+      "pron": "chyeh",
+      "snd": "soft 'ch' (tongue high)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "D d",
+      "name": "de",
+      "pron": "deh",
+      "snd": "d",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "E e",
+      "name": "e",
+      "pron": "eh",
+      "snd": "eh",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Ę ę",
+      "name": "ę",
+      "pron": "ewn",
+      "snd": "nasal 'en'",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "F f",
+      "name": "ef",
+      "pron": "ef",
+      "snd": "f",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "G g",
+      "name": "gie",
+      "pron": "gyeh",
+      "snd": "g (hard)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "H h",
+      "name": "ha",
+      "pron": "hah",
+      "snd": "h (throaty)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "I i",
+      "name": "i",
+      "pron": "ee",
+      "snd": "ee",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "J j",
+      "name": "jot",
+      "pron": "yot",
+      "snd": "y",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "K k",
+      "name": "ka",
+      "pron": "kah",
+      "snd": "k",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "L l",
+      "name": "el",
+      "pron": "el",
+      "snd": "l",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Ł ł",
+      "name": "eł",
+      "pron": "ew",
+      "snd": "w (as English 'w')",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "M m",
+      "name": "em",
+      "pron": "em",
+      "snd": "m",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "N n",
+      "name": "en",
+      "pron": "en",
+      "snd": "n",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Ń ń",
+      "name": "eń",
+      "pron": "eny",
+      "snd": "soft 'ny' (as in canyon)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "O o",
+      "name": "o",
+      "pron": "oh",
+      "snd": "oh",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Ó ó",
+      "name": "o kreskowane",
+      "pron": "oo kres-ko-VAH-neh",
+      "snd": "oo (same sound as u)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "P p",
+      "name": "pe",
+      "pron": "peh",
+      "snd": "p",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "R r",
+      "name": "er",
+      "pron": "air",
+      "snd": "r (rolled)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "S s",
+      "name": "es",
+      "pron": "es",
+      "snd": "s",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Ś ś",
+      "name": "eś",
+      "pron": "esh",
+      "snd": "soft 'sh' (tongue high)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "T t",
+      "name": "te",
+      "pron": "teh",
+      "snd": "t",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "U u",
+      "name": "u",
+      "pron": "oo",
+      "snd": "oo",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "W w",
+      "name": "wu",
+      "pron": "voo",
+      "snd": "v",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Y y",
+      "name": "igrek",
+      "pron": "EE-grek",
+      "snd": "short 'ih'",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Z z",
+      "name": "zet",
+      "pron": "zet",
+      "snd": "z",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Ź ź",
+      "name": "ziet",
+      "pron": "zhyet",
+      "snd": "soft 'zh' (tongue high)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Ż ż",
+      "name": "żet",
+      "pron": "zhet",
+      "snd": "'zh' as in measure",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ch",
+      "name": "ceha",
+      "pron": "tseh-HAH",
+      "snd": "h (throaty; same as h)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "cz",
+      "name": "cze",
+      "pron": "cheh",
+      "snd": "hard 'ch' as in church",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "sz",
+      "name": "esz",
+      "pron": "esh",
+      "snd": "hard 'sh' as in shoe",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "rz",
+      "name": "er-zet",
+      "pron": "air-ZET",
+      "snd": "'zh' (same as ż)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "dz",
+      "name": "de-zet",
+      "pron": "deh-ZET",
+      "snd": "'dz' (as in beds)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "dż",
+      "name": "de-żet",
+      "pron": "deh-ZHET",
+      "snd": "hard 'j' as in jam",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "dź",
+      "name": "de-ziet",
+      "pron": "deh-ZHYET",
+      "snd": "soft 'j' (tongue high)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    }
+  ],
+  "vocab": [
+    {
+      "deck": "Food & drink",
+      "en": "water",
+      "t": "woda",
+      "pron": "VO-dah",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "coffee",
+      "t": "kawa",
+      "pron": "KAH-vah",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "tea",
+      "t": "herbata",
+      "pron": "her-BAH-tah",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "beer",
+      "t": "piwo",
+      "pron": "PEE-vo",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "chicken",
+      "t": "kurczak",
+      "pron": "KOOR-chak",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "meat",
+      "t": "mięso",
+      "pron": "MYEN-so",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "bread",
+      "t": "chleb",
+      "pron": "hlep",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "rice (cooked)",
+      "t": "ryż",
+      "pron": "rihzh",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "egg",
+      "t": "jajko",
+      "pron": "YIY-ko",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "noodle soup",
+      "t": "rosół",
+      "pron": "RO-soow",
+      "ex": "typical Polish noodle soup"
+    },
+    {
+      "deck": "Food & drink",
+      "en": "milk",
+      "t": "mleko",
+      "pron": "MLEH-ko",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "fish",
+      "t": "ryba",
+      "pron": "RIH-bah",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "where?",
+      "t": "gdzie?",
+      "pron": "gjeh",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "bathroom",
+      "t": "toaleta",
+      "pron": "to-ah-LEH-tah",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "street",
+      "t": "ulica",
+      "pron": "oo-LEE-tsah",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "bus",
+      "t": "autobus",
+      "pron": "ow-TO-boos",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "train",
+      "t": "pociąg",
+      "pron": "PO-chonk",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "ticket",
+      "t": "bilet",
+      "pron": "BEE-let",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "airport",
+      "t": "lotnisko",
+      "pron": "lot-NEES-ko",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "hotel",
+      "t": "hotel",
+      "pron": "HO-tel",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "left",
+      "t": "lewo",
+      "pron": "LEH-vo",
+      "ex": "'on the left' = na lewo"
+    },
+    {
+      "deck": "Getting around",
+      "en": "right",
+      "t": "prawo",
+      "pron": "PRAH-vo",
+      "ex": "'on the right' = na prawo"
+    },
+    {
+      "deck": "Getting around",
+      "en": "here",
+      "t": "tutaj",
+      "pron": "TOO-tie",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "there",
+      "t": "tam",
+      "pron": "tam",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "today",
+      "t": "dzisiaj",
+      "pron": "JEE-shy",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "tomorrow",
+      "t": "jutro",
+      "pron": "YOO-tro",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "yesterday",
+      "t": "wczoraj",
+      "pron": "FCHO-rye",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "now",
+      "t": "teraz",
+      "pron": "TEH-rahs",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "day",
+      "t": "dzień",
+      "pron": "jen",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "night",
+      "t": "noc",
+      "pron": "nots",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "morning",
+      "t": "rano",
+      "pron": "RAH-no",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "evening",
+      "t": "wieczór",
+      "pron": "VYEH-choor",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to eat",
+      "t": "jeść",
+      "pron": "yeshch",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to drink",
+      "t": "pić",
+      "pron": "peech",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to go",
+      "t": "iść",
+      "pron": "eeshch",
+      "ex": "on foot; by vehicle = jechać"
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to come",
+      "t": "przyjść",
+      "pron": "pshiyshch",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to want",
+      "t": "chcieć",
+      "pron": "hchehch",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to have",
+      "t": "mieć",
+      "pron": "myehch",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to speak",
+      "t": "mówić",
+      "pron": "MOO-veech",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to see",
+      "t": "widzieć",
+      "pron": "VEE-jehch",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to buy",
+      "t": "kupić",
+      "pron": "KOO-peech",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to know",
+      "t": "wiedzieć",
+      "pron": "VYE-jehch",
+      "ex": "know a fact; know a person = znać"
+    },
+    {
+      "deck": "Fruit",
+      "en": "banana",
+      "t": "banan",
+      "pron": "BAH-nan",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "apple",
+      "t": "jabłko",
+      "pron": "YAP-ko",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "orange",
+      "t": "pomarańcza",
+      "pron": "po-mah-RINE-chah",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "strawberry",
+      "t": "truskawka",
+      "pron": "troos-KAHF-kah",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "watermelon",
+      "t": "arbuz",
+      "pron": "AR-boos",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "mango",
+      "t": "mango",
+      "pron": "MAN-go",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "grape",
+      "t": "winogrono",
+      "pron": "vee-no-GRO-no",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "pineapple",
+      "t": "ananas",
+      "pron": "ah-NAH-nas",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "lime",
+      "t": "limonka",
+      "pron": "lee-MON-kah",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "coconut",
+      "t": "kokos",
+      "pron": "KO-kos",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "dog",
+      "t": "pies",
+      "pron": "pyes",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "cat",
+      "t": "kot",
+      "pron": "kot",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "bird",
+      "t": "ptak",
+      "pron": "ptak",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "fish",
+      "t": "ryba",
+      "pron": "RIH-bah",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "horse",
+      "t": "koń",
+      "pron": "kohn",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "cow",
+      "t": "krowa",
+      "pron": "KRO-vah",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "chicken",
+      "t": "kurczak",
+      "pron": "KOOR-chak",
+      "ex": "live hen = kura"
+    },
+    {
+      "deck": "Animals",
+      "en": "pig",
+      "t": "świnia",
+      "pron": "SHFEE-nyah",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "snake",
+      "t": "wąż",
+      "pron": "vonzh",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "buffalo",
+      "t": "bawół",
+      "pron": "BAH-voow",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "hospital",
+      "t": "szpital",
+      "pron": "SHPEE-tal",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "police station",
+      "t": "komisariat",
+      "pron": "ko-mee-SAR-yat",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "pharmacy",
+      "t": "apteka",
+      "pron": "ap-TEH-kah",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "bank",
+      "t": "bank",
+      "pron": "bank",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "market",
+      "t": "targ",
+      "pron": "tark",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "park",
+      "t": "park",
+      "pron": "park",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "temple",
+      "t": "świątynia",
+      "pron": "shfyon-TIH-nyah",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "restaurant",
+      "t": "restauracja",
+      "pron": "res-tow-RAH-tsyah",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "beach",
+      "t": "plaża",
+      "pron": "PLAH-zhah",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "supermarket",
+      "t": "supermarket",
+      "pron": "SOO-per-mar-ket",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "embassy",
+      "t": "ambasada",
+      "pron": "am-bah-SAH-dah",
+      "ex": ""
+    }
+  ],
+  "culture": [
+    {
+      "topic": "Pan and Pani",
+      "tip": "Address strangers, elders, and officials formally as 'pan' (to a man) or 'pani' (to a woman) plus the third person — never 'ty' ('you') until invited. Using first names too soon feels over-familiar."
+    },
+    {
+      "topic": "Take off your shoes",
+      "tip": "When entering a Polish home it's normal to remove your shoes at the door. Hosts often offer slippers (kapcie)."
+    },
+    {
+      "topic": "Name days",
+      "tip": "Many Poles celebrate their 'imieniny' (name day) as much as, or more than, their birthday. Flowers or a small gift are appreciated."
+    },
+    {
+      "topic": "Church and religion",
+      "tip": "Poland is strongly Catholic. Dress modestly in churches, keep quiet during services, and be respectful around religious sites and holidays."
+    },
+    {
+      "topic": "Tipping",
+      "tip": "In restaurants a tip of about 10% is customary for good service. Say the tip as you pay; saying 'dziękuję' when handing over money can mean 'keep the change'."
+    },
+    {
+      "topic": "Hospitality",
+      "tip": "Guests are treated generously — expect to be fed well and repeatedly offered more. Bring flowers (an odd number) or a small gift when visiting a home."
+    },
+    {
+      "topic": "Cash still matters",
+      "tip": "Cards are widely accepted in cities, but carry some złoty (PLN) cash for markets, small shops, rural areas, and public toilets."
+    },
+    {
+      "topic": "Greetings",
+      "tip": "'Dzień dobry' (good day) is the safe, polite all-purpose greeting; 'cześć' is casual 'hi/bye' for friends. A handshake with eye contact is standard when meeting."
+    }
+  ],
+  "pronunciation": [
+    {
+      "sound": "ł",
+      "desc": "Sounds like English 'w', not 'l'.",
+      "ex": "mały",
+      "exPron": "MAH-wih"
+    },
+    {
+      "sound": "w",
+      "desc": "Sounds like English 'v'.",
+      "ex": "woda",
+      "exPron": "VO-dah"
+    },
+    {
+      "sound": "sz cz ż/rz",
+      "desc": "The 'hard' hissing set — like English 'sh', 'ch', and 'zh' (measure), with the tongue pulled back.",
+      "ex": "czas",
+      "exPron": "chas"
+    },
+    {
+      "sound": "ś ć ź dź",
+      "desc": "The 'soft' hissing set — gentler 'sh/ch/zh/j' made with the tongue high near the front teeth.",
+      "ex": "dziękuję",
+      "exPron": "jen-KOO-yeh"
+    },
+    {
+      "sound": "rz",
+      "desc": "Sounds the same as 'ż' — a 'zh' as in 'measure'.",
+      "ex": "rzeka",
+      "exPron": "ZHEH-kah"
+    },
+    {
+      "sound": "ą and ę",
+      "desc": "Nasal vowels: ą is a nasal 'on' (as in French 'bon'); ę is a nasal 'en', but often just 'e' at the end of a word.",
+      "ex": "wąż",
+      "exPron": "vonzh"
+    },
+    {
+      "sound": "ch",
+      "desc": "Sounds like a throaty 'h' — the same sound as the letter 'h'.",
+      "ex": "chleb",
+      "exPron": "hlep"
+    },
+    {
+      "sound": "Stress",
+      "desc": "Stress almost always falls on the second-to-last syllable of a word.",
+      "ex": "dziękuję",
+      "exPron": "jen-KOO-yeh"
+    },
+    {
+      "sound": "c",
+      "desc": "Sounds like 'ts' in 'cats'.",
+      "ex": "noc",
+      "exPron": "nots"
+    },
+    {
+      "sound": "j",
+      "desc": "Sounds like English 'y'.",
+      "ex": "jajko",
+      "exPron": "YIY-ko"
+    },
+    {
+      "sound": "Consonant clusters",
+      "desc": "Polish piles consonants together; pronounce each in order and don't add extra vowels.",
+      "ex": "wszystko",
+      "exPron": "FSHIST-ko"
+    }
+  ],
+  "classifiers": [],
+  "grammar": [
+    {
+      "topic": "Seven cases",
+      "detail": "Nouns, adjectives and pronouns change endings by role across seven cases (nominative, genitive, dative, accusative, instrumental, locative, vocative). The same word takes many endings.",
+      "ex": "kawa -> proszę kawę",
+      "exPron": "PRO-sheh KAH-veh"
+    },
+    {
+      "topic": "Three genders",
+      "detail": "Every noun is masculine, feminine, or neuter. Gender drives the endings of adjectives and past-tense verbs. Roughly: -a is often feminine, -o/-e neuter, a consonant often masculine.",
+      "ex": "dobry / dobra / dobre",
+      "exPron": "DOB-rih / DOB-rah / DOB-reh"
+    },
+    {
+      "topic": "No articles",
+      "detail": "Polish has no 'a' or 'the'. 'kot' can mean 'a cat' or 'the cat' — context decides.",
+      "ex": "kot śpi",
+      "exPron": "kot shpee"
+    },
+    {
+      "topic": "Verb by person",
+      "detail": "Verbs conjugate by person and number, so the pronoun is usually dropped.",
+      "ex": "mówię / mówisz / mówi",
+      "exPron": "MOO-vyeh / MOO-veesh / MOO-vee"
+    },
+    {
+      "topic": "Aspect",
+      "detail": "Most verbs come in a pair: imperfective (ongoing/repeated) and perfective (completed once).",
+      "ex": "robić / zrobić",
+      "exPron": "RO-beech / ZRO-beech"
+    },
+    {
+      "topic": "Adjective agreement",
+      "detail": "An adjective matches its noun in gender, number, and case.",
+      "ex": "duży dom / duża torba",
+      "exPron": "DOO-zhih dom / DOO-zhah TOR-bah"
+    },
+    {
+      "topic": "Formal pan/pani",
+      "detail": "Polite 'you' uses 'pan' (to a man) or 'pani' (to a woman) with a third-person verb, not a 'you' form.",
+      "ex": "Czy pan mówi po polsku?",
+      "exPron": "chih pan MOO-vee po POL-skoo"
+    },
+    {
+      "topic": "Plurals",
+      "detail": "Plural endings vary and split into 'human-masculine' vs everything else; numbers 2-4 and 5+ even take different noun forms.",
+      "ex": "dwa koty / pięć kotów",
+      "exPron": "dvah KO-tih / pyench KO-toof"
+    },
+    {
+      "topic": "Flexible word order",
+      "detail": "Case endings carry the meaning, so word order is flexible and used for emphasis rather than grammar.",
+      "ex": "Ja lubię kawę / Kawę lubię",
+      "exPron": "yah LOO-byeh KAH-veh"
+    },
+    {
+      "topic": "Negation",
+      "detail": "Put 'nie' before the verb to negate. After a negated verb the object usually shifts to the genitive case.",
+      "ex": "nie mam czasu",
+      "exPron": "nyeh mam CHAH-soo"
+    }
+  ],
+  "expressions": [
+    {
+      "en": "Of course!",
+      "t": "Oczywiście!",
+      "pron": "o-chih-VEESH-cheh",
+      "st": "verified"
+    },
+    {
+      "en": "Really?",
+      "t": "Naprawdę?",
+      "pron": "nah-PRAV-deh",
+      "st": "verified"
+    },
+    {
+      "en": "Me too",
+      "t": "Ja też",
+      "pron": "yah tesh",
+      "st": "verified"
+    },
+    {
+      "en": "I agree",
+      "t": "Zgadzam się",
+      "pron": "ZGAH-dzam sheh",
+      "st": "verified"
+    },
+    {
+      "en": "I don't know",
+      "t": "Nie wiem",
+      "pron": "nyeh vyem",
+      "st": "verified"
+    },
+    {
+      "en": "I think so",
+      "t": "Chyba tak",
+      "pron": "HIH-bah tak",
+      "st": "verified"
+    },
+    {
+      "en": "It depends",
+      "t": "To zależy",
+      "pron": "to zah-LEH-zhih",
+      "st": "verified"
+    },
+    {
+      "en": "Roughly / more or less",
+      "t": "Mniej więcej",
+      "pron": "mnyey VYEN-tsey",
+      "st": "verified"
+    },
+    {
+      "en": "Don't worry",
+      "t": "Nie martw się",
+      "pron": "nyeh martf sheh",
+      "st": "verified"
+    },
+    {
+      "en": "Never mind / it's ok",
+      "t": "Nie szkodzi",
+      "pron": "nyeh SHKO-jee",
+      "st": "verified"
+    },
+    {
+      "en": "What a shame",
+      "t": "Jaka szkoda",
+      "pron": "YAH-kah SHKO-dah",
+      "st": "verified"
+    },
+    {
+      "en": "Great!",
+      "t": "Świetnie!",
+      "pron": "SHFYET-nyeh",
+      "st": "verified"
+    },
+    {
+      "en": "Good luck",
+      "t": "Powodzenia",
+      "pron": "po-vo-DZEH-nyah",
+      "st": "verified"
+    },
+    {
+      "en": "Congratulations",
+      "t": "Gratulacje",
+      "pron": "grah-too-LAH-tsyeh",
+      "st": "verified"
+    },
+    {
+      "en": "Welcome",
+      "t": "Witamy",
+      "pron": "vee-TAH-mih",
+      "st": "verified"
+    },
+    {
+      "en": "What's wrong?",
+      "t": "Co się stało?",
+      "pron": "tso sheh STAH-wo",
+      "st": "verified"
+    },
+    {
+      "en": "Maybe",
+      "t": "Może",
+      "pron": "MO-zheh",
+      "st": "verified"
+    },
+    {
+      "en": "OK / Alright",
+      "t": "Dobrze",
+      "pron": "DOB-zheh",
+      "st": "verified"
+    },
+    {
+      "en": "Let's go!",
+      "t": "Chodźmy!",
+      "pron": "HOHCH-mih",
+      "st": "verified"
+    },
+    {
+      "en": "Hurry up!",
+      "t": "Pospiesz się!",
+      "pron": "POS-pyesh sheh",
+      "st": "verified"
+    },
+    {
+      "en": "Calm down",
+      "t": "Uspokój się",
+      "pron": "oo-SPO-kooy sheh",
+      "st": "verified"
+    },
+    {
+      "en": "No problem",
+      "t": "Nie ma problemu",
+      "pron": "nyeh mah pro-BLEH-moo",
+      "st": "verified"
+    },
+    {
+      "en": "Thank you",
+      "t": "Dziękuję",
+      "pron": "jen-KOO-yeh",
+      "st": "verified"
+    },
+    {
+      "en": "You're welcome",
+      "t": "Proszę",
+      "pron": "PRO-sheh",
+      "st": "verified"
+    },
+    {
+      "en": "Sorry / excuse me",
+      "t": "Przepraszam",
+      "pron": "psheh-PRAH-sham",
+      "st": "verified"
+    }
+  ],
+  "questions": [
+    {
+      "en": "How much is it?",
+      "t": "Ile to kosztuje?",
+      "pron": "EE-leh to kosh-TOO-yeh",
+      "st": "verified"
+    },
+    {
+      "en": "Where is the bathroom?",
+      "t": "Gdzie jest toaleta?",
+      "pron": "gjeh yest to-ah-LEH-tah",
+      "st": "verified"
+    },
+    {
+      "en": "Where is...?",
+      "t": "Gdzie jest...?",
+      "pron": "gjeh yest",
+      "st": "verified"
+    },
+    {
+      "en": "Do you have...?",
+      "t": "Czy ma pan...?",
+      "pron": "chih mah pan",
+      "st": "verified"
+    },
+    {
+      "en": "What is this?",
+      "t": "Co to jest?",
+      "pron": "tso to yest",
+      "st": "verified"
+    },
+    {
+      "en": "What time is it?",
+      "t": "Która godzina?",
+      "pron": "KTOO-rah go-JEE-nah",
+      "st": "verified"
+    },
+    {
+      "en": "How do I get to...?",
+      "t": "Jak dojść do...?",
+      "pron": "yak doysh-ch do",
+      "st": "verified"
+    },
+    {
+      "en": "Is it far?",
+      "t": "Czy to daleko?",
+      "pron": "chih to dah-LEH-ko",
+      "st": "verified"
+    },
+    {
+      "en": "Can you help me?",
+      "t": "Czy może mi pan pomóc?",
+      "pron": "chih MO-zheh mee pan PO-moots",
+      "st": "verified"
+    },
+    {
+      "en": "Do you speak English?",
+      "t": "Czy mówi pan po angielsku?",
+      "pron": "chih MOO-vee pan po an-GYEL-skoo",
+      "st": "verified"
+    },
+    {
+      "en": "Where can I get a taxi?",
+      "t": "Gdzie znajdę taksówkę?",
+      "pron": "gjeh ZNAY-deh tak-SOOF-keh",
+      "st": "verified"
+    },
+    {
+      "en": "The bill, please?",
+      "t": "Rachunek proszę?",
+      "pron": "rah-HOO-nek PRO-sheh",
+      "st": "verified"
+    },
+    {
+      "en": "Can I pay by card?",
+      "t": "Czy mogę zapłacić kartą?",
+      "pron": "chih MO-geh zah-PWAH-cheech KAR-town",
+      "st": "verified"
+    },
+    {
+      "en": "Is there wifi?",
+      "t": "Czy jest wifi?",
+      "pron": "chih yest VEE-fee",
+      "st": "verified"
+    },
+    {
+      "en": "What's your name?",
+      "t": "Jak się pan nazywa?",
+      "pron": "yak sheh pan nah-ZIH-vah",
+      "st": "verified"
+    },
+    {
+      "en": "How much per night?",
+      "t": "Ile za noc?",
+      "pron": "EE-leh zah nots",
+      "st": "verified"
+    },
+    {
+      "en": "Where is the bus station?",
+      "t": "Gdzie jest dworzec autobusowy?",
+      "pron": "gjeh yest DVO-zhets ow-to-boo-SO-vih",
+      "st": "verified"
+    },
+    {
+      "en": "Can you take a photo?",
+      "t": "Czy może pan zrobić zdjęcie?",
+      "pron": "chih MO-zheh pan ZRO-beech ZDYEN-cheh",
+      "st": "verified"
+    },
+    {
+      "en": "What do you recommend?",
+      "t": "Co pan poleca?",
+      "pron": "tso pan po-LEH-tsah",
+      "st": "verified"
+    },
+    {
+      "en": "I would like...",
+      "t": "Poproszę...",
+      "pron": "po-PRO-sheh",
+      "st": "verified"
+    }
+  ]
+}

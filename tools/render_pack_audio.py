@@ -35,7 +35,8 @@ LANGS = {"th": ("th", "th-TH"), "ru": ("ru", "ru-RU"), "es-MX": ("es", "es-US"),
          "de": ("de", "de-DE"), "tr": ("tr", "tr-TR"), "id": ("id", "id-ID"),
          "vi": ("vi", "vi-VN"), "ko": ("ko", "ko-KR"), "ja": ("ja", "ja-JP"),
          "hi": ("hi", "hi-IN"), "zh": ("zh", "cmn-CN"), "ar": ("ar", "ar-XA"),
-         "en": ("en", "en-US")}
+         "en": ("en", "en-US"), "nl": ("nl", "nl-NL"), "sv": ("sv", "sv-SE"),
+         "pl": ("pl", "pl-PL"), "tl": ("tl", "fil-PH")}
 # Force ONE voice tier for a language (consistency). Default = Chirp3-HD (newest,
 # most uniform). Empty = no override.
 PREFER_TIER = {}
@@ -50,6 +51,10 @@ DOUBLE_TRIM = {"ru": {"а", "и", "ы", "э"},
                "de": {"e"},
                "tr": {"a", "e", "be", "ge", "he", "ke", "pe", "et"},
                "id": {"e"},
+               "nl": {"a", "e", "i", "o", "u"},
+               "sv": {"a", "e", "i", "o", "u", "y", "å", "ä", "ö"},
+               "pl": {"a", "ą", "e", "ę", "i", "o", "u"},
+               "tl": {"i", "o"},
                "vi": {"a"},
                "ko": {"아", "음"},
                "ja": {"い", "く", "き"},
@@ -57,6 +62,10 @@ DOUBLE_TRIM = {"ru": {"а", "и", "ы", "э"},
 # Synthesize a louder phonetic spelling but FILE it under the real text's hash, for
 # letters a voice renders near-silent even when doubled (e.g. French "e" = a faint schwa).
 PHONETIC = {"fr": {"e": "euh"},
+            # Short consonant+vowel syllables Chirp3-HD renders too quiet: respell
+            # with a longer vowel so they clear the loudness gate (filed under real hash).
+            "sv": {"ha": "haa", "ji": "jii"},
+            "pl": {"ha": "haa"},
             "hi": {"ह": "हा"}}  # bare ह is breathy/silent on Chirp3 → add a vowel
 # Texts to speak as individual letters (SSML say-as characters) so a single letter is
 # read by its proper letter-NAME in the voice's accent. English single letters need this
