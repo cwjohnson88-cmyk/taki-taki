@@ -1,0 +1,1424 @@
+{
+  "code": "fi",
+  "name": "Finnish",
+  "nativeName": "Suomi",
+  "script": "latin",
+  "mtCode": "fi",
+  "version": 1,
+  "pronLabel": "Sounds",
+  "grammarLabel": "Grammar",
+  "audio": true,
+  "needsReview": false,
+  "asr": {},
+  "phrasebook": [],
+  "survival": [],
+  "numbers": [
+    {
+      "v": 0,
+      "w": "nolla",
+      "pron": "NOL-lah"
+    },
+    {
+      "v": 1,
+      "w": "yksi",
+      "pron": "EWK-see"
+    },
+    {
+      "v": 2,
+      "w": "kaksi",
+      "pron": "KAK-see"
+    },
+    {
+      "v": 3,
+      "w": "kolme",
+      "pron": "KOL-meh"
+    },
+    {
+      "v": 4,
+      "w": "neljä",
+      "pron": "NEL-ya"
+    },
+    {
+      "v": 5,
+      "w": "viisi",
+      "pron": "VEE-see"
+    },
+    {
+      "v": 6,
+      "w": "kuusi",
+      "pron": "KOO-see"
+    },
+    {
+      "v": 7,
+      "w": "seitsemän",
+      "pron": "SAYT-seh-man"
+    },
+    {
+      "v": 8,
+      "w": "kahdeksan",
+      "pron": "KAH-dek-san"
+    },
+    {
+      "v": 9,
+      "w": "yhdeksän",
+      "pron": "EWH-dek-san"
+    },
+    {
+      "v": 10,
+      "w": "kymmenen",
+      "pron": "KEWM-meh-nen"
+    },
+    {
+      "v": 11,
+      "w": "yksitoista",
+      "pron": "EWK-see-toys-tah",
+      "note": "11-19 add -toista (of the second ten)"
+    },
+    {
+      "v": 12,
+      "w": "kaksitoista",
+      "pron": "KAK-see-toys-tah"
+    },
+    {
+      "v": 13,
+      "w": "kolmetoista",
+      "pron": "KOL-meh-toys-tah"
+    },
+    {
+      "v": 14,
+      "w": "neljätoista",
+      "pron": "NEL-ya-toys-tah"
+    },
+    {
+      "v": 15,
+      "w": "viisitoista",
+      "pron": "VEE-see-toys-tah"
+    },
+    {
+      "v": 16,
+      "w": "kuusitoista",
+      "pron": "KOO-see-toys-tah"
+    },
+    {
+      "v": 17,
+      "w": "seitsemäntoista",
+      "pron": "SAYT-seh-man-toys-tah"
+    },
+    {
+      "v": 18,
+      "w": "kahdeksantoista",
+      "pron": "KAH-dek-san-toys-tah"
+    },
+    {
+      "v": 19,
+      "w": "yhdeksäntoista",
+      "pron": "EWH-dek-san-toys-tah"
+    },
+    {
+      "v": 20,
+      "w": "kaksikymmentä",
+      "pron": "KAK-see-kewm-men-ta",
+      "note": "tens = unit + kymmentä; 21 = kaksikymmentäyksi"
+    },
+    {
+      "v": 30,
+      "w": "kolmekymmentä",
+      "pron": "KOL-meh-kewm-men-ta"
+    },
+    {
+      "v": 40,
+      "w": "neljäkymmentä",
+      "pron": "NEL-ya-kewm-men-ta"
+    },
+    {
+      "v": 50,
+      "w": "viisikymmentä",
+      "pron": "VEE-see-kewm-men-ta"
+    },
+    {
+      "v": 60,
+      "w": "kuusikymmentä",
+      "pron": "KOO-see-kewm-men-ta"
+    },
+    {
+      "v": 70,
+      "w": "seitsemänkymmentä",
+      "pron": "SAYT-seh-man-kewm-men-ta"
+    },
+    {
+      "v": 80,
+      "w": "kahdeksankymmentä",
+      "pron": "KAH-dek-san-kewm-men-ta"
+    },
+    {
+      "v": 90,
+      "w": "yhdeksänkymmentä",
+      "pron": "EWH-dek-san-kewm-men-ta"
+    },
+    {
+      "v": 100,
+      "w": "sata",
+      "pron": "SAH-tah"
+    },
+    {
+      "v": 1000,
+      "w": "tuhat",
+      "pron": "TOO-hat"
+    },
+    {
+      "v": 1000000,
+      "w": "miljoona",
+      "pron": "MIL-yoh-nah"
+    }
+  ],
+  "alphabet": [
+    {
+      "c": "A a",
+      "name": "aa",
+      "pron": "ah",
+      "snd": "ah",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "B b",
+      "name": "bee",
+      "pron": "bay",
+      "snd": "b (loanwords)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "C c",
+      "name": "see",
+      "pron": "say",
+      "snd": "s / k (loanwords)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "D d",
+      "name": "dee",
+      "pron": "day",
+      "snd": "d",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "E e",
+      "name": "ee",
+      "pron": "ay",
+      "snd": "eh",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "F f",
+      "name": "äf",
+      "pron": "af",
+      "snd": "f (loanwords)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "G g",
+      "name": "gee",
+      "pron": "gay",
+      "snd": "g",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "H h",
+      "name": "hoo",
+      "pron": "hoh",
+      "snd": "h",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "I i",
+      "name": "ii",
+      "pron": "ee",
+      "snd": "ih / ee",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "J j",
+      "name": "jii",
+      "pron": "yee",
+      "snd": "y",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "K k",
+      "name": "koo",
+      "pron": "koh",
+      "snd": "k",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "L l",
+      "name": "äl",
+      "pron": "al",
+      "snd": "l",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "M m",
+      "name": "äm",
+      "pron": "am",
+      "snd": "m",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "N n",
+      "name": "än",
+      "pron": "an",
+      "snd": "n",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "O o",
+      "name": "oo",
+      "pron": "oh",
+      "snd": "oh",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "P p",
+      "name": "pee",
+      "pron": "pay",
+      "snd": "p",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Q q",
+      "name": "kuu",
+      "pron": "koo",
+      "snd": "k (loanwords)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "R r",
+      "name": "är",
+      "pron": "ar",
+      "snd": "r (rolled)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "S s",
+      "name": "äs",
+      "pron": "as",
+      "snd": "s",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "T t",
+      "name": "tee",
+      "pron": "tay",
+      "snd": "t",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "U u",
+      "name": "uu",
+      "pron": "oo",
+      "snd": "oo",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "V v",
+      "name": "vee",
+      "pron": "vay",
+      "snd": "v",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "W w",
+      "name": "kaksois-vee",
+      "pron": "KAK-soys-vay",
+      "snd": "v (loanwords)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "X x",
+      "name": "äks",
+      "pron": "aks",
+      "snd": "ks (loanwords)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Y y",
+      "name": "yy",
+      "pron": "ew",
+      "snd": "ew (tight)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Z z",
+      "name": "tset",
+      "pron": "tset",
+      "snd": "ts / s (loanwords)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Å å",
+      "name": "ruotsalainen oo",
+      "pron": "ROO-ot-sah-lai-nen oh",
+      "snd": "oh (Swedish loans only)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Ä ä",
+      "name": "ää",
+      "pron": "a",
+      "snd": "a (as in cat)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Ö ö",
+      "name": "öö",
+      "pron": "ur",
+      "snd": "ur (rounded)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    }
+  ],
+  "vocab": [
+    {
+      "deck": "Food & drink",
+      "en": "water",
+      "t": "vesi",
+      "pron": "VEH-see",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "coffee",
+      "t": "kahvi",
+      "pron": "KAH-vee",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "tea",
+      "t": "tee",
+      "pron": "TAY",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "beer",
+      "t": "olut",
+      "pron": "OH-loot",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "chicken",
+      "t": "kana",
+      "pron": "KAH-nah",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "meat",
+      "t": "liha",
+      "pron": "LEE-hah",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "bread",
+      "t": "leipä",
+      "pron": "LAY-pa",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "rice (cooked)",
+      "t": "riisi",
+      "pron": "REE-see",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "egg",
+      "t": "muna",
+      "pron": "MOO-nah",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "noodle soup",
+      "t": "nuudelikeitto",
+      "pron": "NOO-deh-lee-kayt-toh",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "milk",
+      "t": "maito",
+      "pron": "MAI-toh",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "fish",
+      "t": "kala",
+      "pron": "KAH-lah",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "where?",
+      "t": "missä?",
+      "pron": "MEES-sa",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "bathroom",
+      "t": "vessa",
+      "pron": "VES-sa",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "street",
+      "t": "katu",
+      "pron": "KAH-too",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "bus",
+      "t": "bussi",
+      "pron": "BOOS-see",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "train",
+      "t": "juna",
+      "pron": "YOO-nah",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "ticket",
+      "t": "lippu",
+      "pron": "LEEP-poo",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "airport",
+      "t": "lentokenttä",
+      "pron": "LEN-toh-kent-ta",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "hotel",
+      "t": "hotelli",
+      "pron": "HOH-tel-lee",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "left",
+      "t": "vasen",
+      "pron": "VAH-sen",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "right",
+      "t": "oikea",
+      "pron": "OY-keh-ah",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "here",
+      "t": "täällä",
+      "pron": "TAL-la",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "there",
+      "t": "tuolla",
+      "pron": "TOO-ol-lah",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "today",
+      "t": "tänään",
+      "pron": "TA-nan",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "tomorrow",
+      "t": "huomenna",
+      "pron": "HOO-oh-men-nah",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "yesterday",
+      "t": "eilen",
+      "pron": "AY-len",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "now",
+      "t": "nyt",
+      "pron": "NEWT",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "day",
+      "t": "päivä",
+      "pron": "PA-i-va",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "night",
+      "t": "yö",
+      "pron": "EW-ur",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "morning",
+      "t": "aamu",
+      "pron": "AH-moo",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "evening",
+      "t": "ilta",
+      "pron": "EEL-tah",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to eat",
+      "t": "syödä",
+      "pron": "SEW-ur-da",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to drink",
+      "t": "juoda",
+      "pron": "YOO-oh-dah",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to go",
+      "t": "mennä",
+      "pron": "MEN-na",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to come",
+      "t": "tulla",
+      "pron": "TOOL-lah",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to want",
+      "t": "haluta",
+      "pron": "HAH-loo-tah",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to have",
+      "t": "olla",
+      "pron": "OL-lah",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to speak",
+      "t": "puhua",
+      "pron": "POO-hoo-ah",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to see",
+      "t": "nähdä",
+      "pron": "NA-hda",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to buy",
+      "t": "ostaa",
+      "pron": "OS-tah",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to know",
+      "t": "tietää",
+      "pron": "TEE-eh-ta",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "banana",
+      "t": "banaani",
+      "pron": "BAH-nah-nee",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "apple",
+      "t": "omena",
+      "pron": "OH-meh-nah",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "orange",
+      "t": "appelsiini",
+      "pron": "AP-pel-see-nee",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "strawberry",
+      "t": "mansikka",
+      "pron": "MAN-sik-kah",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "watermelon",
+      "t": "vesimeloni",
+      "pron": "VEH-see-meh-loh-nee",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "mango",
+      "t": "mango",
+      "pron": "MAN-goh",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "grape",
+      "t": "viinirypäle",
+      "pron": "VEE-nee-rew-pa-leh",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "pineapple",
+      "t": "ananas",
+      "pron": "AH-nah-nas",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "lime",
+      "t": "limetti",
+      "pron": "LEE-met-tee",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "coconut",
+      "t": "kookospähkinä",
+      "pron": "KOH-kos-pah-kee-na",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "dog",
+      "t": "koira",
+      "pron": "KOY-rah",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "cat",
+      "t": "kissa",
+      "pron": "KEES-sah",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "bird",
+      "t": "lintu",
+      "pron": "LEEN-too",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "fish",
+      "t": "kala",
+      "pron": "KAH-lah",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "horse",
+      "t": "hevonen",
+      "pron": "HEH-voh-nen",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "cow",
+      "t": "lehmä",
+      "pron": "LEH-ma",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "chicken",
+      "t": "kana",
+      "pron": "KAH-nah",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "pig",
+      "t": "sika",
+      "pron": "SEE-kah",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "snake",
+      "t": "käärme",
+      "pron": "KAR-meh",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "buffalo",
+      "t": "puhveli",
+      "pron": "POOH-veh-lee",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "hospital",
+      "t": "sairaala",
+      "pron": "SAI-rah-lah",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "police station",
+      "t": "poliisiasema",
+      "pron": "POH-lee-see-ah-seh-mah",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "pharmacy",
+      "t": "apteekki",
+      "pron": "AP-tayk-kee",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "bank",
+      "t": "pankki",
+      "pron": "PANK-kee",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "market",
+      "t": "tori",
+      "pron": "TOH-ree",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "park",
+      "t": "puisto",
+      "pron": "POO-is-toh",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "temple",
+      "t": "temppeli",
+      "pron": "TEMP-peh-lee",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "restaurant",
+      "t": "ravintola",
+      "pron": "RAH-vin-toh-lah",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "beach",
+      "t": "ranta",
+      "pron": "RAN-tah",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "supermarket",
+      "t": "supermarketti",
+      "pron": "SOO-per-mar-ket-tee",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "embassy",
+      "t": "suurlähetystö",
+      "pron": "SOOR-la-heh-tews-tur",
+      "ex": ""
+    }
+  ],
+  "culture": [
+    {
+      "topic": "Sauna",
+      "tip": "The sauna is sacred and social — often taken naked, and usually gender-separated in public saunas. Follow your host's lead, sit calmly, and don't treat it as a spa gimmick."
+    },
+    {
+      "topic": "Silence is fine",
+      "tip": "Finns are comfortable with silence and value personal space; there's no pressure to fill every pause. Small talk with strangers is uncommon, and standing close in a queue can feel intrusive."
+    },
+    {
+      "topic": "Punctuality",
+      "tip": "Being on time is a sign of respect. Arrive exactly when you said you would — a few minutes late needs a quick apology."
+    },
+    {
+      "topic": "Shoes off",
+      "tip": "Take your shoes off when entering someone's home; leaving them on is considered rude. It's normal to go around in socks indoors."
+    },
+    {
+      "topic": "Honesty and reserve",
+      "tip": "Finns are direct and mean what they say — few empty pleasantries. Reserve isn't coldness; warmth appears once you're genuinely acquainted."
+    },
+    {
+      "topic": "Cashless",
+      "tip": "Finland is nearly cashless — cards and mobile payments work almost everywhere, even for tiny purchases. You rarely need to carry cash."
+    },
+    {
+      "topic": "Coffee culture",
+      "tip": "Finns drink more coffee per person than any nation on earth. Accepting a cup and taking a kahvitauko (coffee break) is a normal part of socializing and the workday."
+    },
+    {
+      "topic": "Everyman's right",
+      "tip": "Jokamiehenoikeus ('everyman's right') lets anyone roam, forage berries and mushrooms, and camp briefly on most land, with respect for nature and homes. Finns treasure the outdoors and expect you to leave no trace."
+    }
+  ],
+  "pronunciation": [
+    {
+      "sound": "100% phonetic",
+      "desc": "Finnish is spelled exactly as it sounds — one letter, one sound, always. Once you learn the letters you can read any word correctly.",
+      "ex": "kissa",
+      "exPron": "KEES-sah"
+    },
+    {
+      "sound": "Stress first",
+      "desc": "Stress always falls on the first syllable of every word, no exceptions.",
+      "ex": "kiitos",
+      "exPron": "KEE-tos"
+    },
+    {
+      "sound": "Long vs short",
+      "desc": "A doubled letter is simply held longer, and it changes the meaning — so hold it clearly.",
+      "ex": "tuli / tuuli / tulli",
+      "exPron": "TOO-lee / TOO-lee / TOOL-lee"
+    },
+    {
+      "sound": "Double vowels",
+      "desc": "aa, ii, uu, oo are the same vowel held about twice as long as the single one.",
+      "ex": "kuusi",
+      "exPron": "KOO-see"
+    },
+    {
+      "sound": "Double consonants",
+      "desc": "kk, tt, pp, ll are held long — pause on the consonant before releasing.",
+      "ex": "kukka",
+      "exPron": "KOOK-kah"
+    },
+    {
+      "sound": "ä",
+      "desc": "A bright, open 'a' like the 'a' in 'cat'. Different letter from plain a.",
+      "ex": "hätä",
+      "exPron": "HA-ta"
+    },
+    {
+      "sound": "ö",
+      "desc": "A rounded 'ur' like the vowel in British 'fur'.",
+      "ex": "yö",
+      "exPron": "EW-ur"
+    },
+    {
+      "sound": "y",
+      "desc": "A tight 'ew' — say 'ee' with your lips rounded and pushed forward.",
+      "ex": "hyvä",
+      "exPron": "HEW-va"
+    },
+    {
+      "sound": "Rolled r",
+      "desc": "R is tapped or rolled with the tip of the tongue, as in Spanish or Italian.",
+      "ex": "raha",
+      "exPron": "RAH-hah"
+    },
+    {
+      "sound": "j is y",
+      "desc": "The letter j is always pronounced like English 'y'.",
+      "ex": "ja",
+      "exPron": "YAH"
+    },
+    {
+      "sound": "Pure vowels",
+      "desc": "Every vowel keeps one clean sound and never glides; each one is pronounced fully.",
+      "ex": "auto",
+      "exPron": "OW-toh"
+    },
+    {
+      "sound": "No silent letters",
+      "desc": "Nothing is silent — every letter you see is pronounced, which makes reading predictable.",
+      "ex": "kylmä",
+      "exPron": "KEWL-ma"
+    }
+  ],
+  "classifiers": [],
+  "grammar": [
+    {
+      "topic": "No articles",
+      "detail": "Finnish has no words for 'a' or 'the'. 'talo' means both 'house' and 'the house'; context does the work.",
+      "ex": "talo",
+      "exPron": "TAH-loh"
+    },
+    {
+      "topic": "No gender",
+      "detail": "There is no grammatical gender, and even 'he' and 'she' are the same word: hän.",
+      "ex": "hän on täällä",
+      "exPron": "HAN on TAL-la"
+    },
+    {
+      "topic": "Cases via suffixes",
+      "detail": "Instead of prepositions, Finnish glues endings onto the noun — about 15 cases. 'in a house' is one word.",
+      "ex": "talossa",
+      "exPron": "TAH-los-sah"
+    },
+    {
+      "topic": "Vowel harmony",
+      "detail": "A word uses either back vowels (a, o, u) or front vowels (ä, ö, y), never mixed, so endings come in two forms.",
+      "ex": "talossa / metsässä",
+      "exPron": "TAH-los-sah / MET-sas-sa"
+    },
+    {
+      "topic": "Agglutination",
+      "detail": "Meaning is stacked with suffixes, producing very long words that pack a whole phrase into one word.",
+      "ex": "talossanikin",
+      "exPron": "TAH-los-sah-nee-kin"
+    },
+    {
+      "topic": "No future tense",
+      "detail": "There is no separate future tense — the present tense covers it, with time words showing when.",
+      "ex": "menen huomenna",
+      "exPron": "MEH-nen HOO-oh-men-nah"
+    },
+    {
+      "topic": "Partitive case",
+      "detail": "The partitive (ending -a/-ä/-ta) marks partial amounts, ongoing action, and objects — very common.",
+      "ex": "juon vettä",
+      "exPron": "YOO-on VET-ta"
+    },
+    {
+      "topic": "Consonant gradation",
+      "detail": "Certain consonants soften when an ending is added: kk becomes k, tt becomes t, pp becomes p.",
+      "ex": "kukka -> kukan",
+      "exPron": "KOOK-kah / KOO-kan"
+    },
+    {
+      "topic": "Postpositions",
+      "detail": "Little words like 'after' or 'under' come after the noun, not before it.",
+      "ex": "talon takana",
+      "exPron": "TAH-lon TAH-kah-nah"
+    },
+    {
+      "topic": "Flexible word order",
+      "detail": "The basic order is subject-verb-object, but endings mark the roles so word order can shift for emphasis.",
+      "ex": "minä rakastan sinua",
+      "exPron": "MEE-na RAH-kas-tan SEE-noo-ah"
+    }
+  ],
+  "expressions": [
+    {
+      "en": "Of course!",
+      "t": "Tietysti!",
+      "pron": "TEE-eh-tews-tee",
+      "st": "verified"
+    },
+    {
+      "en": "Really?",
+      "t": "Oikeasti?",
+      "pron": "OY-keh-as-tee",
+      "st": "verified"
+    },
+    {
+      "en": "Me too",
+      "t": "Minä myös",
+      "pron": "MEE-na mew-urs",
+      "st": "verified"
+    },
+    {
+      "en": "I agree",
+      "t": "Olen samaa mieltä",
+      "pron": "OH-len SAH-mah MEE-el-ta",
+      "st": "verified"
+    },
+    {
+      "en": "I don't know",
+      "t": "En tiedä",
+      "pron": "EN TEE-eh-da",
+      "st": "verified"
+    },
+    {
+      "en": "I think so",
+      "t": "Luulen niin",
+      "pron": "LOO-len NEEN",
+      "st": "verified"
+    },
+    {
+      "en": "It depends",
+      "t": "Riippuu",
+      "pron": "REEP-poo",
+      "st": "verified"
+    },
+    {
+      "en": "Roughly / more or less",
+      "t": "Suunnilleen",
+      "pron": "SOON-neel-layn",
+      "st": "verified"
+    },
+    {
+      "en": "Don't worry",
+      "t": "Älä huoli",
+      "pron": "A-la HOO-oh-lee",
+      "st": "verified"
+    },
+    {
+      "en": "Never mind / it's ok",
+      "t": "Ei se mitään",
+      "pron": "AY seh MEE-tan",
+      "st": "verified"
+    },
+    {
+      "en": "What a shame",
+      "t": "Harmi",
+      "pron": "HAR-mee",
+      "st": "verified"
+    },
+    {
+      "en": "Great!",
+      "t": "Hienoa!",
+      "pron": "HEE-eh-noh-ah",
+      "st": "verified"
+    },
+    {
+      "en": "Good luck",
+      "t": "Onnea",
+      "pron": "ON-neh-ah",
+      "st": "verified"
+    },
+    {
+      "en": "Congratulations",
+      "t": "Onneksi olkoon",
+      "pron": "ON-nek-see OL-kohn",
+      "st": "verified"
+    },
+    {
+      "en": "Welcome",
+      "t": "Tervetuloa",
+      "pron": "TER-veh-too-loh-ah",
+      "st": "verified"
+    },
+    {
+      "en": "What's wrong?",
+      "t": "Mikä hätänä?",
+      "pron": "MEE-ka HA-ta-na",
+      "st": "verified"
+    },
+    {
+      "en": "Maybe",
+      "t": "Ehkä",
+      "pron": "EH-ka",
+      "st": "verified"
+    },
+    {
+      "en": "OK / Alright",
+      "t": "Selvä",
+      "pron": "SEL-va",
+      "st": "verified"
+    },
+    {
+      "en": "Let's go!",
+      "t": "Mennään!",
+      "pron": "MEN-nan",
+      "st": "verified"
+    },
+    {
+      "en": "Hurry up!",
+      "t": "Pidä kiirettä!",
+      "pron": "PEE-da KEE-ret-ta",
+      "st": "verified"
+    },
+    {
+      "en": "Calm down",
+      "t": "Rauhoitu",
+      "pron": "RAU-hoy-too",
+      "st": "verified"
+    },
+    {
+      "en": "No problem",
+      "t": "Ei hätää",
+      "pron": "AY HA-ta",
+      "st": "verified"
+    },
+    {
+      "en": "Thank you",
+      "t": "Kiitos",
+      "pron": "KEE-tos",
+      "st": "verified"
+    },
+    {
+      "en": "You're welcome",
+      "t": "Ole hyvä",
+      "pron": "OH-leh HEW-va",
+      "st": "verified"
+    },
+    {
+      "en": "Sorry / excuse me",
+      "t": "Anteeksi",
+      "pron": "AN-tayk-see",
+      "st": "verified"
+    }
+  ],
+  "questions": [
+    {
+      "en": "How much is it?",
+      "t": "Paljonko se maksaa?",
+      "pron": "PAL-yon-koh seh MAK-sah",
+      "st": "verified"
+    },
+    {
+      "en": "Where is the bathroom?",
+      "t": "Missä on vessa?",
+      "pron": "MEES-sa on VES-sa",
+      "st": "verified"
+    },
+    {
+      "en": "Where is...?",
+      "t": "Missä on...?",
+      "pron": "MEES-sa on",
+      "st": "verified"
+    },
+    {
+      "en": "Do you have...?",
+      "t": "Onko teillä...?",
+      "pron": "ON-koh TAYL-la",
+      "st": "verified"
+    },
+    {
+      "en": "What is this?",
+      "t": "Mikä tämä on?",
+      "pron": "MEE-ka TA-ma on",
+      "st": "verified"
+    },
+    {
+      "en": "What time is it?",
+      "t": "Paljonko kello on?",
+      "pron": "PAL-yon-koh KEL-loh on",
+      "st": "verified"
+    },
+    {
+      "en": "How do I get to...?",
+      "t": "Miten pääsen...?",
+      "pron": "MEE-ten PA-sen",
+      "st": "verified"
+    },
+    {
+      "en": "Is it far?",
+      "t": "Onko se kaukana?",
+      "pron": "ON-koh seh KAU-kah-nah",
+      "st": "verified"
+    },
+    {
+      "en": "Can you help me?",
+      "t": "Voitteko auttaa minua?",
+      "pron": "VOYT-teh-koh OW-tah MEE-noo-ah",
+      "st": "verified"
+    },
+    {
+      "en": "Do you speak English?",
+      "t": "Puhutteko englantia?",
+      "pron": "POO-hoot-teh-koh ENG-lan-tee-ah",
+      "st": "verified"
+    },
+    {
+      "en": "Where can I get a taxi?",
+      "t": "Mistä saan taksin?",
+      "pron": "MEES-ta sahn TAK-sin",
+      "st": "verified"
+    },
+    {
+      "en": "The bill, please?",
+      "t": "Lasku kiitos?",
+      "pron": "LAS-koo KEE-tos",
+      "st": "verified"
+    },
+    {
+      "en": "Can I pay by card?",
+      "t": "Voinko maksaa kortilla?",
+      "pron": "VOYN-koh MAK-sah KOR-teel-lah",
+      "st": "verified"
+    },
+    {
+      "en": "Is there wifi?",
+      "t": "Onko täällä wifiä?",
+      "pron": "ON-koh TAL-la VEE-fee-a",
+      "st": "verified"
+    },
+    {
+      "en": "What's your name?",
+      "t": "Mikä on nimenne?",
+      "pron": "MEE-ka on NEE-men-neh",
+      "st": "verified"
+    },
+    {
+      "en": "How much per night?",
+      "t": "Paljonko yöltä?",
+      "pron": "PAL-yon-koh EW-url-ta",
+      "st": "verified"
+    },
+    {
+      "en": "Where is the bus station?",
+      "t": "Missä on bussiasema?",
+      "pron": "MEES-sa on BOOS-see-ah-seh-mah",
+      "st": "verified"
+    },
+    {
+      "en": "Can you take a photo?",
+      "t": "Voitteko ottaa kuvan?",
+      "pron": "VOYT-teh-koh OT-tah KOO-van",
+      "st": "verified"
+    },
+    {
+      "en": "What do you recommend?",
+      "t": "Mitä suosittelette?",
+      "pron": "MEE-ta SOO-oh-sit-teh-let-teh",
+      "st": "verified"
+    },
+    {
+      "en": "I would like...",
+      "t": "Haluaisin...",
+      "pron": "HAH-loo-ai-sin",
+      "st": "verified"
+    }
+  ]
+}

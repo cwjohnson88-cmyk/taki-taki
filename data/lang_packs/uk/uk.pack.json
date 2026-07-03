@@ -1,0 +1,1462 @@
+{
+  "code": "uk",
+  "name": "Ukrainian",
+  "nativeName": "Українська",
+  "script": "cyrillic",
+  "mtCode": "uk",
+  "version": 1,
+  "pronLabel": "Sounds",
+  "grammarLabel": "Grammar",
+  "audio": true,
+  "needsReview": false,
+  "asr": {},
+  "phrasebook": [],
+  "survival": [],
+  "numbers": [
+    {
+      "v": 0,
+      "w": "нуль",
+      "pron": "nool"
+    },
+    {
+      "v": 1,
+      "w": "один",
+      "pron": "o-DYN"
+    },
+    {
+      "v": 2,
+      "w": "два",
+      "pron": "dva"
+    },
+    {
+      "v": 3,
+      "w": "три",
+      "pron": "try"
+    },
+    {
+      "v": 4,
+      "w": "чотири",
+      "pron": "cho-TY-ry"
+    },
+    {
+      "v": 5,
+      "w": "п'ять",
+      "pron": "pyat"
+    },
+    {
+      "v": 6,
+      "w": "шість",
+      "pron": "sheest"
+    },
+    {
+      "v": 7,
+      "w": "сім",
+      "pron": "seem"
+    },
+    {
+      "v": 8,
+      "w": "вісім",
+      "pron": "VEE-seem"
+    },
+    {
+      "v": 9,
+      "w": "дев'ять",
+      "pron": "DE-vyat"
+    },
+    {
+      "v": 10,
+      "w": "десять",
+      "pron": "DE-syat"
+    },
+    {
+      "v": 11,
+      "w": "одинадцять",
+      "pron": "o-dy-NAD-tsyat"
+    },
+    {
+      "v": 12,
+      "w": "дванадцять",
+      "pron": "dva-NAD-tsyat"
+    },
+    {
+      "v": 13,
+      "w": "тринадцять",
+      "pron": "try-NAD-tsyat"
+    },
+    {
+      "v": 14,
+      "w": "чотирнадцять",
+      "pron": "cho-tyr-NAD-tsyat"
+    },
+    {
+      "v": 15,
+      "w": "п'ятнадцять",
+      "pron": "pyat-NAD-tsyat"
+    },
+    {
+      "v": 16,
+      "w": "шістнадцять",
+      "pron": "sheest-NAD-tsyat"
+    },
+    {
+      "v": 17,
+      "w": "сімнадцять",
+      "pron": "seem-NAD-tsyat"
+    },
+    {
+      "v": 18,
+      "w": "вісімнадцять",
+      "pron": "vee-seem-NAD-tsyat"
+    },
+    {
+      "v": 19,
+      "w": "дев'ятнадцять",
+      "pron": "de-vyat-NAD-tsyat"
+    },
+    {
+      "v": 20,
+      "w": "двадцять",
+      "pron": "DVAD-tsyat"
+    },
+    {
+      "v": 30,
+      "w": "тридцять",
+      "pron": "TRYD-tsyat"
+    },
+    {
+      "v": 40,
+      "w": "сорок",
+      "pron": "SO-rok"
+    },
+    {
+      "v": 50,
+      "w": "п'ятдесят",
+      "pron": "pya-de-SYAT"
+    },
+    {
+      "v": 60,
+      "w": "шістдесят",
+      "pron": "shees-de-SYAT"
+    },
+    {
+      "v": 70,
+      "w": "сімдесят",
+      "pron": "seem-de-SYAT"
+    },
+    {
+      "v": 80,
+      "w": "вісімдесят",
+      "pron": "vee-seem-de-SYAT"
+    },
+    {
+      "v": 90,
+      "w": "дев'яносто",
+      "pron": "de-vya-NOS-to"
+    },
+    {
+      "v": 100,
+      "w": "сто",
+      "pron": "sto"
+    },
+    {
+      "v": 1000,
+      "w": "тисяча",
+      "pron": "TY-sya-cha"
+    },
+    {
+      "v": 1000000,
+      "w": "мільйон",
+      "pron": "meel-YON"
+    }
+  ],
+  "alphabet": [
+    {
+      "c": "А а",
+      "name": "а",
+      "pron": "ah",
+      "snd": "a (father)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Б б",
+      "name": "бе",
+      "pron": "beh",
+      "snd": "b",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "В в",
+      "name": "ве",
+      "pron": "veh",
+      "snd": "v / w",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Г г",
+      "name": "ге",
+      "pron": "heh",
+      "snd": "h (voiced h)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Ґ ґ",
+      "name": "ґе",
+      "pron": "geh",
+      "snd": "g (hard g)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Д д",
+      "name": "де",
+      "pron": "deh",
+      "snd": "d",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Е е",
+      "name": "е",
+      "pron": "eh",
+      "snd": "e (end)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Є є",
+      "name": "є",
+      "pron": "yeh",
+      "snd": "ye",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Ж ж",
+      "name": "же",
+      "pron": "zheh",
+      "snd": "zh (measure)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "З з",
+      "name": "зе",
+      "pron": "zeh",
+      "snd": "z",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "И и",
+      "name": "и",
+      "pron": "ih",
+      "snd": "y (bit)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "І і",
+      "name": "і",
+      "pron": "ee",
+      "snd": "ee",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Ї ї",
+      "name": "ї",
+      "pron": "yee",
+      "snd": "yee",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Й й",
+      "name": "йот",
+      "pron": "yot",
+      "snd": "y (boy)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "К к",
+      "name": "ка",
+      "pron": "kah",
+      "snd": "k",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Л л",
+      "name": "ел",
+      "pron": "el",
+      "snd": "l",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "М м",
+      "name": "ем",
+      "pron": "em",
+      "snd": "m",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Н н",
+      "name": "ен",
+      "pron": "en",
+      "snd": "n",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "О о",
+      "name": "о",
+      "pron": "oh",
+      "snd": "o (always full o)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "П п",
+      "name": "пе",
+      "pron": "peh",
+      "snd": "p",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Р р",
+      "name": "ер",
+      "pron": "er",
+      "snd": "r (rolled)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "С с",
+      "name": "ес",
+      "pron": "es",
+      "snd": "s",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Т т",
+      "name": "те",
+      "pron": "teh",
+      "snd": "t",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "У у",
+      "name": "у",
+      "pron": "oo",
+      "snd": "oo",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Ф ф",
+      "name": "еф",
+      "pron": "ef",
+      "snd": "f",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Х х",
+      "name": "ха",
+      "pron": "khah",
+      "snd": "kh (loch)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Ц ц",
+      "name": "це",
+      "pron": "tseh",
+      "snd": "ts",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Ч ч",
+      "name": "че",
+      "pron": "cheh",
+      "snd": "ch",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Ш ш",
+      "name": "ша",
+      "pron": "shah",
+      "snd": "sh",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Щ щ",
+      "name": "ща",
+      "pron": "shchah",
+      "snd": "shch",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Ь ь",
+      "name": "м'який знак",
+      "pron": "myah-KYY znak",
+      "snd": "(soft sign)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Ю ю",
+      "name": "ю",
+      "pron": "yu",
+      "snd": "yu",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Я я",
+      "name": "я",
+      "pron": "ya",
+      "snd": "ya",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    }
+  ],
+  "vocab": [
+    {
+      "deck": "Food & drink",
+      "en": "water",
+      "t": "вода",
+      "pron": "vo-DA",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "coffee",
+      "t": "кава",
+      "pron": "KA-va",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "tea",
+      "t": "чай",
+      "pron": "chai",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "beer",
+      "t": "пиво",
+      "pron": "PY-vo",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "chicken",
+      "t": "курка",
+      "pron": "KOOR-ka",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "meat",
+      "t": "м'ясо",
+      "pron": "MYA-so",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "bread",
+      "t": "хліб",
+      "pron": "khleeb",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "rice (cooked)",
+      "t": "рис",
+      "pron": "rys",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "egg",
+      "t": "яйце",
+      "pron": "yai-TSE",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "noodle soup",
+      "t": "суп з локшиною",
+      "pron": "soop z lok-SHY-no-yu",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "milk",
+      "t": "молоко",
+      "pron": "mo-lo-KO",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "fish",
+      "t": "риба",
+      "pron": "RY-ba",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "where?",
+      "t": "де?",
+      "pron": "de",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "bathroom",
+      "t": "туалет",
+      "pron": "too-a-LET",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "street",
+      "t": "вулиця",
+      "pron": "VOO-ly-tsya",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "bus",
+      "t": "автобус",
+      "pron": "av-TO-boos",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "train",
+      "t": "поїзд",
+      "pron": "PO-yeezd",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "ticket",
+      "t": "квиток",
+      "pron": "kvy-TOK",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "airport",
+      "t": "аеропорт",
+      "pron": "a-e-ro-PORT",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "hotel",
+      "t": "готель",
+      "pron": "ho-TEL",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "left",
+      "t": "ліворуч",
+      "pron": "LEE-vo-rooch",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "right",
+      "t": "праворуч",
+      "pron": "PRA-vo-rooch",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "here",
+      "t": "тут",
+      "pron": "toot",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "there",
+      "t": "там",
+      "pron": "tam",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "today",
+      "t": "сьогодні",
+      "pron": "syo-HOD-nee",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "tomorrow",
+      "t": "завтра",
+      "pron": "ZAV-tra",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "yesterday",
+      "t": "вчора",
+      "pron": "VCHO-ra",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "now",
+      "t": "зараз",
+      "pron": "ZA-raz",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "day",
+      "t": "день",
+      "pron": "den",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "night",
+      "t": "ніч",
+      "pron": "neech",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "morning",
+      "t": "ранок",
+      "pron": "RA-nok",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "evening",
+      "t": "вечір",
+      "pron": "VE-cheer",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to eat",
+      "t": "їсти",
+      "pron": "YEES-ty",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to drink",
+      "t": "пити",
+      "pron": "PY-ty",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to go",
+      "t": "йти",
+      "pron": "yty",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to come",
+      "t": "приходити",
+      "pron": "pry-KHO-dy-ty",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to want",
+      "t": "хотіти",
+      "pron": "kho-TEE-ty",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to have",
+      "t": "мати",
+      "pron": "MA-ty",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to speak",
+      "t": "говорити",
+      "pron": "ho-vo-RY-ty",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to see",
+      "t": "бачити",
+      "pron": "BA-chy-ty",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to buy",
+      "t": "купувати",
+      "pron": "koo-poo-VA-ty",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to know",
+      "t": "знати",
+      "pron": "ZNA-ty",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "banana",
+      "t": "банан",
+      "pron": "ba-NAN",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "apple",
+      "t": "яблуко",
+      "pron": "YAB-loo-ko",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "orange",
+      "t": "апельсин",
+      "pron": "a-pel-SYN",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "strawberry",
+      "t": "полуниця",
+      "pron": "po-loo-NY-tsya",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "watermelon",
+      "t": "кавун",
+      "pron": "ka-VOON",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "mango",
+      "t": "манго",
+      "pron": "MAN-ho",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "grape",
+      "t": "виноград",
+      "pron": "vy-no-HRAD",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "pineapple",
+      "t": "ананас",
+      "pron": "a-na-NAS",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "lime",
+      "t": "лайм",
+      "pron": "laim",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "coconut",
+      "t": "кокос",
+      "pron": "ko-KOS",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "dog",
+      "t": "собака",
+      "pron": "so-BA-ka",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "cat",
+      "t": "кіт",
+      "pron": "keet",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "bird",
+      "t": "птах",
+      "pron": "ptakh",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "fish",
+      "t": "риба",
+      "pron": "RY-ba",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "horse",
+      "t": "кінь",
+      "pron": "keen",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "cow",
+      "t": "корова",
+      "pron": "ko-RO-va",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "chicken",
+      "t": "курка",
+      "pron": "KOOR-ka",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "pig",
+      "t": "свиня",
+      "pron": "svy-NYA",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "snake",
+      "t": "змія",
+      "pron": "zmee-YA",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "buffalo",
+      "t": "буйвіл",
+      "pron": "BOOY-veel",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "hospital",
+      "t": "лікарня",
+      "pron": "lee-KAR-nya",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "police station",
+      "t": "поліцейський відділок",
+      "pron": "po-lee-TSEY-skiy veed-DEE-lok",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "pharmacy",
+      "t": "аптека",
+      "pron": "ap-TE-ka",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "bank",
+      "t": "банк",
+      "pron": "bank",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "market",
+      "t": "ринок",
+      "pron": "RY-nok",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "park",
+      "t": "парк",
+      "pron": "park",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "temple",
+      "t": "храм",
+      "pron": "khram",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "restaurant",
+      "t": "ресторан",
+      "pron": "res-to-RAN",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "beach",
+      "t": "пляж",
+      "pron": "plyazh",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "supermarket",
+      "t": "супермаркет",
+      "pron": "soo-per-MAR-ket",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "embassy",
+      "t": "посольство",
+      "pron": "po-SOL-stvo",
+      "ex": ""
+    }
+  ],
+  "culture": [
+    {
+      "topic": "Bread and salt",
+      "tip": "'Bread and salt' (хліб і сіль) is the traditional welcome for honored guests. Ukrainian hospitality is generous — hosts insist on feeding you, and refusing food can seem rude."
+    },
+    {
+      "topic": "Remove your shoes",
+      "tip": "Take your shoes off when entering someone's home. Hosts usually offer guest slippers (тапочки)."
+    },
+    {
+      "topic": "Toasts",
+      "tip": "At meals, toasts are a whole ritual — wait for the host's first toast before drinking, make eye contact, and don't rush off after just one."
+    },
+    {
+      "topic": "Flowers in odd numbers",
+      "tip": "Give flowers in odd numbers (3, 5, 7). Even-numbered bouquets are strictly for funerals and mourning, so never give an even count."
+    },
+    {
+      "topic": "Ukrainian identity",
+      "tip": "Ukraine is a distinct nation with its own language, history, and culture — do not treat it as 'part of Russia' or assume people prefer Russian. Speaking a few words of Ukrainian is warmly appreciated."
+    },
+    {
+      "topic": "Faith traditions",
+      "tip": "Most Ukrainians are Orthodox or Greek-Catholic. Dress modestly in churches; women often cover their heads and everyone typically stands (there are few pews)."
+    },
+    {
+      "topic": "The vyshyvanka",
+      "tip": "The vyshyvanka is a traditional embroidered shirt and a proud national symbol. There's even a Vyshyvanka Day when people wear it with pride."
+    },
+    {
+      "topic": "Tea and coffee",
+      "tip": "Coffee is hugely popular, especially in Lviv's café culture, and tea is a common hospitable offering. Expect to be offered a hot drink and something sweet when you visit."
+    }
+  ],
+  "pronunciation": [
+    {
+      "sound": "Г",
+      "desc": "A soft, voiced 'h' from the throat — NOT a hard 'g'. This is the normal Ukrainian sound.",
+      "ex": "гарний (nice)",
+      "exPron": "HAR-nyy"
+    },
+    {
+      "sound": "Ґ",
+      "desc": "A hard 'g' as in 'go' — rare, used only in certain words.",
+      "ex": "ґудзик (button)",
+      "exPron": "GOOD-zyk"
+    },
+    {
+      "sound": "Р",
+      "desc": "A rolled/trilled r — the tongue tip vibrates.",
+      "ex": "риба (fish)",
+      "exPron": "RY-ba"
+    },
+    {
+      "sound": "И",
+      "desc": "A hard 'y/ih' sound, like the i in 'bit', made with the tongue pulled back.",
+      "ex": "ти (you)",
+      "exPron": "ty"
+    },
+    {
+      "sound": "І vs Ї",
+      "desc": "І is a clear 'ee'; Ї is 'yee' (a y-glide plus ee).",
+      "ex": "їхати (to ride)",
+      "exPron": "YEE-kha-ty"
+    },
+    {
+      "sound": "О is always full",
+      "desc": "An 'о' is always a clear 'o' — it is NOT reduced to 'a' when unstressed (unlike Russian).",
+      "ex": "молоко (milk)",
+      "exPron": "mo-lo-KO"
+    },
+    {
+      "sound": "Ц",
+      "desc": "Pronounced 'ts', as in 'cats'.",
+      "ex": "цибуля (onion)",
+      "exPron": "tsy-BOO-lya"
+    },
+    {
+      "sound": "Ч",
+      "desc": "Pronounced 'ch', as in 'church'.",
+      "ex": "час (time)",
+      "exPron": "chas"
+    },
+    {
+      "sound": "Ш and Щ",
+      "desc": "Ш is 'sh'; Щ is a longer 'shch' as in 'fresh cheese'.",
+      "ex": "щука (pike fish)",
+      "exPron": "SHCHOO-ka"
+    },
+    {
+      "sound": "Soft sign ь",
+      "desc": "Softens (palatalizes) the consonant before it — a slight 'y' touch, no sound of its own.",
+      "ex": "день (day)",
+      "exPron": "den"
+    },
+    {
+      "sound": "Iotated vowels",
+      "desc": "Є, Ї, Ю, Я add a 'y' glide: ye, yee, yu, ya.",
+      "ex": "яблуко (apple)",
+      "exPron": "YAB-loo-ko"
+    },
+    {
+      "sound": "Stress",
+      "desc": "Stress is mobile and unpredictable, and it can change meaning — learn it word by word.",
+      "ex": "замок (lock/castle)",
+      "exPron": "ZA-mok / za-MOK"
+    }
+  ],
+  "classifiers": [],
+  "grammar": [
+    {
+      "topic": "Three genders",
+      "detail": "Every noun is masculine, feminine, or neuter, which controls adjective and verb endings.",
+      "ex": "стіл (m) / книга (f) / вікно (n)",
+      "exPron": "steel / KNY-ha / veek-NO"
+    },
+    {
+      "topic": "No articles",
+      "detail": "Ukrainian has no 'a' or 'the' — книга means 'a book' OR 'the book'.",
+      "ex": "книга",
+      "exPron": "KNY-ha"
+    },
+    {
+      "topic": "Seven cases",
+      "detail": "Noun endings change with their role in the sentence — this is the core of the grammar.",
+      "ex": "Nom / Gen / Dat / Acc / Inst / Loc / Voc",
+      "exPron": ""
+    },
+    {
+      "topic": "Case example",
+      "detail": "'Book' shifts endings by role: книга → книги → книгу, and so on.",
+      "ex": "Я читаю книгу (I'm reading a book)",
+      "exPron": "ya chy-TA-yu KNY-hoo"
+    },
+    {
+      "topic": "Vocative case",
+      "detail": "A special case just for addressing someone — the ending changes when you call to a person.",
+      "ex": "Мамо! (Mom!) / Іване! (Ivan!)",
+      "exPron": "MA-mo / ee-VA-ne"
+    },
+    {
+      "topic": "Verb aspect",
+      "detail": "Verbs come in pairs: imperfective (ongoing) vs perfective (completed).",
+      "ex": "робити / зробити (to do)",
+      "exPron": "ro-BY-ty / zro-BY-ty"
+    },
+    {
+      "topic": "Verbs conjugate by person",
+      "detail": "Verb endings change by person and number; the pronoun is often dropped.",
+      "ex": "я знаю / ти знаєш (I know / you know)",
+      "exPron": "ya ZNA-yu / ty ZNA-yesh"
+    },
+    {
+      "topic": "Adjective agreement",
+      "detail": "Adjectives agree with their noun in gender, number, and case.",
+      "ex": "гарний дім / гарна квітка",
+      "exPron": "HAR-nyy deem / HAR-na KVEET-ka"
+    },
+    {
+      "topic": "No 'to be' in present",
+      "detail": "There is no spoken 'am/is/are' in the present tense — it's simply left out.",
+      "ex": "Я студент (I am a student)",
+      "exPron": "ya stoo-DENT"
+    },
+    {
+      "topic": "Formal vs informal you",
+      "detail": "ти = informal (friends, family); ви = formal and plural (strangers, elders). Default to ви.",
+      "ex": "ти / ви",
+      "exPron": "ty / vy"
+    }
+  ],
+  "expressions": [
+    {
+      "en": "Of course!",
+      "t": "Звичайно!",
+      "pron": "zvih-CHAI-no",
+      "st": "verified"
+    },
+    {
+      "en": "Really?",
+      "t": "Справді?",
+      "pron": "SPRAV-dee",
+      "st": "verified"
+    },
+    {
+      "en": "Me too",
+      "t": "Я теж",
+      "pron": "ya tezh",
+      "st": "verified"
+    },
+    {
+      "en": "I agree",
+      "t": "Я згоден",
+      "pron": "ya ZHO-den",
+      "st": "verified"
+    },
+    {
+      "en": "I don't know",
+      "t": "Я не знаю",
+      "pron": "ya ne ZNA-yu",
+      "st": "verified"
+    },
+    {
+      "en": "I think so",
+      "t": "Думаю що так",
+      "pron": "DOO-ma-yu shcho tak",
+      "st": "verified"
+    },
+    {
+      "en": "It depends",
+      "t": "Залежить",
+      "pron": "za-LEZH-yt",
+      "st": "verified"
+    },
+    {
+      "en": "Roughly / more or less",
+      "t": "Приблизно",
+      "pron": "pryb-LYZ-no",
+      "st": "verified"
+    },
+    {
+      "en": "Don't worry",
+      "t": "Не хвилюйтеся",
+      "pron": "ne khvy-LYUY-te-sya",
+      "st": "verified"
+    },
+    {
+      "en": "Never mind / it's ok",
+      "t": "Нічого страшного",
+      "pron": "nee-CHO-ho STRASH-no-ho",
+      "st": "verified"
+    },
+    {
+      "en": "What a shame",
+      "t": "Як шкода",
+      "pron": "yak shko-DA",
+      "st": "verified"
+    },
+    {
+      "en": "Great!",
+      "t": "Чудово!",
+      "pron": "choo-DO-vo",
+      "st": "verified"
+    },
+    {
+      "en": "Good luck",
+      "t": "Щасти",
+      "pron": "SHCHAS-ty",
+      "st": "verified"
+    },
+    {
+      "en": "Congratulations",
+      "t": "Вітаю",
+      "pron": "vee-TA-yu",
+      "st": "verified"
+    },
+    {
+      "en": "Welcome",
+      "t": "Ласкаво просимо",
+      "pron": "las-KA-vo PRO-sy-mo",
+      "st": "verified"
+    },
+    {
+      "en": "What's wrong?",
+      "t": "Що трапилося?",
+      "pron": "shcho TRA-py-lo-sya",
+      "st": "verified"
+    },
+    {
+      "en": "Maybe",
+      "t": "Можливо",
+      "pron": "mozh-LY-vo",
+      "st": "verified"
+    },
+    {
+      "en": "OK / Alright",
+      "t": "Гаразд",
+      "pron": "ha-RAZD",
+      "st": "verified"
+    },
+    {
+      "en": "Let's go!",
+      "t": "Ходімо!",
+      "pron": "kho-DEE-mo",
+      "st": "verified"
+    },
+    {
+      "en": "Hurry up!",
+      "t": "Швидше!",
+      "pron": "SHVYD-she",
+      "st": "verified"
+    },
+    {
+      "en": "Calm down",
+      "t": "Заспокойтеся",
+      "pron": "zas-po-KOY-te-sya",
+      "st": "verified"
+    },
+    {
+      "en": "No problem",
+      "t": "Немає проблем",
+      "pron": "ne-MA-ye prob-LEM",
+      "st": "verified"
+    },
+    {
+      "en": "Thank you",
+      "t": "Дякую",
+      "pron": "DYA-koo-yu",
+      "st": "verified"
+    },
+    {
+      "en": "You're welcome",
+      "t": "Будь ласка",
+      "pron": "bood LAS-ka",
+      "st": "verified"
+    },
+    {
+      "en": "Sorry / excuse me",
+      "t": "Вибачте",
+      "pron": "VY-bach-te",
+      "st": "verified"
+    }
+  ],
+  "questions": [
+    {
+      "en": "How much is it?",
+      "t": "Скільки це коштує?",
+      "pron": "SKEEL-ky tse KOSH-too-ye",
+      "st": "verified"
+    },
+    {
+      "en": "Where is the bathroom?",
+      "t": "Де туалет?",
+      "pron": "de too-a-LET",
+      "st": "verified"
+    },
+    {
+      "en": "Where is...?",
+      "t": "Де...?",
+      "pron": "de",
+      "st": "verified"
+    },
+    {
+      "en": "Do you have...?",
+      "t": "У вас є...?",
+      "pron": "oo vas ye",
+      "st": "verified"
+    },
+    {
+      "en": "What is this?",
+      "t": "Що це?",
+      "pron": "shcho tse",
+      "st": "verified"
+    },
+    {
+      "en": "What time is it?",
+      "t": "Котра година?",
+      "pron": "kot-RA ho-DY-na",
+      "st": "verified"
+    },
+    {
+      "en": "How do I get to...?",
+      "t": "Як дістатися до...?",
+      "pron": "yak dees-TA-ty-sya do",
+      "st": "verified"
+    },
+    {
+      "en": "Is it far?",
+      "t": "Це далеко?",
+      "pron": "tse da-LE-ko",
+      "st": "verified"
+    },
+    {
+      "en": "Can you help me?",
+      "t": "Ви можете мені допомогти?",
+      "pron": "vy MO-zhe-te me-NEE do-po-moh-TY",
+      "st": "verified"
+    },
+    {
+      "en": "Do you speak English?",
+      "t": "Ви розмовляєте англійською?",
+      "pron": "vy roz-mov-LYA-ye-te an-HLEE-ys-ko-yu",
+      "st": "verified"
+    },
+    {
+      "en": "Where can I get a taxi?",
+      "t": "Де можна взяти таксі?",
+      "pron": "de MOZH-na VZYA-ty tak-SEE",
+      "st": "verified"
+    },
+    {
+      "en": "The bill, please?",
+      "t": "Рахунок будь ласка",
+      "pron": "ra-KHOO-nok bood LAS-ka",
+      "st": "verified"
+    },
+    {
+      "en": "Can I pay by card?",
+      "t": "Можна оплатити карткою?",
+      "pron": "MOZH-na op-la-TY-ty KART-ko-yu",
+      "st": "verified"
+    },
+    {
+      "en": "Is there wifi?",
+      "t": "Тут є вайфай?",
+      "pron": "toot ye VAI-fai",
+      "st": "verified"
+    },
+    {
+      "en": "What's your name?",
+      "t": "Як вас звати?",
+      "pron": "yak vas ZVA-ty",
+      "st": "verified"
+    },
+    {
+      "en": "How much per night?",
+      "t": "Скільки за ніч?",
+      "pron": "SKEEL-ky za neech",
+      "st": "verified"
+    },
+    {
+      "en": "Where is the bus station?",
+      "t": "Де автовокзал?",
+      "pron": "de av-to-vok-ZAL",
+      "st": "verified"
+    },
+    {
+      "en": "Can you take a photo?",
+      "t": "Можете сфотографувати?",
+      "pron": "MO-zhe-te sfo-to-hra-foo-VA-ty",
+      "st": "verified"
+    },
+    {
+      "en": "What do you recommend?",
+      "t": "Що ви порадите?",
+      "pron": "shcho vy po-RA-dy-te",
+      "st": "verified"
+    },
+    {
+      "en": "I would like...",
+      "t": "Я хотів би...",
+      "pron": "ya kho-TEEV by",
+      "st": "verified"
+    }
+  ]
+}

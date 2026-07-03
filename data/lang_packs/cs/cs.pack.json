@@ -1,0 +1,1552 @@
+{
+  "code": "cs",
+  "name": "Czech",
+  "nativeName": "Čeština",
+  "script": "latin",
+  "mtCode": "cs",
+  "version": 1,
+  "pronLabel": "Sounds",
+  "grammarLabel": "Grammar",
+  "audio": true,
+  "needsReview": false,
+  "asr": {},
+  "phrasebook": [],
+  "survival": [],
+  "numbers": [
+    {
+      "v": 0,
+      "w": "nula",
+      "pron": "NOO-la"
+    },
+    {
+      "v": 1,
+      "w": "jedna",
+      "pron": "YED-na"
+    },
+    {
+      "v": 2,
+      "w": "dva",
+      "pron": "dva"
+    },
+    {
+      "v": 3,
+      "w": "tři",
+      "pron": "trzhi"
+    },
+    {
+      "v": 4,
+      "w": "čtyři",
+      "pron": "CHTI-rzhi"
+    },
+    {
+      "v": 5,
+      "w": "pět",
+      "pron": "pyet"
+    },
+    {
+      "v": 6,
+      "w": "šest",
+      "pron": "shest"
+    },
+    {
+      "v": 7,
+      "w": "sedm",
+      "pron": "SE-doom"
+    },
+    {
+      "v": 8,
+      "w": "osm",
+      "pron": "O-soom"
+    },
+    {
+      "v": 9,
+      "w": "devět",
+      "pron": "DE-vyet"
+    },
+    {
+      "v": 10,
+      "w": "deset",
+      "pron": "DE-set"
+    },
+    {
+      "v": 11,
+      "w": "jedenáct",
+      "pron": "YE-de-naatst"
+    },
+    {
+      "v": 12,
+      "w": "dvanáct",
+      "pron": "DVA-naatst"
+    },
+    {
+      "v": 13,
+      "w": "třináct",
+      "pron": "TRZHI-naatst"
+    },
+    {
+      "v": 14,
+      "w": "čtrnáct",
+      "pron": "CHTR-naatst"
+    },
+    {
+      "v": 15,
+      "w": "patnáct",
+      "pron": "PAT-naatst"
+    },
+    {
+      "v": 16,
+      "w": "šestnáct",
+      "pron": "SHEST-naatst"
+    },
+    {
+      "v": 17,
+      "w": "sedmnáct",
+      "pron": "SE-doom-naatst"
+    },
+    {
+      "v": 18,
+      "w": "osmnáct",
+      "pron": "O-soom-naatst"
+    },
+    {
+      "v": 19,
+      "w": "devatenáct",
+      "pron": "DE-va-te-naatst"
+    },
+    {
+      "v": 20,
+      "w": "dvacet",
+      "pron": "DVA-tset"
+    },
+    {
+      "v": 30,
+      "w": "třicet",
+      "pron": "TRZHI-tset"
+    },
+    {
+      "v": 40,
+      "w": "čtyřicet",
+      "pron": "CHTI-rzhi-tset"
+    },
+    {
+      "v": 50,
+      "w": "padesát",
+      "pron": "PA-de-saat"
+    },
+    {
+      "v": 60,
+      "w": "šedesát",
+      "pron": "SHE-de-saat"
+    },
+    {
+      "v": 70,
+      "w": "sedmdesát",
+      "pron": "SE-doom-de-saat"
+    },
+    {
+      "v": 80,
+      "w": "osmdesát",
+      "pron": "O-soom-de-saat"
+    },
+    {
+      "v": 90,
+      "w": "devadesát",
+      "pron": "DE-va-de-saat"
+    },
+    {
+      "v": 100,
+      "w": "sto",
+      "pron": "sto"
+    },
+    {
+      "v": 1000,
+      "w": "tisíc",
+      "pron": "TI-seets"
+    },
+    {
+      "v": 1000000,
+      "w": "milion",
+      "pron": "MI-li-on"
+    }
+  ],
+  "alphabet": [
+    {
+      "c": "A a",
+      "name": "á",
+      "pron": "ah",
+      "snd": "ah",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Á á",
+      "name": "dlouhé á",
+      "pron": "DLOH-heh ah",
+      "snd": "long ah",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "B b",
+      "name": "bé",
+      "pron": "beh",
+      "snd": "b",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "C c",
+      "name": "cé",
+      "pron": "tseh",
+      "snd": "ts",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Č č",
+      "name": "čé",
+      "pron": "cheh",
+      "snd": "ch (as in chair)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "D d",
+      "name": "dé",
+      "pron": "deh",
+      "snd": "d",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Ď ď",
+      "name": "ďé",
+      "pron": "dyeh",
+      "snd": "soft dy",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "E e",
+      "name": "é",
+      "pron": "eh",
+      "snd": "eh",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "É é",
+      "name": "dlouhé é",
+      "pron": "DLOH-heh eh",
+      "snd": "long eh",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Ě ě",
+      "name": "ije",
+      "pron": "I-ye",
+      "snd": "softens the letter before",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "F f",
+      "name": "ef",
+      "pron": "ef",
+      "snd": "f",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "G g",
+      "name": "gé",
+      "pron": "geh",
+      "snd": "g",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "H h",
+      "name": "há",
+      "pron": "haa",
+      "snd": "h (voiced)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Ch ch",
+      "name": "chá",
+      "pron": "khaa",
+      "snd": "kh (throaty; one letter)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "I i",
+      "name": "í",
+      "pron": "ee",
+      "snd": "ih / ee",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Í í",
+      "name": "dlouhé í",
+      "pron": "DLOH-heh ee",
+      "snd": "long ee",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "J j",
+      "name": "jé",
+      "pron": "yeh",
+      "snd": "y",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "K k",
+      "name": "ká",
+      "pron": "kaa",
+      "snd": "k",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "L l",
+      "name": "el",
+      "pron": "el",
+      "snd": "l",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "M m",
+      "name": "em",
+      "pron": "em",
+      "snd": "m",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "N n",
+      "name": "en",
+      "pron": "en",
+      "snd": "n",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Ň ň",
+      "name": "eň",
+      "pron": "en-y",
+      "snd": "ny (as in canyon)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "O o",
+      "name": "ó",
+      "pron": "oh",
+      "snd": "oh",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Ó ó",
+      "name": "dlouhé ó",
+      "pron": "DLOH-heh oh",
+      "snd": "long oh",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "P p",
+      "name": "pé",
+      "pron": "peh",
+      "snd": "p",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Q q",
+      "name": "kvé",
+      "pron": "kveh",
+      "snd": "kv (rare)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "R r",
+      "name": "er",
+      "pron": "er",
+      "snd": "rolled r",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Ř ř",
+      "name": "eř",
+      "pron": "erzh",
+      "snd": "rolled r + zh (unique to Czech)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "S s",
+      "name": "es",
+      "pron": "es",
+      "snd": "s",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Š š",
+      "name": "eš",
+      "pron": "esh",
+      "snd": "sh",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "T t",
+      "name": "té",
+      "pron": "teh",
+      "snd": "t",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Ť ť",
+      "name": "ťé",
+      "pron": "tyeh",
+      "snd": "soft ty",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "U u",
+      "name": "ú",
+      "pron": "oo",
+      "snd": "oo",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Ú ú",
+      "name": "dlouhé ú",
+      "pron": "DLOH-heh oo",
+      "snd": "long oo (word start)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Ů ů",
+      "name": "ú s kroužkem",
+      "pron": "oo s KROH-zhkem",
+      "snd": "long oo (mid/end)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "V v",
+      "name": "vé",
+      "pron": "veh",
+      "snd": "v",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "W w",
+      "name": "dvojité vé",
+      "pron": "DVO-yi-teh veh",
+      "snd": "v (rare)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "X x",
+      "name": "iks",
+      "pron": "iks",
+      "snd": "ks (rare)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Y y",
+      "name": "ypsilon",
+      "pron": "IP-si-lon",
+      "snd": "ih / ee",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Ý ý",
+      "name": "dlouhé ypsilon",
+      "pron": "DLOH-heh IP-si-lon",
+      "snd": "long ee",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Z z",
+      "name": "zet",
+      "pron": "zet",
+      "snd": "z",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Ž ž",
+      "name": "žet",
+      "pron": "zhet",
+      "snd": "zh (as in measure)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    }
+  ],
+  "vocab": [
+    {
+      "deck": "Food & drink",
+      "en": "water",
+      "t": "voda",
+      "pron": "VO-da",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "coffee",
+      "t": "káva",
+      "pron": "KAA-va",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "tea",
+      "t": "čaj",
+      "pron": "chai",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "beer",
+      "t": "pivo",
+      "pron": "PI-vo",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "chicken",
+      "t": "kuře",
+      "pron": "KOO-rzhe",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "meat",
+      "t": "maso",
+      "pron": "MA-so",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "bread",
+      "t": "chléb",
+      "pron": "khlehp",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "rice (cooked)",
+      "t": "rýže",
+      "pron": "REE-zhe",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "egg",
+      "t": "vejce",
+      "pron": "VEY-tse",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "noodle soup",
+      "t": "nudlová polévka",
+      "pron": "NOOD-lo-vaa PO-lehv-ka",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "milk",
+      "t": "mléko",
+      "pron": "MLEH-ko",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "fish",
+      "t": "ryba",
+      "pron": "RI-ba",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "where?",
+      "t": "kde?",
+      "pron": "kde",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "bathroom",
+      "t": "toaleta",
+      "pron": "TO-a-le-ta",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "street",
+      "t": "ulice",
+      "pron": "OO-li-tse",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "bus",
+      "t": "autobus",
+      "pron": "OW-to-boos",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "train",
+      "t": "vlak",
+      "pron": "vlak",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "ticket",
+      "t": "lístek",
+      "pron": "LEES-tek",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "airport",
+      "t": "letiště",
+      "pron": "LE-tyish-tye",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "hotel",
+      "t": "hotel",
+      "pron": "HO-tel",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "left",
+      "t": "vlevo",
+      "pron": "VLE-vo",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "right",
+      "t": "vpravo",
+      "pron": "VPRA-vo",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "here",
+      "t": "tady",
+      "pron": "TA-di",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "there",
+      "t": "tam",
+      "pron": "tam",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "today",
+      "t": "dnes",
+      "pron": "dnes",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "tomorrow",
+      "t": "zítra",
+      "pron": "ZEE-tra",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "yesterday",
+      "t": "včera",
+      "pron": "VCHE-ra",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "now",
+      "t": "teď",
+      "pron": "tetye",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "day",
+      "t": "den",
+      "pron": "den",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "night",
+      "t": "noc",
+      "pron": "nots",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "morning",
+      "t": "ráno",
+      "pron": "RAA-no",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "evening",
+      "t": "večer",
+      "pron": "VE-cher",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to eat",
+      "t": "jíst",
+      "pron": "yeest",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to drink",
+      "t": "pít",
+      "pron": "peet",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to go",
+      "t": "jít",
+      "pron": "yeet",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to come",
+      "t": "přijít",
+      "pron": "PRZHI-yeet",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to want",
+      "t": "chtít",
+      "pron": "khtyeet",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to have",
+      "t": "mít",
+      "pron": "meet",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to speak",
+      "t": "mluvit",
+      "pron": "MLOO-vit",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to see",
+      "t": "vidět",
+      "pron": "VI-dyet",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to buy",
+      "t": "koupit",
+      "pron": "KOH-pit",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to know",
+      "t": "vědět",
+      "pron": "VYE-dyet",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "banana",
+      "t": "banán",
+      "pron": "BA-naan",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "apple",
+      "t": "jablko",
+      "pron": "YA-bl-ko",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "orange",
+      "t": "pomeranč",
+      "pron": "PO-me-ranch",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "strawberry",
+      "t": "jahoda",
+      "pron": "YA-ho-da",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "watermelon",
+      "t": "meloun",
+      "pron": "ME-lohn",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "mango",
+      "t": "mango",
+      "pron": "MAN-go",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "grape",
+      "t": "hrozen",
+      "pron": "HRO-zen",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "pineapple",
+      "t": "ananas",
+      "pron": "A-na-nas",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "lime",
+      "t": "limetka",
+      "pron": "LI-met-ka",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "coconut",
+      "t": "kokos",
+      "pron": "KO-kos",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "dog",
+      "t": "pes",
+      "pron": "pes",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "cat",
+      "t": "kočka",
+      "pron": "KOCH-ka",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "bird",
+      "t": "pták",
+      "pron": "ptaak",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "fish",
+      "t": "ryba",
+      "pron": "RI-ba",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "horse",
+      "t": "kůň",
+      "pron": "koon-y",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "cow",
+      "t": "kráva",
+      "pron": "KRAA-va",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "chicken",
+      "t": "slepice",
+      "pron": "SLE-pi-tse",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "pig",
+      "t": "prase",
+      "pron": "PRA-se",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "snake",
+      "t": "had",
+      "pron": "hat",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "buffalo",
+      "t": "buvol",
+      "pron": "BOO-vol",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "hospital",
+      "t": "nemocnice",
+      "pron": "NE-mots-nyi-tse",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "police station",
+      "t": "policejní stanice",
+      "pron": "PO-li-tsey-nyee STA-nyi-tse",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "pharmacy",
+      "t": "lékárna",
+      "pron": "LEH-kaar-na",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "bank",
+      "t": "banka",
+      "pron": "BAN-ka",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "market",
+      "t": "trh",
+      "pron": "trh",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "park",
+      "t": "park",
+      "pron": "park",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "temple",
+      "t": "chrám",
+      "pron": "khraam",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "restaurant",
+      "t": "restaurace",
+      "pron": "RES-tow-ra-tse",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "beach",
+      "t": "pláž",
+      "pron": "plaazh",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "supermarket",
+      "t": "supermarket",
+      "pron": "SOO-per-mar-ket",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "embassy",
+      "t": "velvyslanectví",
+      "pron": "VEL-vi-sla-nets-tvee",
+      "ex": ""
+    }
+  ],
+  "culture": [
+    {
+      "topic": "Beer culture",
+      "tip": "The Czechs drink more beer per person than any nation on earth, and it's often cheaper than water in a pub. Pilsner was invented in Plzeň — order a pivo and expect a proper foamy head."
+    },
+    {
+      "topic": "Toasting",
+      "tip": "When you toast, say 'Na zdraví!' (na ZDRA-vee, 'to health'), clink glasses, and make eye contact with each person. Breaking eye contact is considered bad luck."
+    },
+    {
+      "topic": "Remove your shoes",
+      "tip": "Take your shoes off when entering someone's home — it's expected, and hosts usually offer slippers."
+    },
+    {
+      "topic": "Reserved but warm",
+      "tip": "Czechs can seem reserved or serious with strangers, but they warm up quickly once you're introduced. Small talk with cashiers isn't the norm."
+    },
+    {
+      "topic": "Tipping",
+      "tip": "Tip about 10% in restaurants, usually by rounding up and telling the server the total as you pay, rather than leaving coins on the table."
+    },
+    {
+      "topic": "Formal vs informal",
+      "tip": "Use the formal 'vy' with strangers, elders, and in shops; the informal 'ty' is for friends, family, and children. Wait to be invited before switching to 'ty'."
+    },
+    {
+      "topic": "Sunday quiet",
+      "tip": "Many shops keep shorter hours and towns are quiet on Sundays. Plan grocery runs and errands for earlier in the week."
+    },
+    {
+      "topic": "Not Slovak",
+      "tip": "Czech and Slovak are close but separate languages, and Czechs are not Slovaks — Czechoslovakia split peacefully in 1993. Don't lump the two together."
+    }
+  ],
+  "pronunciation": [
+    {
+      "sound": "Ř (the famous one)",
+      "desc": "Unique to Czech: roll an 'r' and buzz a 'zh' at the same time, like 'rzh'. Even Czech children learn it last.",
+      "ex": "Dvořák",
+      "exPron": "DVOR-zhaak"
+    },
+    {
+      "sound": "č š ž (háček trio)",
+      "desc": "The háček (little hook) makes č = 'ch' (chair), š = 'sh' (ship), ž = 'zh' (measure).",
+      "ex": "čaj / šest / žena",
+      "exPron": "chai / shest / ZHE-na"
+    },
+    {
+      "sound": "ch as one letter",
+      "desc": "'ch' is a single letter, a throaty 'kh' scraped at the back of the throat like in Scottish 'loch'.",
+      "ex": "chléb",
+      "exPron": "khlehp"
+    },
+    {
+      "sound": "c",
+      "desc": "Always 'ts', never 'k' or 's'.",
+      "ex": "cena",
+      "exPron": "TSE-na"
+    },
+    {
+      "sound": "j",
+      "desc": "Always 'y', like in 'yes'.",
+      "ex": "jak",
+      "exPron": "yak"
+    },
+    {
+      "sound": "Long vowels",
+      "desc": "An accent (á é í ó ú) means the vowel is held longer, not stressed differently.",
+      "ex": "káva",
+      "exPron": "KAA-va"
+    },
+    {
+      "sound": "ě softens",
+      "desc": "'ě' softens the consonant before it and adds a 'ye' sound.",
+      "ex": "děkuji",
+      "exPron": "DYE-koo-yee"
+    },
+    {
+      "sound": "Stress is first",
+      "desc": "Word stress is ALWAYS on the first syllable, no matter how long the word.",
+      "ex": "nashledanou",
+      "exPron": "NA-skhle-da-noh"
+    },
+    {
+      "sound": "Every letter counts",
+      "desc": "Czech is nearly phonetic — pronounce every letter, there are no silent letters.",
+      "ex": "prosím",
+      "exPron": "PRO-seem"
+    },
+    {
+      "sound": "ů vs ú",
+      "desc": "Both are a long 'oo'. 'ú' starts words; 'ů' (with the ring) appears in the middle or end.",
+      "ex": "dům",
+      "exPron": "doom"
+    },
+    {
+      "sound": "ď ť ň (soft trio)",
+      "desc": "The háček softens d, t, n into 'dy', 'ty', 'ny' sounds.",
+      "ex": "laď / síť / kůň",
+      "exPron": "lady / seety / koony"
+    },
+    {
+      "sound": "Consonant clusters",
+      "desc": "Czech piles up consonants with no vowel, even whole syllables like 'r' or 'l'. 'zmrzlina' (ice cream) has four in a row.",
+      "ex": "zmrzlina",
+      "exPron": "ZMRZ-li-na"
+    }
+  ],
+  "classifiers": [],
+  "grammar": [
+    {
+      "topic": "No articles",
+      "detail": "Czech has no 'the' or 'a / an'. 'kniha' means both 'a book' and 'the book' — context tells you which.",
+      "ex": "kniha",
+      "exPron": "KNI-ha"
+    },
+    {
+      "topic": "Seven cases",
+      "detail": "Nouns change their ending depending on their role in the sentence. There are seven cases (nominative, genitive, dative, accusative, vocative, locative, instrumental).",
+      "ex": "Praha / do Prahy",
+      "exPron": "PRA-ha / do PRA-hi"
+    },
+    {
+      "topic": "Three genders",
+      "detail": "Every noun is masculine, feminine, or neuter — and masculine splits into animate (living) and inanimate.",
+      "ex": "muž / žena / město",
+      "exPron": "moozh / ZHE-na / MYES-to"
+    },
+    {
+      "topic": "Verb aspect",
+      "detail": "Most verbs come in a pair: imperfective (ongoing action) and perfective (completed action).",
+      "ex": "psát / napsat",
+      "exPron": "psaat / NA-psat"
+    },
+    {
+      "topic": "Verbs conjugate",
+      "detail": "Verbs change their ending by person, so the pronoun is often dropped.",
+      "ex": "mluvím / mluvíte",
+      "exPron": "MLOO-veem / MLOO-vee-te"
+    },
+    {
+      "topic": "Adjectives agree",
+      "detail": "Adjectives change endings to match the gender, number, and case of their noun.",
+      "ex": "dobrý muž / dobrá žena",
+      "exPron": "DOB-ree moozh / DOB-raa ZHE-na"
+    },
+    {
+      "topic": "Flexible word order",
+      "detail": "Because case endings show each word's role, word order is free and used mostly for emphasis.",
+      "ex": "Petr má rád Evu",
+      "exPron": "PE-tr maa raat E-voo"
+    },
+    {
+      "topic": "Formal you",
+      "detail": "Address one stranger with the plural 'vy' and its 2nd-person-plural verb form as a sign of respect.",
+      "ex": "Máte čas?",
+      "exPron": "MAA-te chas"
+    },
+    {
+      "topic": "Vocative case",
+      "detail": "There's a special case just for addressing or calling someone by name.",
+      "ex": "Pavle! / pane!",
+      "exPron": "PA-vle / PA-ne"
+    },
+    {
+      "topic": "No 'to be' dropped",
+      "detail": "The verb 'to be' (být) is used in the present, unlike some Slavic languages.",
+      "ex": "jsem tady",
+      "exPron": "ysem TA-di"
+    }
+  ],
+  "expressions": [
+    {
+      "en": "Of course!",
+      "t": "Samozřejmě!",
+      "pron": "SA-mo-zrzhey-mnye",
+      "st": "verified"
+    },
+    {
+      "en": "Really?",
+      "t": "Opravdu?",
+      "pron": "O-prav-doo",
+      "st": "verified"
+    },
+    {
+      "en": "Me too",
+      "t": "Já taky",
+      "pron": "YAA ta-kee",
+      "st": "verified"
+    },
+    {
+      "en": "I agree",
+      "t": "Souhlasím",
+      "pron": "SOH-hla-seem",
+      "st": "verified"
+    },
+    {
+      "en": "I don't know",
+      "t": "Nevím",
+      "pron": "NE-veem",
+      "st": "verified"
+    },
+    {
+      "en": "I think so",
+      "t": "Myslím že ano",
+      "pron": "MI-sleem zhe A-no",
+      "st": "verified"
+    },
+    {
+      "en": "It depends",
+      "t": "Záleží",
+      "pron": "ZAA-le-zhee",
+      "st": "verified"
+    },
+    {
+      "en": "Roughly / more or less",
+      "t": "Zhruba",
+      "pron": "ZHROO-ba",
+      "st": "verified"
+    },
+    {
+      "en": "Don't worry",
+      "t": "Neboj se",
+      "pron": "NE-boy se",
+      "st": "verified"
+    },
+    {
+      "en": "Never mind / it's ok",
+      "t": "To nevadí",
+      "pron": "TO ne-va-dee",
+      "st": "verified"
+    },
+    {
+      "en": "What a shame",
+      "t": "To je škoda",
+      "pron": "TO ye SHKO-da",
+      "st": "verified"
+    },
+    {
+      "en": "Great!",
+      "t": "Skvělé!",
+      "pron": "SKVYE-leh",
+      "st": "verified"
+    },
+    {
+      "en": "Good luck",
+      "t": "Hodně štěstí",
+      "pron": "HOD-nye SHTYES-tee",
+      "st": "verified"
+    },
+    {
+      "en": "Congratulations",
+      "t": "Gratuluji",
+      "pron": "GRA-too-loo-yee",
+      "st": "verified"
+    },
+    {
+      "en": "Welcome",
+      "t": "Vítejte",
+      "pron": "VEE-tey-te",
+      "st": "verified"
+    },
+    {
+      "en": "What's wrong?",
+      "t": "Co se děje?",
+      "pron": "TSO se DYE-ye",
+      "st": "verified"
+    },
+    {
+      "en": "Maybe",
+      "t": "Možná",
+      "pron": "MOZH-naa",
+      "st": "verified"
+    },
+    {
+      "en": "OK / Alright",
+      "t": "Dobře",
+      "pron": "DO-brzhe",
+      "st": "verified"
+    },
+    {
+      "en": "Let's go!",
+      "t": "Jdeme!",
+      "pron": "YDE-me",
+      "st": "verified"
+    },
+    {
+      "en": "Hurry up!",
+      "t": "Pospěš si!",
+      "pron": "POS-pyesh si",
+      "st": "verified"
+    },
+    {
+      "en": "Calm down",
+      "t": "Uklidni se",
+      "pron": "OO-klid-nyi se",
+      "st": "verified"
+    },
+    {
+      "en": "No problem",
+      "t": "Žádný problém",
+      "pron": "ZHAAD-nee PRO-blehm",
+      "st": "verified"
+    },
+    {
+      "en": "Thank you",
+      "t": "Děkuji",
+      "pron": "DYE-koo-yee",
+      "st": "verified"
+    },
+    {
+      "en": "You're welcome",
+      "t": "Není zač",
+      "pron": "NE-nyee zach",
+      "st": "verified"
+    },
+    {
+      "en": "Sorry / excuse me",
+      "t": "Promiňte",
+      "pron": "PRO-min-yte",
+      "st": "verified"
+    }
+  ],
+  "questions": [
+    {
+      "en": "How much is it?",
+      "t": "Kolik to stojí?",
+      "pron": "KO-lik to STO-yee",
+      "st": "verified"
+    },
+    {
+      "en": "Where is the bathroom?",
+      "t": "Kde je toaleta?",
+      "pron": "KDE ye TO-a-le-ta",
+      "st": "verified"
+    },
+    {
+      "en": "Where is...?",
+      "t": "Kde je...?",
+      "pron": "KDE ye",
+      "st": "verified"
+    },
+    {
+      "en": "Do you have...?",
+      "t": "Máte...?",
+      "pron": "MAA-te",
+      "st": "verified"
+    },
+    {
+      "en": "What is this?",
+      "t": "Co je to?",
+      "pron": "TSO ye to",
+      "st": "verified"
+    },
+    {
+      "en": "What time is it?",
+      "t": "Kolik je hodin?",
+      "pron": "KO-lik ye HO-dyin",
+      "st": "verified"
+    },
+    {
+      "en": "How do I get to...?",
+      "t": "Jak se dostanu na...?",
+      "pron": "YAK se DOS-ta-noo na",
+      "st": "verified"
+    },
+    {
+      "en": "Is it far?",
+      "t": "Je to daleko?",
+      "pron": "YE to DA-le-ko",
+      "st": "verified"
+    },
+    {
+      "en": "Can you help me?",
+      "t": "Můžete mi pomoct?",
+      "pron": "MOO-zhe-te mi PO-motst",
+      "st": "verified"
+    },
+    {
+      "en": "Do you speak English?",
+      "t": "Mluvíte anglicky?",
+      "pron": "MLOO-vee-te AN-glits-kee",
+      "st": "verified"
+    },
+    {
+      "en": "Where can I get a taxi?",
+      "t": "Kde seženu taxi?",
+      "pron": "KDE SE-zhe-noo TAK-si",
+      "st": "verified"
+    },
+    {
+      "en": "The bill, please?",
+      "t": "Účet prosím?",
+      "pron": "OO-chet PRO-seem",
+      "st": "verified"
+    },
+    {
+      "en": "Can I pay by card?",
+      "t": "Můžu platit kartou?",
+      "pron": "MOO-zhoo PLA-tyit KAR-toh",
+      "st": "verified"
+    },
+    {
+      "en": "Is there wifi?",
+      "t": "Je tu wifi?",
+      "pron": "YE too WI-fi",
+      "st": "verified"
+    },
+    {
+      "en": "What's your name?",
+      "t": "Jak se jmenujete?",
+      "pron": "YAK se YME-noo-ye-te",
+      "st": "verified"
+    },
+    {
+      "en": "How much per night?",
+      "t": "Kolik stojí noc?",
+      "pron": "KO-lik STO-yee nots",
+      "st": "verified"
+    },
+    {
+      "en": "Where is the bus station?",
+      "t": "Kde je autobusové nádraží?",
+      "pron": "KDE ye OW-to-boo-so-veh NAA-dra-zhee",
+      "st": "verified"
+    },
+    {
+      "en": "Can you take a photo?",
+      "t": "Můžete udělat fotku?",
+      "pron": "MOO-zhe-te OO-dye-lat FOT-koo",
+      "st": "verified"
+    },
+    {
+      "en": "What do you recommend?",
+      "t": "Co doporučujete?",
+      "pron": "TSO DO-po-roo-choo-ye-te",
+      "st": "verified"
+    },
+    {
+      "en": "I would like...",
+      "t": "Chtěl bych...",
+      "pron": "KHTYEL bikh",
+      "st": "verified"
+    }
+  ]
+}

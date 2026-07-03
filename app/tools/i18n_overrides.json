@@ -34,7 +34,10 @@
     "th": "สว่าง",
     "pl": "Jasny",
     "tl": "Maliwanag",
-    "fa": "روشن"
+    "fa": "روشن",
+    "fi": "Vaalea",
+    "uk": "Світла",
+    "cs": "Světlý"
   },
   "appearance_dark": {
     "es": "Oscuro",
@@ -51,7 +54,8 @@
     "id": "Gelap",
     "tr": "Koyu",
     "vi": "Tối",
-    "th": "มืด"
+    "th": "มืด",
+    "uk": "Темна"
   },
   "fn_interpreter": {
     "de": "Dolmetscher"
@@ -92,16 +96,20 @@
     "nl": "Opslaan",
     "pl": "Zapisz",
     "no": "Lagre",
-    "da": "Gem"
+    "da": "Gem",
+    "fi": "Tallenna"
   },
   "close": {
     "nl": "Sluiten",
     "sv": "Stäng",
     "pl": "Zamknij",
-    "da": "Luk"
+    "da": "Luk",
+    "fi": "Sulje",
+    "cs": "Zavřít"
   },
   "cam_back": {
-    "nl": "Terug"
+    "nl": "Terug",
+    "cs": "Zpět"
   },
   "cam_reading": {
     "nl": "Lezen",
@@ -111,20 +119,25 @@
   },
   "censor_on": {
     "nl": "Aan",
-    "pl": "Wł."
+    "pl": "Wł.",
+    "cs": "Zapnuto"
   },
   "lang_zh": {
     "nl": "Chinees"
   },
   "lang_ja": {
     "nl": "Japans",
-    "da": "japansk"
+    "da": "japansk",
+    "fi": "japani",
+    "cs": "japonština"
   },
   "practice": {
     "nl": "Oefenen",
     "pl": "Ćwicz",
     "no": "Øv",
-    "da": "Øv"
+    "da": "Øv",
+    "fi": "Harjoittele",
+    "cs": "Cvičit"
   },
   "fc_thaiLooped": {
     "nl": "Met lussen"
@@ -132,20 +145,26 @@
   "cancel": {
     "sv": "Avbryt",
     "pl": "Anuluj",
-    "da": "Annuller"
+    "da": "Annuller",
+    "fi": "Peruuta"
   },
   "done": {
     "sv": "Klar"
   },
   "stop": {
-    "pl": "Stop"
+    "pl": "Stop",
+    "uk": "Стоп",
+    "cs": "Stop"
   },
   "copy": {
     "pl": "Kopiuj",
-    "da": "Kopiér"
+    "da": "Kopiér",
+    "fi": "Kopioi",
+    "cs": "Kopírovat"
   },
   "delete": {
-    "pl": "Usuń"
+    "pl": "Usuń",
+    "fi": "Poista"
   },
   "read": {
     "pl": "Czytaj"
