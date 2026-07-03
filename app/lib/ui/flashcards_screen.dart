@@ -17,6 +17,7 @@ import '../pipeline/synthesizer.dart';
 import '../taki.dart';
 import 'number_lab.dart';
 import 'taki_ui.dart';
+import 'thai_tone_chart.dart';
 
 class FlashcardsScreen extends StatefulWidget {
   const FlashcardsScreen({super.key, required this.prefs, required this.lang});
@@ -36,6 +37,7 @@ enum _Section {
   classifiers,
   grammar,
   tones,
+  toneChart,
   culture
 }
 
@@ -373,6 +375,9 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
         MapEntry(_Section.classifiers, tr('fc_classifiers')),
       if (p.grammar.isNotEmpty) MapEntry(_Section.grammar, p.grammarLabel),
       if (p.pronunciation.isNotEmpty) MapEntry(_Section.tones, p.pronLabel),
+      // Thai only: the tone-rules reference chart.
+      if (widget.lang.startsWith('th'))
+        MapEntry(_Section.toneChart, tr('fc_toneChart')),
       if (p.culture.isNotEmpty) MapEntry(_Section.culture, tr('fc_culture')),
     ];
     // SingleChildScrollView + Row (not a height-boxed ListView) so each pill
@@ -549,6 +554,8 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
             onTap: () => _say(key, t.ex.isEmpty ? t.sound : t.ex),
           );
         }).toList());
+      case _Section.toneChart:
+        return ThaiToneChart(accent: _c);
       case _Section.culture:
         return _list(p.culture
             .map((c) => Container(
