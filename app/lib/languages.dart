@@ -98,6 +98,9 @@ const List<AppLanguage> kSupportedLanguages = [
   AppLanguage(code: 'sv', name: 'Swedish', nativeName: 'Svenska', mtCode: 'sv', ttsLocale: 'sv-SE', sttLocale: 'sv_SE', ocrScript: OcrScript.latin),
   AppLanguage(code: 'pl', name: 'Polish', nativeName: 'Polski', mtCode: 'pl', ttsLocale: 'pl-PL', sttLocale: 'pl_PL', ocrScript: OcrScript.latin),
   AppLanguage(code: 'tl', name: 'Tagalog', nativeName: 'Tagalog', mtCode: 'tl', ttsLocale: 'fil-PH', sttLocale: 'fil_PH', ocrScript: OcrScript.latin),
+  AppLanguage(code: 'no', name: 'Norwegian', nativeName: 'Norsk', mtCode: 'no', ttsLocale: 'nb-NO', sttLocale: 'nb_NO', ocrScript: OcrScript.latin),
+  AppLanguage(code: 'da', name: 'Danish', nativeName: 'Dansk', mtCode: 'da', ttsLocale: 'da-DK', sttLocale: 'da_DK', ocrScript: OcrScript.latin),
+  AppLanguage(code: 'fa', name: 'Persian', nativeName: 'فارسی', mtCode: 'fa', ttsLocale: 'fa-IR', sttLocale: 'fa_IR', ocrScript: OcrScript.arabic),
 ];
 
 /// Look up a language by [code]. Falls back to a best-effort latin entry for

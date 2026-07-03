@@ -35,6 +35,7 @@ TARGETS = {
     'id': 'id', 'it': 'it', 'ja': 'ja', 'ko': 'ko', 'pt': 'pt',
     'ru': 'ru', 'es': 'es', 'th': 'th', 'tr': 'tr', 'vi': 'vi',
     'nl': 'nl', 'sv': 'sv', 'pl': 'pl', 'tl': 'tl',
+    'no': 'no', 'da': 'da', 'fa': 'fa',
 }
 
 # Terms that must survive translation verbatim.

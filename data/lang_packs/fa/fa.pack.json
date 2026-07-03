@@ -1,0 +1,1463 @@
+{
+  "code": "fa",
+  "name": "Persian",
+  "nativeName": "فارسی",
+  "script": "arabic",
+  "mtCode": "fa",
+  "version": 1,
+  "pronLabel": "Sounds",
+  "grammarLabel": "Grammar",
+  "audio": false,
+  "needsReview": true,
+  "asr": {},
+  "phrasebook": [],
+  "survival": [],
+  "numbers": [
+    {
+      "v": 0,
+      "w": "صفر",
+      "pron": "SEFR",
+      "note": "۰"
+    },
+    {
+      "v": 1,
+      "w": "یک",
+      "pron": "YEK",
+      "note": "۱"
+    },
+    {
+      "v": 2,
+      "w": "دو",
+      "pron": "DO",
+      "note": "۲"
+    },
+    {
+      "v": 3,
+      "w": "سه",
+      "pron": "SE",
+      "note": "۳"
+    },
+    {
+      "v": 4,
+      "w": "چهار",
+      "pron": "cha-HAAR",
+      "note": "۴"
+    },
+    {
+      "v": 5,
+      "w": "پنج",
+      "pron": "PANJ",
+      "note": "۵"
+    },
+    {
+      "v": 6,
+      "w": "شش",
+      "pron": "SHESH",
+      "note": "۶"
+    },
+    {
+      "v": 7,
+      "w": "هفت",
+      "pron": "HAFT",
+      "note": "۷"
+    },
+    {
+      "v": 8,
+      "w": "هشت",
+      "pron": "HASHT",
+      "note": "۸"
+    },
+    {
+      "v": 9,
+      "w": "نه",
+      "pron": "NOH",
+      "note": "۹"
+    },
+    {
+      "v": 10,
+      "w": "ده",
+      "pron": "DAH",
+      "note": "۱۰"
+    },
+    {
+      "v": 11,
+      "w": "یازده",
+      "pron": "YAAZ-dah"
+    },
+    {
+      "v": 12,
+      "w": "دوازده",
+      "pron": "da-VAAZ-dah"
+    },
+    {
+      "v": 13,
+      "w": "سیزده",
+      "pron": "SEEZ-dah"
+    },
+    {
+      "v": 14,
+      "w": "چهارده",
+      "pron": "cha-HAAR-dah"
+    },
+    {
+      "v": 15,
+      "w": "پانزده",
+      "pron": "PAANZ-dah"
+    },
+    {
+      "v": 16,
+      "w": "شانزده",
+      "pron": "SHAANZ-dah"
+    },
+    {
+      "v": 17,
+      "w": "هفده",
+      "pron": "HEF-dah"
+    },
+    {
+      "v": 18,
+      "w": "هجده",
+      "pron": "HEJ-dah"
+    },
+    {
+      "v": 19,
+      "w": "نوزده",
+      "pron": "NOOZ-dah"
+    },
+    {
+      "v": 20,
+      "w": "بیست",
+      "pron": "BEEST"
+    },
+    {
+      "v": 30,
+      "w": "سی",
+      "pron": "SEE"
+    },
+    {
+      "v": 40,
+      "w": "چهل",
+      "pron": "che-HEL"
+    },
+    {
+      "v": 50,
+      "w": "پنجاه",
+      "pron": "pan-JAAH"
+    },
+    {
+      "v": 60,
+      "w": "شصت",
+      "pron": "SHAST"
+    },
+    {
+      "v": 70,
+      "w": "هفتاد",
+      "pron": "haf-TAAD"
+    },
+    {
+      "v": 80,
+      "w": "هشتاد",
+      "pron": "hash-TAAD"
+    },
+    {
+      "v": 90,
+      "w": "نود",
+      "pron": "na-VAD"
+    },
+    {
+      "v": 100,
+      "w": "صد",
+      "pron": "SAD"
+    },
+    {
+      "v": 1000,
+      "w": "هزار",
+      "pron": "he-ZAAR"
+    },
+    {
+      "v": 1000000,
+      "w": "یک میلیون",
+      "pron": "yek meel-yOON"
+    }
+  ],
+  "alphabet": [
+    {
+      "c": "ا",
+      "name": "الف",
+      "pron": "a-LEF",
+      "snd": "a / aa (vowel carrier)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ب",
+      "name": "ب",
+      "pron": "BE",
+      "snd": "b",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "پ",
+      "name": "پ",
+      "pron": "PE",
+      "snd": "p (Persian letter)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ت",
+      "name": "ت",
+      "pron": "TE",
+      "snd": "t (like ط)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ث",
+      "name": "ث",
+      "pron": "SE",
+      "snd": "s (like س and ص)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ج",
+      "name": "ج",
+      "pron": "JEEM",
+      "snd": "j",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "چ",
+      "name": "چ",
+      "pron": "CHE",
+      "snd": "ch (Persian letter)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ح",
+      "name": "ح",
+      "pron": "he jimi",
+      "snd": "h (like ه)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "خ",
+      "name": "خ",
+      "pron": "KHE",
+      "snd": "kh (throaty)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "د",
+      "name": "د",
+      "pron": "DAAL",
+      "snd": "d",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ذ",
+      "name": "ذ",
+      "pron": "ZAAL",
+      "snd": "z (like ز ض ظ)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ر",
+      "name": "ر",
+      "pron": "RE",
+      "snd": "r (rolled)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ز",
+      "name": "ز",
+      "pron": "ZE",
+      "snd": "z (like ذ ض ظ)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ژ",
+      "name": "ژ",
+      "pron": "ZHE",
+      "snd": "zh (Persian letter)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "س",
+      "name": "س",
+      "pron": "SEEN",
+      "snd": "s (like ث and ص)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ش",
+      "name": "ش",
+      "pron": "SHEEN",
+      "snd": "sh",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ص",
+      "name": "ص",
+      "pron": "SAAD",
+      "snd": "s (like س and ث)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ض",
+      "name": "ض",
+      "pron": "ZAAD",
+      "snd": "z (like ز ذ ظ)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ط",
+      "name": "ط",
+      "pron": "TAA",
+      "snd": "t (like ت)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ظ",
+      "name": "ظ",
+      "pron": "ZAA",
+      "snd": "z (like ز ذ ض)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ع",
+      "name": "ع",
+      "pron": "EYN",
+      "snd": "glottal / silent (like ء)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "غ",
+      "name": "غ",
+      "pron": "GHEYN",
+      "snd": "gh (like ق)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ف",
+      "name": "ف",
+      "pron": "FE",
+      "snd": "f",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ق",
+      "name": "ق",
+      "pron": "GHAAF",
+      "snd": "gh / q (like غ)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ک",
+      "name": "ک",
+      "pron": "KAAF",
+      "snd": "k",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "گ",
+      "name": "گ",
+      "pron": "GAAF",
+      "snd": "g (Persian letter)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ل",
+      "name": "ل",
+      "pron": "LAAM",
+      "snd": "l",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "م",
+      "name": "م",
+      "pron": "MEEM",
+      "snd": "m",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ن",
+      "name": "ن",
+      "pron": "NOON",
+      "snd": "n",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "و",
+      "name": "و",
+      "pron": "VAAV",
+      "snd": "v / oo / o",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ه",
+      "name": "ه",
+      "pron": "he do-cheshm",
+      "snd": "h (like ح)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ی",
+      "name": "ی",
+      "pron": "YE",
+      "snd": "y / ee / i",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    }
+  ],
+  "vocab": [
+    {
+      "deck": "Food & drink",
+      "en": "water",
+      "t": "آب",
+      "pron": "AAB",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "coffee",
+      "t": "قهوه",
+      "pron": "gah-VE",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "tea",
+      "t": "چای",
+      "pron": "CHAAY",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "beer",
+      "t": "آبجو",
+      "pron": "AAB-jo",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "chicken",
+      "t": "مرغ",
+      "pron": "MORGH",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "meat",
+      "t": "گوشت",
+      "pron": "GOOSHT",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "bread",
+      "t": "نان",
+      "pron": "NAAN",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "rice (cooked)",
+      "t": "برنج",
+      "pron": "be-RENJ",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "egg",
+      "t": "تخم‌مرغ",
+      "pron": "tokhm-e-MORGH",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "noodle soup",
+      "t": "آش رشته",
+      "pron": "AASH-e resh-TE",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "milk",
+      "t": "شیر",
+      "pron": "SHEER",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "fish",
+      "t": "ماهی",
+      "pron": "MAA-hee",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "where?",
+      "t": "کجا؟",
+      "pron": "ko-JAA",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "bathroom",
+      "t": "دستشویی",
+      "pron": "dast-shoo-YEE",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "street",
+      "t": "خیابان",
+      "pron": "khee-yaa-BAAN",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "bus",
+      "t": "اتوبوس",
+      "pron": "o-too-BOOS",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "train",
+      "t": "قطار",
+      "pron": "gha-TAAR",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "ticket",
+      "t": "بلیط",
+      "pron": "be-LEET",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "airport",
+      "t": "فرودگاه",
+      "pron": "fo-rood-GAAH",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "hotel",
+      "t": "هتل",
+      "pron": "ho-TEL",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "left",
+      "t": "چپ",
+      "pron": "CHAP",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "right",
+      "t": "راست",
+      "pron": "RAAST",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "here",
+      "t": "اینجا",
+      "pron": "EEN-jaa",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "there",
+      "t": "آنجا",
+      "pron": "AAN-jaa",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "today",
+      "t": "امروز",
+      "pron": "em-ROOZ",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "tomorrow",
+      "t": "فردا",
+      "pron": "far-DAA",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "yesterday",
+      "t": "دیروز",
+      "pron": "dee-ROOZ",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "now",
+      "t": "الان",
+      "pron": "al-AAN",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "day",
+      "t": "روز",
+      "pron": "ROOZ",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "night",
+      "t": "شب",
+      "pron": "SHAB",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "morning",
+      "t": "صبح",
+      "pron": "SOBH",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "evening",
+      "t": "عصر",
+      "pron": "ASR",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to eat",
+      "t": "خوردن",
+      "pron": "khor-DAN",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to drink",
+      "t": "نوشیدن",
+      "pron": "noo-shee-DAN",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to go",
+      "t": "رفتن",
+      "pron": "raf-TAN",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to come",
+      "t": "آمدن",
+      "pron": "aa-ma-DAN",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to want",
+      "t": "خواستن",
+      "pron": "khaas-TAN",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to have",
+      "t": "داشتن",
+      "pron": "daash-TAN",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to speak",
+      "t": "صحبت کردن",
+      "pron": "soh-BAT kar-dan",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to see",
+      "t": "دیدن",
+      "pron": "dee-DAN",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to buy",
+      "t": "خریدن",
+      "pron": "kha-ree-DAN",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to know",
+      "t": "دانستن",
+      "pron": "daa-nes-TAN",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "banana",
+      "t": "موز",
+      "pron": "MOZ",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "apple",
+      "t": "سیب",
+      "pron": "SEEB",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "orange",
+      "t": "پرتقال",
+      "pron": "por-te-GHAAL",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "strawberry",
+      "t": "توت‌فرنگی",
+      "pron": "toot-fa-ran-GEE",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "watermelon",
+      "t": "هندوانه",
+      "pron": "hen-de-vaa-NE",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "mango",
+      "t": "انبه",
+      "pron": "am-BE",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "grape",
+      "t": "انگور",
+      "pron": "an-GOOR",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "pineapple",
+      "t": "آناناس",
+      "pron": "aa-naa-NAAS",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "lime",
+      "t": "لیمو",
+      "pron": "lee-MOO",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "coconut",
+      "t": "نارگیل",
+      "pron": "naar-GEEL",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "dog",
+      "t": "سگ",
+      "pron": "SAG",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "cat",
+      "t": "گربه",
+      "pron": "gor-BE",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "bird",
+      "t": "پرنده",
+      "pron": "pa-ran-DE",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "fish",
+      "t": "ماهی",
+      "pron": "MAA-hee",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "horse",
+      "t": "اسب",
+      "pron": "ASB",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "cow",
+      "t": "گاو",
+      "pron": "GAAV",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "chicken",
+      "t": "مرغ",
+      "pron": "MORGH",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "pig",
+      "t": "خوک",
+      "pron": "KHOOK",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "snake",
+      "t": "مار",
+      "pron": "MAAR",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "buffalo",
+      "t": "گاومیش",
+      "pron": "gaav-MEESH",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "hospital",
+      "t": "بیمارستان",
+      "pron": "bee-maa-res-TAAN",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "police station",
+      "t": "کلانتری",
+      "pron": "ka-laan-ta-REE",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "pharmacy",
+      "t": "داروخانه",
+      "pron": "daa-roo-khaa-NE",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "bank",
+      "t": "بانک",
+      "pron": "BAANK",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "market",
+      "t": "بازار",
+      "pron": "baa-ZAAR",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "park",
+      "t": "پارک",
+      "pron": "PAARK",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "temple",
+      "t": "معبد",
+      "pron": "MA-bad",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "restaurant",
+      "t": "رستوران",
+      "pron": "res-too-RAAN",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "beach",
+      "t": "ساحل",
+      "pron": "SAA-hel",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "supermarket",
+      "t": "سوپرمارکت",
+      "pron": "soo-per-MAAR-ket",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "embassy",
+      "t": "سفارت",
+      "pron": "se-faa-RAT",
+      "ex": ""
+    }
+  ],
+  "culture": [
+    {
+      "topic": "Taarof",
+      "tip": "Taarof is ritual politeness: an offer or price may be refused two or three times before it's accepted. A shopkeeper may say 'ghaabel nadaareh' (it's nothing) — insist gently and pay anyway."
+    },
+    {
+      "topic": "Remove your shoes",
+      "tip": "Take off your shoes when entering a home; slippers are often provided. Watch what your hosts do and follow their lead."
+    },
+    {
+      "topic": "Right hand",
+      "tip": "Give and receive things — money, tea, gifts — with your right hand or both hands, not the left alone."
+    },
+    {
+      "topic": "Hospitality",
+      "tip": "Iranians are famously hospitable and may press food, tea, and gifts on you. Accepting warmly is polite, but expect a round of taarof first."
+    },
+    {
+      "topic": "Modest dress",
+      "tip": "Dress modestly. Women must cover their hair with a headscarf in public and wear loose clothing; men should avoid shorts. Rules are strict in public spaces."
+    },
+    {
+      "topic": "Nowruz",
+      "tip": "Nowruz, the Persian New Year, begins at the spring equinox (around March 21) and is the biggest holiday — expect family visits, gifts, and the haft-sin table."
+    },
+    {
+      "topic": "Tea culture",
+      "tip": "Tea (chaay) is offered constantly and is central to hospitality, often served with sugar cubes held between the teeth. Refusing the first cup can seem cold."
+    },
+    {
+      "topic": "Ghorbaan-e shomaa",
+      "tip": "Persian is full of warm politeness phrases like 'ghorbaan-e shomaa' (roughly 'I'd sacrifice myself for you') as a friendly goodbye or thank-you. Take them as warmth, not literally."
+    }
+  ],
+  "pronunciation": [
+    {
+      "sound": "Six vowels",
+      "desc": "Persian has six vowels: a (cat), e (bed), o (or), aa (father, long), i (see), u (boot). 'aa' is a deep, long 'ah'.",
+      "ex": "بابا",
+      "exPron": "BAA-baa"
+    },
+    {
+      "sound": "The aa sound",
+      "desc": "'aa' (as in آ) is a long, open 'ah' made at the back of the mouth — distinct from the short 'a' in 'cat'.",
+      "ex": "آب",
+      "exPron": "AAB"
+    },
+    {
+      "sound": "kh (خ)",
+      "desc": "A raspy 'kh' from the back of the throat, like the 'ch' in Scottish 'loch' or German 'Bach'.",
+      "ex": "خوب",
+      "exPron": "KHOOB"
+    },
+    {
+      "sound": "gh / q (ق غ)",
+      "desc": "ق and غ are both a throaty 'gh', made far back — like a soft gargle. In Persian they sound the same.",
+      "ex": "قند",
+      "exPron": "GHAND"
+    },
+    {
+      "sound": "Rolled r",
+      "desc": "The 'r' is tapped or rolled with the tip of the tongue, like Spanish or Italian r — never the English r.",
+      "ex": "روز",
+      "exPron": "ROOZ"
+    },
+    {
+      "sound": "No 'w' sound",
+      "desc": "Persian has no English 'w'. The letter و is pronounced 'v' (or as the vowel 'oo/o').",
+      "ex": "واقعا",
+      "exPron": "vaa-ghe-AN"
+    },
+    {
+      "sound": "Glottal stop",
+      "desc": "ء (hamze) and ع (eyn) mark a small catch in the voice, like the pause in 'uh-oh'. Often barely heard in casual speech.",
+      "ex": "معنی",
+      "exPron": "MA'-nee"
+    },
+    {
+      "sound": "Stress on last syllable",
+      "desc": "Word stress usually falls on the LAST syllable, unlike English. Verb prefixes like mi- are an exception.",
+      "ex": "سلام",
+      "exPron": "sa-LAAM"
+    },
+    {
+      "sound": "Short vowels unwritten",
+      "desc": "Short vowels (a, e, o) are usually not written — text shows mostly consonants and long vowels, so you learn words by sound.",
+      "ex": "نان",
+      "exPron": "NAAN"
+    },
+    {
+      "sound": "Cursive & joined",
+      "desc": "Letters connect to their neighbors and change shape by position (start, middle, end). A few (ا د ذ ر ز ژ و) never join to the left.",
+      "ex": "",
+      "exPron": ""
+    },
+    {
+      "sound": "Right to left",
+      "desc": "Persian is written and read from right to left, though numbers are written left to right.",
+      "ex": "",
+      "exPron": ""
+    },
+    {
+      "sound": "Letters sharing sounds",
+      "desc": "Several letters share one sound: س ص ث all = 's'; ز ذ ض ظ all = 'z'; ت ط = 't'; ح ه = 'h'. Spelling must be memorized.",
+      "ex": "",
+      "exPron": ""
+    }
+  ],
+  "classifiers": [],
+  "grammar": [
+    {
+      "topic": "Word order (SOV)",
+      "detail": "Persian is Subject–Object–Verb: the verb comes LAST. 'I eat bread' becomes 'I bread eat'.",
+      "ex": "من نان می‌خورم",
+      "exPron": "man naan mee-KHO-ram"
+    },
+    {
+      "topic": "No gender",
+      "detail": "Persian has no grammatical gender — one word 'oo' means both he and she, and nouns aren't masculine or feminine.",
+      "ex": "او آمد",
+      "exPron": "OO aa-mad"
+    },
+    {
+      "topic": "No articles / the ezaafe",
+      "detail": "There's no 'a' or 'the'. Instead an unwritten linking vowel -e (ezaafe) joins words, like noun to adjective or possessor.",
+      "ex": "کتابِ من",
+      "exPron": "ke-TAA-be man"
+    },
+    {
+      "topic": "Plural with -haa",
+      "detail": "Make nouns plural by adding -haa (colloquial) or -aan for people. 'ketaab' (book) becomes 'ketaab-haa' (books).",
+      "ex": "کتاب‌ها",
+      "exPron": "ke-taab-HAA"
+    },
+    {
+      "topic": "Present tense mi-",
+      "detail": "Present-tense verbs take the prefix mi- plus a personal ending. 'khordan' (to eat) becomes 'mi-khoram' (I eat).",
+      "ex": "می‌روم",
+      "exPron": "mee-RA-vam"
+    },
+    {
+      "topic": "The ezaafe construction",
+      "detail": "The ezaafe -e links a noun to what describes or owns it: 'ketaab-e Ali' = the book of Ali.",
+      "ex": "خانهٔ بزرگ",
+      "exPron": "khaa-NE-ye bo-zorg"
+    },
+    {
+      "topic": "Possessive suffixes",
+      "detail": "Add -am (my), -at (your), -ash (his/her) to the noun instead of a separate word. 'ketaab-am' = my book.",
+      "ex": "کتابم",
+      "exPron": "ke-TAA-bam"
+    },
+    {
+      "topic": "'To be' as a suffix",
+      "detail": "'Am/is/are' attach as endings: -am, -i, -ast (-e). 'khoshhaal-am' = I am happy.",
+      "ex": "خوشحالم",
+      "exPron": "khosh-HAA-lam"
+    },
+    {
+      "topic": "Adjectives after noun",
+      "detail": "Adjectives come AFTER the noun and are joined by the ezaafe -e. 'ketaab-e khoob' = good book.",
+      "ex": "خانهٔ قشنگ",
+      "exPron": "khaa-NE-ye ghashang"
+    },
+    {
+      "topic": "Formal vs informal 'you'",
+      "detail": "Use 'shomaa' (polite/plural you) with strangers and elders; 'to' is informal, for friends and children.",
+      "ex": "حال شما چطور است؟",
+      "exPron": "HAAL-e sho-maa che-tor ast"
+    }
+  ],
+  "expressions": [
+    {
+      "en": "Of course!",
+      "t": "البته!",
+      "pron": "al-bat-TE",
+      "st": "verified"
+    },
+    {
+      "en": "Really?",
+      "t": "واقعا؟",
+      "pron": "vaa-ghe-AN",
+      "st": "verified"
+    },
+    {
+      "en": "Me too",
+      "t": "من هم",
+      "pron": "man HAM",
+      "st": "verified"
+    },
+    {
+      "en": "I agree",
+      "t": "موافقم",
+      "pron": "mo-VAA-fe-gham",
+      "st": "verified"
+    },
+    {
+      "en": "I don't know",
+      "t": "نمی‌دانم",
+      "pron": "ne-mee-DAA-nam",
+      "st": "verified"
+    },
+    {
+      "en": "I think so",
+      "t": "فکر می‌کنم",
+      "pron": "fekr mee-ko-NAM",
+      "st": "verified"
+    },
+    {
+      "en": "It depends",
+      "t": "بستگی دارد",
+      "pron": "bas-te-GEE daa-RAD",
+      "st": "verified"
+    },
+    {
+      "en": "Roughly / more or less",
+      "t": "کم و بیش",
+      "pron": "kam-o-BEESH",
+      "st": "verified"
+    },
+    {
+      "en": "Don't worry",
+      "t": "نگران نباش",
+      "pron": "ne-ga-RAAN na-BAASH",
+      "st": "verified"
+    },
+    {
+      "en": "Never mind / it's ok",
+      "t": "مهم نیست",
+      "pron": "mo-HEM neest",
+      "st": "verified"
+    },
+    {
+      "en": "What a shame",
+      "t": "حیف شد",
+      "pron": "HEYF shod",
+      "st": "verified"
+    },
+    {
+      "en": "Great!",
+      "t": "عالی!",
+      "pron": "AA-lee",
+      "st": "verified"
+    },
+    {
+      "en": "Good luck",
+      "t": "موفق باشی",
+      "pron": "mo-vaf-FAGH baa-SHEE",
+      "st": "verified"
+    },
+    {
+      "en": "Congratulations",
+      "t": "تبریک می‌گویم",
+      "pron": "tab-REEK mee-goo-yam",
+      "st": "verified"
+    },
+    {
+      "en": "Welcome",
+      "t": "خوش آمدید",
+      "pron": "khosh aa-ma-DEED",
+      "st": "verified"
+    },
+    {
+      "en": "What's wrong?",
+      "t": "چه شده؟",
+      "pron": "che sho-DE",
+      "st": "verified"
+    },
+    {
+      "en": "Maybe",
+      "t": "شاید",
+      "pron": "SHAA-yad",
+      "st": "verified"
+    },
+    {
+      "en": "OK / Alright",
+      "t": "باشد",
+      "pron": "BAA-shad",
+      "st": "verified"
+    },
+    {
+      "en": "Let's go!",
+      "t": "برویم!",
+      "pron": "be-ra-VEEM",
+      "st": "verified"
+    },
+    {
+      "en": "Hurry up!",
+      "t": "عجله کن!",
+      "pron": "a-ja-LE kon",
+      "st": "verified"
+    },
+    {
+      "en": "Calm down",
+      "t": "آرام باش",
+      "pron": "aa-RAAM baash",
+      "st": "verified"
+    },
+    {
+      "en": "No problem",
+      "t": "مشکلی نیست",
+      "pron": "mosh-ke-LEE neest",
+      "st": "verified"
+    },
+    {
+      "en": "Thank you",
+      "t": "متشکرم",
+      "pron": "mo-te-shak-ke-RAM",
+      "st": "verified"
+    },
+    {
+      "en": "You're welcome",
+      "t": "خواهش می‌کنم",
+      "pron": "khaa-HESH mee-ko-nam",
+      "st": "verified"
+    },
+    {
+      "en": "Sorry / excuse me",
+      "t": "ببخشید",
+      "pron": "be-bakh-SHEED",
+      "st": "verified"
+    }
+  ],
+  "questions": [
+    {
+      "en": "How much is it?",
+      "t": "چند است؟",
+      "pron": "CHAND ast",
+      "st": "verified"
+    },
+    {
+      "en": "Where is the bathroom?",
+      "t": "دستشویی کجاست؟",
+      "pron": "dast-shoo-YEE ko-JAAST",
+      "st": "verified"
+    },
+    {
+      "en": "Where is...?",
+      "t": "... کجاست؟",
+      "pron": "ko-JAAST",
+      "st": "verified"
+    },
+    {
+      "en": "Do you have...?",
+      "t": "... دارید؟",
+      "pron": "daa-REED",
+      "st": "verified"
+    },
+    {
+      "en": "What is this?",
+      "t": "این چیست؟",
+      "pron": "een CHEEST",
+      "st": "verified"
+    },
+    {
+      "en": "What time is it?",
+      "t": "ساعت چند است؟",
+      "pron": "saa-AT chand ast",
+      "st": "verified"
+    },
+    {
+      "en": "How do I get to...?",
+      "t": "چطور به ... بروم؟",
+      "pron": "che-TOR be ... be-ra-VAM",
+      "st": "verified"
+    },
+    {
+      "en": "Is it far?",
+      "t": "دور است؟",
+      "pron": "DOOR ast",
+      "st": "verified"
+    },
+    {
+      "en": "Can you help me?",
+      "t": "می‌توانید به من کمک کنید؟",
+      "pron": "mee-taa-nEED be man ko-MAK ko-need",
+      "st": "verified"
+    },
+    {
+      "en": "Do you speak English?",
+      "t": "انگلیسی صحبت می‌کنید؟",
+      "pron": "een-ge-lee-SEE soh-bat mee-ko-need",
+      "st": "verified"
+    },
+    {
+      "en": "Where can I get a taxi?",
+      "t": "کجا می‌توانم تاکسی بگیرم؟",
+      "pron": "ko-JAA mee-taa-nam TAAK-see be-gee-ram",
+      "st": "verified"
+    },
+    {
+      "en": "The bill, please?",
+      "t": "صورتحساب لطفا؟",
+      "pron": "soo-rat-he-SAAB lot-fan",
+      "st": "verified"
+    },
+    {
+      "en": "Can I pay by card?",
+      "t": "می‌توانم با کارت پرداخت کنم؟",
+      "pron": "mee-taa-nam baa KAART par-daakht ko-nam",
+      "st": "verified"
+    },
+    {
+      "en": "Is there wifi?",
+      "t": "وای‌فای دارید؟",
+      "pron": "waay-FAAY daa-reed",
+      "st": "verified"
+    },
+    {
+      "en": "What's your name?",
+      "t": "اسم شما چیست؟",
+      "pron": "ESM-e sho-maa cheest",
+      "st": "verified"
+    },
+    {
+      "en": "How much per night?",
+      "t": "شبی چند است؟",
+      "pron": "sha-BEE chand ast",
+      "st": "verified"
+    },
+    {
+      "en": "Where is the bus station?",
+      "t": "ایستگاه اتوبوس کجاست؟",
+      "pron": "eest-GAAH-e o-too-BOOS ko-jaast",
+      "st": "verified"
+    },
+    {
+      "en": "Can you take a photo?",
+      "t": "می‌توانید عکس بگیرید؟",
+      "pron": "mee-taa-nEED aks be-gee-reed",
+      "st": "verified"
+    },
+    {
+      "en": "What do you recommend?",
+      "t": "چه چیزی پیشنهاد می‌کنید؟",
+      "pron": "che chee-ZEE peesh-na-HAAD mee-ko-need",
+      "st": "verified"
+    },
+    {
+      "en": "I would like...",
+      "t": "... می‌خواهم",
+      "pron": "mee-KHAA-ham",
+      "st": "verified"
+    }
+  ]
+}

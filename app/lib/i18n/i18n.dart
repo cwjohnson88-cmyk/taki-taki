@@ -18,7 +18,7 @@ import '../languages.dart';
 /// Every UI-locale bundle build_i18n.py produces (assets/i18n/<code>.json).
 const List<String> kI18nBundleCodes = [
   'ar', 'zh', 'fr', 'de', 'hi', 'id', 'it', 'ja', 'ko', 'pt', 'ru', 'es', 'th',
-  'tr', 'vi', 'nl', 'sv', 'pl', 'tl',
+  'tr', 'vi', 'nl', 'sv', 'pl', 'tl', 'no', 'da', 'fa',
 ];
 
 class I18n {
