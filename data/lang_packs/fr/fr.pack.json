@@ -7,6 +7,8 @@
   "version": 1,
   "pronLabel": "Sounds",
   "grammarLabel": "Gender",
+  "audio": true,
+  "needsReview": false,
   "asr": {},
   "phrasebook": [],
   "survival": [],
@@ -172,263 +174,263 @@
   ],
   "alphabet": [
     {
-      "c": "A",
+      "c": "A a",
       "name": "a",
       "pron": "ah",
       "snd": "ah",
       "ex": {
-        "w": "ami",
-        "m": "friend"
+        "w": "",
+        "m": ""
       }
     },
     {
-      "c": "B",
+      "c": "B b",
       "name": "bé",
       "pron": "beh",
       "snd": "b",
       "ex": {
-        "w": "bonjour",
-        "m": "hello"
+        "w": "",
+        "m": ""
       }
     },
     {
-      "c": "C",
+      "c": "C c",
       "name": "cé",
       "pron": "seh",
       "snd": "k / s",
       "ex": {
-        "w": "café",
-        "m": "coffee"
+        "w": "",
+        "m": ""
       }
     },
     {
-      "c": "D",
+      "c": "D d",
       "name": "dé",
       "pron": "deh",
       "snd": "d",
       "ex": {
-        "w": "dame",
-        "m": "lady"
+        "w": "",
+        "m": ""
       }
     },
     {
-      "c": "E",
+      "c": "E e",
       "name": "e",
       "pron": "uh",
       "snd": "uh (schwa)",
       "ex": {
-        "w": "euro",
-        "m": "euro"
+        "w": "",
+        "m": ""
       }
     },
     {
-      "c": "F",
+      "c": "F f",
       "name": "effe",
       "pron": "ef",
       "snd": "f",
       "ex": {
-        "w": "femme",
-        "m": "woman"
+        "w": "",
+        "m": ""
       }
     },
     {
-      "c": "G",
+      "c": "G g",
       "name": "gé",
       "pron": "zheh",
       "snd": "g / zh",
       "ex": {
-        "w": "gâteau",
-        "m": "cake"
+        "w": "",
+        "m": ""
       }
     },
     {
-      "c": "H",
+      "c": "H h",
       "name": "ache",
       "pron": "ash",
       "snd": "silent",
       "ex": {
-        "w": "homme",
-        "m": "man"
+        "w": "",
+        "m": ""
       }
     },
     {
-      "c": "I",
+      "c": "I i",
       "name": "i",
       "pron": "ee",
       "snd": "ee",
       "ex": {
-        "w": "île",
-        "m": "island"
+        "w": "",
+        "m": ""
       }
     },
     {
-      "c": "J",
+      "c": "J j",
       "name": "ji",
       "pron": "zhee",
       "snd": "zh",
       "ex": {
-        "w": "jardin",
-        "m": "garden"
+        "w": "",
+        "m": ""
       }
     },
     {
-      "c": "K",
+      "c": "K k",
       "name": "ka",
       "pron": "kah",
       "snd": "k",
       "ex": {
-        "w": "kilo",
-        "m": "kilo"
+        "w": "",
+        "m": ""
       }
     },
     {
-      "c": "L",
+      "c": "L l",
       "name": "elle",
       "pron": "el",
       "snd": "l",
       "ex": {
-        "w": "lune",
-        "m": "moon"
+        "w": "",
+        "m": ""
       }
     },
     {
-      "c": "M",
+      "c": "M m",
       "name": "emme",
       "pron": "em",
       "snd": "m",
       "ex": {
-        "w": "maison",
-        "m": "house"
+        "w": "",
+        "m": ""
       }
     },
     {
-      "c": "N",
+      "c": "N n",
       "name": "enne",
       "pron": "en",
       "snd": "n",
       "ex": {
-        "w": "nuit",
-        "m": "night"
+        "w": "",
+        "m": ""
       }
     },
     {
-      "c": "O",
+      "c": "O o",
       "name": "o",
       "pron": "oh",
       "snd": "oh",
       "ex": {
-        "w": "orange",
-        "m": "orange"
+        "w": "",
+        "m": ""
       }
     },
     {
-      "c": "P",
+      "c": "P p",
       "name": "pé",
       "pron": "peh",
       "snd": "p",
       "ex": {
-        "w": "pain",
-        "m": "bread"
+        "w": "",
+        "m": ""
       }
     },
     {
-      "c": "Q",
+      "c": "Q q",
       "name": "qu",
       "pron": "kew",
       "snd": "k",
       "ex": {
-        "w": "quatre",
-        "m": "four"
+        "w": "",
+        "m": ""
       }
     },
     {
-      "c": "R",
+      "c": "R r",
       "name": "erre",
       "pron": "air",
       "snd": "r (throat)",
       "ex": {
-        "w": "rouge",
-        "m": "red"
+        "w": "",
+        "m": ""
       }
     },
     {
-      "c": "S",
+      "c": "S s",
       "name": "esse",
       "pron": "es",
       "snd": "s / z",
       "ex": {
-        "w": "soleil",
-        "m": "sun"
+        "w": "",
+        "m": ""
       }
     },
     {
-      "c": "T",
+      "c": "T t",
       "name": "té",
       "pron": "teh",
       "snd": "t",
       "ex": {
-        "w": "table",
-        "m": "table"
+        "w": "",
+        "m": ""
       }
     },
     {
-      "c": "U",
+      "c": "U u",
       "name": "u",
       "pron": "ew",
       "snd": "ew (tight u)",
       "ex": {
-        "w": "urgence",
-        "m": "emergency"
+        "w": "",
+        "m": ""
       }
     },
     {
-      "c": "V",
+      "c": "V v",
       "name": "vé",
       "pron": "veh",
       "snd": "v",
       "ex": {
-        "w": "ville",
-        "m": "city"
+        "w": "",
+        "m": ""
       }
     },
     {
-      "c": "W",
+      "c": "W w",
       "name": "double vé",
       "pron": "DOO-bluh-veh",
       "snd": "v / w",
       "ex": {
-        "w": "wagon",
-        "m": "train car"
+        "w": "",
+        "m": ""
       }
     },
     {
-      "c": "X",
+      "c": "X x",
       "name": "ixe",
       "pron": "eeks",
       "snd": "ks",
       "ex": {
-        "w": "taxi",
-        "m": "taxi"
+        "w": "",
+        "m": ""
       }
     },
     {
-      "c": "Y",
+      "c": "Y y",
       "name": "i grec",
       "pron": "ee-GREK",
       "snd": "ee / y",
       "ex": {
-        "w": "yeux",
-        "m": "eyes"
+        "w": "",
+        "m": ""
       }
     },
     {
-      "c": "Z",
+      "c": "Z z",
       "name": "zède",
       "pron": "zed",
       "snd": "z",
       "ex": {
-        "w": "zéro",
-        "m": "zero"
+        "w": "",
+        "m": ""
       }
     }
   ],
