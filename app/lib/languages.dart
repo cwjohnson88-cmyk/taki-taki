@@ -40,10 +40,9 @@ const Set<OcrScript> kBundledTesseractScripts = {
   OcrScript.cyrillic, // Russian (rus.traineddata)
   OcrScript.khmer, // Cambodian (khm.traineddata) — offline sign reading
   OcrScript.arabic, // Arabic (ara.traineddata) — offline sign reading
-  // NOTE: hebrew/greek/bengali are intentionally NOT here yet — those languages
-  // ship with translation/flashcards/audio but no on-device camera OCR until
-  // their Tesseract data (heb/ell/ben.traineddata) is bundled. ocrSupported()
-  // gates the camera so it shows a friendly message instead of failing.
+  OcrScript.hebrew, // Hebrew (heb.traineddata)
+  OcrScript.greek, // Greek (ell.traineddata)
+  OcrScript.bengali, // Bengali (ben.traineddata)
 };
 
 /// Whether on-device camera OCR can read this language's script today. False for
