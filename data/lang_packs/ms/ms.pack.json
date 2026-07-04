@@ -1,0 +1,1435 @@
+{
+  "code": "ms",
+  "name": "Malay",
+  "nativeName": "Bahasa Melayu",
+  "script": "latin",
+  "mtCode": "ms",
+  "version": 1,
+  "pronLabel": "Sounds",
+  "grammarLabel": "Grammar",
+  "audio": true,
+  "needsReview": false,
+  "asr": {},
+  "phrasebook": [],
+  "survival": [],
+  "numbers": [
+    {
+      "v": 0,
+      "w": "sifar",
+      "pron": "SEE-far",
+      "note": "'kosong' (KO-song) is more common in everyday speech"
+    },
+    {
+      "v": 1,
+      "w": "satu",
+      "pron": "SA-too"
+    },
+    {
+      "v": 2,
+      "w": "dua",
+      "pron": "DOO-a"
+    },
+    {
+      "v": 3,
+      "w": "tiga",
+      "pron": "TEE-ga"
+    },
+    {
+      "v": 4,
+      "w": "empat",
+      "pron": "UHM-pat"
+    },
+    {
+      "v": 5,
+      "w": "lima",
+      "pron": "LEE-ma"
+    },
+    {
+      "v": 6,
+      "w": "enam",
+      "pron": "UH-nam"
+    },
+    {
+      "v": 7,
+      "w": "tujuh",
+      "pron": "TOO-joh"
+    },
+    {
+      "v": 8,
+      "w": "lapan",
+      "pron": "LA-pan",
+      "note": "Malay 'lapan'; Indonesian uses 'delapan'"
+    },
+    {
+      "v": 9,
+      "w": "sembilan",
+      "pron": "suhm-BEE-lan"
+    },
+    {
+      "v": 10,
+      "w": "sepuluh",
+      "pron": "suh-POO-loh"
+    },
+    {
+      "v": 11,
+      "w": "sebelas",
+      "pron": "suh-buh-LAS"
+    },
+    {
+      "v": 12,
+      "w": "dua belas",
+      "pron": "DOO-a buh-LAS"
+    },
+    {
+      "v": 13,
+      "w": "tiga belas",
+      "pron": "TEE-ga buh-LAS"
+    },
+    {
+      "v": 14,
+      "w": "empat belas",
+      "pron": "UHM-pat buh-LAS"
+    },
+    {
+      "v": 15,
+      "w": "lima belas",
+      "pron": "LEE-ma buh-LAS"
+    },
+    {
+      "v": 16,
+      "w": "enam belas",
+      "pron": "UH-nam buh-LAS"
+    },
+    {
+      "v": 17,
+      "w": "tujuh belas",
+      "pron": "TOO-joh buh-LAS"
+    },
+    {
+      "v": 18,
+      "w": "lapan belas",
+      "pron": "LA-pan buh-LAS"
+    },
+    {
+      "v": 19,
+      "w": "sembilan belas",
+      "pron": "suhm-BEE-lan buh-LAS"
+    },
+    {
+      "v": 20,
+      "w": "dua puluh",
+      "pron": "DOO-a POO-loh"
+    },
+    {
+      "v": 30,
+      "w": "tiga puluh",
+      "pron": "TEE-ga POO-loh"
+    },
+    {
+      "v": 40,
+      "w": "empat puluh",
+      "pron": "UHM-pat POO-loh"
+    },
+    {
+      "v": 50,
+      "w": "lima puluh",
+      "pron": "LEE-ma POO-loh"
+    },
+    {
+      "v": 60,
+      "w": "enam puluh",
+      "pron": "UH-nam POO-loh"
+    },
+    {
+      "v": 70,
+      "w": "tujuh puluh",
+      "pron": "TOO-joh POO-loh"
+    },
+    {
+      "v": 80,
+      "w": "lapan puluh",
+      "pron": "LA-pan POO-loh"
+    },
+    {
+      "v": 90,
+      "w": "sembilan puluh",
+      "pron": "suhm-BEE-lan POO-loh"
+    },
+    {
+      "v": 100,
+      "w": "seratus",
+      "pron": "suh-RA-toos"
+    },
+    {
+      "v": 1000,
+      "w": "seribu",
+      "pron": "suh-REE-boo"
+    },
+    {
+      "v": 1000000,
+      "w": "sejuta",
+      "pron": "suh-JOO-ta",
+      "note": "also 'satu juta'"
+    }
+  ],
+  "alphabet": [
+    {
+      "c": "A a",
+      "name": "e",
+      "pron": "ah",
+      "snd": "ah",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "B b",
+      "name": "bi",
+      "pron": "bee",
+      "snd": "b",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "C c",
+      "name": "si",
+      "pron": "see",
+      "snd": "ch",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "D d",
+      "name": "di",
+      "pron": "dee",
+      "snd": "d",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "E e",
+      "name": "i",
+      "pron": "ee",
+      "snd": "uh / eh",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "F f",
+      "name": "ef",
+      "pron": "ef",
+      "snd": "f",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "G g",
+      "name": "ji",
+      "pron": "jee",
+      "snd": "g (hard)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "H h",
+      "name": "hec",
+      "pron": "hech",
+      "snd": "h",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "I i",
+      "name": "ai",
+      "pron": "eye",
+      "snd": "ee",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "J j",
+      "name": "je",
+      "pron": "jay",
+      "snd": "j",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "K k",
+      "name": "ke",
+      "pron": "kay",
+      "snd": "k",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "L l",
+      "name": "el",
+      "pron": "el",
+      "snd": "l",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "M m",
+      "name": "em",
+      "pron": "em",
+      "snd": "m",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "N n",
+      "name": "en",
+      "pron": "en",
+      "snd": "n",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "O o",
+      "name": "o",
+      "pron": "oh",
+      "snd": "oh",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "P p",
+      "name": "pi",
+      "pron": "pee",
+      "snd": "p",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Q q",
+      "name": "kiu",
+      "pron": "kew",
+      "snd": "k",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "R r",
+      "name": "ar",
+      "pron": "ar",
+      "snd": "r (tapped)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "S s",
+      "name": "es",
+      "pron": "es",
+      "snd": "s",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "T t",
+      "name": "ti",
+      "pron": "tee",
+      "snd": "t",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "U u",
+      "name": "yu",
+      "pron": "yoo",
+      "snd": "oo",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "V v",
+      "name": "vi",
+      "pron": "vee",
+      "snd": "v",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "W w",
+      "name": "dabliu",
+      "pron": "DAB-lee-yoo",
+      "snd": "w",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "X x",
+      "name": "eks",
+      "pron": "eks",
+      "snd": "ks",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Y y",
+      "name": "wai",
+      "pron": "why",
+      "snd": "y",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Z z",
+      "name": "zed",
+      "pron": "zed",
+      "snd": "z",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ng",
+      "name": "-",
+      "pron": "eng",
+      "snd": "single 'ng' sound as in 'singer' (digraph)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ny",
+      "name": "-",
+      "pron": "en-yuh",
+      "snd": "'ny' as in canyon (digraph)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "sy",
+      "name": "-",
+      "pron": "es-yuh",
+      "snd": "'sh' as in 'ship' (digraph)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "kh",
+      "name": "-",
+      "pron": "kah",
+      "snd": "throaty 'kh' in Arabic loanwords (digraph)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    }
+  ],
+  "vocab": [
+    {
+      "deck": "Food & drink",
+      "en": "water",
+      "t": "air",
+      "pron": "A-yer",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "coffee",
+      "t": "kopi",
+      "pron": "KO-pee",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "tea",
+      "t": "teh",
+      "pron": "teh",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "beer",
+      "t": "bir",
+      "pron": "beer",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "chicken",
+      "t": "ayam",
+      "pron": "A-yam",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "meat",
+      "t": "daging",
+      "pron": "DA-ging",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "bread",
+      "t": "roti",
+      "pron": "RO-tee",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "rice (cooked)",
+      "t": "nasi",
+      "pron": "NA-see",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "egg",
+      "t": "telur",
+      "pron": "tuh-LOOR",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "noodle soup",
+      "t": "sup mi",
+      "pron": "soop mee",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "milk",
+      "t": "susu",
+      "pron": "SOO-soo",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "fish",
+      "t": "ikan",
+      "pron": "EE-kan",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "where?",
+      "t": "di mana?",
+      "pron": "dee MA-na",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "bathroom",
+      "t": "tandas",
+      "pron": "TAN-das",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "street",
+      "t": "jalan",
+      "pron": "JA-lan",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "bus",
+      "t": "bas",
+      "pron": "bas",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "train",
+      "t": "kereta api",
+      "pron": "kuh-REH-ta A-pee",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "ticket",
+      "t": "tiket",
+      "pron": "TEE-ket",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "airport",
+      "t": "lapangan terbang",
+      "pron": "la-PA-ngan tuhr-BANG",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "hotel",
+      "t": "hotel",
+      "pron": "HO-tel",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "left",
+      "t": "kiri",
+      "pron": "KEE-ree",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "right",
+      "t": "kanan",
+      "pron": "KA-nan",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "here",
+      "t": "di sini",
+      "pron": "dee SEE-nee",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "there",
+      "t": "di sana",
+      "pron": "dee SA-na",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "today",
+      "t": "hari ini",
+      "pron": "HA-ree EE-nee",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "tomorrow",
+      "t": "esok",
+      "pron": "EH-sok",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "yesterday",
+      "t": "semalam",
+      "pron": "suh-MA-lam",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "now",
+      "t": "sekarang",
+      "pron": "suh-KA-rang",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "day",
+      "t": "hari",
+      "pron": "HA-ree",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "night",
+      "t": "malam",
+      "pron": "MA-lam",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "morning",
+      "t": "pagi",
+      "pron": "PA-gee",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "evening",
+      "t": "petang",
+      "pron": "puh-TANG",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to eat",
+      "t": "makan",
+      "pron": "MA-kan",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to drink",
+      "t": "minum",
+      "pron": "MEE-noom",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to go",
+      "t": "pergi",
+      "pron": "puhr-GEE",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to come",
+      "t": "datang",
+      "pron": "DA-tang",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to want",
+      "t": "mahu",
+      "pron": "MA-hoo",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to have",
+      "t": "ada",
+      "pron": "A-da",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to speak",
+      "t": "cakap",
+      "pron": "CHA-kap",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to see",
+      "t": "lihat",
+      "pron": "LEE-hat",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to buy",
+      "t": "beli",
+      "pron": "buh-LEE",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to know",
+      "t": "tahu",
+      "pron": "TA-hoo",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "banana",
+      "t": "pisang",
+      "pron": "PEE-sang",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "apple",
+      "t": "epal",
+      "pron": "EH-pal",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "orange",
+      "t": "oren",
+      "pron": "O-ren",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "strawberry",
+      "t": "strawberi",
+      "pron": "straw-BEH-ree",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "watermelon",
+      "t": "tembikai",
+      "pron": "tuhm-BEE-kai",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "mango",
+      "t": "mangga",
+      "pron": "MANG-ga",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "grape",
+      "t": "anggur",
+      "pron": "ANG-goor",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "pineapple",
+      "t": "nanas",
+      "pron": "NA-nas",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "lime",
+      "t": "limau nipis",
+      "pron": "LEE-mow NEE-pis",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "coconut",
+      "t": "kelapa",
+      "pron": "kuh-LA-pa",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "dog",
+      "t": "anjing",
+      "pron": "AN-jing",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "cat",
+      "t": "kucing",
+      "pron": "KOO-ching",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "bird",
+      "t": "burung",
+      "pron": "BOO-roong",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "fish",
+      "t": "ikan",
+      "pron": "EE-kan",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "horse",
+      "t": "kuda",
+      "pron": "KOO-da",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "cow",
+      "t": "lembu",
+      "pron": "LUHM-boo",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "chicken",
+      "t": "ayam",
+      "pron": "A-yam",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "pig",
+      "t": "babi",
+      "pron": "BA-bee",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "snake",
+      "t": "ular",
+      "pron": "OO-lar",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "buffalo",
+      "t": "kerbau",
+      "pron": "kuhr-BOW",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "hospital",
+      "t": "hospital",
+      "pron": "HOS-pee-tal",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "police station",
+      "t": "balai polis",
+      "pron": "BA-lai PO-lis",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "pharmacy",
+      "t": "farmasi",
+      "pron": "far-MA-see",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "bank",
+      "t": "bank",
+      "pron": "bank",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "market",
+      "t": "pasar",
+      "pron": "PA-sar",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "park",
+      "t": "taman",
+      "pron": "TA-man",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "temple",
+      "t": "tokong",
+      "pron": "TO-kong",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "restaurant",
+      "t": "restoran",
+      "pron": "res-to-RAN",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "beach",
+      "t": "pantai",
+      "pron": "PAN-tai",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "supermarket",
+      "t": "pasar raya",
+      "pron": "PA-sar RA-ya",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "embassy",
+      "t": "kedutaan",
+      "pron": "kuh-doo-TA-an",
+      "ex": ""
+    }
+  ],
+  "culture": [
+    {
+      "topic": "Use the right hand",
+      "tip": "Always eat, give, and receive with your right hand. The left hand is considered unclean, so avoid using it to pass money, food, or gifts."
+    },
+    {
+      "topic": "Take off your shoes",
+      "tip": "Remove your shoes before entering homes and mosques. Look for a pile of shoes at the door and follow suit."
+    },
+    {
+      "topic": "Dress modestly",
+      "tip": "Cover shoulders and knees, especially at mosques and in rural areas. At mosques, women are usually given a robe and headscarf to borrow."
+    },
+    {
+      "topic": "The salam greeting",
+      "tip": "A gentle two-handed handshake followed by touching your hand to your heart ('salam') is a warm, respectful greeting. Some Muslims prefer not to shake hands with the opposite sex — follow their lead."
+    },
+    {
+      "topic": "Halal food",
+      "tip": "Malaysia is majority Muslim, so most food is halal and pork and alcohol are limited. Don't offer pork or alcohol to Muslim hosts."
+    },
+    {
+      "topic": "The 'lah' particle",
+      "tip": "Malaysians often add 'lah' to the end of sentences for emphasis or softening — 'Okay lah', 'Can lah'. It's friendly, informal Manglish."
+    },
+    {
+      "topic": "Respect elders and royalty",
+      "tip": "Show deference to elders, and never insult Islam or the royal families (sultans) — it is deeply offensive and can even be illegal."
+    },
+    {
+      "topic": "Point with your thumb",
+      "tip": "Don't point with your index finger. To gesture at people or things, use your right thumb with the fingers folded under."
+    }
+  ],
+  "pronunciation": [
+    {
+      "sound": "Spelled as it sounds",
+      "desc": "Malay is phonetic and regular — every letter is pronounced and there are no silent letters or tones. Easy to read aloud.",
+      "ex": "makan",
+      "exPron": "MA-kan"
+    },
+    {
+      "sound": "c",
+      "desc": "Always 'ch' as in 'chair', never a 'k' or 's' sound.",
+      "ex": "cakap",
+      "exPron": "CHA-kap"
+    },
+    {
+      "sound": "g",
+      "desc": "Always hard, as in 'go' — never soft like 'gem'.",
+      "ex": "gula",
+      "exPron": "GOO-la"
+    },
+    {
+      "sound": "r",
+      "desc": "Lightly rolled or tapped with the tip of the tongue.",
+      "ex": "rumah",
+      "exPron": "ROO-mah"
+    },
+    {
+      "sound": "ng",
+      "desc": "A single sound, like the 'ng' in 'singer'. It can even start a word.",
+      "ex": "bunga",
+      "exPron": "BOO-nga"
+    },
+    {
+      "sound": "ny",
+      "desc": "Like 'ny' in canyon.",
+      "ex": "nyamuk",
+      "exPron": "NYA-mook"
+    },
+    {
+      "sound": "sy",
+      "desc": "Like 'sh' in 'ship', found in Arabic loanwords.",
+      "ex": "syarikat",
+      "exPron": "sha-REE-kat"
+    },
+    {
+      "sound": "kh",
+      "desc": "A throaty 'kh' scraped at the back of the throat, in Arabic loanwords.",
+      "ex": "khabar",
+      "exPron": "KHA-bar"
+    },
+    {
+      "sound": "e (two sounds)",
+      "desc": "Often a soft 'uh' schwa (emas = UH-mas); sometimes a clear 'eh' (meja = MEH-ja).",
+      "ex": "emas / meja",
+      "exPron": "UH-mas / MEH-ja"
+    },
+    {
+      "sound": "Pure vowels",
+      "desc": "a, e, i, o, u are pure and clean: ah, eh/uh, ee, oh, oo — no gliding.",
+      "ex": "kita",
+      "exPron": "KEE-ta"
+    },
+    {
+      "sound": "No tones",
+      "desc": "There are no tones, so pitch never changes a word's meaning.",
+      "ex": "terima kasih",
+      "exPron": "tuh-REE-mah KA-seh"
+    },
+    {
+      "sound": "Stress",
+      "desc": "Stress usually falls on the second-to-last syllable, and lightly. Nothing dramatic.",
+      "ex": "selamat",
+      "exPron": "suh-LA-mat"
+    }
+  ],
+  "classifiers": [],
+  "grammar": [
+    {
+      "topic": "No verb tenses",
+      "detail": "Verbs never change form. Time is shown with words: sudah (already), sedang (now), akan (will).",
+      "ex": "saya sudah makan",
+      "exPron": "SA-ya SOO-dah MA-kan"
+    },
+    {
+      "topic": "No gender or articles",
+      "detail": "There is no grammatical gender and no 'a/the'. 'dia' means both he and she.",
+      "ex": "dia makan",
+      "exPron": "DEE-a MA-kan"
+    },
+    {
+      "topic": "Word order SVO",
+      "detail": "Subject – Verb – Object, just like English.",
+      "ex": "saya minum air",
+      "exPron": "SA-ya MEE-noom A-yer"
+    },
+    {
+      "topic": "Plural by doubling",
+      "detail": "Repeat the noun to make it plural — buku (book) becomes buku-buku (books). A number alone also works.",
+      "ex": "buku-buku",
+      "exPron": "BOO-koo BOO-koo"
+    },
+    {
+      "topic": "Possessive after noun",
+      "detail": "Ownership comes after the noun: rumah saya = 'house my'.",
+      "ex": "rumah saya",
+      "exPron": "ROO-mah SA-ya"
+    },
+    {
+      "topic": "Adjective after noun",
+      "detail": "Adjectives follow the noun they describe.",
+      "ex": "rumah besar",
+      "exPron": "ROO-mah buh-SAR"
+    },
+    {
+      "topic": "ada = have / there is",
+      "detail": "'ada' covers 'to have' and 'there is/are'.",
+      "ex": "ada bilik?",
+      "exPron": "A-da BEE-lik"
+    },
+    {
+      "topic": "Classifiers",
+      "detail": "Counting words sit between the number and noun: orang (people), buah (objects), ekor (animals).",
+      "ex": "seorang lelaki",
+      "exPron": "suh-O-rang luh-LA-kee"
+    },
+    {
+      "topic": "di / ke / dari",
+      "detail": "Place prepositions: di (at/in), ke (to), dari (from).",
+      "ex": "ke pasar",
+      "exPron": "kuh PA-sar"
+    },
+    {
+      "topic": "Affixes (imbuhan)",
+      "detail": "Prefixes and suffixes build words from a root: ber- and me- make verbs, -kan and -i extend them (masak -> memasak = to cook).",
+      "ex": "bermain",
+      "exPron": "buhr-MA-in"
+    }
+  ],
+  "expressions": [
+    {
+      "en": "Of course!",
+      "t": "Sudah tentu!",
+      "pron": "SOO-dah TUHN-too",
+      "st": "verified"
+    },
+    {
+      "en": "Really?",
+      "t": "Betulkah?",
+      "pron": "buh-TOOL-kah",
+      "st": "verified"
+    },
+    {
+      "en": "Me too",
+      "t": "Saya pun",
+      "pron": "SA-ya poon",
+      "st": "verified"
+    },
+    {
+      "en": "I agree",
+      "t": "Saya setuju",
+      "pron": "SA-ya suh-TOO-joo",
+      "st": "verified"
+    },
+    {
+      "en": "I don't know",
+      "t": "Saya tak tahu",
+      "pron": "SA-ya tak TA-hoo",
+      "st": "verified"
+    },
+    {
+      "en": "I think so",
+      "t": "Saya rasa begitu",
+      "pron": "SA-ya RA-sa buh-GEE-too",
+      "st": "verified"
+    },
+    {
+      "en": "It depends",
+      "t": "Bergantung",
+      "pron": "buhr-GAN-toong",
+      "st": "verified"
+    },
+    {
+      "en": "Roughly / more or less",
+      "t": "Lebih kurang",
+      "pron": "luh-BEH KOO-rang",
+      "st": "verified"
+    },
+    {
+      "en": "Don't worry",
+      "t": "Jangan risau",
+      "pron": "JA-ngan REE-sow",
+      "st": "verified"
+    },
+    {
+      "en": "Never mind / it's ok",
+      "t": "Tak apa",
+      "pron": "tak A-pa",
+      "st": "verified"
+    },
+    {
+      "en": "What a shame",
+      "t": "Sayang sekali",
+      "pron": "SA-yang suh-KA-lee",
+      "st": "verified"
+    },
+    {
+      "en": "Great!",
+      "t": "Bagus!",
+      "pron": "BA-goos",
+      "st": "verified"
+    },
+    {
+      "en": "Good luck",
+      "t": "Semoga berjaya",
+      "pron": "suh-MO-ga buhr-JA-ya",
+      "st": "verified"
+    },
+    {
+      "en": "Congratulations",
+      "t": "Tahniah",
+      "pron": "tah-NEE-ah",
+      "st": "verified"
+    },
+    {
+      "en": "Welcome",
+      "t": "Selamat datang",
+      "pron": "suh-LA-mat DA-tang",
+      "st": "verified"
+    },
+    {
+      "en": "What's wrong?",
+      "t": "Apa hal?",
+      "pron": "A-pa hal",
+      "st": "verified"
+    },
+    {
+      "en": "Maybe",
+      "t": "Mungkin",
+      "pron": "MOONG-kin",
+      "st": "verified"
+    },
+    {
+      "en": "OK / Alright",
+      "t": "Baik",
+      "pron": "BA-ik",
+      "st": "verified"
+    },
+    {
+      "en": "Let's go!",
+      "t": "Jom!",
+      "pron": "jom",
+      "st": "verified"
+    },
+    {
+      "en": "Hurry up!",
+      "t": "Cepat!",
+      "pron": "chuh-PAT",
+      "st": "verified"
+    },
+    {
+      "en": "Calm down",
+      "t": "Bertenang",
+      "pron": "buhr-tuh-NANG",
+      "st": "verified"
+    },
+    {
+      "en": "No problem",
+      "t": "Tiada masalah",
+      "pron": "tee-A-da ma-SA-lah",
+      "st": "verified"
+    },
+    {
+      "en": "Thank you",
+      "t": "Terima kasih",
+      "pron": "tuh-REE-mah KA-seh",
+      "st": "verified"
+    },
+    {
+      "en": "You're welcome",
+      "t": "Sama-sama",
+      "pron": "SA-ma SA-ma",
+      "st": "verified"
+    },
+    {
+      "en": "Sorry / excuse me",
+      "t": "Maaf",
+      "pron": "ma-AF",
+      "st": "verified"
+    }
+  ],
+  "questions": [
+    {
+      "en": "How much is it?",
+      "t": "Berapa harganya?",
+      "pron": "buh-RA-pa har-GA-nya",
+      "st": "verified"
+    },
+    {
+      "en": "Where is the bathroom?",
+      "t": "Di mana tandas?",
+      "pron": "dee MA-na TAN-das",
+      "st": "verified"
+    },
+    {
+      "en": "Where is...?",
+      "t": "Di mana...?",
+      "pron": "dee MA-na",
+      "st": "verified"
+    },
+    {
+      "en": "Do you have...?",
+      "t": "Ada...?",
+      "pron": "A-da",
+      "st": "verified"
+    },
+    {
+      "en": "What is this?",
+      "t": "Apa ini?",
+      "pron": "A-pa EE-nee",
+      "st": "verified"
+    },
+    {
+      "en": "What time is it?",
+      "t": "Pukul berapa?",
+      "pron": "POO-kool buh-RA-pa",
+      "st": "verified"
+    },
+    {
+      "en": "How do I get to...?",
+      "t": "Bagaimana nak ke...?",
+      "pron": "ba-gai-MA-na nak kuh",
+      "st": "verified"
+    },
+    {
+      "en": "Is it far?",
+      "t": "Jauh tak?",
+      "pron": "JA-ooh tak",
+      "st": "verified"
+    },
+    {
+      "en": "Can you help me?",
+      "t": "Boleh tolong saya?",
+      "pron": "BO-leh TO-long SA-ya",
+      "st": "verified"
+    },
+    {
+      "en": "Do you speak English?",
+      "t": "Boleh cakap Bahasa Inggeris?",
+      "pron": "BO-leh CHA-kap ba-HA-sa ING-guh-ris",
+      "st": "verified"
+    },
+    {
+      "en": "Where can I get a taxi?",
+      "t": "Di mana saya boleh naik teksi?",
+      "pron": "dee MA-na SA-ya BO-leh na-EK TEK-see",
+      "st": "verified"
+    },
+    {
+      "en": "The bill, please?",
+      "t": "Minta bil?",
+      "pron": "MIN-ta bil",
+      "st": "verified"
+    },
+    {
+      "en": "Can I pay by card?",
+      "t": "Boleh bayar dengan kad?",
+      "pron": "BO-leh BA-yar DUH-ngan kad",
+      "st": "verified"
+    },
+    {
+      "en": "Is there wifi?",
+      "t": "Ada wifi?",
+      "pron": "A-da WY-fy",
+      "st": "verified"
+    },
+    {
+      "en": "What's your name?",
+      "t": "Siapa nama awak?",
+      "pron": "see-A-pa NA-ma A-wak",
+      "st": "verified"
+    },
+    {
+      "en": "How much per night?",
+      "t": "Berapa semalam?",
+      "pron": "buh-RA-pa suh-MA-lam",
+      "st": "verified"
+    },
+    {
+      "en": "Where is the bus station?",
+      "t": "Di mana stesen bas?",
+      "pron": "dee MA-na STAY-sen bas",
+      "st": "verified"
+    },
+    {
+      "en": "Can you take a photo?",
+      "t": "Boleh tolong ambil gambar?",
+      "pron": "BO-leh TO-long AM-bil GAM-bar",
+      "st": "verified"
+    },
+    {
+      "en": "What do you recommend?",
+      "t": "Apa yang awak cadangkan?",
+      "pron": "A-pa yang A-wak cha-DANG-kan",
+      "st": "verified"
+    },
+    {
+      "en": "I would like...",
+      "t": "Saya nak...",
+      "pron": "SA-ya nak",
+      "st": "verified"
+    }
+  ]
+}

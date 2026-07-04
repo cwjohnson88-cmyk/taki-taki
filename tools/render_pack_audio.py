@@ -38,7 +38,8 @@ LANGS = {"th": ("th", "th-TH"), "ru": ("ru", "ru-RU"), "es-MX": ("es", "es-US"),
          "en": ("en", "en-US"), "nl": ("nl", "nl-NL"), "sv": ("sv", "sv-SE"),
          "pl": ("pl", "pl-PL"), "tl": ("tl", "fil-PH"),
          "no": ("no", "nb-NO"), "da": ("da", "da-DK"),
-         "fi": ("fi", "fi-FI"), "uk": ("uk", "uk-UA"), "cs": ("cs", "cs-CZ")}
+         "fi": ("fi", "fi-FI"), "uk": ("uk", "uk-UA"), "cs": ("cs", "cs-CZ"),
+         "ms": ("ms", "ms-MY"), "ur": ("ur", "ur-IN"), "sw": ("sw", "sw-KE")}
 # Force ONE voice tier for a language (consistency). Default = Chirp3-HD (newest,
 # most uniform). Empty = no override.
 PREFER_TIER = {}
@@ -61,6 +62,8 @@ DOUBLE_TRIM = {"ru": {"а", "и", "ы", "э"},
                "da": {"a", "e", "i", "o", "u", "y", "æ", "ø", "å"},
                "uk": {"а", "е", "и", "о", "у", "ю", "я", "є", "і", "ї"},
                "cs": {"á", "é", "í", "ó", "ú"},
+               "ms": {"a", "e", "i", "o", "u"},
+               "sw": {"a", "e", "i", "o", "u"},
                "vi": {"a"},
                "ko": {"아", "음"},
                "ja": {"い", "く", "き"},
@@ -74,6 +77,8 @@ PHONETIC = {"fr": {"e": "euh"},
             "pl": {"ha": "haa"},
             "da": {"e": "eee"},
             "cs": {"ef": "eef", "es": "ees", "eš": "eeš", "el": "eel"},
+            "sw": {"e": "eee", "ka": "kaa", "ku": "kuu", "pe": "pee",
+                   "ch": "chee", "th": "thee"},
             "hi": {"ह": "हा"}}  # bare ह is breathy/silent on Chirp3 → add a vowel
 # Texts to speak as individual letters (SSML say-as characters) so a single letter is
 # read by its proper letter-NAME in the voice's accent. English single letters need this

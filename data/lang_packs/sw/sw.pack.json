@@ -1,0 +1,1474 @@
+{
+  "code": "sw",
+  "name": "Swahili",
+  "nativeName": "Kiswahili",
+  "script": "latin",
+  "mtCode": "sw",
+  "version": 1,
+  "pronLabel": "Sounds",
+  "grammarLabel": "Grammar",
+  "audio": true,
+  "needsReview": false,
+  "asr": {},
+  "phrasebook": [],
+  "survival": [],
+  "numbers": [
+    {
+      "v": 0,
+      "w": "sifuri",
+      "pron": "see-FOO-ree"
+    },
+    {
+      "v": 1,
+      "w": "moja",
+      "pron": "MOH-jah"
+    },
+    {
+      "v": 2,
+      "w": "mbili",
+      "pron": "MBEE-lee"
+    },
+    {
+      "v": 3,
+      "w": "tatu",
+      "pron": "TAH-too"
+    },
+    {
+      "v": 4,
+      "w": "nne",
+      "pron": "NNEH"
+    },
+    {
+      "v": 5,
+      "w": "tano",
+      "pron": "TAH-noh"
+    },
+    {
+      "v": 6,
+      "w": "sita",
+      "pron": "SEE-tah"
+    },
+    {
+      "v": 7,
+      "w": "saba",
+      "pron": "SAH-bah"
+    },
+    {
+      "v": 8,
+      "w": "nane",
+      "pron": "NAH-neh"
+    },
+    {
+      "v": 9,
+      "w": "tisa",
+      "pron": "TEE-sah"
+    },
+    {
+      "v": 10,
+      "w": "kumi",
+      "pron": "KOO-mee"
+    },
+    {
+      "v": 11,
+      "w": "kumi na moja",
+      "pron": "KOO-mee nah MOH-jah",
+      "note": "11-19 use \"na\" (and): ten and one"
+    },
+    {
+      "v": 12,
+      "w": "kumi na mbili",
+      "pron": "KOO-mee nah MBEE-lee"
+    },
+    {
+      "v": 13,
+      "w": "kumi na tatu",
+      "pron": "KOO-mee nah TAH-too"
+    },
+    {
+      "v": 14,
+      "w": "kumi na nne",
+      "pron": "KOO-mee nah NNEH"
+    },
+    {
+      "v": 15,
+      "w": "kumi na tano",
+      "pron": "KOO-mee nah TAH-noh"
+    },
+    {
+      "v": 16,
+      "w": "kumi na sita",
+      "pron": "KOO-mee nah SEE-tah"
+    },
+    {
+      "v": 17,
+      "w": "kumi na saba",
+      "pron": "KOO-mee nah SAH-bah"
+    },
+    {
+      "v": 18,
+      "w": "kumi na nane",
+      "pron": "KOO-mee nah NAH-neh"
+    },
+    {
+      "v": 19,
+      "w": "kumi na tisa",
+      "pron": "KOO-mee nah TEE-sah"
+    },
+    {
+      "v": 20,
+      "w": "ishirini",
+      "pron": "ee-shee-REE-nee",
+      "note": "21+ also use \"na\": ishirini na moja = twenty and one"
+    },
+    {
+      "v": 30,
+      "w": "thelathini",
+      "pron": "theh-lah-THEE-nee"
+    },
+    {
+      "v": 40,
+      "w": "arobaini",
+      "pron": "ah-roh-BAH-ee-nee"
+    },
+    {
+      "v": 50,
+      "w": "hamsini",
+      "pron": "hah-MSEE-nee"
+    },
+    {
+      "v": 60,
+      "w": "sitini",
+      "pron": "see-TEE-nee"
+    },
+    {
+      "v": 70,
+      "w": "sabini",
+      "pron": "sah-BEE-nee"
+    },
+    {
+      "v": 80,
+      "w": "themanini",
+      "pron": "theh-mah-NEE-nee"
+    },
+    {
+      "v": 90,
+      "w": "tisini",
+      "pron": "tee-SEE-nee"
+    },
+    {
+      "v": 100,
+      "w": "mia moja",
+      "pron": "MEE-ah MOH-jah"
+    },
+    {
+      "v": 1000,
+      "w": "elfu moja",
+      "pron": "EH-lfoo MOH-jah"
+    },
+    {
+      "v": 1000000,
+      "w": "milioni moja",
+      "pron": "mee-lee-OH-nee MOH-jah"
+    }
+  ],
+  "alphabet": [
+    {
+      "c": "A a",
+      "name": "a",
+      "pron": "ah",
+      "snd": "ah",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "B b",
+      "name": "be",
+      "pron": "beh",
+      "snd": "b",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "C c",
+      "name": "ce",
+      "pron": "cheh",
+      "snd": "only in ch / borrowed words",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "D d",
+      "name": "de",
+      "pron": "deh",
+      "snd": "d",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "E e",
+      "name": "e",
+      "pron": "eh",
+      "snd": "eh",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "F f",
+      "name": "ef",
+      "pron": "ef",
+      "snd": "f",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "G g",
+      "name": "ge",
+      "pron": "geh",
+      "snd": "g (hard)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "H h",
+      "name": "he",
+      "pron": "heh",
+      "snd": "h",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "I i",
+      "name": "i",
+      "pron": "ee",
+      "snd": "ee",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "J j",
+      "name": "je",
+      "pron": "jeh",
+      "snd": "j",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "K k",
+      "name": "ka",
+      "pron": "kah",
+      "snd": "k",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "L l",
+      "name": "el",
+      "pron": "el",
+      "snd": "l",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "M m",
+      "name": "em",
+      "pron": "em",
+      "snd": "m",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "N n",
+      "name": "en",
+      "pron": "en",
+      "snd": "n",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "O o",
+      "name": "o",
+      "pron": "oh",
+      "snd": "oh",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "P p",
+      "name": "pe",
+      "pron": "peh",
+      "snd": "p",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Q q",
+      "name": "ku",
+      "pron": "koo",
+      "snd": "rare / foreign only",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "R r",
+      "name": "ra",
+      "pron": "rah",
+      "snd": "r (tapped)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "S s",
+      "name": "es",
+      "pron": "es",
+      "snd": "s",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "T t",
+      "name": "te",
+      "pron": "teh",
+      "snd": "t",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "U u",
+      "name": "u",
+      "pron": "oo",
+      "snd": "oo",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "V v",
+      "name": "vi",
+      "pron": "vee",
+      "snd": "v",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "W w",
+      "name": "wa",
+      "pron": "wah",
+      "snd": "w",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "X x",
+      "name": "eksi",
+      "pron": "EH-ksee",
+      "snd": "rare / foreign only",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Y y",
+      "name": "ya",
+      "pron": "yah",
+      "snd": "y",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Z z",
+      "name": "zeti",
+      "pron": "ZEH-tee",
+      "snd": "z",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ch",
+      "name": "ch",
+      "pron": "cheh",
+      "snd": "ch as in \"\"church\"\"",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "dh",
+      "name": "dh",
+      "pron": "dheh",
+      "snd": "voiced th as in \"\"this\"\"",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "gh",
+      "name": "gh",
+      "pron": "geh",
+      "snd": "throaty g (Arabic loanwords)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "kh",
+      "name": "kh",
+      "pron": "kheh",
+      "snd": "throaty kh (Arabic loanwords)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ng'",
+      "name": "ng'",
+      "pron": "eng",
+      "snd": "velar nasal as in \"\"sing\"\" (no g heard)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ny",
+      "name": "ny",
+      "pron": "nyeh",
+      "snd": "ny as in \"\"canyon\"\"",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "sh",
+      "name": "sh",
+      "pron": "sheh",
+      "snd": "sh as in \"\"ship\"\"",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "th",
+      "name": "th",
+      "pron": "theh",
+      "snd": "unvoiced th as in \"\"thin\"\"",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    }
+  ],
+  "vocab": [
+    {
+      "deck": "Food & drink",
+      "en": "water",
+      "t": "maji",
+      "pron": "MAH-jee",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "coffee",
+      "t": "kahawa",
+      "pron": "kah-HAH-wah",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "tea",
+      "t": "chai",
+      "pron": "CHAH-ee",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "beer",
+      "t": "bia",
+      "pron": "BEE-ah",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "chicken",
+      "t": "kuku",
+      "pron": "KOO-koo",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "meat",
+      "t": "nyama",
+      "pron": "NYAH-mah",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "bread",
+      "t": "mkate",
+      "pron": "mm-KAH-teh",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "rice (cooked)",
+      "t": "wali",
+      "pron": "WAH-lee",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "egg",
+      "t": "yai",
+      "pron": "YAH-ee",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "noodle soup",
+      "t": "supu ya tambi",
+      "pron": "SOO-poo yah TAH-mbee",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "milk",
+      "t": "maziwa",
+      "pron": "mah-ZEE-wah",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "fish",
+      "t": "samaki",
+      "pron": "sah-MAH-kee",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "where?",
+      "t": "wapi?",
+      "pron": "WAH-pee",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "bathroom",
+      "t": "choo",
+      "pron": "CHOH",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "street",
+      "t": "barabara",
+      "pron": "bah-rah-BAH-rah",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "bus",
+      "t": "basi",
+      "pron": "BAH-see",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "train",
+      "t": "treni",
+      "pron": "TREH-nee",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "ticket",
+      "t": "tikiti",
+      "pron": "tee-KEE-tee",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "airport",
+      "t": "uwanja wa ndege",
+      "pron": "oo-WAH-njah wah NDEH-geh",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "hotel",
+      "t": "hoteli",
+      "pron": "hoh-TEH-lee",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "left",
+      "t": "kushoto",
+      "pron": "koo-SHOH-toh",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "right",
+      "t": "kulia",
+      "pron": "koo-LEE-ah",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "here",
+      "t": "hapa",
+      "pron": "HAH-pah",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "there",
+      "t": "pale",
+      "pron": "PAH-leh",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "today",
+      "t": "leo",
+      "pron": "LEH-oh",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "tomorrow",
+      "t": "kesho",
+      "pron": "KEH-shoh",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "yesterday",
+      "t": "jana",
+      "pron": "JAH-nah",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "now",
+      "t": "sasa",
+      "pron": "SAH-sah",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "day",
+      "t": "siku",
+      "pron": "SEE-koo",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "night",
+      "t": "usiku",
+      "pron": "oo-SEE-koo",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "morning",
+      "t": "asubuhi",
+      "pron": "ah-soo-BOO-hee",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "evening",
+      "t": "jioni",
+      "pron": "jee-OH-nee",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to eat",
+      "t": "kula",
+      "pron": "KOO-lah",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to drink",
+      "t": "kunywa",
+      "pron": "KOO-nywah",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to go",
+      "t": "kwenda",
+      "pron": "KWEH-ndah",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to come",
+      "t": "kuja",
+      "pron": "KOO-jah",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to want",
+      "t": "kutaka",
+      "pron": "koo-TAH-kah",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to have",
+      "t": "kuwa na",
+      "pron": "KOO-wah nah",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to speak",
+      "t": "kuzungumza",
+      "pron": "koo-zoo-NGOO-mzah",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to see",
+      "t": "kuona",
+      "pron": "koo-OH-nah",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to buy",
+      "t": "kununua",
+      "pron": "koo-noo-NOO-ah",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to know",
+      "t": "kujua",
+      "pron": "koo-JOO-ah",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "banana",
+      "t": "ndizi",
+      "pron": "NDEE-zee",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "apple",
+      "t": "tofaa",
+      "pron": "toh-FAH-ah",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "orange",
+      "t": "chungwa",
+      "pron": "CHOO-ngwah",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "strawberry",
+      "t": "stroberi",
+      "pron": "stroh-BEH-ree",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "watermelon",
+      "t": "tikitimaji",
+      "pron": "tee-kee-tee-MAH-jee",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "mango",
+      "t": "embe",
+      "pron": "EH-mbeh",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "grape",
+      "t": "zabibu",
+      "pron": "zah-BEE-boo",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "pineapple",
+      "t": "nanasi",
+      "pron": "nah-NAH-see",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "lime",
+      "t": "ndimu",
+      "pron": "NDEE-moo",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "coconut",
+      "t": "nazi",
+      "pron": "NAH-zee",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "dog",
+      "t": "mbwa",
+      "pron": "MBWAH",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "cat",
+      "t": "paka",
+      "pron": "PAH-kah",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "bird",
+      "t": "ndege",
+      "pron": "NDEH-geh",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "fish",
+      "t": "samaki",
+      "pron": "sah-MAH-kee",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "horse",
+      "t": "farasi",
+      "pron": "fah-RAH-see",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "cow",
+      "t": "ng'ombe",
+      "pron": "NGOH-mbeh",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "chicken",
+      "t": "kuku",
+      "pron": "KOO-koo",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "pig",
+      "t": "nguruwe",
+      "pron": "ngoo-ROO-weh",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "snake",
+      "t": "nyoka",
+      "pron": "NYOH-kah",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "buffalo",
+      "t": "nyati",
+      "pron": "NYAH-tee",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "hospital",
+      "t": "hospitali",
+      "pron": "hoh-spee-TAH-lee",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "police station",
+      "t": "kituo cha polisi",
+      "pron": "kee-TOO-oh chah poh-LEE-see",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "pharmacy",
+      "t": "duka la dawa",
+      "pron": "DOO-kah lah DAH-wah",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "bank",
+      "t": "benki",
+      "pron": "BEH-nkee",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "market",
+      "t": "soko",
+      "pron": "SOH-koh",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "park",
+      "t": "bustani",
+      "pron": "boo-STAH-nee",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "temple",
+      "t": "hekalu",
+      "pron": "heh-KAH-loo",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "restaurant",
+      "t": "mkahawa",
+      "pron": "mm-kah-HAH-wah",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "beach",
+      "t": "ufuko",
+      "pron": "oo-FOO-koh",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "supermarket",
+      "t": "duka kuu",
+      "pron": "DOO-kah KOO",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "embassy",
+      "t": "ubalozi",
+      "pron": "oo-bah-LOH-zee",
+      "ex": ""
+    }
+  ],
+  "culture": [
+    {
+      "topic": "Greetings matter",
+      "tip": "Greetings are essential and often elaborate — never skip them. Start with 'Hujambo?' or 'Habari?' and exchange a few pleasantries before getting to business; rushing past the greeting feels rude."
+    },
+    {
+      "topic": "Respect for elders",
+      "tip": "Show elders special respect with 'Shikamoo' (a respectful greeting to someone older or senior); the reply is 'Marahaba'. Using it earns instant goodwill."
+    },
+    {
+      "topic": "Pole pole",
+      "tip": "'Pole pole' means 'slowly, slowly' — the relaxed East African pace. Don't expect everything to run on the clock; patience is a virtue here."
+    },
+    {
+      "topic": "Karibu / hospitality",
+      "tip": "Swahili hospitality is famous. 'Karibu' (welcome) is heard constantly, and guests are treated generously — accepting tea or food graciously is polite."
+    },
+    {
+      "topic": "Modest dress",
+      "tip": "Dress modestly, especially on the coast and in Zanzibar, which are largely Muslim. Cover shoulders and knees; women may want a scarf for mosques or conservative areas."
+    },
+    {
+      "topic": "Right hand",
+      "tip": "Eat, give, and receive with your right hand. The left hand is considered unclean, so avoid using it to hand someone money or food."
+    },
+    {
+      "topic": "Remove your shoes",
+      "tip": "Take off your shoes before entering someone's home, and always before entering a mosque. Watch what your host does and follow their lead."
+    },
+    {
+      "topic": "Bargaining",
+      "tip": "Haggling is expected at markets and with taxis, but stay friendly and good-humored. Agree a price before a taxi or tour starts to avoid surprises."
+    }
+  ],
+  "pronunciation": [
+    {
+      "sound": "Pure vowels",
+      "desc": "Swahili has just five clean vowel sounds — a, e, i, o, u — always pure like 'father, bet, machine, more, boot'. They never glide or change.",
+      "ex": "asante",
+      "exPron": "ah-SAH-nteh"
+    },
+    {
+      "sound": "Stress",
+      "desc": "Stress falls on the second-to-last syllable, almost without exception. This makes every word predictable.",
+      "ex": "Kiswahili",
+      "exPron": "kee-swah-HEE-lee"
+    },
+    {
+      "sound": "Everything is read",
+      "desc": "Swahili is highly phonetic: every letter is pronounced and there are no silent letters. Spell it and you can say it.",
+      "ex": "habari",
+      "exPron": "hah-BAH-ree"
+    },
+    {
+      "sound": "ng' (velar nasal)",
+      "desc": "ng' with the apostrophe is a single sound — the 'ng' in 'sing' with no hard g after it. The apostrophe matters.",
+      "ex": "ng'ombe (cow)",
+      "exPron": "NGOH-mbeh"
+    },
+    {
+      "sound": "ny",
+      "desc": "ny is one sound, like the 'ny' in 'canyon' or Spanish ñ.",
+      "ex": "nyama (meat)",
+      "exPron": "NYAH-mah"
+    },
+    {
+      "sound": "dh",
+      "desc": "dh is the voiced 'th' in English 'this' (found in Arabic loanwords).",
+      "ex": "dhahabu (gold)",
+      "exPron": "dhah-HAH-boo"
+    },
+    {
+      "sound": "th",
+      "desc": "th is the unvoiced 'th' in English 'thin' (found in Arabic loanwords).",
+      "ex": "thelathini (thirty)",
+      "exPron": "theh-lah-THEE-nee"
+    },
+    {
+      "sound": "gh",
+      "desc": "gh is a throaty, gargled g from the back of the throat (Arabic loanwords).",
+      "ex": "ghali (expensive)",
+      "exPron": "GHAH-lee"
+    },
+    {
+      "sound": "ch and sh",
+      "desc": "ch is 'ch' as in 'church'; sh is 'sh' as in 'ship'. Each is a single sound.",
+      "ex": "chakula (food)",
+      "exPron": "chah-KOO-lah"
+    },
+    {
+      "sound": "Rolled/tapped r",
+      "desc": "r is lightly tapped or trilled with the tongue, similar to Spanish or Italian.",
+      "ex": "rafiki (friend)",
+      "exPron": "rah-FEE-kee"
+    },
+    {
+      "sound": "Prenasalized mb/nd/ng",
+      "desc": "Combinations like mb, nd, ng, nj blend the nasal and the following sound into one smooth cluster.",
+      "ex": "ndege (bird)",
+      "exPron": "NDEH-geh"
+    },
+    {
+      "sound": "Two same vowels",
+      "desc": "When a vowel is written twice, hold it longer as two beats rather than one.",
+      "ex": "saa (hour/clock)",
+      "exPron": "SAH-ah"
+    }
+  ],
+  "classifiers": [],
+  "grammar": [
+    {
+      "topic": "Noun classes",
+      "detail": "Swahili sorts nouns into about 15 classes (paired singular/plural). The class controls the prefixes on the noun and on the words that agree with it. There is no grammatical gender.",
+      "ex": "mtu / watu (person / people)",
+      "exPron": "MM-too / WAH-too"
+    },
+    {
+      "topic": "M-/WA- class (people)",
+      "detail": "The main class for people: singular m-/mw-, plural wa-. Verbs and adjectives copy this class.",
+      "ex": "mtoto mzuri / watoto wazuri",
+      "exPron": "mm-TOH-toh mm-ZOO-ree"
+    },
+    {
+      "topic": "KI-/VI- class (things)",
+      "detail": "A big class for many objects: singular ki-, plural vi-. Agreement words start with ki-/vi- to match.",
+      "ex": "kitabu kimoja / vitabu viwili",
+      "exPron": "kee-TAH-boo kee-MOH-jah"
+    },
+    {
+      "topic": "Verb is built from prefixes",
+      "detail": "A verb glues pieces together: subject + tense + (object) + root. 'Ninakupenda' = ni (I) + na (present) + ku (you) + penda (love).",
+      "ex": "Ninakupenda",
+      "exPron": "nee-nah-koo-PEH-ndah"
+    },
+    {
+      "topic": "Tense markers",
+      "detail": "Tense sits between the subject and the root: -na- (present), -li- (past), -ta- (future), -me- (perfect/'have done').",
+      "ex": "nilikula / nitakula",
+      "exPron": "nee-lee-KOO-lah / nee-tah-KOO-lah"
+    },
+    {
+      "topic": "Ku- infinitive",
+      "detail": "The dictionary form of a verb starts with 'ku-' meaning 'to': kula (to eat), kwenda (to go).",
+      "ex": "kusoma (to read)",
+      "exPron": "koo-SOH-mah"
+    },
+    {
+      "topic": "No articles",
+      "detail": "There is no 'a', 'an', or 'the'. 'Kitabu' can mean 'a book' or 'the book' — context decides.",
+      "ex": "Nina kitabu (I have a book)",
+      "exPron": "NEE-nah kee-TAH-boo"
+    },
+    {
+      "topic": "Adjectives agree",
+      "detail": "An adjective takes a prefix matching the noun's class, so the same word changes shape: -zuri (good, nice).",
+      "ex": "mtu mzuri / kitu kizuri",
+      "exPron": "MM-too mm-ZOO-ree"
+    },
+    {
+      "topic": "Possessives agree",
+      "detail": "Possessives (-angu my, -ako your, -ake his/her) also take a class prefix to agree with the noun.",
+      "ex": "kitabu changu (my book)",
+      "exPron": "kee-TAH-boo CHAH-ngoo"
+    },
+    {
+      "topic": "Word order (SVO)",
+      "detail": "Basic order is Subject-Verb-Object, like English, though the subject is often already inside the verb.",
+      "ex": "Juma anasoma kitabu",
+      "exPron": "JOO-mah ah-nah-SOH-mah kee-TAH-boo"
+    }
+  ],
+  "expressions": [
+    {
+      "en": "Of course!",
+      "t": "Bila shaka!",
+      "pron": "BEE-lah SHAH-kah",
+      "st": "verified"
+    },
+    {
+      "en": "Really?",
+      "t": "Kweli?",
+      "pron": "KWEH-lee",
+      "st": "verified"
+    },
+    {
+      "en": "Me too",
+      "t": "Mimi pia",
+      "pron": "MEE-mee PEE-ah",
+      "st": "verified"
+    },
+    {
+      "en": "I agree",
+      "t": "Nakubali",
+      "pron": "nah-koo-BAH-lee",
+      "st": "verified"
+    },
+    {
+      "en": "I don't know",
+      "t": "Sijui",
+      "pron": "see-JOO-ee",
+      "st": "verified"
+    },
+    {
+      "en": "I think so",
+      "t": "Nadhani hivyo",
+      "pron": "nah-DHAH-nee HEE-vyoh",
+      "st": "verified"
+    },
+    {
+      "en": "It depends",
+      "t": "Inategemea",
+      "pron": "ee-nah-teh-geh-MEH-ah",
+      "st": "verified"
+    },
+    {
+      "en": "Roughly / more or less",
+      "t": "Karibu",
+      "pron": "kah-REE-boo",
+      "st": "verified"
+    },
+    {
+      "en": "Don't worry",
+      "t": "Usijali",
+      "pron": "oo-see-JAH-lee",
+      "st": "verified"
+    },
+    {
+      "en": "Never mind / it's ok",
+      "t": "Haidhuru",
+      "pron": "hah-ee-DHOO-roo",
+      "st": "verified"
+    },
+    {
+      "en": "What a shame",
+      "t": "Inasikitisha",
+      "pron": "ee-nah-see-kee-TEE-shah",
+      "st": "verified"
+    },
+    {
+      "en": "Great!",
+      "t": "Vizuri sana!",
+      "pron": "vee-ZOO-ree SAH-nah",
+      "st": "verified"
+    },
+    {
+      "en": "Good luck",
+      "t": "Bahati njema",
+      "pron": "bah-HAH-tee NJEH-mah",
+      "st": "verified"
+    },
+    {
+      "en": "Congratulations",
+      "t": "Hongera",
+      "pron": "hoh-NGEH-rah",
+      "st": "verified"
+    },
+    {
+      "en": "Welcome",
+      "t": "Karibu",
+      "pron": "kah-REE-boo",
+      "st": "verified"
+    },
+    {
+      "en": "What's wrong?",
+      "t": "Kuna nini?",
+      "pron": "KOO-nah NEE-nee",
+      "st": "verified"
+    },
+    {
+      "en": "Maybe",
+      "t": "Labda",
+      "pron": "LAHB-dah",
+      "st": "verified"
+    },
+    {
+      "en": "OK / Alright",
+      "t": "Sawa",
+      "pron": "SAH-wah",
+      "st": "verified"
+    },
+    {
+      "en": "Let's go!",
+      "t": "Twende!",
+      "pron": "TWEH-ndeh",
+      "st": "verified"
+    },
+    {
+      "en": "Hurry up!",
+      "t": "Haraka!",
+      "pron": "hah-RAH-kah",
+      "st": "verified"
+    },
+    {
+      "en": "Calm down",
+      "t": "Tulia",
+      "pron": "too-LEE-ah",
+      "st": "verified"
+    },
+    {
+      "en": "No problem",
+      "t": "Hakuna matata",
+      "pron": "hah-KOO-nah mah-TAH-tah",
+      "st": "verified"
+    },
+    {
+      "en": "Thank you",
+      "t": "Asante",
+      "pron": "ah-SAH-nteh",
+      "st": "verified"
+    },
+    {
+      "en": "You're welcome",
+      "t": "Karibu",
+      "pron": "kah-REE-boo",
+      "st": "verified"
+    },
+    {
+      "en": "Sorry / excuse me",
+      "t": "Samahani",
+      "pron": "sah-mah-HAH-nee",
+      "st": "verified"
+    }
+  ],
+  "questions": [
+    {
+      "en": "How much is it?",
+      "t": "Bei gani?",
+      "pron": "BEH-ee GAH-nee",
+      "st": "verified"
+    },
+    {
+      "en": "Where is the bathroom?",
+      "t": "Choo kiko wapi?",
+      "pron": "CHOH kee-koh WAH-pee",
+      "st": "verified"
+    },
+    {
+      "en": "Where is...?",
+      "t": "...iko wapi?",
+      "pron": "ee-koh WAH-pee",
+      "st": "verified"
+    },
+    {
+      "en": "Do you have...?",
+      "t": "Una...?",
+      "pron": "OO-nah",
+      "st": "verified"
+    },
+    {
+      "en": "What is this?",
+      "t": "Hii ni nini?",
+      "pron": "HEE nee NEE-nee",
+      "st": "verified"
+    },
+    {
+      "en": "What time is it?",
+      "t": "Ni saa ngapi?",
+      "pron": "nee SAH NGAH-pee",
+      "st": "verified"
+    },
+    {
+      "en": "How do I get to...?",
+      "t": "Nifikaje...?",
+      "pron": "nee-fee-KAH-jeh",
+      "st": "verified"
+    },
+    {
+      "en": "Is it far?",
+      "t": "Ni mbali?",
+      "pron": "nee MBAH-lee",
+      "st": "verified"
+    },
+    {
+      "en": "Can you help me?",
+      "t": "Unaweza kunisaidia?",
+      "pron": "oo-nah-WEH-zah koo-nee-sah-ee-DEE-ah",
+      "st": "verified"
+    },
+    {
+      "en": "Do you speak English?",
+      "t": "Unazungumza Kiingereza?",
+      "pron": "oo-nah-zoo-NGOO-mzah kee-ee-ngeh-REH-zah",
+      "st": "verified"
+    },
+    {
+      "en": "Where can I get a taxi?",
+      "t": "Naweza kupata teksi wapi?",
+      "pron": "nah-WEH-zah koo-PAH-tah TEHK-see WAH-pee",
+      "st": "verified"
+    },
+    {
+      "en": "The bill, please?",
+      "t": "Bili tafadhali?",
+      "pron": "BEE-lee tah-fah-DHAH-lee",
+      "st": "verified"
+    },
+    {
+      "en": "Can I pay by card?",
+      "t": "Naweza kulipa kwa kadi?",
+      "pron": "nah-WEH-zah koo-LEE-pah kwah KAH-dee",
+      "st": "verified"
+    },
+    {
+      "en": "Is there wifi?",
+      "t": "Kuna wifi?",
+      "pron": "KOO-nah WEE-fee",
+      "st": "verified"
+    },
+    {
+      "en": "What's your name?",
+      "t": "Jina lako ni nani?",
+      "pron": "JEE-nah LAH-koh nee NAH-nee",
+      "st": "verified"
+    },
+    {
+      "en": "How much per night?",
+      "t": "Bei gani kwa usiku?",
+      "pron": "BEH-ee GAH-nee kwah oo-SEE-koo",
+      "st": "verified"
+    },
+    {
+      "en": "Where is the bus station?",
+      "t": "Kituo cha basi kiko wapi?",
+      "pron": "kee-TOO-oh chah BAH-see kee-koh WAH-pee",
+      "st": "verified"
+    },
+    {
+      "en": "Can you take a photo?",
+      "t": "Unaweza kupiga picha?",
+      "pron": "oo-nah-WEH-zah koo-PEE-gah PEE-chah",
+      "st": "verified"
+    },
+    {
+      "en": "What do you recommend?",
+      "t": "Unapendekeza nini?",
+      "pron": "oo-nah-peh-ndeh-KEH-zah NEE-nee",
+      "st": "verified"
+    },
+    {
+      "en": "I would like...",
+      "t": "Ningependa...",
+      "pron": "nee-ngeh-PEH-ndah",
+      "st": "verified"
+    }
+  ]
+}

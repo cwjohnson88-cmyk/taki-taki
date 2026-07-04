@@ -19,6 +19,7 @@ import '../languages.dart';
 const List<String> kI18nBundleCodes = [
   'ar', 'zh', 'fr', 'de', 'hi', 'id', 'it', 'ja', 'ko', 'pt', 'ru', 'es', 'th',
   'tr', 'vi', 'nl', 'sv', 'pl', 'tl', 'no', 'da', 'fa', 'fi', 'uk', 'cs',
+  'ms', 'ur', 'sw',
 ];
 
 class I18n {
