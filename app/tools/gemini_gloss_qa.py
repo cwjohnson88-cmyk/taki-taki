@@ -33,10 +33,21 @@ class DailyQuotaExhausted(Exception):
 
 # bundle-code -> full language name for the prompt
 LANGS = {
+    # Not-yet-Gemini'd languages FIRST (still on literal Google-MT glosses) so the
+    # limited daily free quota buys the biggest quality gain before we re-touch
+    # already-Gemini'd languages (ar/zh/fr/de) for their few new strings.
+    'id': 'Indonesian', 'it': 'Italian', 'ja': 'Japanese', 'ko': 'Korean',
+    'pt': 'Portuguese', 'ru': 'Russian', 'es': 'Spanish', 'th': 'Thai',
+    'tr': 'Turkish', 'vi': 'Vietnamese',
+    # the 16 languages added in the expansion (currently on Google-MT glosses):
+    'nl': 'Dutch', 'sv': 'Swedish', 'pl': 'Polish', 'tl': 'Tagalog',
+    'no': 'Norwegian', 'da': 'Danish', 'fa': 'Persian', 'fi': 'Finnish',
+    'uk': 'Ukrainian', 'cs': 'Czech', 'ms': 'Malay', 'ur': 'Urdu',
+    'sw': 'Swahili', 'he': 'Hebrew', 'el': 'Greek', 'bn': 'Bengali',
+    'km': 'Khmer (Central Khmer)',
+    'hi': 'Hindi',
+    # already Gemini-QA'd (only need the handful of new expansion strings):
     'ar': 'Arabic', 'zh': 'Simplified Chinese', 'fr': 'French', 'de': 'German',
-    'hi': 'Hindi', 'id': 'Indonesian', 'it': 'Italian', 'ja': 'Japanese',
-    'ko': 'Korean', 'pt': 'Portuguese', 'ru': 'Russian', 'es': 'Spanish',
-    'th': 'Thai', 'tr': 'Turkish', 'vi': 'Vietnamese',
 }
 
 # (section, field, gl-key) — every gloss/meaning shown to the learner.

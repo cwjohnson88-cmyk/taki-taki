@@ -247,7 +247,9 @@ class _MessageScreenState extends State<MessageScreen> {
     if (_result.isEmpty || _speaking) return;
     setState(() => _speaking = true);
     final Completer<void> c = Completer<void>();
-    final StreamSubscription<SynthEvent> s = _synth.speak(_result, _into).listen(
+    final StreamSubscription<SynthEvent> s = _synth
+        .speak(_result, _into, voiceGender: widget.prefs.ownerGender)
+        .listen(
       (SynthEvent e) {
         if (e is SynthCompleted && !c.isCompleted) c.complete();
       },
