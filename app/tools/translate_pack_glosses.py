@@ -28,6 +28,7 @@ TARGETS = {
     'no': 'no', 'da': 'da', 'fa': 'fa',
     'fi': 'fi', 'uk': 'uk', 'cs': 'cs',
     'ms': 'ms', 'ur': 'ur', 'sw': 'sw',
+    'he': 'he', 'el': 'el', 'bn': 'bn',
 }
 
 # (section, field, gl-key) — which English gloss goes into which card map.

@@ -14,7 +14,8 @@
     "tr": "GÖRÜNÜM",
     "vi": "GIAO DIỆN",
     "th": "ธีม",
-    "nl": "WEERGAVE"
+    "nl": "WEERGAVE",
+    "he": "מראה"
   },
   "appearance_light": {
     "es": "Claro",
@@ -40,7 +41,10 @@
     "cs": "Světlý",
     "ms": "Terang",
     "sw": "Nyeupe",
-    "ur": "روشن"
+    "ur": "روشن",
+    "he": "בהיר",
+    "el": "Φωτεινό",
+    "bn": "উজ্জ্বল"
   },
   "appearance_dark": {
     "es": "Oscuro",
@@ -59,7 +63,8 @@
     "vi": "Tối",
     "th": "มืด",
     "uk": "Темна",
-    "ur": "تاریک"
+    "ur": "تاریک",
+    "el": "Σκοτεινό"
   },
   "fn_interpreter": {
     "de": "Dolmetscher"
@@ -102,7 +107,9 @@
     "no": "Lagre",
     "da": "Gem",
     "fi": "Tallenna",
-    "ur": "محفوظ کریں"
+    "ur": "محفوظ کریں",
+    "he": "לשמור",
+    "el": "Αποθήκευση"
   },
   "close": {
     "nl": "Sluiten",
@@ -110,7 +117,8 @@
     "pl": "Zamknij",
     "da": "Luk",
     "fi": "Sulje",
-    "cs": "Zavřít"
+    "cs": "Zavřít",
+    "el": "Κλείσιμο"
   },
   "cam_back": {
     "nl": "Terug",
@@ -126,7 +134,9 @@
     "nl": "Aan",
     "pl": "Wł.",
     "cs": "Zapnuto",
-    "ur": "آن"
+    "ur": "آن",
+    "he": "מופעל",
+    "el": "Ενεργό"
   },
   "lang_zh": {
     "nl": "Chinees"
@@ -163,18 +173,21 @@
     "pl": "Stop",
     "uk": "Стоп",
     "cs": "Stop",
-    "ur": "روکیں"
+    "ur": "روکیں",
+    "el": "Διακοπή"
   },
   "copy": {
     "pl": "Kopiuj",
     "da": "Kopiér",
     "fi": "Kopioi",
-    "cs": "Kopírovat"
+    "cs": "Kopírovat",
+    "el": "Αντιγραφή"
   },
   "delete": {
     "pl": "Usuń",
     "fi": "Poista",
-    "ur": "حذف کریں"
+    "ur": "حذف کریں",
+    "el": "Διαγραφή"
   },
   "read": {
     "pl": "Czytaj"
@@ -185,6 +198,7 @@
   "censor_off": {
     "pl": "Wył.",
     "tl": "Naka-off",
-    "da": "Fra"
+    "da": "Fra",
+    "el": "Ανενεργό"
   }
 }

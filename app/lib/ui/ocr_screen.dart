@@ -92,6 +92,13 @@ class _OcrScreenState extends State<OcrScreen> {
         _busy = true;
       });
 
+      if (!ocrSupported(_ocrLang)) {
+        setState(() {
+          _busy = false;
+          _error = 'Camera reading isn\'t available for this language yet.';
+        });
+        return;
+      }
       final String text = await _recognizer.recognize(cropped.path, _ocrLang);
       final String trimmed = text.trim();
       if (trimmed.isEmpty) {

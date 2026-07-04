@@ -39,7 +39,8 @@ LANGS = {"th": ("th", "th-TH"), "ru": ("ru", "ru-RU"), "es-MX": ("es", "es-US"),
          "pl": ("pl", "pl-PL"), "tl": ("tl", "fil-PH"),
          "no": ("no", "nb-NO"), "da": ("da", "da-DK"),
          "fi": ("fi", "fi-FI"), "uk": ("uk", "uk-UA"), "cs": ("cs", "cs-CZ"),
-         "ms": ("ms", "ms-MY"), "ur": ("ur", "ur-IN"), "sw": ("sw", "sw-KE")}
+         "ms": ("ms", "ms-MY"), "ur": ("ur", "ur-IN"), "sw": ("sw", "sw-KE"),
+         "he": ("he", "he-IL"), "el": ("el", "el-GR"), "bn": ("bn", "bn-IN")}
 # Force ONE voice tier for a language (consistency). Default = Chirp3-HD (newest,
 # most uniform). Empty = no override.
 PREFER_TIER = {}
@@ -79,7 +80,8 @@ PHONETIC = {"fr": {"e": "euh"},
             "cs": {"ef": "eef", "es": "ees", "eš": "eeš", "el": "eel"},
             "sw": {"e": "eee", "ka": "kaa", "ku": "kuu", "pe": "pee",
                    "ch": "chee", "th": "thee"},
-            "hi": {"ह": "हा"}}  # bare ह is breathy/silent on Chirp3 → add a vowel
+            "hi": {"ह": "हा"},  # bare ह is breathy/silent on Chirp3 → add a vowel
+            "bn": {"হ": "হা"}}  # same for Bengali হ
 # Texts to speak as individual letters (SSML say-as characters) so a single letter is
 # read by its proper letter-NAME in the voice's accent. English single letters need this
 # (American R="arr" rhotic, Z="zee") — plain word-spellings like "ar" drift British.

@@ -21,7 +21,7 @@ library;
 import 'package:flutter/widgets.dart' show Locale;
 
 /// Writing systems, used to route OCR to the right engine.
-enum OcrScript { latin, chinese, japanese, korean, devanagari, thai, cyrillic, arabic, khmer }
+enum OcrScript { latin, chinese, japanese, korean, devanagari, thai, cyrillic, arabic, khmer, hebrew, greek, bengali }
 
 /// Scripts ML Kit's on-device text recognizer can read.
 const Set<OcrScript> kMlKitScripts = {
@@ -40,7 +40,19 @@ const Set<OcrScript> kBundledTesseractScripts = {
   OcrScript.cyrillic, // Russian (rus.traineddata)
   OcrScript.khmer, // Cambodian (khm.traineddata) — offline sign reading
   OcrScript.arabic, // Arabic (ara.traineddata) — offline sign reading
+  // NOTE: hebrew/greek/bengali are intentionally NOT here yet — those languages
+  // ship with translation/flashcards/audio but no on-device camera OCR until
+  // their Tesseract data (heb/ell/ben.traineddata) is bundled. ocrSupported()
+  // gates the camera so it shows a friendly message instead of failing.
 };
+
+/// Whether on-device camera OCR can read this language's script today. False for
+/// scripts we haven't bundled Tesseract data for yet (Hebrew/Greek/Bengali) — the
+/// camera then shows a "not available yet" message instead of a raw error.
+bool ocrSupported(String code) {
+  final OcrScript s = languageFor(code).ocrScript;
+  return kMlKitScripts.contains(s) || kBundledTesseractScripts.contains(s);
+}
 
 class AppLanguage {
   const AppLanguage({
@@ -107,6 +119,9 @@ const List<AppLanguage> kSupportedLanguages = [
   AppLanguage(code: 'ms', name: 'Malay', nativeName: 'Bahasa Melayu', mtCode: 'ms', ttsLocale: 'ms-MY', sttLocale: 'ms_MY', ocrScript: OcrScript.latin),
   AppLanguage(code: 'ur', name: 'Urdu', nativeName: 'اردو', mtCode: 'ur', ttsLocale: 'ur-IN', sttLocale: 'ur_PK', ocrScript: OcrScript.arabic),
   AppLanguage(code: 'sw', name: 'Swahili', nativeName: 'Kiswahili', mtCode: 'sw', ttsLocale: 'sw-KE', sttLocale: 'sw_KE', ocrScript: OcrScript.latin),
+  AppLanguage(code: 'he', name: 'Hebrew', nativeName: 'עברית', mtCode: 'he', ttsLocale: 'he-IL', sttLocale: 'he_IL', ocrScript: OcrScript.hebrew),
+  AppLanguage(code: 'el', name: 'Greek', nativeName: 'Ελληνικά', mtCode: 'el', ttsLocale: 'el-GR', sttLocale: 'el_GR', ocrScript: OcrScript.greek),
+  AppLanguage(code: 'bn', name: 'Bengali', nativeName: 'বাংলা', mtCode: 'bn', ttsLocale: 'bn-IN', sttLocale: 'bn_IN', ocrScript: OcrScript.bengali),
 ];
 
 /// Look up a language by [code]. Falls back to a best-effort latin entry for
@@ -193,6 +208,9 @@ bool textInScript(String text, OcrScript script) {
     OcrScript.japanese => RegExp(r'[぀-ヿ一-鿿]'),
     OcrScript.korean => RegExp(r'[가-힯ᄀ-ᇿ]'),
     OcrScript.khmer => RegExp(r'[ក-៿]'),
+    OcrScript.hebrew => RegExp('[֐-׿]'),
+    OcrScript.greek => RegExp('[Ͱ-Ͽἀ-῿]'),
+    OcrScript.bengali => RegExp('[ঀ-৿]'),
     OcrScript.latin => RegExp(r'[A-Za-z]'),
   };
   return re.hasMatch(text);

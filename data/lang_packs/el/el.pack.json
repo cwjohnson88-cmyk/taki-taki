@@ -1,0 +1,1484 @@
+{
+  "code": "el",
+  "name": "Greek",
+  "nativeName": "Ελληνικά",
+  "script": "greek",
+  "mtCode": "el",
+  "version": 1,
+  "pronLabel": "Sounds",
+  "grammarLabel": "Grammar",
+  "audio": true,
+  "needsReview": false,
+  "asr": {},
+  "phrasebook": [],
+  "survival": [],
+  "numbers": [
+    {
+      "v": 0,
+      "w": "μηδέν",
+      "pron": "mee-DHEN"
+    },
+    {
+      "v": 1,
+      "w": "ένα",
+      "pron": "E-na",
+      "note": "gendered: ένας (m) / μία (f) / ένα (n)"
+    },
+    {
+      "v": 2,
+      "w": "δύο",
+      "pron": "DHEE-o"
+    },
+    {
+      "v": 3,
+      "w": "τρία",
+      "pron": "TREE-a",
+      "note": "gendered: τρεις (m/f) / τρία (n)"
+    },
+    {
+      "v": 4,
+      "w": "τέσσερα",
+      "pron": "TE-se-ra",
+      "note": "gendered: τέσσερις (m/f) / τέσσερα (n)"
+    },
+    {
+      "v": 5,
+      "w": "πέντε",
+      "pron": "PEN-de"
+    },
+    {
+      "v": 6,
+      "w": "έξι",
+      "pron": "E-ksee"
+    },
+    {
+      "v": 7,
+      "w": "επτά",
+      "pron": "ep-TA",
+      "note": "also spoken εφτά (ef-TA)"
+    },
+    {
+      "v": 8,
+      "w": "οκτώ",
+      "pron": "ok-TO",
+      "note": "also spoken οχτώ (okh-TO)"
+    },
+    {
+      "v": 9,
+      "w": "εννέα",
+      "pron": "e-NE-a",
+      "note": "also spoken εννιά (e-NYA)"
+    },
+    {
+      "v": 10,
+      "w": "δέκα",
+      "pron": "DHE-ka"
+    },
+    {
+      "v": 11,
+      "w": "έντεκα",
+      "pron": "EN-de-ka"
+    },
+    {
+      "v": 12,
+      "w": "δώδεκα",
+      "pron": "DHO-dhe-ka"
+    },
+    {
+      "v": 13,
+      "w": "δεκατρία",
+      "pron": "dhe-ka-TREE-a"
+    },
+    {
+      "v": 14,
+      "w": "δεκατέσσερα",
+      "pron": "dhe-ka-TE-se-ra"
+    },
+    {
+      "v": 15,
+      "w": "δεκαπέντε",
+      "pron": "dhe-ka-PEN-de"
+    },
+    {
+      "v": 16,
+      "w": "δεκαέξι",
+      "pron": "dhe-ka-E-ksee"
+    },
+    {
+      "v": 17,
+      "w": "δεκαεπτά",
+      "pron": "dhe-ka-ep-TA"
+    },
+    {
+      "v": 18,
+      "w": "δεκαοκτώ",
+      "pron": "dhe-ka-ok-TO"
+    },
+    {
+      "v": 19,
+      "w": "δεκαεννέα",
+      "pron": "dhe-ka-e-NE-a"
+    },
+    {
+      "v": 20,
+      "w": "είκοσι",
+      "pron": "EE-ko-see"
+    },
+    {
+      "v": 30,
+      "w": "τριάντα",
+      "pron": "tree-AN-da"
+    },
+    {
+      "v": 40,
+      "w": "σαράντα",
+      "pron": "sa-RAN-da"
+    },
+    {
+      "v": 50,
+      "w": "πενήντα",
+      "pron": "pe-NEEN-da"
+    },
+    {
+      "v": 60,
+      "w": "εξήντα",
+      "pron": "e-KSEEN-da"
+    },
+    {
+      "v": 70,
+      "w": "εβδομήντα",
+      "pron": "ev-dho-MEEN-da"
+    },
+    {
+      "v": 80,
+      "w": "ογδόντα",
+      "pron": "ogh-DHON-da"
+    },
+    {
+      "v": 90,
+      "w": "ενενήντα",
+      "pron": "e-ne-NEEN-da"
+    },
+    {
+      "v": 100,
+      "w": "εκατό",
+      "pron": "e-ka-TO"
+    },
+    {
+      "v": 1000,
+      "w": "χίλια",
+      "pron": "HEE-lya"
+    },
+    {
+      "v": 1000000,
+      "w": "ένα εκατομμύριο",
+      "pron": "E-na e-ka-to-MEE-ree-o"
+    }
+  ],
+  "alphabet": [
+    {
+      "c": "Α α",
+      "name": "άλφα",
+      "pron": "AL-fa",
+      "snd": "a (father)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Β β",
+      "name": "βήτα",
+      "pron": "VEE-ta",
+      "snd": "v",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Γ γ",
+      "name": "γάμμα",
+      "pron": "GHA-ma",
+      "snd": "soft gh / y",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Δ δ",
+      "name": "δέλτα",
+      "pron": "DHEL-ta",
+      "snd": "th (this)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Ε ε",
+      "name": "έψιλον",
+      "pron": "EP-see-lon",
+      "snd": "e (bed)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Ζ ζ",
+      "name": "ζήτα",
+      "pron": "ZEE-ta",
+      "snd": "z",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Η η",
+      "name": "ήτα",
+      "pron": "EE-ta",
+      "snd": "ee",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Θ θ",
+      "name": "θήτα",
+      "pron": "THEE-ta",
+      "snd": "th (thin)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Ι ι",
+      "name": "γιώτα",
+      "pron": "YO-ta",
+      "snd": "ee",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Κ κ",
+      "name": "κάππα",
+      "pron": "KA-pa",
+      "snd": "k",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Λ λ",
+      "name": "λάμδα",
+      "pron": "LAM-dha",
+      "snd": "l",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Μ μ",
+      "name": "μι",
+      "pron": "mee",
+      "snd": "m",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Ν ν",
+      "name": "νι",
+      "pron": "nee",
+      "snd": "n",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Ξ ξ",
+      "name": "ξι",
+      "pron": "ksee",
+      "snd": "ks",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Ο ο",
+      "name": "όμικρον",
+      "pron": "O-mee-kron",
+      "snd": "o",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Π π",
+      "name": "πι",
+      "pron": "pee",
+      "snd": "p",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Ρ ρ",
+      "name": "ρο",
+      "pron": "ro",
+      "snd": "rolled r",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Σ σ/ς",
+      "name": "σίγμα",
+      "pron": "SEE-ghma",
+      "snd": "s (ς at word end)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Τ τ",
+      "name": "ταυ",
+      "pron": "taf",
+      "snd": "t",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Υ υ",
+      "name": "ύψιλον",
+      "pron": "EEP-see-lon",
+      "snd": "ee",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Φ φ",
+      "name": "φι",
+      "pron": "fee",
+      "snd": "f",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Χ χ",
+      "name": "χι",
+      "pron": "hee",
+      "snd": "kh (loch)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Ψ ψ",
+      "name": "ψι",
+      "pron": "psee",
+      "snd": "ps",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "Ω ω",
+      "name": "ωμέγα",
+      "pron": "o-ME-gha",
+      "snd": "o",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ου",
+      "name": "δίφθογγος",
+      "pron": "DHEEF-thong-gos",
+      "snd": "oo (soon)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "αι",
+      "name": "δίφθογγος",
+      "pron": "DHEEF-thong-gos",
+      "snd": "e (bed)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ει",
+      "name": "δίφθογγος",
+      "pron": "DHEEF-thong-gos",
+      "snd": "ee",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "οι",
+      "name": "δίφθογγος",
+      "pron": "DHEEF-thong-gos",
+      "snd": "ee",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "μπ",
+      "name": "σύμπλεγμα",
+      "pron": "SEEM-pleg-ma",
+      "snd": "b (or mb mid-word)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ντ",
+      "name": "σύμπλεγμα",
+      "pron": "SEEM-pleg-ma",
+      "snd": "d (or nd mid-word)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "γκ",
+      "name": "σύμπλεγμα",
+      "pron": "SEEM-pleg-ma",
+      "snd": "g (or ng mid-word)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "γγ",
+      "name": "σύμπλεγμα",
+      "pron": "SEEM-pleg-ma",
+      "snd": "ng (angle)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "τσ",
+      "name": "σύμπλεγμα",
+      "pron": "SEEM-pleg-ma",
+      "snd": "ts",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "τζ",
+      "name": "σύμπλεγμα",
+      "pron": "SEEM-pleg-ma",
+      "snd": "dz / j",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    }
+  ],
+  "vocab": [
+    {
+      "deck": "Food & drink",
+      "en": "water",
+      "t": "νερό",
+      "pron": "ne-RO",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "coffee",
+      "t": "καφές",
+      "pron": "ka-FES",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "tea",
+      "t": "τσάι",
+      "pron": "TSA-ee",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "beer",
+      "t": "μπύρα",
+      "pron": "BEE-ra",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "chicken",
+      "t": "κοτόπουλο",
+      "pron": "ko-TO-poo-lo",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "meat",
+      "t": "κρέας",
+      "pron": "KRE-as",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "bread",
+      "t": "ψωμί",
+      "pron": "pso-MEE",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "rice (cooked)",
+      "t": "ρύζι",
+      "pron": "REE-zee",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "egg",
+      "t": "αυγό",
+      "pron": "av-GHO",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "noodle soup",
+      "t": "σούπα με νούντλς",
+      "pron": "SOO-pa me NOODLS",
+      "ex": "not a traditional Greek dish; loanword \"νούντλς\""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "milk",
+      "t": "γάλα",
+      "pron": "GHA-la",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "fish",
+      "t": "ψάρι",
+      "pron": "PSA-ree",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "where?",
+      "t": "πού;",
+      "pron": "poo",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "bathroom",
+      "t": "τουαλέτα",
+      "pron": "too-a-LE-ta",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "street",
+      "t": "δρόμος",
+      "pron": "DHRO-mos",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "bus",
+      "t": "λεωφορείο",
+      "pron": "le-o-fo-REE-o",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "train",
+      "t": "τρένο",
+      "pron": "TRE-no",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "ticket",
+      "t": "εισιτήριο",
+      "pron": "ee-see-TEE-ree-o",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "airport",
+      "t": "αεροδρόμιο",
+      "pron": "a-e-ro-DHRO-mee-o",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "hotel",
+      "t": "ξενοδοχείο",
+      "pron": "kse-no-dho-HEE-o",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "left",
+      "t": "αριστερά",
+      "pron": "a-ree-ste-RA",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "right",
+      "t": "δεξιά",
+      "pron": "dhe-ksee-A",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "here",
+      "t": "εδώ",
+      "pron": "e-DHO",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "there",
+      "t": "εκεί",
+      "pron": "e-KEE",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "today",
+      "t": "σήμερα",
+      "pron": "SEE-me-ra",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "tomorrow",
+      "t": "αύριο",
+      "pron": "AV-ree-o",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "yesterday",
+      "t": "χθες",
+      "pron": "khthes",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "now",
+      "t": "τώρα",
+      "pron": "TO-ra",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "day",
+      "t": "μέρα",
+      "pron": "ME-ra",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "night",
+      "t": "νύχτα",
+      "pron": "NEE-khta",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "morning",
+      "t": "πρωί",
+      "pron": "pro-EE",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "evening",
+      "t": "βράδυ",
+      "pron": "VRA-dhee",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to eat",
+      "t": "τρώω",
+      "pron": "TRO-o",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to drink",
+      "t": "πίνω",
+      "pron": "PEE-no",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to go",
+      "t": "πηγαίνω",
+      "pron": "pee-YE-no",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to come",
+      "t": "έρχομαι",
+      "pron": "ER-kho-me",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to want",
+      "t": "θέλω",
+      "pron": "THE-lo",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to have",
+      "t": "έχω",
+      "pron": "E-kho",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to speak",
+      "t": "μιλάω",
+      "pron": "mee-LA-o",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to see",
+      "t": "βλέπω",
+      "pron": "VLE-po",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to buy",
+      "t": "αγοράζω",
+      "pron": "a-gho-RA-zo",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to know",
+      "t": "ξέρω",
+      "pron": "KSE-ro",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "banana",
+      "t": "μπανάνα",
+      "pron": "ba-NA-na",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "apple",
+      "t": "μήλο",
+      "pron": "MEE-lo",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "orange",
+      "t": "πορτοκάλι",
+      "pron": "por-to-KA-lee",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "strawberry",
+      "t": "φράουλα",
+      "pron": "FRA-oo-la",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "watermelon",
+      "t": "καρπούζι",
+      "pron": "kar-POO-zee",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "mango",
+      "t": "μάνγκο",
+      "pron": "MAN-go",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "grape",
+      "t": "σταφύλι",
+      "pron": "sta-FEE-lee",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "pineapple",
+      "t": "ανανάς",
+      "pron": "a-na-NAS",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "lime",
+      "t": "λάιμ",
+      "pron": "LA-eem",
+      "ex": "loanword; Greek λεμόνι = lemon"
+    },
+    {
+      "deck": "Fruit",
+      "en": "coconut",
+      "t": "καρύδα",
+      "pron": "ka-REE-dha",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "dog",
+      "t": "σκύλος",
+      "pron": "SKEE-los",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "cat",
+      "t": "γάτα",
+      "pron": "GHA-ta",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "bird",
+      "t": "πουλί",
+      "pron": "poo-LEE",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "fish",
+      "t": "ψάρι",
+      "pron": "PSA-ree",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "horse",
+      "t": "άλογο",
+      "pron": "A-lo-gho",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "cow",
+      "t": "αγελάδα",
+      "pron": "a-ye-LA-dha",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "chicken",
+      "t": "κότα",
+      "pron": "KO-ta",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "pig",
+      "t": "γουρούνι",
+      "pron": "ghoo-ROO-nee",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "snake",
+      "t": "φίδι",
+      "pron": "FEE-dhee",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "buffalo",
+      "t": "βουβάλι",
+      "pron": "voo-VA-lee",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "hospital",
+      "t": "νοσοκομείο",
+      "pron": "no-so-ko-MEE-o",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "police station",
+      "t": "αστυνομικό τμήμα",
+      "pron": "a-stee-no-mee-KO TMEE-ma",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "pharmacy",
+      "t": "φαρμακείο",
+      "pron": "far-ma-KEE-o",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "bank",
+      "t": "τράπεζα",
+      "pron": "TRA-pe-za",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "market",
+      "t": "αγορά",
+      "pron": "a-gho-RA",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "park",
+      "t": "πάρκο",
+      "pron": "PAR-ko",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "temple",
+      "t": "ναός",
+      "pron": "na-OS",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "restaurant",
+      "t": "εστιατόριο",
+      "pron": "e-stee-a-TO-ree-o",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "beach",
+      "t": "παραλία",
+      "pron": "pa-ra-LEE-a",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "supermarket",
+      "t": "σούπερ μάρκετ",
+      "pron": "SOO-per MAR-ket",
+      "ex": "loanword"
+    },
+    {
+      "deck": "Places",
+      "en": "embassy",
+      "t": "πρεσβεία",
+      "pron": "pres-VEE-a",
+      "ex": ""
+    }
+  ],
+  "culture": [
+    {
+      "topic": "Filoxenia (hospitality)",
+      "tip": "Greeks take pride in 'filoxenia' — literally 'love of strangers.' Expect warm, generous hosting; a guest may be offered food, drink, or help without asking."
+    },
+    {
+      "topic": "Name days over birthdays",
+      "tip": "Many Greeks celebrate their 'name day' — the feast of the saint they're named after — as much as or more than their birthday. A quick 'Χρόνια πολλά' (chances are many!) is the standard greeting."
+    },
+    {
+      "topic": "The volta",
+      "tip": "In the early evening people take the 'volta' — a leisurely stroll through the town square or seafront to see and be seen. Joining in is a lovely way to feel local life."
+    },
+    {
+      "topic": "Orthodox Easter",
+      "tip": "Greek Orthodox Easter (Πάσχα), not Christmas, is the biggest holiday of the year, often on a different date from Western Easter. Expect midnight church candles, fireworks, and roast lamb."
+    },
+    {
+      "topic": "Tipping",
+      "tip": "Tipping is modest and appreciated, not obligatory — round up the bill or leave about 5–10% for good service in restaurants and taxis."
+    },
+    {
+      "topic": "Coffee culture",
+      "tip": "Coffee is a social ritual meant to be lingered over. Order a 'frappé' (iced instant) or a 'freddo espresso'/'freddo cappuccino', and don't expect to be rushed out."
+    },
+    {
+      "topic": "Meze and long meals",
+      "tip": "Meals are social and unhurried, often built from shared small plates ('meze') in the middle of the table. Plan for long, relaxed dinners rather than quick bites."
+    },
+    {
+      "topic": "The moutza gesture",
+      "tip": "An open palm thrust toward someone (the 'moutza') is a serious insult in Greece — never wave hello with your palm out and fingers spread. To wave, keep your palm toward yourself or wave with a closed-ish hand."
+    }
+  ],
+  "pronunciation": [
+    {
+      "sound": "γ (gamma)",
+      "desc": "A soft, throaty 'gh' before a/o/u; a 'y' sound before e/i. Never a hard English 'g'.",
+      "ex": "γάλα",
+      "exPron": "GHA-la"
+    },
+    {
+      "sound": "δ (delta)",
+      "desc": "Always the soft 'th' of 'this' or 'the' — not a hard 'd'.",
+      "ex": "δέκα",
+      "exPron": "DHE-ka"
+    },
+    {
+      "sound": "θ (theta)",
+      "desc": "The 'th' of 'thin' or 'think' — voiceless.",
+      "ex": "θέλω",
+      "exPron": "THE-lo"
+    },
+    {
+      "sound": "χ (chi)",
+      "desc": "A 'kh' from the throat, like the 'ch' in Scottish 'loch' or German 'Bach'.",
+      "ex": "χέρι",
+      "exPron": "HE-ree"
+    },
+    {
+      "sound": "β (vita)",
+      "desc": "Always a 'v' sound — never an English 'b'. (For 'b', Greek writes μπ.)",
+      "ex": "βιβλίο",
+      "exPron": "vee-VLEE-o"
+    },
+    {
+      "sound": "ρ (rho)",
+      "desc": "A tapped or lightly rolled 'r', tongue tip forward — never the English throaty r.",
+      "ex": "ρόδα",
+      "exPron": "RO-dha"
+    },
+    {
+      "sound": "ξ (ksi)",
+      "desc": "Always 'ks' as in 'books', even at the start of a word.",
+      "ex": "ξένος",
+      "exPron": "KSE-nos"
+    },
+    {
+      "sound": "ψ (psi)",
+      "desc": "Always 'ps' as in 'lapse', even at the start of a word.",
+      "ex": "ψωμί",
+      "exPron": "pso-MEE"
+    },
+    {
+      "sound": "Vowel teams",
+      "desc": "ου = 'oo'; αι = 'e' (bed); ει and οι = 'ee'. Two letters, one vowel sound.",
+      "ex": "παιδί",
+      "exPron": "pe-DHEE"
+    },
+    {
+      "sound": "μπ / ντ / γκ",
+      "desc": "These pairs make the sounds Greek letters can't: μπ = 'b', ντ = 'd', γκ/γγ = 'g' (often mb/nd/ng in the middle of a word).",
+      "ex": "μπύρα",
+      "exPron": "BEE-ra"
+    },
+    {
+      "sound": "Accent = stress",
+      "desc": "Every accented vowel is the stressed syllable — hit it clearly; unstressed vowels stay short and even.",
+      "ex": "ευχαριστώ",
+      "exPron": "ef-kha-ri-STO"
+    },
+    {
+      "sound": "One accent per word",
+      "desc": "A word of two+ syllables carries exactly one stress accent (τόνος), so there's never any doubt where the emphasis falls.",
+      "ex": "καλησπέρα",
+      "exPron": "ka-lee-SPE-ra"
+    }
+  ],
+  "classifiers": [],
+  "grammar": [
+    {
+      "topic": "Three genders",
+      "detail": "Every noun is masculine, feminine, or neuter, shown by its article: ο (m), η (f), το (n).",
+      "ex": "ο άντρας / η γυναίκα / το παιδί",
+      "exPron": "o AN-dras / ee yee-NE-ka / to pe-DHEE"
+    },
+    {
+      "topic": "Definite & indefinite articles",
+      "detail": "'The' is ο/η/το and changes with gender, number and case; 'a/an' is ένας/μία/ένα.",
+      "ex": "το σπίτι / ένα σπίτι",
+      "exPron": "to SPEE-tee / E-na SPEE-tee"
+    },
+    {
+      "topic": "Four cases",
+      "detail": "Nouns, articles and adjectives change endings by role: nominative, genitive, accusative, vocative.",
+      "ex": "ο φίλος / του φίλου / τον φίλο / φίλε",
+      "exPron": "o FEE-los / too FEE-loo / ton FEE-lo / FEE-le"
+    },
+    {
+      "topic": "Nouns & adjectives decline",
+      "detail": "Adjectives agree with their noun in gender, number and case, and change endings to match.",
+      "ex": "καλός φίλος / καλή φίλη",
+      "exPron": "ka-LOS FEE-los / ka-LEE FEE-lee"
+    },
+    {
+      "topic": "Adjective agrees with noun",
+      "detail": "The adjective takes the same gender, number and case as the noun it describes.",
+      "ex": "ένα μεγάλο σπίτι",
+      "exPron": "E-na me-GHA-lo SPEE-tee"
+    },
+    {
+      "topic": "Verbs conjugate by person",
+      "detail": "Verbs change ending for each person, so the pronoun is usually dropped.",
+      "ex": "μιλάω / μιλάς / μιλάει",
+      "exPron": "mee-LA-o / mee-LAS / mee-LA-ee"
+    },
+    {
+      "topic": "No infinitive",
+      "detail": "Greek has no infinitive; it uses να + a conjugated verb (the subjunctive).",
+      "ex": "Θέλω να πάω",
+      "exPron": "THE-lo na PA-o"
+    },
+    {
+      "topic": "Vocative case",
+      "detail": "Greek keeps a special 'calling' form for addressing someone directly.",
+      "ex": "Γιώργο! (calling George)",
+      "exPron": "YOR-gho"
+    },
+    {
+      "topic": "Flexible word order",
+      "detail": "Because endings show each word's role, word order is flexible for emphasis; neutral order is subject–verb–object.",
+      "ex": "Ο Γιάννης τρώει ψωμί",
+      "exPron": "o YA-nees TRO-ee pso-MEE"
+    },
+    {
+      "topic": "εσύ vs εσείς",
+      "detail": "εσύ = informal 'you' (friends, family); εσείς = formal singular and plural. Use εσείς with strangers and elders.",
+      "ex": "εσύ / εσείς",
+      "exPron": "e-SEE / e-SEES"
+    },
+    {
+      "topic": "Accent marks the stress",
+      "detail": "Almost every word of two or more syllables carries one accent (τόνος) showing exactly which syllable is stressed.",
+      "ex": "καλημέρα",
+      "exPron": "ka-lee-ME-ra"
+    }
+  ],
+  "expressions": [
+    {
+      "en": "Of course!",
+      "t": "Φυσικά!",
+      "pron": "fee-see-KA",
+      "st": "verified"
+    },
+    {
+      "en": "Really?",
+      "t": "Αλήθεια;",
+      "pron": "a-LEE-thya",
+      "st": "verified"
+    },
+    {
+      "en": "Me too",
+      "t": "Κι εγώ",
+      "pron": "kee e-GHO",
+      "st": "verified"
+    },
+    {
+      "en": "I agree",
+      "t": "Συμφωνώ",
+      "pron": "seem-fo-NO",
+      "st": "verified"
+    },
+    {
+      "en": "I don't know",
+      "t": "Δεν ξέρω",
+      "pron": "then KSE-ro",
+      "st": "verified"
+    },
+    {
+      "en": "I think so",
+      "t": "Έτσι νομίζω",
+      "pron": "ET-see no-MEE-zo",
+      "st": "verified"
+    },
+    {
+      "en": "It depends",
+      "t": "Εξαρτάται",
+      "pron": "ek-sar-TA-te",
+      "st": "verified"
+    },
+    {
+      "en": "Roughly / more or less",
+      "t": "Περίπου",
+      "pron": "pe-REE-poo",
+      "st": "verified"
+    },
+    {
+      "en": "Don't worry",
+      "t": "Μην ανησυχείς",
+      "pron": "meen a-nee-see-HEES",
+      "st": "verified"
+    },
+    {
+      "en": "Never mind / it's ok",
+      "t": "Δεν πειράζει",
+      "pron": "then pee-RA-zee",
+      "st": "verified"
+    },
+    {
+      "en": "What a shame",
+      "t": "Τι κρίμα",
+      "pron": "tee KREE-ma",
+      "st": "verified"
+    },
+    {
+      "en": "Great!",
+      "t": "Τέλεια!",
+      "pron": "TE-lya",
+      "st": "verified"
+    },
+    {
+      "en": "Good luck",
+      "t": "Καλή τύχη",
+      "pron": "ka-LEE TEE-hee",
+      "st": "verified"
+    },
+    {
+      "en": "Congratulations",
+      "t": "Συγχαρητήρια",
+      "pron": "seeng-ha-ree-TEE-rya",
+      "st": "verified"
+    },
+    {
+      "en": "Welcome",
+      "t": "Καλώς ήρθατε",
+      "pron": "ka-LOS EER-tha-te",
+      "st": "verified"
+    },
+    {
+      "en": "What's wrong?",
+      "t": "Τι συμβαίνει;",
+      "pron": "tee seem-VE-nee",
+      "st": "verified"
+    },
+    {
+      "en": "Maybe",
+      "t": "Ίσως",
+      "pron": "EE-sos",
+      "st": "verified"
+    },
+    {
+      "en": "OK / Alright",
+      "t": "Εντάξει",
+      "pron": "en-DA-ksee",
+      "st": "verified"
+    },
+    {
+      "en": "Let's go!",
+      "t": "Πάμε!",
+      "pron": "PA-me",
+      "st": "verified"
+    },
+    {
+      "en": "Hurry up!",
+      "t": "Κάνε γρήγορα!",
+      "pron": "KA-ne GHREE-gho-ra",
+      "st": "verified"
+    },
+    {
+      "en": "Calm down",
+      "t": "Ηρέμησε",
+      "pron": "ee-RE-mee-se",
+      "st": "verified"
+    },
+    {
+      "en": "No problem",
+      "t": "Κανένα πρόβλημα",
+      "pron": "ka-NE-na PRO-vlee-ma",
+      "st": "verified"
+    },
+    {
+      "en": "Thank you",
+      "t": "Ευχαριστώ",
+      "pron": "ef-kha-ri-STO",
+      "st": "verified"
+    },
+    {
+      "en": "You're welcome",
+      "t": "Παρακαλώ",
+      "pron": "pa-ra-ka-LO",
+      "st": "verified"
+    },
+    {
+      "en": "Sorry / excuse me",
+      "t": "Συγγνώμη",
+      "pron": "see-GHNO-mee",
+      "st": "verified"
+    }
+  ],
+  "questions": [
+    {
+      "en": "How much is it?",
+      "t": "Πόσο κάνει;",
+      "pron": "PO-so KA-nee",
+      "st": "verified"
+    },
+    {
+      "en": "Where is the bathroom?",
+      "t": "Πού είναι η τουαλέτα;",
+      "pron": "poo EE-ne ee too-a-LE-ta",
+      "st": "verified"
+    },
+    {
+      "en": "Where is...?",
+      "t": "Πού είναι...;",
+      "pron": "poo EE-ne",
+      "st": "verified"
+    },
+    {
+      "en": "Do you have...?",
+      "t": "Έχετε...;",
+      "pron": "E-he-te",
+      "st": "verified"
+    },
+    {
+      "en": "What is this?",
+      "t": "Τι είναι αυτό;",
+      "pron": "tee EE-ne af-TO",
+      "st": "verified"
+    },
+    {
+      "en": "What time is it?",
+      "t": "Τι ώρα είναι;",
+      "pron": "tee O-ra EE-ne",
+      "st": "verified"
+    },
+    {
+      "en": "How do I get to...?",
+      "t": "Πώς πάω στο...;",
+      "pron": "pos PA-o sto",
+      "st": "verified"
+    },
+    {
+      "en": "Is it far?",
+      "t": "Είναι μακριά;",
+      "pron": "EE-ne ma-kree-A",
+      "st": "verified"
+    },
+    {
+      "en": "Can you help me?",
+      "t": "Μπορείτε να με βοηθήσετε;",
+      "pron": "bo-REE-te na me vo-ee-THEE-se-te",
+      "st": "verified"
+    },
+    {
+      "en": "Do you speak English?",
+      "t": "Μιλάτε αγγλικά;",
+      "pron": "mee-LA-te ang-glee-KA",
+      "st": "verified"
+    },
+    {
+      "en": "Where can I get a taxi?",
+      "t": "Πού μπορώ να βρω ταξί;",
+      "pron": "poo bo-RO na vro ta-KSEE",
+      "st": "verified"
+    },
+    {
+      "en": "The bill, please?",
+      "t": "Τον λογαριασμό, παρακαλώ;",
+      "pron": "ton lo-gha-ryas-MO pa-ra-ka-LO",
+      "st": "verified"
+    },
+    {
+      "en": "Can I pay by card?",
+      "t": "Μπορώ να πληρώσω με κάρτα;",
+      "pron": "bo-RO na plee-RO-so me KAR-ta",
+      "st": "verified"
+    },
+    {
+      "en": "Is there wifi?",
+      "t": "Υπάρχει wifi;",
+      "pron": "ee-PAR-hee wifi",
+      "st": "verified"
+    },
+    {
+      "en": "What's your name?",
+      "t": "Πώς σε λένε;",
+      "pron": "pos se LE-ne",
+      "st": "verified"
+    },
+    {
+      "en": "How much per night?",
+      "t": "Πόσο κάνει τη βραδιά;",
+      "pron": "PO-so KA-nee tee vra-DHYA",
+      "st": "verified"
+    },
+    {
+      "en": "Where is the bus station?",
+      "t": "Πού είναι ο σταθμός των λεωφορείων;",
+      "pron": "poo EE-ne o stath-MOS ton le-o-fo-REE-on",
+      "st": "verified"
+    },
+    {
+      "en": "Can you take a photo?",
+      "t": "Μπορείτε να βγάλετε μια φωτογραφία;",
+      "pron": "bo-REE-te na VGHA-le-te mya fo-to-gra-FEE-a",
+      "st": "verified"
+    },
+    {
+      "en": "What do you recommend?",
+      "t": "Τι προτείνετε;",
+      "pron": "tee pro-TEE-ne-te",
+      "st": "verified"
+    },
+    {
+      "en": "I would like...",
+      "t": "Θα ήθελα...",
+      "pron": "tha EE-the-la",
+      "st": "verified"
+    }
+  ]
+}

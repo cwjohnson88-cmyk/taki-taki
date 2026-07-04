@@ -1,0 +1,1423 @@
+{
+  "code": "he",
+  "name": "Hebrew",
+  "nativeName": "עברית",
+  "script": "hebrew",
+  "mtCode": "he",
+  "version": 1,
+  "pronLabel": "Sounds",
+  "grammarLabel": "Grammar",
+  "audio": true,
+  "needsReview": false,
+  "asr": {},
+  "phrasebook": [],
+  "survival": [],
+  "numbers": [
+    {
+      "v": 0,
+      "w": "אפס",
+      "pron": "E-fes",
+      "note": "Arabic digits 0-9 are used normally in Israel; letter-numerals (gematria) exist but are rare"
+    },
+    {
+      "v": 1,
+      "w": "אחד",
+      "pron": "e-KHAD",
+      "note": "masculine/counting form; feminine: akhat (אחת)"
+    },
+    {
+      "v": 2,
+      "w": "שניים",
+      "pron": "SHNA-yim",
+      "note": "masculine; feminine: shtayim (שתיים)"
+    },
+    {
+      "v": 3,
+      "w": "שלושה",
+      "pron": "shlo-SHA",
+      "note": "masculine; feminine: shalosh (שלוש)"
+    },
+    {
+      "v": 4,
+      "w": "ארבעה",
+      "pron": "ar-ba-A",
+      "note": "masculine; feminine: arba (ארבע)"
+    },
+    {
+      "v": 5,
+      "w": "חמישה",
+      "pron": "kha-mi-SHA",
+      "note": "masculine; feminine: khamesh (חמש)"
+    },
+    {
+      "v": 6,
+      "w": "שישה",
+      "pron": "shi-SHA",
+      "note": "masculine; feminine: shesh (שש)"
+    },
+    {
+      "v": 7,
+      "w": "שבעה",
+      "pron": "shiv-A",
+      "note": "masculine; feminine: sheva (שבע)"
+    },
+    {
+      "v": 8,
+      "w": "שמונה",
+      "pron": "shmo-NA",
+      "note": "masculine; feminine: shmone (שמונה)"
+    },
+    {
+      "v": 9,
+      "w": "תשעה",
+      "pron": "tish-A",
+      "note": "masculine; feminine: tesha (תשע)"
+    },
+    {
+      "v": 10,
+      "w": "עשרה",
+      "pron": "a-sa-RA",
+      "note": "masculine; feminine: eser (עשר)"
+    },
+    {
+      "v": 11,
+      "w": "אחד עשר",
+      "pron": "a-KHAD a-SAR",
+      "note": "masculine; feminine: akhat esre (אחת עשרה)"
+    },
+    {
+      "v": 12,
+      "w": "שנים עשר",
+      "pron": "shneym a-SAR",
+      "note": "masculine; feminine: shteym esre (שתים עשרה)"
+    },
+    {
+      "v": 13,
+      "w": "שלושה עשר",
+      "pron": "shlo-SHA a-SAR",
+      "note": "masculine form"
+    },
+    {
+      "v": 14,
+      "w": "ארבעה עשר",
+      "pron": "ar-ba-A a-SAR",
+      "note": "masculine form"
+    },
+    {
+      "v": 15,
+      "w": "חמישה עשר",
+      "pron": "kha-mi-SHA a-SAR",
+      "note": "masculine form"
+    },
+    {
+      "v": 16,
+      "w": "שישה עשר",
+      "pron": "shi-SHA a-SAR",
+      "note": "masculine form"
+    },
+    {
+      "v": 17,
+      "w": "שבעה עשר",
+      "pron": "shiv-A a-SAR",
+      "note": "masculine form"
+    },
+    {
+      "v": 18,
+      "w": "שמונה עשר",
+      "pron": "shmo-NA a-SAR",
+      "note": "masculine form"
+    },
+    {
+      "v": 19,
+      "w": "תשעה עשר",
+      "pron": "tish-A a-SAR",
+      "note": "masculine form"
+    },
+    {
+      "v": 20,
+      "w": "עשרים",
+      "pron": "es-REEM",
+      "note": "same for both genders"
+    },
+    {
+      "v": 30,
+      "w": "שלושים",
+      "pron": "shlo-SHEEM"
+    },
+    {
+      "v": 40,
+      "w": "ארבעים",
+      "pron": "ar-ba-EEM"
+    },
+    {
+      "v": 50,
+      "w": "חמישים",
+      "pron": "kha-mi-SHEEM"
+    },
+    {
+      "v": 60,
+      "w": "שישים",
+      "pron": "shi-SHEEM"
+    },
+    {
+      "v": 70,
+      "w": "שבעים",
+      "pron": "shiv-EEM"
+    },
+    {
+      "v": 80,
+      "w": "שמונים",
+      "pron": "shmo-NEEM"
+    },
+    {
+      "v": 90,
+      "w": "תשעים",
+      "pron": "tish-EEM"
+    },
+    {
+      "v": 100,
+      "w": "מאה",
+      "pron": "ME-a"
+    },
+    {
+      "v": 1000,
+      "w": "אלף",
+      "pron": "E-lef"
+    },
+    {
+      "v": 1000000,
+      "w": "מיליון",
+      "pron": "mil-YON"
+    }
+  ],
+  "alphabet": [
+    {
+      "c": "א",
+      "name": "אלף",
+      "pron": "A-lef",
+      "snd": "silent / glottal (carries a vowel)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ב",
+      "name": "בית",
+      "pron": "bet",
+      "snd": "b (with dagesh) / v (without)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ג",
+      "name": "גימל",
+      "pron": "GEE-mel",
+      "snd": "g",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ד",
+      "name": "דלת",
+      "pron": "DA-let",
+      "snd": "d",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ה",
+      "name": "הא",
+      "pron": "he",
+      "snd": "h",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ו",
+      "name": "וו",
+      "pron": "vav",
+      "snd": "v / o / u",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ז",
+      "name": "זין",
+      "pron": "ZA-yin",
+      "snd": "z",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ח",
+      "name": "חית",
+      "pron": "khet",
+      "snd": "kh (guttural)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ט",
+      "name": "טית",
+      "pron": "tet",
+      "snd": "t",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "י",
+      "name": "יוד",
+      "pron": "yud",
+      "snd": "y / i",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "כ",
+      "name": "כף",
+      "pron": "kaf",
+      "snd": "k (with dagesh) / kh (without)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ל",
+      "name": "למד",
+      "pron": "LA-med",
+      "snd": "l",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "מ",
+      "name": "מם",
+      "pron": "mem",
+      "snd": "m",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "נ",
+      "name": "נון",
+      "pron": "nun",
+      "snd": "n",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ס",
+      "name": "סמך",
+      "pron": "SA-mekh",
+      "snd": "s",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ע",
+      "name": "עין",
+      "pron": "A-yin",
+      "snd": "silent / glottal (guttural in origin)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "פ",
+      "name": "פא",
+      "pron": "pe",
+      "snd": "p (with dagesh) / f (without)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "צ",
+      "name": "צדי",
+      "pron": "TSA-di",
+      "snd": "ts",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ק",
+      "name": "קוף",
+      "pron": "kuf",
+      "snd": "k",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ר",
+      "name": "ריש",
+      "pron": "resh",
+      "snd": "r (uvular)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ש",
+      "name": "שין",
+      "pron": "shin",
+      "snd": "sh (shin) / s (sin)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ת",
+      "name": "תו",
+      "pron": "tav",
+      "snd": "t",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ך",
+      "name": "כף סופית",
+      "pron": "kaf so-FEET",
+      "snd": "final form of kaf (kh) — used at word end",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ם",
+      "name": "מם סופית",
+      "pron": "mem so-FEET",
+      "snd": "final form of mem (m) — used at word end",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ן",
+      "name": "נון סופית",
+      "pron": "nun so-FEET",
+      "snd": "final form of nun (n) — used at word end",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ף",
+      "name": "פא סופית",
+      "pron": "pe so-FEET",
+      "snd": "final form of pe (f) — used at word end",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ץ",
+      "name": "צדי סופית",
+      "pron": "TSA-di so-FEET",
+      "snd": "final form of tsadi (ts) — used at word end",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    }
+  ],
+  "vocab": [
+    {
+      "deck": "Food & drink",
+      "en": "water",
+      "t": "מים",
+      "pron": "MA-yim",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "coffee",
+      "t": "קפה",
+      "pron": "ka-FE",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "tea",
+      "t": "תה",
+      "pron": "te",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "beer",
+      "t": "בירה",
+      "pron": "BEE-ra",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "chicken",
+      "t": "עוף",
+      "pron": "of",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "meat",
+      "t": "בשר",
+      "pron": "ba-SAR",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "bread",
+      "t": "לחם",
+      "pron": "LE-khem",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "rice (cooked)",
+      "t": "אורז",
+      "pron": "O-rez",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "egg",
+      "t": "ביצה",
+      "pron": "bey-TSA",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "noodle soup",
+      "t": "מרק אטריות",
+      "pron": "ma-RAK it-ri-YOT",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "milk",
+      "t": "חלב",
+      "pron": "kha-LAV",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "fish",
+      "t": "דג",
+      "pron": "dag",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "where?",
+      "t": "איפה?",
+      "pron": "EY-fo",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "bathroom",
+      "t": "שירותים",
+      "pron": "shey-ru-TEEM",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "street",
+      "t": "רחוב",
+      "pron": "re-KHOV",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "bus",
+      "t": "אוטובוס",
+      "pron": "O-to-bus",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "train",
+      "t": "רכבת",
+      "pron": "ra-KE-vet",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "ticket",
+      "t": "כרטיס",
+      "pron": "kar-TEES",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "airport",
+      "t": "שדה תעופה",
+      "pron": "s-DE te-u-FA",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "hotel",
+      "t": "מלון",
+      "pron": "ma-LON",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "left",
+      "t": "שמאל",
+      "pron": "smol",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "right",
+      "t": "ימין",
+      "pron": "ya-MEEN",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "here",
+      "t": "כאן",
+      "pron": "kan",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "there",
+      "t": "שם",
+      "pron": "sham",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "today",
+      "t": "היום",
+      "pron": "ha-YOM",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "tomorrow",
+      "t": "מחר",
+      "pron": "ma-KHAR",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "yesterday",
+      "t": "אתמול",
+      "pron": "et-MOL",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "now",
+      "t": "עכשיו",
+      "pron": "akh-SHAV",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "day",
+      "t": "יום",
+      "pron": "yom",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "night",
+      "t": "לילה",
+      "pron": "LAI-la",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "morning",
+      "t": "בוקר",
+      "pron": "BO-ker",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "evening",
+      "t": "ערב",
+      "pron": "E-rev",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to eat",
+      "t": "לאכול",
+      "pron": "le-e-KHOL",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to drink",
+      "t": "לשתות",
+      "pron": "lish-TOT",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to go",
+      "t": "ללכת",
+      "pron": "la-LE-khet",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to come",
+      "t": "לבוא",
+      "pron": "la-VO",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to want",
+      "t": "לרצות",
+      "pron": "lir-TSOT",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to have",
+      "t": "יש",
+      "pron": "yesh",
+      "ex": "Hebrew has no verb \"to have\"; uses \"yesh le-\" (there is to)"
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to speak",
+      "t": "לדבר",
+      "pron": "le-da-BER",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to see",
+      "t": "לראות",
+      "pron": "lir-OT",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to buy",
+      "t": "לקנות",
+      "pron": "lik-NOT",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to know",
+      "t": "לדעת",
+      "pron": "la-DA-at",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "banana",
+      "t": "בננה",
+      "pron": "ba-NA-na",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "apple",
+      "t": "תפוח",
+      "pron": "ta-PU-akh",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "orange",
+      "t": "תפוז",
+      "pron": "ta-PUZ",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "strawberry",
+      "t": "תות",
+      "pron": "tut",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "watermelon",
+      "t": "אבטיח",
+      "pron": "a-va-TEE-akh",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "mango",
+      "t": "מנגו",
+      "pron": "MAN-go",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "grape",
+      "t": "ענב",
+      "pron": "e-NAV",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "pineapple",
+      "t": "אננס",
+      "pron": "a-na-NAS",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "lime",
+      "t": "ליים",
+      "pron": "laim",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "coconut",
+      "t": "קוקוס",
+      "pron": "KO-kus",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "dog",
+      "t": "כלב",
+      "pron": "KE-lev",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "cat",
+      "t": "חתול",
+      "pron": "kha-TUL",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "bird",
+      "t": "ציפור",
+      "pron": "tsi-POR",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "fish",
+      "t": "דג",
+      "pron": "dag",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "horse",
+      "t": "סוס",
+      "pron": "sus",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "cow",
+      "t": "פרה",
+      "pron": "pa-RA",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "chicken",
+      "t": "תרנגולת",
+      "pron": "tar-ne-GO-let",
+      "ex": "tarnegolet = hen (the live bird); of = chicken meat"
+    },
+    {
+      "deck": "Animals",
+      "en": "pig",
+      "t": "חזיר",
+      "pron": "kha-ZEER",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "snake",
+      "t": "נחש",
+      "pron": "na-KHASH",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "buffalo",
+      "t": "תאו",
+      "pron": "te-O",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "hospital",
+      "t": "בית חולים",
+      "pron": "beyt kho-LEEM",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "police station",
+      "t": "תחנת משטרה",
+      "pron": "ta-kha-NAT mish-ta-RA",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "pharmacy",
+      "t": "בית מרקחת",
+      "pron": "beyt mir-KA-khat",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "bank",
+      "t": "בנק",
+      "pron": "bank",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "market",
+      "t": "שוק",
+      "pron": "shuk",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "park",
+      "t": "פארק",
+      "pron": "park",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "temple",
+      "t": "מקדש",
+      "pron": "mik-DASH",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "restaurant",
+      "t": "מסעדה",
+      "pron": "mis-a-DA",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "beach",
+      "t": "חוף",
+      "pron": "khof",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "supermarket",
+      "t": "סופרמרקט",
+      "pron": "SU-per-mar-ket",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "embassy",
+      "t": "שגרירות",
+      "pron": "shag-ri-RUT",
+      "ex": ""
+    }
+  ],
+  "culture": [
+    {
+      "topic": "Shabbat",
+      "tip": "The Jewish Sabbath runs from Friday sunset to Saturday nightfall. Many shops, restaurants and public transport (buses, trains) shut down, especially in Jerusalem; Tel Aviv stays livelier. Plan travel and groceries for Friday afternoon."
+    },
+    {
+      "topic": "Shalom",
+      "tip": "'Shalom' means peace and works for both hello and goodbye. 'Lehitraot' is a more casual 'see you later'."
+    },
+    {
+      "topic": "Direct communication",
+      "tip": "Israelis often speak bluntly and directly — it's called 'dugri' and isn't meant as rude. Frankness and interrupting are normal; don't take it personally."
+    },
+    {
+      "topic": "Religious sites",
+      "tip": "At holy sites, dress modestly (covered shoulders and knees). Men cover their heads with a kippah at Jewish sites and the Western Wall; women may need a head covering at some sites. Removing shoes is not generally customary in Judaism."
+    },
+    {
+      "topic": "Kosher food",
+      "tip": "Many restaurants are kosher: meat and dairy are never mixed, and pork and shellfish are absent. Kosher places typically close for Shabbat. Tel Aviv has plenty of non-kosher options too."
+    },
+    {
+      "topic": "Tipping",
+      "tip": "Tipping about 10–12% is expected in sit-down restaurants and cafes. Check whether service is already included, and tip in cash when possible."
+    },
+    {
+      "topic": "Security checks",
+      "tip": "Bag checks and security guards at malls, stations and public buildings are routine and quick. It's normal — carry ID and be patient."
+    },
+    {
+      "topic": "Cafe and hummus culture",
+      "tip": "Israel has a strong cafe scene and hummus is a national staple — a 'hummusiya' serves fresh hummus, often with pita and salads. Casual, social, and everywhere."
+    }
+  ],
+  "pronunciation": [
+    {
+      "sound": "Right to left",
+      "desc": "Hebrew is written and read from right to left.",
+      "ex": "",
+      "exPron": ""
+    },
+    {
+      "sound": "ח and כ (kh)",
+      "desc": "Both ח (khet) and כ without a dagesh make a raspy 'kh' from the throat, like the 'ch' in Scottish 'loch'.",
+      "ex": "חלב",
+      "exPron": "kha-LAV"
+    },
+    {
+      "sound": "ר (resh)",
+      "desc": "A guttural 'r' made in the back of the throat, close to a French r — not a rolled or American r.",
+      "ex": "רחוב",
+      "exPron": "re-KHOV"
+    },
+    {
+      "sound": "ע and א",
+      "desc": "In modern Israeli Hebrew, ע (ayin) and א (alef) are mostly silent — they just carry a vowel or a light glottal catch.",
+      "ex": "עברית",
+      "exPron": "iv-REET"
+    },
+    {
+      "sound": "ה (he)",
+      "desc": "A light 'h' as in English 'hat'. It is often dropped in fast speech, especially at the end of a word.",
+      "ex": "הר",
+      "exPron": "har"
+    },
+    {
+      "sound": "צ (tsadi)",
+      "desc": "Always pronounced 'ts', like the end of 'cats' — never a plain s or z.",
+      "ex": "צהריים",
+      "exPron": "tso-ho-RA-yim"
+    },
+    {
+      "sound": "Dagesh: b/v",
+      "desc": "The letter ב is 'b' with a dot (dagesh) inside and 'v' without it. The dot is usually not written in everyday text.",
+      "ex": "בית / אביב",
+      "exPron": "BA-yit / a-VEEV"
+    },
+    {
+      "sound": "Dagesh: k/kh",
+      "desc": "כ is 'k' with a dagesh and 'kh' without it. Its final form ך is always 'kh'.",
+      "ex": "כלב / לך",
+      "exPron": "KE-lev / lekh"
+    },
+    {
+      "sound": "Dagesh: p/f",
+      "desc": "פ is 'p' with a dagesh and 'f' without it. Its final form ף is always 'f'.",
+      "ex": "פה / יפה",
+      "exPron": "pe / ya-FE"
+    },
+    {
+      "sound": "Stress usually final",
+      "desc": "Stress most often falls on the last syllable (milra), though many everyday and borrowed words stress an earlier one (mil'el).",
+      "ex": "שלום",
+      "exPron": "sha-LOM"
+    },
+    {
+      "sound": "Pure vowels",
+      "desc": "There are five vowels — a, e, i, o, u — each pronounced cleanly and consistently, without English-style gliding.",
+      "ex": "תודה",
+      "exPron": "to-DA"
+    },
+    {
+      "sound": "Unwritten vowels",
+      "desc": "Everyday Hebrew is written without vowel marks (niqqud); you infer the vowels from the word. Signs and books for learners may add the dots.",
+      "ex": "",
+      "exPron": ""
+    }
+  ],
+  "classifiers": [],
+  "grammar": [
+    {
+      "topic": "Right to left",
+      "detail": "Hebrew is written and read from right to left. Numbers, however, are written left to right.",
+      "ex": "",
+      "exPron": ""
+    },
+    {
+      "topic": "Root-and-pattern system",
+      "detail": "Most words are built from a 3-consonant root (shoresh) slotted into vowel patterns. From k-t-b: katav (wrote), kotev (writing), miktav (letter).",
+      "ex": "כתב / כותב / מכתב",
+      "exPron": "ka-TAV / ko-TEV / mikh-TAV"
+    },
+    {
+      "topic": "Grammatical gender",
+      "detail": "Every noun is masculine or feminine, with no neuter. Gender affects verbs, adjectives, and numbers that go with it. Feminine nouns often end in -a (ה) or -t (ת).",
+      "ex": "ילד / ילדה",
+      "exPron": "YE-led / yal-DA"
+    },
+    {
+      "topic": "No 'to be' in present",
+      "detail": "There is no present-tense 'is/are'. 'The house big' means 'the house is big'.",
+      "ex": "הבית גדול",
+      "exPron": "ha-BA-yit ga-DOL"
+    },
+    {
+      "topic": "Definite article ה",
+      "detail": "'The' is the prefix ha- (ה) attached to the front of the word; there is no 'a/an'.",
+      "ex": "הבית",
+      "exPron": "ha-BA-yit"
+    },
+    {
+      "topic": "Verb agreement",
+      "detail": "Verbs conjugate for gender, number and person. A man and a woman use different verb forms even for the same action.",
+      "ex": "אני אוכל / אני אוכלת",
+      "exPron": "a-NEE o-KHEL / a-NEE o-KHE-let"
+    },
+    {
+      "topic": "Adjective agrees and follows",
+      "detail": "Adjectives come after the noun and match its gender and number.",
+      "ex": "בית גדול / דירה גדולה",
+      "exPron": "BA-yit ga-DOL / dee-RA gdo-LA"
+    },
+    {
+      "topic": "Possession with של",
+      "detail": "Possession uses the word 'shel' (of): 'the book of me' = my book. 'My' can also attach as a suffix.",
+      "ex": "הספר שלי",
+      "exPron": "ha-SE-fer she-LEE"
+    },
+    {
+      "topic": "Construct state (smichut)",
+      "detail": "To join two nouns ('X of Y'), Hebrew puts them side by side in a bound form, sometimes changing the first word.",
+      "ex": "בית ספר",
+      "exPron": "beyt SE-fer"
+    },
+    {
+      "topic": "Plurals by gender",
+      "detail": "Masculine plurals usually end in -im (ים), feminine plurals in -ot (ות).",
+      "ex": "ספרים / דירות",
+      "exPron": "sfa-REEM / dee-ROT"
+    }
+  ],
+  "expressions": [
+    {
+      "en": "Of course!",
+      "t": "בטח!",
+      "pron": "BE-takh",
+      "st": "verified"
+    },
+    {
+      "en": "Really?",
+      "t": "באמת?",
+      "pron": "be-eh-MET",
+      "st": "verified"
+    },
+    {
+      "en": "Me too",
+      "t": "גם אני",
+      "pron": "gam a-NEE",
+      "st": "verified"
+    },
+    {
+      "en": "I agree",
+      "t": "אני מסכים",
+      "pron": "a-NEE mas-KEEM",
+      "st": "verified"
+    },
+    {
+      "en": "I don't know",
+      "t": "אני לא יודע",
+      "pron": "a-NEE lo yo-DE-a",
+      "st": "verified"
+    },
+    {
+      "en": "I think so",
+      "t": "אני חושב שכן",
+      "pron": "a-NEE kho-SHEV she-KEN",
+      "st": "verified"
+    },
+    {
+      "en": "It depends",
+      "t": "תלוי",
+      "pron": "ta-LOO-y",
+      "st": "verified"
+    },
+    {
+      "en": "Roughly / more or less",
+      "t": "פחות או יותר",
+      "pron": "pa-KHOT o yo-TER",
+      "st": "verified"
+    },
+    {
+      "en": "Don't worry",
+      "t": "אל תדאג",
+      "pron": "al tid-AG",
+      "st": "verified"
+    },
+    {
+      "en": "Never mind / it's ok",
+      "t": "לא נורא",
+      "pron": "lo no-RA",
+      "st": "verified"
+    },
+    {
+      "en": "What a shame",
+      "t": "חבל",
+      "pron": "kha-VAL",
+      "st": "verified"
+    },
+    {
+      "en": "Great!",
+      "t": "מצוין!",
+      "pron": "me-tsu-YAN",
+      "st": "verified"
+    },
+    {
+      "en": "Good luck",
+      "t": "בהצלחה",
+      "pron": "be-hats-la-KHA",
+      "st": "verified"
+    },
+    {
+      "en": "Congratulations",
+      "t": "מזל טוב",
+      "pron": "MA-zal tov",
+      "st": "verified"
+    },
+    {
+      "en": "Welcome",
+      "t": "ברוך הבא",
+      "pron": "ba-RUKH ha-BA",
+      "st": "verified"
+    },
+    {
+      "en": "What's wrong?",
+      "t": "מה קרה?",
+      "pron": "ma ka-RA",
+      "st": "verified"
+    },
+    {
+      "en": "Maybe",
+      "t": "אולי",
+      "pron": "u-LAI",
+      "st": "verified"
+    },
+    {
+      "en": "OK / Alright",
+      "t": "בסדר",
+      "pron": "be-SE-der",
+      "st": "verified"
+    },
+    {
+      "en": "Let's go!",
+      "t": "יאללה!",
+      "pron": "YA-la",
+      "st": "verified"
+    },
+    {
+      "en": "Hurry up!",
+      "t": "תזדרז!",
+      "pron": "tiz-da-REZ",
+      "st": "verified"
+    },
+    {
+      "en": "Calm down",
+      "t": "תירגע",
+      "pron": "tir-A-ga",
+      "st": "verified"
+    },
+    {
+      "en": "No problem",
+      "t": "אין בעיה",
+      "pron": "eyn be-a-YA",
+      "st": "verified"
+    },
+    {
+      "en": "Thank you",
+      "t": "תודה",
+      "pron": "to-DA",
+      "st": "verified"
+    },
+    {
+      "en": "You're welcome",
+      "t": "בבקשה",
+      "pron": "be-va-ka-SHA",
+      "st": "verified"
+    },
+    {
+      "en": "Sorry / excuse me",
+      "t": "סליחה",
+      "pron": "sli-KHA",
+      "st": "verified"
+    }
+  ],
+  "questions": [
+    {
+      "en": "How much is it?",
+      "t": "כמה זה עולה?",
+      "pron": "KA-ma ze o-LE",
+      "st": "verified"
+    },
+    {
+      "en": "Where is the bathroom?",
+      "t": "איפה השירותים?",
+      "pron": "EY-fo ha-shey-ru-TEEM",
+      "st": "verified"
+    },
+    {
+      "en": "Where is...?",
+      "t": "איפה...?",
+      "pron": "EY-fo",
+      "st": "verified"
+    },
+    {
+      "en": "Do you have...?",
+      "t": "יש לך...?",
+      "pron": "yesh le-KHA",
+      "st": "verified"
+    },
+    {
+      "en": "What is this?",
+      "t": "מה זה?",
+      "pron": "ma ze",
+      "st": "verified"
+    },
+    {
+      "en": "What time is it?",
+      "t": "מה השעה?",
+      "pron": "ma ha-sha-AH",
+      "st": "verified"
+    },
+    {
+      "en": "How do I get to...?",
+      "t": "איך מגיעים ל...?",
+      "pron": "eykh ma-gee-EEM le",
+      "st": "verified"
+    },
+    {
+      "en": "Is it far?",
+      "t": "זה רחוק?",
+      "pron": "ze ra-KHOK",
+      "st": "verified"
+    },
+    {
+      "en": "Can you help me?",
+      "t": "אתה יכול לעזור לי?",
+      "pron": "a-TA ya-KHOL la-a-ZOR lee",
+      "st": "verified"
+    },
+    {
+      "en": "Do you speak English?",
+      "t": "אתה מדבר אנגלית?",
+      "pron": "a-TA me-da-BER ang-LEET",
+      "st": "verified"
+    },
+    {
+      "en": "Where can I get a taxi?",
+      "t": "איפה אפשר לתפוס מונית?",
+      "pron": "EY-fo ef-SHAR lit-POS mo-NEET",
+      "st": "verified"
+    },
+    {
+      "en": "The bill, please?",
+      "t": "אפשר את החשבון?",
+      "pron": "ef-SHAR et ha-khesh-BON",
+      "st": "verified"
+    },
+    {
+      "en": "Can I pay by card?",
+      "t": "אפשר לשלם בכרטיס?",
+      "pron": "ef-SHAR le-sha-LEM be-kar-TEES",
+      "st": "verified"
+    },
+    {
+      "en": "Is there wifi?",
+      "t": "יש וויי-פיי?",
+      "pron": "yesh WAI-fai",
+      "st": "verified"
+    },
+    {
+      "en": "What's your name?",
+      "t": "איך קוראים לך?",
+      "pron": "eykh kor-EEM le-KHA",
+      "st": "verified"
+    },
+    {
+      "en": "How much per night?",
+      "t": "כמה זה ללילה?",
+      "pron": "KA-ma ze le-LAI-la",
+      "st": "verified"
+    },
+    {
+      "en": "Where is the bus station?",
+      "t": "איפה תחנת האוטובוס?",
+      "pron": "EY-fo ta-kha-NAT ha-O-to-bus",
+      "st": "verified"
+    },
+    {
+      "en": "Can you take a photo?",
+      "t": "אפשר לצלם?",
+      "pron": "ef-SHAR le-tsa-LEM",
+      "st": "verified"
+    },
+    {
+      "en": "What do you recommend?",
+      "t": "מה אתה ממליץ?",
+      "pron": "ma a-TA mam-LEETS",
+      "st": "verified"
+    },
+    {
+      "en": "I would like...",
+      "t": "אני רוצה...",
+      "pron": "a-NEE ro-TSE",
+      "st": "verified"
+    }
+  ]
+}

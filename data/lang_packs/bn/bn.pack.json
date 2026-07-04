@@ -1,0 +1,1619 @@
+{
+  "code": "bn",
+  "name": "Bengali",
+  "nativeName": "বাংলা",
+  "script": "bengali",
+  "mtCode": "bn",
+  "version": 1,
+  "pronLabel": "Sounds",
+  "grammarLabel": "Grammar",
+  "audio": true,
+  "needsReview": false,
+  "asr": {},
+  "phrasebook": [],
+  "survival": [],
+  "numbers": [
+    {
+      "v": 0,
+      "w": "শূন্য",
+      "pron": "SHUN-no",
+      "note": "০"
+    },
+    {
+      "v": 1,
+      "w": "এক",
+      "pron": "ek",
+      "note": "১"
+    },
+    {
+      "v": 2,
+      "w": "দুই",
+      "pron": "dui",
+      "note": "২"
+    },
+    {
+      "v": 3,
+      "w": "তিন",
+      "pron": "tin",
+      "note": "৩"
+    },
+    {
+      "v": 4,
+      "w": "চার",
+      "pron": "char",
+      "note": "৪"
+    },
+    {
+      "v": 5,
+      "w": "পাঁচ",
+      "pron": "pach",
+      "note": "৫"
+    },
+    {
+      "v": 6,
+      "w": "ছয়",
+      "pron": "choy",
+      "note": "৬"
+    },
+    {
+      "v": 7,
+      "w": "সাত",
+      "pron": "shat",
+      "note": "৭"
+    },
+    {
+      "v": 8,
+      "w": "আট",
+      "pron": "at",
+      "note": "৮"
+    },
+    {
+      "v": 9,
+      "w": "নয়",
+      "pron": "noy",
+      "note": "৯"
+    },
+    {
+      "v": 10,
+      "w": "দশ",
+      "pron": "dosh"
+    },
+    {
+      "v": 11,
+      "w": "এগারো",
+      "pron": "e-GA-ro"
+    },
+    {
+      "v": 12,
+      "w": "বারো",
+      "pron": "BA-ro"
+    },
+    {
+      "v": 13,
+      "w": "তেরো",
+      "pron": "TE-ro"
+    },
+    {
+      "v": 14,
+      "w": "চৌদ্দ",
+      "pron": "CHOUD-do"
+    },
+    {
+      "v": 15,
+      "w": "পনেরো",
+      "pron": "po-NE-ro"
+    },
+    {
+      "v": 16,
+      "w": "ষোলো",
+      "pron": "SHO-lo"
+    },
+    {
+      "v": 17,
+      "w": "সতেরো",
+      "pron": "sho-TE-ro"
+    },
+    {
+      "v": 18,
+      "w": "আঠারো",
+      "pron": "a-THA-ro"
+    },
+    {
+      "v": 19,
+      "w": "উনিশ",
+      "pron": "U-nish"
+    },
+    {
+      "v": 20,
+      "w": "বিশ",
+      "pron": "bish"
+    },
+    {
+      "v": 30,
+      "w": "ত্রিশ",
+      "pron": "trish"
+    },
+    {
+      "v": 40,
+      "w": "চল্লিশ",
+      "pron": "CHOL-lish"
+    },
+    {
+      "v": 50,
+      "w": "পঞ্চাশ",
+      "pron": "pon-CHASH"
+    },
+    {
+      "v": 60,
+      "w": "ষাট",
+      "pron": "shat"
+    },
+    {
+      "v": 70,
+      "w": "সত্তর",
+      "pron": "SHOT-tor"
+    },
+    {
+      "v": 80,
+      "w": "আশি",
+      "pron": "A-shi"
+    },
+    {
+      "v": 90,
+      "w": "নব্বই",
+      "pron": "NOB-boi"
+    },
+    {
+      "v": 100,
+      "w": "একশো",
+      "pron": "EK-sho"
+    },
+    {
+      "v": 1000,
+      "w": "হাজার",
+      "pron": "HA-jar"
+    },
+    {
+      "v": 1000000,
+      "w": "দশ লক্ষ",
+      "pron": "dosh LOK-kho",
+      "note": "1 million = 10 lakh"
+    }
+  ],
+  "alphabet": [
+    {
+      "c": "অ",
+      "name": "স্বর অ (shoro o)",
+      "pron": "o / aw",
+      "snd": "o (inherent vowel)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "আ",
+      "name": "স্বর আ (shoro a)",
+      "pron": "aa",
+      "snd": "aa",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ই",
+      "name": "হ্রস্ব ই (rhoshsho i)",
+      "pron": "i",
+      "snd": "i",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ঈ",
+      "name": "দীর্ঘ ঈ (dirgho i)",
+      "pron": "ee",
+      "snd": "ee (same sound as ই)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "উ",
+      "name": "হ্রস্ব উ (rhoshsho u)",
+      "pron": "u",
+      "snd": "u",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ঊ",
+      "name": "দীর্ঘ ঊ (dirgho u)",
+      "pron": "oo",
+      "snd": "oo (same sound as উ)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ঋ",
+      "name": "ঋ (ri)",
+      "pron": "ri",
+      "snd": "ri",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "এ",
+      "name": "এ (e)",
+      "pron": "e / ay",
+      "snd": "e",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ঐ",
+      "name": "ঐ (oi)",
+      "pron": "oi",
+      "snd": "oi",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ও",
+      "name": "ও (o)",
+      "pron": "o",
+      "snd": "o",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ঔ",
+      "name": "ঔ (ou)",
+      "pron": "ou",
+      "snd": "ou",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ক",
+      "name": "ক",
+      "pron": "ko",
+      "snd": "k",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "খ",
+      "name": "খ",
+      "pron": "kho",
+      "snd": "kh (aspirated k)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "গ",
+      "name": "গ",
+      "pron": "go",
+      "snd": "g",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ঘ",
+      "name": "ঘ",
+      "pron": "gho",
+      "snd": "gh (aspirated g)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ঙ",
+      "name": "উঙ (uma)",
+      "pron": "ngo",
+      "snd": "ng",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "চ",
+      "name": "চ",
+      "pron": "cho",
+      "snd": "ch",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ছ",
+      "name": "ছ",
+      "pron": "chho",
+      "snd": "chh (aspirated ch)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "জ",
+      "name": "জ",
+      "pron": "jo",
+      "snd": "j",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ঝ",
+      "name": "ঝ",
+      "pron": "jho",
+      "snd": "jh (aspirated j)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ঞ",
+      "name": "ইঞ (niya)",
+      "pron": "no",
+      "snd": "n (rare; palatal)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ট",
+      "name": "ট",
+      "pron": "To",
+      "snd": "T (retroflex",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ঠ",
+      "name": "ঠ",
+      "pron": "Tho",
+      "snd": "Th (retroflex aspirated)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ড",
+      "name": "ড",
+      "pron": "Do",
+      "snd": "D (retroflex",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ঢ",
+      "name": "ঢ",
+      "pron": "Dho",
+      "snd": "Dh (retroflex aspirated)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ণ",
+      "name": "মূর্ধন্য ণ (murdhonno no)",
+      "pron": "No",
+      "snd": "n (retroflex; sounds like n)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ত",
+      "name": "ত",
+      "pron": "to",
+      "snd": "t (dental)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "থ",
+      "name": "থ",
+      "pron": "tho",
+      "snd": "th (dental aspirated)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "দ",
+      "name": "দ",
+      "pron": "do",
+      "snd": "d (dental)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ধ",
+      "name": "ধ",
+      "pron": "dho",
+      "snd": "dh (dental aspirated)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ন",
+      "name": "দন্ত্য ন (dontto no)",
+      "pron": "no",
+      "snd": "n",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "প",
+      "name": "প",
+      "pron": "po",
+      "snd": "p",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ফ",
+      "name": "ফ",
+      "pron": "pho",
+      "snd": "ph / f",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ব",
+      "name": "ব",
+      "pron": "bo",
+      "snd": "b",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ভ",
+      "name": "ভ",
+      "pron": "bho",
+      "snd": "bh (not v)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ম",
+      "name": "ম",
+      "pron": "mo",
+      "snd": "m",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "য",
+      "name": "অন্তঃস্থ য (ontostho jo)",
+      "pron": "jo",
+      "snd": "j (sounds like j)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "র",
+      "name": "র",
+      "pron": "ro",
+      "snd": "r",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ল",
+      "name": "ল",
+      "pron": "lo",
+      "snd": "l",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "শ",
+      "name": "তালব্য শ (talobbo sho)",
+      "pron": "sho",
+      "snd": "sh",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ষ",
+      "name": "মূর্ধন্য ষ (murdhonno sho)",
+      "pron": "sho",
+      "snd": "sh (all three s-letters mostly sound sh)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "স",
+      "name": "দন্ত্য স (dontto sho)",
+      "pron": "sho",
+      "snd": "sh / s",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "হ",
+      "name": "হ",
+      "pron": "ho",
+      "snd": "h",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "য়",
+      "name": "অন্তঃস্থ য় (ontostho yo)",
+      "pron": "yo",
+      "snd": "y",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ৎ",
+      "name": "খণ্ড ত (khondo to)",
+      "pron": "to",
+      "snd": "t (final t",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ং",
+      "name": "অনুস্বার (onushar)",
+      "pron": "ng",
+      "snd": "ng (nasal ending)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ঁ",
+      "name": "চন্দ্রবিন্দু (chondrobindu)",
+      "pron": "n (nasal)",
+      "snd": "nasalizes the vowel",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    }
+  ],
+  "vocab": [
+    {
+      "deck": "Food & drink",
+      "en": "water",
+      "t": "জল",
+      "pron": "jol",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "coffee",
+      "t": "কফি",
+      "pron": "KO-fi",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "tea",
+      "t": "চা",
+      "pron": "cha",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "beer",
+      "t": "বিয়ার",
+      "pron": "BI-yar",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "chicken",
+      "t": "মুরগি",
+      "pron": "MUR-gi",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "meat",
+      "t": "মাংস",
+      "pron": "MANG-sho",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "bread",
+      "t": "রুটি",
+      "pron": "RU-ti",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "rice (cooked)",
+      "t": "ভাত",
+      "pron": "bhat",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "egg",
+      "t": "ডিম",
+      "pron": "dim",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "noodle soup",
+      "t": "নুডলস স্যুপ",
+      "pron": "NUD-los sup",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "milk",
+      "t": "দুধ",
+      "pron": "dudh",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "fish",
+      "t": "মাছ",
+      "pron": "mach",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "where?",
+      "t": "কোথায়?",
+      "pron": "ko-THAY",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "bathroom",
+      "t": "বাথরুম",
+      "pron": "BATH-rum",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "street",
+      "t": "রাস্তা",
+      "pron": "RAS-ta",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "bus",
+      "t": "বাস",
+      "pron": "bas",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "train",
+      "t": "ট্রেন",
+      "pron": "tren",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "ticket",
+      "t": "টিকিট",
+      "pron": "TI-kit",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "airport",
+      "t": "বিমানবন্দর",
+      "pron": "bi-man-BON-dor",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "hotel",
+      "t": "হোটেল",
+      "pron": "HO-tel",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "left",
+      "t": "বাঁ",
+      "pron": "ban",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "right",
+      "t": "ডান",
+      "pron": "dan",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "here",
+      "t": "এখানে",
+      "pron": "e-KHA-ne",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "there",
+      "t": "ওখানে",
+      "pron": "o-KHA-ne",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "today",
+      "t": "আজ",
+      "pron": "aj",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "tomorrow",
+      "t": "আগামীকাল",
+      "pron": "a-ga-MI-kal",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "yesterday",
+      "t": "গতকাল",
+      "pron": "GO-to-kal",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "now",
+      "t": "এখন",
+      "pron": "E-khon",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "day",
+      "t": "দিন",
+      "pron": "din",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "night",
+      "t": "রাত",
+      "pron": "rat",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "morning",
+      "t": "সকাল",
+      "pron": "SHO-kal",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "evening",
+      "t": "সন্ধ্যা",
+      "pron": "SHON-dha",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to eat",
+      "t": "খাওয়া",
+      "pron": "KHA-oya",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to drink",
+      "t": "পান করা",
+      "pron": "pan KO-ra",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to go",
+      "t": "যাওয়া",
+      "pron": "JA-oya",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to come",
+      "t": "আসা",
+      "pron": "A-sha",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to want",
+      "t": "চাওয়া",
+      "pron": "CHA-oya",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to have",
+      "t": "থাকা",
+      "pron": "THA-ka",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to speak",
+      "t": "বলা",
+      "pron": "BO-la",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to see",
+      "t": "দেখা",
+      "pron": "DE-kha",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to buy",
+      "t": "কেনা",
+      "pron": "KE-na",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to know",
+      "t": "জানা",
+      "pron": "JA-na",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "banana",
+      "t": "কলা",
+      "pron": "KO-la",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "apple",
+      "t": "আপেল",
+      "pron": "A-pel",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "orange",
+      "t": "কমলা",
+      "pron": "KOM-la",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "strawberry",
+      "t": "স্ট্রবেরি",
+      "pron": "STRO-be-ri",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "watermelon",
+      "t": "তরমুজ",
+      "pron": "TOR-muj",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "mango",
+      "t": "আম",
+      "pron": "am",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "grape",
+      "t": "আঙুর",
+      "pron": "ANG-ur",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "pineapple",
+      "t": "আনারস",
+      "pron": "A-na-rosh",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "lime",
+      "t": "পাতিলেবু",
+      "pron": "pa-ti-LE-bu",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "coconut",
+      "t": "নারকেল",
+      "pron": "NAR-kel",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "dog",
+      "t": "কুকুর",
+      "pron": "KU-kur",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "cat",
+      "t": "বিড়াল",
+      "pron": "BI-ral",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "bird",
+      "t": "পাখি",
+      "pron": "PA-khi",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "fish",
+      "t": "মাছ",
+      "pron": "mach",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "horse",
+      "t": "ঘোড়া",
+      "pron": "GHO-ra",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "cow",
+      "t": "গরু",
+      "pron": "GO-ru",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "chicken",
+      "t": "মুরগি",
+      "pron": "MUR-gi",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "pig",
+      "t": "শূকর",
+      "pron": "SHU-kor",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "snake",
+      "t": "সাপ",
+      "pron": "shap",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "buffalo",
+      "t": "মহিষ",
+      "pron": "MO-hish",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "hospital",
+      "t": "হাসপাতাল",
+      "pron": "hash-pa-TAL",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "police station",
+      "t": "থানা",
+      "pron": "THA-na",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "pharmacy",
+      "t": "ওষুধের দোকান",
+      "pron": "o-shu-dher DO-kan",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "bank",
+      "t": "ব্যাংক",
+      "pron": "bank",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "market",
+      "t": "বাজার",
+      "pron": "BA-jar",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "park",
+      "t": "পার্ক",
+      "pron": "park",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "temple",
+      "t": "মন্দির",
+      "pron": "MON-dir",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "restaurant",
+      "t": "রেস্তোরাঁ",
+      "pron": "res-to-RAN",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "beach",
+      "t": "সমুদ্র সৈকত",
+      "pron": "sho-MUD-ro SHOI-kot",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "supermarket",
+      "t": "সুপারমার্কেট",
+      "pron": "SU-par-mar-ket",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "embassy",
+      "t": "দূতাবাস",
+      "pron": "du-ta-BAS",
+      "ex": ""
+    }
+  ],
+  "culture": [
+    {
+      "topic": "Right hand",
+      "tip": "Eat, give, and receive with the right hand. The left hand is considered unclean, especially at meals and when handing something to someone."
+    },
+    {
+      "topic": "Remove shoes",
+      "tip": "Take off your shoes before entering homes, temples, and mosques. Bare feet or clean socks are expected inside."
+    },
+    {
+      "topic": "Dress modestly",
+      "tip": "Cover shoulders and knees, particularly at religious sites. At mosques women should cover their head; conservative dress is appreciated in Bangladesh."
+    },
+    {
+      "topic": "Respect for elders",
+      "tip": "Show deference to older people. Add 'da'/'dada' (older brother) or 'di'/'didi' (older sister) to a name, or '-ji', and use the polite 'apni' form."
+    },
+    {
+      "topic": "Adda",
+      "tip": "'Adda' is the beloved Bengali tradition of long, relaxed social chats over tea — joining in is a great way to connect."
+    },
+    {
+      "topic": "Tea culture",
+      "tip": "Tea ('cha') is offered constantly and is central to hospitality. Accepting a cup is a warm gesture; small roadside tea stalls are everywhere."
+    },
+    {
+      "topic": "Hospitality and food",
+      "tip": "Guests are treated generously and pressed to eat more. It is polite to accept at least a little; a soft initial refusal before accepting is normal."
+    },
+    {
+      "topic": "Pohela Boishakh",
+      "tip": "Pohela Boishakh is the Bengali New Year (mid-April), celebrated with processions, music, new clothes, and festive food across Bangladesh and West Bengal."
+    }
+  ],
+  "pronunciation": [
+    {
+      "sound": "Inherent vowel is 'o'",
+      "desc": "Every consonant carries a built-in vowel that sounds like 'o'/'aw' (not the 'a' of Hindi) unless a vowel sign changes it.",
+      "ex": "কলম",
+      "exPron": "KO-lom"
+    },
+    {
+      "sound": "Aspirated vs unaspirated",
+      "desc": "The 'h' letters (খ ঘ ছ ঝ ঠ ঢ থ ধ ফ ভ) add a strong puff of air; the plain ones (ক গ চ জ...) do not.",
+      "ex": "খাওয়া",
+      "exPron": "KHA-oya"
+    },
+    {
+      "sound": "The three s-letters",
+      "desc": "শ ষ স all mostly sound like English 'sh' in standard Bengali.",
+      "ex": "শহর",
+      "exPron": "SHO-hor"
+    },
+    {
+      "sound": "No 'v' sound",
+      "desc": "There is no 'v'. ভ is 'bh' (aspirated b) and ব is a plain 'b'.",
+      "ex": "ভালো",
+      "exPron": "BHA-lo"
+    },
+    {
+      "sound": "Retroflex consonants",
+      "desc": "ট ঠ ড ঢ are said with the tongue curled back, distinct from the dental ত থ দ ধ.",
+      "ex": "টাকা",
+      "exPron": "TA-ka"
+    },
+    {
+      "sound": "Nasal vowels",
+      "desc": "The chandrabindu (ঁ) and onushar (ং) nasalize the vowel or add an 'ng' at the end.",
+      "ex": "চাঁদ",
+      "exPron": "chand"
+    },
+    {
+      "sound": "b for w / semivowel",
+      "desc": "ব can sound like a soft 'w' inside conjuncts; য় (ontostho yo) is a 'y' glide.",
+      "ex": "নয়",
+      "exPron": "noy"
+    },
+    {
+      "sound": "o and long o",
+      "desc": "ও and the ো sign both give a rounded 'o' sound.",
+      "ex": "বও",
+      "exPron": "bo"
+    },
+    {
+      "sound": "y-glide য়",
+      "desc": "য় represents a 'y' sound, often between vowels.",
+      "ex": "আয়না",
+      "exPron": "AI-na"
+    },
+    {
+      "sound": "Conjunct consonants",
+      "desc": "Two consonants stacked together (juktakkhor) are pronounced blended, with no vowel between them.",
+      "ex": "অক্ষর",
+      "exPron": "OK-khor"
+    },
+    {
+      "sound": "Stress usually initial",
+      "desc": "Word stress normally falls on the first syllable.",
+      "ex": "বাংলা",
+      "exPron": "BANG-la"
+    },
+    {
+      "sound": "r is a tap",
+      "desc": "র is a light tapped/rolled 'r'.",
+      "ex": "রাত",
+      "exPron": "rat"
+    }
+  ],
+  "classifiers": [],
+  "grammar": [
+    {
+      "topic": "Word order SOV",
+      "detail": "Subject – Object – Verb; the verb comes LAST in the sentence.",
+      "ex": "আমি ভাত খাই",
+      "exPron": "AH-mi bhat khai"
+    },
+    {
+      "topic": "No grammatical gender",
+      "detail": "Bengali has NO masculine/feminine nouns (unlike Hindi). Adjectives and verbs do not change for gender.",
+      "ex": "ভালো ছেলে / ভালো মেয়ে",
+      "exPron": "BHA-lo CHE-le / BHA-lo ME-ye"
+    },
+    {
+      "topic": "Postpositions",
+      "detail": "Little words come AFTER the noun, not before: ে/তে (in/at), থেকে (from), কে (to).",
+      "ex": "বাড়িতে",
+      "exPron": "BA-ri-te"
+    },
+    {
+      "topic": "Verbs by person and formality",
+      "detail": "Verbs conjugate for person AND formality — tumi/apni/tui each take a different ending.",
+      "ex": "তুমি যাও / আপনি যান",
+      "exPron": "TU-mi jao / AP-ni jan"
+    },
+    {
+      "topic": "Three you-forms",
+      "detail": "তুই (tui) intimate, তুমি (tumi) familiar, আপনি (apni) polite/respectful. Use আপনি with strangers and elders.",
+      "ex": "আপনি কেমন আছেন",
+      "exPron": "AP-ni KE-mon A-chen"
+    },
+    {
+      "topic": "No articles",
+      "detail": "There is no 'a' or 'the'. Use এক (one) or attach the classifier -টা/-টি to the noun.",
+      "ex": "একটা বই",
+      "exPron": "EK-ta boi"
+    },
+    {
+      "topic": "Honorific verb forms",
+      "detail": "To show respect to one person, use the honorific (apni) verb form; this doubles as the plural-respect form.",
+      "ex": "তিনি আসেন",
+      "exPron": "TI-ni A-shen"
+    },
+    {
+      "topic": "To be / to have",
+      "detail": "আছে (ache) means 'is present' or 'have'; possession uses the possessor + আছে.",
+      "ex": "আমার সময় আছে",
+      "exPron": "AH-mar SHO-moy A-che"
+    },
+    {
+      "topic": "Pronoun and possessive",
+      "detail": "আমি (I) becomes আমার (my/mine); the possessive is a fixed form placed before the noun.",
+      "ex": "আমার নাম",
+      "exPron": "AH-mar nam"
+    },
+    {
+      "topic": "Adjectives before noun",
+      "detail": "Adjectives come BEFORE the noun and never change form (invariable).",
+      "ex": "বড় শহর",
+      "exPron": "BO-ro SHO-hor"
+    },
+    {
+      "topic": "Plurals -রা / -গুলো",
+      "detail": "Plural for people uses -রা (-ra); for things use -গুলো (-gulo). Often the noun is left unmarked.",
+      "ex": "ছেলেরা / বইগুলো",
+      "exPron": "CHE-le-ra / boi-GU-lo"
+    }
+  ],
+  "expressions": [
+    {
+      "en": "Of course!",
+      "t": "অবশ্যই!",
+      "pron": "OB-oshshoi",
+      "st": "verified"
+    },
+    {
+      "en": "Really?",
+      "t": "সত্যি?",
+      "pron": "SHOT-ti",
+      "st": "verified"
+    },
+    {
+      "en": "Me too",
+      "t": "আমিও",
+      "pron": "AH-mio",
+      "st": "verified"
+    },
+    {
+      "en": "I agree",
+      "t": "আমি একমত",
+      "pron": "AH-mi EK-mot",
+      "st": "verified"
+    },
+    {
+      "en": "I don't know",
+      "t": "আমি জানি না",
+      "pron": "AH-mi JA-ni na",
+      "st": "verified"
+    },
+    {
+      "en": "I think so",
+      "t": "আমার তাই মনে হয়",
+      "pron": "AH-mar tai MO-ne hoy",
+      "st": "verified"
+    },
+    {
+      "en": "It depends",
+      "t": "নির্ভর করে",
+      "pron": "NIR-bhor KO-re",
+      "st": "verified"
+    },
+    {
+      "en": "Roughly / more or less",
+      "t": "মোটামুটি",
+      "pron": "mo-ta-MU-ti",
+      "st": "verified"
+    },
+    {
+      "en": "Don't worry",
+      "t": "চিন্তা করবেন না",
+      "pron": "CHIN-ta kor-ben na",
+      "st": "verified"
+    },
+    {
+      "en": "Never mind / it's ok",
+      "t": "কিছু মনে করবেন না",
+      "pron": "KI-chu MO-ne kor-ben na",
+      "st": "verified"
+    },
+    {
+      "en": "What a shame",
+      "t": "কী দুঃখের কথা",
+      "pron": "ki DUK-kher KO-tha",
+      "st": "verified"
+    },
+    {
+      "en": "Great!",
+      "t": "দারুণ!",
+      "pron": "DA-run",
+      "st": "verified"
+    },
+    {
+      "en": "Good luck",
+      "t": "শুভকামনা",
+      "pron": "SHU-bho-kam-na",
+      "st": "verified"
+    },
+    {
+      "en": "Congratulations",
+      "t": "অভিনন্দন",
+      "pron": "o-bhi-NON-don",
+      "st": "verified"
+    },
+    {
+      "en": "Welcome",
+      "t": "স্বাগতম",
+      "pron": "SHAG-o-tom",
+      "st": "verified"
+    },
+    {
+      "en": "What's wrong?",
+      "t": "কী হয়েছে?",
+      "pron": "ki HO-ye-che",
+      "st": "verified"
+    },
+    {
+      "en": "Maybe",
+      "t": "হয়তো",
+      "pron": "HOY-to",
+      "st": "verified"
+    },
+    {
+      "en": "OK / Alright",
+      "t": "ঠিক আছে",
+      "pron": "thik A-che",
+      "st": "verified"
+    },
+    {
+      "en": "Let's go!",
+      "t": "চলুন!",
+      "pron": "CHO-lun",
+      "st": "verified"
+    },
+    {
+      "en": "Hurry up!",
+      "t": "তাড়াতাড়ি করুন!",
+      "pron": "ta-ra-TA-ri KO-run",
+      "st": "verified"
+    },
+    {
+      "en": "Calm down",
+      "t": "শান্ত হোন",
+      "pron": "SHAN-to hon",
+      "st": "verified"
+    },
+    {
+      "en": "No problem",
+      "t": "কোনো সমস্যা নেই",
+      "pron": "KO-no SHO-mos-sha nei",
+      "st": "verified"
+    },
+    {
+      "en": "Thank you",
+      "t": "ধন্যবাদ",
+      "pron": "DHON-no-bad",
+      "st": "verified"
+    },
+    {
+      "en": "You're welcome",
+      "t": "আপনাকে স্বাগতম",
+      "pron": "ap-na-ke SHAG-o-tom",
+      "st": "verified"
+    },
+    {
+      "en": "Sorry / excuse me",
+      "t": "দুঃখিত",
+      "pron": "DUK-khi-to",
+      "st": "verified"
+    }
+  ],
+  "questions": [
+    {
+      "en": "How much is it?",
+      "t": "এটার দাম কত?",
+      "pron": "e-tar dam KO-to",
+      "st": "verified"
+    },
+    {
+      "en": "Where is the bathroom?",
+      "t": "বাথরুম কোথায়?",
+      "pron": "BATH-rum ko-THAY",
+      "st": "verified"
+    },
+    {
+      "en": "Where is...?",
+      "t": "... কোথায়?",
+      "pron": "ko-THAY",
+      "st": "verified"
+    },
+    {
+      "en": "Do you have...?",
+      "t": "আপনার কাছে ... আছে?",
+      "pron": "ap-nar KA-che ... A-che",
+      "st": "verified"
+    },
+    {
+      "en": "What is this?",
+      "t": "এটা কী?",
+      "pron": "e-ta ki",
+      "st": "verified"
+    },
+    {
+      "en": "What time is it?",
+      "t": "এখন কটা বাজে?",
+      "pron": "E-khon KO-ta BA-je",
+      "st": "verified"
+    },
+    {
+      "en": "How do I get to...?",
+      "t": "... কীভাবে যাব?",
+      "pron": "ki-BHA-be JA-bo",
+      "st": "verified"
+    },
+    {
+      "en": "Is it far?",
+      "t": "এটা কি দূরে?",
+      "pron": "e-ta ki DU-re",
+      "st": "verified"
+    },
+    {
+      "en": "Can you help me?",
+      "t": "আপনি কি আমাকে সাহায্য করতে পারবেন?",
+      "pron": "AP-ni ki a-ma-ke SHA-haj-jo kor-te par-ben",
+      "st": "verified"
+    },
+    {
+      "en": "Do you speak English?",
+      "t": "আপনি কি ইংরেজি বলেন?",
+      "pron": "AP-ni ki ING-re-ji BO-len",
+      "st": "verified"
+    },
+    {
+      "en": "Where can I get a taxi?",
+      "t": "আমি কোথায় ট্যাক্সি পাব?",
+      "pron": "AH-mi ko-THAY TAK-si PA-bo",
+      "st": "verified"
+    },
+    {
+      "en": "The bill, please?",
+      "t": "বিলটা দিন",
+      "pron": "BIL-ta din",
+      "st": "verified"
+    },
+    {
+      "en": "Can I pay by card?",
+      "t": "আমি কি কার্ডে দিতে পারি?",
+      "pron": "AH-mi ki KAR-de DI-te PA-ri",
+      "st": "verified"
+    },
+    {
+      "en": "Is there wifi?",
+      "t": "এখানে কি ওয়াইফাই আছে?",
+      "pron": "e-KHA-ne ki WAI-fai A-che",
+      "st": "verified"
+    },
+    {
+      "en": "What's your name?",
+      "t": "আপনার নাম কী?",
+      "pron": "ap-nar nam ki",
+      "st": "verified"
+    },
+    {
+      "en": "How much per night?",
+      "t": "প্রতি রাতে কত?",
+      "pron": "PRO-ti RA-te KO-to",
+      "st": "verified"
+    },
+    {
+      "en": "Where is the bus station?",
+      "t": "বাস স্ট্যান্ড কোথায়?",
+      "pron": "bas STAND ko-THAY",
+      "st": "verified"
+    },
+    {
+      "en": "Can you take a photo?",
+      "t": "আপনি কি একটা ছবি তুলতে পারবেন?",
+      "pron": "AP-ni ki EK-ta CHO-bi TUL-te par-ben",
+      "st": "verified"
+    },
+    {
+      "en": "What do you recommend?",
+      "t": "আপনি কী পরামর্শ দেবেন?",
+      "pron": "AP-ni ki po-ra-MOR-sho DE-ben",
+      "st": "verified"
+    },
+    {
+      "en": "I would like...",
+      "t": "আমি ... চাই",
+      "pron": "AH-mi ... chai",
+      "st": "verified"
+    }
+  ]
+}
