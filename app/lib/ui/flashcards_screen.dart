@@ -250,7 +250,7 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
     if (!widget.lang.startsWith('th')) {
       return Text(glyph,
           style: TextStyle(
-              color: T.text, fontSize: 34, fontWeight: FontWeight.w700));
+              color: T.text, fontSize: 46, fontWeight: FontWeight.w700));
     }
     return ValueListenableBuilder<String>(
       valueListenable: widget.prefs.thaiScript,
@@ -260,7 +260,7 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
             style: TextStyle(
                 fontFamily: font,
                 color: dominant ? T.text : T.subtext,
-                fontSize: dominant ? 34 : 21,
+                fontSize: dominant ? 44 : 27,
                 fontWeight: dominant ? FontWeight.w700 : FontWeight.w600));
         final Widget looped = form('NotoSansThaiLooped', !modernDominant);
         final Widget modern = form('NotoSansThai', modernDominant);
@@ -420,31 +420,10 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
                 child: Center(
+                  // Just the letter — big and uniform across every card. Tap the
+                  // tile to hear it; no labels clutter the grid.
                   child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        _alphaGlyph(a.glyph),
-                        if (a.sound.isNotEmpty)
-                          Padding(
-                            padding: const EdgeInsets.only(top: 2),
-                            child: Text(a.sound,
-                                style: TextStyle(
-                                    color: T.fg(_c),
-                                    fontSize: 15,
-                                    fontWeight: FontWeight.w800)),
-                          ),
-                        Text(a.pron,
-                            style: TextStyle(
-                                color: T.subtext, fontSize: 12)),
-                        if (a.exMeaning.isNotEmpty)
-                          Text(gloss(a.gl, a.exMeaning, I18n.lang),
-                              style: TextStyle(
-                                  color: T.subtext, fontSize: 11)),
-                      ],
-                    ),
-                  ),
+                      fit: BoxFit.scaleDown, child: _alphaGlyph(a.glyph)),
                 ),
               ),
             );
