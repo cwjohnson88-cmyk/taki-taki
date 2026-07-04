@@ -48,6 +48,10 @@ class HomeHubScreen extends StatelessWidget {
     if (code == null) return;
     if (mine) {
       await machine.setMyLang(code);
+      // Changing "I speak" here must switch the whole UI language live, exactly
+      // like the Settings picker does (setNativeLang reloads the i18n overlay and
+      // bumps the uiLang notifier that main.dart rebuilds on).
+      await prefs.setNativeLang(code);
     } else {
       await machine.setTheirLang(code);
     }

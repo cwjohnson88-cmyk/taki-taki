@@ -595,6 +595,11 @@ Future<List<String>?> takiMultiLanguageSheet(
   Color accent = T.indigo,
 }) {
   final Set<String> chosen = selected.toSet();
+  // Alphabetical by the name shown (localized to the current UI language).
+  final List<AppLanguage> langs = kSupportedLanguages.toList()
+    ..sort((a, b) => languageLabel(a.code)
+        .toLowerCase()
+        .compareTo(languageLabel(b.code).toLowerCase()));
   return showModalBottomSheet<List<String>>(
     context: context,
     backgroundColor: T.surface,
@@ -653,10 +658,10 @@ Future<List<String>?> takiMultiLanguageSheet(
                   Flexible(
                     child: ListView.separated(
                       padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
-                      itemCount: kSupportedLanguages.length,
+                      itemCount: langs.length,
                       separatorBuilder: (_, __) => const SizedBox(height: 6),
                       itemBuilder: (BuildContext c, int i) {
-                        final AppLanguage l = kSupportedLanguages[i];
+                        final AppLanguage l = langs[i];
                         final bool on = chosen.contains(l.code);
                         return Material(
                           color: on ? accent.withValues(alpha: 0.10) : T.surface,
@@ -737,7 +742,11 @@ Future<String?> takiLanguageSheet(
 }) {
   final List<AppLanguage> langs = kSupportedLanguages
       .where((l) => only == null || only.contains(l.code))
-      .toList();
+      .toList()
+    // Alphabetical by the name shown (localized to the current UI language).
+    ..sort((a, b) => languageLabel(a.code)
+        .toLowerCase()
+        .compareTo(languageLabel(b.code).toLowerCase()));
   return showModalBottomSheet<String>(
     context: context,
     backgroundColor: T.surface,

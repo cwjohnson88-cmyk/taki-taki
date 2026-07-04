@@ -36,14 +36,15 @@ class I18n {
   /// Load the English base (always) and the [code] overlay (if not English and
   /// a bundle exists). Safe to call again when the language changes.
   static Future<void> load(String? code) async {
-    _base = await _read('en');
-    _all['en'] = _base;
+    // Reuse the in-memory cache so switching languages is INSTANT after the
+    // first load — never re-read a bundle from assets that we already have.
+    _base = _all['en'] ??= await _read('en');
     final String c = _norm(code);
     if (c == 'en') {
       _over = const <String, String>{};
       _lang = 'en';
     } else {
-      final Map<String, String> o = await _read(c);
+      final Map<String, String> o = _all[c] ??= await _read(c);
       _over = o;
       _lang = o.isEmpty ? 'en' : c;
     }
