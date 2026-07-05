@@ -32,9 +32,13 @@ class AlphabetCard {
 }
 
 class NumberCard {
-  const NumberCard(this.value, this.word, this.pron);
+  const NumberCard(this.value, this.word, this.pron, [this.pronLoc = const {}]);
   final int value;
   final String word, pron;
+  // UI-language code -> how to pronounce this number, written in that language's
+  // own script (e.g. Thai "nèung" as Arabic phonetics for an Arabic learner).
+  // Falls back to [pron] (Latin) when a UI language has no entry.
+  final Map<String, String> pronLoc;
 }
 
 class VocabCard {
@@ -176,7 +180,7 @@ class LanguagePack {
       numbers: list('numbers')
           .map((e) => NumberCard(
               (e['v'] is int) ? e['v'] as int : int.tryParse(_s(e, 'v')) ?? 0,
-              _s(e, 'w'), _s(e, 'pron')))
+              _s(e, 'w'), _s(e, 'pron'), _m(e, 'pl') ?? const <String, String>{}))
           .toList(),
       vocab: list('vocab')
           .map((e) => VocabCard(_s(e, 'deck'), _s(e, 'en'), _s(e, 't'),

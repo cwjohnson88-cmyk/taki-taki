@@ -314,8 +314,12 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
   /// The TARGET language's digit set (the pack being studied).
   String? _numeralSet() => _numeralSetForLang(widget.lang);
 
-  /// [value] written in [code]'s own digit glyphs (Western if it has none).
+  /// [value] written in [code]'s own numerals (Western if it has none). CJK
+  /// languages use their compositional character numerals; positional-digit
+  /// scripts (Thai/Arabic/…) map digit-by-digit.
   static String _numeralsInLang(int value, String code) {
+    final String? cjk = _cjkNumeral(value, code);
+    if (cjk != null) return cjk;
     final String? set = _numeralSetForLang(code);
     if (set == null) return value.toString();
     return value.toString().split('').map((String c) {
@@ -323,6 +327,64 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
       return d == null ? c : set[d];
     }).join();
   }
+
+  // CJK numerals are compositional (十/百/千/万, NOT a positional digit set), so
+  // they can't use [_numeralSets]. Config: 10 digit glyphs, unit glyphs
+  // [十,百,千], myriad (万), and whether to keep the leading 一. zh writes 一百 /
+  // 一千 (keepOne); ja/ko write 百 / 백. All drop it before 十 (十, not 一十).
+  static const Map<String, List<Object>> _cjkNum = <String, List<Object>>{
+    'zh': <Object>['〇一二三四五六七八九', <String>['十', '百', '千'], '万', true],
+    'ja': <Object>['〇一二三四五六七八九', <String>['十', '百', '千'], '万', false],
+    'ko': <Object>['영일이삼사오육칠팔구', <String>['십', '백', '천'], '만', false],
+  };
+
+  /// [value] in the CJK character numerals of [code] (zh/ja/ko), or null if
+  /// [code] isn't CJK. Handles the compositional 十/百/千/万 structure.
+  static String? _cjkNumeral(int value, String code) {
+    final List<Object>? cfg = _cjkNum[code];
+    if (cfg == null) return null;
+    final String digits = cfg[0] as String;
+    final List<String> units = cfg[1] as List<String>; // [十,百,千]
+    final String myriad = cfg[2] as String;
+    final bool keepOne = cfg[3] as bool;
+    if (value == 0) return digits[0];
+    String group(int n) {
+      // n in 0..9999 -> characters (no myriad).
+      final String s = n.toString().padLeft(4, '0');
+      final StringBuffer b = StringBuffer();
+      for (int i = 0; i < 4; i++) {
+        final int d = int.parse(s[i]);
+        if (d == 0) continue;
+        final int pos = 3 - i; // 3=千, 2=百, 1=十, 0=ones
+        if (pos == 0) {
+          b.write(digits[d]);
+        } else if (d == 1 && (pos == 1 || !keepOne)) {
+          b.write(units[pos - 1]); // 十/百/千 with no leading 一
+        } else {
+          b.write(digits[d]);
+          b.write(units[pos - 1]);
+        }
+      }
+      return b.toString();
+    }
+
+    final int hi = value ~/ 10000;
+    final int lo = value % 10000;
+    final StringBuffer out = StringBuffer();
+    if (hi > 0) {
+      out.write(group(hi));
+      out.write(myriad);
+    }
+    if (lo > 0) out.write(group(lo));
+    return out.toString();
+  }
+
+  /// A stable id for a language's numeral SYSTEM, so we can tell whether two
+  /// languages render numbers the same way (→ hide the redundant second column).
+  /// CJK languages each get their own id (一 vs 일 differ); positional-digit
+  /// languages get their glyph set; everything else is 'western'.
+  static String _numSys(String code) =>
+      _cjkNum.containsKey(code) ? code : (_numeralSetForLang(code) ?? 'western');
 
   /// A Numbers card. Columns that line up in straight vertical stripes: the
   /// LEARNER's own numeral (Western for English/Spanish, ۱ for Farsi, ๑ for
@@ -336,10 +398,12 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
         TextStyle(color: T.text, fontSize: 26, fontWeight: FontWeight.w700);
     // Second numeral column only when the target's digits differ from the
     // learner's (else it's a redundant copy — English↔Spanish, Arabic↔Arabic…).
-    final bool hasTarget =
-        _numeralSetForLang(I18n.lang) != _numeralSetForLang(widget.lang);
+    final bool hasTarget = _numSys(I18n.lang) != _numSys(widget.lang);
     final String refNum = _numeralsInLang(n.value, I18n.lang);
     final String tgtNum = hasTarget ? _numeralsInLang(n.value, widget.lang) : '';
+    // Pronunciation in the LEARNER's own script when we have it, else the Latin
+    // romanization the pack ships with.
+    final String pron = n.pronLoc[I18n.lang] ?? n.pron;
 
     Widget numCol(String text, {String? family}) => SizedBox(
           width: 74,
@@ -390,8 +454,8 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
                             color: T.text,
                             fontSize: 19,
                             fontWeight: FontWeight.w700)),
-                    if (n.pron.isNotEmpty)
-                      Text(n.pron,
+                    if (pron.isNotEmpty)
+                      Text(pron,
                           style: TextStyle(color: T.subtext, fontSize: 13)),
                   ],
                 ),
