@@ -281,11 +281,48 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
   /// recognize digits on real signage, menus, and prices.
   static const Map<String, String> _numeralSets = <String, String>{
     'thai': '๐๑๒๓๔๕๖๗๘๙',
-    'arabic': '٠١٢٣٤٥٦٧٨٩', // Arabic-Indic
+    'arabic': '٠١٢٣٤٥٦٧٨٩', // Arabic-Indic (Arabic)
+    'persian': '۰۱۲۳۴۵۶۷۸۹', // Extended Arabic-Indic (Persian, Urdu)
     'devanagari': '०१२३४५६७८९',
     'khmer': '០១២៣៤៥៦៧៨៩',
     'bengali': '০১২৩৪৫৬৭৮৯',
   };
+
+  /// The digit glyphs a language writes numbers with (null → plain Western
+  /// digits). Keyed by LANGUAGE CODE, not script, because Persian & Urdu share
+  /// the "arabic" script but write digits with the Persian glyphs (۰-۹), not
+  /// Arabic-Indic (٠-٩).
+  static String? _numeralSetForLang(String code) {
+    switch (code) {
+      case 'fa':
+      case 'ur':
+        return _numeralSets['persian'];
+      case 'ar':
+        return _numeralSets['arabic'];
+      case 'th':
+        return _numeralSets['thai'];
+      case 'hi':
+        return _numeralSets['devanagari'];
+      case 'bn':
+        return _numeralSets['bengali'];
+      case 'km':
+        return _numeralSets['khmer'];
+    }
+    return null;
+  }
+
+  /// The TARGET language's digit set (the pack being studied).
+  String? _numeralSet() => _numeralSetForLang(widget.lang);
+
+  /// [value] written in [code]'s own digit glyphs (Western if it has none).
+  static String _numeralsInLang(int value, String code) {
+    final String? set = _numeralSetForLang(code);
+    if (set == null) return value.toString();
+    return value.toString().split('').map((String c) {
+      final int? d = int.tryParse(c);
+      return d == null ? c : set[d];
+    }).join();
+  }
 
   /// The native-script rendering of [value] (e.g. 10 → ๑๐ for Thai), or null
   /// when the pack's script uses plain Western digits (no separate column).
@@ -295,60 +332,29 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
   /// last digit lands on the last digit of a four-digit number (1000) — they
   /// grow leftward, toward the word. For Thai it follows the looped/modern pref.
   Widget? _nativeNumeral(int value) {
-    final String? set = _numeralSets[(_pack?.script ?? '').toLowerCase()];
+    final String? set = _numeralSet();
     if (set == null) return null;
-    String toNative(int v) {
-      final StringBuffer sb = StringBuffer();
-      for (final String ch in v.toString().split('')) {
-        final int? d = int.tryParse(ch);
-        sb.write(d == null ? ch : set[d]);
-      }
-      return sb.toString();
-    }
-
-    final String s = toNative(value);
-    final String ref = toNative(1000); // 4-digit reference (1000's right edge)
-    TextStyle style(String? family) => TextStyle(
-        fontFamily: family,
-        color: T.text,
-        fontSize: 26,
-        fontWeight: FontWeight.w700);
-    // A Stack sized (via an invisible 4-digit sizer) to one 4-digit-number wide,
-    // pinned to the shared column. The numeral is Positioned: ≤4-digit at the
-    // column's left edge; 5+ digit shifted LEFT by (its width − the 4-digit
-    // width) so its final digit lands on a 4-digit number's final digit, growing
-    // toward the word. Clip.none lets it paint past the box without an error.
+    final String s = _numeralsInLang(value, widget.lang);
+    // Fixed-width column with the digits pinned to the START edge — LEFT in LTR,
+    // RIGHT in RTL — so every row lines up in a straight column and the whole
+    // numbers grid mirrors cleanly for RTL scripts (Persian/Arabic/Urdu). The
+    // lone 7-digit value (1,000,000) scales down to fit.
     Widget cell(String? family) {
-      final TextStyle st = style(family);
-      double left = 0;
-      if (s.length > ref.length) {
-        final TextPainter tpRef = TextPainter(
-            text: TextSpan(text: ref, style: st),
-            textDirection: TextDirection.ltr)
-          ..layout();
-        final TextPainter tpS = TextPainter(
-            text: TextSpan(text: s, style: st),
-            textDirection: TextDirection.ltr)
-          ..layout();
-        left = tpRef.width - tpS.width; // negative → onto 1000's final digit
-        tpRef.dispose();
-        tpS.dispose();
-      }
-      return Stack(
-        clipBehavior: Clip.none,
-        alignment: Alignment.centerLeft,
-        children: <Widget>[
-          Opacity(
-              opacity: 0,
-              child: Text(ref, style: st, maxLines: 1, softWrap: false)),
-          Positioned(
-            left: left,
-            top: 0,
-            bottom: 0,
-            child: Center(
-                child: Text(s, style: st, maxLines: 1, softWrap: false)),
+      final TextStyle st = TextStyle(
+          fontFamily: family,
+          color: T.text,
+          fontSize: 26,
+          fontWeight: FontWeight.w700);
+      return SizedBox(
+        width: 76,
+        child: Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: AlignmentDirectional.centerStart,
+            child: Text(s, maxLines: 1, softWrap: false, style: st),
           ),
-        ],
+        ),
       );
     }
 
@@ -362,6 +368,27 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
     return cell(null);
   }
 
+  /// The per-pack descriptive section labels (grammarLabel / pronLabel from
+  /// meta.json) are English by design; map the known ones to i18n keys so the
+  /// tab reads in the UI language instead of English. Falls back to the raw
+  /// label for anything unmapped.
+  static const Map<String, String> _sectionLabelKeys = <String, String>{
+    'Grammar': 'fc_grammar',
+    'Gender': 'fc_gender',
+    'Sounds': 'fc_sounds',
+    'Tones': 'fc_tones',
+    'Particles': 'fc_particles',
+    'Politeness': 'fc_politeness',
+    'Suffixes': 'fc_suffixes',
+    'Word forms': 'fc_wordForms',
+    'Measure words': 'fc_measureWords',
+    'Pinyin & tones': 'fc_pinyinTones',
+  };
+  String _sectionLabel(String packLabel) {
+    final String? k = _sectionLabelKeys[packLabel];
+    return k != null ? tr(k) : packLabel;
+  }
+
   Widget _sectionBar(LanguagePack p) {
     final List<MapEntry<_Section, String>> labels = <MapEntry<_Section, String>>[
       if (p.alphabet.isNotEmpty) MapEntry(_Section.alphabet, tr('fc_alphabet')),
@@ -373,8 +400,10 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
         MapEntry(_Section.questions, tr('fc_questions')),
       if (p.classifiers.isNotEmpty)
         MapEntry(_Section.classifiers, tr('fc_classifiers')),
-      if (p.grammar.isNotEmpty) MapEntry(_Section.grammar, p.grammarLabel),
-      if (p.pronunciation.isNotEmpty) MapEntry(_Section.tones, p.pronLabel),
+      if (p.grammar.isNotEmpty)
+        MapEntry(_Section.grammar, _sectionLabel(p.grammarLabel)),
+      if (p.pronunciation.isNotEmpty)
+        MapEntry(_Section.tones, _sectionLabel(p.pronLabel)),
       // Thai only: the tone-rules reference chart.
       if (widget.lang.startsWith('th'))
         MapEntry(_Section.toneChart, tr('fc_toneChart')),
@@ -434,7 +463,7 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
           NumberLab(
             lang: widget.lang,
             prefs: widget.prefs,
-            numeralSet: _numeralSets[p.script.toLowerCase()],
+            numeralSet: _numeralSet(),
             accent: _c,
             speak: _speakRaw,
           ),
@@ -442,7 +471,9 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
             final NumberCard n = e.value;
             final String key = 'n${e.key}';
             return _rowCard(
-              big: '${n.value}',
+              // Reference digit in the LEARNER's own numerals (Farsi ۱ for a
+              // Farsi user, ๑ for Thai, plain 1 for Western) — never a foreign set.
+              big: _numeralsInLang(n.value, I18n.lang),
               bigWidth: 96,
               target: n.word,
               pron: n.pron,
@@ -452,6 +483,9 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
             );
           }),
         ];
+        // Natural direction: the reference digit (learner's numerals) sits on the
+        // reading-start side and the target numeral on the far side — so RTL
+        // languages (Persian/Arabic/Urdu) get the Thai layout mirrored.
         return _list(items);
       case _Section.words:
         final List<Widget> items = <Widget>[];
@@ -642,10 +676,10 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
                 SizedBox(
                   width: bigWidth,
                   child: Align(
-                    alignment: Alignment.centerLeft,
+                    alignment: AlignmentDirectional.centerStart,
                     child: FittedBox(
                       fit: BoxFit.scaleDown,
-                      alignment: Alignment.centerLeft,
+                      alignment: AlignmentDirectional.centerStart,
                       child: Text(big,
                           maxLines: 1,
                           softWrap: false,
@@ -673,7 +707,7 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
                 SizedBox(width: 96, child: info),
                 Expanded(
                   child: Align(
-                    alignment: Alignment.centerLeft,
+                    alignment: AlignmentDirectional.centerStart,
                     child: trailing,
                   ),
                 ),
