@@ -596,7 +596,7 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
             items.add(_rowCard(
               target: v.target,
               en: gloss(v.gl, v.en, I18n.lang),
-              pron: v.pron,
+              pron: v.pronLoc?[I18n.lang] ?? v.pron,
               selected: _playingKey == key,
               onTap: () => _say(key, v.target),
             ));
@@ -610,7 +610,7 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
           return _rowCard(
             target: x.target,
             en: gloss(x.gl, x.en, I18n.lang),
-            pron: x.pron,
+            pron: x.pronLoc?[I18n.lang] ?? x.pron,
             selected: _playingKey == key,
             onTap: () => _say(key, x.target),
           );
@@ -622,7 +622,7 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
           return _rowCard(
             target: x.target,
             en: gloss(x.gl, x.en, I18n.lang),
-            pron: x.pron,
+            pron: x.pronLoc?[I18n.lang] ?? x.pron,
             selected: _playingKey == key,
             onTap: () => _say(key, x.target),
           );
@@ -648,7 +648,7 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
           return _rowCard(
             big: c.classifier,
             en: gloss(c.gl, c.use, I18n.lang),
-            pron: c.pron,
+            pron: c.pronLoc?[I18n.lang] ?? c.pron,
             sub: c.ex.isEmpty ? null : '${c.ex}  (${gloss(c.gl2, c.exEn, I18n.lang)})',
             selected: _playingKey == key,
             onTap: () => _say(key, c.ex.isEmpty ? c.classifier : c.ex),

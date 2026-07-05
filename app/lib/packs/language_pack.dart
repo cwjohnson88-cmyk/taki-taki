@@ -20,9 +20,10 @@ String gloss(Map<String, String>? g, String english, String lang) =>
 class AlphabetCard {
   const AlphabetCard(this.glyph, this.name, this.pron, this.sound, this.exWord,
       this.exMeaning,
-      {this.gl, this.say = ''});
+      {this.gl, this.say = '', this.pronLoc});
   final String glyph, name, pron, sound, exWord, exMeaning;
   final Map<String, String>? gl; // exMeaning translations
+  final Map<String, String>? pronLoc; // letter-name pron in the UI's own script
 
   /// Optional TTS override for the letter name. When a lone consonant expands
   /// to its full spoken name AND the pack's [name] also appends the mnemonic
@@ -43,17 +44,19 @@ class NumberCard {
 
 class VocabCard {
   const VocabCard(this.deck, this.en, this.target, this.pron, this.example,
-      {this.gl});
+      {this.gl, this.pronLoc});
   final String deck, en, target, pron, example;
   final Map<String, String>? gl; // en (meaning) translations
+  final Map<String, String>? pronLoc; // pron in the UI's own script
 }
 
 class ClassifierCard {
   const ClassifierCard(this.classifier, this.pron, this.use, this.ex, this.exEn,
-      {this.gl, this.gl2});
+      {this.gl, this.gl2, this.pronLoc});
   final String classifier, pron, use, ex, exEn;
   final Map<String, String>? gl; // use
   final Map<String, String>? gl2; // exEn
+  final Map<String, String>? pronLoc; // pron in the UI's own script
 }
 
 class CultureNote {
@@ -83,9 +86,11 @@ class GrammarNote {
 }
 
 class ExpressionCard {
-  const ExpressionCard(this.en, this.target, this.pron, this.status, {this.gl});
+  const ExpressionCard(this.en, this.target, this.pron, this.status,
+      {this.gl, this.pronLoc});
   final String en, target, pron, status;
   final Map<String, String>? gl; // en (meaning) translations
+  final Map<String, String>? pronLoc; // pron in the UI's own script
 }
 
 class LanguagePack {
@@ -175,7 +180,8 @@ class LanguagePack {
               _s((e['ex'] ?? {}) as Map, 'w'),
               _s((e['ex'] ?? {}) as Map, 'm'),
               gl: _m(e, 'gl'),
-              say: _s(e, 'say')))
+              say: _s(e, 'say'),
+              pronLoc: _m(e, 'pl')))
           .toList(),
       numbers: list('numbers')
           .map((e) => NumberCard(
@@ -185,12 +191,12 @@ class LanguagePack {
       vocab: list('vocab')
           .map((e) => VocabCard(_s(e, 'deck'), _s(e, 'en'), _s(e, 't'),
               _s(e, 'pron'), _s(e, 'ex'),
-              gl: _m(e, 'gl')))
+              gl: _m(e, 'gl'), pronLoc: _m(e, 'pl')))
           .toList(),
       classifiers: list('classifiers')
           .map((e) => ClassifierCard(_s(e, 'c'), _s(e, 'pron'), _s(e, 'use'),
               _s(e, 'ex'), _s(e, 'exEn'),
-              gl: _m(e, 'gl'), gl2: _m(e, 'gl2')))
+              gl: _m(e, 'gl'), gl2: _m(e, 'gl2'), pronLoc: _m(e, 'pl')))
           .toList(),
       grammar: list('grammar')
           .map((e) => GrammarNote(_s(e, 'topic'), _s(e, 'detail'), _s(e, 'ex'),
@@ -200,12 +206,12 @@ class LanguagePack {
       expressions: list('expressions')
           .map((e) => ExpressionCard(
               _s(e, 'en'), _s(e, 't'), _s(e, 'pron'), _s(e, 'st'),
-              gl: _m(e, 'gl')))
+              gl: _m(e, 'gl'), pronLoc: _m(e, 'pl')))
           .toList(),
       questions: list('questions')
           .map((e) => ExpressionCard(
               _s(e, 'en'), _s(e, 't'), _s(e, 'pron'), _s(e, 'st'),
-              gl: _m(e, 'gl')))
+              gl: _m(e, 'gl'), pronLoc: _m(e, 'pl')))
           .toList(),
       culture: list('culture')
           .map((e) => CultureNote(_s(e, 'topic'), _s(e, 'tip'),
