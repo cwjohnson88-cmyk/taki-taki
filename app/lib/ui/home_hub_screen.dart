@@ -152,7 +152,12 @@ class HomeHubScreen extends StatelessWidget {
                   tr('youSpeak'), languageLabel(machine.myLang),
                   () => _pickLanguage(context, mine: true))),
           InkWell(
-            onTap: machine.swapLanguages,
+            onTap: () async {
+              machine.swapLanguages();
+              // The new "I speak" language becomes the UI language, live — same
+              // as choosing it in the picker or Settings.
+              await prefs.setNativeLang(machine.myLang);
+            },
             borderRadius: BorderRadius.circular(12),
             child: Container(
               width: 40,
