@@ -324,48 +324,94 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
     }).join();
   }
 
-  /// The native-script rendering of [value] (e.g. 10 → ๑๐ for Thai), or null
-  /// when the pack's script uses plain Western digits (no separate column).
-  ///
-  /// Layout: numbers of up to four digits sit LEFT-aligned on the shared column
-  /// (single digits line up). Numbers of five+ digits are RIGHT-aligned so their
-  /// last digit lands on the last digit of a four-digit number (1000) — they
-  /// grow leftward, toward the word. For Thai it follows the looped/modern pref.
-  Widget? _nativeNumeral(int value) {
-    final String? set = _numeralSet();
-    if (set == null) return null;
-    final String s = _numeralsInLang(value, widget.lang);
-    // Fixed-width column with the digits pinned to the START edge — LEFT in LTR,
-    // RIGHT in RTL — so every row lines up in a straight column and the whole
-    // numbers grid mirrors cleanly for RTL scripts (Persian/Arabic/Urdu). The
-    // lone 7-digit value (1,000,000) scales down to fit.
-    Widget cell(String? family) {
-      final TextStyle st = TextStyle(
-          fontFamily: family,
-          color: T.text,
-          fontSize: 26,
-          fontWeight: FontWeight.w700);
-      return SizedBox(
-        width: 76,
-        child: Align(
-          alignment: AlignmentDirectional.centerStart,
-          child: FittedBox(
-            fit: BoxFit.scaleDown,
+  /// A Numbers card. Columns that line up in straight vertical stripes: the
+  /// LEARNER's own numeral (Western for English/Spanish, ۱ for Farsi, ๑ for
+  /// Thai…), the WORD, and — ONLY when the target writes its digits differently —
+  /// the TARGET script's numeral. Directional alignment, so RTL learners
+  /// (Arabic/Persian/Urdu) get the same grid mirrored. English/Western digits
+  /// appear only when a Western-numeral language is actually in the pair.
+  Widget _numberRow(NumberCard n, String key) {
+    final bool selected = _playingKey == key;
+    final TextStyle numStyle =
+        TextStyle(color: T.text, fontSize: 26, fontWeight: FontWeight.w700);
+    // Second numeral column only when the target's digits differ from the
+    // learner's (else it's a redundant copy — English↔Spanish, Arabic↔Arabic…).
+    final bool hasTarget =
+        _numeralSetForLang(I18n.lang) != _numeralSetForLang(widget.lang);
+    final String refNum = _numeralsInLang(n.value, I18n.lang);
+    final String tgtNum = hasTarget ? _numeralsInLang(n.value, widget.lang) : '';
+
+    Widget numCol(String text, {String? family}) => SizedBox(
+          width: 74,
+          child: Align(
             alignment: AlignmentDirectional.centerStart,
-            child: Text(s, maxLines: 1, softWrap: false, style: st),
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: AlignmentDirectional.centerStart,
+              child: Text(text,
+                  maxLines: 1,
+                  softWrap: false,
+                  style: family == null
+                      ? numStyle
+                      : numStyle.copyWith(fontFamily: family)),
+            ),
           ),
-        ),
-      );
+        );
+
+    Widget targetCol() {
+      if (widget.lang.startsWith('th')) {
+        return ValueListenableBuilder<String>(
+          valueListenable: widget.prefs.thaiScript,
+          builder: (BuildContext context, String script, _) => numCol(tgtNum,
+              family: script == 'modern' ? 'NotoSansThai' : 'NotoSansThaiLooped'),
+        );
+      }
+      return numCol(tgtNum);
     }
 
-    if (widget.lang.startsWith('th')) {
-      return ValueListenableBuilder<String>(
-        valueListenable: widget.prefs.thaiScript,
-        builder: (BuildContext context, String script, _) =>
-            cell(script == 'modern' ? 'NotoSansThai' : 'NotoSansThaiLooped'),
-      );
-    }
-    return cell(null);
+    return Container(
+      margin: const EdgeInsets.fromLTRB(14, 0, 14, 10),
+      child: _tapCard(
+        selected: selected,
+        onTap: () => _say(key, n.word),
+        child: Padding(
+          padding: const EdgeInsets.all(13),
+          child: Row(
+            children: <Widget>[
+              numCol(refNum),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Text(n.word,
+                        style: TextStyle(
+                            color: T.text,
+                            fontSize: 19,
+                            fontWeight: FontWeight.w700)),
+                    if (n.pron.isNotEmpty)
+                      Text(n.pron,
+                          style: TextStyle(color: T.subtext, fontSize: 13)),
+                  ],
+                ),
+              ),
+              if (hasTarget) ...<Widget>[
+                const SizedBox(width: 12),
+                targetCol(),
+              ],
+              const SizedBox(width: 10),
+              Icon(
+                  selected
+                      ? Icons.volume_up_rounded
+                      : Icons.volume_up_outlined,
+                  color: T.fg(_c),
+                  size: 24),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 
   /// The per-pack descriptive section labels (grammarLabel / pronLabel from
@@ -467,21 +513,10 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
             accent: _c,
             speak: _speakRaw,
           ),
-          ...p.numbers.asMap().entries.map((e) {
-            final NumberCard n = e.value;
-            final String key = 'n${e.key}';
-            return _rowCard(
-              // Reference digit in the LEARNER's own numerals (Farsi ۱ for a
-              // Farsi user, ๑ for Thai, plain 1 for Western) — never a foreign set.
-              big: _numeralsInLang(n.value, I18n.lang),
-              bigWidth: 96,
-              target: n.word,
-              pron: n.pron,
-              trailing: _nativeNumeral(n.value),
-              selected: _playingKey == key,
-              onTap: () => _say(key, n.word),
-            );
-          }),
+          ...p.numbers
+              .asMap()
+              .entries
+              .map((e) => _numberRow(e.value, 'n${e.key}')),
         ];
         // Natural direction: the reference digit (learner's numerals) sits on the
         // reading-start side and the target numeral on the far side — so RTL
