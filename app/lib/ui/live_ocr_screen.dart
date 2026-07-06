@@ -25,6 +25,7 @@ import '../pipeline/adapters/cloud_vision_ocr.dart';
 import '../pipeline/adapters/frame_to_jpeg.dart';
 import '../pipeline/adapters/google_cloud_translator.dart';
 import '../pipeline/adapters/hybrid_translator.dart';
+import '../pipeline/adapters/slang_gloss_translator.dart';
 import '../pipeline/adapters/language_id.dart';
 import '../pipeline/adapters/live_text_recognizer.dart';
 import '../pipeline/adapters/mlkit_text_recognizer.dart';
@@ -69,11 +70,13 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
   final LanguageId _langId = LanguageId();
   late final CloudVisionOcr _vision = CloudVisionOcr(() => widget.apiKey);
   final OfflineTranslator _offline = OfflineTranslator();
-  late final Translator _translator = HybridTranslator(
+  // SlangGlossTranslator wrap: reading a foreign sign, menu, or a social-media
+  // screenshot full of slang comes back as what it MEANS, not a literal reading.
+  late final Translator _translator = SlangGlossTranslator(HybridTranslator(
     GoogleCloudTranslator(() => widget.apiKey),
     _offline,
     (_) => widget.apiKey.isNotEmpty,
-  );
+  ));
 
   late String _from = widget.theirLang; // the language ON the sign
   late String _into = widget.myLang; // show the translation in my language
