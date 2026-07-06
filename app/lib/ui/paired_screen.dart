@@ -22,6 +22,7 @@ import '../taki.dart';
 import 'taki_ui.dart';
 import '../phrasebook/thai_gender.dart';
 import '../pipeline/adapters/gemini_translator.dart';
+import '../pipeline/adapters/slang_gloss_translator.dart';
 import '../pipeline/adapters/genderizing_translator.dart';
 import '../pipeline/adapters/google_cloud_translator.dart';
 import '../pipeline/adapters/google_cloud_tts.dart';
@@ -89,7 +90,10 @@ class _PairedScreenState extends State<PairedScreen> {
   Gender _peerGender = Gender.male; // learned at handshake (default)
 
   // Translate MY speech into the peer's language, as a $myGender speaker.
-  late final Translator _translator = HybridTranslator(
+  // Slang comprehension wraps the engine: the speaker's whole-utterance slang is
+  // sent to the other phone as its MEANING (in the recipient's language), not a
+  // literal reading; slang inside a sentence gets a compact gloss appended.
+  late final Translator _translator = SlangGlossTranslator(HybridTranslator(
     GeminiTranslator(
       () => widget.prefs.geminiApiKey,
       () => _myGender,
@@ -104,7 +108,7 @@ class _PairedScreenState extends State<PairedScreen> {
       () => _myGender,
     ),
     (tgt) => widget.prefs.geminiApiKey.isNotEmpty && needsLlmForGender(tgt),
-  );
+  ));
 
   StreamSubscription<PeerEvent>? _linkSub;
   StreamSubscription<AsrEvent>? _asrSub;

@@ -20,7 +20,11 @@ import '../languages.dart';
 import '../i18n/i18n.dart';
 import '../taki.dart';
 import 'taki_ui.dart';
+import '../pipeline/adapters/gemini_translator.dart';
 import '../pipeline/adapters/google_cloud_translator.dart';
+import '../pipeline/adapters/slang_gloss_translator.dart';
+import '../net/net_status.dart';
+import '../phrasebook/thai_gender.dart';
 import '../pipeline/adapters/google_cloud_tts.dart';
 import '../pipeline/adapters/hybrid_synthesizer.dart';
 import '../pipeline/adapters/hybrid_translator.dart';
@@ -73,11 +77,24 @@ class _SeminarScreenState extends State<SeminarScreen> {
   // ---- listener ----
   final List<Peer> _found = [];
   String _hostName = '';
-  late final Translator _translator = HybridTranslator(
-    GoogleCloudTranslator(() => widget.prefs.googleApiKey),
-    OfflineTranslator(),
-    (_) => widget.prefs.googleApiKey.isNotEmpty,
-  );
+  // Slang comprehension + a Gemini LLM layer (like Listen): a speaker's slang
+  // comes back as its meaning, not a literal reading. Gemini is 6s-capped and
+  // falls back Google → offline so it can't stall the live captions.
+  late final Translator _translator = SlangGlossTranslator(HybridTranslator(
+    GeminiTranslator(
+      () => widget.prefs.geminiApiKey,
+      () => genderFromString(widget.prefs.ownerGender),
+      () => null, // listening to a speaker — addressee gender n/a
+      timeout: const Duration(seconds: 6),
+    ),
+    HybridTranslator(
+      GoogleCloudTranslator(() => widget.prefs.googleApiKey),
+      OfflineTranslator(),
+      (_) => widget.prefs.googleApiKey.isNotEmpty,
+    ),
+    (_) =>
+        widget.prefs.geminiApiKey.isNotEmpty && NetStatus.instance.isOnline,
+  ));
   late final Synthesizer _synth = HybridSynthesizer(
     GoogleCloudTts(() => widget.prefs.googleApiKey,
         gain: () => widget.prefs.volumeBoost),
