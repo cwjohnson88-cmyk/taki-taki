@@ -16,6 +16,7 @@ import '../i18n/i18n.dart';
 import '../taki.dart';
 import '../pipeline/adapters/file_speech_recognizer.dart';
 import '../pipeline/adapters/google_cloud_translator.dart';
+import '../pipeline/adapters/slang_gloss_translator.dart';
 import '../pipeline/adapters/google_cloud_tts.dart';
 import '../pipeline/adapters/hybrid_synthesizer.dart';
 import '../pipeline/adapters/hybrid_translator.dart';
@@ -65,11 +66,12 @@ class _MessageScreenState extends State<MessageScreen> {
   late final GoogleCloudTranslator _cloudMt =
       GoogleCloudTranslator(() => widget.prefs.googleApiKey);
 
-  late final Translator _translator = HybridTranslator(
+  // Reading a received message is always incoming → slang comes back as meaning.
+  late final Translator _translator = SlangGlossTranslator(HybridTranslator(
     GoogleCloudTranslator(() => widget.prefs.googleApiKey),
     OfflineTranslator(),
     (_) => widget.prefs.googleApiKey.isNotEmpty,
-  );
+  ));
   late final Synthesizer _synth = HybridSynthesizer(
     GoogleCloudTts(() => widget.prefs.googleApiKey,
         gain: () => widget.prefs.volumeBoost),
@@ -219,6 +221,9 @@ class _MessageScreenState extends State<MessageScreen> {
         out = r.text;
         final String? detected = appCodeForMt(r.detectedSource);
         if (detected != null && detected != _into) _from = detected;
+        // Slang comprehension on the auto-detected source (the online path
+        // bypasses the wrapped _translator, so apply the gloss here).
+        out = await SlangGlossTranslator.gloss(text, out, detected ?? _from, _into);
       } else {
         await for (final MtEvent e
             in _translator.translate(text, _from, _into)) {

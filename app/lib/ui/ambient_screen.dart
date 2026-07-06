@@ -14,9 +14,12 @@ import 'package:flutter/material.dart';
 
 import '../app_prefs.dart';
 import '../languages.dart';
+import '../net/net_status.dart';
+import '../phrasebook/thai_gender.dart';
 import '../i18n/i18n.dart';
 import '../taki.dart';
 import 'taki_ui.dart';
+import '../pipeline/adapters/gemini_translator.dart';
 import '../pipeline/adapters/google_cloud_translator.dart';
 import '../pipeline/adapters/google_cloud_tts.dart';
 import '../pipeline/adapters/hybrid_synthesizer.dart';
@@ -73,14 +76,28 @@ class _AmbientScreenState extends State<AmbientScreen> {
   late bool _earbudMic = widget.prefs.listenEarbudMic;
   StreamSubscription<SttPhrase>? _streamSub;
   bool get _useCloud => widget.prefs.googleApiKey.isNotEmpty;
-  // Wrapped in SlangGlossTranslator so overheard STREET speech comes back as what
-  // it MEANS, not a literal translation: whole-utterance slang is overridden with
-  // the curated meaning; slang inside a sentence gets a compact gloss appended.
-  // Local lookup — no latency added to the live subtitle loop.
+  // Two layers of slang understanding for overheard STREET speech:
+  //  • SlangGlossTranslator (outer) — curated lexicon: whole-utterance slang is
+  //    overridden with its meaning, in-sentence slang gets a gloss. Instant,
+  //    offline, no latency.
+  //  • Gemini (top of the engine chain, when a key is set + online) — the LLM
+  //    interprets slang/idioms we HAVEN'T curated into their real meaning instead
+  //    of a literal reading. 6s cap so a slow model can't stall the subtitles;
+  //    it falls back to Google → offline.
   late final Translator _translator = SlangGlossTranslator(HybridTranslator(
-    GoogleCloudTranslator(() => widget.prefs.googleApiKey),
-    OfflineTranslator(),
-    (_) => widget.prefs.googleApiKey.isNotEmpty,
+    GeminiTranslator(
+      () => widget.prefs.geminiApiKey,
+      () => genderFromString(widget.prefs.ownerGender),
+      () => null, // overhearing strangers — addressee gender unknown
+      timeout: const Duration(seconds: 6),
+    ),
+    HybridTranslator(
+      GoogleCloudTranslator(() => widget.prefs.googleApiKey),
+      OfflineTranslator(),
+      (_) => widget.prefs.googleApiKey.isNotEmpty,
+    ),
+    (_) =>
+        widget.prefs.geminiApiKey.isNotEmpty && NetStatus.instance.isOnline,
   ));
   late final Synthesizer _synth = HybridSynthesizer(
     // mixWithOthers: don't grab audio focus, so the read-out doesn't pause the

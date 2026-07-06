@@ -20,6 +20,7 @@ import 'phrasebook/phrasebook.dart';
 import 'phrasebook/thai_gender.dart';
 import 'pipeline/adapters/cloud_turn_recognizer.dart';
 import 'pipeline/adapters/gemini_translator.dart';
+import 'pipeline/adapters/slang_gloss_translator.dart';
 import 'pipeline/adapters/genderizing_translator.dart';
 import 'pipeline/adapters/google_cloud_translator.dart';
 import 'pipeline/adapters/google_cloud_tts.dart';
@@ -147,6 +148,10 @@ class _TranslationAppState extends State<TranslationApp>
         offline: _sherpa, // bundled offline engine, preferred when its pack is installed
         offlineReady: () => _sherpa.isAvailable,
       ),
+      // Slang comprehension wraps the whole stack: when you read the other
+      // person, their street slang comes back as what it MEANS; the myLang guard
+      // leaves your OUTBOUND messages untouched (never glossed at the peer).
+      SlangGlossTranslator(
       // Verified phrasebook first (gender-rendered); else hybrid: cloud when a
       // key is set + reachable, ML Kit offline fallback.
       PhrasebookTranslator(
@@ -178,6 +183,9 @@ class _TranslationAppState extends State<TranslationApp>
               needsLlmForGender(tgt),
         ),
         () => genderFromString(widget.prefs.ownerGender),
+      ),
+      myLang: () =>
+          widget.prefs.nativeLang ?? widget.prefs.myLang ?? 'en',
       ),
       // Real cloud voices (natural male/female per language) when a Google key is
       // set; device TTS otherwise / offline.

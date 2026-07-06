@@ -25,12 +25,16 @@ class GeminiTranslator implements Translator {
     // -flash, not -flash-lite: the lite model frequently 429/503s on the free
     // tier, dropping the gender-aware translation back to plain Google/offline.
     this.model = 'gemini-2.5-flash',
+    // Bounds the worst case on latency-sensitive live loops (Listen subtitles
+    // use a short one so a slow LLM can't stall the feed — it falls back fast).
+    this.timeout = const Duration(seconds: 12),
   });
 
   final String Function() _apiKey;
   final Gender Function() _ownerGender;
   final Gender? Function() _partnerGender;
   final String model;
+  final Duration timeout;
 
   @override
   Stream<MtEvent> translate(
@@ -90,7 +94,7 @@ class GeminiTranslator implements Translator {
                 'thinkingConfig': {'thinkingBudget': 0},
               },
             }))
-        .timeout(const Duration(seconds: 12));
+        .timeout(timeout);
 
     if (resp.statusCode != 200) {
       throw http.ClientException('Gemini ${resp.statusCode}: ${resp.body}');
