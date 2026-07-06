@@ -23,6 +23,7 @@ import '../pipeline/adapters/hybrid_synthesizer.dart';
 import '../pipeline/adapters/hybrid_translator.dart';
 import '../pipeline/adapters/offline_synthesizer.dart';
 import '../pipeline/adapters/offline_translator.dart';
+import '../pipeline/adapters/slang_gloss_translator.dart';
 import '../pipeline/adapters/platform_speech_recognizer.dart';
 import '../pipeline/adapters/streaming_mic_recognizer.dart';
 import '../pipeline/pipeline_events.dart';
@@ -72,11 +73,15 @@ class _AmbientScreenState extends State<AmbientScreen> {
   late bool _earbudMic = widget.prefs.listenEarbudMic;
   StreamSubscription<SttPhrase>? _streamSub;
   bool get _useCloud => widget.prefs.googleApiKey.isNotEmpty;
-  late final Translator _translator = HybridTranslator(
+  // Wrapped in SlangGlossTranslator so overheard STREET speech comes back as what
+  // it MEANS, not a literal translation: whole-utterance slang is overridden with
+  // the curated meaning; slang inside a sentence gets a compact gloss appended.
+  // Local lookup — no latency added to the live subtitle loop.
+  late final Translator _translator = SlangGlossTranslator(HybridTranslator(
     GoogleCloudTranslator(() => widget.prefs.googleApiKey),
     OfflineTranslator(),
     (_) => widget.prefs.googleApiKey.isNotEmpty,
-  );
+  ));
   late final Synthesizer _synth = HybridSynthesizer(
     // mixWithOthers: don't grab audio focus, so the read-out doesn't pause the
     // concurrent phone-mic capture.
