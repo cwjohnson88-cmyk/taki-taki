@@ -1141,7 +1141,7 @@
         "hi": "मुर्गा",
         "id": "ayam",
         "it": "pollo",
-        "ja": "チキン",
+        "ja": "鶏肉",
         "ko": "닭",
         "pt": "frango",
         "ru": "курица",
@@ -1861,7 +1861,7 @@
         "hi": "वहाँ",
         "id": "di sana",
         "it": "lì / là",
-        "ja": "そこには",
+        "ja": "そこに",
         "ko": "거기",
         "pt": "lá",
         "ru": "там",
@@ -2181,7 +2181,7 @@
         "hi": "शाम",
         "id": "malam",
         "it": "sera",
-        "ja": "夕方",
+        "ja": "夕方 / 晩",
         "ko": "저녁",
         "pt": "noite",
         "ru": "вечер",
@@ -2221,7 +2221,7 @@
         "hi": "आने के",
         "id": "datang",
         "it": "venire",
-        "ja": "近日公開",
+        "ja": "来る",
         "ko": "오다",
         "pt": "por vir",
         "ru": "придёт",
@@ -2261,7 +2261,7 @@
         "hi": "चल देना",
         "id": "pergi",
         "it": "andare",
-        "ja": "持ち帰り",
+        "ja": "行く",
         "ko": "가다",
         "pt": "ir",
         "ru": "на дорогу",
@@ -2501,7 +2501,7 @@
         "hi": "करना / बनाना",
         "id": "melakukan / membuat",
         "it": "fare",
-        "ja": "する／作る",
+        "ja": "する / 作る",
         "ko": "하다 / 만들다",
         "pt": "fazer / realizar",
         "ru": "делать / создавать",
@@ -2581,7 +2581,7 @@
         "hi": "वहाँ है / मेरे पास है",
         "id": "ada / saya punya",
         "it": "c'è / ho",
-        "ja": "あります／私は持っています",
+        "ja": "ある / 持っている",
         "ko": "있다 / 나는 가지고 있다",
         "pt": "existe/eu tenho",
         "ru": "есть / У меня есть",
@@ -2741,7 +2741,7 @@
         "hi": "स्ट्रॉबेरी",
         "id": "stroberi",
         "it": "fragola",
-        "ja": "いちご",
+        "ja": "イチゴ",
         "ko": "딸기",
         "pt": "morango",
         "ru": "клубника",
@@ -2861,7 +2861,7 @@
         "hi": "अंगूर",
         "id": "anggur",
         "it": "uva",
-        "ja": "グレープ",
+        "ja": "ぶどう",
         "ko": "포도",
         "pt": "uva",
         "ru": "виноград",
@@ -3341,7 +3341,7 @@
         "hi": "साँप",
         "id": "ular",
         "it": "serpente",
-        "ja": "蛇",
+        "ja": "ヘビ",
         "ko": "뱀",
         "pt": "cobra",
         "ru": "змея",
@@ -3381,7 +3381,7 @@
         "hi": "मकड़ी",
         "id": "laba-laba",
         "it": "ragno",
-        "ja": "スパイダー",
+        "ja": "クモ",
         "ko": "거미",
         "pt": "aranha",
         "ru": "паук",
@@ -3852,160 +3852,392 @@
       "en": "dude / man (particle)",
       "t": "lan",
       "pron": "lan",
-      "ex": "Naber lan?"
+      "ex": "Naber lan?",
+      "gl": {
+        "id": "bung / kawan (partikel)",
+        "it": "amico / uomo (particella)",
+        "ja": "おい / あんた（助詞）"
+      }
     },
     {
       "deck": "Slang",
       "en": "dude / old man",
       "t": "moruk",
       "pron": "mo-RUK",
-      "ex": "Moruk, gel"
+      "ex": "Moruk, gel",
+      "gl": {
+        "id": "bung / orang tua",
+        "it": "amico / vecchio",
+        "ja": "おい / おじさん"
+      }
     },
     {
       "deck": "Slang",
       "en": "bro / older brother",
       "t": "abi",
       "pron": "a-BEE",
-      "ex": "Abi, nasılsın?"
+      "ex": "Abi, nasılsın?",
+      "gl": {
+        "id": "bro / kakak laki-laki",
+        "it": "fratello / fratello maggiore",
+        "ja": "兄弟／兄"
+      }
     },
     {
       "deck": "Slang",
       "en": "buddy / bestie",
       "t": "kanka",
       "pron": "KAN-ka",
-      "ex": "Kankam benim"
+      "ex": "Kankam benim",
+      "gl": {
+        "id": "teman / sahabat",
+        "it": "amico / migliore amico/a",
+        "ja": "相棒／親友"
+      }
     },
     {
       "deck": "Slang",
       "en": "awesome / legend (lit. king)",
       "t": "kral",
       "pron": "kral",
-      "ex": "Kralsın!"
+      "ex": "Kralsın!",
+      "gl": {
+        "id": "luar biasa / legenda (secara harfiah: raja)",
+        "it": "fantastico / leggenda (lett. re)",
+        "ja": "すごい／伝説（直訳：王）"
+      }
     },
     {
       "deck": "Slang",
       "en": "really / I swear",
       "t": "valla",
       "pron": "val-LA",
-      "ex": "Valla mı?"
+      "ex": "Valla mı?",
+      "gl": {
+        "id": "sungguh / aku bersumpah",
+        "it": "davvero / lo giuro",
+        "ja": "本当に / 誓うよ"
+      }
     },
     {
       "deck": "Slang",
       "en": "buddy / champ (lit. ram)",
       "t": "koç",
       "pron": "koch",
-      "ex": "Koçum benim"
+      "ex": "Koçum benim",
+      "gl": {
+        "id": "teman / juara (secara harfiah: domba jantan)",
+        "it": "amico / campione (lett. ariete)",
+        "ja": "相棒／チャンピオン（直訳：雄羊）"
+      }
     },
     {
       "deck": "Slang",
       "en": "great / awesome",
       "t": "harika",
       "pron": "ha-ri-KA",
-      "ex": "Harika!"
+      "ex": "Harika!",
+      "gl": {
+        "id": "hebat / luar biasa",
+        "it": "ottimo / fantastico",
+        "ja": "素晴らしい / すごい"
+      }
     },
     {
       "deck": "Slang",
       "en": "super",
       "t": "süper",
       "pron": "SU-per",
-      "ex": "Süper oldu"
+      "ex": "Süper oldu",
+      "gl": {
+        "id": "super",
+        "it": "super",
+        "ja": "スーパー"
+      }
     },
     {
       "deck": "Slang",
       "en": "whoa / wow",
       "t": "oha",
       "pron": "o-HA",
-      "ex": "Oha!"
+      "ex": "Oha!",
+      "gl": {
+        "id": "wah / wow",
+        "it": "wow"
+      }
     },
     {
       "deck": "Slang",
       "en": "no way!",
       "t": "yok artık",
       "pron": "yok ar-TIK",
-      "ex": "Yok artık!"
+      "ex": "Yok artık!",
+      "gl": {
+        "id": "tidak mungkin!",
+        "it": "non ci credo! / impossibile!",
+        "ja": "まさか！"
+      }
     },
     {
       "deck": "Slang",
       "en": "what's up",
       "t": "naber",
       "pron": "NA-ber",
-      "ex": "Naber?"
+      "ex": "Naber?",
+      "gl": {
+        "id": "ada apa",
+        "it": "che c'è / come va"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "fuck off",
       "t": "siktir",
       "pron": "sik-TIR",
-      "ex": "Siktir git"
+      "ex": "Siktir git",
+      "gl": {
+        "id": "persetan",
+        "it": "vaffanculo",
+        "ja": "失せろ"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "idiot / dumb",
       "t": "salak",
       "pron": "sa-LAK",
-      "ex": "Salak mısın?"
+      "ex": "Salak mısın?",
+      "gl": {
+        "id": "bodoh / tolol",
+        "it": "idiota / stupido"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "stupid",
       "t": "aptal",
       "pron": "ap-TAL",
-      "ex": "Aptal herif"
+      "ex": "Aptal herif",
+      "gl": {
+        "id": "bodoh",
+        "it": "stupido",
+        "ja": "馬鹿"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "bastard",
       "t": "piç",
       "pron": "pich",
-      "ex": "Piç kurusu"
+      "ex": "Piç kurusu",
+      "gl": {
+        "id": "bajingan",
+        "it": "bastardo",
+        "ja": "ろくでなし"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "ass",
       "t": "göt",
       "pron": "gurt",
-      "ex": "Götü büyük"
+      "ex": "Götü büyük",
+      "gl": {
+        "id": "pantat",
+        "it": "culo",
+        "ja": "お尻"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "moron",
       "t": "gerizekalı",
       "pron": "ge-ri-ze-ka-LI",
-      "ex": "Gerizekalı!"
+      "ex": "Gerizekalı!",
+      "gl": {
+        "id": "bodoh / dungu",
+        "it": "imbecille",
+        "ja": "馬鹿"
+      }
     }
   ],
   "culture": [
     {
       "topic": "Formality (siz)",
-      "tip": "Use 'siz' (the plural 'you') to be polite with strangers and elders; 'sen' is informal for friends and family. Siz is the safe default."
+      "tip": "Use 'siz' (the plural 'you') to be polite with strangers and elders; 'sen' is informal for friends and family. Siz is the safe default.",
+      "gl": {
+        "ar": "الرسمية (siz)",
+        "zh": "正式性 (siz)",
+        "fr": "Formalité (siz)",
+        "de": "Höflichkeitsform (siz)",
+        "id": "Keformalan (siz)",
+        "it": "Formalità (siz)",
+        "ja": "丁寧な表現（siz）"
+      },
+      "gl2": {
+        "ar": "استخدم 'siz' (صيغة الجمع لـ \"أنت\") لتكون مهذبًا مع الغرباء وكبار السن؛ 'sen' غير رسمية للأصدقاء والعائلة. 'Siz' هي الخيار الآمن افتراضيًا.",
+        "zh": "对陌生人和长辈使用“siz”（复数“你们/您”）以示礼貌；“sen”是非正式的，用于朋友和家人。不确定时，用“siz”最保险。",
+        "fr": "Utilisez 'siz' (le 'vous' pluriel) pour être poli avec les inconnus et les aînés ; 'sen' est informel pour les amis et la famille. 'Siz' est le choix le plus sûr par défaut.",
+        "de": "Benutze 'siz' (das Plural-'Sie'), um höflich zu Fremden und Älteren zu sein; 'sen' ist informell für Freunde und Familie. Siz ist die sichere Standardwahl.",
+        "id": "Gunakan 'siz' ('kamu' bentuk jamak) agar sopan dengan orang asing dan orang tua; 'sen' bersifat informal untuk teman dan keluarga. 'Siz' adalah pilihan aman yang paling standar.",
+        "it": "Usa 'siz' (il 'voi' plurale) per essere cortese con estranei e anziani; 'sen' è informale per amici e famiglia. 'Siz' è l'opzione sicura predefinita.",
+        "ja": "見知らぬ人や目上の人には「siz」（複数形の「あなた」）を使って丁寧に話し、友人や家族には「sen」（くだけた）を使います。「siz」が安全なデフォルトです。"
+      }
     },
     {
       "topic": "Tea everywhere",
-      "tip": "Çay (tea) is offered constantly — in shops, on visits, while bargaining. Accepting it is friendly; it comes in small tulip-shaped glasses."
+      "tip": "Çay (tea) is offered constantly — in shops, on visits, while bargaining. Accepting it is friendly; it comes in small tulip-shaped glasses.",
+      "gl": {
+        "ar": "الشاي في كل مكان",
+        "zh": "茶无处不在",
+        "fr": "Du thé partout",
+        "de": "Tee gibt es überall",
+        "id": "Teh di mana-mana",
+        "it": "Tè ovunque",
+        "ja": "どこでもお茶"
+      },
+      "gl2": {
+        "ar": "يُقدم الشاي (Çay) باستمرار — في المحلات، عند الزيارات، أثناء المساومة. قبوله يُعد ودياً؛ ويُقدم في أكواب صغيرة على شكل زهرة التوليب.",
+        "zh": "商家、拜访或讨价还价时，人们会不断向你提供 Çay（茶）。接受它是一种友好的表现；茶会装在郁金香形状的小玻璃杯中。",
+        "fr": "Le çay (thé) est constamment offert — dans les magasins, lors des visites, pendant les négociations. L'accepter est un geste amical ; il est servi dans de petits verres en forme de tulipe.",
+        "de": "Çay (Tee) wird ständig angeboten – in Geschäften, bei Besuchen, beim Feilschen. Ihn anzunehmen ist freundlich; er wird in kleinen tulpenförmigen Gläsern serviert.",
+        "id": "Çay (teh) selalu ditawarkan — di toko, saat berkunjung, saat menawar. Menerimanya adalah tanda keramahan; disajikan dalam gelas kecil berbentuk tulip.",
+        "it": "Il Çay (tè) viene offerto costantemente — nei negozi, durante le visite, mentre si contratta. Accettarlo è un gesto amichevole; viene servito in piccoli bicchieri a forma di tulipano."
+      }
     },
     {
       "topic": "Remove your shoes",
-      "tip": "Take your shoes off when entering a home; slippers are usually offered at the door."
+      "tip": "Take your shoes off when entering a home; slippers are usually offered at the door.",
+      "gl": {
+        "ar": "اخلع حذاءك",
+        "zh": "脱鞋",
+        "fr": "Retirez vos chaussures",
+        "de": "Zieh deine Schuhe aus",
+        "id": "Lepaskan sepatu Anda",
+        "it": "Togliti le scarpe",
+        "ja": "靴を脱いでください"
+      },
+      "gl2": {
+        "ar": "اخلع حذاءك عند دخول المنزل؛ عادة ما تُقدم النعال عند الباب.",
+        "zh": "进入家中时请脱鞋；通常会在门口提供拖鞋。",
+        "fr": "Retirez vos chaussures en entrant dans une maison ; des chaussons sont généralement proposés à l'entrée.",
+        "de": "Ziehen Sie beim Betreten eines Hauses die Schuhe aus; meist werden an der Tür Hausschuhe angeboten.",
+        "id": "Lepaskan sepatu Anda saat memasuki rumah; sandal rumah biasanya ditawarkan di depan pintu.",
+        "it": "Togliti le scarpe quando entri in una casa; di solito vengono offerte delle pantofole alla porta.",
+        "ja": "家に入る際は靴を脱ぐ。通常、玄関でスリッパが提供される。"
+      }
     },
     {
       "topic": "Greetings",
-      "tip": "'Merhaba' (hello) works any time. A handshake is common; close friends kiss both cheeks. Greet the eldest person first."
+      "tip": "'Merhaba' (hello) works any time. A handshake is common; close friends kiss both cheeks. Greet the eldest person first.",
+      "gl": {
+        "ar": "تحيات",
+        "zh": "问候语",
+        "fr": "Salutations",
+        "de": "Grüße",
+        "id": "Salam",
+        "it": "Saluti",
+        "ja": "挨拶"
+      },
+      "gl2": {
+        "ar": "'Merhaba' (مرحباً) تعمل في أي وقت. المصافحة شائعة؛ الأصدقاء المقربون يقبلون كلا الخدين. قم بتحية الشخص الأكبر سناً أولاً.",
+        "zh": "“Merhaba”（你好）任何时候都适用。握手很常见；亲密朋友会亲吻双颊。先向年长者问好。",
+        "fr": "« Merhaba » (bonjour) s'utilise à tout moment. La poignée de main est courante ; les amis proches se font la bise sur les deux joues. Saluez la personne la plus âgée en premier.",
+        "de": "„Merhaba“ (Hallo) passt immer. Ein Händedruck ist üblich; enge Freunde geben sich Küsschen auf beide Wangen. Grüße die älteste Person zuerst.",
+        "hi": "'Merhaba' (नमस्ते) किसी भी समय काम करता है। हाथ मिलाना आम है; करीबी दोस्त दोनों गालों पर चुंबन करते हैं। सबसे बड़े व्यक्ति का पहले अभिवादन करें।",
+        "id": "'Merhaba' (halo) bisa digunakan kapan saja. Jabat tangan adalah hal yang umum; teman dekat biasanya saling mencium kedua pipi. Sapalah orang yang paling tua terlebih dahulu.",
+        "it": "'Merhaba' (ciao) funziona in qualsiasi momento. Una stretta di mano è comune; gli amici intimi si baciano su entrambe le guance. Saluta prima la persona più anziana.",
+        "ja": "「Merhaba」（こんにちは）はいつでも使えます。握手が一般的ですが、親しい友人同士は両頬にキスをします。最も年長の人から先に挨拶しましょう。"
+      }
     },
     {
       "topic": "Bargaining",
-      "tip": "Haggling is expected in bazaars and with taxis (agree a price or insist on the meter first), but not in regular shops or restaurants."
+      "tip": "Haggling is expected in bazaars and with taxis (agree a price or insist on the meter first), but not in regular shops or restaurants.",
+      "gl": {
+        "ar": "المساومة",
+        "zh": "讨价还价",
+        "fr": "Négociation",
+        "de": "Feilschen",
+        "hi": "मोलभाव",
+        "id": "Tawar-menawar",
+        "it": "Contrattazione",
+        "ja": "値段交渉"
+      },
+      "gl2": {
+        "ar": "المساومة متوقعة في البازارات ومع سيارات الأجرة (اتفق على سعر أو أصر على العداد أولاً)، ولكن ليس في المتاجر أو المطاعم العادية.",
+        "zh": "在集市和乘坐出租车时（先商定价格或坚持使用计价器），讨价还价是预料之中的，但在普通商店或餐馆则不然。",
+        "fr": "Le marchandage est de mise dans les bazars et avec les taxis (convenez d'un prix ou exigez le compteur d'abord), mais pas dans les magasins ou restaurants ordinaires.",
+        "de": "Feilschen wird auf Basaren und bei Taxis erwartet (einige dich vorher auf einen Preis oder bestehe auf das Taxameter), nicht jedoch in normalen Geschäften oder Restaurants.",
+        "id": "Tawar-menawar biasa dilakukan di bazar dan saat naik taksi (sepakati harga atau mintalah menggunakan argo terlebih dahulu), tetapi tidak di toko biasa atau restoran.",
+        "it": "La contrattazione è prevista nei bazar e con i taxi (concorda un prezzo o insisti prima sul tassametro), ma non nei negozi normali o nei ristoranti.",
+        "ja": "バザールやタクシーでは価格交渉が一般的ですが（事前に価格を決めるか、メーターを使うよう求めます）、一般の店舗やレストランでは交渉は行いません。"
+      }
     },
     {
       "topic": "Mosque etiquette",
-      "tip": "Dress modestly, remove your shoes, and women cover their hair to enter a mosque. Avoid visiting during the five daily prayer times."
+      "tip": "Dress modestly, remove your shoes, and women cover their hair to enter a mosque. Avoid visiting during the five daily prayer times.",
+      "gl": {
+        "ar": "آداب المسجد",
+        "zh": "清真寺礼仪",
+        "fr": "Règles de bienséance à la mosquée",
+        "de": "Moschee-Etikette",
+        "id": "Etika di masjid",
+        "it": "Etichetta della moschea",
+        "ja": "モスクでのマナー"
+      },
+      "gl2": {
+        "ar": "ارتدِ ملابس محتشمة، اخلع حذاءك، وتغطِ النساء شعرهن لدخول المسجد. تجنب الزيارة خلال أوقات الصلوات الخمس اليومية.",
+        "zh": "穿着得体，脱鞋，女性进入清真寺需遮盖头发。避免在每日五次礼拜时间参观。",
+        "fr": "Habillez-vous modestement, retirez vos chaussures, et les femmes doivent se couvrir les cheveux pour entrer dans une mosquée. Évitez les visites pendant les cinq prières quotidiennes.",
+        "de": "Kleide dich angemessen, ziehe die Schuhe aus und als Frau bedecke dein Haar, um eine Moschee zu betreten. Vermeide Besuche während der fünf täglichen Gebetszeiten.",
+        "id": "Berpakaianlah dengan sopan, lepaskan sepatu Anda, dan wanita harus menutup rambut untuk masuk ke masjid. Hindari berkunjung selama waktu salat lima waktu.",
+        "it": "Vesti in modo modesto, togli le scarpe e le donne coprano i capelli per entrare in una moschea. Evita di visitare durante i cinque orari di preghiera giornalieri.",
+        "ja": "露出の少ない服装をし、靴を脱いでください。女性がモスクに入る際は髪を覆います。1日5回の礼拝時間の訪問は避けましょう。"
+      }
     },
     {
       "topic": "Hospitality",
-      "tip": "Guests are treated generously — expect to be fed well and waved off when you try to pay. Bring a small gift when visiting a home."
+      "tip": "Guests are treated generously — expect to be fed well and waved off when you try to pay. Bring a small gift when visiting a home.",
+      "gl": {
+        "ar": "الضيافة",
+        "zh": "热情好客",
+        "fr": "Hospitalité",
+        "de": "Gastfreundschaft",
+        "id": "Keramahtamahan",
+        "it": "Ospitalità",
+        "ja": "おもてなし"
+      },
+      "gl2": {
+        "ar": "يُعامل الضيوف بسخاء — توقع أن تُطعم جيدًا وأن تُصرف عندما تحاول الدفع. أحضر هدية صغيرة عند زيارة منزل.",
+        "zh": "客人会受到慷慨款待——期待吃得好，当你试图付款时会被拒绝。拜访人家时带一份小礼物。",
+        "fr": "Les invités sont traités généreusement — attendez-vous à être bien nourri et à ce qu'on refuse votre argent si vous essayez de payer. Apportez un petit cadeau lorsque vous visitez une maison.",
+        "de": "Gäste werden großzügig behandelt – stelle dich darauf ein, gut bekocht zu werden, und dass man abwinkt, wenn du bezahlen willst. Bring ein kleines Geschenk mit, wenn du jemanden zu Hause besuchst.",
+        "id": "Tamu diperlakukan dengan sangat baik — bersiaplah untuk dijamu makan dengan kenyang dan ditolak saat Anda mencoba membayar. Bawalah hadiah kecil saat berkunjung ke rumah seseorang.",
+        "it": "Gli ospiti sono trattati generosamente — aspettati di essere nutrito bene e di essere congedato quando cerchi di pagare. Porta un piccolo regalo quando visiti una casa.",
+        "ja": "ゲストは手厚くもてなされます。食事を十分に振る舞われ、支払おうとしても断られるでしょう。お宅を訪問する際は、ちょっとした手土産を持参しましょう。"
+      }
     },
     {
       "topic": "Tipping (bahşiş)",
-      "tip": "Leave about 5–10% in restaurants and round up for taxis. Small tips for hotel and hamam (bath) staff are appreciated."
+      "tip": "Leave about 5–10% in restaurants and round up for taxis. Small tips for hotel and hamam (bath) staff are appreciated.",
+      "gl": {
+        "ar": "الإكرامية (bahşiş)",
+        "zh": "小费 (bahşiş)",
+        "fr": "Le pourboire (bahşiş)",
+        "de": "Trinkgeld (bahşiş)",
+        "id": "Pemberian tip (bahşiş)",
+        "it": "Mancia (bahşiş)",
+        "ja": "チップ（bahşiş）"
+      },
+      "gl2": {
+        "ar": "اترك حوالي 5-10% في المطاعم وقرّب الأجرة في سيارات الأجرة. الإكراميات الصغيرة لموظفي الفنادق والحمامات (الحمام) محل تقدير.",
+        "zh": "在餐馆留下约5-10%的小费，给出租车司机可四舍五入。酒店和土耳其浴室（hamam）员工的小费会受到感谢。",
+        "fr": "Laissez environ 5 à 10 % au restaurant et arrondissez pour les taxis. Les petits pourboires pour le personnel de l'hôtel et du hammam sont appréciés.",
+        "de": "Gib im Restaurant ca. 5–10 % Trinkgeld und runde bei Taxis auf. Kleine Beträge für Hotel- und Hamam-Personal werden gerne gesehen.",
+        "id": "Beri tip sekitar 5–10% di restoran dan bulatkan ke atas untuk taksi. Tip kecil untuk staf hotel dan hamam (pemandian) sangat dihargai.",
+        "it": "Lascia circa il 5-10% nei ristoranti e arrotonda per i taxi. Piccole mance per il personale dell'hotel e dell'hamam (bagno) sono apprezzate.",
+        "ja": "レストランでは5〜10%程度のチップを残し、タクシーは端数を切り上げます。ホテルやハマム（浴場）のスタッフへの少額のチップも喜ばれます。"
+      }
     }
   ],
   "pronunciation": [
@@ -4013,61 +4245,155 @@
       "sound": "c",
       "desc": "Always sounds like English 'j' in 'jam'.",
       "ex": "cam",
-      "exPron": "jam"
+      "exPron": "jam",
+      "gl": {
+        "ar": "دائمًا يبدو كحرف 'ج' الإنجليزي في 'jam'.",
+        "zh": "总是发英语“jam”中“j”的音。",
+        "fr": "Se prononce toujours comme le « j » anglais dans « jam ».",
+        "de": "Klingt immer wie das englische „j“ in „jam“.",
+        "hi": "हमेशा 'जैम' में अंग्रेजी 'जे' की तरह लगता है।",
+        "id": "Selalu berbunyi seperti 'j' dalam bahasa Inggris pada kata 'jam'.",
+        "it": "Suona sempre come la 'j' inglese in 'jam'.",
+        "ja": "常に英語の「jam」の「j」のように発音します。"
+      }
     },
     {
       "sound": "ç",
       "desc": "Like 'ch' in 'chair'.",
       "ex": "çay",
-      "exPron": "chai"
+      "exPron": "chai",
+      "gl": {
+        "ar": "مثل 'ch' في 'chair'.",
+        "zh": "像“chair”中的“ch”。",
+        "fr": "Comme le 'ch' de 'chair' en anglais.",
+        "de": "Wie das 'ch' in englisch 'chair'.",
+        "id": "Seperti 'ch' dalam kata 'chair'.",
+        "it": "Come 'ch' in 'chair'.",
+        "ja": "「chair」の「ch」のような音。"
+      }
     },
     {
       "sound": "ş",
       "desc": "Like 'sh' in 'ship'.",
       "ex": "şeker",
-      "exPron": "sheh-KER"
+      "exPron": "sheh-KER",
+      "gl": {
+        "ar": "مثل 'sh' في 'ship'.",
+        "zh": "像“ship”中的“sh”。",
+        "fr": "Comme le 'sh' de 'ship' en anglais.",
+        "de": "Wie das 'sch' in 'Schiff'.",
+        "id": "Seperti 'sh' dalam kata 'ship'.",
+        "it": "Come 'sh' in 'ship'.",
+        "ja": "「ship」の「sh」のような音。"
+      }
     },
     {
       "sound": "ğ (yumuşak g)",
       "desc": "The 'soft g' is silent — it just lengthens the vowel before it.",
       "ex": "dağ",
-      "exPron": "dah"
+      "exPron": "dah",
+      "gl": {
+        "ar": "حرف 'g' الخفيف صامت — إنه فقط يطيل حرف العلة الذي يسبقه.",
+        "zh": "“软g”不发音——它只是延长了前面的元音。",
+        "fr": "Le « g doux » est muet — il prolonge simplement la voyelle précédente.",
+        "de": "Das „weiche g“ ist stumm – es dehnt nur den vorhergehenden Vokal.",
+        "id": "'Soft g' (g lembut) tidak diucapkan — huruf ini hanya memperpanjang vokal sebelumnya.",
+        "it": "La 'g dolce' è muta — allunga semplicemente la vocale che la precede.",
+        "ja": "「軟らかいg」は黙字。前の母音を長くするだけ。"
+      }
     },
     {
       "sound": "ı (dotless i)",
       "desc": "A short 'uh' made toward the back of the mouth — different from dotted i.",
       "ex": "ışık",
-      "exPron": "uh-SHUHK"
+      "exPron": "uh-SHUHK",
+      "gl": {
+        "ar": "صوت 'أه' قصير يُصدر من مؤخرة الفم — يختلف عن i المنقطة.",
+        "zh": "在口腔后部发出的短促“uh”音 — 与带点的 i 不同。",
+        "fr": "Un « e » court prononcé vers l'arrière de la bouche — différent du i avec point.",
+        "de": "Ein kurzes „uh“, das weiter hinten im Mund gesprochen wird – unterscheidet sich vom i mit Punkt.",
+        "hi": "मुंह के पिछले हिस्से में बनाई गई एक छोटी 'uh' — बिंदीदार i से अलग।",
+        "id": "Bunyi 'uh' pendek di bagian belakang mulut — berbeda dengan huruf i bertitik.",
+        "it": "Una 'uh' breve pronunciata verso il fondo della bocca — diversa dalla 'i' puntata.",
+        "ja": "口の奥の方で発音する短い「ウ」のような音。点付きの「i」とは異なります。"
+      }
     },
     {
       "sound": "ö",
       "desc": "A rounded 'ur', like German ö.",
       "ex": "göz",
-      "exPron": "gurz"
+      "exPron": "gurz",
+      "gl": {
+        "ar": "صوت 'أور' مدور، مثل ö الألمانية.",
+        "zh": "圆唇“ur”音，像德语 ö。",
+        "fr": "Un « eu » arrondi, comme le ö allemand.",
+        "de": "Ein gerundetes „ur“, ähnlich wie das deutsche ö.",
+        "hi": "एक गोल 'ur', जर्मन ö की तरह।",
+        "id": "Bunyi 'ur' bulat, seperti huruf ö dalam bahasa Jerman.",
+        "it": "Una 'ur' arrotondata, come la 'ö' tedesca.",
+        "ja": "ドイツ語の「ö」のような、丸みを帯びた「ur」の音。"
+      }
     },
     {
       "sound": "ü",
       "desc": "A tight 'ew' — say 'ee' with rounded lips, like German ü.",
       "ex": "üzüm",
-      "exPron": "ew-ZEWM"
+      "exPron": "ew-ZEWM",
+      "gl": {
+        "ar": "صوت 'يو' مشدود — قل 'إي' مع تدوير الشفاه، مثل ü الألمانية.",
+        "zh": "紧凑的“ew”音 — 嘴唇收圆说“ee”，像德语 ü。",
+        "fr": "Un « u » fermé — prononcez « i » avec les lèvres arrondies, comme le ü allemand.",
+        "de": "Ein geschlossenes „ü“ – sprich ein „i“ mit gerundeten Lippen, wie das deutsche ü.",
+        "hi": "एक टाइट 'ew' — गोल होंठों के साथ 'ee' कहें, जर्मन ü की तरह।",
+        "id": "Bunyi 'ew' rapat — ucapkan 'ee' dengan bibir membulat, seperti huruf ü dalam bahasa Jerman.",
+        "it": "Una 'ew' stretta — pronuncia 'ee' con le labbra arrotondate, come la 'ü' tedesca.",
+        "ja": "ドイツ語の「ü」のように、唇を丸めて「イー」と言う、すぼめた「ユー」のような音。"
+      }
     },
     {
       "sound": "j",
       "desc": "Like the 's' in 'measure' (a soft zh).",
       "ex": "jeton",
-      "exPron": "zheh-TON"
+      "exPron": "zheh-TON",
+      "gl": {
+        "ar": "مثل 's' في 'measure' (zh ناعمة).",
+        "zh": "像“measure”中的“s”（一个柔和的zh音）。",
+        "fr": "Comme le 's' de 'measure' en anglais (un 'j' doux).",
+        "de": "Wie das 's' in englisch 'measure' (ein weiches 'sch').",
+        "id": "Seperti huruf 's' dalam kata 'measure' (bunyi 'zh' yang lembut).",
+        "it": "Come la 's' in 'measure' (una 'zh' dolce).",
+        "ja": "「measure」の「s」のような音（柔らかい「zh」）。"
+      }
     },
     {
       "sound": "Everything is pronounced",
       "desc": "Turkish is written as it sounds — every letter is said, one sound each.",
       "ex": "merhaba",
-      "exPron": "mer-ha-BA"
+      "exPron": "mer-ha-BA",
+      "gl": {
+        "ar": "التركية تُكتب كما تُنطق — كل حرف يُقال، صوت واحد لكل حرف.",
+        "zh": "土耳其语字音一致——每个字母都要发音，一字一音。",
+        "fr": "Le turc s'écrit comme il se prononce : chaque lettre est prononcée, un seul son par lettre.",
+        "de": "Türkisch wird so geschrieben, wie es klingt – jeder Buchstabe wird ausgesprochen, ein Laut pro Buchstabe.",
+        "id": "Bahasa Turki ditulis sesuai bunyinya — setiap huruf diucapkan, masing-masing satu suara.",
+        "it": "Il turco si scrive come si pronuncia — ogni lettera è detta, un suono per ciascuna.",
+        "ja": "トルコ語は発音通りに書かれます。すべての文字が発音され、それぞれ一つの音です。"
+      }
     },
     {
       "sound": "Vowel harmony",
       "desc": "Suffix vowels shift to match the word's vowels, so speech flows smoothly.",
       "ex": "evler",
-      "exPron": "ev-LER"
+      "exPron": "ev-LER",
+      "gl": {
+        "ar": "تتحول حروف العلة اللاحقة لتتناسب مع حروف علة الكلمة، لكي يتدفق الكلام بسلاسة.",
+        "zh": "后缀元音会根据单词的元音而变化，以使发音流畅。",
+        "fr": "Les voyelles des suffixes s'harmonisent avec celles du mot pour une prononciation plus fluide.",
+        "de": "Suffixvokale passen sich den Vokalen des Wortes an, um den Redefluss zu erleichtern.",
+        "id": "Vokal akhiran bergeser untuk menyesuaikan dengan vokal kata tersebut, sehingga ucapan mengalir dengan lancar.",
+        "it": "Le vocali del suffisso si adattano a quelle della parola per una pronuncia fluida.",
+        "ja": "接尾辞の母音は単語の母音に合わせて変化し、発音が滑らかになる。"
+      }
     }
   ],
   "classifiers": [],
@@ -4076,61 +4402,245 @@
       "topic": "No gender",
       "detail": "Turkish has NO grammatical gender and no word for 'the'. 'O' means he, she, AND it.",
       "ex": "o geldi",
-      "exPron": "o gel-DEE"
+      "exPron": "o gel-DEE",
+      "gl": {
+        "ar": "لا يوجد جنس.",
+        "zh": "没有性别",
+        "fr": "Pas de genre",
+        "de": "Kein grammatikalisches Geschlecht",
+        "id": "Tanpa gender",
+        "it": "Nessun genere",
+        "ja": "性（ジェンダー）なし"
+      },
+      "gl2": {
+        "ar": "التركية ليس لديها جنس نحوي ولا كلمة لـ \"الـ\". \"O\" تعني هو، هي، وهو/هي لغير العاقل.",
+        "zh": "土耳其语没有语法性别，也没有定冠词。“O”表示他、她和它。",
+        "fr": "Le turc n'a AUCUN genre grammatical ni d'équivalent pour « le/la ». « O » signifie à la fois il, elle ET lui/cela.",
+        "de": "Das Türkische hat KEIN grammatikalisches Geschlecht und kein Wort für „der/die/das“. „O“ bedeutet er, sie UND es.",
+        "id": "Bahasa Turki TIDAK memiliki gender gramatikal dan tidak memiliki kata sandang untuk 'the'. 'O' berarti dia (laki-laki), dia (perempuan), DAN itu.",
+        "it": "Il turco NON ha genere grammaticale e nessuna parola per 'the'. 'O' significa lui, lei E esso.",
+        "ja": "トルコ語には文法的な性はなく、「the」を表す単語もありません。「O」は彼、彼女、そしてそれ、を意味します。"
+      }
     },
     {
       "topic": "Vowel harmony",
       "detail": "Suffix vowels change to match the last vowel of the word, so everything flows.",
       "ex": "evler / kapılar",
-      "exPron": "ev-LER / ka-puh-LAR"
+      "exPron": "ev-LER / ka-puh-LAR",
+      "gl": {
+        "ar": "تناغم الحروف المتحركة",
+        "zh": "元音和谐",
+        "fr": "Harmonie vocalique",
+        "de": "Vokalharmonie",
+        "id": "Harmoni vokal",
+        "it": "Armonia vocalica",
+        "ja": "母音調和"
+      },
+      "gl2": {
+        "ar": "تتغير حروف العلة اللاحقة لتتناسب مع آخر حرف علة في الكلمة، لكي يتدفق كل شيء.",
+        "zh": "后缀元音会根据单词的最后一个元音而变化，以使发音流畅。",
+        "fr": "Les voyelles des suffixes s'harmonisent avec la dernière voyelle du mot pour plus de fluidité.",
+        "de": "Suffixvokale passen sich dem letzten Vokal des Wortes an, damit alles harmonisch klingt.",
+        "id": "Vokal akhiran berubah untuk menyesuaikan dengan vokal terakhir dari kata tersebut, sehingga semuanya mengalir lancar.",
+        "it": "Le vocali del suffisso cambiano per corrispondere all'ultima vocale della parola, in modo che tutto scorra.",
+        "ja": "単語の最後の母音に合わせて接尾辞の母音が変化するため、スムーズに発音できます（母音調和）。"
+      }
     },
     {
       "topic": "Suffixes stack",
       "detail": "Meaning is built by gluing suffixes onto the root, in order.",
       "ex": "evlerimde (in my houses)",
-      "exPron": "ev-leh-reem-DEH"
+      "exPron": "ev-leh-reem-DEH",
+      "gl": {
+        "ar": "تتراكم اللواحق",
+        "zh": "后缀堆叠",
+        "fr": "Les suffixes se superposent",
+        "de": "Suffixe werden aneinandergereiht",
+        "id": "Akhiran bertumpuk",
+        "it": "I suffissi si accumulano",
+        "ja": "接尾辞は積み重なる"
+      },
+      "gl2": {
+        "ar": "يُبنى المعنى بإضافة اللواحق إلى الجذر، بالترتيب.",
+        "zh": "意义是通过按顺序将后缀附加到词根上构建的。",
+        "fr": "Le sens se construit en collant des suffixes à la racine, dans l'ordre.",
+        "de": "Die Bedeutung entsteht, indem Suffixe der Reihe nach an den Wortstamm angehängt werden.",
+        "id": "Makna dibentuk dengan menempelkan akhiran pada kata dasar secara berurutan.",
+        "it": "Il significato è costruito incollando i suffissi alla radice, in ordine.",
+        "ja": "語根に接尾辞を順番に「接着」していくことで意味が作られます。"
+      }
     },
     {
       "topic": "Plural -ler / -lar",
       "detail": "Add -ler or -lar (chosen by vowel harmony) to make a plural.",
       "ex": "kitaplar",
-      "exPron": "kee-tap-LAR"
+      "exPron": "kee-tap-LAR",
+      "gl": {
+        "ar": "الجمع -ler / -lar",
+        "zh": "复数 -ler / -lar",
+        "fr": "Pluriel en -ler / -lar",
+        "de": "Plural -ler / -lar",
+        "id": "Bentuk jamak -ler / -lar",
+        "it": "Plurale -ler / -lar",
+        "ja": "複数形 -ler / -lar"
+      },
+      "gl2": {
+        "ar": "أضف -ler أو -lar (يتم اختيارهما بتناغم الحروف المتحركة) لتكوين الجمع.",
+        "zh": "添加 -ler 或 -lar（根据元音和谐选择）来构成复数。",
+        "fr": "Ajoutez -ler ou -lar (selon l'harmonie vocalique) pour former le pluriel.",
+        "de": "Hänge -ler oder -lar an (bestimmt durch die Vokalharmonie), um den Plural zu bilden.",
+        "hi": "बहुवचन बनाने के लिए -ler या -lar (स्वर सामंजस्य द्वारा चुना गया) जोड़ें।",
+        "id": "Tambahkan -ler atau -lar (dipilih berdasarkan keselarasan vokal) untuk membuat bentuk jamak.",
+        "it": "Aggiungi -ler o -lar (scelto dall'armonia vocalica) per formare un plurale.",
+        "ja": "複数形にするには、母音調和に応じて「-ler」または「-lar」を付けます。"
+      }
     },
     {
       "topic": "Possessive endings",
       "detail": "'My / your' are suffixes, not separate words: -im, -in...",
       "ex": "evim (my house)",
-      "exPron": "eh-VEEM"
+      "exPron": "eh-VEEM",
+      "gl": {
+        "ar": "نهايات الملكية",
+        "zh": "所有格词尾",
+        "fr": "Terminaisons possessives",
+        "de": "Possessivendungen",
+        "id": "Akhiran kepemilikan",
+        "it": "Desinenze possessive",
+        "ja": "所有の語尾"
+      },
+      "gl2": {
+        "ar": "'ملكي / ملكك' هي لواحق، وليست كلمات منفصلة: -im, -in...",
+        "zh": "“我的 / 你的”是后缀，而不是独立的词：-im, -in...",
+        "fr": "« Mon/ton » sont des suffixes, pas des mots distincts : -im, -in...",
+        "de": "„Mein / dein“ sind Suffixe, keine separaten Wörter: -im, -in...",
+        "hi": "'मेरा / तुम्हारा' प्रत्यय हैं, अलग शब्द नहीं: -im, -in...",
+        "id": "'My / your' (milikku / milikmu) adalah akhiran, bukan kata terpisah: -im, -in...",
+        "it": "'Mio / tuo' sono suffissi, non parole separate: -im, -in...",
+        "ja": "「My / your」は接尾辞であり、独立した単語ではありません：-im, -in..."
+      }
     },
     {
       "topic": "Case endings",
       "detail": "Place and direction are suffixes: -de (at/in), -e (to), -den (from).",
       "ex": "evde / eve",
-      "exPron": "ev-DEH / eh-VEH"
+      "exPron": "ev-DEH / eh-VEH",
+      "gl": {
+        "ar": "نهايات الإعراب",
+        "zh": "格位词尾",
+        "fr": "Terminaisons des cas",
+        "de": "Fallendungen",
+        "hi": "केस एंडिंग्स",
+        "id": "Akhiran kasus",
+        "it": "Desinenze dei casi",
+        "ja": "格語尾"
+      },
+      "gl2": {
+        "ar": "المكان والاتجاه هما لواحق: -de (في/عند), -e (إلى), -den (من).",
+        "zh": "地点和方向是后缀：-de（在），-e（到），-den（从）。",
+        "fr": "Le lieu et la direction sont des suffixes : -de (à/dans), -e (vers), -den (de/depuis).",
+        "de": "Ort und Richtung sind Suffixe: -de (in/bei), -e (nach/zu), -den (aus/von).",
+        "id": "Tempat dan arah berupa akhiran: -de (di), -e (ke), -den (dari).",
+        "it": "Luogo e direzione sono suffissi: -de (a/in), -e (a), -den (da).",
+        "ja": "場所や方向は接尾辞で表されます。-de（〜で/〜の中に）、-e（〜へ）、-den（〜から）。"
+      }
     },
     {
       "topic": "No articles",
       "detail": "There's no 'a' or 'the'. 'bir' (one) can act like 'a' when needed.",
       "ex": "bir kahve",
-      "exPron": "beer kah-VEH"
+      "exPron": "beer kah-VEH",
+      "gl": {
+        "ar": "لا توجد أدوات تعريف/تنكير.",
+        "zh": "没有冠词",
+        "fr": "Pas d'articles",
+        "de": "Keine Artikel",
+        "id": "Tanpa kata sandang",
+        "it": "Nessun articolo",
+        "ja": "冠詞なし"
+      },
+      "gl2": {
+        "ar": "لا يوجد 'a' أو 'the'. يمكن لـ 'bir' (واحد) أن تعمل كـ 'a' عند الحاجة.",
+        "zh": "没有不定冠词或定冠词。“bir”（一）在需要时可以充当不定冠词。",
+        "fr": "Il n'y a pas d'article indéfini ou défini. « bir » (un) peut faire office d'article indéfini si nécessaire.",
+        "de": "Es gibt kein „ein“ oder „der/die/das“. „bir“ (eins) kann bei Bedarf als unbestimmter Artikel dienen.",
+        "id": "Tidak ada kata sandang seperti 'a' atau 'the'. 'bir' (satu) bisa berfungsi seperti 'a' jika diperlukan.",
+        "it": "Non c'è 'a' o 'the'. 'bir' (uno) può fungere da 'a' quando necessario.",
+        "ja": "「a」や「the」はありません。「bir」（一つ）は必要に応じて「a」のように機能します。"
+      }
     },
     {
       "topic": "Question particle mı",
       "detail": "Add 'mı / mi / mu / mü' to make a yes/no question.",
       "ex": "geldi mi?",
-      "exPron": "gel-DEE mee"
+      "exPron": "gel-DEE mee",
+      "gl": {
+        "ar": "أداة الاستفهام mı",
+        "zh": "疑问助词 mı",
+        "fr": "Particule interrogative mı",
+        "de": "Fragepartikel mı",
+        "id": "Partikel tanya mı",
+        "it": "Particella interrogativa mı",
+        "ja": "疑問小詞 mı"
+      },
+      "gl2": {
+        "ar": "أضف 'mı / mi / mu / mü' لتكوين سؤال بنعم/لا.",
+        "zh": "添加“mı / mi / mu / mü”来构成是非疑问句。",
+        "fr": "Ajoutez « mı / mi / mu / mü » pour poser une question fermée (oui/non).",
+        "de": "Hänge „mı / mi / mu / mü“ an, um eine Ja/Nein-Frage zu bilden.",
+        "hi": "'हाँ/नहीं' प्रश्न बनाने के लिए 'mı / mi / mu / mü' जोड़ें।",
+        "id": "Tambahkan 'mı / mi / mu / mü' untuk membuat pertanyaan ya/tidak.",
+        "it": "Aggiungi 'mı / mi / mu / mü' per fare una domanda sì/no.",
+        "ja": "はい/いいえで答える疑問文にするには、「mı / mi / mu / mü」を付け加えます。"
+      }
     },
     {
       "topic": "Verb endings",
       "detail": "Person and tense are suffixes on the verb: geliyor-um (I am coming).",
       "ex": "geliyorum",
-      "exPron": "geh-lee-YO-room"
+      "exPron": "geh-lee-YO-room",
+      "gl": {
+        "ar": "نهايات الأفعال",
+        "zh": "动词词尾",
+        "fr": "Terminaisons des verbes",
+        "de": "Verbendungen",
+        "id": "Akhiran kata kerja",
+        "it": "Desinenze verbali",
+        "ja": "動詞の語尾"
+      },
+      "gl2": {
+        "ar": "الشخص والزمن هما لواحق على الفعل: geliyor-um (أنا قادم).",
+        "zh": "人称和时态是动词的后缀：geliyor-um（我正在来）。",
+        "fr": "La personne et le temps sont des suffixes sur le verbe : geliyor-um (je viens).",
+        "de": "Person und Zeitform sind Suffixe am Verb: geliyor-um (ich komme).",
+        "id": "Subjek (persona) dan kala (tense) berupa akhiran pada kata kerja: geliyor-um (saya sedang datang).",
+        "it": "Persona e tempo sono suffissi sul verbo: geliyor-um (io sto venendo).",
+        "ja": "人称と時制は動詞の接尾辞として表されます。例：geliyor-um（私は来ています）。"
+      }
     },
     {
       "topic": "Verb goes last",
       "detail": "Word order is Subject – Object – Verb.",
       "ex": "Ben su istiyorum",
-      "exPron": "ben soo ees-tee-YO-room"
+      "exPron": "ben soo ees-tee-YO-room",
+      "gl": {
+        "ar": "الفعل يأتي أخيرًا",
+        "zh": "动词在句末",
+        "fr": "Le verbe va à la fin",
+        "de": "Verb steht zuletzt",
+        "id": "Kata kerja di akhir",
+        "it": "Il verbo va per ultimo",
+        "ja": "動詞が最後に来る"
+      },
+      "gl2": {
+        "ar": "ترتيب الكلمات هو: فاعل – مفعول به – فعل.",
+        "zh": "语序为主语-宾语-动词（SOV）。",
+        "fr": "L'ordre des mots est Sujet – Objet – Verbe.",
+        "de": "Die Wortstellung ist Subjekt – Objekt – Verb.",
+        "id": "Urutan katanya adalah Subjek – Objek – Kata Kerja.",
+        "it": "L'ordine delle parole è Soggetto – Oggetto – Verbo.",
+        "ja": "語順は主語 – 目的語 – 動詞です。"
+      }
     }
   ],
   "expressions": [
@@ -4537,7 +5047,7 @@
         "hi": "कितनी शर्म की बात है",
         "id": "Sayang sekali",
         "it": "Che vergogna",
-        "ja": "残念だ",
+        "ja": "なんて残念だ",
         "ko": "정말 안타깝네요",
         "pt": "Que pena",
         "ru": "Какая жалость",
@@ -4693,7 +5203,7 @@
         "hi": "स्वागत",
         "id": "Selamat datang",
         "it": "Benvenuto",
-        "ja": "いらっしゃいませ",
+        "ja": "ようこそ",
         "ko": "환영",
         "pt": "Bem-vindo",
         "ru": "Добро пожаловать",
@@ -4732,7 +5242,7 @@
         "hi": "क्या हुआ?",
         "id": "Apa yang terjadi?",
         "it": "Cosa è successo?",
-        "ja": "どうしたの？",
+        "ja": "何があったの？",
         "ko": "무슨 일이에요?",
         "pt": "O que aconteceu?",
         "ru": "Что случилось?",
@@ -5152,31 +5662,56 @@
       "en": "What's up?",
       "t": "Naber?",
       "pron": "NA-ber",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Ada apa?",
+        "it": "Che c'è?",
+        "ja": "どうしたの？"
+      }
     },
     {
       "en": "No way! / come on!",
       "t": "Yok artık!",
       "pron": "yok ar-TIK",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Tidak mungkin! / Ayolah!",
+        "it": "Non è possibile! / Dai!",
+        "ja": "まさか！ / おいおい！"
+      }
     },
     {
       "en": "You're the best!",
       "t": "Kralsın!",
       "pron": "kral-SIN",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Kamu yang terbaik!",
+        "it": "Sei il migliore!",
+        "ja": "最高だね！"
+      }
     },
     {
       "en": "Fuck off!",
       "t": "Siktir git!",
       "pron": "sik-TIR git",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Pergi sana!",
+        "it": "Vaffanculo!",
+        "ja": "失せろ！ / くたばれ！"
+      }
     },
     {
       "en": "Idiot!",
       "t": "Salak!",
       "pron": "sa-LAK",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Idiot!",
+        "it": "Idiota!",
+        "ja": "バカ！"
+      }
     }
   ],
   "questions": [
@@ -5232,7 +5767,7 @@
         "hi": "बाथरूम कहां है?",
         "id": "Di mana kamar mandinya?",
         "it": "Dov'è il bagno?",
-        "ja": "化粧室はどこですか？",
+        "ja": "お手洗いはどこですか？",
         "ko": "화장실은 어디에 있나요?",
         "pt": "Onde fica o banheiro?",
         "ru": "Где здесь ванная комната?",
@@ -5271,7 +5806,7 @@
         "hi": "कहाँ है...?",
         "id": "Di mana...?",
         "it": "Dov'è...?",
-        "ja": "…はどこにありますか？",
+        "ja": "〜はどこですか？",
         "ko": "…는 어디에 있나요?",
         "pt": "Onde está...?",
         "ru": "Где находится...?",
@@ -5388,7 +5923,7 @@
         "hi": "ये वक़्त क्या है?",
         "id": "Jam berapa sekarang?",
         "it": "Che ora è?",
-        "ja": "今何時ですか？",
+        "ja": "何時ですか？",
         "ko": "지금 몇 시예요?",
         "pt": "Que horas são?",
         "ru": "Который сейчас час?",
@@ -5583,7 +6118,7 @@
         "hi": "मुझे टैक्सी कहां मिल सकती है?",
         "id": "Di mana saya bisa mendapatkan taksi?",
         "it": "Dove posso prendere un taxi?",
-        "ja": "タクシーはどこでつかまりますか？",
+        "ja": "タクシーはどこで捕まえられますか？",
         "ko": "택시는 어디서 탈 수 있나요?",
         "pt": "Onde posso pegar um táxi?",
         "ru": "Где я могу поймать такси?",
@@ -5622,7 +6157,7 @@
         "hi": "कृपया बिल दें?",
         "id": "Minta tagihannya?",
         "it": "Il conto, per favore?",
-        "ja": "お会計をお願いします。",
+        "ja": "お会計お願いしますか？",
         "ko": "계산서 주세요.",
         "pt": "A conta, por favor?",
         "ru": "Счёт, пожалуйста?",
@@ -5739,7 +6274,7 @@
         "hi": "तुम्हारा नाम क्या है?",
         "id": "Siapa namamu?",
         "it": "Come ti chiami?",
-        "ja": "あなたの名前は何ですか？",
+        "ja": "お名前は何ですか？",
         "ko": "이름이 뭐에요?",
         "pt": "Qual o seu nome?",
         "ru": "Как тебя зовут?",
@@ -5817,7 +6352,7 @@
         "hi": "बस स्टेशन कहाँ है?",
         "id": "Di mana stasiun busnya?",
         "it": "Dov'è la stazione degli autobus?",
-        "ja": "バスターミナルはどこですか？",
+        "ja": "バス停はどこですか？",
         "ko": "버스 정류장은 어디에 있나요?",
         "pt": "Onde fica a rodoviária?",
         "ru": "Где находится автовокзал?",
@@ -5895,7 +6430,7 @@
         "hi": "आपका क्या सुझाव हैं?",
         "id": "Apa yang kamu rekomendasikan?",
         "it": "Cosa mi consigli?",
-        "ja": "おすすめは何ですか？",
+        "ja": "何をおすすめしますか？",
         "ko": "추천 메뉴가 무엇인가요?",
         "pt": "O que você recomenda?",
         "ru": "Что вы порекомендуете?",

@@ -1080,7 +1080,7 @@
         "hi": "मुर्गा",
         "id": "ayam",
         "it": "pollo",
-        "ja": "チキン",
+        "ja": "鶏肉",
         "ko": "닭",
         "pt": "frango",
         "ru": "курица",
@@ -1840,7 +1840,7 @@
         "hi": "वहाँ",
         "id": "di sana",
         "it": "lì / là",
-        "ja": "そこには",
+        "ja": "そこに",
         "ko": "거기",
         "pt": "lá",
         "ru": "там",
@@ -2160,7 +2160,7 @@
         "hi": "शाम",
         "id": "malam",
         "it": "sera",
-        "ja": "夕方",
+        "ja": "夕方 / 晩",
         "ko": "저녁",
         "pt": "noite",
         "ru": "вечер",
@@ -2200,7 +2200,7 @@
         "hi": "होना",
         "id": "adalah / berada",
         "it": "essere",
-        "ja": "である",
+        "ja": "〜である",
         "ko": "장차 ~ 가 되는",
         "pt": "ser",
         "ru": "быть",
@@ -2320,7 +2320,7 @@
         "hi": "चल देना",
         "id": "pergi",
         "it": "andare",
-        "ja": "持ち帰り",
+        "ja": "行く",
         "ko": "가다",
         "pt": "ir",
         "ru": "на дорогу",
@@ -2480,7 +2480,7 @@
         "hi": "करना / बनाना",
         "id": "melakukan / membuat",
         "it": "fare",
-        "ja": "する／作る",
+        "ja": "する / 作る",
         "ko": "하다 / 만들다",
         "pt": "fazer / realizar",
         "ru": "делать / создавать",
@@ -2520,7 +2520,7 @@
         "hi": "आने के",
         "id": "datang",
         "it": "venire",
-        "ja": "近日公開",
+        "ja": "来る",
         "ko": "오다",
         "pt": "por vir",
         "ru": "придёт",
@@ -2720,7 +2720,7 @@
         "hi": "स्ट्रॉबेरी",
         "id": "stroberi",
         "it": "fragola",
-        "ja": "いちご",
+        "ja": "イチゴ",
         "ko": "딸기",
         "pt": "morango",
         "ru": "клубника",
@@ -2840,7 +2840,7 @@
         "hi": "अंगूर",
         "id": "anggur",
         "it": "uva",
-        "ja": "グレープ",
+        "ja": "ぶどう",
         "ko": "포도",
         "pt": "uva",
         "ru": "виноград",
@@ -3320,7 +3320,7 @@
         "hi": "साँप",
         "id": "ular",
         "it": "serpente",
-        "ja": "蛇",
+        "ja": "ヘビ",
         "ko": "뱀",
         "pt": "cobra",
         "ru": "змея",
@@ -3360,7 +3360,7 @@
         "hi": "मकड़ी",
         "id": "laba-laba",
         "it": "ragno",
-        "ja": "スパイダー",
+        "ja": "クモ",
         "ko": "거미",
         "pt": "aranha",
         "ru": "паук",
@@ -3871,153 +3871,381 @@
       "en": "awesome / cool",
       "t": "geil",
       "pron": "gyle",
-      "ex": "Das ist geil"
+      "ex": "Das ist geil",
+      "gl": {
+        "id": "luar biasa / keren",
+        "it": "fantastico / figo",
+        "ja": "すごい／かっこいい"
+      }
     },
     {
       "deck": "Slang",
       "en": "intense / crazy / awesome",
       "t": "krass",
       "pron": "krahs",
-      "ex": "Voll krass"
+      "ex": "Voll krass",
+      "gl": {
+        "id": "intens / gila / luar biasa",
+        "it": "intenso / pazzo / fantastico"
+      }
     },
     {
       "deck": "Slang",
       "en": "dude / bro / man",
       "t": "Alter",
       "pron": "AL-ter",
-      "ex": "Alter, echt?"
+      "ex": "Alter, echt?",
+      "gl": {
+        "id": "bung / bro / kawan",
+        "it": "amico / fratello / uomo",
+        "ja": "おい / 兄ちゃん / あんた"
+      }
     },
     {
       "deck": "Slang",
       "en": "bro / dude (Hamburg)",
       "t": "Digga",
       "pron": "DIG-ga",
-      "ex": "Ey Digga"
+      "ex": "Ey Digga",
+      "gl": {
+        "id": "bro / bung (Hamburg)",
+        "it": "fratello / amico (Amburgo)",
+        "ja": "兄弟／おい（ハンブルク）"
+      }
     },
     {
       "deck": "Slang",
       "en": "to feel like / be up for",
       "t": "Bock haben",
       "pron": "bok HAH-ben",
-      "ex": "Ich hab Bock"
+      "ex": "Ich hab Bock",
+      "gl": {
+        "id": "ingin / bersedia",
+        "it": "aver voglia di / essere dell'umore per",
+        "ja": "〜したい気分である / 〜する気がある"
+      }
     },
     {
       "deck": "Slang",
       "en": "money / dough",
       "t": "Kohle",
       "pron": "KOH-le",
-      "ex": "Keine Kohle"
+      "ex": "Keine Kohle",
+      "gl": {
+        "id": "uang / duit",
+        "it": "soldi / grana"
+      }
     },
     {
       "deck": "Slang",
       "en": "buddy / mate",
       "t": "Kumpel",
       "pron": "KUM-pel",
-      "ex": "Mein Kumpel"
+      "ex": "Mein Kumpel",
+      "gl": {
+        "id": "teman / kawan",
+        "it": "amico / compagno",
+        "ja": "相棒／仲間"
+      }
     },
     {
       "deck": "Slang",
       "en": "to chill / hang out",
       "t": "abhängen",
       "pron": "AP-heng-en",
-      "ex": "Wir hängen ab"
+      "ex": "Wir hängen ab",
+      "gl": {
+        "id": "bersantai / nongkrong",
+        "it": "rilassarsi / uscire",
+        "ja": "リラックスする / ぶらぶらする"
+      }
     },
     {
       "deck": "Slang",
       "en": "nonsense / rubbish",
       "t": "Quatsch",
       "pron": "kvatch",
-      "ex": "So ein Quatsch"
+      "ex": "So ein Quatsch",
+      "gl": {
+        "id": "omong kosong / sampah",
+        "it": "sciocchezze / spazzatura",
+        "ja": "くだらない / ゴミ"
+      }
     },
     {
       "deck": "Slang",
       "en": "mega / super",
       "t": "mega",
       "pron": "MEH-ga",
-      "ex": "Mega gut"
+      "ex": "Mega gut",
+      "gl": {
+        "id": "mega / super",
+        "it": "mega / super"
+      }
     },
     {
       "deck": "Slang",
       "en": "huh? / what?",
       "t": "Hä?",
       "pron": "heh",
-      "ex": "Hä, was?"
+      "ex": "Hä, was?",
+      "gl": {
+        "id": "hah? / apa?",
+        "it": "eh? / cosa?",
+        "ja": "は？ / 何？"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "shit",
       "t": "Scheiße",
       "pron": "SHY-se",
-      "ex": "Ach, Scheiße"
+      "ex": "Ach, Scheiße",
+      "gl": {
+        "id": "sial",
+        "it": "merda",
+        "ja": "くそ"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "damn / damned",
       "t": "verdammt",
       "pron": "fer-DAMT",
-      "ex": "Verdammt nochmal"
+      "ex": "Verdammt nochmal",
+      "gl": {
+        "id": "sialan / terkutuk",
+        "it": "dannazione / dannato",
+        "ja": "くそっ / 呪われた"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "asshole",
       "t": "Arschloch",
       "pron": "ARSH-lokh",
-      "ex": "So ein Arschloch"
+      "ex": "So ein Arschloch",
+      "gl": {
+        "id": "bajingan",
+        "it": "stronzo",
+        "ja": "嫌な奴"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "crap / darn (mild)",
       "t": "Mist",
       "pron": "mist",
-      "ex": "So ein Mist"
+      "ex": "So ein Mist",
+      "gl": {
+        "id": "omong kosong / sial (ringan)",
+        "it": "schifo / cavolo (leggero)",
+        "ja": "クソ / ちくしょう (軽い)"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "wanker / jerk",
       "t": "Wichser",
       "pron": "VIKH-ser",
-      "ex": "Du Wichser"
+      "ex": "Du Wichser",
+      "gl": {
+        "id": "bajingan / brengsek",
+        "it": "stronzo / idiota"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "bastard (lit. pig-dog)",
       "t": "Schweinehund",
       "pron": "SHVY-ne-hunt",
-      "ex": "Der Schweinehund"
+      "ex": "Der Schweinehund",
+      "gl": {
+        "id": "bajingan (secara harfiah: anjing babi)",
+        "it": "bastardo (lett. cane-maiale)",
+        "ja": "ろくでなし（直訳：豚犬）"
+      }
     }
   ],
   "culture": [
     {
       "topic": "Du vs. Sie",
-      "tip": "Two ways to say 'you'. Use 'Sie' (formal) with strangers, elders, officials, and at work; 'du' (informal) with friends, family, children. Wait to be offered 'du' before switching."
+      "tip": "Two ways to say 'you'. Use 'Sie' (formal) with strangers, elders, officials, and at work; 'du' (informal) with friends, family, children. Wait to be offered 'du' before switching.",
+      "gl": {
+        "ar": "Du مقابل Sie",
+        "zh": "Du 与 Sie",
+        "fr": "Du vs. Sie",
+        "de": "Du vs. Sie",
+        "id": "Du vs. Sie",
+        "it": "Du vs. Sie",
+        "ja": "Du（親称）と Sie（敬称）"
+      },
+      "gl2": {
+        "ar": "طريقتان لقول \"أنت\". استخدم \"Sie\" (رسمي) مع الغرباء، كبار السن، المسؤولين، وفي العمل؛ \"du\" (غير رسمي) مع الأصدقاء، العائلة، والأطفال. انتظر حتى يُعرض عليك استخدام \"du\" قبل التحول.",
+        "zh": "“你”有两种表达方式。对陌生人、长辈、官员以及在工作场合使用“Sie”（正式）；对朋友、家人和孩子使用“du”（非正式）。在对方主动提出之前，不要轻易改用“du”。",
+        "fr": "Deux façons de dire 'tu/vous'. Utilisez 'Sie' (formel) avec les inconnus, les aînés, les officiels et au travail ; 'du' (informel) avec les amis, la famille et les enfants. Attendez qu'on vous propose le 'du' avant de tutoyer.",
+        "de": "Zwei Arten, 'Sie' zu sagen. Benutze 'Sie' (formal) mit Fremden, Älteren, Beamten und bei der Arbeit; 'du' (informal) mit Freunden, Familie, Kindern. Warte, bis dir 'du' angeboten wird, bevor du wechselst.",
+        "id": "Dua cara untuk mengucapkan 'kamu'. Gunakan 'Sie' (formal) dengan orang asing, orang tua, pejabat, dan di tempat kerja; 'du' (informal) dengan teman, keluarga, dan anak-anak. Tunggu sampai ditawari 'du' sebelum beralih.",
+        "it": "Due modi per dire 'tu/voi'. Usa 'Sie' (formale) con estranei, anziani, funzionari e al lavoro; 'du' (informale) con amici, familiari, bambini. Aspetta che ti venga offerto il 'du' prima di cambiare.",
+        "ja": "「あなた」の言い方は2通りあります。「Sie」（丁寧）は見知らぬ人、目上の人、公務員、職場で使い、「du」（くだけた）は友人、家族、子供に使います。「du」を提案されるまで切り替えるのを待ちましょう。"
+      }
     },
     {
       "topic": "Punctuality",
-      "tip": "Being on time is taken seriously. Arrive promptly for appointments and social plans — lateness can come across as disrespectful."
+      "tip": "Being on time is taken seriously. Arrive promptly for appointments and social plans — lateness can come across as disrespectful.",
+      "gl": {
+        "ar": "الالتزام بالمواعيد",
+        "zh": "守时",
+        "fr": "Ponctualité",
+        "de": "Pünktlichkeit",
+        "id": "Ketepatan waktu",
+        "it": "Puntualità",
+        "ja": "時間厳守"
+      },
+      "gl2": {
+        "ar": "يؤخذ الالتزام بالوقت على محمل الجد. احضر في الموعد المحدد للمواعيد والخطط الاجتماعية — التأخر قد يبدو عدم احترام.",
+        "zh": "准时被认真对待。请准时赴约和参加社交活动——迟到可能被视为不尊重。",
+        "fr": "La ponctualité est prise très au sérieux. Arrivez à l'heure aux rendez-vous professionnels et personnels — le retard peut être perçu comme un manque de respect.",
+        "de": "Pünktlichkeit wird sehr ernst genommen. Erscheine pünktlich zu Terminen und Verabredungen – Verspätung kann unhöflich wirken.",
+        "hi": "समय पर होना गंभीरता से लिया जाता है। नियुक्तियों और सामाजिक योजनाओं के लिए तुरंत पहुंचें — देर से आना अनादरपूर्ण लग सकता है।",
+        "id": "Tepat waktu sangat diperhatikan. Datanglah tepat waktu untuk janji temu dan acara sosial — keterlambatan bisa dianggap tidak sopan.",
+        "it": "La puntualità è presa sul serio. Arriva puntuale per appuntamenti e impegni sociali — il ritardo può sembrare irrispettoso.",
+        "ja": "時間を守ることは非常に重視されます。仕事の約束でもプライベートの予定でも時間通りに到着してください。遅刻は失礼な印象を与えかねません。"
+      }
     },
     {
       "topic": "Greetings",
-      "tip": "'Guten Morgen' (morning), 'Guten Tag' (day), 'Guten Abend' (evening). A firm handshake with eye contact is the standard greeting."
+      "tip": "'Guten Morgen' (morning), 'Guten Tag' (day), 'Guten Abend' (evening). A firm handshake with eye contact is the standard greeting.",
+      "gl": {
+        "ar": "تحيات",
+        "zh": "问候语",
+        "fr": "Salutations",
+        "de": "Grüße",
+        "id": "Salam",
+        "it": "Saluti",
+        "ja": "挨拶"
+      },
+      "gl2": {
+        "ar": "'Guten Morgen' (صباح)، 'Guten Tag' (نهار)، 'Guten Abend' (مساء). المصافحة القوية مع التواصل البصري هي التحية القياسية.",
+        "zh": "“Guten Morgen”（早上好），“Guten Tag”（白天好），“Guten Abend”（晚上好）。坚定地握手并眼神交流是标准的问候方式。",
+        "fr": "« Guten Morgen » (matin), « Guten Tag » (journée), « Guten Abend » (soir). Une poignée de main ferme avec contact visuel est la salutation standard.",
+        "de": "„Guten Morgen“, „Guten Tag“, „Guten Abend“. Ein fester Händedruck mit Blickkontakt ist die Standardbegrüßung.",
+        "hi": "'Guten Morgen' (सुबह), 'Guten Tag' (दिन), 'Guten Abend' (शाम)। आँखों के संपर्क के साथ एक दृढ़ हाथ मिलाना मानक अभिवादन है।",
+        "id": "'Guten Morgen' (pagi), 'Guten Tag' (siang), 'Guten Abend' (sore/malam). Jabat tangan yang erat dengan kontak mata adalah sapaan standar.",
+        "it": "'Guten Morgen' (mattina), 'Guten Tag' (giorno), 'Guten Abend' (sera). Una stretta di mano ferma con contatto visivo è il saluto standard.",
+        "ja": "「Guten Morgen」（おはよう）、「Guten Tag」（こんにちは）、「Guten Abend」（こんばんは）。アイコンタクトを伴うしっかりとした握手が標準的な挨拶です。"
+      }
     },
     {
       "topic": "Directness",
-      "tip": "Germans tend to be direct and factual. Frank feedback isn't rudeness — it's seen as honest and efficient."
+      "tip": "Germans tend to be direct and factual. Frank feedback isn't rudeness — it's seen as honest and efficient.",
+      "gl": {
+        "ar": "المباشرة",
+        "zh": "直接",
+        "fr": "Franchise",
+        "de": "Direktheit",
+        "id": "Keterusterangan",
+        "it": "Direttezza",
+        "ja": "率直さ"
+      },
+      "gl2": {
+        "ar": "يميل الألمان إلى أن يكونوا مباشرين وواقعيين. الملاحظات الصريحة ليست وقاحة — بل تُعتبر صادقة وفعالة.",
+        "zh": "德国人倾向于直接和实事求是。坦率的反馈不是粗鲁——它被视为诚实和高效。",
+        "fr": "Les Allemands ont tendance à être directs et factuels. Une remarque franche n'est pas de l'impolitesse — elle est perçue comme honnête et efficace.",
+        "de": "Deutsche neigen dazu, direkt und sachlich zu sein. Offenes Feedback ist keine Unhöflichkeit – es gilt als ehrlich und effizient.",
+        "id": "Orang Jerman cenderung blak-blakan dan faktual. Masukan yang jujur bukan berarti tidak sopan — melainkan dianggap jujur dan efisien.",
+        "it": "I tedeschi tendono ad essere diretti e concreti. Un feedback schietto non è maleducazione, è visto come onesto ed efficiente.",
+        "ja": "ドイツ人は率直で事実を重視する傾向があります。率直なフィードバックは失礼ではなく、誠実で効率的であると捉えられます。"
+      }
     },
     {
       "topic": "Cash and Pfand",
-      "tip": "Many places still prefer cash, so carry some. Bottles carry a deposit ('Pfand') you reclaim by returning them to a machine."
+      "tip": "Many places still prefer cash, so carry some. Bottles carry a deposit ('Pfand') you reclaim by returning them to a machine.",
+      "gl": {
+        "ar": "نقد و Pfand",
+        "zh": "现金和押金",
+        "fr": "Espèces et Pfand (consigne)",
+        "de": "Bargeld und Pfand",
+        "hi": "नकदी और फफंड",
+        "id": "Uang tunai dan Pfand",
+        "it": "Contanti e Pfand",
+        "ja": "現金とプファンド（容器回収デポジット）"
+      },
+      "gl2": {
+        "ar": "لا تزال العديد من الأماكن تفضل الدفع النقدي، لذا احمل بعض النقود. تحمل الزجاجات وديعة ('Pfand') تستردها بإعادتها إلى آلة.",
+        "zh": "许多地方仍然偏爱现金，所以请随身携带一些。瓶子有押金（'Pfand'），你可以通过将它们退回机器来取回。",
+        "fr": "De nombreux endroits préfèrent encore les espèces, ayez-en sur vous. Les bouteilles ont une consigne ('Pfand') que vous récupérez en les rapportant à une machine.",
+        "de": "Viele Orte bevorzugen Barzahlung, nimm also etwas Bargeld mit. Auf Flaschen gibt es Pfand, das du am Automaten zurückbekommst.",
+        "id": "Banyak tempat masih lebih menyukai uang tunai, jadi bawalah uang tunai. Botol memiliki uang jaminan ('Pfand') yang dapat Anda ambil kembali dengan mengembalikannya ke mesin.",
+        "it": "Molti posti preferiscono ancora i contanti, quindi portane un po'. Le bottiglie hanno un deposito ('Pfand') che si recupera restituendole a una macchina.",
+        "ja": "まだ現金払いを好む場所が多いので、いくらか持ち歩きましょう。ボトルにはデポジット（Pfand）がかかっており、回収機に返却するとお金が戻ってきます。"
+      }
     },
     {
       "topic": "Tipping (Trinkgeld)",
-      "tip": "Round up or add about 5–10%, and tell the server the total as you pay rather than leaving it on the table."
+      "tip": "Round up or add about 5–10%, and tell the server the total as you pay rather than leaving it on the table.",
+      "gl": {
+        "ar": "الإكرامية (Trinkgeld)",
+        "zh": "小费 (Trinkgeld)",
+        "fr": "Le pourboire (Trinkgeld)",
+        "de": "Trinkgeld (Trinkgeld)",
+        "id": "Pemberian tip (Trinkgeld)",
+        "it": "Mancia (Trinkgeld)",
+        "ja": "チップ（Trinkgeld）"
+      },
+      "gl2": {
+        "ar": "قرّب المبلغ أو أضف حوالي 5-10%، وأخبر النادل بالمبلغ الإجمالي عند الدفع بدلاً من تركه على الطاولة.",
+        "zh": "凑整或加约5-10%的小费，并在付款时告知服务员总金额，而不是将小费留在桌上。",
+        "fr": "Arrondissez ou ajoutez environ 5 à 10 %, et indiquez le total au serveur au moment de payer plutôt que de laisser l'argent sur la table.",
+        "de": "Runde auf oder gib etwa 5–10 % hinzu. Nenne der Bedienung beim Bezahlen den Gesamtbetrag, anstatt das Geld auf dem Tisch liegenzulassen.",
+        "id": "Bulatkan ke atas atau tambahkan sekitar 5–10%, lalu beri tahu pelayan jumlah totalnya saat membayar alih-alih meninggalkannya di atas meja.",
+        "it": "Arrotonda o aggiungi circa il 5-10%, e comunica al cameriere il totale mentre paghi invece di lasciarlo sul tavolo.",
+        "ja": "端数を切り上げるか5〜10%ほど上乗せし、テーブルに残すのではなく、支払う際に合計額を店員に伝えます。"
+      }
     },
     {
       "topic": "Quiet hours (Ruhezeit)",
-      "tip": "Sundays and night-time are quiet hours — avoid drilling, loud music, or heavy noise. Most shops close on Sundays."
+      "tip": "Sundays and night-time are quiet hours — avoid drilling, loud music, or heavy noise. Most shops close on Sundays.",
+      "gl": {
+        "ar": "ساعات الهدوء (Ruhezeit)",
+        "zh": "安静时间 (Ruhezeit)",
+        "fr": "Heures de silence (Ruhezeit)",
+        "de": "Ruhezeit",
+        "id": "Jam tenang (Ruhezeit)",
+        "it": "Ore di silenzio (Ruhezeit)",
+        "ja": "静粛時間（ルーエツァイト）"
+      },
+      "gl2": {
+        "ar": "الأحد والليل هما ساعات هدوء — تجنب الحفر أو الموسيقى الصاخبة أو الضوضاء الشديدة. معظم المحلات تغلق يوم الأحد.",
+        "zh": "周日和夜间是安静时间——避免钻孔、大声播放音乐或制造巨大噪音。大多数商店周日不营业。",
+        "fr": "Le dimanche et la nuit sont des heures calmes : évitez de percer, de mettre de la musique forte ou de faire du bruit. La plupart des magasins sont fermés le dimanche.",
+        "de": "Sonntage und Nächte sind Ruhezeiten – vermeiden Sie Bohren, laute Musik oder Lärm. Die meisten Geschäfte haben sonntags geschlossen.",
+        "id": "Hari Minggu dan malam hari adalah waktu tenang — hindari mengebor, musik keras, atau kebisingan yang mengganggu. Sebagian besar toko tutup pada hari Minggu.",
+        "it": "Domenica e la notte sono ore tranquille — evita trapani, musica ad alto volume o rumori forti. La maggior parte dei negozi chiude la domenica.",
+        "ja": "日曜日と夜間は静かにする時間です。ドリル作業、大音量の音楽、大きな騒音は避けてください。ほとんどの店は日曜日に閉まります。"
+      }
     },
     {
       "topic": "Recycling",
-      "tip": "Trash is separated carefully — paper, plastic, glass (by color), and organic waste. Follow the labeled bins."
+      "tip": "Trash is separated carefully — paper, plastic, glass (by color), and organic waste. Follow the labeled bins.",
+      "gl": {
+        "ar": "إعادة التدوير",
+        "zh": "回收",
+        "fr": "Recyclage",
+        "de": "Recycling",
+        "id": "Daur ulang",
+        "it": "Riciclo",
+        "ja": "リサイクル"
+      },
+      "gl2": {
+        "ar": "يتم فصل القمامة بعناية — ورق، بلاستيك، زجاج (حسب اللون)، ونفايات عضوية. اتبع الصناديق المحددة.",
+        "zh": "垃圾需要仔细分类——纸张、塑料、玻璃（按颜色）和有机垃圾。请按照标示的垃圾桶投放。",
+        "fr": "Les déchets sont triés avec soin : papier, plastique, verre (par couleur) et déchets organiques. Suivez les indications sur les poubelles.",
+        "de": "Müll wird sorgfältig getrennt – Papier, Plastik, Glas (nach Farbe) und Biomüll. Nutzen Sie die beschrifteten Tonnen.",
+        "id": "Sampah dipisahkan dengan cermat — kertas, plastik, kaca (berdasarkan warna), dan sampah organik. Ikuti petunjuk pada tempat sampah yang berlabel.",
+        "it": "I rifiuti sono separati con cura — carta, plastica, vetro (per colore) e rifiuti organici. Segui i contenitori etichettati.",
+        "ja": "ゴミは慎重に分別されます。紙、プラスチック、ガラス（色別）、生ごみです。表示されたゴミ箱に従ってください。"
+      }
     }
   ],
   "pronunciation": [
@@ -4025,67 +4253,169 @@
       "sound": "ch",
       "desc": "After a/o/u it's a throaty sound (Bach); after e/i it's a soft hiss (ich).",
       "ex": "ich",
-      "exPron": "ikh"
+      "exPron": "ikh",
+      "gl": {
+        "ar": "بعد a/o/u يكون الصوت حنجريًا (Bach)؛ بعد e/i يكون همسًا ناعمًا (ich).",
+        "zh": "在a/o/u之后是喉音（如Bach）；在e/i之后是轻柔的嘶嘶声（如ich）。",
+        "fr": "Après a/o/u, c'est un son guttural (Bach) ; après e/i, c'est un sifflement doux (ich).",
+        "de": "Nach a/o/u ist es ein Kehlkopflaut (wie in „Bach“); nach e/i ein weicher Zischlaut (wie in „ich“).",
+        "hi": "a/o/u के बाद एक गले की ध्वनि (बाख) होती है; e/i के बाद एक कोमल फुफकार (इच) होती है।",
+        "id": "Setelah a/o/u bunyinya serak di tenggorokan (Bach); setelah e/i bunyinya desis lembut (ich).",
+        "it": "Dopo a/o/u è un suono gutturale (Bach); dopo e/i è un sibilo dolce (ich).",
+        "ja": "a/o/uの後ろでは喉の奥から出す音（Bach）、e/iの後ろでは軽い摩擦音（ich）になります。"
+      }
     },
     {
       "sound": "sch",
       "desc": "Like English 'sh'.",
       "ex": "schön",
-      "exPron": "shurn"
+      "exPron": "shurn",
+      "gl": {
+        "ar": "مثل 'sh' الإنجليزية.",
+        "zh": "像英语“sh”。",
+        "fr": "Comme le 'sh' anglais.",
+        "de": "Wie das englische 'sh'.",
+        "id": "Seperti 'sh' dalam bahasa Inggris.",
+        "it": "Come la 'sh' inglese.",
+        "ja": "英語の「sh」のような音。"
+      }
     },
     {
       "sound": "sp and st (word start)",
       "desc": "Sound like 'shp' and 'sht'.",
       "ex": "Straße",
-      "exPron": "SHTRA-suh"
+      "exPron": "SHTRA-suh",
+      "gl": {
+        "ar": "يبدو صوتهما مثل 'شب' و 'شت'.",
+        "zh": "听起来像“shp”和“sht”。",
+        "fr": "Se prononcent comme « shp » et « sht ».",
+        "de": "Klingen wie „schp“ und „scht“.",
+        "id": "Terdengar seperti 'shp' dan 'sht'.",
+        "it": "Suona come 'shp' e 'sht'.",
+        "ja": "「shp」や「sht」のような音になります。"
+      }
     },
     {
       "sound": "w and v",
       "desc": "w sounds like English 'v'; v sounds like 'f'.",
       "ex": "Wasser",
-      "exPron": "VA-ser"
+      "exPron": "VA-ser",
+      "gl": {
+        "ar": "حرف الـ \"w\" يُنطق مثل \"v\" الإنجليزية؛ وحرف الـ \"v\" يُنطق مثل \"f\".",
+        "zh": "w 的发音像英语的“v”；v 的发音像“f”。",
+        "fr": "le « w » se prononce comme le « v » anglais ; le « v » se prononce comme un « f ».",
+        "de": "w klingt wie englisches 'v'; v klingt wie 'f'.",
+        "id": "w berbunyi seperti 'v' dalam bahasa Inggris; v berbunyi seperti 'f'.",
+        "it": "la 'w' suona come la 'v' inglese; la 'v' suona come la 'f'."
+      }
     },
     {
       "sound": "z",
       "desc": "Always 'ts'.",
       "ex": "Zeit",
-      "exPron": "tsyt"
+      "exPron": "tsyt",
+      "gl": {
+        "ar": "دائمًا 'تس'.",
+        "zh": "总是发“ts”音。",
+        "fr": "Toujours « ts ».",
+        "de": "Immer wie „ts“.",
+        "hi": "हमेशा 'त्स'।",
+        "id": "Selalu diucapkan 'ts'.",
+        "it": "Sempre 'ts'.",
+        "ja": "常に「ts」の音になります。"
+      }
     },
     {
       "sound": "j",
       "desc": "Like English 'y'.",
       "ex": "ja",
-      "exPron": "ya"
+      "exPron": "ya",
+      "gl": {
+        "ar": "مثل 'y' الإنجليزية.",
+        "zh": "像英语“y”。",
+        "fr": "Comme le 'y' anglais.",
+        "de": "Wie das englische 'y'.",
+        "id": "Seperti huruf 'y' dalam bahasa Inggris.",
+        "it": "Come la 'y' inglese.",
+        "ja": "英語の「y」のような音。"
+      }
     },
     {
       "sound": "r",
       "desc": "From the back of the throat (or lightly rolled).",
       "ex": "rot",
-      "exPron": "roht"
+      "exPron": "roht",
+      "gl": {
+        "ar": "من مؤخرة الحلق (أو بلف خفيف).",
+        "zh": "从喉部后方发音（或轻微卷舌）。",
+        "fr": "Depuis le fond de la gorge (ou légèrement roulé).",
+        "de": "Aus dem Rachen (oder leicht gerollt).",
+        "id": "Dari bagian belakang tenggorokan (atau digetarkan tipis).",
+        "it": "Dal fondo della gola (o leggermente arrotolata).",
+        "ja": "喉の奥から発音します（または軽く巻き舌にします）。"
+      }
     },
     {
       "sound": "Umlauts ä ö ü",
       "desc": "ä = 'eh'; ö = a rounded 'ur'; ü = a tight 'ew' (say 'ee' with rounded lips).",
       "ex": "schön",
-      "exPron": "shurn"
+      "exPron": "shurn",
+      "gl": {
+        "ar": "حرف الـ \"ä\" يُنطق \"إيه\"؛ حرف الـ \"ö\" يُنطق \"أُر\" مدور؛ حرف الـ \"ü\" يُنطق \"إيو\" مشدود (قل \"إي\" مع تدوير الشفاه).",
+        "zh": "ä 发“eh”音；ö 发圆唇的“ur”音；ü 发紧凑的“ew”音（双唇收圆发“ee”音）。",
+        "fr": "ä = « è » ; ö = un « e » arrondi (comme « eu ») ; ü = un « u » tendu (prononcez « i » avec les lèvres arrondies).",
+        "de": "ä = 'eh'; ö = ein gerundetes 'ur'; ü = ein enges 'ew' (sage 'ie' mit gerundeten Lippen).",
+        "id": "ä = 'eh'; ö = 'ur' membulat; ü = 'ew' ketat (ucapkan 'ee' dengan bibir membulat).",
+        "it": "ä = 'eh'; ö = una 'ur' arrotondata; ü = una 'ew' stretta (pronuncia 'ee' con le labbra arrotondate)."
+      }
     },
     {
       "sound": "ei vs ie",
       "desc": "'ei' sounds like 'eye'; 'ie' sounds like 'ee'.",
       "ex": "nein",
-      "exPron": "nyn"
+      "exPron": "nyn",
+      "gl": {
+        "ar": "'ei' تبدو مثل 'eye'؛ 'ie' تبدو مثل 'ee'.",
+        "zh": "“ei”发音像“eye”；“ie”发音像“ee”。",
+        "fr": "« ei » se prononce comme le « eye » anglais ; « ie » se prononce comme un « i » long.",
+        "de": "„ei“ klingt wie „ei“; „ie“ klingt wie ein langes „i“.",
+        "hi": "'ei' की आवाज़ 'eye' जैसी है; 'ie' की आवाज़ 'ee' जैसी है।",
+        "id": "'ei' berbunyi seperti 'eye'; 'ie' berbunyi seperti 'ee'.",
+        "it": "'ei' suona come 'eye'; 'ie' suona come 'ee'.",
+        "ja": "「ei」は「アイ」のように聞こえ、「ie」は「イー」のように聞こえます。"
+      }
     },
     {
       "sound": "ß (eszett)",
       "desc": "A sharp 'ss'.",
       "ex": "Straße",
-      "exPron": "SHTRA-suh"
+      "exPron": "SHTRA-suh",
+      "gl": {
+        "ar": "صوت 'سس' حاد.",
+        "zh": "尖锐的“ss”音。",
+        "fr": "Un « ss » sifflant.",
+        "de": "Ein scharfes „ss“.",
+        "hi": "एक तेज 'ss'।",
+        "id": "Bunyi 'ss' yang tajam.",
+        "it": "Una 'ss' acuta.",
+        "ja": "鋭い「ss」の音。"
+      }
     },
     {
       "sound": "Final -e",
       "desc": "A soft 'uh' (schwa).",
       "ex": "Katze",
-      "exPron": "KAT-suh"
+      "exPron": "KAT-suh",
+      "gl": {
+        "ar": "صوت 'أه' ناعم (شوا).",
+        "zh": "轻柔的“uh”音（非重读元音）。",
+        "fr": "Un « e » muet (schwa).",
+        "de": "Ein weiches „äh“ (Schwa-Laut).",
+        "hi": "एक नरम 'uh' (श्वा)।",
+        "id": "Bunyi 'uh' lemah (schwa).",
+        "it": "Una 'uh' dolce (schwa).",
+        "ja": "弱い「ア」のような音（あいまい母音 / シュワ）。"
+      }
     }
   ],
   "classifiers": [],
@@ -4094,61 +4424,248 @@
       "topic": "der / die / das",
       "detail": "'the' has THREE genders: der (masc.) / die (fem.) / das (neuter). Learn every noun with its article.",
       "ex": "der Mann / die Frau / das Kind",
-      "exPron": "dehr man / dee frow / das kint"
+      "exPron": "dehr man / dee frow / das kint",
+      "gl": {
+        "ar": "der / die / das",
+        "zh": "der / die / das",
+        "fr": "der / die / das",
+        "de": "der / die / das",
+        "id": "der / die / das",
+        "it": "der / die / das",
+        "ja": "der / die / das"
+      },
+      "gl2": {
+        "ar": "'الـ' لها ثلاثة أجناس: der (مذكر) / die (مؤنث) / das (محايد). تعلم كل اسم مع أداته.",
+        "zh": "“的”有三种性别：der（阳性）/ die（阴性）/ das（中性）。每个名词都要连同其冠词一起学习。",
+        "fr": "« le/la » a TROIS genres : der (masc.) / die (fém.) / das (neutre). Apprenez chaque nom avec son article.",
+        "de": "„der/die/das“ hat DREI Geschlechter: der (mask.) / die (fem.) / das (neutr.). Lerne jedes Nomen direkt mit seinem Artikel.",
+        "hi": "'the' के तीन लिंग हैं: der (पु.) / die (स्त्री) / das (तटस्थ)। हर संज्ञा को उसके लेख के साथ सीखें।",
+        "id": "'the' memiliki TIGA gender: der (maskulin) / die (feminin) / das (netral). Pelajari setiap kata benda beserta artikelnya.",
+        "it": "'Il/La' ha TRE generi: der (masch.) / die (fem.) / das (neutro). Impara ogni nome con il suo articolo.",
+        "ja": "「the」には3つの性別があります：der (男性形) / die (女性形) / das (中性形)。すべての名詞を冠詞と一緒に覚えましょう。"
+      }
     },
     {
       "topic": "ein / eine",
       "detail": "'a / an' — ein (masc. & neuter) / eine (fem.).",
       "ex": "ein Mann / eine Frau",
-      "exPron": "yn man / EYE-nuh frow"
+      "exPron": "yn man / EYE-nuh frow",
+      "gl": {
+        "ar": "ein / eine",
+        "zh": "ein / eine",
+        "fr": "ein / eine",
+        "de": "ein / eine",
+        "id": "ein / eine",
+        "it": "ein / eine",
+        "ja": "ein / eine"
+      },
+      "gl2": {
+        "ar": "'a / an' — ein (مذكر و محايد) / eine (مؤنث).",
+        "zh": "“一个” — ein（阳性 & 中性）/ eine（阴性）。",
+        "fr": "« un / une » — ein (masc. & neutre) / eine (fém.).",
+        "de": "„ein/eine“ — ein (mask. & neutr.) / eine (fem.).",
+        "hi": "'a / an' — ein (पु.) और तटस्थ) / eine (स्त्री)।",
+        "id": "'a / an' — ein (maskulin & netral) / eine (feminin).",
+        "it": "'Un / una' — ein (masch. & neutro) / eine (fem.).",
+        "ja": "「a / an」 — ein (男性形 & 中性形) / eine (女性形)。"
+      }
     },
     {
       "topic": "Gender is unpredictable",
       "detail": "Gender often isn't logical (das Mädchen, 'the girl', is neuter), so memorize der/die/das with each noun.",
       "ex": "das Mädchen",
-      "exPron": "das MEHT-shen"
+      "exPron": "das MEHT-shen",
+      "gl": {
+        "ar": "النوع النحوي لا يمكن التنبؤ به.",
+        "zh": "性别是不可预测的",
+        "fr": "Le genre est imprévisible",
+        "de": "Das Genus ist unvorhersehbar",
+        "id": "Gender tidak dapat diprediksi",
+        "it": "Il genere è imprevedibile",
+        "ja": "名詞の性は予測できません"
+      },
+      "gl2": {
+        "ar": "غالبًا ما يكون النوع النحوي غير منطقي (das Mädchen، 'الفتاة'، محايد)، لذا احفظ der/die/das مع كل اسم.",
+        "zh": "性别通常不合逻辑（das Mädchen，“女孩”，是中性），所以要记住每个名词的 der/die/das。",
+        "fr": "Le genre n'est souvent pas logique (das Mädchen, « la fille », est neutre), mémorisez donc der/die/das avec chaque nom.",
+        "de": "Das Genus ist oft unlogisch (das Mädchen ist sächlich), lerne daher immer der/die/das zu jedem Nomen dazu.",
+        "id": "Gender kata sering kali tidak logis (das Mädchen, 'anak perempuan', bergender netral), jadi hafalkan der/die/das bersama dengan setiap kata bendanya.",
+        "it": "Il genere spesso non è logico (das Mädchen, 'la ragazza', è neutro), quindi memorizza der/die/das con ogni sostantivo.",
+        "ja": "名詞の性は論理的でないことが多いため（例：女の子を意味する das Mädchen は中性）、名詞ごとに der/die/das を一緒に覚えましょう。"
+      }
     },
     {
       "topic": "Nouns are capitalized",
       "detail": "Every noun is always written with a capital letter.",
       "ex": "der Tisch",
-      "exPron": "dehr tish"
+      "exPron": "dehr tish",
+      "gl": {
+        "ar": "الأسماء تُكتب بحرف كبير.",
+        "zh": "名词首字母大写",
+        "fr": "Les noms prennent une majuscule",
+        "de": "Nomen werden großgeschrieben",
+        "id": "Kata benda ditulis dengan huruf kapital",
+        "it": "I nomi sono maiuscoli",
+        "ja": "名詞の頭文字は大文字にします"
+      },
+      "gl2": {
+        "ar": "كل اسم يُكتب دائمًا بحرف كبير.",
+        "zh": "每个名词总是以大写字母开头。",
+        "fr": "Chaque nom s'écrit toujours avec une majuscule.",
+        "de": "Jedes Nomen wird immer großgeschrieben.",
+        "id": "Setiap kata benda selalu ditulis dengan huruf kapital.",
+        "it": "Ogni nome è sempre scritto con la lettera maiuscola.",
+        "ja": "すべての名詞は常に頭文字を大文字で書きます。"
+      }
     },
     {
       "topic": "Plural is always die",
       "detail": "All plurals take 'die'; the noun ending varies (-e, -en, -er, -s).",
       "ex": "die Männer / die Frauen",
-      "exPron": "dee MEN-ner / dee FROW-en"
+      "exPron": "dee MEN-ner / dee FROW-en",
+      "gl": {
+        "ar": "الجمع دائمًا die",
+        "zh": "复数总是 die",
+        "fr": "Le pluriel est toujours 'die'",
+        "de": "Plural ist immer „die“",
+        "id": "Bentuk jamak selalu menggunakan 'die'",
+        "it": "Il plurale è sempre die",
+        "ja": "複数形の冠詞は常に die"
+      },
+      "gl2": {
+        "ar": "جميع الجموع تأخذ 'die'؛ نهاية الاسم تختلف (-e, -en, -er, -s).",
+        "zh": "所有复数都用“die”；名词词尾变化（-e, -en, -er, -s）。",
+        "fr": "Tous les pluriels prennent « die » ; la terminaison du nom varie (-e, -en, -er, -s).",
+        "de": "Alle Pluralformen haben den Artikel „die“; die Endung des Substantivs variiert (-e, -en, -er, -s).",
+        "hi": "सभी बहुवचन 'die' लेते हैं; संज्ञा का अंत भिन्न होता है (-e, -en, -er, -s)।",
+        "id": "Semua bentuk jamak menggunakan 'die'; akhiran kata bendanya bervariasi (-e, -en, -er, -s).",
+        "it": "Tutti i plurali prendono 'die'; la desinenza del nome varia (-e, -en, -er, -s).",
+        "ja": "複数形はすべて定冠詞が「die」になり、名詞の語尾は様々に変化します（-e, -en, -er, -sなど）。"
+      }
     },
     {
       "topic": "The four cases",
       "detail": "Articles change by role: nominative (der), accusative (den), dative (dem), genitive (des). Start with the nominative.",
       "ex": "ich sehe den Mann",
-      "exPron": "ikh ZEH-uh dehn man"
+      "exPron": "ikh ZEH-uh dehn man",
+      "gl": {
+        "ar": "الحالات الإعرابية الأربع",
+        "zh": "四种格",
+        "fr": "Les quatre cas",
+        "de": "Die vier Fälle",
+        "id": "Empat kasus",
+        "it": "I quattro casi",
+        "ja": "4つの格"
+      },
+      "gl2": {
+        "ar": "تتغير أدوات التعريف حسب الدور: الفاعل (der)، المفعول به (den)، المجرور (dem)، المضاف إليه (des). ابدأ بحالة الفاعل.",
+        "zh": "冠词根据作用变化：主格 (der)、宾格 (den)、与格 (dem)、属格 (des)。从主格开始。",
+        "fr": "Les articles changent selon le rôle : nominatif (der), accusatif (den), datif (dem), génitif (des). Commencez par le nominatif.",
+        "de": "Artikel ändern sich je nach Rolle: Nominativ (der), Akkusativ (den), Dativ (dem), Genitiv (des). Beginne mit dem Nominativ.",
+        "hi": "आर्टिकल भूमिका के अनुसार बदलते हैं: नॉमिनेटिव (डेर), एक्यूजेटिव (डेन), डेटिव (डेम), जेनेटिव (डेस)। नॉमिनेटिव से शुरू करें।",
+        "id": "Kata sandang (artikel) berubah berdasarkan perannya: nominatif (der), akusatif (den), datif (dem), genitif (des). Mulailah dengan kasus nominatif.",
+        "it": "Gli articoli cambiano in base al ruolo: nominativo (der), accusativo (den), dativo (dem), genitivo (des). Inizia con il nominativo.",
+        "ja": "冠詞は役割（格）によって変化します：主格（der）、対格（den）、与格（dem）、属格（des）。まずは主格から覚えましょう。"
+      }
     },
     {
       "topic": "kein (not a)",
       "detail": "'kein' negates a noun: kein (masc./neut.) / keine (fem.).",
       "ex": "kein Problem",
-      "exPron": "kyn pro-BLEHM"
+      "exPron": "kyn pro-BLEHM",
+      "gl": {
+        "ar": "kein (أداة نفي للنكرة)",
+        "zh": "kein（表示“不是/没有”）",
+        "fr": "kein (pas de)",
+        "de": "kein (nicht ein)",
+        "id": "kein (bukan)",
+        "it": "kein (non un/una)"
+      },
+      "gl2": {
+        "ar": "'kein' تنفي الاسم: kein (مذكر/محايد) / keine (مؤنث).",
+        "zh": "“kein”否定名词：kein（阳性/中性）/ keine（阴性）。",
+        "fr": "« kein » nie un nom : kein (masc./neutre) / keine (fém.).",
+        "de": "„kein“ verneint ein Nomen: kein (mask./neutr.) / keine (fem.).",
+        "hi": "'kein' संज्ञा को नकारता है: kein (पु./तटस्थ) / keine (स्त्री)।",
+        "id": "'kein' menegasikan kata benda: kein (maskulin/netral) / keine (feminin).",
+        "it": "'kein' nega un nome: kein (masch./neutro) / keine (fem.).",
+        "ja": "「kein」は名詞を否定します：kein (男性形/中性形) / keine (女性形)。"
+      }
     },
     {
       "topic": "Possessives",
       "detail": "'my' = mein (masc./neut.) / meine (fem.), just like ein/eine.",
       "ex": "mein Freund / meine Freundin",
-      "exPron": "myn froynt / MY-nuh FROYN-din"
+      "exPron": "myn froynt / MY-nuh FROYN-din",
+      "gl": {
+        "ar": "صيغ الملكية",
+        "zh": "所有格",
+        "fr": "Possessifs",
+        "de": "Possessivformen",
+        "id": "Kata ganti kepemilikan",
+        "it": "Possessivi",
+        "ja": "所有表現"
+      },
+      "gl2": {
+        "ar": "'ملكي' = mein (مذكر/محايد) / meine (مؤنث)، تماماً مثل ein/eine.",
+        "zh": "“我的” = mein（阳性/中性）/ meine（阴性），与 ein/eine 类似。",
+        "fr": "« mon/ma » = mein (masc./neutre) / meine (fém.), tout comme ein/eine.",
+        "de": "„mein“ = mein (mask./neutr.) / meine (fem.), genau wie ein/eine.",
+        "hi": "'मेरा' = mein (पु./तटस्थ) / meine (स्त्री), ein/eine की तरह।",
+        "id": "'my' (milikku) = mein (maskulin/netral) / meine (feminin), sama seperti ein/eine.",
+        "it": "'mio' = mein (masch./neutro) / meine (fem.), proprio come ein/eine.",
+        "ja": "「my」＝ mein (男性形/中性形) / meine (女性形) で、ein/eine と同じパターンです。"
+      }
     },
     {
       "topic": "Adjective endings",
       "detail": "Adjective endings change with gender, case, and the article used.",
       "ex": "ein guter Mann",
-      "exPron": "yn GOO-ter man"
+      "exPron": "yn GOO-ter man",
+      "gl": {
+        "ar": "نهايات الصفات",
+        "zh": "形容词词尾。",
+        "fr": "Terminaisons des adjectifs",
+        "de": "Adjektivendungen",
+        "hi": "विशेषण अंत",
+        "id": "Akhiran kata sifat",
+        "it": "Desinenze degli aggettivi",
+        "ja": "形容詞の語尾"
+      },
+      "gl2": {
+        "ar": "تتغير نهايات الصفات حسب الجنس، الحالة الإعرابية، والأداة المستخدمة.",
+        "zh": "形容词词尾随性别、格和所用冠词而变化。",
+        "fr": "Les terminaisons des adjectifs varient selon le genre, le cas et l'article utilisé.",
+        "de": "Adjektivendungen ändern sich je nach Geschlecht, Fall und verwendetem Artikel.",
+        "hi": "विशेषण अंत लिंग, मामले और उपयोग किए गए लेख के साथ बदलते हैं।",
+        "id": "Akhiran kata sifat berubah sesuai gender, kasus, dan artikel yang digunakan.",
+        "it": "Le desinenze degli aggettivi cambiano con genere, caso e l'articolo usato.",
+        "ja": "形容詞の語尾は、性、格、および使用される冠詞によって変化します。"
+      }
     },
     {
       "topic": "Verb goes second",
       "detail": "In a normal statement the verb is the second element.",
       "ex": "Ich gehe heute nach Hause",
-      "exPron": "ikh GEH-uh HOY-tuh nakh HOW-zuh"
+      "exPron": "ikh GEH-uh HOY-tuh nakh HOW-zuh",
+      "gl": {
+        "ar": "الفعل يأتي ثانيًا",
+        "zh": "动词在第二位",
+        "fr": "Le verbe va en deuxième position",
+        "de": "Verb steht an zweiter Stelle",
+        "id": "Kata kerja di posisi kedua",
+        "it": "Il verbo va secondo",
+        "ja": "動詞が2番目に来る"
+      },
+      "gl2": {
+        "ar": "في الجملة العادية، الفعل هو العنصر الثاني.",
+        "zh": "在普通陈述句中，动词是第二个成分。",
+        "fr": "Dans une phrase affirmative normale, le verbe est le deuxième élément.",
+        "de": "In einem normalen Aussagesatz steht das Verb an zweiter Stelle.",
+        "id": "Dalam kalimat pernyataan biasa, kata kerja adalah elemen kedua.",
+        "it": "In una frase normale il verbo è il secondo elemento.",
+        "ja": "通常の平叙文では、動詞は2番目の要素になります。"
+      }
     }
   ],
   "expressions": [
@@ -4633,7 +5150,7 @@
         "hi": "कितनी शर्म की बात है",
         "id": "Sayang sekali",
         "it": "Che vergogna",
-        "ja": "残念だ",
+        "ja": "なんて残念だ",
         "ko": "정말 안타깝네요",
         "pt": "Que pena",
         "ru": "Какая жалость",
@@ -4789,7 +5306,7 @@
         "hi": "स्वागत",
         "id": "Selamat datang",
         "it": "Benvenuto",
-        "ja": "いらっしゃいませ",
+        "ja": "ようこそ",
         "ko": "환영",
         "pt": "Bem-vindo",
         "ru": "Добро пожаловать",
@@ -5209,31 +5726,56 @@
       "en": "What's up? / how's it going?",
       "t": "Was geht?",
       "pron": "vas gayt",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Ada apa? / Bagaimana kabarmu?",
+        "it": "Che c'è? / Come va?",
+        "ja": "どうしたの？ / 調子どう？"
+      }
     },
     {
       "en": "No way! / crazy!",
       "t": "Krass!",
       "pron": "krahs",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Tidak mungkin! / Gila!",
+        "it": "Non è possibile! / Pazzesco!",
+        "ja": "まさか！ / 信じられない！"
+      }
     },
     {
       "en": "Damn it! / shit!",
       "t": "Scheiße!",
       "pron": "SHY-se",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Sialan! / Sial!",
+        "it": "Maledizione! / Merda!",
+        "ja": "ちくしょう！ / クソ！"
+      }
     },
     {
       "en": "Piss off!",
       "t": "Verpiss dich!",
       "pron": "fer-PIS dikh",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Pergi sana!",
+        "it": "Vattene!",
+        "ja": "失せろ！"
+      }
     },
     {
       "en": "Shut up!",
       "t": "Halt die Fresse!",
       "pron": "halt dee FRES-e",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Diam!",
+        "it": "Stai zitto!",
+        "ja": "黙れ！"
+      }
     }
   ],
   "questions": [
@@ -5289,7 +5831,7 @@
         "hi": "बाथरूम कहां है?",
         "id": "Di mana kamar mandinya?",
         "it": "Dov'è il bagno?",
-        "ja": "化粧室はどこですか？",
+        "ja": "お手洗いはどこですか？",
         "ko": "화장실은 어디에 있나요?",
         "pt": "Onde fica o banheiro?",
         "ru": "Где здесь ванная комната?",
@@ -5328,7 +5870,7 @@
         "hi": "कहाँ है...?",
         "id": "Di mana...?",
         "it": "Dov'è...?",
-        "ja": "…はどこにありますか？",
+        "ja": "〜はどこですか？",
         "ko": "…는 어디에 있나요?",
         "pt": "Onde está...?",
         "ru": "Где находится...?",
@@ -5445,7 +5987,7 @@
         "hi": "ये वक़्त क्या है?",
         "id": "Jam berapa sekarang?",
         "it": "Che ora è?",
-        "ja": "今何時ですか？",
+        "ja": "何時ですか？",
         "ko": "지금 몇 시예요?",
         "pt": "Que horas são?",
         "ru": "Который сейчас час?",
@@ -5640,7 +6182,7 @@
         "hi": "मुझे टैक्सी कहां मिल सकती है?",
         "id": "Di mana saya bisa mendapatkan taksi?",
         "it": "Dove posso prendere un taxi?",
-        "ja": "タクシーはどこでつかまりますか？",
+        "ja": "タクシーはどこで捕まえられますか？",
         "ko": "택시는 어디서 탈 수 있나요?",
         "pt": "Onde posso pegar um táxi?",
         "ru": "Где я могу поймать такси?",
@@ -5679,7 +6221,7 @@
         "hi": "कृपया बिल दें?",
         "id": "Minta tagihannya?",
         "it": "Il conto, per favore?",
-        "ja": "お会計をお願いします。",
+        "ja": "お会計お願いしますか？",
         "ko": "계산서 주세요.",
         "pt": "A conta, por favor?",
         "ru": "Счёт, пожалуйста?",
@@ -5796,7 +6338,7 @@
         "hi": "तुम्हारा नाम क्या है?",
         "id": "Siapa namamu?",
         "it": "Come ti chiami?",
-        "ja": "あなたの名前は何ですか？",
+        "ja": "お名前は何ですか？",
         "ko": "이름이 뭐에요?",
         "pt": "Qual o seu nome?",
         "ru": "Как тебя зовут?",
@@ -5952,7 +6494,7 @@
         "hi": "आपका क्या सुझाव हैं?",
         "id": "Apa yang kamu rekomendasikan?",
         "it": "Cosa mi consigli?",
-        "ja": "おすすめは何ですか？",
+        "ja": "何をおすすめしますか？",
         "ko": "추천 메뉴가 무엇인가요?",
         "pt": "O que você recomenda?",
         "ru": "Что вы порекомендуете?",

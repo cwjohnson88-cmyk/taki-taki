@@ -1215,7 +1215,7 @@
         "hi": "मुर्गा",
         "id": "ayam",
         "it": "pollo",
-        "ja": "チキン",
+        "ja": "鶏肉",
         "ko": "닭",
         "pt": "frango",
         "ru": "курица",
@@ -1335,7 +1335,7 @@
         "hi": "पके हुए चावल",
         "id": "nasi",
         "it": "riso (cotto)",
-        "ja": "ご飯（炊いたもの）",
+        "ja": "ご飯",
         "ko": "밥 (익힌 것)",
         "pt": "arroz (cozido)",
         "ru": "рис (вареный)",
@@ -1975,7 +1975,7 @@
         "hi": "वहाँ",
         "id": "di sana",
         "it": "lì / là",
-        "ja": "そこには",
+        "ja": "そこに",
         "ko": "거기",
         "pt": "lá",
         "ru": "там",
@@ -2295,7 +2295,7 @@
         "hi": "शाम",
         "id": "malam",
         "it": "sera",
-        "ja": "夕方",
+        "ja": "夕方 / 晩",
         "ko": "저녁",
         "pt": "noite",
         "ru": "вечер",
@@ -2415,7 +2415,7 @@
         "hi": "चल देना",
         "id": "pergi",
         "it": "andare",
-        "ja": "持ち帰り",
+        "ja": "行く",
         "ko": "가다",
         "pt": "ir",
         "ru": "на дорогу",
@@ -2455,7 +2455,7 @@
         "hi": "आने के",
         "id": "datang",
         "it": "venire",
-        "ja": "近日公開",
+        "ja": "来る",
         "ko": "오다",
         "pt": "por vir",
         "ru": "придёт",
@@ -2655,7 +2655,7 @@
         "hi": "खरीदने के लिए",
         "id": "membeli",
         "it": "comprare",
-        "ja": "購入する",
+        "ja": "買う",
         "ko": "구매하다",
         "pt": "comprar",
         "ru": "купить",
@@ -2695,7 +2695,7 @@
         "hi": "जानने के",
         "id": "tahu",
         "it": "sapere / conoscere",
-        "ja": "知るために",
+        "ja": "知っている",
         "ko": "알다",
         "pt": "saber",
         "ru": "знать",
@@ -2855,7 +2855,7 @@
         "hi": "स्ट्रॉबेरी",
         "id": "stroberi",
         "it": "fragola",
-        "ja": "いちご",
+        "ja": "イチゴ",
         "ko": "딸기",
         "pt": "morango",
         "ru": "клубника",
@@ -2975,7 +2975,7 @@
         "hi": "अंगूर",
         "id": "anggur",
         "it": "uva",
-        "ja": "グレープ",
+        "ja": "ぶどう",
         "ko": "포도",
         "pt": "uva",
         "ru": "виноград",
@@ -3375,7 +3375,7 @@
         "hi": "मुर्गा",
         "id": "ayam",
         "it": "pollo",
-        "ja": "チキン",
+        "ja": "鶏肉",
         "ko": "닭",
         "pt": "frango",
         "ru": "курица",
@@ -3455,7 +3455,7 @@
         "hi": "साँप",
         "id": "ular",
         "it": "serpente",
-        "ja": "蛇",
+        "ja": "ヘビ",
         "ko": "뱀",
         "pt": "cobra",
         "ru": "змея",
@@ -3775,7 +3775,7 @@
         "hi": "मंदिर",
         "id": "kuil",
         "it": "tempio",
-        "ja": "寺",
+        "ja": "お寺",
         "ko": "절",
         "pt": "templo",
         "ru": "храм",
@@ -3963,153 +3963,337 @@
       "en": "buddy / dude",
       "t": "یار",
       "pron": "yaar",
-      "ex": "چل یار"
+      "ex": "چل یار",
+      "gl": {
+        "id": "teman / bung",
+        "it": "amico / ragazzo",
+        "ja": "相棒／おい"
+      }
     },
     {
       "deck": "Slang",
       "en": "bro",
       "t": "بھائی",
       "pron": "bhai",
-      "ex": "بھائی، سن"
+      "ex": "بھائی، سن",
+      "gl": {
+        "id": "bro / bung",
+        "it": "fratello",
+        "ja": "兄弟"
+      }
     },
     {
       "deck": "Slang",
       "en": "awesome / excellent",
       "t": "زبردست",
       "pron": "za-bar-DAST",
-      "ex": "زبردست!"
+      "ex": "زبردست!",
+      "gl": {
+        "id": "luar biasa / sangat baik",
+        "it": "fantastico / eccellente",
+        "ja": "すごい／素晴らしい"
+      }
     },
     {
       "deck": "Slang",
       "en": "cool / great",
       "t": "مست",
       "pron": "mast",
-      "ex": "موسم مست ہے"
+      "ex": "موسم مست ہے",
+      "gl": {
+        "id": "keren / hebat",
+        "it": "figo / fantastico",
+        "ja": "かっこいい / 素晴らしい"
+      }
     },
     {
       "deck": "Slang",
       "en": "amazing / wonder",
       "t": "کمال",
       "pron": "ka-MAAL",
-      "ex": "کمال ہو گیا"
+      "ex": "کمال ہو گیا",
+      "gl": {
+        "id": "menakjubkan / keajaiban",
+        "it": "incredibile / meraviglia",
+        "ja": "素晴らしい／驚き"
+      }
     },
     {
       "deck": "Slang",
       "en": "nonsense / rubbish",
       "t": "بکواس",
       "pron": "bak-WAAS",
-      "ex": "بکواس بند کرو"
+      "ex": "بکواس بند کرو",
+      "gl": {
+        "id": "omong kosong / sampah",
+        "it": "sciocchezze / spazzatura",
+        "ja": "くだらない / ゴミ"
+      }
     },
     {
       "deck": "Slang",
       "en": "situation / scene",
       "t": "سین",
       "pron": "scene",
-      "ex": "کیا سین ہے؟"
+      "ex": "کیا سین ہے؟",
+      "gl": {
+        "id": "situasi / adegan",
+        "it": "situazione / scena",
+        "ja": "状況 / シーン"
+      }
     },
     {
       "deck": "Slang",
       "en": "good / fine",
       "t": "فٹ",
       "pron": "fit",
-      "ex": "سب فٹ ہے"
+      "ex": "سب فٹ ہے",
+      "gl": {
+        "id": "bagus / baik",
+        "it": "buono / bene",
+        "ja": "良い / 大丈夫"
+      }
     },
     {
       "deck": "Slang",
       "en": "hack / workaround",
       "t": "جگاڑ",
       "pron": "ju-GAAR",
-      "ex": "کوئی جگاڑ لگاؤ"
+      "ex": "کوئی جگاڑ لگاؤ",
+      "gl": {
+        "id": "retasan / solusi sementara",
+        "it": "trucco / soluzione alternativa",
+        "ja": "ハック / 回避策"
+      }
     },
     {
       "deck": "Slang",
       "en": "ok / fine",
       "t": "ٹھیک ہے",
       "pron": "theek hai",
-      "ex": "ٹھیک ہے یار"
+      "ex": "ٹھیک ہے یار",
+      "gl": {
+        "id": "oke / baik",
+        "it": "ok / bene",
+        "ja": "OK / 大丈夫"
+      }
     },
     {
       "deck": "Slang",
       "en": "money",
       "t": "پیسہ",
       "pron": "PAI-sa",
-      "ex": "پیسہ نہیں ہے"
+      "ex": "پیسہ نہیں ہے",
+      "gl": {
+        "id": "uang",
+        "it": "soldi"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "fool / idiot (lit. owl)",
       "t": "الو",
       "pron": "ul-LU",
-      "ex": "الو کہیں کا"
+      "ex": "الو کہیں کا",
+      "gl": {
+        "id": "bodoh / idiot (harfiah: burung hantu)",
+        "it": "sciocco / idiota (lett. gufo)",
+        "ja": "ばか / 愚か者（直訳：フクロウ）"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "fool / stupid",
       "t": "بے وقوف",
       "pron": "be-wa-QOOF",
-      "ex": "بے وقوف!"
+      "ex": "بے وقوف!",
+      "gl": {
+        "id": "bodoh / tolol",
+        "it": "sciocco / stupido",
+        "ja": "ばか / 愚かな"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "donkey / idiot",
       "t": "گدھا",
       "pron": "gad-HA",
-      "ex": "گدھا کہیں کا"
+      "ex": "گدھا کہیں کا",
+      "gl": {
+        "id": "keledai / idiot",
+        "it": "asino / idiota",
+        "ja": "ロバ / ばか"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "scoundrel / mean",
       "t": "کمینہ",
       "pron": "ka-MEE-na",
-      "ex": "کمینہ!"
+      "ex": "کمینہ!",
+      "gl": {
+        "id": "bajingan / jahat",
+        "it": "canaglia / cattivo",
+        "ja": "悪党 / 意地悪"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "bastard / rascal",
       "t": "حرامی",
       "pron": "ha-RAA-mi",
-      "ex": "حرامی!"
+      "ex": "حرامی!",
+      "gl": {
+        "id": "bajingan / nakal",
+        "it": "bastardo / birbante",
+        "ja": "ろくでなし／いたずらっ子"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "crazy / mad",
       "t": "پاگل",
       "pron": "PAA-gal",
-      "ex": "پاگل ہو گیا"
+      "ex": "پاگل ہو گیا",
+      "gl": {
+        "id": "gila / marah",
+        "it": "pazzo / folle",
+        "ja": "クレイジー / 狂った"
+      }
     }
   ],
   "culture": [
     {
       "topic": "Greetings",
-      "tip": "'Assalam-o-alaikum' (peace be upon you) is the standard greeting; reply 'wa-alaikum-assalam'. Handshakes are common between the same gender; wait for a woman to offer her hand first."
+      "tip": "'Assalam-o-alaikum' (peace be upon you) is the standard greeting; reply 'wa-alaikum-assalam'. Handshakes are common between the same gender; wait for a woman to offer her hand first.",
+      "gl": {
+        "ar": "تحيات",
+        "zh": "问候语",
+        "fr": "Salutations",
+        "de": "Grüße",
+        "id": "Salam",
+        "it": "Saluti",
+        "ja": "挨拶"
+      },
+      "gl2": {
+        "id": "'Assalam-o-alaikum' (semoga keselamatan bersamamu) adalah salam standar; balas dengan 'wa-alaikum-assalam'. Jabat tangan biasa dilakukan antar-gender yang sama; tunggulah sampai wanita mengulurkan tangannya terlebih dahulu.",
+        "it": "'Assalam-o-alaikum' (la pace sia su di te) è il saluto standard; rispondi 'wa-alaikum-assalam'. Le strette di mano sono comuni tra persone dello stesso sesso; aspetta che una donna ti porga la mano per prima.",
+        "ja": "「Assalam-o-alaikum」（あなたに平安あれ）は標準的な挨拶です。返答は「wa-alaikum-assalam」です。同性間では握手が一般的ですが、女性が先に手を差し出すのを待ちましょう。"
+      }
     },
     {
       "topic": "Right hand",
-      "tip": "Eat, give, and receive with the right hand. The left hand is considered unclean, especially at meals."
+      "tip": "Eat, give, and receive with the right hand. The left hand is considered unclean, especially at meals.",
+      "gl": {
+        "ar": "اليد اليمنى",
+        "zh": "右手",
+        "fr": "Main droite",
+        "de": "Rechte Hand",
+        "id": "Tangan kanan",
+        "it": "Mano destra",
+        "ja": "右手"
+      },
+      "gl2": {
+        "id": "Makan, memberi, dan menerima harus dengan tangan kanan. Tangan kiri dianggap tidak bersih, terutama saat makan.",
+        "it": "Mangia, dai e ricevi con la mano destra. La mano sinistra è considerata impura, specialmente durante i pasti.",
+        "ja": "食事、物の受け渡しは右手で行いましょう。特に食事の際、左手は不浄とみなされます。"
+      }
     },
     {
       "topic": "Remove shoes",
-      "tip": "Take off your shoes before entering homes and mosques, and often before stepping onto carpets or prayer areas."
+      "tip": "Take off your shoes before entering homes and mosques, and often before stepping onto carpets or prayer areas.",
+      "gl": {
+        "ar": "اخلع الأحذية",
+        "zh": "脱鞋",
+        "fr": "Retirer ses chaussures",
+        "de": "Schuhe ausziehen",
+        "id": "Lepas sepatu",
+        "it": "Togliere le scarpe",
+        "ja": "靴を脱ぐ"
+      },
+      "gl2": {
+        "id": "Lepaskan sepatu Anda sebelum memasuki rumah dan masjid, dan sering kali sebelum melangkah ke atas karpet atau area salat.",
+        "it": "Togliti le scarpe prima di entrare in case e moschee, e spesso prima di calpestare tappeti o aree di preghiera.",
+        "ja": "家やモスクに入る前、また絨毯や礼拝エリアに上がる前には靴を脱ぐ。"
+      }
     },
     {
       "topic": "Modest dress",
-      "tip": "Dress modestly, covering shoulders and knees. Women may want a headscarf (dupatta) for mosques and conservative areas; the shalwar kameez is respectful everywhere."
+      "tip": "Dress modestly, covering shoulders and knees. Women may want a headscarf (dupatta) for mosques and conservative areas; the shalwar kameez is respectful everywhere.",
+      "gl": {
+        "ar": "لباس محتشم",
+        "zh": "端庄穿着",
+        "fr": "Tenue modeste",
+        "de": "Dezente Kleidung",
+        "id": "Pakaian sopan",
+        "it": "Abbigliamento modesto",
+        "ja": "控えめな服装 / 露出の少ない服装"
+      },
+      "gl2": {
+        "id": "Berpakaianlah dengan sopan, tutupi bahu dan lutut. Wanita disarankan mengenakan kerudung (dupatta) saat ke masjid dan daerah konservatif; shalwar kameez dinilai sopan di mana saja.",
+        "it": "Vesti in modo modesto, coprendo spalle e ginocchia. Le donne potrebbero voler indossare un foulard (dupatta) per le moschee e le aree conservatrici; lo shalwar kameez è rispettoso ovunque.",
+        "ja": "肩や膝を隠す露出の少ない服装をしてください。モスクや保守的な地域では、女性はヘッドスカーフ（ドゥパッタ）があると便利です。シャルワール・カミーズはどこでも敬意を示す服装になります。"
+      }
     },
     {
       "topic": "Hospitality",
-      "tip": "Mehmaan-nawazi (hospitality) runs deep — expect generous offers of tea and food. A guest is highly honored; accepting graciously is polite."
+      "tip": "Mehmaan-nawazi (hospitality) runs deep — expect generous offers of tea and food. A guest is highly honored; accepting graciously is polite.",
+      "gl": {
+        "ar": "الضيافة",
+        "zh": "热情好客",
+        "fr": "Hospitalité",
+        "de": "Gastfreundschaft",
+        "id": "Keramahtamahan",
+        "it": "Ospitalità",
+        "ja": "おもてなし"
+      },
+      "gl2": {
+        "id": "Mehmaan-nawazi (keramahan) sangat dijunjung tinggi — bersiaplah menerima tawaran teh dan makanan yang berlimpah. Tamu sangat dihormati; menerima dengan anggun adalah hal yang sopan.",
+        "it": "La Mehmaan-nawazi (ospitalità) è profonda — aspettati offerte generose di tè e cibo. Un ospite è molto onorato; accettare con grazia è educato.",
+        "ja": "「メマーン・ナワズィ（おもてなし）」の精神が深く根付いています。お茶や食事を気前よく勧められることを期待してください。ゲストは非常に尊重されるため、快く受け入れるのが礼儀です。"
+      }
     },
     {
       "topic": "Respect for elders",
-      "tip": "Show deference to elders and seniors. Use the polite 'aap' and honorifics like 'Janab' or 'Sahib'; let elders be served and seated first."
+      "tip": "Show deference to elders and seniors. Use the polite 'aap' and honorifics like 'Janab' or 'Sahib'; let elders be served and seated first.",
+      "gl": {
+        "id": "Hormat kepada orang yang lebih tua",
+        "it": "Rispetto per gli anziani",
+        "ja": "年長者への敬意"
+      },
+      "gl2": {
+        "id": "Tunjukkan rasa hormat kepada orang tua dan senior. Gunakan kata 'aap' yang sopan dan gelar kehormatan seperti 'Janab' atau 'Sahib'; biarkan orang tua dilayani dan duduk terlebih dahulu.",
+        "it": "Mostra deferenza agli anziani e ai superiori. Usa il cortese 'aap' e onorifici come 'Janab' o 'Sahib'; lascia che gli anziani siano serviti e seduti per primi.",
+        "ja": "年長者や目上の人には敬意を示しましょう。丁寧な「aap」や「Janab」「Sahib」などの敬称を使い、年長者から先に食事を提供し、席に案内します。"
+      }
     },
     {
       "topic": "Halal & alcohol",
-      "tip": "Most food is halal and pork is avoided entirely. Alcohol is restricted and not part of mainstream social life — don't assume it will be served."
+      "tip": "Most food is halal and pork is avoided entirely. Alcohol is restricted and not part of mainstream social life — don't assume it will be served.",
+      "gl": {
+        "id": "Halal & alkohol",
+        "it": "Halal e alcol",
+        "ja": "ハラールとアルコール"
+      },
+      "gl2": {
+        "id": "Sebagian besar makanan adalah halal dan daging babi dihindari sepenuhnya. Alkohol dibatasi dan bukan bagian dari kehidupan sosial umum — jangan berasumsi alkohol akan disajikan.",
+        "it": "La maggior parte del cibo è halal e il maiale è completamente evitato. L'alcol è limitato e non fa parte della vita sociale tradizionale — non dare per scontato che verrà servito.",
+        "ja": "ほとんどの食べ物はハラールであり、豚肉は完全に避けられます。アルコールは制限されており、一般的な社交の場には登場しません。お酒が出されると思わないようにしましょう。"
+      }
     },
     {
       "topic": "Friday (Jummah)",
-      "tip": "Friday is the holy day; Jummah (midday) prayers are important and many businesses pause or close around that time. The weekend often includes Friday or Sunday."
+      "tip": "Friday is the holy day; Jummah (midday) prayers are important and many businesses pause or close around that time. The weekend often includes Friday or Sunday.",
+      "gl": {
+        "id": "Hari Jumat (Jummah)",
+        "it": "Venerdì (Jummah)",
+        "ja": "金曜日（ジュマ）"
+      },
+      "gl2": {
+        "id": "Hari Jumat adalah hari suci; salat Jumat (tengah hari) sangat penting dan banyak bisnis yang istirahat atau tutup pada waktu tersebut. Akhir pekan sering kali mencakup hari Jumat atau Minggu.",
+        "it": "Il venerdì è il giorno sacro; le preghiere di Jummah (mezzogiorno) sono importanti e molte attività commerciali si fermano o chiudono in quel periodo. Il fine settimana spesso include il venerdì o la domenica.",
+        "ja": "金曜日は聖なる日です。ジュマ（正午の礼拝）は重要であり、多くの店舗や企業がその時間帯に休業または一時閉店します。週末には金曜日や日曜日が含まれることが多いです。"
+      }
     }
   ],
   "pronunciation": [
@@ -4117,73 +4301,133 @@
       "sound": "Right to left",
       "desc": "Urdu is written right to left in flowing, joined Nastaliq script; letters change shape depending on their position in the word.",
       "ex": "اردو",
-      "exPron": "UR-doo"
+      "exPron": "UR-doo",
+      "gl": {
+        "id": "Bahasa Urdu ditulis dari kanan ke kiri dengan aksara Nastaliq yang mengalir dan bersambung; bentuk huruf berubah tergantung pada posisinya dalam kata.",
+        "it": "L'urdu si scrive da destra a sinistra in una scrittura Nastaliq fluida e unita; le lettere cambiano forma a seconda della loro posizione nella parola.",
+        "ja": "ウルドゥー語は、流れるような連結したナスタアリーク体で右から左に書かれます。文字は単語内の位置によって形が変わります。"
+      }
     },
     {
       "sound": "Retroflex ٹ ڈ ڑ",
       "desc": "Curl the tongue back against the roof of the mouth for a hard T, D, and flapped R. This subcontinent sound doesn't exist in Arabic or English.",
       "ex": "ٹماٹر",
-      "exPron": "Ta-MAA-Tar"
+      "exPron": "Ta-MAA-Tar",
+      "gl": {
+        "id": "Tekuk lidah ke belakang menyentuh langit-langit mulut untuk menghasilkan bunyi T keras, D keras, dan R kepak. Bunyi khas anak benua ini tidak ada dalam bahasa Arab atau Inggris.",
+        "it": "Arricciate la lingua all'indietro contro il palato per una T, D e R battuta dure. Questo suono del subcontinente non esiste in arabo o inglese.",
+        "ja": "舌を上あごの奥に丸めて、硬い「T」「D」や弾き音の「R」を発音します。このインド亜大陸特有の音は、アラビア語や英語には存在しません。"
+      }
     },
     {
       "sound": "Aspirated consonants",
       "desc": "The do-chashmi he (ھ) adds a strong puff of air: bh, ph, th, kh, gh, dh. 'bhaar' vs 'baar' are different words.",
       "ex": "بھائی",
-      "exPron": "BHAA-ee"
+      "exPron": "BHAA-ee",
+      "gl": {
+        "id": "Do-chashmi he (ھ) menambahkan embusan udara yang kuat: bh, ph, th, kh, gh, dh. 'bhaar' dan 'baar' adalah kata yang berbeda.",
+        "it": "Il do-chashmi he (ھ) aggiunge un forte soffio d'aria: bh, ph, th, kh, gh, dh. 'bhaar' vs 'baar' sono parole diverse.",
+        "ja": "ドゥーチャシュミ・ヘ（ھ）は強い息の音を加える：bh, ph, th, kh, gh, dh。「bhaar」と「baar」は異なる単語。"
+      }
     },
     {
       "sound": "Nasal vowels (noon ghunna)",
       "desc": "The letter ں (noon ghunna) nasalizes the vowel instead of making a full 'n' sound — like the French 'n' in 'bon'.",
       "ex": "نہیں",
-      "exPron": "na-HEEN"
+      "exPron": "na-HEEN",
+      "gl": {
+        "id": "Huruf ں (noon ghunna) membuat vokal menjadi sengau alih-alih menghasilkan bunyi 'n' penuh — seperti huruf 'n' dalam bahasa Prancis pada kata 'bon'.",
+        "it": "La lettera ں (noon ghunna) nasalizza la vocale invece di produrre un suono 'n' completo — come la 'n' francese in 'bon'.",
+        "ja": "文字ں（ヌーン・グンナ）は、完全な「n」の音ではなく、母音を鼻音化する — フランス語の「bon」の「n」のように。"
+      }
     },
     {
       "sound": "kh (خ)",
       "desc": "A raspy 'kh' scraped at the back of the throat, like the 'ch' in Scottish 'loch'.",
       "ex": "خوش",
-      "exPron": "KHUSH"
+      "exPron": "KHUSH",
+      "gl": {
+        "id": "Bunyi serak 'kh' yang digesek di bagian belakang tenggorokan, seperti 'ch' pada kata 'loch' dalam bahasa Skotlandia.",
+        "it": "Una 'kh' rauca raschiata in fondo alla gola, come la 'ch' nello scozzese 'loch'.",
+        "ja": "スコットランド語の「loch」の「ch」のように、喉の奥をこするようなかすれた「kh」の音。"
+      }
     },
     {
       "sound": "gh (غ)",
       "desc": "A gargled sound between a French 'r' and a soft 'g', made at the back of the throat.",
       "ex": "غریب",
-      "exPron": "gha-REEB"
+      "exPron": "gha-REEB",
+      "gl": {
+        "id": "Bunyi serak seperti berkumur antara huruf 'r' Prancis dan 'g' lembut, yang dihasilkan di bagian belakang tenggorokan.",
+        "it": "Un suono gorgogliato tra una 'r' francese e una 'g' dolce, prodotto nella parte posteriore della gola.",
+        "ja": "フランス語の「r」と柔らかい「g」の中間のような、喉の奥で作られるうがいのような音。"
+      }
     },
     {
       "sound": "q (ق)",
       "desc": "A 'k' made far back in the throat, deeper than a normal k. Often relaxed toward 'k' in casual speech.",
       "ex": "قلم",
-      "exPron": "QA-lam"
+      "exPron": "QA-lam",
+      "gl": {
+        "id": "Bunyi 'k' yang dihasilkan jauh di belakang tenggorokan, lebih dalam dari bunyi k biasa. Sering kali dilafalkan lebih santai mendekati bunyi 'k' biasa dalam percakapan sehari-hari.",
+        "it": "Una 'k' prodotta in fondo alla gola, più profonda di una normale k. Spesso si rilassa verso una 'k' nel parlato informale.",
+        "ja": "通常の「k」よりも喉の奥深くで作られる「k」の音。カジュアルな会話では、しばしば「k」に近い音に緩められます。"
+      }
     },
     {
       "sound": "ain (ع)",
       "desc": "In Arabic a deep throat sound; in Urdu it is softened, usually just carrying the vowel (a / silent).",
       "ex": "عمر",
-      "exPron": "U-mar"
+      "exPron": "U-mar",
+      "gl": {
+        "id": "Dalam bahasa Arab berupa suara tenggorokan yang dalam; dalam bahasa Urdu bunyinya diperhalus, biasanya hanya membawa bunyi vokal (a / senyap).",
+        "it": "In arabo un suono gutturale profondo; in urdu è ammorbidito, di solito porta solo la vocale (una / silenziosa).",
+        "ja": "アラビア語では喉の奥から出す音ですが、ウルドゥー語では弱まり、通常は母音のみを伴うか、無音になります。"
+      }
     },
     {
       "sound": "Long vs short vowels",
       "desc": "Vowel length changes meaning — a long 'aa' differs from a short 'a'. Long vowels are written; short ones often are not.",
       "ex": "دن / دین",
-      "exPron": "DIN / DEEN"
+      "exPron": "DIN / DEEN",
+      "gl": {
+        "id": "Panjang vokal mengubah arti — 'aa' panjang berbeda dengan 'a' pendek. Vokal panjang ditulis; vokal pendek sering kali tidak ditulis.",
+        "it": "La lunghezza vocalica cambia significato — una 'aa' lunga differisce da una 'a' breve. Le vocali lunghe sono scritte; quelle brevi spesso no.",
+        "ja": "母音の長さが意味を変える — 長い「aa」は短い「a」とは異なる。長母音は表記されるが、短母音はしばしば表記されない。"
+      }
     },
     {
       "sound": "Short-vowel marks (zabar/zer/pesh)",
       "desc": "Short vowels a/i/u are shown by marks (zabar ـَ, zer ـِ, pesh ـُ) that are usually left off in everyday writing — you learn them from context.",
       "ex": "کتاب",
-      "exPron": "ki-TAAB"
+      "exPron": "ki-TAAB",
+      "gl": {
+        "id": "Vokal pendek a/i/u ditunjukkan oleh tanda (zabar ـَ, zer ـِ, pesh ـُ) yang biasanya dihilangkan dalam tulisan sehari-hari — Anda mempelajarinya dari konteks.",
+        "it": "Le vocali brevi a/i/u sono indicate da segni (zabar ـَ, zer ـِ, pesh ـُ) che di solito vengono omessi nella scrittura quotidiana — si imparano dal contesto.",
+        "ja": "短母音（a/i/u）は記号（zabar ـَ、zer ـِ、pesh ـُ）で表されますが、日常の書き言葉では通常省略されるため、文脈から判断します。"
+      }
     },
     {
       "sound": "Stress",
       "desc": "Stress is fairly even and light; it often lands on a long-vowel syllable rather than being strong like in English.",
       "ex": "کتاب",
-      "exPron": "ki-TAAB"
+      "exPron": "ki-TAAB",
+      "gl": {
+        "id": "Penekanan cukup merata dan ringan; penekanan sering kali jatuh pada suku kata dengan vokal panjang, alih-alih terdengar kuat seperti dalam bahasa Inggris.",
+        "it": "L'accento è abbastanza uniforme e leggero; spesso cade su una sillaba con vocale lunga piuttosto che essere forte come in inglese.",
+        "ja": "アクセントはかなり平坦で軽めです。英語のように強く強調するのではなく、長母音の音節に置かれることが多いです。"
+      }
     },
     {
       "sound": "Persian/Arabic loanwords",
       "desc": "Many refined words come from Persian and Arabic; several distinct Arabic letters (ث ص ض ذ ز ظ) all sound like 's' or 'z' in Urdu.",
       "ex": "ضرورت",
-      "exPron": "za-ROO-rat"
+      "exPron": "za-ROO-rat",
+      "gl": {
+        "id": "Banyak kata halus berasal dari bahasa Persia dan Arab; beberapa huruf Arab yang berbeda (ث ص ض ذ ز ظ) semuanya terdengar seperti 's' atau 'z' dalam bahasa Urdu.",
+        "it": "Molte parole raffinate provengono dal persiano e dall'arabo; diverse lettere arabe distinte (ث ص ض ذ ز ظ) suonano tutte come 's' o 'z' in urdu.",
+        "ja": "多くの洗練された言葉はペルシャ語やアラビア語に由来します。アラビア語のいくつかの異なる文字（ث ص ض ذ ز ظ）は、ウルドゥー語ではすべて「s」または「z」のように発音されます。"
+      }
     }
   ],
   "classifiers": [],
@@ -4192,67 +4436,206 @@
       "topic": "Right to left",
       "detail": "Urdu is written and read from right to left in the Nastaliq (Perso-Arabic) script.",
       "ex": "اردو",
-      "exPron": "UR-doo"
+      "exPron": "UR-doo",
+      "gl": {
+        "ar": "من اليمين إلى اليسار",
+        "zh": "从右到左",
+        "fr": "De droite à gauche",
+        "de": "Von rechts nach links",
+        "id": "Kanan ke kiri",
+        "it": "Da destra a sinistra",
+        "ja": "右から左"
+      },
+      "gl2": {
+        "id": "Bahasa Urdu ditulis dan dibaca dari kanan ke kiri dalam aksara Nastaliq (Perso-Arab).",
+        "it": "L'urdu si scrive e si legge da destra a sinistra nella scrittura Nastaliq (perso-araba).",
+        "ja": "ウルドゥー語はナスタアリーク体（ペルシャ・アラビア文字）で右から左に書かれ、読まれます。"
+      }
     },
     {
       "topic": "Word order SOV",
       "detail": "Subject – Object – Verb: the verb comes LAST in the sentence.",
       "ex": "میں چائے پیتا ہوں",
-      "exPron": "mein CHAA-e PEE-taa hoon"
+      "exPron": "mein CHAA-e PEE-taa hoon",
+      "gl": {
+        "ar": "ترتيب الكلمات (فاعل - مفعول به - فعل)",
+        "zh": "语序（SOV）",
+        "fr": "Ordre des mots SOV",
+        "de": "Wortstellung SOV",
+        "id": "Urutan kata SOV",
+        "it": "Ordine delle parole SOV",
+        "ja": "語順 SOV"
+      },
+      "gl2": {
+        "id": "Subjek – Objek – Kata Kerja: kata kerja berada di AKHIR kalimat.",
+        "it": "Soggetto – Oggetto – Verbo: il verbo viene PER ULTIMO nella frase.",
+        "ja": "主語 － 目的語 － 動詞：動詞は文の最後に置かれます。"
+      }
     },
     {
       "topic": "Two genders",
       "detail": "Every noun is masculine or feminine, and adjectives and verbs must agree with it.",
       "ex": "اچھا لڑکا / اچھی لڑکی",
-      "exPron": "ACH-chhaa LAR-kaa / ACH-chhee LAR-kee"
+      "exPron": "ACH-chhaa LAR-kaa / ACH-chhee LAR-kee",
+      "gl": {
+        "ar": "جنسان",
+        "zh": "两种性",
+        "fr": "Deux genres",
+        "de": "Zwei Geschlechter",
+        "id": "Dua gender",
+        "it": "Due generi",
+        "ja": "2つの性別"
+      },
+      "gl2": {
+        "ar": "كل اسم إما مذكر أو مؤنث، ويجب أن تتوافق معه الصفات والأفعال.",
+        "zh": "每个名词都是阳性或阴性，形容词和动词必须与其保持一致。",
+        "fr": "Chaque nom est masculin ou féminin, et les adjectifs et verbes doivent s'accorder avec lui.",
+        "de": "Jedes Nomen ist männlich oder weiblich, und Adjektive sowie Verben müssen sich daran anpassen.",
+        "id": "Setiap kata benda bergender maskulin atau feminin, dan kata sifat serta kata kerja harus menyesuaikan dengannya.",
+        "it": "Ogni nome è maschile o femminile, e aggettivi e verbi devono concordare con esso.",
+        "ja": "すべての名詞には男性名詞または女性名詞の区別があり、形容詞や動詞はそれに一致させる必要があります。"
+      }
     },
     {
       "topic": "Verbs agree with gender",
       "detail": "Your own verb changes with your gender: a man says 'jaataa hoon', a woman 'jaatee hoon'.",
       "ex": "میں جاتا ہوں / میں جاتی ہوں",
-      "exPron": "mein JAA-taa hoon / mein JAA-tee hoon"
+      "exPron": "mein JAA-taa hoon / mein JAA-tee hoon",
+      "gl": {
+        "ar": "تتوافق الأفعال مع الجنس",
+        "zh": "动词与性一致",
+        "fr": "Les verbes s'accordent en genre",
+        "de": "Verben stimmen mit dem Geschlecht überein",
+        "id": "Kata kerja menyesuaikan dengan gender",
+        "it": "I verbi concordano con il genere",
+        "ja": "動詞は性別と一致する"
+      },
+      "gl2": {
+        "id": "Kata kerja Anda berubah sesuai gender Anda: pria mengucapkan 'jaataa hoon', wanita 'jaatee hoon'.",
+        "it": "Il tuo verbo cambia con il tuo genere: un uomo dice 'jaataa hoon', una donna 'jaatee hoon'.",
+        "ja": "性別によって動詞の形が変わります。男性は『jaataa hoon』、女性は『jaatee hoon』と言います。"
+      }
     },
     {
       "topic": "Postpositions",
       "detail": "Little words come AFTER the noun, not before: میں (in), سے (from), کو (to), پر (on).",
       "ex": "گھر میں",
-      "exPron": "GHAR mein"
+      "exPron": "GHAR mein",
+      "gl": {
+        "ar": "حروف الجر اللاحقة",
+        "zh": "后置词",
+        "fr": "Postpositions",
+        "de": "Postpositionen",
+        "id": "Posposisi",
+        "it": "Posposizioni",
+        "ja": "後置詞"
+      },
+      "gl2": {
+        "id": "Kata-kata kecil diletakkan SETELAH kata benda, bukan sebelum: میں (di dalam), سے (dari), کو (ke/kepada), پر (di atas).",
+        "it": "Le piccole parole vengono DOPO il nome, non prima: میں (in), سے (from), کو (to), پر (on).",
+        "ja": "助詞（短い言葉）は名詞の前ではなく後ろに置きます：میں（〜の中に）、سے（〜から）、کو（〜へ）、پر（〜の上に）。"
+      }
     },
     {
       "topic": "'to be' (hai / hain)",
       "detail": "'is/are' is ہے (hai, singular) or ہیں (hain, plural/polite); it sits at the very end.",
       "ex": "وہ ٹھیک ہے",
-      "exPron": "woh TEEK hai"
+      "exPron": "woh TEEK hai",
+      "gl": {
+        "id": "'to be' (hai / hain)",
+        "it": "'essere' (hai / hain)",
+        "ja": "「to be」 (hai / hain)"
+      },
+      "gl2": {
+        "id": "'is/are' adalah ہے (hai, tunggal) atau ہیں (hain, jamak/sopan); letaknya di bagian paling akhir.",
+        "it": "'è/sono' è ہے (hai, singolare) o ہیں (hain, plurale/formale); si trova alla fine.",
+        "ja": "「is/are」は ہے (hai, 単数形) または ہیں (hain, 複数形/丁寧形) で、文の最後に置かれます。"
+      }
     },
     {
       "topic": "نے in the past",
       "detail": "In past-tense transitive sentences the doer takes the marker نے (ne).",
       "ex": "میں نے کھایا",
-      "exPron": "mein ne KHAA-yaa"
+      "exPron": "mein ne KHAA-yaa",
+      "gl": {
+        "id": "نے di masa lalu",
+        "it": "نے nel passato"
+      },
+      "gl2": {
+        "id": "Dalam kalimat transitif bentuk lampau, pelaku diikuti oleh penanda نے (ne).",
+        "it": "Nelle frasi transitive al passato, l'agente prende il marcatore ने (ne).",
+        "ja": "過去形の他動詞文では、行為者に標識「ने (ne)」がつきます。"
+      }
     },
     {
       "topic": "آپ / تم / تو",
       "detail": "آپ (aap) is polite (use with strangers/elders), تم (tum) is casual, تو (tu) is intimate or rude.",
       "ex": "آپ کیسے ہیں؟",
-      "exPron": "aap KAY-se hain"
+      "exPron": "aap KAY-se hain",
+      "gl": {
+        "id": "آپ / تم / تو",
+        "it": "آپ / تم / تو"
+      },
+      "gl2": {
+        "id": "آپ (aap) sopan (gunakan dengan orang asing/orang tua), تم (tum) kasual, تو (tu) intim atau kasar.",
+        "it": "آپ (aap) è cortese (usa con sconosciuti/anziani), تم (tum) è informale, تو (tu) è intimo o scortese."
+      }
     },
     {
       "topic": "Respect = plural",
       "detail": "To respect one person, the pronoun and verb go plural: آپ takes ہیں.",
       "ex": "آپ جاتے ہیں",
-      "exPron": "aap JAA-te hain"
+      "exPron": "aap JAA-te hain",
+      "gl": {
+        "ar": "الاحترام = صيغة الجمع",
+        "zh": "尊重 = 复数",
+        "fr": "Respect = pluriel",
+        "de": "Respekt = Plural",
+        "id": "Hormat = jamak",
+        "it": "Rispetto = plurale",
+        "ja": "敬意 ＝ 複数形"
+      },
+      "gl2": {
+        "id": "Untuk menghormati satu orang, kata ganti dan kata kerjanya diubah menjadi bentuk jamak: آپ dipasangkan dengan ہیں.",
+        "it": "Per rispettare una persona, il pronome e il verbo vanno al plurale: آپ prende ہیں.",
+        "ja": "一人の人に敬意を表すには、代名詞と動詞が複数形になります：آپ は ہیں を取ります。"
+      }
     },
     {
       "topic": "No articles",
       "detail": "There is no 'a' or 'the'; ایک (ek, 'one') can stand in for 'a'.",
       "ex": "ایک چائے",
-      "exPron": "EK chaa-e"
+      "exPron": "EK chaa-e",
+      "gl": {
+        "ar": "لا توجد أدوات تعريف/تنكير.",
+        "zh": "没有冠词",
+        "fr": "Pas d'articles",
+        "de": "Keine Artikel",
+        "id": "Tanpa kata sandang",
+        "it": "Nessun articolo",
+        "ja": "冠詞なし"
+      },
+      "gl2": {
+        "id": "Tidak ada kata sandang seperti 'a' atau 'the'; ایک (ek, 'satu') bisa digunakan sebagai pengganti 'a'.",
+        "it": "Non c'è 'a' o 'the'; ایک (ek, 'uno') può sostituire 'a'.",
+        "ja": "「a」や「the」はありません。ایک（ek、「一つ」）が「a」の代わりになることがあります。"
+      }
     },
     {
       "topic": "Possessive کا / کے / کی",
       "detail": "'of' agrees with the following noun's gender: کا (m) / کی (f) / کے (plural).",
       "ex": "علی کا گھر",
-      "exPron": "A-lee kaa GHAR"
+      "exPron": "A-lee kaa GHAR",
+      "gl": {
+        "id": "Kepemilikan کا / کے / کی",
+        "it": "Possessivo کا / کے / کی",
+        "ja": "所有を表す کا / کے / کی"
+      },
+      "gl2": {
+        "id": "'of' (dari) menyesuaikan dengan gender kata benda berikutnya: کا (m) / کی (f) / के (jamak).",
+        "it": "'di' concorda con il genere del nome seguente: کا (m) / کی (f) / کے (plurale).",
+        "ja": "「of」は続く名詞の性別と一致します：کا (男性形) / کی (女性形) / کے (複数形)。"
+      }
     }
   ],
   "expressions": [
@@ -4662,7 +5045,7 @@
         "hi": "कितनी शर्म की बात है",
         "id": "Sayang sekali",
         "it": "Che vergogna",
-        "ja": "残念だ",
+        "ja": "なんて残念だ",
         "ko": "정말 안타깝네요",
         "pt": "Que pena",
         "ru": "Какая жалость",
@@ -4818,7 +5201,7 @@
         "hi": "स्वागत",
         "id": "Selamat datang",
         "it": "Benvenuto",
-        "ja": "いらっしゃいませ",
+        "ja": "ようこそ",
         "ko": "환영",
         "pt": "Bem-vindo",
         "ru": "Добро пожаловать",
@@ -5235,31 +5618,56 @@
       "en": "What's up? / what's the scene?",
       "t": "کیا سین ہے؟",
       "pron": "kya scene hai",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Ada apa? / Bagaimana situasinya?",
+        "it": "Che c'è? / Che aria tira?",
+        "ja": "どうしたの？ / どんな感じ？"
+      }
     },
     {
       "en": "Awesome, buddy!",
       "t": "زبردست یار!",
       "pron": "za-bar-dast yaar",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Hebat, kawan!",
+        "it": "Fantastico, amico!",
+        "ja": "最高だぜ、相棒！"
+      }
     },
     {
       "en": "Don't worry / no tension",
       "t": "ٹینشن نہ لے",
       "pron": "tension na le",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Jangan khawatir / Santai saja",
+        "it": "Non preoccuparti / Stai tranquillo",
+        "ja": "心配しないで / 気楽に"
+      }
     },
     {
       "en": "Idiot! / fool!",
       "t": "الو کے پٹھے",
       "pron": "ullu ke pat-the",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Idiot! / Bodoh!",
+        "it": "Idiota! / Sciocco!",
+        "ja": "バカ！ / アホ！"
+      }
     },
     {
       "en": "Get lost / go away",
       "t": "دفع ہو جا",
       "pron": "dafa ho ja",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Menyingkirlah / Pergi",
+        "it": "Sparisci / Vattene",
+        "ja": "消え失せろ / あっち行け"
+      }
     }
   ],
   "questions": [
@@ -5318,7 +5726,7 @@
         "hi": "बाथरूम कहां है?",
         "id": "Di mana kamar mandinya?",
         "it": "Dov'è il bagno?",
-        "ja": "化粧室はどこですか？",
+        "ja": "お手洗いはどこですか？",
         "ko": "화장실은 어디에 있나요?",
         "pt": "Onde fica o banheiro?",
         "ru": "Где здесь ванная комната?",
@@ -5357,7 +5765,7 @@
         "hi": "कहाँ है...?",
         "id": "Di mana...?",
         "it": "Dov'è...?",
-        "ja": "…はどこにありますか？",
+        "ja": "〜はどこですか？",
         "ko": "…는 어디에 있나요?",
         "pt": "Onde está...?",
         "ru": "Где находится...?",
@@ -5474,7 +5882,7 @@
         "hi": "ये वक़्त क्या है?",
         "id": "Jam berapa sekarang?",
         "it": "Che ora è?",
-        "ja": "今何時ですか？",
+        "ja": "何時ですか？",
         "ko": "지금 몇 시예요?",
         "pt": "Que horas são?",
         "ru": "Который сейчас час?",
@@ -5669,7 +6077,7 @@
         "hi": "मुझे टैक्सी कहां मिल सकती है?",
         "id": "Di mana saya bisa mendapatkan taksi?",
         "it": "Dove posso prendere un taxi?",
-        "ja": "タクシーはどこでつかまりますか？",
+        "ja": "タクシーはどこで捕まえられますか？",
         "ko": "택시는 어디서 탈 수 있나요?",
         "pt": "Onde posso pegar um táxi?",
         "ru": "Где я могу поймать такси?",
@@ -5708,7 +6116,7 @@
         "hi": "कृपया बिल दें?",
         "id": "Minta tagihannya?",
         "it": "Il conto, per favore?",
-        "ja": "お会計をお願いします。",
+        "ja": "お会計お願いしますか？",
         "ko": "계산서 주세요.",
         "pt": "A conta, por favor?",
         "ru": "Счёт, пожалуйста?",
@@ -5825,7 +6233,7 @@
         "hi": "तुम्हारा नाम क्या है?",
         "id": "Siapa namamu?",
         "it": "Come ti chiami?",
-        "ja": "あなたの名前は何ですか？",
+        "ja": "お名前は何ですか？",
         "ko": "이름이 뭐에요?",
         "pt": "Qual o seu nome?",
         "ru": "Как тебя зовут?",
@@ -5903,7 +6311,7 @@
         "hi": "बस स्टेशन कहाँ है?",
         "id": "Di mana stasiun busnya?",
         "it": "Dov'è la stazione degli autobus?",
-        "ja": "バスターミナルはどこですか？",
+        "ja": "バス停はどこですか？",
         "ko": "버스 정류장은 어디에 있나요?",
         "pt": "Onde fica a rodoviária?",
         "ru": "Где находится автовокзал?",
@@ -5981,7 +6389,7 @@
         "hi": "आपका क्या सुझाव हैं?",
         "id": "Apa yang kamu rekomendasikan?",
         "it": "Cosa mi consigli?",
-        "ja": "おすすめは何ですか？",
+        "ja": "何をおすすめしますか？",
         "ko": "추천 메뉴가 무엇인가요?",
         "pt": "O que você recomenda?",
         "ru": "Что вы порекомендуете?",

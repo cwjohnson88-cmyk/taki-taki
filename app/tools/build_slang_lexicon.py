@@ -22,6 +22,7 @@ import io
 import json
 import os
 import re
+import unicodedata
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.normpath(os.path.join(HERE, '..', '..', 'data', 'lang_packs'))
@@ -33,7 +34,7 @@ _EDGE = '¿¡!?.,:;"\'()[]…—-–«»।•*'
 
 
 def norm(s):
-    s = (s or '').strip().lower()
+    s = unicodedata.normalize('NFC', (s or '')).strip().lower()
     s = s.strip(_EDGE).strip()
     s = re.sub(r'\s+', ' ', s)
     return s
@@ -58,7 +59,7 @@ def main():
         gl_by_t = {}
         for c in (pack.get('vocab') or []) + (pack.get('expressions') or []):
             if c.get('t') and c.get('gl'):
-                gl_by_t[c['t']] = c['gl']
+                gl_by_t[norm(c['t'])] = c['gl']
 
         entries = {}
 
@@ -72,7 +73,7 @@ def main():
                 continue
             reg = 'vulgar' if 'Vulgar' in deck else 'casual'
             entries[norm(term)] = {'m': meaning, 'reg': reg,
-                                   'gl': gl_by_t.get(term, {})}
+                                   'gl': gl_by_t.get(norm(term), {})}
 
         # 2) Slang expressions (note column flags them; note is CSV-only).
         for r in rows(os.path.join(base, 'expressions.csv')):
@@ -84,7 +85,7 @@ def main():
                 continue
             reg = 'vulgar' if 'vulgar' in note else 'casual'
             entries[norm(term)] = {'m': meaning, 'reg': reg,
-                                   'gl': gl_by_t.get(term, {})}
+                                   'gl': gl_by_t.get(norm(term), {})}
 
         # 3) Phrasebook slang (category=slang), e.g. the classic ¡Qué chido!,
         #    Güey, La neta… some targets carry "A / B" alternates -> split them.
@@ -97,7 +98,7 @@ def main():
             for term in re.split(r'\s*/\s*', r.get('target', '')):
                 if term.strip() and meaning:
                     entries[norm(term)] = {'m': meaning, 'reg': reg,
-                                           'gl': gl_by_t.get(term.strip(), {})}
+                                           'gl': gl_by_t.get(norm(term.strip()), {})}
 
         if entries:
             lex.setdefault(src, {}).update(entries)

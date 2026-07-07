@@ -812,7 +812,7 @@
         "hi": "पके हुए चावल",
         "id": "nasi",
         "it": "riso (cotto)",
-        "ja": "ご飯（炊いたもの）",
+        "ja": "ご飯",
         "ko": "밥 (익힌 것)",
         "pt": "arroz (cozido)",
         "ru": "рис (вареный)",
@@ -852,7 +852,7 @@
         "hi": "मुर्गा",
         "id": "ayam",
         "it": "pollo",
-        "ja": "チキン",
+        "ja": "鶏肉",
         "ko": "닭",
         "pt": "frango",
         "ru": "курица",
@@ -972,7 +972,7 @@
         "hi": "नूडल्स",
         "id": "mi",
         "it": "noodle",
-        "ja": "麺",
+        "ja": "麺類",
         "ko": "국수",
         "pt": "macarrão",
         "ru": "лапша",
@@ -1092,7 +1092,7 @@
         "hi": "स्वादिष्ट",
         "id": "enak",
         "it": "delizioso",
-        "ja": "美味しい",
+        "ja": "おいしい",
         "ko": "맛있는",
         "pt": "delicioso",
         "ru": "вкусный",
@@ -2012,7 +2012,7 @@
         "hi": "चल देना",
         "id": "pergi",
         "it": "andare",
-        "ja": "持ち帰り",
+        "ja": "行く",
         "ko": "가다",
         "pt": "ir",
         "ru": "на дорогу",
@@ -2052,7 +2052,7 @@
         "hi": "आने के",
         "id": "datang",
         "it": "venire",
-        "ja": "近日公開",
+        "ja": "来る",
         "ko": "오다",
         "pt": "por vir",
         "ru": "придёт",
@@ -2172,7 +2172,7 @@
         "hi": "देखना",
         "id": "melihat",
         "it": "guardare / vedere",
-        "ja": "見る／見る",
+        "ja": "見る",
         "ko": "보다/보다",
         "pt": "olhar / ver",
         "ru": "смотреть / видеть",
@@ -2212,7 +2212,7 @@
         "hi": "खरीदने के लिए",
         "id": "membeli",
         "it": "comprare",
-        "ja": "購入する",
+        "ja": "買う",
         "ko": "구매하다",
         "pt": "comprar",
         "ru": "купить",
@@ -2292,7 +2292,7 @@
         "hi": "होना",
         "id": "adalah / berada",
         "it": "essere",
-        "ja": "である",
+        "ja": "〜である",
         "ko": "장차 ~ 가 되는",
         "pt": "ser",
         "ru": "быть",
@@ -2452,7 +2452,7 @@
         "hi": "स्ट्रॉबेरी",
         "id": "stroberi",
         "it": "fragola",
-        "ja": "いちご",
+        "ja": "イチゴ",
         "ko": "딸기",
         "pt": "morango",
         "ru": "клубника",
@@ -2532,7 +2532,7 @@
         "hi": "अंगूर",
         "id": "anggur",
         "it": "uva",
-        "ja": "グレープ",
+        "ja": "ぶどう",
         "ko": "포도",
         "pt": "uva",
         "ru": "виноград",
@@ -2972,7 +2972,7 @@
         "hi": "मुर्गा",
         "id": "ayam",
         "it": "pollo",
-        "ja": "チキン",
+        "ja": "鶏肉",
         "ko": "닭",
         "pt": "frango",
         "ru": "курица",
@@ -3052,7 +3052,7 @@
         "hi": "साँप",
         "id": "ular",
         "it": "serpente",
-        "ja": "蛇",
+        "ja": "ヘビ",
         "ko": "뱀",
         "pt": "cobra",
         "ru": "змея",
@@ -3372,7 +3372,7 @@
         "hi": "मंदिर",
         "id": "kuil",
         "it": "tempio",
-        "ja": "寺",
+        "ja": "お寺",
         "ko": "절",
         "pt": "templo",
         "ru": "храм",
@@ -3523,174 +3523,415 @@
       "en": "awesome / badass",
       "t": "牛",
       "pron": "niú",
-      "ex": "你太牛了"
+      "ex": "你太牛了",
+      "gl": {
+        "id": "luar biasa / jagoan",
+        "it": "fantastico / tosto",
+        "ja": "すごい／いけてる"
+      }
     },
     {
       "deck": "Slang · Spoken",
       "en": "bro / buddy",
       "t": "老铁",
       "pron": "lǎo tiě",
-      "ex": "老铁没毛病"
+      "ex": "老铁没毛病",
+      "gl": {
+        "id": "bro / teman",
+        "it": "fratello / amico",
+        "ja": "兄弟／相棒"
+      }
     },
     {
       "deck": "Slang · Spoken",
       "en": "awesome / impressive",
       "t": "给力",
       "pron": "gěi lì",
-      "ex": "太给力了"
+      "ex": "太给力了",
+      "gl": {
+        "id": "luar biasa / mengesankan",
+        "it": "fantastico / impressionante",
+        "ja": "すごい／印象的な"
+      }
     },
     {
       "deck": "Slang · Spoken",
       "en": "boss / expert",
       "t": "大佬",
       "pron": "dà lǎo",
-      "ex": "他是大佬"
+      "ex": "他是大佬",
+      "gl": {
+        "id": "bos / ahli",
+        "it": "capo / esperto",
+        "ja": "上司／専門家"
+      }
     },
     {
       "deck": "Slang · Spoken",
       "en": "reliable / legit",
       "t": "靠谱",
       "pron": "kào pǔ",
-      "ex": "这个很靠谱"
+      "ex": "这个很靠谱",
+      "gl": {
+        "id": "andal / sah",
+        "it": "affidabile / legittimo",
+        "ja": "信頼できる / 本物"
+      }
     },
     {
       "deck": "Slang · Spoken",
       "en": "whoa / OMG (mild)",
       "t": "卧槽",
       "pron": "wò cáo",
-      "ex": "卧槽!"
+      "ex": "卧槽!",
+      "gl": {
+        "id": "wah / astaga (ringan)",
+        "it": "wow / oh mio Dio (leggero)"
+      }
     },
     {
       "deck": "Slang · Spoken",
       "en": "top student / brainiac",
       "t": "学霸",
       "pron": "xué bà",
-      "ex": "她是学霸"
+      "ex": "她是学霸",
+      "gl": {
+        "id": "murid terbaik / jenius",
+        "it": "studente modello / genio"
+      }
     },
     {
       "deck": "Slang · Spoken",
       "en": "single person (joke)",
       "t": "单身狗",
       "pron": "dān shēn gǒu",
-      "ex": "我是单身狗"
+      "ex": "我是单身狗",
+      "gl": {
+        "id": "orang lajang (lelucon)",
+        "it": "persona single (scherzo)",
+        "ja": "独身者（冗談）"
+      }
     },
     {
       "deck": "Slang · Spoken",
       "en": "watch the drama / gossip",
       "t": "吃瓜",
       "pron": "chī guā",
-      "ex": "吃瓜群众"
+      "ex": "吃瓜群众",
+      "gl": {
+        "id": "menonton drama / bergosip",
+        "it": "guardare il dramma / spettegolare"
+      }
     },
     {
       "deck": "Slang · Spoken",
       "en": "jealous person",
       "t": "柠檬精",
       "pron": "níng méng jīng",
-      "ex": "我柠檬精了"
+      "ex": "我柠檬精了",
+      "gl": {
+        "id": "orang pencemburu",
+        "it": "persona gelosa"
+      }
     },
     {
       "deck": "Slang · Internet / Gen-Z",
       "en": "GOAT / the best (yyds)",
       "t": "永远的神",
       "pron": "yǒng yuǎn de shén",
-      "ex": "你是永远的神"
+      "ex": "你是永远的神",
+      "gl": {
+        "id": "GOAT / yang terbaik (yyds)",
+        "it": "Il migliore di tutti i tempi / il migliore (yyds)",
+        "ja": "史上最高 / 最高 (yyds)"
+      }
     },
     {
       "deck": "Slang · Internet / Gen-Z",
       "en": "absolutely amazing",
       "t": "绝绝子",
       "pron": "jué jué zi",
-      "ex": "这也太绝绝子了"
+      "ex": "这也太绝绝子了",
+      "gl": {
+        "id": "benar-benar menakjubkan",
+        "it": "assolutamente incredibile",
+        "ja": "まさに驚くべき"
+      }
     },
     {
       "deck": "Slang · Internet / Gen-Z",
       "en": "emotionally moved / broke down",
       "t": "破防了",
       "pron": "pò fáng le",
-      "ex": "我破防了"
+      "ex": "我破防了",
+      "gl": {
+        "id": "terharu / terpukul",
+        "it": "commosso / crollato",
+        "ja": "感動した / 感情的になった"
+      }
     },
     {
       "deck": "Slang · Internet / Gen-Z",
       "en": "sarcastic thanks",
       "t": "栓Q",
       "pron": "shuān Q",
-      "ex": "栓Q"
+      "ex": "栓Q",
+      "gl": {
+        "id": "terima kasih sarkastik",
+        "it": "grazie sarcastico",
+        "ja": "皮肉な感謝"
+      }
     },
     {
       "deck": "Slang · Internet / Gen-Z",
       "en": "LMAO (xswl)",
       "t": "笑死我了",
       "pron": "xiào sǐ wǒ le",
-      "ex": "笑死我了哈哈"
+      "ex": "笑死我了哈哈",
+      "gl": {
+        "id": "LMAO (xswl)",
+        "it": "Sto morendo dal ridere (xswl)",
+        "ja": "爆笑 (xswl)"
+      }
     },
     {
       "deck": "Slang · Internet / Gen-Z",
       "en": "rat race / pointless competition",
       "t": "内卷",
       "pron": "nèi juǎn",
-      "ex": "太内卷了"
+      "ex": "太内卷了",
+      "gl": {
+        "id": "perlombaan tikus / kompetisi tanpa tujuan",
+        "it": "corsa al successo / competizione inutile",
+        "ja": "ラットレース / 無意味な競争"
+      }
     },
     {
       "deck": "Slang · Internet / Gen-Z",
       "en": "slacking off at work",
       "t": "摸鱼",
       "pron": "mō yú",
-      "ex": "上班摸鱼"
+      "ex": "上班摸鱼",
+      "gl": {
+        "id": "bermalas-malasan di tempat kerja",
+        "it": "bigiare al lavoro / perdere tempo al lavoro",
+        "ja": "仕事のサボり"
+      }
     },
     {
       "deck": "Slang · Internet / Gen-Z",
       "en": "nice! / well done (666)",
       "t": "666",
       "pron": "liù liù liù",
-      "ex": "666!"
+      "ex": "666!",
+      "gl": {
+        "id": "bagus! / kerja bagus (666)",
+        "it": "bello! / ben fatto (666)",
+        "ja": "よくやった！ / お見事！（666）"
+      }
     },
     {
       "deck": "Slang · Internet / Gen-Z",
       "en": "done for / game over",
       "t": "寄了",
       "pron": "jì le",
-      "ex": "这下寄了"
+      "ex": "这下寄了",
+      "gl": {
+        "id": "habis / permainan berakhir",
+        "it": "finito / gioco finito",
+        "ja": "終わりだ / ゲームオーバー"
+      }
     },
     {
       "deck": "Slang · Internet / Gen-Z",
       "en": "you're finished / burned",
       "t": "芭比Q了",
       "pron": "bā bǐ Q le",
-      "ex": "芭比Q了"
+      "ex": "芭比Q了",
+      "gl": {
+        "id": "kamu selesai / habis",
+        "it": "sei finito / bruciato"
+      }
     }
   ],
   "culture": [
     {
       "topic": "Greetings",
-      "tip": "你好 (nǐ hǎo) is a friendly hello. People may also ask '吃了吗?' (have you eaten?) — a warm greeting, not a literal question."
+      "tip": "你好 (nǐ hǎo) is a friendly hello. People may also ask '吃了吗?' (have you eaten?) — a warm greeting, not a literal question.",
+      "gl": {
+        "ar": "تحيات",
+        "zh": "问候语",
+        "fr": "Salutations",
+        "de": "Grüße",
+        "id": "Salam",
+        "it": "Saluti",
+        "ja": "挨拶"
+      },
+      "gl2": {
+        "ar": "\"你好\" (nǐ hǎo) تحية ودية. قد يسأل الناس أيضاً \"吃了吗؟\" (هل أكلت؟) — وهي تحية دافئة، وليست سؤالاً حرفياً.",
+        "zh": "“你好” (nǐ hǎo) 是一种友好的问候。人们也可能会问“吃了吗？”——这是一种热情的问候，而不是真的在提问。",
+        "fr": "你好 (nǐ hǎo) est un salut amical. On peut aussi vous demander « 吃了吗 ? » (as-tu mangé ?) — une salutation chaleureuse, pas une question littérale.",
+        "de": "你好 (nǐ hǎo) ist ein freundliches Hallo. Leute fragen vielleicht auch '吃了吗?' (Hast du gegessen?) – eine herzliche Begrüßung, keine wörtliche Frage.",
+        "id": "你好 (nǐ hǎo) adalah sapaan ramah. Orang juga mungkin bertanya '吃了吗?' (sudah makan?) — sapaan hangat, bukan pertanyaan harfiah.",
+        "it": "你好 (nǐ hǎo) è un saluto amichevole. Le persone potrebbero anche chiedere '吃了吗?' (hai mangiato?) — un saluto caloroso, non una domanda letterale."
+      }
     },
     {
       "topic": "Two hands",
-      "tip": "Offer and receive cards, gifts, and money with two hands to show respect."
+      "tip": "Offer and receive cards, gifts, and money with two hands to show respect.",
+      "gl": {
+        "ar": "يدان",
+        "zh": "双手",
+        "fr": "Deux mains",
+        "de": "Zwei Hände",
+        "id": "Dua tangan",
+        "it": "Due mani",
+        "ja": "両手"
+      },
+      "gl2": {
+        "ar": "قدم واستقبل البطاقات والهدايا والمال بكلتا اليدين لإظهار الاحترام.",
+        "zh": "用双手递送和接收名片、礼物和金钱，以示尊重。",
+        "fr": "Donnez et recevez cartes, cadeaux et argent à deux mains pour montrer votre respect.",
+        "de": "Überreiche und nimm Visitenkarten, Geschenke und Geld mit beiden Händen entgegen, um Respekt zu zeigen.",
+        "id": "Berikan dan terima kartu, hadiah, serta uang dengan kedua tangan untuk menunjukkan rasa hormat.",
+        "it": "Offri e ricevi carte, regali e denaro con due mani per mostrare rispetto.",
+        "ja": "敬意を示すため、名刺や贈り物、お金は両手で渡したり受け取ったりしましょう。"
+      }
     },
     {
       "topic": "Tipping",
-      "tip": "Tipping is generally not expected in mainland China and may be refused. Service is included."
+      "tip": "Tipping is generally not expected in mainland China and may be refused. Service is included.",
+      "gl": {
+        "ar": "الإكرامية",
+        "zh": "小费",
+        "fr": "Le pourboire",
+        "de": "Trinkgeld",
+        "id": "Pemberian tip",
+        "it": "Brindare",
+        "ja": "チップ"
+      },
+      "gl2": {
+        "ar": "الإكرامية غير متوقعة بشكل عام في الصين القارية وقد تُرفض. الخدمة مشمولة.",
+        "zh": "在中国大陆通常不期望给小费，甚至可能被拒绝。服务费已包含在内。",
+        "fr": "Le pourboire n'est généralement pas attendu en Chine continentale et peut être refusé. Le service est compris.",
+        "de": "In Festlandchina wird im Allgemeinen kein Trinkgeld erwartet und es kann sogar abgelehnt werden. Der Service ist inbegriffen.",
+        "id": "Pemberian tip umumnya tidak diharapkan di Tiongkok daratan dan mungkin akan ditolak. Biaya layanan sudah termasuk.",
+        "it": "La mancia generalmente non è prevista nella Cina continentale e potrebbe essere rifiutata. Il servizio è incluso.",
+        "ja": "中国本土では一般的にチップは期待されず、拒否されることもあります。サービス料は含まれています。"
+      }
     },
     {
       "topic": "Mobile pay",
-      "tip": "China is heavily cashless — WeChat Pay and Alipay are used everywhere. Cash and foreign cards can be hard; set up mobile pay if you can."
+      "tip": "China is heavily cashless — WeChat Pay and Alipay are used everywhere. Cash and foreign cards can be hard; set up mobile pay if you can.",
+      "gl": {
+        "ar": "الدفع عبر الهاتف المحمول",
+        "zh": "移动支付",
+        "fr": "Paiement mobile",
+        "de": "Mobiles Bezahlen",
+        "id": "Pembayaran seluler",
+        "it": "Pagamento mobile",
+        "ja": "モバイル決済"
+      },
+      "gl2": {
+        "ar": "الصين تعتمد بشكل كبير على الدفع غير النقدي — WeChat Pay و Alipay يُستخدمان في كل مكان. قد يكون التعامل بالنقد والبطاقات الأجنبية صعبًا؛ قم بإعداد الدفع عبر الهاتف المحمول إذا استطعت.",
+        "zh": "中国是无现金社会——微信支付和支付宝无处不在。现金和外国银行卡可能不便；如果可以，请设置移动支付。",
+        "fr": "La Chine utilise très peu d'argent liquide — WeChat Pay et Alipay sont omniprésents. Les espèces et les cartes étrangères peuvent être difficiles à utiliser ; configurez le paiement mobile si possible.",
+        "de": "China ist weitgehend bargeldlos – WeChat Pay und Alipay werden überall genutzt. Bargeld und ausländische Karten können schwierig sein; richte wenn möglich mobiles Bezahlen ein.",
+        "hi": "चीन भारी रूप से कैशलेस है — वीचैट पे और अलीपे हर जगह उपयोग किए जाते हैं। नकदी और विदेशी कार्ड मुश्किल हो सकते हैं; यदि आप कर सकते हैं तो मोबाइल भुगतान सेट करें।",
+        "id": "Tiongkok sangat bergantung pada sistem nontunai — WeChat Pay dan Alipay digunakan di mana-mana. Uang tunai dan kartu asing bisa sulit digunakan; siapkan pembayaran seluler jika memungkinkan.",
+        "it": "La Cina è fortemente cashless — WeChat Pay e Alipay sono usati ovunque. Contanti e carte straniere possono essere difficili; configurate il pagamento mobile se potete.",
+        "ja": "中国は極めてキャッシュレス化が進んでおり、どこでもWeChat PayやAlipayが使われます。現金や海外のカードは使えないことがあるため、事前にモバイル決済を設定しておくのがおすすめです。"
+      }
     },
     {
       "topic": "Face (面子)",
-      "tip": "Avoid public criticism or anything that embarrasses someone ('losing face'). Stay calm and offer compliments."
+      "tip": "Avoid public criticism or anything that embarrasses someone ('losing face'). Stay calm and offer compliments.",
+      "gl": {
+        "ar": "الوجه (面子)",
+        "zh": "面子 (面子)",
+        "fr": "La face (面子)",
+        "de": "Gesicht (面子)",
+        "id": "Menjaga muka (面子)",
+        "it": "Faccia (面子)",
+        "ja": "面子（メンツ）"
+      },
+      "gl2": {
+        "ar": "تجنب النقد العلني أو أي شيء يحرج شخصًا ('فقدان ماء الوجه'). حافظ على هدوئك وقدم المجاملات.",
+        "zh": "避免公开批评或任何让人“丢脸”的事情。保持冷静并给予赞扬。",
+        "fr": "Évitez les critiques publiques ou tout ce qui pourrait embarrasser quelqu'un (« perdre la face »). Restez calme et faites des compliments.",
+        "de": "Vermeide öffentliche Kritik oder alles, was jemanden beschämen könnte („Gesichtsverlust“). Bleibe ruhig und mache Komplimente.",
+        "hi": "सार्वजनिक आलोचना या कुछ भी जो किसी को शर्मिंदा करता है ('चेहरा खोना') से बचें। शांत रहें और प्रशंसा करें।",
+        "id": "Hindari mengkritik di depan umum atau apa pun yang membuat seseorang malu ('kehilangan muka'). Tetaplah tenang dan berikan pujian.",
+        "it": "Evita critiche pubbliche o qualsiasi cosa che possa mettere in imbarazzo qualcuno ('perdere la faccia'). Mantieni la calma e offri complimenti.",
+        "ja": "人前で他人を批判したり、恥をかかせたりする（「メンツを潰す」）行為は避けてください。冷静さを保ち、相手を褒めるようにしましょう。"
+      }
     },
     {
       "topic": "Lucky numbers",
-      "tip": "8 is lucky (sounds like 'wealth'); 4 is avoided (sounds like 'death'). You'll see it in prices and building floors."
+      "tip": "8 is lucky (sounds like 'wealth'); 4 is avoided (sounds like 'death'). You'll see it in prices and building floors.",
+      "gl": {
+        "ar": "أرقام الحظ",
+        "zh": "幸运数字",
+        "fr": "Chiffres porte-bonheur",
+        "de": "Glückszahlen",
+        "id": "Angka keberuntungan",
+        "it": "Numeri fortunati",
+        "ja": "ラッキーナンバー"
+      },
+      "gl2": {
+        "ar": "8 هو رقم محظوظ (يبدو مثل 'ثروة')؛ 4 يتم تجنبه (يبدو مثل 'موت'). ستراه في الأسعار وطوابق المباني.",
+        "zh": "8是吉利的（听起来像“发财”）；4是避讳的（听起来像“死”）。你会在价格和楼层中看到。",
+        "fr": "Le 8 porte bonheur (homophone de « richesse ») ; le 4 est évité (homophone de « mort »). Vous le verrez dans les prix et les étages des immeubles.",
+        "de": "Die 8 bringt Glück (klingt wie „Wohlstand“); die 4 wird gemieden (klingt wie „Tod“). Das sieht man an Preisen und Stockwerken.",
+        "hi": "8 भाग्यशाली है ( 'धन' जैसा लगता है); 4 से बचा जाता है ( 'मृत्यु' जैसा लगता है)। आप इसे कीमतों और भवन मंजिलों में देखेंगे।",
+        "id": "Angka 8 membawa keberuntungan (terdengar seperti 'kemakmuran'); angka 4 dihindari (terdengar seperti 'kematian'). Anda akan sering melihatnya pada harga barang dan lantai gedung.",
+        "it": "L'8 porta fortuna (suona come 'ricchezza'); il 4 è evitato (suona come 'morte'). Lo vedrai nei prezzi e nei piani degli edifici.",
+        "ja": "8は縁起が良い（「富」に似た音）とされ、4は避けられます（「死」に似た音）。価格や建物の階数でこれらを見かけるでしょう。"
+      }
     },
     {
       "topic": "Shared dining",
-      "tip": "Meals are shared from communal dishes. Let elders or the host start, and try a bit of everything."
+      "tip": "Meals are shared from communal dishes. Let elders or the host start, and try a bit of everything.",
+      "gl": {
+        "ar": "تناول الطعام المشترك",
+        "zh": "共享用餐",
+        "fr": "Repas partagés",
+        "de": "Gemeinsames Essen",
+        "id": "Makan bersama",
+        "it": "Pasto condiviso",
+        "ja": "料理のシェア"
+      },
+      "gl2": {
+        "ar": "تُشارك الوجبات من أطباق مشتركة. دع الكبار أو المضيف يبدأون، وجرب قليلاً من كل شيء.",
+        "zh": "饭菜从公共盘子里分享。让长辈或主人先动筷，并尝试每样一点。",
+        "fr": "Les plats sont partagés en commun. Laissez les aînés ou l'hôte commencer, et goûtez un peu à tout.",
+        "de": "Gerichte werden geteilt. Lass Ältere oder den Gastgeber anfangen und probiere von allem ein bisschen.",
+        "id": "Makanan disantap bersama dari piring komunal. Biarkan orang yang lebih tua atau tuan rumah memulai terlebih dahulu, dan cobalah sedikit dari setiap hidangan.",
+        "it": "I pasti sono condivisi da piatti comuni. Lascia che gli anziani o l'ospite inizino, e prova un po' di tutto.",
+        "ja": "食事は大皿から取り分けて共有します。年長者やホストが食べ始めるのを待ち、すべての料理を少しずつ試してみましょう。"
+      }
     },
     {
       "topic": "Toasting",
-      "tip": "When toasting, hold your glass slightly lower than an elder's to show respect."
+      "tip": "When toasting, hold your glass slightly lower than an elder's to show respect.",
+      "gl": {
+        "ar": "إلقاء نخب",
+        "zh": "祝酒",
+        "fr": "Porter un toast",
+        "de": "Anstoßen",
+        "id": "Bersulang",
+        "it": "Brindare",
+        "ja": "乾杯"
+      },
+      "gl2": {
+        "ar": "عند الشرب، أمسك كأسك أخفض قليلاً من كأس الأكبر سناً لإظهار الاحترام.",
+        "zh": "敬酒时，将自己的杯子放得比长辈略低，以示尊重。",
+        "fr": "Au moment de trinquer, tenez votre verre légèrement plus bas que celui d'une personne plus âgée en signe de respect.",
+        "de": "Beim Anstoßen halte dein Glas etwas tiefer als das eines Älteren, um Respekt zu zeigen.",
+        "id": "Saat bersulang, pegang gelas Anda sedikit lebih rendah dari gelas orang yang lebih tua untuk menunjukkan rasa hormat.",
+        "it": "Quando si brinda, tieni il bicchiere leggermente più in basso di quello di un anziano per mostrare rispetto.",
+        "ja": "乾杯するときは、年長者への敬意を示すため、自分のグラスを少し低く持つ。"
+      }
     }
   ],
   "pronunciation": [
@@ -3698,55 +3939,137 @@
       "sound": "Four tones",
       "desc": "Mandarin has 4 tones + a neutral one. The SAME syllable changes meaning: mā (mother), má (hemp), mǎ (horse), mà (scold).",
       "ex": "妈",
-      "exPron": "mā"
+      "exPron": "mā",
+      "gl": {
+        "ar": "للغة الماندرين 4 نغمات + نغمة محايدة. المقطع اللفظي نفسه يغير المعنى: mā (أم), má (قنب), mǎ (حصان), mà (يوبخ).",
+        "zh": "普通话有4个声调和一个轻声。同一个音节会改变意思：mā (妈), má (麻), mǎ (马), mà (骂)。",
+        "fr": "Le mandarin a 4 tons + un ton neutre. Une MÊME syllabe change de sens : mā (mère), má (chanvre), mǎ (cheval), mà (gronder).",
+        "de": "Mandarin hat 4 Töne + einen neutralen Ton. Dieselbe Silbe ändert je nach Ton ihre Bedeutung: mā (Mutter), má (Hanf), mǎ (Pferd), mà (schimpfen).",
+        "id": "Bahasa Mandarin memiliki 4 nada + satu nada netral. Suku kata yang SAMA bisa berubah arti: mā (ibu), má (rami), mǎ (kuda), mà (memarahi).",
+        "it": "Il mandarino ha 4 toni + uno neutro. La STESSA sillaba cambia significato: mā (madre), má (canapa), mǎ (cavallo), mà (sgridare).",
+        "ja": "中国語（普通話）には4つの声調（四声）と軽声があります。同じ音節でも声調によって意味が変わります：mā（母）、má（麻）、mǎ（馬）、mà（叱る）。"
+      }
     },
     {
       "sound": "1st tone (high",
       "desc": "flat)",
       "ex": "Hold a high, level pitch — like singing one note.",
-      "exPron": "妈"
+      "exPron": "妈",
+      "gl": {
+        "ar": "مسطح)",
+        "zh": "扁平）",
+        "fr": "plat)",
+        "de": "flach)",
+        "id": "datar)",
+        "it": "piatto)",
+        "ja": "平らな）"
+      }
     },
     {
       "sound": "2nd tone (rising)",
       "desc": "Voice rises, like asking 'huh?'.",
       "ex": "麻",
-      "exPron": "má"
+      "exPron": "má",
+      "gl": {
+        "ar": "يرتفع الصوت، مثل سؤال \"هاه؟\".",
+        "zh": "语调上扬，像在问“啊？”。",
+        "fr": "La voix monte, comme pour poser une question ('hein ?').",
+        "de": "Stimme steigt an, wie bei der Frage 'hä?'.",
+        "id": "Suara naik, seperti bertanya 'hah?'.",
+        "it": "La voce sale, come a chiedere 'eh?'.",
+        "ja": "声が上がる、「え？」と尋ねるように。"
+      }
     },
     {
       "sound": "3rd tone (dip)",
       "desc": "Voice dips down then comes back up.",
       "ex": "马",
-      "exPron": "mǎ"
+      "exPron": "mǎ",
+      "gl": {
+        "ar": "ينخفض الصوت ثم يرتفع مرة أخرى.",
+        "zh": "语调先降后升。",
+        "fr": "La voix descend puis remonte.",
+        "de": "Stimme fällt ab und kommt dann wieder hoch.",
+        "id": "Suara turun lalu naik kembali.",
+        "it": "La voce scende e poi risale.",
+        "ja": "声が下がってからまた上がる。"
+      }
     },
     {
       "sound": "4th tone (falling)",
       "desc": "Voice drops sharply, like a firm command.",
       "ex": "骂",
-      "exPron": "mà"
+      "exPron": "mà",
+      "gl": {
+        "ar": "ينخفض الصوت بحدة، مثل أمر حازم.",
+        "zh": "语调急剧下降，听起来像坚决的命令。",
+        "fr": "La voix descend brusquement, comme pour un ordre ferme.",
+        "de": "Stimme fällt scharf ab, wie ein fester Befehl.",
+        "id": "Suara turun dengan tajam, seperti perintah yang tegas.",
+        "it": "La voce cala bruscamente, come un comando fermo.",
+        "ja": "声が鋭く下がる、強い命令のように。"
+      }
     },
     {
       "sound": "Pinyin",
       "desc": "Pinyin spells Mandarin sounds with the Latin alphabet — learn it and you can read any pronunciation.",
       "ex": "你好",
-      "exPron": "nǐ hǎo"
+      "exPron": "nǐ hǎo",
+      "gl": {
+        "ar": "بينيين يكتب أصوات الماندرين بالحروف اللاتينية — تعلمه ويمكنك قراءة أي نطق.",
+        "zh": "拼音用拉丁字母拼写普通话发音——学会它，你就能读出任何发音。",
+        "fr": "Le pinyin transcrit les sons du mandarin avec l'alphabet latin — apprenez-le et vous pourrez lire n'importe quelle prononciation.",
+        "de": "Pinyin schreibt Mandarin-Laute mit dem lateinischen Alphabet – lerne es, und du kannst jede Aussprache lesen.",
+        "id": "Pinyin mengeja bunyi bahasa Mandarin dengan alfabet Latin — pelajari ini dan Anda akan bisa membaca pelafalan apa pun.",
+        "it": "Il Pinyin scrive i suoni del mandarino con l'alfabeto latino — imparalo e potrai leggere qualsiasi pronuncia.",
+        "ja": "ピンインは中国語（北京語）の発音をラテンアルファベットで表記したものです。これを覚えれば、どんな発音でも読めるようになります。"
+      }
     },
     {
       "sound": "q / x / zh ch sh",
       "desc": "q ≈ 'ch' (cheek), x ≈ 'sh' (sheep); zh/ch/sh are retroflex (tongue curled back).",
       "ex": "谢谢",
-      "exPron": "xièxie"
+      "exPron": "xièxie",
+      "gl": {
+        "ar": "q تقريبًا مثل 'ch' (cheek)، x تقريبًا مثل 'sh' (sheep)؛ zh/ch/sh هي أصوات ارتدادية (اللسان ملتف للخلف).",
+        "zh": "q 类似于 'ch' (cheek)，x 类似于 'sh' (sheep)；zh/ch/sh 是翘舌音（舌尖后缩）。",
+        "fr": "q ≈ 'tch' (comme tchin), x ≈ 'ch' (comme chat) ; zh/ch/sh sont rétroflexes (langue repliée vers l'arrière).",
+        "de": "q ≈ 'ch' (Wange), x ≈ 'sh' (Schaf); zh/ch/sh sind retroflex (Zunge nach hinten gerollt).",
+        "id": "q ≈ 'ch' (cheek), x ≈ 'sh' (sheep); zh/ch/sh adalah retrofleks (lidah ditekuk ke belakang).",
+        "it": "q ≈ 'ch' (cheek), x ≈ 'sh' (sheep); zh/ch/sh sono retroflesse (lingua piegata all'indietro).",
+        "ja": "q ≈ 'ch'（cheek）、x ≈ 'sh'（sheep）；zh/ch/shはそり舌音（舌を後ろに巻く）。"
+      }
     },
     {
       "sound": "c and z",
       "desc": "c = 'ts' (cats), z = 'dz' (adds).",
       "ex": "次",
-      "exPron": "cì"
+      "exPron": "cì",
+      "gl": {
+        "ar": "c = 'تس' (مثل cats)، z = 'دز' (مثل adds).",
+        "zh": "c = 发“ts”音 (如 cats), z = 发“dz”音 (如 adds)。",
+        "fr": "c = 'ts' (comme dans 'cats'), z = 'dz' (comme dans 'adds').",
+        "de": "c = 'ts' (cats), z = 'dz' (adds).",
+        "id": "c = 'ts' (seperti pada 'cats'), z = 'dz' (seperti pada 'adds').",
+        "it": "c = 'ts' (cats), z = 'dz' (adds).",
+        "ja": "cは「ツ」(cats)、zは「ヅ」(adds)。"
+      }
     },
     {
       "sound": "ü",
       "desc": "A rounded 'ew' — say 'ee' with rounded lips (written u after j/q/x/y).",
       "ex": "女",
-      "exPron": "nǚ"
+      "exPron": "nǚ",
+      "gl": {
+        "ar": "صوت 'يو' مدور — قل 'إي' مع تدوير الشفاه (يكتب u بعد j/q/x/y).",
+        "zh": "圆唇“ew”音 — 嘴唇收圆说“ee”（在 j/q/x/y 后写 u）。",
+        "fr": "Un « u » arrondi — prononcez « i » avec les lèvres arrondies (s'écrit u après j/q/x/y).",
+        "de": "Ein gerundetes „ü“ – sprich ein „i“ mit gerundeten Lippen (nach j/q/x/y als u geschrieben).",
+        "hi": "एक गोल 'ew' — गोल होंठों के साथ 'ee' कहें (j/q/x/y के बाद u लिखा जाता है)।",
+        "id": "Bunyi 'ew' bulat — ucapkan 'ee' dengan bibir membulat (ditulis u setelah j/q/x/y).",
+        "it": "Una 'ew' arrotondata — pronuncia 'ee' con le labbra arrotondate (scritta 'u' dopo j/q/x/y).",
+        "ja": "唇を丸めて「イー」と言う、丸みを帯びた「ユー」のような音（j/q/x/yの後では「u」と表記されます）。"
+      }
     }
   ],
   "classifiers": [],
@@ -3755,61 +4078,234 @@
       "topic": "Measure words",
       "detail": "Counting needs a measure word between the number and the noun: number + measure + noun.",
       "ex": "三个人",
-      "exPron": "sān gè rén"
+      "exPron": "sān gè rén",
+      "gl": {
+        "ar": "كلمات القياس",
+        "zh": "量词",
+        "fr": "Mots de mesure (classificateurs)",
+        "de": "Zählwörter",
+        "id": "Kata penggolong",
+        "it": "Classificatori",
+        "ja": "助数詞（量詞）"
+      },
+      "gl2": {
+        "ar": "العد يتطلب كلمة قياس بين العدد والاسم: عدد + قياس + اسم.",
+        "zh": "计数时，数字和名词之间需要量词：数字 + 量词 + 名词。",
+        "fr": "Pour compter, il faut un mot de mesure entre le nombre et le nom : nombre + mot de mesure + nom.",
+        "de": "Beim Zählen wird ein Zählwort zwischen Zahl und Substantiv benötigt: Zahl + Zählwort + Substantiv.",
+        "hi": "गिनती के लिए संख्या और संज्ञा के बीच एक माप शब्द की आवश्यकता होती है: संख्या + माप + संज्ञा।",
+        "id": "Penghitungan memerlukan kata bantu bilangan di antara angka dan kata benda: angka + kata bantu bilangan + kata benda.",
+        "it": "Il conteggio richiede una parola di misura tra il numero e il nome: numero + misura + nome.",
+        "ja": "数を数えるときは、数字と名詞の間に助数詞（量詞）が必要です（語順：数字 ＋ 助数詞 ＋ 名詞）。"
+      }
     },
     {
       "topic": "个 (gè) is general",
       "detail": "When unsure which measure word to use, 个 works for most things.",
       "ex": "一个苹果",
-      "exPron": "yí gè píngguǒ"
+      "exPron": "yí gè píngguǒ",
+      "gl": {
+        "ar": "个 (gè) أداة عد عامة",
+        "zh": "“个” (gè) 是通用量词",
+        "fr": "个 (gè) est le classificateur général",
+        "de": "个 (gè) ist allgemein",
+        "id": "个 (gè) adalah umum",
+        "it": "个 (gè) è generale"
+      },
+      "gl2": {
+        "ar": "عندما تكون غير متأكد من كلمة القياس التي تستخدمها، فإن 个 تعمل لمعظم الأشياء.",
+        "zh": "不确定用哪个量词时，大多数情况下用“个”就行。",
+        "fr": "En cas de doute sur le classificateur à utiliser, 个 convient pour la plupart des choses.",
+        "de": "Wenn du unsicher bist, welches Zählwort du verwenden sollst, funktioniert 个 für die meisten Dinge.",
+        "id": "Jika ragu kata penggolong mana yang harus digunakan, 个 bisa digunakan untuk sebagian besar hal.",
+        "it": "Quando non sei sicuro quale classificatore usare, 个 funziona per la maggior parte delle cose.",
+        "ja": "どの助数詞を使うか迷ったときは、「個」がほとんどのものに使える。"
+      }
     },
     {
       "topic": "两 vs 二",
       "detail": "Use 两 (liǎng), not 二, before a measure word.",
       "ex": "两个",
-      "exPron": "liǎng gè"
+      "exPron": "liǎng gè",
+      "gl": {
+        "ar": "两 مقابل 二",
+        "zh": "“两” 与 “二”",
+        "fr": "两 vs 二",
+        "de": "两 vs 二",
+        "id": "两 vs 二",
+        "it": "两 vs 二"
+      },
+      "gl2": {
+        "ar": "استخدم 两 (liǎng)، وليس 二، قبل كلمة قياس.",
+        "zh": "在量词前使用“两”（liǎng），而不是“二”。",
+        "fr": "Utilisez 两 (liǎng), et non 二, devant un classificateur.",
+        "de": "Benutze 两 (liǎng), nicht 二, vor einem Zählwort.",
+        "id": "Gunakan 两 (liǎng), bukan 二, sebelum kata penggolong (measure word).",
+        "it": "Usa 两 (liǎng), non 二, prima di un classificatore.",
+        "ja": "助数詞の前では「二」ではなく「两 (liǎng)」を使う。"
+      }
     },
     {
       "topic": "No verb conjugation",
       "detail": "Verbs never change. Time words and 了 show when something happens.",
       "ex": "我吃了",
-      "exPron": "wǒ chī le"
+      "exPron": "wǒ chī le",
+      "gl": {
+        "ar": "لا يوجد تصريف للأفعال.",
+        "zh": "没有动词变位",
+        "fr": "Pas de conjugaison des verbes",
+        "de": "Keine Verbkonjugation",
+        "id": "Tidak ada konjugasi kata kerja",
+        "it": "Nessuna coniugazione verbale",
+        "ja": "動詞の活用なし"
+      },
+      "gl2": {
+        "ar": "الأفعال لا تتغير أبدًا. كلمات الزمن و 了 تُظهر متى يحدث شيء ما.",
+        "zh": "动词形式永远不变。通过时间词和“了”来表示动作发生的时间。",
+        "fr": "Les verbes ne changent jamais. Les marqueurs de temps et 了 indiquent quand l'action se déroule.",
+        "de": "Verben ändern sich nie. Zeitwörter und 了 zeigen an, wann etwas passiert.",
+        "id": "Kata kerja tidak pernah berubah. Kata keterangan waktu dan 了 menunjukkan kapan sesuatu terjadi.",
+        "it": "I verbi non cambiano mai. Le parole di tempo e 了 mostrano quando succede qualcosa.",
+        "ja": "動詞は変化しない。時制は時を表す語と「了」で示される。"
+      }
     },
     {
       "topic": "No plurals",
       "detail": "Nouns don't change for plural — the number or context shows it.",
       "ex": "两本书",
-      "exPron": "liǎng běn shū"
+      "exPron": "liǎng běn shū",
+      "gl": {
+        "ar": "لا توجد صيغ جمع.",
+        "zh": "没有复数",
+        "fr": "Pas de pluriel",
+        "de": "Kein Plural",
+        "id": "Tidak ada bentuk jamak",
+        "it": "Nessun plurale",
+        "ja": "複数形なし"
+      },
+      "gl2": {
+        "ar": "لا تتغير الأسماء للجمع — العدد أو السياق يوضحه.",
+        "zh": "名词没有复数变化——数量或语境表明复数。",
+        "fr": "Les noms ne changent pas au pluriel — le nombre ou le contexte l'indique.",
+        "de": "Nomen ändern sich im Plural nicht – die Zahl oder der Kontext zeigt es an.",
+        "id": "Kata benda tidak berubah dalam bentuk jamak — jumlah atau konteks yang menunjukkannya.",
+        "it": "I nomi non cambiano per il plurale — il numero o il contesto lo indicano.",
+        "ja": "名詞は複数形になっても変化しません。数や文脈で判断します。"
+      }
     },
     {
       "topic": "是 (shì) = to be",
       "detail": "是 links two nouns (A is B); don't use it before an adjective.",
       "ex": "我是学生",
-      "exPron": "wǒ shì xuéshēng"
+      "exPron": "wǒ shì xuéshēng",
+      "gl": {
+        "ar": "是 (شي) = فعل الكينونة",
+        "zh": "“是” (shì) = 是 (to be)",
+        "fr": "是 (shì) = être",
+        "de": "是 (shì) = sein",
+        "id": "是 (shì) = adalah",
+        "it": "是 (shì) = essere"
+      },
+      "gl2": {
+        "ar": "是 تربط اسمين (أ هو ب)؛ لا تستخدمها قبل الصفة.",
+        "zh": "“是”连接两个名词（A是B）；不要在形容词前使用它。",
+        "fr": "是 relie deux noms (A est B) ; ne l'utilisez pas devant un adjectif.",
+        "de": "是 verbindet zwei Nomen (A ist B); nicht vor einem Adjektiv verwenden.",
+        "id": "是 menghubungkan dua kata benda (A adalah B); jangan gunakan sebelum kata sifat.",
+        "it": "是 collega due nomi (A è B); non usarlo prima di un aggettivo."
+      }
     },
     {
       "topic": "的 (de) possessive",
       "detail": "的 links owner and thing: 我的 = my.",
       "ex": "我的手机",
-      "exPron": "wǒ de shǒujī"
+      "exPron": "wǒ de shǒujī",
+      "gl": {
+        "ar": "的 (دي) للملكية",
+        "zh": "“的” (de) 表示所属关系",
+        "fr": "的 (de) possessif",
+        "de": "的 (de) Possessivpartikel",
+        "id": "的 (de) kepemilikan",
+        "it": "的 (de) possessivo"
+      },
+      "gl2": {
+        "ar": "的 تربط المالك بالشيء: 我的 = ملكي.",
+        "zh": "“的”连接所有者和事物：我的 = my。",
+        "fr": "的 relie le possesseur et l'objet : 我的 = mon.",
+        "de": "的 verbindet Besitzer und Ding: 我的 = mein.",
+        "id": "的 menghubungkan pemilik dan benda: 我的 = milikku.",
+        "it": "的 collega il possessore e l'oggetto: 我的 = mio."
+      }
     },
     {
       "topic": "吗 (ma) question",
       "detail": "Add 吗 to a statement to make a yes/no question.",
       "ex": "你好吗",
-      "exPron": "nǐ hǎo ma"
+      "exPron": "nǐ hǎo ma",
+      "gl": {
+        "ar": "吗 (ما) أداة استفهام",
+        "zh": "“吗” (ma) 用于疑问句",
+        "fr": "吗 (ma) particule interrogative",
+        "de": "吗 (ma) Fragepartikel",
+        "id": "吗 (ma) pertanyaan",
+        "it": "吗 (ma) domanda"
+      },
+      "gl2": {
+        "ar": "أضف 吗 إلى الجملة لتكوين سؤال بنعم/لا.",
+        "zh": "在陈述句中加 吗 构成是非疑问句。",
+        "fr": "Ajoutez 吗 à une affirmation pour poser une question fermée (oui/non).",
+        "de": "Hänge 吗 an eine Aussage an, um eine Ja/Nein-Frage zu bilden.",
+        "hi": "एक हाँ/नहीं प्रश्न बनाने के लिए एक कथन में 吗 जोड़ें।",
+        "id": "Tambahkan 吗 pada pernyataan untuk membuat pertanyaan ya/tidak.",
+        "it": "Aggiungi 吗 a un'affermazione per fare una domanda sì/no.",
+        "ja": "文末に「吗」を付けると、はい/いいえで答える疑問文になります。"
+      }
     },
     {
       "topic": "Word order SVO",
       "detail": "Subject – Verb – Object, like English.",
       "ex": "我喝茶",
-      "exPron": "wǒ hē chá"
+      "exPron": "wǒ hē chá",
+      "gl": {
+        "ar": "ترتيب الكلمات (فاعل - فعل - مفعول به)",
+        "zh": "语序（SVO）",
+        "fr": "Ordre des mots SVO",
+        "de": "Wortstellung SVO",
+        "id": "Urutan kata SVO",
+        "it": "Ordine delle parole SVO",
+        "ja": "語順 SVO"
+      },
+      "gl2": {
+        "ar": "فاعل – فعل – مفعول به، مثل الإنجليزية.",
+        "zh": "主语 – 谓语 – 宾语，像英语一样。",
+        "fr": "Sujet – Verbe – Objet, comme en anglais.",
+        "de": "Subjekt – Verb – Objekt, wie im Englischen.",
+        "id": "Subjek – Kata Kerja – Objek, seperti bahasa Inggris.",
+        "it": "Soggetto – Verbo – Oggetto, come in inglese.",
+        "ja": "英語と同じく、主語 － 動詞 － 目的語の順です。"
+      }
     },
     {
       "topic": "不 vs 没",
       "detail": "不 negates present/future; 没 negates 'have' and the past.",
       "ex": "我不去",
-      "exPron": "wǒ bú qù"
+      "exPron": "wǒ bú qù",
+      "gl": {
+        "ar": "不 مقابل 没",
+        "zh": "“不” 与 “没”",
+        "fr": "不 vs 没",
+        "de": "不 vs 没",
+        "id": "不 vs 没",
+        "it": "不 vs 没"
+      },
+      "gl2": {
+        "ar": "不 تنفي المضارع/المستقبل؛ 没 تنفي 'يملك' والماضي.",
+        "zh": "“不”否定现在/将来；“没”否定“有”和过去。",
+        "fr": "不 nie le présent/futur ; 没 nie 'avoir' et le passé.",
+        "de": "不 verneint Gegenwart/Zukunft; 没 verneint 'haben' und die Vergangenheit.",
+        "id": "不 menyangkal masa kini/masa depan; 没 menyangkal 'memiliki' dan masa lalu.",
+        "it": "不 nega presente/futuro; 没 nega 'avere' e il passato."
+      }
     }
   ],
   "expressions": [
@@ -3943,7 +4439,7 @@
         "hi": "हां ठीक",
         "id": "Ya / benar",
         "it": "Sì / Corretto",
-        "ja": "はい／正しい",
+        "ja": "はい／その通り",
         "ko": "예/맞습니다",
         "pt": "Sim / correto",
         "ru": "Да / правильно",
@@ -4567,7 +5063,7 @@
         "hi": "एक पल इंतज़ार करें",
         "id": "Tunggu sebentar",
         "it": "Aspetta un momento",
-        "ja": "ちょっと待って",
+        "ja": "少々お待ちください",
         "ko": "잠깐만 기다려 주세요",
         "pt": "Aguarde um momento",
         "ru": "Подождите минутку",
@@ -4675,19 +5171,34 @@
       "en": "Life is so hard",
       "t": "我太难了",
       "pron": "wǒ tài nán le",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Hidup ini sangat sulit",
+        "it": "La vita è così dura",
+        "ja": "人生はつらい"
+      }
     },
     {
       "en": "My youth is back (nostalgia)",
       "t": "爷青回",
       "pron": "yé qīng huí",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Masa mudaku kembali (nostalgia)",
+        "it": "La mia giovinezza è tornata (nostalgia)",
+        "ja": "青春が戻ってきた (ノスタルジー)"
+      }
     },
     {
       "en": "You're right (often sarcastic)",
       "t": "你说得对",
       "pron": "nǐ shuō de duì",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Kamu benar (sering sarkastik)",
+        "it": "Hai ragione (spesso sarcastico)",
+        "ja": "その通り（皮肉を込めて使われることが多い）"
+      }
     }
   ],
   "questions": [
@@ -4743,7 +5254,7 @@
         "hi": "बाथरूम कहां है?",
         "id": "Di mana kamar mandinya?",
         "it": "Dov'è il bagno?",
-        "ja": "化粧室はどこですか？",
+        "ja": "お手洗いはどこですか？",
         "ko": "화장실은 어디에 있나요?",
         "pt": "Onde fica o banheiro?",
         "ru": "Где здесь ванная комната?",
@@ -4782,7 +5293,7 @@
         "hi": "कहाँ है...?",
         "id": "Di mana...?",
         "it": "Dov'è...?",
-        "ja": "…はどこにありますか？",
+        "ja": "〜はどこですか？",
         "ko": "…는 어디에 있나요?",
         "pt": "Onde está...?",
         "ru": "Где находится...?",
@@ -4899,7 +5410,7 @@
         "hi": "ये वक़्त क्या है?",
         "id": "Jam berapa sekarang?",
         "it": "Che ora è?",
-        "ja": "今何時ですか？",
+        "ja": "何時ですか？",
         "ko": "지금 몇 시예요?",
         "pt": "Que horas são?",
         "ru": "Который сейчас час?",
@@ -5094,7 +5605,7 @@
         "hi": "मुझे टैक्सी कहां मिल सकती है?",
         "id": "Di mana saya bisa mendapatkan taksi?",
         "it": "Dove posso prendere un taxi?",
-        "ja": "タクシーはどこでつかまりますか？",
+        "ja": "タクシーはどこで捕まえられますか？",
         "ko": "택시는 어디서 탈 수 있나요?",
         "pt": "Onde posso pegar um táxi?",
         "ru": "Где я могу поймать такси?",
@@ -5133,7 +5644,7 @@
         "hi": "कृपया बिल दें",
         "id": "Minta tagihannya",
         "it": "Il conto, per favore",
-        "ja": "お会計をお願いします",
+        "ja": "お会計お願いします",
         "ko": "계산서 주세요",
         "pt": "A conta, por favor.",
         "ru": "Счёт, пожалуйста.",
@@ -5250,7 +5761,7 @@
         "hi": "तुम्हारा नाम क्या है?",
         "id": "Siapa namamu?",
         "it": "Come ti chiami?",
-        "ja": "あなたの名前は何ですか？",
+        "ja": "お名前は何ですか？",
         "ko": "이름이 뭐에요?",
         "pt": "Qual o seu nome?",
         "ru": "Как тебя зовут?",
@@ -5406,7 +5917,7 @@
         "hi": "आपका क्या सुझाव हैं?",
         "id": "Apa yang kamu rekomendasikan?",
         "it": "Cosa mi consigli?",
-        "ja": "おすすめは何ですか？",
+        "ja": "何をおすすめしますか？",
         "ko": "추천 메뉴가 무엇인가요?",
         "pt": "O que você recomenda?",
         "ru": "Что вы порекомендуете?",

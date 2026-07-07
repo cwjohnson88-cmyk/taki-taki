@@ -1264,7 +1264,7 @@
         "hi": "मुर्गा",
         "id": "ayam",
         "it": "pollo",
-        "ja": "チキン",
+        "ja": "鶏肉",
         "ko": "닭",
         "pt": "frango",
         "ru": "курица",
@@ -1384,7 +1384,7 @@
         "hi": "पके हुए चावल",
         "id": "nasi",
         "it": "riso (cotto)",
-        "ja": "ご飯（炊いたもの）",
+        "ja": "ご飯",
         "ko": "밥 (익힌 것)",
         "pt": "arroz (cozido)",
         "ru": "рис (вареный)",
@@ -2024,7 +2024,7 @@
         "hi": "वहाँ",
         "id": "di sana",
         "it": "lì / là",
-        "ja": "そこには",
+        "ja": "そこに",
         "ko": "거기",
         "pt": "lá",
         "ru": "там",
@@ -2344,7 +2344,7 @@
         "hi": "शाम",
         "id": "malam",
         "it": "sera",
-        "ja": "夕方",
+        "ja": "夕方 / 晩",
         "ko": "저녁",
         "pt": "noite",
         "ru": "вечер",
@@ -2464,7 +2464,7 @@
         "hi": "चल देना",
         "id": "pergi",
         "it": "andare",
-        "ja": "持ち帰り",
+        "ja": "行く",
         "ko": "가다",
         "pt": "ir",
         "ru": "на дорогу",
@@ -2504,7 +2504,7 @@
         "hi": "आने के",
         "id": "datang",
         "it": "venire",
-        "ja": "近日公開",
+        "ja": "来る",
         "ko": "오다",
         "pt": "por vir",
         "ru": "придёт",
@@ -2704,7 +2704,7 @@
         "hi": "खरीदने के लिए",
         "id": "membeli",
         "it": "comprare",
-        "ja": "購入する",
+        "ja": "買う",
         "ko": "구매하다",
         "pt": "comprar",
         "ru": "купить",
@@ -2744,7 +2744,7 @@
         "hi": "जानने के",
         "id": "tahu",
         "it": "sapere / conoscere",
-        "ja": "知るために",
+        "ja": "知っている",
         "ko": "알다",
         "pt": "saber",
         "ru": "знать",
@@ -2904,7 +2904,7 @@
         "hi": "स्ट्रॉबेरी",
         "id": "stroberi",
         "it": "fragola",
-        "ja": "いちご",
+        "ja": "イチゴ",
         "ko": "딸기",
         "pt": "morango",
         "ru": "клубника",
@@ -3024,7 +3024,7 @@
         "hi": "अंगूर",
         "id": "anggur",
         "it": "uva",
-        "ja": "グレープ",
+        "ja": "ぶどう",
         "ko": "포도",
         "pt": "uva",
         "ru": "виноград",
@@ -3424,7 +3424,7 @@
         "hi": "मुर्गा",
         "id": "ayam",
         "it": "pollo",
-        "ja": "チキン",
+        "ja": "鶏肉",
         "ko": "닭",
         "pt": "frango",
         "ru": "курица",
@@ -3504,7 +3504,7 @@
         "hi": "साँप",
         "id": "ular",
         "it": "serpente",
-        "ja": "蛇",
+        "ja": "ヘビ",
         "ko": "뱀",
         "pt": "cobra",
         "ru": "змея",
@@ -3824,7 +3824,7 @@
         "hi": "मंदिर",
         "id": "kuil",
         "it": "tempio",
-        "ja": "寺",
+        "ja": "お寺",
         "ko": "절",
         "pt": "templo",
         "ru": "храм",
@@ -4012,118 +4012,267 @@
       "en": "awesome / amazing",
       "t": "ফাটাফাটি",
       "pron": "fa-ta-fa-ti",
-      "ex": "ফাটাফাটি হয়েছে!"
+      "ex": "ফাটাফাটি হয়েছে!",
+      "gl": {
+        "id": "luar biasa / menakjubkan",
+        "it": "fantastico / incredibile",
+        "ja": "すごい／驚くべき"
+      }
     },
     {
       "deck": "Slang",
       "en": "awesome / very",
       "t": "হেব্বি",
       "pron": "heb-bi",
-      "ex": "হেব্বি মজা"
+      "ex": "হেব্বি মজা",
+      "gl": {
+        "id": "luar biasa / sangat",
+        "it": "fantastico / molto",
+        "ja": "すごい／とても"
+      }
     },
     {
       "deck": "Slang",
       "en": "fantastic / stylish / cool",
       "t": "ঘ্যামা",
       "pron": "ghae-ma",
-      "ex": "দারুণ ঘ্যামা"
+      "ex": "দারুণ ঘ্যামা",
+      "gl": {
+        "id": "fantastis / bergaya / keren",
+        "it": "fantastico / alla moda / figo",
+        "ja": "素晴らしい / おしゃれな / かっこいい"
+      }
     },
     {
       "deck": "Slang",
       "en": "carefree / cool",
       "t": "বিন্দাস",
       "pron": "bin-daash",
-      "ex": "আমি তো বিন্দাস"
+      "ex": "আমি তো বিন্দাস",
+      "gl": {
+        "id": "riang / keren",
+        "it": "spensierato / figo",
+        "ja": "気ままな / クールな"
+      }
     },
     {
       "deck": "Slang",
       "en": "mess / chaos",
       "t": "ঝোল",
       "pron": "jhol",
-      "ex": "পুরো ঝোল"
+      "ex": "পুরো ঝোল",
+      "gl": {
+        "id": "kekacauan / huru-hara",
+        "it": "casino / caos"
+      }
     },
     {
       "deck": "Slang",
       "en": "laziness",
       "t": "ল্যাদ",
       "pron": "laedh",
-      "ex": "ল্যাদ খাচ্ছি"
+      "ex": "ল্যাদ খাচ্ছি",
+      "gl": {
+        "id": "kemalasan",
+        "it": "pigrizia"
+      }
     },
     {
       "deck": "Slang",
       "en": "over-smart / precocious",
       "t": "পাকা",
       "pron": "pa-ka",
-      "ex": "খুব পাকা"
+      "ex": "খুব পাকা",
+      "gl": {
+        "id": "terlalu pintar / dewasa sebelum waktunya",
+        "it": "troppo intelligente / precoce",
+        "ja": "生意気 / 早熟"
+      }
     },
     {
       "deck": "Slang",
       "en": "know-it-all (ironic)",
       "t": "জ্ঞানী",
       "pron": "gae-ni",
-      "ex": "বড় জ্ঞানী"
+      "ex": "বড় জ্ঞানী",
+      "gl": {
+        "id": "sok tahu (ironis)",
+        "it": "saputello (ironico)"
+      }
     },
     {
       "deck": "Slang",
       "en": "fuss / faux-innocence",
       "t": "নেকামো",
       "pron": "ne-ka-mo",
-      "ex": "নেকামো কোরো না"
+      "ex": "নেকামো কোরো না",
+      "gl": {
+        "id": "ribut / kepura-puraan polos",
+        "it": "storie / finta innocenza",
+        "ja": "ごまかし / 見せかけの無邪気さ"
+      }
     },
     {
       "deck": "Slang",
       "en": "argument / ruckus",
       "t": "বাওয়াল",
       "pron": "ba-waal",
-      "ex": "বাওয়াল দিও না"
+      "ex": "বাওয়াল দিও না",
+      "gl": {
+        "id": "argumen / keributan",
+        "it": "litigio / trambusto",
+        "ja": "口論／騒動"
+      }
     },
     {
       "deck": "Slang",
       "en": "pseudo-intellectual antics",
       "t": "আঁতলামো",
       "pron": "aant-la-mo",
-      "ex": "আঁতলামো বন্ধ কর"
+      "ex": "আঁতলামো বন্ধ কর",
+      "gl": {
+        "id": "tingkah laku sok intelektual",
+        "it": "buffonate pseudo-intellettuali",
+        "ja": "疑似知識人のふり"
+      }
     },
     {
       "deck": "Slang",
       "en": "nonsense / rubbish",
       "t": "ছাতার মাথা",
       "pron": "chha-tar ma-tha",
-      "ex": "ছাতার মাথা!"
+      "ex": "ছাতার মাথা!",
+      "gl": {
+        "id": "omong kosong / sampah",
+        "it": "sciocchezze / spazzatura",
+        "ja": "くだらない / ゴミ"
+      }
     }
   ],
   "culture": [
     {
       "topic": "Right hand",
-      "tip": "Eat, give, and receive with the right hand. The left hand is considered unclean, especially at meals and when handing something to someone."
+      "tip": "Eat, give, and receive with the right hand. The left hand is considered unclean, especially at meals and when handing something to someone.",
+      "gl": {
+        "ar": "اليد اليمنى",
+        "zh": "右手",
+        "fr": "Main droite",
+        "de": "Rechte Hand",
+        "id": "Tangan kanan",
+        "it": "Mano destra",
+        "ja": "右手"
+      },
+      "gl2": {
+        "id": "Makan, memberi, dan menerima harus dengan tangan kanan. Tangan kiri dianggap tidak bersih, terutama saat makan dan saat menyerahkan sesuatu kepada seseorang.",
+        "it": "Mangia, dai e ricevi con la mano destra. La mano sinistra è considerata impura, specialmente durante i pasti e quando si porge qualcosa a qualcuno.",
+        "ja": "食事、物の受け渡しは右手で行いましょう。特に食事の際や人に物を渡すとき、左手は不浄とみなされます。"
+      }
     },
     {
       "topic": "Remove shoes",
-      "tip": "Take off your shoes before entering homes, temples, and mosques. Bare feet or clean socks are expected inside."
+      "tip": "Take off your shoes before entering homes, temples, and mosques. Bare feet or clean socks are expected inside.",
+      "gl": {
+        "ar": "اخلع الأحذية",
+        "zh": "脱鞋",
+        "fr": "Retirer ses chaussures",
+        "de": "Schuhe ausziehen",
+        "id": "Lepas sepatu",
+        "it": "Togliere le scarpe",
+        "ja": "靴を脱ぐ"
+      },
+      "gl2": {
+        "id": "Lepaskan sepatu Anda sebelum memasuki rumah, kuil, dan masjid. Anda diharapkan bertelanjang kaki atau mengenakan kaus kaki bersih di dalam ruangan.",
+        "it": "Togliti le scarpe prima di entrare in case, templi e moschee. All'interno sono attesi piedi nudi o calzini puliti.",
+        "ja": "家、寺院、モスクに入る前には靴を脱ぐ。室内では素足か清潔な靴下が基本。"
+      }
     },
     {
       "topic": "Dress modestly",
-      "tip": "Cover shoulders and knees, particularly at religious sites. At mosques women should cover their head; conservative dress is appreciated in Bangladesh."
+      "tip": "Cover shoulders and knees, particularly at religious sites. At mosques women should cover their head; conservative dress is appreciated in Bangladesh.",
+      "gl": {
+        "ar": "ارتدِ ملابس محتشمة",
+        "zh": "穿着得体",
+        "fr": "Habillez-vous modestement",
+        "de": "Angemessen kleiden",
+        "id": "Berpakaianlah dengan sopan",
+        "it": "Vesti in modo modesto",
+        "ja": "露出の少ない服装をしましょう"
+      },
+      "gl2": {
+        "id": "Tutupi bahu dan lutut, terutama di situs keagamaan. Di masjid, wanita harus menutup kepala; pakaian sopan sangat dihargai di Bangladesh.",
+        "it": "Coprite spalle e ginocchia, in particolare nei siti religiosi. Nelle moschee le donne dovrebbero coprirsi la testa; l'abbigliamento conservatore è apprezzato in Bangladesh.",
+        "ja": "宗教施設では、特に肩と膝を覆う服装をしてください。モスクでは女性は頭を覆う必要があります。バングラデシュでは控えめな服装が好まれます。"
+      }
     },
     {
       "topic": "Respect for elders",
-      "tip": "Show deference to older people. Add 'da'/'dada' (older brother) or 'di'/'didi' (older sister) to a name, or '-ji', and use the polite 'apni' form."
+      "tip": "Show deference to older people. Add 'da'/'dada' (older brother) or 'di'/'didi' (older sister) to a name, or '-ji', and use the polite 'apni' form.",
+      "gl": {
+        "id": "Hormat kepada orang yang lebih tua",
+        "it": "Rispetto per gli anziani",
+        "ja": "年長者への敬意"
+      },
+      "gl2": {
+        "id": "Tunjukkan rasa hormat kepada orang yang lebih tua. Tambahkan 'da'/'dada' (kakak laki-laki) atau 'di'/'didi' (kakak perempuan) pada nama, atau '-ji', dan gunakan bentuk 'apni' yang sopan.",
+        "it": "Mostra deferenza alle persone anziane. Aggiungi 'da'/'dada' (fratello maggiore) o 'di'/'didi' (sorella maggiore) a un nome, o '-ji', e usa la forma cortese 'apni'.",
+        "ja": "年長者には敬意を示しましょう。名前の後ろに「da」/「dada」（お兄さん）、「di」/「didi」（お姉さん）、または「-ji」を付け、丁寧な「apni」を使います。"
+      }
     },
     {
       "topic": "Adda",
-      "tip": "'Adda' is the beloved Bengali tradition of long, relaxed social chats over tea — joining in is a great way to connect."
+      "tip": "'Adda' is the beloved Bengali tradition of long, relaxed social chats over tea — joining in is a great way to connect.",
+      "gl": {
+        "id": "Adda",
+        "it": "Adda",
+        "ja": "アッダ（おしゃべりの集まり）"
+      },
+      "gl2": {
+        "id": "'Adda' adalah tradisi Bengali yang sangat disukai berupa obrolan santai yang panjang sambil minum teh — ikut bergabung adalah cara yang bagus untuk menjalin keakraban.",
+        "it": "'Adda' è l'amata tradizione bengalese di lunghe e rilassate chiacchierate sociali davanti a un tè — partecipare è un ottimo modo per socializzare.",
+        "ja": "「Adda」は、お茶を飲みながらゆったりと長いおしゃべりを楽しむベンガルの伝統です。参加することは交流を深める素晴らしい方法です。"
+      }
     },
     {
       "topic": "Tea culture",
-      "tip": "Tea ('cha') is offered constantly and is central to hospitality. Accepting a cup is a warm gesture; small roadside tea stalls are everywhere."
+      "tip": "Tea ('cha') is offered constantly and is central to hospitality. Accepting a cup is a warm gesture; small roadside tea stalls are everywhere.",
+      "gl": {
+        "id": "Budaya minum teh",
+        "it": "Cultura del tè",
+        "ja": "お茶の文化"
+      },
+      "gl2": {
+        "id": "Teh ('cha') selalu ditawarkan dan menjadi bagian penting dari keramahan. Menerima secangkir teh adalah isyarat yang hangat; kedai teh kecil di pinggir jalan ada di mana-mana.",
+        "it": "Il tè ('cha') è offerto costantemente ed è centrale nell'ospitalità. Accettare una tazza è un gesto caloroso; piccole bancarelle di tè lungo la strada sono ovunque.",
+        "ja": "お茶（「cha」）は常に出され、もてなしの中心。一杯受け取るのは温かいしぐさ。小さな道端の茶店はどこにでもある。"
+      }
     },
     {
       "topic": "Hospitality and food",
-      "tip": "Guests are treated generously and pressed to eat more. It is polite to accept at least a little; a soft initial refusal before accepting is normal."
+      "tip": "Guests are treated generously and pressed to eat more. It is polite to accept at least a little; a soft initial refusal before accepting is normal.",
+      "gl": {
+        "id": "Keramahtamahan dan makanan",
+        "it": "Ospitalità e cibo",
+        "ja": "おもてなしと食事"
+      },
+      "gl2": {
+        "id": "Tamu diperlakukan dengan sangat baik dan didorong untuk makan lebih banyak. Sopan rasanya untuk menerima setidaknya sedikit; menolak dengan halus di awal sebelum akhirnya menerima adalah hal yang wajar.",
+        "it": "Gli ospiti sono trattati generosamente e spinti a mangiare di più. È educato accettare almeno un po'; un leggero rifiuto iniziale prima di accettare è normale.",
+        "ja": "ゲストは手厚くもてなされ、もっと食べるように勧められます。少なくとも少しは食べるのが礼儀です。最初は軽く断り、その後に受け入れるのが一般的です。"
+      }
     },
     {
       "topic": "Pohela Boishakh",
-      "tip": "Pohela Boishakh is the Bengali New Year (mid-April), celebrated with processions, music, new clothes, and festive food across Bangladesh and West Bengal."
+      "tip": "Pohela Boishakh is the Bengali New Year (mid-April), celebrated with processions, music, new clothes, and festive food across Bangladesh and West Bengal.",
+      "gl": {
+        "id": "Pohela Boishakh",
+        "it": "Pohela Boishakh",
+        "ja": "ポヘラ・ボイシャク"
+      },
+      "gl2": {
+        "id": "Pohela Boishakh adalah Tahun Baru Bengali (pertengahan April), yang dirayakan dengan pawai, musik, pakaian baru, dan makanan pesta di seluruh Bangladesh dan Benggala Barat.",
+        "it": "Pohela Boishakh è il Capodanno bengalese (metà aprile), celebrato con processioni, musica, vestiti nuovi e cibo festivo in Bangladesh e nel Bengala occidentale.",
+        "ja": "ポヘラ・ボイシャクはバングラデシュと西ベンガル州で祝われるベンガル暦の新年（4月中旬）です。パレードや音楽、新しい衣服、お祝いの料理で賑やかに祝われます。"
+      }
     }
   ],
   "pronunciation": [
@@ -4131,73 +4280,127 @@
       "sound": "Inherent vowel is 'o'",
       "desc": "Every consonant carries a built-in vowel that sounds like 'o'/'aw' (not the 'a' of Hindi) unless a vowel sign changes it.",
       "ex": "কলম",
-      "exPron": "KO-lom"
+      "exPron": "KO-lom",
+      "gl": {
+        "id": "Setiap konsonan memiliki bunyi vokal bawaan seperti 'o'/'aw' (bukan 'a' seperti dalam bahasa Hindi) kecuali jika diubah oleh tanda vokal.",
+        "it": "Ogni consonante porta una vocale incorporata che suona come 'o'/'aw' (non la 'a' dell'hindi) a meno che un segno vocalico non la cambi.",
+        "ja": "母音記号による変化がない限り、すべての子音には『o』または『aw』のような母音が含まれています（ヒンディー語の『a』とは異なります）。"
+      }
     },
     {
       "sound": "Aspirated vs unaspirated",
       "desc": "The 'h' letters (খ ঘ ছ ঝ ঠ ঢ থ ধ ফ ভ) add a strong puff of air; the plain ones (ক গ চ জ...) do not.",
       "ex": "খাওয়া",
-      "exPron": "KHA-oya"
+      "exPron": "KHA-oya",
+      "gl": {
+        "id": "Huruf-huruf dengan 'h' (খ ঘ ছ ঝ ঠ ঢ থ ধ ফ ভ) menambahkan embusan udara yang kuat; huruf-huruf biasa (ক গ চ জ...) tidak.",
+        "it": "Le lettere con 'h' (খ ঘ ছ ঝ ঠ ঢ থ ধ ফ ভ) aggiungono un forte soffio d'aria; quelle semplici (ক গ চ জ...) no.",
+        "ja": "「h」の文字（খ ঘ ছ ঝ ঠ ঢ থ ধ ফ ভ）は強い息の音を伴うが、通常の文字（ক গ চ জ...）は伴わない。"
+      }
     },
     {
       "sound": "The three s-letters",
       "desc": "শ ষ স all mostly sound like English 'sh' in standard Bengali.",
       "ex": "শহর",
-      "exPron": "SHO-hor"
+      "exPron": "SHO-hor",
+      "gl": {
+        "id": "श ষ स semuanya sebagian besar terdengar seperti 'sh' Inggris dalam bahasa Bengali standar.",
+        "it": "শ ষ स suonano tutti per lo più come la 'sh' inglese nel bengalese standard."
+      }
     },
     {
       "sound": "No 'v' sound",
       "desc": "There is no 'v'. ভ is 'bh' (aspirated b) and ব is a plain 'b'.",
       "ex": "ভালো",
-      "exPron": "BHA-lo"
+      "exPron": "BHA-lo",
+      "gl": {
+        "id": "Tidak ada huruf 'v'. ভ adalah 'bh' (b dengan embusan napas) dan ব adalah 'b' biasa.",
+        "it": "Non c'è la 'v'. ভ è 'bh' (b aspirata) e ব è una semplice 'b'.",
+        "ja": "「v」はありません。ভ は「bh」（帯気音のb）で、ব は単なる「b」です。"
+      }
     },
     {
       "sound": "Retroflex consonants",
       "desc": "ট ঠ ড ঢ are said with the tongue curled back, distinct from the dental ত থ দ ধ.",
       "ex": "টাকা",
-      "exPron": "TA-ka"
+      "exPron": "TA-ka",
+      "gl": {
+        "id": "ट ठ ड ढ diucapkan dengan lidah melengkung ke belakang, berbeda dari dental त थ द ध.",
+        "it": "ট ঠ ड ढ si pronunciano con la lingua arricciata all'indietro, distinti dai dentali ত থ দ ধ."
+      }
     },
     {
       "sound": "Nasal vowels",
       "desc": "The chandrabindu (ঁ) and onushar (ং) nasalize the vowel or add an 'ng' at the end.",
       "ex": "চাঁদ",
-      "exPron": "chand"
+      "exPron": "chand",
+      "gl": {
+        "id": "Chandrabindu (ঁ) dan onushar (ং) membuat vokal menjadi sengau atau menambahkan bunyi 'ng' di akhir.",
+        "it": "Il chandrabindu (ঁ) e l'onushar (ং) nasalizzano la vocale o aggiungono un 'ng' alla fine.",
+        "ja": "チャンドラビンドゥ（ঁ）とオヌシャール（ং）は母音を鼻音化するか、語尾に「ng」を追加する。"
+      }
     },
     {
       "sound": "b for w / semivowel",
       "desc": "ব can sound like a soft 'w' inside conjuncts; য় (ontostho yo) is a 'y' glide.",
       "ex": "নয়",
-      "exPron": "noy"
+      "exPron": "noy",
+      "gl": {
+        "id": "ब bisa terdengar seperti 'w' lembut di dalam gabungan; য় (ontostho yo) adalah luncuran 'y'.",
+        "it": "ব può suonare come una 'w' dolce all'interno dei congiunti; য় (ontostho yo) è una 'y' scorrevole."
+      }
     },
     {
       "sound": "o and long o",
       "desc": "ও and the ো sign both give a rounded 'o' sound.",
       "ex": "বও",
-      "exPron": "bo"
+      "exPron": "bo",
+      "gl": {
+        "id": "ও dan tanda ो keduanya menghasilkan bunyi 'o' membulat.",
+        "it": "ও e il segno ो entrambi producono un suono 'o' arrotondato."
+      }
     },
     {
       "sound": "y-glide য়",
       "desc": "য় represents a 'y' sound, often between vowels.",
       "ex": "আয়না",
-      "exPron": "AI-na"
+      "exPron": "AI-na",
+      "gl": {
+        "id": "য় mewakili bunyi 'y', seringkali di antara vokal.",
+        "it": "য় rappresenta un suono 'y', spesso tra vocali."
+      }
     },
     {
       "sound": "Conjunct consonants",
       "desc": "Two consonants stacked together (juktakkhor) are pronounced blended, with no vowel between them.",
       "ex": "অক্ষর",
-      "exPron": "OK-khor"
+      "exPron": "OK-khor",
+      "gl": {
+        "id": "Dua konsonan yang ditumpuk bersama (juktakkhor) diucapkan melebur, tanpa ada huruf vokal di antaranya.",
+        "it": "Due consonanti impilate insieme (juktakkhor) sono pronunciate fuse, senza vocale tra di esse.",
+        "ja": "2つの子音（juktakkhor）が積み重なっている場合、それらの間に母音はなく、融合して発音されます。"
+      }
     },
     {
       "sound": "Stress usually initial",
       "desc": "Word stress normally falls on the first syllable.",
       "ex": "বাংলা",
-      "exPron": "BANG-la"
+      "exPron": "BANG-la",
+      "gl": {
+        "id": "Penekanan kata biasanya jatuh pada suku kata pertama.",
+        "it": "L'accento cade normalmente sulla prima sillaba.",
+        "ja": "語のアクセントは通常、最初の音節に置かれます。"
+      }
     },
     {
       "sound": "r is a tap",
       "desc": "র is a light tapped/rolled 'r'.",
       "ex": "রাত",
-      "exPron": "rat"
+      "exPron": "rat",
+      "gl": {
+        "id": "र adalah 'r' yang ringan/digulirkan.",
+        "it": "র è una 'r' leggera battuta/arrotolata."
+      }
     }
   ],
   "classifiers": [],
@@ -4206,67 +4409,186 @@
       "topic": "Word order SOV",
       "detail": "Subject – Object – Verb; the verb comes LAST in the sentence.",
       "ex": "আমি ভাত খাই",
-      "exPron": "AH-mi bhat khai"
+      "exPron": "AH-mi bhat khai",
+      "gl": {
+        "ar": "ترتيب الكلمات (فاعل - مفعول به - فعل)",
+        "zh": "语序（SOV）",
+        "fr": "Ordre des mots SOV",
+        "de": "Wortstellung SOV",
+        "id": "Urutan kata SOV",
+        "it": "Ordine delle parole SOV",
+        "ja": "語順 SOV"
+      },
+      "gl2": {
+        "id": "Subjek – Objek – Kata Kerja; kata kerja berada di AKHIR kalimat.",
+        "it": "Soggetto – Oggetto – Verbo; il verbo viene PER ULTIMO nella frase.",
+        "ja": "主語 － 目的語 － 動詞。動詞は文の最後に置かれます。"
+      }
     },
     {
       "topic": "No grammatical gender",
       "detail": "Bengali has NO masculine/feminine nouns (unlike Hindi). Adjectives and verbs do not change for gender.",
       "ex": "ভালো ছেলে / ভালো মেয়ে",
-      "exPron": "BHA-lo CHE-le / BHA-lo ME-ye"
+      "exPron": "BHA-lo CHE-le / BHA-lo ME-ye",
+      "gl": {
+        "id": "Tanpa gender tata bahasa",
+        "it": "Nessun genere grammaticale",
+        "ja": "文法上の性（ジェンダー）なし"
+      },
+      "gl2": {
+        "id": "Bahasa Bengali TIDAK memiliki kata benda maskulin/feminin (tidak seperti bahasa Hindi). Kata sifat dan kata kerja tidak berubah berdasarkan gender.",
+        "it": "Il bengalese NON ha nomi maschili/femminili (a differenza dell'hindi). Aggettivi e verbi non cambiano per genere.",
+        "ja": "ベンガル語には（ヒンディー語とは異なり）名詞の性別（男性名詞・女性名詞）がありません。形容詞や動詞も性別によって変化しません。"
+      }
     },
     {
       "topic": "Postpositions",
       "detail": "Little words come AFTER the noun, not before: ে/তে (in/at), থেকে (from), কে (to).",
       "ex": "বাড়িতে",
-      "exPron": "BA-ri-te"
+      "exPron": "BA-ri-te",
+      "gl": {
+        "ar": "حروف الجر اللاحقة",
+        "zh": "后置词",
+        "fr": "Postpositions",
+        "de": "Postpositionen",
+        "id": "Posposisi",
+        "it": "Posposizioni",
+        "ja": "後置詞"
+      },
+      "gl2": {
+        "id": "Kata-kata kecil diletakkan SETELAH kata benda, bukan sebelum: ে/ते (di/di dalam), থেকে (dari), কে (ke/kepada).",
+        "it": "Le piccole parole vengono DOPO il nome, non prima: ে/তে (in/at), থেকে (from), কে (to).",
+        "ja": "助詞（短い言葉）は名詞の前ではなく後ろに置きます：ে/て（〜で/に）、থেকে（〜から）、কে（〜へ）。"
+      }
     },
     {
       "topic": "Verbs by person and formality",
       "detail": "Verbs conjugate for person AND formality — tumi/apni/tui each take a different ending.",
       "ex": "তুমি যাও / আপনি যান",
-      "exPron": "TU-mi jao / AP-ni jan"
+      "exPron": "TU-mi jao / AP-ni jan",
+      "gl": {
+        "id": "Kata kerja berdasarkan persona dan tingkat kesopanan",
+        "it": "Verbi per persona e formalità",
+        "ja": "人称と丁寧さによる動詞の変化"
+      },
+      "gl2": {
+        "id": "Kata kerja berkonjugasi berdasarkan persona DAN tingkat kesopanan — tumi/apni/tui masing-masing menggunakan akhiran yang berbeda.",
+        "it": "I verbi si coniugano per persona E formalità — tumi/apni/tui prendono ciascuno una desinenza diversa.",
+        "ja": "動詞は人称と丁寧さの両方で活用する — tumi/apni/tui はそれぞれ異なる語尾をとる。"
+      }
     },
     {
       "topic": "Three you-forms",
       "detail": "তুই (tui) intimate, তুমি (tumi) familiar, আপনি (apni) polite/respectful. Use আপনি with strangers and elders.",
       "ex": "আপনি কেমন আছেন",
-      "exPron": "AP-ni KE-mon A-chen"
+      "exPron": "AP-ni KE-mon A-chen",
+      "gl": {
+        "id": "Tiga bentuk kata ganti 'kamu'",
+        "it": "Tre forme di 'tu/voi'",
+        "ja": "3つの「あなた」の形"
+      },
+      "gl2": {
+        "id": "তুই (tui) intim, তুমি (tumi) akrab, আপনি (apni) sopan/hormat. Gunakan আপনি dengan orang asing dan orang tua.",
+        "it": "তুই (tui) intimo, তুমি (tumi) familiare, আপনি (apni) cortese/rispettoso. Usa আপনি con sconosciuti e anziani."
+      }
     },
     {
       "topic": "No articles",
       "detail": "There is no 'a' or 'the'. Use এক (one) or attach the classifier -টা/-টি to the noun.",
       "ex": "একটা বই",
-      "exPron": "EK-ta boi"
+      "exPron": "EK-ta boi",
+      "gl": {
+        "ar": "لا توجد أدوات تعريف/تنكير.",
+        "zh": "没有冠词",
+        "fr": "Pas d'articles",
+        "de": "Keine Artikel",
+        "id": "Tanpa kata sandang",
+        "it": "Nessun articolo",
+        "ja": "冠詞なし"
+      },
+      "gl2": {
+        "id": "Tidak ada kata sandang seperti 'a' atau 'the'. Gunakan এক (satu) atau tempelkan kata penggolong -টা/-টি pada kata benda.",
+        "it": "Non c'è 'a' o 'the'. Usa एक (uno) o aggiungi il classificatore -টা/-টি al sostantivo.",
+        "ja": "「a」や「the」はありません。এক（一つ）を使うか、名詞に分類詞 -টা/-টি を付けます。"
+      }
     },
     {
       "topic": "Honorific verb forms",
       "detail": "To show respect to one person, use the honorific (apni) verb form; this doubles as the plural-respect form.",
       "ex": "তিনি আসেন",
-      "exPron": "TI-ni A-shen"
+      "exPron": "TI-ni A-shen",
+      "gl": {
+        "id": "Bentuk kata kerja honorifik",
+        "it": "Forme verbali onorifiche",
+        "ja": "動詞の敬語表現"
+      },
+      "gl2": {
+        "id": "Untuk menunjukkan rasa hormat kepada satu orang, gunakan bentuk kata kerja kehormatan (apni); bentuk ini juga berfungsi sebagai bentuk jamak-hormat.",
+        "it": "Per mostrare rispetto a una persona, usa la forma verbale onorifica (apni); questa funge anche da forma di rispetto plurale.",
+        "ja": "一人の人に敬意を表すには、敬語（apni）の動詞形を使います。これは複数形敬語の形も兼ねています。"
+      }
     },
     {
       "topic": "To be / to have",
       "detail": "আছে (ache) means 'is present' or 'have'; possession uses the possessor + আছে.",
       "ex": "আমার সময় আছে",
-      "exPron": "AH-mar SHO-moy A-che"
+      "exPron": "AH-mar SHO-moy A-che",
+      "gl": {
+        "id": "To be / to have",
+        "it": "Essere / avere",
+        "ja": "〜である / 持っている"
+      },
+      "gl2": {
+        "id": "আছে (ache) berarti 'ada' atau 'memiliki'; kepemilikan menggunakan pemilik + আছে.",
+        "it": "আছে (ache) significa 'è presente' o 'avere'; il possesso usa il possessore + আছে."
+      }
     },
     {
       "topic": "Pronoun and possessive",
       "detail": "আমি (I) becomes আমার (my/mine); the possessive is a fixed form placed before the noun.",
       "ex": "আমার নাম",
-      "exPron": "AH-mar nam"
+      "exPron": "AH-mar nam",
+      "gl": {
+        "id": "Kata ganti dan kepemilikan",
+        "it": "Pronome e possessivo",
+        "ja": "代名詞と所有格"
+      },
+      "gl2": {
+        "id": "আমি (I) menjadi আমার (milikku); bentuk posesif adalah bentuk tetap yang ditempatkan sebelum kata benda.",
+        "it": "আমি (io) diventa আমার (mio/mia); il possessivo è una forma fissa posta prima del nome."
+      }
     },
     {
       "topic": "Adjectives before noun",
       "detail": "Adjectives come BEFORE the noun and never change form (invariable).",
       "ex": "বড় শহর",
-      "exPron": "BO-ro SHO-hor"
+      "exPron": "BO-ro SHO-hor",
+      "gl": {
+        "id": "Kata sifat sebelum kata benda",
+        "it": "Aggettivi prima del nome",
+        "ja": "形容詞は名詞の前"
+      },
+      "gl2": {
+        "id": "Kata sifat diletakkan SEBELUM kata benda dan bentuknya tidak pernah berubah (invariabel).",
+        "it": "Gli aggettivi vanno PRIMA del nome e non cambiano mai forma (invariabili).",
+        "ja": "形容詞は名詞の前に置かれ、語形変化しません（不変化）。"
+      }
     },
     {
       "topic": "Plurals -রা / -গুলো",
       "detail": "Plural for people uses -রা (-ra); for things use -গুলো (-gulo). Often the noun is left unmarked.",
       "ex": "ছেলেরা / বইগুলো",
-      "exPron": "CHE-le-ra / boi-GU-lo"
+      "exPron": "CHE-le-ra / boi-GU-lo",
+      "gl": {
+        "id": "Bentuk jamak -রা / -গুলো",
+        "it": "Plurali -রা / -গুলো",
+        "ja": "複数形 -রা / -গুলো"
+      },
+      "gl2": {
+        "id": "Bentuk jamak untuk orang menggunakan -রা (-ra); untuk benda menggunakan -গুলো (-gulo). Sering kali kata bendanya dibiarkan tanpa penanda.",
+        "it": "Il plurale per le persone usa -রা (-ra); per le cose usa -গুলো (-gulo). Spesso il nome è lasciato invariato.",
+        "ja": "人の複数形には -রা (-ra)、物の複数形には -গুলো (-gulo) を使います。多くの場合、名詞には何もつきません。"
+      }
     }
   ],
   "expressions": [
@@ -4676,7 +4998,7 @@
         "hi": "कितनी शर्म की बात है",
         "id": "Sayang sekali",
         "it": "Che vergogna",
-        "ja": "残念だ",
+        "ja": "なんて残念だ",
         "ko": "정말 안타깝네요",
         "pt": "Que pena",
         "ru": "Какая жалость",
@@ -4832,7 +5154,7 @@
         "hi": "स्वागत",
         "id": "Selamat datang",
         "it": "Benvenuto",
-        "ja": "いらっしゃいませ",
+        "ja": "ようこそ",
         "ko": "환영",
         "pt": "Bem-vindo",
         "ru": "Добро пожаловать",
@@ -5249,31 +5571,56 @@
       "en": "Oh my God!",
       "t": "উরি বাবা!",
       "pron": "u-ri ba-ba",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Ya Tuhan!",
+        "it": "Oh mio Dio!",
+        "ja": "なんてこった！"
+      }
     },
     {
       "en": "Don't worry / no tension",
       "t": "টেনশন নিও না",
       "pron": "ten-shon ni-o na",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Jangan khawatir / Santai saja",
+        "it": "Non preoccuparti / Stai tranquillo",
+        "ja": "心配しないで / 気楽に"
+      }
     },
     {
       "en": "Are you crazy?",
       "t": "পাগল নাকি?",
       "pron": "pa-gol na-ki",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Apa kamu gila?",
+        "it": "Sei pazzo?",
+        "ja": "正気か？ / 頭おかしいの？"
+      }
     },
     {
       "en": "What's up? / what's the news?",
       "t": "কী খবর?",
       "pron": "ki kho-bor",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Ada apa? / Ada kabar apa?",
+        "it": "Che c'è? / Quali sono le novità?",
+        "ja": "どうしたの？ / 何かニュースある？"
+      }
     },
     {
       "en": "Loads of fun / great time",
       "t": "দারুণ মজা",
       "pron": "da-run mo-ja",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Sangat menyenangkan / waktu yang hebat",
+        "it": "Un sacco di divertimento / un gran bel momento",
+        "ja": "すごく楽しい / 最高の時間"
+      }
     }
   ],
   "questions": [
@@ -5332,7 +5679,7 @@
         "hi": "बाथरूम कहां है?",
         "id": "Di mana kamar mandinya?",
         "it": "Dov'è il bagno?",
-        "ja": "化粧室はどこですか？",
+        "ja": "お手洗いはどこですか？",
         "ko": "화장실은 어디에 있나요?",
         "pt": "Onde fica o banheiro?",
         "ru": "Где здесь ванная комната?",
@@ -5371,7 +5718,7 @@
         "hi": "कहाँ है...?",
         "id": "Di mana...?",
         "it": "Dov'è...?",
-        "ja": "…はどこにありますか？",
+        "ja": "〜はどこですか？",
         "ko": "…는 어디에 있나요?",
         "pt": "Onde está...?",
         "ru": "Где находится...?",
@@ -5488,7 +5835,7 @@
         "hi": "ये वक़्त क्या है?",
         "id": "Jam berapa sekarang?",
         "it": "Che ora è?",
-        "ja": "今何時ですか？",
+        "ja": "何時ですか？",
         "ko": "지금 몇 시예요?",
         "pt": "Que horas são?",
         "ru": "Который сейчас час?",
@@ -5683,7 +6030,7 @@
         "hi": "मुझे टैक्सी कहां मिल सकती है?",
         "id": "Di mana saya bisa mendapatkan taksi?",
         "it": "Dove posso prendere un taxi?",
-        "ja": "タクシーはどこでつかまりますか？",
+        "ja": "タクシーはどこで捕まえられますか？",
         "ko": "택시는 어디서 탈 수 있나요?",
         "pt": "Onde posso pegar um táxi?",
         "ru": "Где я могу поймать такси?",
@@ -5722,7 +6069,7 @@
         "hi": "कृपया बिल दें?",
         "id": "Minta tagihannya?",
         "it": "Il conto, per favore?",
-        "ja": "お会計をお願いします。",
+        "ja": "お会計お願いしますか？",
         "ko": "계산서 주세요.",
         "pt": "A conta, por favor?",
         "ru": "Счёт, пожалуйста?",
@@ -5839,7 +6186,7 @@
         "hi": "तुम्हारा नाम क्या है?",
         "id": "Siapa namamu?",
         "it": "Come ti chiami?",
-        "ja": "あなたの名前は何ですか？",
+        "ja": "お名前は何ですか？",
         "ko": "이름이 뭐에요?",
         "pt": "Qual o seu nome?",
         "ru": "Как тебя зовут?",
@@ -5917,7 +6264,7 @@
         "hi": "बस स्टेशन कहाँ है?",
         "id": "Di mana stasiun busnya?",
         "it": "Dov'è la stazione degli autobus?",
-        "ja": "バスターミナルはどこですか？",
+        "ja": "バス停はどこですか？",
         "ko": "버스 정류장은 어디에 있나요?",
         "pt": "Onde fica a rodoviária?",
         "ru": "Где находится автовокзал?",
@@ -5995,7 +6342,7 @@
         "hi": "आपका क्या सुझाव हैं?",
         "id": "Apa yang kamu rekomendasikan?",
         "it": "Cosa mi consigli?",
-        "ja": "おすすめは何ですか？",
+        "ja": "何をおすすめしますか？",
         "ko": "추천 메뉴가 무엇인가요?",
         "pt": "O que você recomenda?",
         "ru": "Что вы порекомендуете?",

@@ -606,7 +606,7 @@
         "hi": "मुर्गा",
         "id": "ayam",
         "it": "pollo",
-        "ja": "チキン",
+        "ja": "鶏肉",
         "ko": "닭",
         "pt": "frango",
         "ru": "курица",
@@ -1366,7 +1366,7 @@
         "hi": "वहाँ",
         "id": "di sana",
         "it": "lì / là",
-        "ja": "そこには",
+        "ja": "そこに",
         "ko": "거기",
         "pt": "lá",
         "ru": "там",
@@ -1686,7 +1686,7 @@
         "hi": "शाम",
         "id": "malam",
         "it": "sera",
-        "ja": "夕方",
+        "ja": "夕方 / 晩",
         "ko": "저녁",
         "pt": "noite",
         "ru": "вечер",
@@ -1726,7 +1726,7 @@
         "hi": "(स्थायी) होना",
         "id": "adalah (permanen)",
         "it": "essere (permanente)",
-        "ja": "（永続的な）",
+        "ja": "〜である（永続的）",
         "ko": "(영구적)이다",
         "pt": "ser (permanente)",
         "ru": "быть (постоянным)",
@@ -1766,7 +1766,7 @@
         "hi": "होना (अवस्था)",
         "id": "berada (keadaan)",
         "it": "stare (stato)",
-        "ja": "（状態）である",
+        "ja": "〜である（状態）",
         "ko": "(상태)가 되다",
         "pt": "ser (estado)",
         "ru": "быть (штат)",
@@ -1886,7 +1886,7 @@
         "hi": "चल देना",
         "id": "pergi",
         "it": "andare",
-        "ja": "持ち帰り",
+        "ja": "行く",
         "ko": "가다",
         "pt": "ir",
         "ru": "на дорогу",
@@ -2046,7 +2046,7 @@
         "hi": "करना / बनाना",
         "id": "melakukan / membuat",
         "it": "fare",
-        "ja": "する／作る",
+        "ja": "する / 作る",
         "ko": "하다 / 만들다",
         "pt": "fazer / realizar",
         "ru": "делать / создавать",
@@ -2246,7 +2246,7 @@
         "hi": "स्ट्रॉबेरी",
         "id": "stroberi",
         "it": "fragola",
-        "ja": "いちご",
+        "ja": "イチゴ",
         "ko": "딸기",
         "pt": "morango",
         "ru": "клубника",
@@ -2366,7 +2366,7 @@
         "hi": "अंगूर",
         "id": "anggur",
         "it": "uva",
-        "ja": "グレープ",
+        "ja": "ぶどう",
         "ko": "포도",
         "pt": "uva",
         "ru": "виноград",
@@ -2846,7 +2846,7 @@
         "hi": "साँप",
         "id": "ular",
         "it": "serpente",
-        "ja": "蛇",
+        "ja": "ヘビ",
         "ko": "뱀",
         "pt": "cobra",
         "ru": "змея",
@@ -2886,7 +2886,7 @@
         "hi": "मकड़ी",
         "id": "laba-laba",
         "it": "ragno",
-        "ja": "スパイダー",
+        "ja": "クモ",
         "ko": "거미",
         "pt": "aranha",
         "ru": "паук",
@@ -3397,160 +3397,396 @@
       "en": "cool / nice",
       "t": "legal",
       "pron": "le-GAU",
-      "ex": "Que legal"
+      "ex": "Que legal",
+      "gl": {
+        "id": "keren / bagus",
+        "it": "figo / carino",
+        "ja": "かっこいい / 良い"
+      }
     },
     {
       "deck": "Slang",
       "en": "cool / awesome (NE)",
       "t": "massa",
       "pron": "MA-sa",
-      "ex": "Que massa!"
+      "ex": "Que massa!",
+      "gl": {
+        "id": "keren / luar biasa (NE)",
+        "it": "figo / fantastico (NE)",
+        "ja": "かっこいい / すごい (NE)"
+      }
     },
     {
       "deck": "Slang",
       "en": "cool (Rio)",
       "t": "maneiro",
       "pron": "ma-NEY-ro",
-      "ex": "Muito maneiro"
+      "ex": "Muito maneiro",
+      "gl": {
+        "id": "keren (Rio)",
+        "it": "figo (Rio)",
+        "ja": "かっこいい (リオ)"
+      }
     },
     {
       "deck": "Slang",
       "en": "dude / guy",
       "t": "cara",
       "pron": "KA-ra",
-      "ex": "E aí, cara?"
+      "ex": "E aí, cara?",
+      "gl": {
+        "id": "bung / pria",
+        "it": "amico / ragazzo",
+        "ja": "おい / やつ"
+      }
     },
     {
       "deck": "Slang",
       "en": "bro / dude",
       "t": "mano",
       "pron": "MA-no",
-      "ex": "Fala mano"
+      "ex": "Fala mano",
+      "gl": {
+        "id": "bro / bung",
+        "it": "fratello / amico",
+        "ja": "兄弟／おい"
+      }
     },
     {
       "deck": "Slang",
       "en": "cool / ok / fine",
       "t": "beleza",
       "pron": "be-LE-za",
-      "ex": "Beleza?"
+      "ex": "Beleza?",
+      "gl": {
+        "id": "keren / oke / baik-baik saja",
+        "it": "figo / ok / bene",
+        "ja": "かっこいい / OK / 良い"
+      }
     },
     {
       "deck": "Slang",
       "en": "thanks / cheers",
       "t": "valeu",
       "pron": "va-LEH-oo",
-      "ex": "Valeu!"
+      "ex": "Valeu!",
+      "gl": {
+        "id": "terima kasih / hore",
+        "it": "grazie / cin cin",
+        "ja": "ありがとう / 乾杯"
+      }
     },
     {
       "deck": "Slang",
       "en": "awesome",
       "t": "da hora",
       "pron": "da O-ra",
-      "ex": "Isso é da hora"
+      "ex": "Isso é da hora",
+      "gl": {
+        "id": "luar biasa / keren",
+        "it": "fantastico",
+        "ja": "すごい"
+      }
     },
     {
       "deck": "Slang",
       "en": "money / cash",
       "t": "grana",
       "pron": "GRA-na",
-      "ex": "Sem grana"
+      "ex": "Sem grana",
+      "gl": {
+        "id": "uang / tunai",
+        "it": "denaro / contanti"
+      }
     },
     {
       "deck": "Slang",
       "en": "outing / hangout",
       "t": "rolê",
       "pron": "ho-LEH",
-      "ex": "Bora num rolê"
+      "ex": "Bora num rolê",
+      "gl": {
+        "id": "jalan-jalan / nongkrong",
+        "it": "uscita / ritrovo",
+        "ja": "外出 / 遊び"
+      }
     },
     {
       "deck": "Slang",
       "en": "beef / drama",
       "t": "treta",
       "pron": "TRE-ta",
-      "ex": "Deu treta"
+      "ex": "Deu treta",
+      "gl": {
+        "id": "masalah / drama",
+        "it": "litigio / dramma",
+        "ja": "いざこざ／ドラマ"
+      }
     },
     {
       "deck": "Slang",
       "en": "joking / messing around",
       "t": "zueira",
       "pron": "zoo-EY-ra",
-      "ex": "Só zueira"
+      "ex": "Só zueira",
+      "gl": {
+        "id": "bercanda / main-main",
+        "it": "scherzando / prendendo in giro"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "fuck / damn (lit. dick)",
       "t": "caralho",
       "pron": "ka-RA-lyo",
-      "ex": "Caralho!"
+      "ex": "Caralho!",
+      "gl": {
+        "id": "sialan / brengsek (harfiah: kontol)",
+        "it": "cazzo / dannazione (lett. cazzo)",
+        "ja": "クソ / くそったれ（文字通り、男性器）"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "damn / shit (lit. cum)",
       "t": "porra",
       "pron": "PO-ha",
-      "ex": "Que porra"
+      "ex": "Que porra",
+      "gl": {
+        "id": "sialan / kotoran (harfiah: sperma)",
+        "it": "dannazione / merda (lett. sperma)",
+        "ja": "くそっ / ちくしょう（直訳：精液）"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "fuck (great or awful)",
       "t": "foda",
       "pron": "FO-da",
-      "ex": "Que foda"
+      "ex": "Que foda",
+      "gl": {
+        "id": "sialan (bisa berarti hebat atau buruk)",
+        "it": "cazzo (ottimo o terribile)",
+        "ja": "クソ（最高または最悪）"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "shit",
       "t": "merda",
       "pron": "MER-da",
-      "ex": "Que merda"
+      "ex": "Que merda",
+      "gl": {
+        "id": "sial",
+        "it": "merda",
+        "ja": "くそ"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "whore / damn",
       "t": "puta",
       "pron": "POO-ta",
-      "ex": "Puta merda"
+      "ex": "Puta merda",
+      "gl": {
+        "id": "pelacur / sialan",
+        "it": "puttana / dannazione"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "jerk / idiot",
       "t": "babaca",
       "pron": "ba-BA-ka",
-      "ex": "Que babaca"
+      "ex": "Que babaca",
+      "gl": {
+        "id": "brengsek / bodoh",
+        "it": "stronzo / idiota"
+      }
     }
   ],
   "culture": [
     {
       "topic": "Você vs. o senhor",
-      "tip": "'Você' is the everyday 'you' in Brazil and already fairly relaxed. Use 'o senhor / a senhora' to show respect to elders, officials, or in formal settings."
+      "tip": "'Você' is the everyday 'you' in Brazil and already fairly relaxed. Use 'o senhor / a senhora' to show respect to elders, officials, or in formal settings.",
+      "gl": {
+        "ar": "Você مقابل o senhor",
+        "zh": "Você 与 o senhor",
+        "fr": "Você vs. o senhor",
+        "de": "Você vs. o senhor",
+        "id": "Você vs. o senhor",
+        "it": "Você vs. o senhor",
+        "ja": "Você と o senhor"
+      },
+      "gl2": {
+        "ar": "'Você' هي 'أنت' اليومية في البرازيل وهي مريحة إلى حد ما. استخدم 'o senhor / a senhora' لإظهار الاحترام للكبار أو المسؤولين أو في المواقف الرسمية.",
+        "zh": "“Você”是巴西日常的“你”，已经相当随意。对长辈、官员或在正式场合，使用“o senhor / a senhora”表示尊敬。",
+        "fr": "« Você » est le « tu/vous » quotidien au Brésil, déjà assez décontracté. Utilisez « o senhor / a senhora » pour marquer le respect envers les aînés, les représentants de l'autorité ou dans un cadre formel.",
+        "de": "„Você“ ist das alltägliche „Du“ in Brasilien und bereits recht locker. Verwende „o senhor / a senhora“, um älteren Menschen, Beamten oder in formellen Situationen Respekt zu zeigen.",
+        "hi": "'Você' ब्राजील में रोजमर्रा का 'आप' है और पहले से ही काफी आरामदेह है। बड़ों, अधिकारियों या औपचारिक सेटिंग में सम्मान दिखाने के लिए 'o senhor / a senhora' का उपयोग करें।",
+        "id": "'Você' adalah kata 'kamu' sehari-hari di Brasil dan sudah cukup santai. Gunakan 'o senhor / a senhora' untuk menunjukkan rasa hormat kepada orang tua, pejabat, atau dalam situasi formal.",
+        "it": "'Você' è il 'tu' quotidiano in Brasile e già abbastanza rilassato. Usa 'o senhor / a senhora' per mostrare rispetto agli anziani, ai funzionari o in contesti formali.",
+        "ja": "「Você」はブラジルで日常的に使われる「あなた」で、すでにかなりカジュアルです。年長者、公務員、またはフォーマルな場面では敬意を示すために「o senhor / a senhora」を使います。"
+      }
     },
     {
       "topic": "Warm and physical",
-      "tip": "Brazilians are warm — expect hugs and cheek kisses (one to three, depending on region) and people standing close. It signals friendliness, not intrusion."
+      "tip": "Brazilians are warm — expect hugs and cheek kisses (one to three, depending on region) and people standing close. It signals friendliness, not intrusion.",
+      "gl": {
+        "ar": "دافئ وجسدي",
+        "zh": "热情且有肢体接触",
+        "fr": "Chaleureux et tactile",
+        "de": "Warm und körperlich",
+        "id": "Hangat dan ekspresif secara fisik",
+        "it": "Caldo e fisico",
+        "ja": "温かく身体的"
+      },
+      "gl2": {
+        "ar": "البرازيليون ودودون — توقع العناق وقبلات الخد (واحدة إلى ثلاث، حسب المنطقة) والوقوف بالقرب. هذا يدل على الود، لا التطفل.",
+        "zh": "巴西人热情好客——期待拥抱和贴面吻（一到三次，取决于地区），人们站得很近。这表示友好，而非侵犯。",
+        "fr": "Les Brésiliens sont chaleureux — attendez-vous à des accolades, des bises sur les joues (une à trois selon la région) et à une certaine proximité physique. C'est un signe de sympathie, pas d'intrusion.",
+        "de": "Brasilianer sind herzlich – stelle dich auf Umarmungen, Wangenküsse (ein bis drei, je nach Region) und geringen Abstand ein. Das signalisiert Freundlichkeit, nicht Aufdringlichkeit.",
+        "hi": "ब्राजीलियाई लोग गर्मजोशी वाले होते हैं — गले मिलने और गाल चूमने (क्षेत्र के आधार पर एक से तीन) और लोगों के करीब खड़े होने की उम्मीद करें। यह घुसपैठ नहीं बल्कि मित्रता का संकेत देता है।",
+        "id": "Orang Brasil sangat hangat — bersiaplah untuk pelukan dan ciuman pipi (satu hingga tiga kali, tergantung wilayah) serta jarak berdiri yang dekat. Ini menandakan keramahan, bukan gangguan.",
+        "it": "I brasiliani sono calorosi — aspettatevi abbracci e baci sulla guancia (da uno a tre, a seconda della regione) e persone che stanno vicine. Segnala amicizia, non intrusione.",
+        "ja": "ブラジル人はとてもフレンドリーです。ハグや頬へのキス（地域により1〜3回）、距離の近さに驚かないでください。これは親密さの証であり、不躾な意味はありません。"
+      }
     },
     {
       "topic": "Greetings",
-      "tip": "'Bom dia' (morning), 'Boa tarde' (afternoon), 'Boa noite' (evening/night). 'Oi' is a casual hi and 'Tchau' a casual bye."
+      "tip": "'Bom dia' (morning), 'Boa tarde' (afternoon), 'Boa noite' (evening/night). 'Oi' is a casual hi and 'Tchau' a casual bye.",
+      "gl": {
+        "ar": "تحيات",
+        "zh": "问候语",
+        "fr": "Salutations",
+        "de": "Grüße",
+        "id": "Salam",
+        "it": "Saluti",
+        "ja": "挨拶"
+      },
+      "gl2": {
+        "ar": "'Bom dia' (صباح)، 'Boa tarde' (ظهيرة)، 'Boa noite' (مساء/ليل). 'Oi' هي مرحباً غير رسمية و 'Tchau' وداع غير رسمي.",
+        "zh": "“Bom dia”（早上好），“Boa tarde”（下午好），“Boa noite”（晚上好）。“Oi”是随意的“你好”，“Tchau”是随意的“再见”。",
+        "fr": "« Bom dia » (matin), « Boa tarde » (après-midi), « Boa noite » (soir/nuit). « Oi » est un salut informel et « Tchau » un au revoir amical.",
+        "de": "„Bom dia“ (Guten Morgen), „Boa tarde“ (Guten Tag/Nachmittag), „Boa noite“ (Guten Abend/Gute Nacht). „Oi“ ist ein lässiges Hallo und „Tchau“ ein lässiges Tschüss.",
+        "hi": "'Bom dia' (सुबह), 'Boa tarde' (दोपहर), 'Boa noite' (शाम/रात)। 'Oi' एक कैज़ुअल हाय है और 'Tchau' एक कैज़ुअल बाय है।",
+        "id": "'Bom dia' (pagi), 'Boa tarde' (siang/sore), 'Boa noite' (malam). 'Oi' adalah sapaan santai (halo) dan 'Tchau' adalah ucapan selamat tinggal santai (dadah).",
+        "it": "'Bom dia' (mattina), 'Boa tarde' (pomeriggio), 'Boa noite' (sera/notte). 'Oi' è un 'ciao' informale e 'Tchau' un 'arrivederci' informale.",
+        "ja": "「Bom dia」（おはよう）、「Boa tarde」（こんにちは）、「Boa noite」（こんばんは/おやすみ）。「Oi」はカジュアルな「やあ」で、「Tchau」はカジュアルな「じゃあね」です。"
+      }
     },
     {
       "topic": "Relaxed time",
-      "tip": "Social events start loosely — being 15–30 minutes late to a casual gathering is normal. Business meetings are more punctual."
+      "tip": "Social events start loosely — being 15–30 minutes late to a casual gathering is normal. Business meetings are more punctual.",
+      "gl": {
+        "ar": "وقت مريح",
+        "zh": "休闲时间",
+        "fr": "Rapport au temps détendu",
+        "de": "Lockere Zeitplanung",
+        "id": "Waktu yang santai",
+        "it": "Tempo rilassato",
+        "ja": "ゆったりとした時間感覚"
+      },
+      "gl2": {
+        "ar": "تبدأ الفعاليات الاجتماعية بشكل مرن — التأخر 15-30 دقيقة عن تجمع غير رسمي أمر طبيعي. اجتماعات العمل أكثر التزامًا بالمواعيد.",
+        "zh": "社交活动开始时间比较随意——非正式聚会迟到15-30分钟很正常。商务会议则更准时。",
+        "fr": "Les événements sociaux commencent de manière flexible : un retard de 15 à 30 minutes est normal pour une rencontre informelle. Les réunions professionnelles sont plus ponctuelles.",
+        "de": "Soziale Treffen beginnen locker – 15–30 Minuten Verspätung bei informellen Treffen sind normal. Geschäftstermine sind pünktlicher.",
+        "id": "Acara sosial dimulai dengan santai — terlambat 15–30 menit ke pertemuan santai adalah hal yang biasa. Pertemuan bisnis lebih tepat waktu.",
+        "it": "Gli eventi sociali iniziano in modo flessibile — arrivare con 15-30 minuti di ritardo a un incontro informale è normale. Le riunioni di lavoro sono più puntuali.",
+        "ja": "カジュアルな集まりは時間が緩やかで、15〜30分遅れるのは普通です。ビジネスの会議はより時間を厳守します。"
+      }
     },
     {
       "topic": "Tipping",
-      "tip": "A 10% service charge ('serviço') is usually added to restaurant bills and is customary to pay. Extra tipping isn't expected."
+      "tip": "A 10% service charge ('serviço') is usually added to restaurant bills and is customary to pay. Extra tipping isn't expected.",
+      "gl": {
+        "ar": "الإكرامية",
+        "zh": "小费",
+        "fr": "Le pourboire",
+        "de": "Trinkgeld",
+        "id": "Pemberian tip",
+        "it": "Brindare",
+        "ja": "チップ"
+      },
+      "gl2": {
+        "ar": "عادة ما يتم إضافة رسوم خدمة بنسبة 10% ('serviço') إلى فواتير المطاعم ومن المعتاد دفعها. لا يُتوقع إكراميات إضافية.",
+        "zh": "餐厅账单通常会加收10%的服务费（“serviço”），这是惯例。不期望额外小费。",
+        "fr": "Des frais de service de 10 % (« serviço ») sont généralement ajoutés à l'addition au restaurant et il est d'usage de les payer. Un pourboire supplémentaire n'est pas attendu.",
+        "de": "Eine Servicegebühr von 10 % („serviço“) wird meist auf Restaurantrechnungen aufgeschlagen und üblicherweise bezahlt. Zusätzliches Trinkgeld wird nicht erwartet.",
+        "hi": "10% सेवा शुल्क ('serviço') आमतौर पर रेस्तरां बिलों में जोड़ा जाता है और भुगतान करना प्रथागत है। अतिरिक्त टिपिंग की उम्मीद नहीं है।",
+        "id": "Biaya layanan sebesar 10% ('serviço') biasanya ditambahkan ke tagihan restoran dan sudah sewajarnya dibayar. Uang tip tambahan tidak terlalu diharapkan.",
+        "it": "Un costo di servizio del 10% ('serviço') è di solito aggiunto ai conti dei ristoranti ed è consuetudine pagarlo. Mance extra non sono previste.",
+        "ja": "レストランの請求書には通常10%のサービス料（「serviço」）が加算され、支払うのが慣例です。追加のチップは期待されていません。"
+      }
     },
     {
       "topic": "Jeitinho",
-      "tip": "The 'jeitinho brasileiro' is a knack for a friendly, flexible workaround. Patience and good humor open doors."
+      "tip": "The 'jeitinho brasileiro' is a knack for a friendly, flexible workaround. Patience and good humor open doors.",
+      "gl": {
+        "ar": "Jeitinho",
+        "zh": "Jeitinho",
+        "fr": "Jeitinho",
+        "de": "Jeitinho",
+        "id": "Jeitinho",
+        "it": "Jeitinho",
+        "ja": "ジェイチーニョ（ブラジル流の解決策）"
+      },
+      "gl2": {
+        "ar": "'الجييتينيو البرازيلي' هو براعة في إيجاد حلول ودية ومرنة. الصبر وروح الدعابة يفتحان الأبواب.",
+        "zh": "“jeitinho brasileiro”是一种友好灵活的变通之道。耐心和幽默感能助你一臂之力。",
+        "fr": "Le « jeitinho brasileiro » est l'art de trouver une solution amicale et flexible. Patience et bonne humeur ouvrent toutes les portes.",
+        "de": "Der „jeitinho brasileiro“ ist das Talent für eine freundliche, flexible Lösung. Geduld und Humor öffnen Türen.",
+        "id": "'Jeitinho brasileiro' adalah keahlian untuk mencari jalan keluar yang ramah dan fleksibel. Kesabaran dan selera humor yang baik akan membuka banyak pintu.",
+        "it": "Il 'jeitinho brasileiro' è un'abilità per trovare soluzioni amichevoli e flessibili. Pazienza e buon umore aprono le porte.",
+        "ja": "「ジェイチーニョ・ブラジレイロ」は、友好的で柔軟な解決策を見つけるコツ。忍耐とユーモアが道を切り開く。"
+      }
     },
     {
       "topic": "Beach etiquette",
-      "tip": "At the beach, pay at the kiosk, bring little of value, and match the relaxed pace. Sunscreen and water are essentials."
+      "tip": "At the beach, pay at the kiosk, bring little of value, and match the relaxed pace. Sunscreen and water are essentials.",
+      "gl": {
+        "ar": "آداب الشاطئ",
+        "zh": "海滩礼仪",
+        "fr": "Règles de savoir-vivre à la plage",
+        "de": "Strand-Etikette",
+        "hi": "समुद्र तट शिष्टाचार",
+        "id": "Etika di pantai",
+        "it": "Etichetta da spiaggia",
+        "ja": "ビーチのマナー"
+      },
+      "gl2": {
+        "ar": "على الشاطئ، ادفع في الكشك، أحضر القليل من الأشياء الثمينة، وتكيف مع الوتيرة الهادئة. واقي الشمس والماء ضروريان.",
+        "zh": "在海滩，在售货亭付款，少带贵重物品，并适应轻松的节奏。防晒霜和水是必需品。",
+        "fr": "À la plage, payez au kiosque, apportez peu d'objets de valeur et adoptez le rythme détendu. Crème solaire et eau sont indispensables.",
+        "de": "Zahle am Strand am Kiosk, nimm wenig Wertsachen mit und passe dich dem entspannten Tempo an. Sonnencreme und Wasser sind unverzichtbar.",
+        "hi": "समुद्र तट पर, कियोस्क पर भुगतान करें, मूल्यवान चीजें कम लाएं, और आराम की गति से मेल खाएं। सनस्क्रीन और पानी आवश्यक हैं।",
+        "id": "Di pantai, bayarlah di kios, bawa sedikit barang berharga, dan nikmati suasana yang santai. Tabir surya dan air minum adalah hal yang wajib dibawa.",
+        "it": "In spiaggia, paga al chiosco, porta poco di valore e adatta il tuo ritmo a quello rilassato. Crema solare e acqua sono essenziali.",
+        "ja": "ビーチではキオスクで支払いを行い、貴重品はあまり持ち込まず、のんびりとしたペースに合わせましょう。日焼け止めと水は必須です。"
+      }
     },
     {
       "topic": "Soccer & small talk",
-      "tip": "Football (futebol) is a national passion and great small talk — just avoid taking strong sides between rival clubs."
+      "tip": "Football (futebol) is a national passion and great small talk — just avoid taking strong sides between rival clubs.",
+      "gl": {
+        "ar": "كرة القدم وأحاديث خفيفة",
+        "zh": "足球与闲聊",
+        "fr": "Foot et discussions informelles",
+        "de": "Fußball & Smalltalk",
+        "id": "Sepak bola & basa-basi",
+        "it": "Calcio e chiacchiere",
+        "ja": "サッカーと雑談"
+      },
+      "gl2": {
+        "ar": "كرة القدم (futebol) شغف وطني وموضوع رائع للمحادثات الخفيفة — فقط تجنب الانحياز بقوة بين الأندية المتنافسة.",
+        "zh": "足球 (futebol) 是一项全民热情，也是很好的闲聊话题——但要避免在敌对俱乐部之间站队。",
+        "fr": "Le football (futebol) est une passion nationale et un excellent sujet de conversation — évitez simplement de prendre parti pour un club rival.",
+        "de": "Fußball (futebol) ist eine nationale Leidenschaft und eignet sich hervorragend für Smalltalk – vermeide es nur, Partei für rivalisierende Clubs zu ergreifen.",
+        "id": "Sepak bola (futebol) adalah kegemaran nasional dan topik basa-basi yang bagus — cukup hindari memihak terlalu kuat pada salah satu klub yang bersaing.",
+        "it": "Il calcio (futebol) è una passione nazionale e un ottimo argomento di conversazione — evita solo di prendere posizioni forti tra club rivali.",
+        "ja": "サッカー（futebol）は国民的な情熱であり、世間話に最適です。ただし、ライバルクラブ同士のどちらか一方を強く支持するのは避けましょう。"
+      }
     }
   ],
   "pronunciation": [
@@ -3558,61 +3794,154 @@
       "sound": "Nasal vowels (ã õ -ão)",
       "desc": "Air flows through the nose. 'ão' sounds like a nasal 'ow'.",
       "ex": "mão",
-      "exPron": "mow"
+      "exPron": "mow",
+      "gl": {
+        "ar": "يتدفق الهواء عبر الأنف. 'ão' يبدو كصوت 'أو' أنفي.",
+        "zh": "气流通过鼻子。“ão”听起来像鼻音的“ow”。",
+        "fr": "L'air passe par le nez. « ão » se prononce comme un « ow » nasal.",
+        "de": "Die Luft strömt durch die Nase. „ão“ klingt wie ein nasales „au“.",
+        "hi": "हवा नाक से होकर बहती है। 'ão' एक नासिक 'ow' की तरह लगता है।",
+        "id": "Udara mengalir melalui hidung. 'ão' terdengar seperti bunyi sengau 'ow'.",
+        "it": "L'aria passa attraverso il naso. 'ão' suona come una 'ow' nasale.",
+        "ja": "息を鼻に抜いて発音します。「ão」は鼻にかかった「アウ」のように聞こえます。"
+      }
     },
     {
       "sound": "r and rr",
       "desc": "At the start of a word, or doubled, Brazilian r sounds like English 'h'.",
       "ex": "rua",
-      "exPron": "HOO-a"
+      "exPron": "HOO-a",
+      "gl": {
+        "ar": "في بداية الكلمة، أو عند تضاعفها، تبدو الراء البرازيلية كحرف 'هـ' الإنجليزي.",
+        "zh": "在词首或双写时，巴西葡萄牙语的“r”发音像英语的“h”。",
+        "fr": "En début de mot, ou doublé, le « r » brésilien se prononce comme le « h » anglais.",
+        "de": "Am Wortanfang oder verdoppelt klingt das brasilianische „r“ wie das englische „h“.",
+        "hi": "शब्द की शुरुआत में, या दोगुना होने पर, ब्राजीलियाई आर अंग्रेजी 'एच' की तरह लगता है।",
+        "id": "Di awal kata, atau jika ganda, huruf r dalam bahasa Portugis Brasil berbunyi seperti 'h' dalam bahasa Inggris.",
+        "it": "All'inizio di una parola, o raddoppiata, la 'r' brasiliana suona come la 'h' inglese.",
+        "ja": "語頭、または「r」が重なる場合、ブラジルポルトガル語の「r」は英語の「h」のように発音されます。"
+      }
     },
     {
       "sound": "d and t before e/i",
       "desc": "d becomes 'j' (dia = 'JEE-a') and t becomes 'ch' (tia = 'CHEE-a') in Brazil.",
       "ex": "dia",
-      "exPron": "JEE-a"
+      "exPron": "JEE-a",
+      "gl": {
+        "ar": "d تصبح 'ج' (مثل dia = 'جيا') و t تصبح 'تش' (مثل tia = 'تشيا') في البرازيل.",
+        "zh": "在巴西，d 发音变为 'j'（dia 发音为 'JEE-a'），t 发音变为 'ch'（tia 发音为 'CHEE-a'）。",
+        "fr": "Le « d » devient « j » (dia = « JEE-a ») et le « t » devient « ch » (tia = « CHEE-a ») au Brésil.",
+        "de": "d wird zu 'j' (dia = 'JEE-a') und t wird zu 'ch' (tia = 'CHEE-a') in Brasilien.",
+        "id": "d menjadi 'j' (dia = 'JEE-a') dan t menjadi 'ch' (tia = 'CHEE-a') di Brasil.",
+        "it": "d diventa 'j' (dia = 'JEE-a') e t diventa 'ch' (tia = 'CHEE-a') in Brasile.",
+        "ja": "ブラジルではdは「ジ」(dia = 'ジーア')、tは「チ」(tia = 'チーア')になります。"
+      }
     },
     {
       "sound": "s between vowels",
       "desc": "Sounds like 'z'.",
       "ex": "casa",
-      "exPron": "KA-za"
+      "exPron": "KA-za",
+      "gl": {
+        "ar": "يبدو صوته مثل 'ز'.",
+        "zh": "听起来像“z”。",
+        "fr": "Se prononce comme un « z ».",
+        "de": "Klingt wie „z“.",
+        "id": "Terdengar seperti 'z'.",
+        "it": "Suona come 'z'.",
+        "ja": "「z」のような音です。"
+      }
     },
     {
       "sound": "lh",
       "desc": "Like the 'lli' in 'million'.",
       "ex": "filho",
-      "exPron": "FEE-lyoo"
+      "exPron": "FEE-lyoo",
+      "gl": {
+        "ar": "مثل 'lli' في 'million'.",
+        "zh": "像“million”中的“lli”。",
+        "fr": "Comme le 'lli' de 'million'.",
+        "de": "Wie das 'lli' in 'Million'.",
+        "id": "Seperti 'lli' dalam kata 'million'.",
+        "it": "Come la 'lli' in 'million'.",
+        "ja": "「million」の「lli」のような音。"
+      }
     },
     {
       "sound": "nh",
       "desc": "Like the 'ny' in canyon.",
       "ex": "banho",
-      "exPron": "BA-nyoo"
+      "exPron": "BA-nyoo",
+      "gl": {
+        "ar": "مثل 'ny' في canyon.",
+        "zh": "像“canyon”中的“ny”。",
+        "fr": "Comme le 'ny' de 'canyon'.",
+        "de": "Wie das 'ny' in 'Canyon'.",
+        "id": "Seperti 'ny' dalam kata 'canyon'.",
+        "it": "Come la 'ny' in canyon.",
+        "ja": "「canyon」の「ny」のような音。"
+      }
     },
     {
       "sound": "ç (cedilha)",
       "desc": "Always sounds like 's'.",
       "ex": "preço",
-      "exPron": "PREH-soo"
+      "exPron": "PREH-soo",
+      "gl": {
+        "ar": "دائمًا يبدو كـ 'س'.",
+        "zh": "总是发“s”音。",
+        "fr": "Se prononce toujours comme un « s ».",
+        "de": "Klingt immer wie „s“.",
+        "hi": "हमेशा 'एस' की तरह लगता है।",
+        "id": "Selalu berbunyi 's'.",
+        "it": "Suona sempre come 's'.",
+        "ja": "常に「s」のように発音します。"
+      }
     },
     {
       "sound": "Final e and o",
       "desc": "An unstressed final 'e' sounds like 'ee' and a final 'o' like 'oo'.",
       "ex": "nome",
-      "exPron": "NO-mee"
+      "exPron": "NO-mee",
+      "gl": {
+        "ar": "حرف 'e' النهائي غير المشدد يبدو كـ 'إي' وحرف 'o' النهائي كـ 'أو'.",
+        "zh": "不重读的词尾“e”发音像“ee”，词尾“o”发音像“oo”。",
+        "fr": "Un « e » final non accentué se prononce « i » et un « o » final se prononce « ou ».",
+        "de": "Ein unbetontes End-„e“ klingt wie „i“ und ein End-„o“ wie „u“.",
+        "hi": "एक अनस्ट्रेस्ड अंतिम 'e' का उच्चारण 'ई' की तरह और एक अंतिम 'o' का उच्चारण 'ऊ' की तरह होता है।",
+        "id": "Huruf 'e' di akhir kata yang tidak ditekankan berbunyi seperti 'ee' dan huruf 'o' di akhir kata berbunyi seperti 'oo'.",
+        "it": "Una 'e' finale non accentata suona come 'ee' e una 'o' finale come 'oo'.",
+        "ja": "アクセントのない語尾の「e」は「イー」、「o」は「ウー」のように聞こえます。"
+      }
     },
     {
       "sound": "x",
       "desc": "Varies — often 'sh' (peixe), sometimes 'z', 'ks', or 's'.",
       "ex": "peixe",
-      "exPron": "PAY-shee"
+      "exPron": "PAY-shee",
+      "gl": {
+        "ar": "يختلف — غالبًا 'sh' (peixe)، أحيانًا 'z'، 'ks'، أو 's'.",
+        "zh": "发音多变——通常发“sh”（如 peixe），有时发“z”、“ks”或“s”。",
+        "fr": "Varie : souvent 'ch' (peixe), parfois 'z', 'ks' ou 's'.",
+        "de": "Variiert – oft 'sh' (peixe), manchmal 'z', 'ks' oder 's'.",
+        "id": "Bervariasi — sering kali berbunyi 'sh' (peixe), terkadang 'z', 'ks', atau 's'.",
+        "it": "Varia — spesso 'sh' (peixe), a volte 'z', 'ks' o 's'.",
+        "ja": "様々 — よく「sh」（peixe）、時には「z」、「ks」、または「s」。"
+      }
     },
     {
       "sound": "Accents",
       "desc": "á é ó are open vowels; â ê ô are closed. The accent tells you which.",
       "ex": "avô",
-      "exPron": "a-VOH"
+      "exPron": "a-VOH",
+      "gl": {
+        "ar": "حروف العلة á é ó مفتوحة؛ وحروف العلة â ê ô مغلقة. العلامة الصوتية (التشكيل) تخبرك بالفرق.",
+        "zh": "á、é、ó 是开元音；â、ê、ô 是闭元音。重音符号会告诉你属于哪一种。",
+        "fr": "á, é, ó sont des voyelles ouvertes ; â, ê, ô sont fermées. L'accent indique de quel type il s'agit.",
+        "de": "á é ó sind offene Vokale; â ê ô sind geschlossene. Der Akzent zeigt, welcher es ist.",
+        "id": "á é ó adalah vokal terbuka; â ê ô adalah vokal tertutup. Aksennya memberitahu Anda yang mana.",
+        "it": "á é ó sono vocali aperte; â ê ô sono chiuse. L'accento indica quale."
+      }
     }
   ],
   "classifiers": [],
@@ -3621,61 +3950,249 @@
       "topic": "o / a",
       "detail": "'the' — o for masculine nouns, a for feminine.",
       "ex": "o livro / a casa",
-      "exPron": "oo LEE-vroo / a KA-za"
+      "exPron": "oo LEE-vroo / a KA-za",
+      "gl": {
+        "ar": "o / a",
+        "zh": "o / a",
+        "fr": "o / a",
+        "de": "o / a",
+        "id": "o / a",
+        "it": "o / a",
+        "ja": "o / a"
+      },
+      "gl2": {
+        "ar": "'الـ' — o للأسماء المذكرة، a للأسماء المؤنثة.",
+        "zh": "“的” — 阳性名词用 o，阴性名词用 a。",
+        "fr": "« le/la » — o pour les noms masculins, a pour les féminins.",
+        "de": "„der/die/das“ — o für maskuline Nomen, a für feminine.",
+        "hi": "'the' — पुल्लिंग संज्ञाओं के लिए o, स्त्रीलिंग के लिए a।",
+        "id": "'the' — o untuk kata benda maskulin, a untuk feminin.",
+        "it": "'il/la' — o per i nomi maschili, a per i femminili.",
+        "ja": "「the」 — 男性名詞には o、女性名詞には a。"
+      }
     },
     {
       "topic": "os / as",
       "detail": "'the' plural — os (masc.) / as (fem.).",
       "ex": "os livros / as casas",
-      "exPron": "oos LEE-vroos / as KA-zas"
+      "exPron": "oos LEE-vroos / as KA-zas",
+      "gl": {
+        "ar": "os / as",
+        "zh": "os / as",
+        "fr": "os / as",
+        "de": "os / as",
+        "id": "os / as",
+        "it": "os / as",
+        "ja": "os / as"
+      },
+      "gl2": {
+        "ar": "'الـ' جمع — os (مذكر) / as (مؤنث).",
+        "zh": "“的”复数 — os（阳性）/ as（阴性）。",
+        "fr": "« les » pluriel — os (masc.) / as (fém.).",
+        "de": "„die“ (Plural) — os (mask.) / as (fem.).",
+        "hi": "'the' बहुवचन — os (पु.) / as (स्त्री)।",
+        "id": "'the' jamak — os (maskulin) / as (feminin).",
+        "it": "'il/la' plurale — os (masch.) / as (fem.).",
+        "ja": "「the」（複数形） — os (男性形) / as (女性形)。"
+      }
     },
     {
       "topic": "um / uma",
       "detail": "'a / an' — um (masc.) / uma (fem.).",
       "ex": "um café / uma cerveja",
-      "exPron": "oom ka-FEH / oo-ma ser-VEH-zha"
+      "exPron": "oom ka-FEH / oo-ma ser-VEH-zha",
+      "gl": {
+        "ar": "أم / أوما",
+        "zh": "um / uma",
+        "fr": "um / uma",
+        "de": "ein / eine",
+        "id": "um / uma",
+        "it": "um / uma"
+      },
+      "gl2": {
+        "ar": "'a / an' — um (مذكر) / uma (مؤنث).",
+        "zh": "“一个” — um（阳性）/ uma（阴性）。",
+        "fr": "« un / une » — um (masc.) / uma (fém.).",
+        "de": "„ein/eine“ — um (mask.) / uma (fem.).",
+        "hi": "'a / an' — um (पु.) / uma (स्त्री)।",
+        "id": "'a / an' — um (maskulin) / uma (feminin).",
+        "it": "'Un / una' — um (masch.) / uma (fem.).",
+        "ja": "「a / an」 — um (男性形) / uma (女性形)。"
+      }
     },
     {
       "topic": "-o is usually masculine",
       "detail": "Most nouns ending in -o are masculine.",
       "ex": "o carro",
-      "exPron": "oo KA-hoo"
+      "exPron": "oo KA-hoo",
+      "gl": {
+        "ar": "-o عادة ما تكون مذكرة",
+        "zh": "-o 通常是阳性。",
+        "fr": "-o est généralement masculin",
+        "de": "-o ist meistens maskulin",
+        "hi": "-o आमतौर पर पुल्लिंग होता है",
+        "id": "-o biasanya maskulin",
+        "it": "-o è di solito maschile",
+        "ja": "-o は通常男性形です。"
+      },
+      "gl2": {
+        "ar": "معظم الأسماء التي تنتهي بـ -o مذكرة.",
+        "zh": "大多数以 -o 结尾的名词是阳性。",
+        "fr": "La plupart des noms se terminant par -o sont masculins.",
+        "de": "Die meisten Nomen auf -o sind männlich.",
+        "id": "Sebagian besar kata benda yang berakhiran -o bergender maskulin.",
+        "it": "La maggior parte dei nomi che terminano in -o sono maschili.",
+        "ja": "「-o」で終わる名詞のほとんどは男性名詞です。"
+      }
     },
     {
       "topic": "-a is usually feminine",
       "detail": "Most nouns ending in -a are feminine.",
       "ex": "a mesa",
-      "exPron": "a MEH-za"
+      "exPron": "a MEH-za",
+      "gl": {
+        "ar": "-a عادة ما تكون مؤنثة",
+        "zh": "-a 通常是阴性。",
+        "fr": "-a est généralement féminin",
+        "de": "-a ist meistens feminin",
+        "hi": "-a आमतौर पर स्त्रीलिंग होता है",
+        "id": "-a biasanya feminin",
+        "it": "-a è di solito femminile",
+        "ja": "-a は通常女性形です。"
+      },
+      "gl2": {
+        "ar": "معظم الأسماء التي تنتهي بـ -a مؤنثة.",
+        "zh": "大多数以 -a 结尾的名词是阴性。",
+        "fr": "La plupart des noms se terminant par -a sont féminins.",
+        "de": "Die meisten Nomen auf -a sind weiblich.",
+        "id": "Sebagian besar kata benda yang berakhiran -a bergender feminin.",
+        "it": "La maggior parte dei nomi che terminano in -a sono femminili.",
+        "ja": "「-a」で終わる名詞のほとんどは女性名詞です。"
+      }
     },
     {
       "topic": "Adjectives agree",
       "detail": "Adjective endings match the noun's gender and number.",
       "ex": "gato preto / gata preta",
-      "exPron": "GA-too PREH-too / GA-ta PREH-ta"
+      "exPron": "GA-too PREH-too / GA-ta PREH-ta",
+      "gl": {
+        "ar": "الصفات تتوافق",
+        "zh": "形容词与名词保持一致。",
+        "fr": "Les adjectifs s'accordent",
+        "de": "Adjektive passen sich an.",
+        "hi": "विशेषण सहमत होते हैं",
+        "id": "Kata sifat menyesuaikan",
+        "it": "Gli aggettivi concordano",
+        "ja": "形容詞は一致します"
+      },
+      "gl2": {
+        "ar": "تتوافق نهايات الصفات مع جنس الاسم وعدده.",
+        "zh": "形容词词尾与名词的性别和数一致。",
+        "fr": "Les terminaisons des adjectifs s'accordent en genre et en nombre avec le nom.",
+        "de": "Adjektivendungen passen sich an Geschlecht und Numerus des Nomens an.",
+        "hi": "विशेषण अंत संज्ञा के लिंग और संख्या से मेल खाते हैं।",
+        "id": "Akhiran kata sifat menyesuaikan dengan gender dan jumlah kata bendanya.",
+        "it": "Le desinenze degli aggettivi corrispondono al genere e al numero del nome.",
+        "ja": "形容詞の語尾は、名詞の性と数に一致します。"
+      }
     },
     {
       "topic": "Plurals",
       "detail": "Usually add -s; -m becomes -ns and -ão becomes -ões.",
       "ex": "carros / pães",
-      "exPron": "KA-hoos / pighs"
+      "exPron": "KA-hoos / pighs",
+      "gl": {
+        "ar": "صيغ الجمع",
+        "zh": "复数",
+        "fr": "Pluriels",
+        "de": "Pluralformen",
+        "id": "Bentuk jamak",
+        "it": "Plurali",
+        "ja": "複数形"
+      },
+      "gl2": {
+        "ar": "عادةً أضف -s؛ -m تصبح -ns و -ão تصبح -ões.",
+        "zh": "通常加 -s；以 -m 结尾变 -ns，以 -ão 结尾变 -ões。",
+        "fr": "Généralement, on ajoute -s ; -m devient -ns et -ão devient -ões.",
+        "de": "Normalerweise wird -s angehängt; -m wird zu -ns und -ão wird zu -ões.",
+        "id": "Biasanya ditambahkan -s; -m menjadi -ns dan -ão menjadi -ões.",
+        "it": "Di solito aggiungi -s; -m diventa -ns e -ão diventa -ões.",
+        "ja": "通常は-sを追加。-mは-nsに、-ãoは-õesになる。"
+      }
     },
     {
       "topic": "Contractions",
       "detail": "Prepositions fuse with articles: de+o=do, em+a=na, a+o=ao.",
       "ex": "do hotel / na rua",
-      "exPron": "doo oh-TEW / na HOO-a"
+      "exPron": "doo oh-TEW / na HOO-a",
+      "gl": {
+        "ar": "اختصارات",
+        "zh": "缩略语 / 缩写",
+        "fr": "Contractions",
+        "de": "Kontraktionen",
+        "hi": "संक्षिप्त रूप",
+        "id": "Singkatan",
+        "it": "Contrazioni",
+        "ja": "短縮形"
+      },
+      "gl2": {
+        "ar": "حروف الجر تندمج مع أدوات التعريف: de+o=do, em+a=na, a+o=ao.",
+        "zh": "介词与冠词融合：de+o=do, em+a=na, a+o=ao。",
+        "fr": "Les prépositions fusionnent avec les articles : de+o=do, em+a=na, a+o=ao.",
+        "de": "Präpositionen verschmelzen mit Artikeln: de+o=do, em+a=na, a+o=ao.",
+        "id": "Preposisi melebur dengan kata sandang: de+o=do, em+a=na, a+o=ao.",
+        "it": "Le preposizioni si fondono con gli articoli: de+o=do, em+a=na, a+o=ao.",
+        "ja": "前置詞は冠詞と融合します（例：de+o=do、em+a=na、a+o=ao）。"
+      }
     },
     {
       "topic": "People change form",
       "detail": "Job and role words have masculine and feminine forms.",
       "ex": "professor / professora",
-      "exPron": "pro-feh-SOR / pro-feh-SO-ra"
+      "exPron": "pro-feh-SOR / pro-feh-SO-ra",
+      "gl": {
+        "ar": "تتغير صيغ الكلمات للأشخاص.",
+        "zh": "人称形式变化",
+        "fr": "Les personnes changent de forme",
+        "de": "Personen verändern ihre Form",
+        "id": "Bentuk kata untuk orang berubah",
+        "it": "Le persone cambiano forma",
+        "ja": "人によって形が変化します"
+      },
+      "gl2": {
+        "ar": "كلمات الوظائف والأدوار لها صيغة مذكرة ومؤنثة.",
+        "zh": "职业和角色词有阳性和阴性形式。",
+        "fr": "Les mots de métier et de rôle ont des formes masculines et féminines.",
+        "de": "Berufs- und Rollenbezeichnungen haben männliche und weibliche Formen.",
+        "id": "Kata untuk pekerjaan dan peran memiliki bentuk maskulin dan feminin.",
+        "it": "Le parole per professioni e ruoli hanno forme maschili e femminili.",
+        "ja": "職業や役割を表す単語には、男性形と女性形があります。"
+      }
     },
     {
       "topic": "My / your agree",
       "detail": "'my' = meu (masc.) / minha (fem.).",
       "ex": "meu amigo / minha amiga",
-      "exPron": "meh-oo a-MEE-goo / MEE-nya a-MEE-ga"
+      "exPron": "meh-oo a-MEE-goo / MEE-nya a-MEE-ga",
+      "gl": {
+        "ar": "يتفق ملكي / ملكك",
+        "zh": "我的 / 你的 同意",
+        "fr": "Mon / ton s'accordent",
+        "de": "„Mein“ / „dein“ passen sich an",
+        "id": "Penyelarasan kata ganti saya / Anda",
+        "it": "Il mio / il tuo concordano.",
+        "ja": "「私の」「あなたの」の一致（性・数の一致）"
+      },
+      "gl2": {
+        "ar": "'ملكي' = meu (مذكر) / minha (مؤنث).",
+        "zh": "“我的” = meu（阳性）/ minha（阴性）。",
+        "fr": "« mon/ma » = meu (masc.) / minha (fém.).",
+        "de": "„mein“ = meu (mask.) / minha (fem.).",
+        "hi": "'मेरा' = meu (पु.) / minha (स्त्री)।",
+        "id": "'my' (milikku) = meu (maskulin) / minha (feminin).",
+        "it": "'mio' = meu (masch.) / minha (fem.).",
+        "ja": "「my」＝ meu (男性形) / minha (女性形)。"
+      }
     }
   ],
   "expressions": [
@@ -4160,7 +4677,7 @@
         "hi": "कितनी शर्म की बात है",
         "id": "Sayang sekali",
         "it": "Che vergogna",
-        "ja": "残念だ",
+        "ja": "なんて残念だ",
         "ko": "정말 안타깝네요",
         "pt": "Que pena",
         "ru": "Какая жалость",
@@ -4316,7 +4833,7 @@
         "hi": "स्वागत",
         "id": "Selamat datang",
         "it": "Benvenuto",
-        "ja": "いらっしゃいませ",
+        "ja": "ようこそ",
         "ko": "환영",
         "pt": "Bem-vindo",
         "ru": "Добро пожаловать",
@@ -4355,7 +4872,7 @@
         "hi": "क्या हुआ?",
         "id": "Apa yang terjadi?",
         "it": "Cosa è successo?",
-        "ja": "どうしたの？",
+        "ja": "何があったの？",
         "ko": "무슨 일이에요?",
         "pt": "O que aconteceu?",
         "ru": "Что случилось?",
@@ -4667,7 +5184,7 @@
         "hi": "आपका स्वागत है / कोई बात नहीं",
         "id": "Sama-sama / Tidak apa-apa",
         "it": "Prego / Nessun problema",
-        "ja": "どういたしまして／心配ないよ",
+        "ja": "どういたしまして／気にしないで",
         "ko": "천만에요 / 괜찮아요",
         "pt": "De nada / Sem problemas",
         "ru": "Пожалуйста / Не беспокойтесь",
@@ -4736,31 +5253,56 @@
       "en": "What's up? / all good?",
       "t": "Beleza?",
       "pron": "be-LE-za",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Ada apa? / Semua baik-baik saja?",
+        "it": "Che c'è? / Tutto bene?",
+        "ja": "どうしたの？ / 大丈夫？"
+      }
     },
     {
       "en": "That's awesome!",
       "t": "Que massa!",
       "pron": "ke MA-sa",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Itu luar biasa!",
+        "it": "È fantastico!",
+        "ja": "すごいね！"
+      }
     },
     {
       "en": "Thanks! / cheers",
       "t": "Valeu!",
       "pron": "va-LEH-oo",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Terima kasih! / Bersulang",
+        "it": "Grazie! / Salute",
+        "ja": "ありがとう！ / 乾杯！"
+      }
     },
     {
       "en": "Damn it! / fuck!",
       "t": "Caralho!",
       "pron": "ka-RA-lyo",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Sialan! / Brengsek!",
+        "it": "Maledizione! / Cazzo!",
+        "ja": "くそったれ！ / ふざけんな！"
+      }
     },
     {
       "en": "Fuck off!",
       "t": "Vai se foder!",
       "pron": "vai se fo-DER",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Pergi sana!",
+        "it": "Vaffanculo!",
+        "ja": "失せろ！ / くたばれ！"
+      }
     }
   ],
   "questions": [
@@ -4816,7 +5358,7 @@
         "hi": "बाथरूम कहां है?",
         "id": "Di mana kamar mandinya?",
         "it": "Dov'è il bagno?",
-        "ja": "化粧室はどこですか？",
+        "ja": "お手洗いはどこですか？",
         "ko": "화장실은 어디에 있나요?",
         "pt": "Onde fica o banheiro?",
         "ru": "Где здесь ванная комната?",
@@ -4855,7 +5397,7 @@
         "hi": "कहाँ है...?",
         "id": "Di mana...?",
         "it": "Dov'è...?",
-        "ja": "…はどこにありますか？",
+        "ja": "〜はどこですか？",
         "ko": "…는 어디에 있나요?",
         "pt": "Onde está...?",
         "ru": "Где находится...?",
@@ -4972,7 +5514,7 @@
         "hi": "ये वक़्त क्या है?",
         "id": "Jam berapa sekarang?",
         "it": "Che ora è?",
-        "ja": "今何時ですか？",
+        "ja": "何時ですか？",
         "ko": "지금 몇 시예요?",
         "pt": "Que horas são?",
         "ru": "Который сейчас час?",
@@ -5167,7 +5709,7 @@
         "hi": "मुझे टैक्सी कहां मिल सकती है?",
         "id": "Di mana saya bisa mendapatkan taksi?",
         "it": "Dove posso prendere un taxi?",
-        "ja": "タクシーはどこでつかまりますか？",
+        "ja": "タクシーはどこで捕まえられますか？",
         "ko": "택시는 어디서 탈 수 있나요?",
         "pt": "Onde posso pegar um táxi?",
         "ru": "Где я могу поймать такси?",
@@ -5206,7 +5748,7 @@
         "hi": "कृपया बिल दें?",
         "id": "Minta tagihannya?",
         "it": "Il conto, per favore?",
-        "ja": "お会計をお願いします。",
+        "ja": "お会計お願いしますか？",
         "ko": "계산서 주세요.",
         "pt": "A conta, por favor?",
         "ru": "Счёт, пожалуйста?",
@@ -5323,7 +5865,7 @@
         "hi": "तुम्हारा नाम क्या है?",
         "id": "Siapa namamu?",
         "it": "Come ti chiami?",
-        "ja": "あなたの名前は何ですか？",
+        "ja": "お名前は何ですか？",
         "ko": "이름이 뭐에요?",
         "pt": "Qual o seu nome?",
         "ru": "Как тебя зовут?",
@@ -5401,7 +5943,7 @@
         "hi": "बस स्टेशन कहाँ है?",
         "id": "Di mana stasiun busnya?",
         "it": "Dov'è la stazione degli autobus?",
-        "ja": "バスターミナルはどこですか？",
+        "ja": "バス停はどこですか？",
         "ko": "버스 정류장은 어디에 있나요?",
         "pt": "Onde fica a rodoviária?",
         "ru": "Где находится автовокзал?",
@@ -5479,7 +6021,7 @@
         "hi": "आपका क्या सुझाव हैं?",
         "id": "Apa yang kamu rekomendasikan?",
         "it": "Cosa mi consigli?",
-        "ja": "おすすめは何ですか？",
+        "ja": "何をおすすめしますか？",
         "ko": "추천 메뉴가 무엇인가요?",
         "pt": "O que você recomenda?",
         "ru": "Что вы порекомендуете?",

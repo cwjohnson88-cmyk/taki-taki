@@ -752,7 +752,7 @@
         "hi": "ramen",
         "id": "ramen",
         "it": "ramen",
-        "ja": "拉麺",
+        "ja": "ラーメン",
         "ko": "라면",
         "pt": "ramen",
         "ru": "рамен",
@@ -1139,7 +1139,7 @@
         "hi": "हाथ",
         "id": "lengan",
         "it": "braccio",
-        "ja": "アーム",
+        "ja": "腕",
         "ko": "팔",
         "pt": "braço",
         "ru": "рука",
@@ -1311,7 +1311,7 @@
         "hi": "माँ",
         "id": "ibu",
         "it": "madre",
-        "ja": "母親",
+        "ja": "母",
         "ko": "어머니",
         "pt": "mãe",
         "ru": "мать",
@@ -1397,7 +1397,7 @@
         "hi": "बत्तख",
         "id": "bebek",
         "it": "anatra",
-        "ja": "アヒル",
+        "ja": "アヒル / カモ",
         "ko": "오리",
         "pt": "pato",
         "ru": "утка",
@@ -1814,7 +1814,7 @@
         "hi": "चावल / भोजन",
         "id": "nasi / hidangan",
         "it": "riso / pasto",
-        "ja": "ご飯／食事",
+        "ja": "米 / 食事",
         "ko": "쌀/식사",
         "pt": "arroz / refeição",
         "ru": "рис / еда",
@@ -1894,7 +1894,7 @@
         "hi": "मुर्गा",
         "id": "ayam",
         "it": "pollo",
-        "ja": "チキン",
+        "ja": "鶏肉",
         "ko": "닭",
         "pt": "frango",
         "ru": "курица",
@@ -2094,7 +2094,7 @@
         "hi": "स्वादिष्ट",
         "id": "enak",
         "it": "delizioso",
-        "ja": "美味しい",
+        "ja": "おいしい",
         "ko": "맛있는",
         "pt": "delicioso",
         "ru": "вкусный",
@@ -2894,7 +2894,7 @@
         "hi": "शाम",
         "id": "malam",
         "it": "sera",
-        "ja": "夕方",
+        "ja": "夕方 / 晩",
         "ko": "저녁",
         "pt": "noite",
         "ru": "вечер",
@@ -2934,7 +2934,7 @@
         "hi": "होना / विद्यमान होना",
         "id": "ada / berada",
         "it": "essere / esistere",
-        "ja": "存在する／存在する",
+        "ja": "ある / 存在する",
         "ko": "존재하다 / 있다",
         "pt": "ser/existir",
         "ru": "быть / существовать",
@@ -3054,7 +3054,7 @@
         "hi": "चल देना",
         "id": "pergi",
         "it": "andare",
-        "ja": "持ち帰り",
+        "ja": "行く",
         "ko": "가다",
         "pt": "ir",
         "ru": "на дорогу",
@@ -3094,7 +3094,7 @@
         "hi": "आने के",
         "id": "datang",
         "it": "venire",
-        "ja": "近日公開",
+        "ja": "来る",
         "ko": "오다",
         "pt": "por vir",
         "ru": "придёт",
@@ -3254,7 +3254,7 @@
         "hi": "खरीदने के लिए",
         "id": "membeli",
         "it": "comprare",
-        "ja": "購入する",
+        "ja": "買う",
         "ko": "구매하다",
         "pt": "comprar",
         "ru": "купить",
@@ -3454,7 +3454,7 @@
         "hi": "स्ट्रॉबेरी",
         "id": "stroberi",
         "it": "fragola",
-        "ja": "いちご",
+        "ja": "イチゴ",
         "ko": "딸기",
         "pt": "morango",
         "ru": "клубника",
@@ -3534,7 +3534,7 @@
         "hi": "अंगूर",
         "id": "anggur",
         "it": "uva",
-        "ja": "グレープ",
+        "ja": "ぶどう",
         "ko": "포도",
         "pt": "uva",
         "ru": "виноград",
@@ -3654,7 +3654,7 @@
         "hi": "संतरा",
         "id": "jeruk mandarin",
         "it": "mandarino",
-        "ja": "タンジェリン",
+        "ja": "みかん",
         "ko": "귤",
         "pt": "tangerina",
         "ru": "мандарин",
@@ -3974,7 +3974,7 @@
         "hi": "मुर्गा",
         "id": "ayam",
         "it": "pollo",
-        "ja": "チキン",
+        "ja": "鶏肉",
         "ko": "닭",
         "pt": "frango",
         "ru": "курица",
@@ -4054,7 +4054,7 @@
         "hi": "साँप",
         "id": "ular",
         "it": "serpente",
-        "ja": "蛇",
+        "ja": "ヘビ",
         "ko": "뱀",
         "pt": "cobra",
         "ru": "змея",
@@ -4094,7 +4094,7 @@
         "hi": "चीता",
         "id": "harimau",
         "it": "tigre",
-        "ja": "虎",
+        "ja": "トラ",
         "ko": "호랑이",
         "pt": "tigre",
         "ru": "тигр",
@@ -4414,7 +4414,7 @@
         "hi": "सुविधा स्टोर",
         "id": "minimarket",
         "it": "minimarket",
-        "ja": "コンビニエンスストア",
+        "ja": "コンビニ",
         "ko": "편의점",
         "pt": "loja de conveniência",
         "ru": "магазин товаров повседневного спроса",
@@ -4525,153 +4525,383 @@
       "en": "awesome / jackpot / wow",
       "t": "대박",
       "pron": "daebak",
-      "ex": "완전 대박"
+      "ex": "완전 대박",
+      "gl": {
+        "id": "luar biasa / jackpot / wow",
+        "it": "fantastico / jackpot / wow",
+        "ja": "すごい／大当たり／ワオ"
+      }
     },
     {
       "deck": "Slang",
       "en": "OMG / whoa",
       "t": "헐",
       "pron": "heol",
-      "ex": "헐, 진짜?"
+      "ex": "헐, 진짜?",
+      "gl": {
+        "id": "OMG / Astaga",
+        "it": "Oh mio Dio / Wow",
+        "ja": "なんてこった / うわー"
+      }
     },
     {
       "deck": "Slang",
       "en": "the best / awesome",
       "t": "짱",
       "pron": "jjang",
-      "ex": "너 짱이야"
+      "ex": "너 짱이야",
+      "gl": {
+        "id": "terbaik / keren",
+        "it": "il migliore / fantastico",
+        "ja": "最高 / すごい"
+      }
     },
     {
       "deck": "Slang",
       "en": "totally / completely",
       "t": "완전",
       "pron": "wanjeon",
-      "ex": "완전 좋아"
+      "ex": "완전 좋아",
+      "gl": {
+        "id": "benar-benar / sepenuhnya",
+        "it": "totalmente / completamente"
+      }
     },
     {
       "deck": "Slang",
       "en": "insider / popular person",
       "t": "인싸",
       "pron": "inssa",
-      "ex": "걔 인싸야"
+      "ex": "걔 인싸야",
+      "gl": {
+        "id": "orang dalam / orang populer",
+        "it": "insider / persona popolare"
+      }
     },
     {
       "deck": "Slang",
       "en": "outsider / loner",
       "t": "아싸",
       "pron": "assa",
-      "ex": "나 아싸야"
+      "ex": "나 아싸야",
+      "gl": {
+        "id": "orang luar / penyendiri",
+        "it": "estraneo / solitario",
+        "ja": "変わり者 / 一匹狼"
+      }
     },
     {
       "deck": "Slang",
       "en": "super fun",
       "t": "꿀잼",
       "pron": "kkuljaem",
-      "ex": "이거 꿀잼"
+      "ex": "이거 꿀잼",
+      "gl": {
+        "id": "sangat menyenangkan",
+        "it": "super divertente",
+        "ja": "めっちゃ楽しい"
+      }
     },
     {
       "deck": "Slang",
       "en": "no fun / boring",
       "t": "노잼",
       "pron": "nojaem",
-      "ex": "완전 노잼"
+      "ex": "완전 노잼",
+      "gl": {
+        "id": "tidak menyenangkan / membosankan",
+        "it": "non divertente / noioso",
+        "ja": "つまらない / 面白くない"
+      }
     },
     {
       "deck": "Slang",
       "en": "super tasty",
       "t": "존맛",
       "pron": "jonmat",
-      "ex": "여기 존맛"
+      "ex": "여기 존맛",
+      "gl": {
+        "id": "sangat enak",
+        "it": "super gustoso",
+        "ja": "超美味しい"
+      }
     },
     {
       "deck": "Slang",
       "en": "mental breakdown",
       "t": "멘붕",
       "pron": "menbung",
-      "ex": "멘붕 왔어"
+      "ex": "멘붕 왔어",
+      "gl": {
+        "id": "gangguan mental",
+        "it": "crollo mentale"
+      }
     },
     {
       "deck": "Slang",
       "en": "sudden awkward silence",
       "t": "갑분싸",
       "pron": "gapbunssa",
-      "ex": "갑분싸됐어"
+      "ex": "갑분싸됐어",
+      "gl": {
+        "id": "keheningan canggung tiba-tiba",
+        "it": "improvviso silenzio imbarazzante",
+        "ja": "突然の気まずい沈黙"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "fuck",
       "t": "씨발",
       "pron": "ssibal",
-      "ex": "씨발!"
+      "ex": "씨발!",
+      "gl": {
+        "id": "sialan",
+        "it": "cazzo",
+        "ja": "クソ"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "fucking / very (intensifier)",
       "t": "존나",
       "pron": "jonna",
-      "ex": "존나 좋아"
+      "ex": "존나 좋아",
+      "gl": {
+        "id": "sangat / sekali (penguat)",
+        "it": "fottutamente / molto (intensificatore)",
+        "ja": "ファッキング / とても（強調）"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "bastard / brat",
       "t": "새끼",
       "pron": "saekki",
-      "ex": "이 새끼"
+      "ex": "이 새끼",
+      "gl": {
+        "id": "bajingan / anak nakal",
+        "it": "bastardo / moccioso",
+        "ja": "ろくでなし／わがままな子供"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "son of a bitch (dog+brat)",
       "t": "개새끼",
       "pron": "gaesaekki",
-      "ex": "개새끼!"
+      "ex": "개새끼!",
+      "gl": {
+        "id": "anak jalang (anjing+nakal)",
+        "it": "figlio di puttana (cane+moccioso)",
+        "ja": "野郎（犬＋ガキ）"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "idiot / moron (offensive)",
       "t": "병신",
       "pron": "byeongsin",
-      "ex": "병신아"
+      "ex": "병신아",
+      "gl": {
+        "id": "bodoh / dungu (ofensif)",
+        "it": "idiota / ritardato (offensivo)"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "bullshit / nonsense",
       "t": "지랄",
       "pron": "jiral",
-      "ex": "지랄하네"
+      "ex": "지랄하네",
+      "gl": {
+        "id": "omong kosong / tidak masuk akal",
+        "it": "cazzate / sciocchezze",
+        "ja": "でたらめ／ナンセンス"
+      }
     }
   ],
   "culture": [
     {
       "topic": "Bowing",
-      "tip": "A slight bow comes with greetings and thanks. A deeper bow shows more respect, especially to elders."
+      "tip": "A slight bow comes with greetings and thanks. A deeper bow shows more respect, especially to elders.",
+      "gl": {
+        "ar": "الانحناء",
+        "zh": "鞠躬",
+        "fr": "L'inclinaison (salut)",
+        "de": "Verbeugen",
+        "hi": "झुकना",
+        "id": "Membungkuk",
+        "it": "Inchino",
+        "ja": "お辞儀"
+      },
+      "gl2": {
+        "ar": "انحناءة خفيفة تصاحب التحيات والشكر. الانحناءة الأعمق تظهر احترامًا أكبر، خاصة لكبار السن.",
+        "zh": "问候和感谢时会略微鞠躬。更深的鞠躬表示更多敬意，尤其是对长辈。",
+        "fr": "Une légère inclinaison accompagne les salutations et les remerciements. Une inclinaison plus prononcée montre plus de respect, en particulier envers les aînés.",
+        "de": "Eine leichte Verbeugung gehört zum Grüßen und Bedanken dazu. Eine tiefere Verbeugung zeigt mehr Respekt, besonders gegenüber Älteren.",
+        "hi": "अभिवादन और धन्यवाद के साथ एक हल्का झुकाव आता है। एक गहरा झुकाव अधिक सम्मान दिखाता है, खासकर बड़ों के लिए।",
+        "id": "Membungkuk sedikit dilakukan saat menyapa dan berterima kasih. Membungkuk lebih dalam menunjukkan rasa hormat yang lebih besar, terutama kepada orang yang lebih tua.",
+        "it": "Un leggero inchino accompagna saluti e ringraziamenti. Un inchino più profondo mostra maggiore rispetto, specialmente verso gli anziani.",
+        "ja": "挨拶や感謝の際には、軽くお辞儀をします。特に目上の人に対しては、より深いお辞儀で敬意を示します。"
+      }
     },
     {
       "topic": "Two hands",
-      "tip": "Give and receive things — money, cards, gifts, drinks — with two hands (or the right hand) to show respect, especially to elders."
+      "tip": "Give and receive things — money, cards, gifts, drinks — with two hands (or the right hand) to show respect, especially to elders.",
+      "gl": {
+        "ar": "يدان",
+        "zh": "双手",
+        "fr": "Deux mains",
+        "de": "Zwei Hände",
+        "id": "Dua tangan",
+        "it": "Due mani",
+        "ja": "両手"
+      },
+      "gl2": {
+        "ar": "أعطِ واستقبل الأشياء — المال، البطاقات، الهدايا، المشروبات — بكلتا يديك (أو باليد اليمنى) لإظهار الاحترام، خاصة لكبار السن.",
+        "zh": "用双手（或右手）给予和接受物品——金钱、卡片、礼物、饮料——以示尊重，尤其是在长辈面前。",
+        "fr": "Donnez et recevez les choses — argent, cartes, cadeaux, boissons — à deux mains (ou avec la main droite) pour montrer du respect, surtout envers les aînés.",
+        "de": "Übergib und nimm Dinge – Geld, Karten, Geschenke, Getränke – mit beiden Händen (oder der rechten Hand) entgegen, um Respekt zu zeigen, besonders gegenüber Älteren.",
+        "id": "Berikan dan terima sesuatu — uang, kartu, hadiah, minuman — dengan kedua tangan (atau tangan kanan) untuk menunjukkan rasa hormat, terutama kepada orang yang lebih tua.",
+        "it": "Dai e ricevi le cose — denaro, carte, regali, bevande — con due mani (o la mano destra) per mostrare rispetto, specialmente agli anziani.",
+        "ja": "敬意を示すため、特にお年寄りに対しては、お金、カード、贈り物、飲み物などの受け渡しは両手（または右手）で行いましょう。"
+      }
     },
     {
       "topic": "Age and hierarchy",
-      "tip": "Age and seniority shape speech and behavior. People may ask your age early to know how to address you — it's normal, not rude."
+      "tip": "Age and seniority shape speech and behavior. People may ask your age early to know how to address you — it's normal, not rude.",
+      "gl": {
+        "ar": "العمر والتسلسل الهرمي",
+        "zh": "年龄和等级",
+        "fr": "Âge et hiérarchie",
+        "de": "Alter und Hierarchie",
+        "hi": "आयु और पदानुक्रम",
+        "id": "Usia dan hierarki",
+        "it": "Età e gerarchia",
+        "ja": "年齢と階層関係"
+      },
+      "gl2": {
+        "ar": "العمر والأقدمية يشكلان طريقة الكلام والسلوك. قد يسألك الناس عن عمرك مبكرًا ليعرفوا كيف يخاطبونك — هذا طبيعي، وليس وقاحة.",
+        "zh": "年龄和资历影响言语和行为。人们可能会早早询问你的年龄，以便知道如何称呼你——这很正常，并非无礼。",
+        "fr": "L'âge et l'ancienneté influencent la parole et le comportement. On peut vous demander votre âge rapidement pour savoir comment s'adresser à vous — c'est normal et non impoli.",
+        "de": "Alter und Seniorität prägen Sprache und Verhalten. Man fragt dich vielleicht früh nach deinem Alter, um zu wissen, wie man dich anspricht – das ist normal und nicht unhöflich.",
+        "hi": "आयु और वरिष्ठता भाषण और व्यवहार को आकार देते हैं। लोग आपको संबोधित करने का तरीका जानने के लिए आपकी उम्र जल्दी पूछ सकते हैं — यह सामान्य है, अशिष्ट नहीं।",
+        "id": "Usia dan senioritas memengaruhi cara berbicara dan berperilaku. Orang-orang mungkin akan menanyakan usiamu di awal agar tahu cara menyapamu — ini hal yang wajar, bukan tidak sopan.",
+        "it": "Età e anzianità influenzano il modo di parlare e comportarsi. Le persone potrebbero chiederti l'età presto per sapere come rivolgersi a te — è normale, non maleducato.",
+        "ja": "年齢や年功序列が言葉遣いや行動に影響します。呼び方を決めるために早い段階で年齢を聞かれることがありますが、これは普通のことなので失礼ではありません。"
+      }
     },
     {
       "topic": "Shoes off",
-      "tip": "Remove your shoes when entering homes, and many guesthouses, temples, and traditional restaurants."
+      "tip": "Remove your shoes when entering homes, and many guesthouses, temples, and traditional restaurants.",
+      "gl": {
+        "ar": "اخلع الأحذية",
+        "zh": "脱鞋",
+        "fr": "Sans chaussures",
+        "de": "Schuhe aus",
+        "id": "Lepas sepatu",
+        "it": "Scarpe tolte",
+        "ja": "靴を脱ぐ"
+      },
+      "gl2": {
+        "ar": "اخلع حذاءك عند دخول المنازل والعديد من بيوت الضيافة والمعابد والمطاعم التقليدية.",
+        "zh": "进入住宅、许多宾馆、寺庙和传统餐厅时请脱鞋。",
+        "fr": "Retirez vos chaussures lorsque vous entrez dans les maisons, ainsi que dans de nombreuses maisons d'hôtes, temples et restaurants traditionnels.",
+        "de": "Zieh deine Schuhe aus, wenn du Wohnhäuser, viele Gästehäuser, Tempel und traditionelle Restaurants betrittst.",
+        "id": "Lepaskan sepatu Anda saat memasuki rumah, serta banyak wisma, kuil, dan restoran tradisional.",
+        "it": "Togliti le scarpe quando entri in case, molte pensioni, templi e ristoranti tradizionali.",
+        "ja": "民家、多くのゲストハウス、寺院、伝統的なレストランに入る際は靴を脱いでください。"
+      }
     },
     {
       "topic": "Pouring drinks",
-      "tip": "Don't pour your own drink — pour for others and let them pour for you. Hold your glass with two hands when an elder pours."
+      "tip": "Don't pour your own drink — pour for others and let them pour for you. Hold your glass with two hands when an elder pours.",
+      "gl": {
+        "ar": "سكب المشروبات",
+        "zh": "倒饮料",
+        "fr": "Servir à boire",
+        "de": "Getränke einschenken",
+        "id": "Menuangkan minuman",
+        "it": "Versare bevande",
+        "ja": "飲み物を注ぐ"
+      },
+      "gl2": {
+        "ar": "لا تسكب لنفسك — اسكب للآخرين ودعهم يسكون لك. أمسك كأسك بكلتا يديك عندما يسكب لك شخص أكبر سنًا.",
+        "zh": "不要给自己倒酒——要给别人倒，让他们为你倒。长辈倒酒时，双手扶杯。",
+        "fr": "Ne vous servez pas à boire vous-même — servez les autres et laissez-les vous servir. Tenez votre verre à deux mains lorsqu'un aîné vous sert.",
+        "de": "Schenke dir nicht selbst ein – schenke anderen ein und lass dir von ihnen einschenken. Halte dein Glas mit beiden Händen, wenn eine ältere Person einschenkt.",
+        "id": "Jangan menuangkan minuman untuk diri sendiri — tuangkan untuk orang lain dan biarkan mereka menuangkan untuk Anda. Pegang gelas dengan kedua tangan saat orang yang lebih tua menuangkan minuman.",
+        "it": "Non versarti da bere — versa per gli altri e lascia che siano loro a versare per te. Tieni il bicchiere con due mani quando un anziano versa.",
+        "ja": "お酒（飲み物）を自分で注いではいけません。お互いに注ぎ合いましょう。目上の人に注いでもらうときは、グラスを両手で持ちます。"
+      }
     },
     {
       "topic": "Tipping",
-      "tip": "Tipping is not customary and can even feel awkward. Good service is included; a sincere 'thank you' is enough."
+      "tip": "Tipping is not customary and can even feel awkward. Good service is included; a sincere 'thank you' is enough.",
+      "gl": {
+        "ar": "الإكرامية",
+        "zh": "小费",
+        "fr": "Le pourboire",
+        "de": "Trinkgeld",
+        "id": "Pemberian tip",
+        "it": "Brindare",
+        "ja": "チップ"
+      },
+      "gl2": {
+        "ar": "الإكرامية ليست عادة وقد تبدو محرجة. الخدمة الجيدة مشمولة؛ \"شكرًا\" صادقة تكفي.",
+        "zh": "给小费不常见，甚至可能让人感到尴尬。优质服务已包含在内；一句真诚的“谢谢”就足够了。",
+        "fr": "Le pourboire n'est pas d'usage et peut même être embarrassant. Un bon service est inclus ; un « merci » sincère suffit.",
+        "de": "Trinkgeld ist unüblich und kann sogar unangenehm sein. Guter Service ist inbegriffen; ein herzliches „Danke“ reicht völlig aus.",
+        "id": "Pemberian tip bukanlah kebiasaan dan bahkan bisa terasa canggung. Pelayanan yang baik sudah termasuk; ucapan 'terima kasih' yang tulus sudah cukup.",
+        "it": "La mancia non è consuetudine e può persino sembrare imbarazzante. Il buon servizio è incluso; un sincero 'grazie' è sufficiente.",
+        "ja": "チップは習慣ではなく、ぎこちなく感じられることもあります。良いサービスは料金に含まれており、心からの「ありがとう」で十分です。"
+      }
     },
     {
       "topic": "Dining",
-      "tip": "Wait for the eldest to start eating. Don't stick chopsticks upright in rice (it resembles a funeral rite)."
+      "tip": "Wait for the eldest to start eating. Don't stick chopsticks upright in rice (it resembles a funeral rite).",
+      "gl": {
+        "ar": "تناول الطعام",
+        "zh": "用餐",
+        "fr": "Repas",
+        "de": "Essen gehen",
+        "id": "Bersantap",
+        "it": "Cenare / Mangiare",
+        "ja": "食事"
+      },
+      "gl2": {
+        "ar": "انتظر الأكبر ليبدأ الأكل. لا تضع عيدان الأكل منتصبة في الأرز (فهذا يشبه طقس الجنازة).",
+        "zh": "请等长辈先动筷子。不要把筷子垂直插在米饭上（这类似于祭奠仪式）。",
+        "fr": "Attendez que la personne la plus âgée commence à manger. Ne plantez pas vos baguettes verticalement dans le riz (cela rappelle un rite funéraire).",
+        "de": "Warte, bis der Älteste mit dem Essen beginnt. Stecke Essstäbchen nicht aufrecht in den Reis (das ähnelt einem Bestattungsritual).",
+        "id": "Tunggulah orang tertua untuk mulai makan. Jangan menancapkan sumpit tegak lurus di mangkuk nasi (karena menyerupai ritual pemakaman).",
+        "it": "Aspetta che il più anziano inizi a mangiare. Non infilzare le bacchette dritte nel riso (assomiglia a un rito funebre).",
+        "ja": "年長者が食べ始めるのを待つ。箸をご飯に立ててはいけない（葬儀の儀式に似ているため）。"
+      }
     },
     {
       "topic": "Cards everywhere",
-      "tip": "Korea is highly cashless — cards and phone pay work almost everywhere, even small shops and taxis."
+      "tip": "Korea is highly cashless — cards and phone pay work almost everywhere, even small shops and taxis.",
+      "gl": {
+        "ar": "البطاقات في كل مكان",
+        "zh": "到处都可以刷卡",
+        "fr": "La carte bancaire partout",
+        "de": "Kartenzahlung überall",
+        "hi": "कार्ड हर जगह",
+        "id": "Kartu di mana-mana",
+        "it": "Carte ovunque",
+        "ja": "どこでもカード利用可"
+      },
+      "gl2": {
+        "ar": "كوريا تعتمد بشكل كبير على الدفع غير النقدي — البطاقات والدفع عبر الهاتف يعملان في كل مكان تقريبًا، حتى في المتاجر الصغيرة وسيارات الأجرة.",
+        "zh": "韩国高度无现金化——银行卡和手机支付几乎在任何地方都适用，甚至小商店和出租车。",
+        "fr": "La Corée utilise très peu d'espèces — le paiement par carte ou par téléphone fonctionne presque partout, même dans les petites boutiques et les taxis.",
+        "de": "Korea ist weitgehend bargeldlos – Kartenzahlung und mobiles Bezahlen funktionieren fast überall, selbst in kleinen Läden und Taxis.",
+        "id": "Korea sangat jarang menggunakan uang tunai — kartu dan pembayaran lewat ponsel bisa digunakan hampir di mana saja, bahkan di toko kecil dan taksi.",
+        "it": "La Corea è altamente cashless — carte e pagamenti telefonici funzionano quasi ovunque, anche nei piccoli negozi e nei taxi.",
+        "ja": "韓国はキャッシュレス化が非常に進んでおり、小さな店やタクシーを含め、ほぼどこでもカードやスマホ決済が使えます。"
+      }
     }
   ],
   "pronunciation": [
@@ -4679,49 +4909,121 @@
       "sound": "Hangul is built in blocks",
       "desc": "Letters combine into square syllable blocks (consonant + vowel + optional final), read left-to-right, top-to-bottom.",
       "ex": "한",
-      "exPron": "han"
+      "exPron": "han",
+      "gl": {
+        "ar": "تتجمع الحروف في كتل مقطعية مربعة (حرف ساكن + حرف علة + حرف نهائي اختياري)، تُقرأ من اليسار إلى اليمين، ومن الأعلى إلى الأسفل.",
+        "zh": "字母组合成方形音节块（辅音+元音+可选的尾音），从左到右，从上到下阅读。",
+        "fr": "Les lettres s'assemblent en blocs syllabiques carrés (consonne + voyelle + finale facultative), qui se lisent de gauche à droite et de haut en bas.",
+        "de": "Buchstaben werden zu quadratischen Silbenblöcken kombiniert (Konsonant + Vokal + optionaler Endkonsonant), gelesen von links nach rechts und oben nach unten.",
+        "id": "Huruf-huruf digabungkan menjadi blok suku kata berbentuk persegi (konsonan + vokal + akhiran opsional), dibaca dari kiri ke kanan, atas ke bawah.",
+        "it": "Le lettere si combinano in blocchi sillabici quadrati (consonante + vocale + finale opzionale), letti da sinistra a destra, dall'alto in basso.",
+        "ja": "文字は四角い音節ブロック（子音＋母音＋オプションの終声）に組み合わされ、左から右、上から下へと読みます。"
+      }
     },
     {
       "sound": "ㅓ vs ㅗ",
       "desc": "ㅓ is 'uh' (eo) and ㅗ is 'oh' (o) — keep them apart.",
       "ex": "어",
-      "exPron": "eo"
+      "exPron": "eo",
+      "gl": {
+        "ar": "ㅓ تُنطق 'أه' (eo) و ㅗ تُنطق 'أوه' (o) — حافظ على التمييز بينهما.",
+        "zh": "ㅓ 发“uh”(eo) 音，ㅗ 发“oh”(o) 音 —— 注意区分它们。",
+        "fr": "ㅓ se prononce 'eu' (eo) et ㅗ se prononce 'o' (o) — ne les confondez pas.",
+        "de": "ㅓ ist 'uh' (eo) und ㅗ ist 'oh' (o) – nicht verwechseln.",
+        "id": "ㅓ adalah 'uh' (eo) dan ㅗ adalah 'oh' (o) — bedakan keduanya.",
+        "it": "ㅓ è 'uh' (eo) e ㅗ è 'oh' (o) — tienili distinti."
+      }
     },
     {
       "sound": "ㅡ (eu)",
       "desc": "A tight 'uh' with lips spread, made in the back — no English equivalent.",
       "ex": "음",
-      "exPron": "eum"
+      "exPron": "eum",
+      "gl": {
+        "ar": "صوت 'أه' مشدود مع شفاه مفرودة، يُصدر من الخلف — لا يوجد مقابل إنجليزي.",
+        "zh": "嘴唇展开、在后部发出的紧凑“uh”音 — 英语中没有对应的音。",
+        "fr": "Un « e » tendu, lèvres étirées, prononcé à l'arrière de la bouche — pas d'équivalent en français.",
+        "de": "Ein geschlossenes „uh“ mit gespreizten Lippen, weit hinten gesprochen – ohne deutsches Äquivalent.",
+        "hi": "होंठों को फैलाकर एक टाइट 'uh', पीछे बनाया गया — कोई अंग्रेजी समकक्ष नहीं।",
+        "id": "Bunyi 'uh' rapat dengan bibir melebar, diucapkan di bagian belakang mulut — tidak ada padanannya dalam bahasa Inggris.",
+        "it": "Una 'uh' stretta con le labbra distese, pronunciata in fondo alla bocca — nessun equivalente in inglese.",
+        "ja": "唇を横に広げて口の奥で発音する、すぼめた「ウ」のような音。英語に相当する音はありません。"
+      }
     },
     {
       "sound": "Plain vs tense vs aspirated",
       "desc": "ㄱㄷㅂㅈ (plain), ㄲㄸㅃㅉ (tense, hard), ㅋㅌㅍㅊ (aspirated, puff of air).",
       "ex": "까",
-      "exPron": "kka"
+      "exPron": "kka",
+      "gl": {
+        "ar": "ㄱㄷㅂㅈ (عادية)، ㄲㄸㅃㅉ (مشددة، صلبة)، ㅋㅌㅍㅊ (مهموسة، مع نفخة هواء).",
+        "zh": "ㄱㄷㅂㅈ (松音)，ㄲㄸㅃㅉ (紧音)，ㅋㅌㅍㅊ (送气音，伴随气流)。",
+        "fr": "ㄱㄷㅂㅈ (simples), ㄲㄸㅃㅉ (tendues, fortes), ㅋㅌㅍㅊ (aspirées, souffle d'air).",
+        "de": "ㄱㄷㅂㅈ (einfach), ㄲㄸㅃㅉ (gespannt, hart), ㅋㅌㅍㅊ (aspiriert, mit Luftzug).",
+        "id": "ㄱㄷㅂㅈ (biasa), ㄲㄸㅃㅉ (tegang, keras), ㅋㅌㅍㅊ (aspirasi, hembusan udara).",
+        "it": "ㄱㄷㅂㅈ (semplici), ㄲㄸㅃㅉ (tese, dure), ㅋㅌㅍㅊ (aspirate, soffio d'aria)."
+      }
     },
     {
       "sound": "Final consonants",
       "desc": "A consonant at the bottom of a block is 'unreleased' — stopped short.",
       "ex": "밥",
-      "exPron": "bap"
+      "exPron": "bap",
+      "gl": {
+        "ar": "الحرف الساكن في أسفل الكتلة يكون 'غير مُطلق' — متوقفاً بإيجاز.",
+        "zh": "音节块底部的辅音是“不送气的”——短促停止。",
+        "fr": "Une consonne au bas d'un bloc est « non relâchée » — coupée net.",
+        "de": "Ein Konsonant am Ende einer Silbe (unten im Block) wird „nicht gelöst“ – er wird abrupt gestoppt.",
+        "hi": "ब्लॉक के नीचे एक व्यंजन 'अनरिलीज़्ड' होता है — छोटा कर दिया जाता है।",
+        "id": "Konsonan di bagian bawah blok suku kata bersifat 'unreleased' — dihentikan secara tiba-tiba.",
+        "it": "Una consonante alla fine di un blocco è 'non rilasciata' — interrotta bruscamente.",
+        "ja": "ブロックの底にある子音は「解放されない」— 短く止められます。"
+      }
     },
     {
       "sound": "ㅇ",
       "desc": "Silent at the start of a block; sounds 'ng' at the bottom.",
       "ex": "우유",
-      "exPron": "u-yu"
+      "exPron": "u-yu",
+      "gl": {
+        "ar": "صامت في بداية المقطع؛ يُنطق 'ng' في الأسفل.",
+        "zh": "在词块开头时无声；在词块底部时发 'ng' 音。",
+        "fr": "Muet au début d'un bloc ; se prononce 'ng' à la fin.",
+        "de": "Stumm am Anfang eines Blocks; klingt wie „ng“ am Ende.",
+        "id": "Senyap di awal blok; berbunyi 'ng' di bagian bawah.",
+        "it": "Silente all'inizio di un blocco; suona 'ng' in fondo.",
+        "ja": "文字ブロックの最初（初声）では無音になり、最後（終声/パッチム）では「ng」の音になります。"
+      }
     },
     {
       "sound": "r / l (ㄹ)",
       "desc": "ㄹ is 'r' between vowels and 'l' at the end of a block.",
       "ex": "라면",
-      "exPron": "ra-myeon"
+      "exPron": "ra-myeon",
+      "gl": {
+        "ar": "ㄹ تُنطق 'ر' بين حروف العلة و 'ل' في نهاية المقطع.",
+        "zh": "ㄹ 在元音之间发“r”音，在音节末尾（收音位置）发“l”音。",
+        "fr": "ㄹ se prononce 'r' entre deux voyelles et 'l' à la fin d'un bloc.",
+        "de": "ㄹ ist 'r' zwischen Vokalen und 'l' am Ende einer Silbe.",
+        "id": "ㄹ adalah 'r' di antara vokal dan 'l' di akhir blok.",
+        "it": "ㄹ è 'r' tra vocali e 'l' alla fine di un blocco."
+      }
     },
     {
       "sound": "Liaison",
       "desc": "A final consonant slides onto the next block's vowel.",
       "ex": "음악",
-      "exPron": "eu-mak"
+      "exPron": "eu-mak",
+      "gl": {
+        "ar": "الحرف الساكن النهائي ينزلق إلى حرف العلة في الكتلة التالية.",
+        "zh": "词尾辅音滑向下一个音节的元音。",
+        "fr": "Une consonne finale glisse sur la voyelle du bloc suivant.",
+        "de": "Ein Endkonsonant geht fließend in den Vokal der nächsten Silbe über.",
+        "hi": "एक अंतिम व्यंजन अगले ब्लॉक के स्वर पर स्लाइड करता है।",
+        "id": "Konsonan akhir meluncur ke vokal pada blok suku kata berikutnya.",
+        "it": "Una consonante finale scivola sulla vocale del blocco successivo.",
+        "ja": "最後の（ブロックの）子音は、次のブロックの母音に滑らかに続きます。"
+      }
     }
   ],
   "classifiers": [],
@@ -4730,61 +5032,243 @@
       "topic": "Politeness levels",
       "detail": "Speech changes with formality. The polite '-요' ending is safe for travel; '-습니다' is formal.",
       "ex": "감사합니다 / 고마워요",
-      "exPron": "gam-sa-ham-ni-da / go-ma-wo-yo"
+      "exPron": "gam-sa-ham-ni-da / go-ma-wo-yo",
+      "gl": {
+        "ar": "مستويات التهذيب",
+        "zh": "礼貌等级",
+        "fr": "Niveaux de politesse",
+        "de": "Höflichkeitsstufen",
+        "id": "Tingkat kesopanan",
+        "it": "Livelli di cortesia",
+        "ja": "丁寧さのレベル"
+      },
+      "gl2": {
+        "ar": "يتغير الكلام مع الرسمية. النهاية المهذبة '-요' آمنة للسفر؛ '-습니다' رسمية.",
+        "zh": "说话方式随正式程度而变化。礼貌的“-요”结尾在旅行中很常用；“-습니다”则更正式。",
+        "fr": "Le langage varie selon le niveau de politesse. La terminaison polie « -요 » est idéale pour voyager ; « -습니다 » est formelle.",
+        "de": "Die Sprache ändert sich je nach Förmlichkeit. Die höfliche Endung „-요“ ist ideal für Reisen; „-습니다“ ist formell.",
+        "id": "Gaya bicara berubah sesuai tingkat kesopanan. Akhiran '-요' yang sopan aman digunakan untuk perjalanan; '-습니다' bersifat formal.",
+        "it": "Il linguaggio cambia con la formalità. La desinenza cortese '-요' è sicura per viaggiare; '-습니다' è formale.",
+        "ja": "丁寧さの度合いによって言葉遣いが変わります。旅行では丁寧な「-요」の語尾を使えば安心です。「-습니다」はよりフォーマルな表現です。"
+      }
     },
     {
       "topic": "The -요 ending",
       "detail": "Adding -요 to a verb makes it polite. Drop it only with close friends.",
       "ex": "가요 (I go)",
-      "exPron": "ga-yo"
+      "exPron": "ga-yo",
+      "gl": {
+        "ar": "نهاية -요",
+        "zh": "“-요”结尾",
+        "fr": "La terminaison -요",
+        "de": "Die Endung -요",
+        "id": "Akhiran -요",
+        "it": "La desinenza -요",
+        "ja": "-요の語尾"
+      },
+      "gl2": {
+        "ar": "إضافة -요 إلى الفعل يجعله مهذبًا. احذفه فقط مع الأصدقاء المقربين.",
+        "zh": "动词加 -요 使其变得礼貌。只在亲密朋友之间省略。",
+        "fr": "Ajouter -요 à un verbe le rend poli. Ne le supprimez qu'avec des amis proches.",
+        "de": "Das Anhängen von -요 an ein Verb macht es höflich. Lass es nur bei engen Freunden weg.",
+        "hi": "क्रिया में -요 जोड़ने से यह विनम्र हो जाता है। केवल करीबी दोस्तों के साथ इसे छोड़ें।",
+        "id": "Menambahkan -요 pada kata kerja membuatnya menjadi sopan. Hilangkan akhiran ini hanya saat berbicara dengan teman dekat.",
+        "it": "Aggiungere -요 a un verbo lo rende cortese. Omettilo solo con amici intimi.",
+        "ja": "動詞に「-요（ヨ）」を付けると丁寧語になります。親しい友人の間でのみ、これを省略します。"
+      }
     },
     {
       "topic": "Topic marker 은/는",
       "detail": "Marks the topic: 은 after a consonant, 는 after a vowel.",
       "ex": "저는 (as for me)",
-      "exPron": "jeo-neun"
+      "exPron": "jeo-neun",
+      "gl": {
+        "ar": "علامة الموضوع 은/는",
+        "zh": "主题标记词 은/는",
+        "fr": "Marqueur de thème 은/는",
+        "de": "Themenmarker 은/는",
+        "id": "Penanda topik 은/는",
+        "it": "Marcatore di argomento 은/는",
+        "ja": "主題マーカー 은/는"
+      },
+      "gl2": {
+        "ar": "تحدد الموضوع: 은 بعد حرف ساكن، 는 بعد حرف علة.",
+        "zh": "标记主题：辅音后用 은，元音后用 는。",
+        "fr": "Indique le thème : 은 après une consonne, 는 après une voyelle.",
+        "de": "Markiert das Thema: 은 nach Konsonanten, 는 nach Vokalen.",
+        "id": "Menandai topik: 은 setelah konsonan, 는 setelah vokal.",
+        "it": "Marca il tema: 은 dopo una consonante, 는 dopo una vocale.",
+        "ja": "主題（トピック）を示します。子音の後には「은」、母音の後には「는」を使います。"
+      }
     },
     {
       "topic": "Subject marker 이/가",
       "detail": "Marks the subject: 이 after a consonant, 가 after a vowel.",
       "ex": "물이 (water-subject)",
-      "exPron": "mul-i"
+      "exPron": "mul-i",
+      "gl": {
+        "ar": "علامة الفاعل 이/가",
+        "zh": "主语标记词 이/가",
+        "fr": "Marqueur de sujet 이/가",
+        "de": "Subjektmarker 이/가",
+        "id": "Penanda subjek 이/가",
+        "it": "Marcatore del soggetto 이/가",
+        "ja": "主格助詞 이/가"
+      },
+      "gl2": {
+        "ar": "تحدد الفاعل: 이 بعد حرف ساكن، 가 بعد حرف علة.",
+        "zh": "标记主语：辅音后用 이，元音后用 가。",
+        "fr": "Indique le sujet : 이 après une consonne, 가 après une voyelle.",
+        "de": "Markiert das Subjekt: 이 nach Konsonanten, 가 nach Vokalen.",
+        "id": "Menandai subjek: 이 setelah konsonan, 가 setelah vokal.",
+        "it": "Marca il soggetto: 이 dopo una consonante, 가 dopo una vocale.",
+        "ja": "主語を示します。子音の後には「이」、母音の後には「가」を使います。"
+      }
     },
     {
       "topic": "Object marker 을/를",
       "detail": "Marks the object: 을 after a consonant, 를 after a vowel.",
       "ex": "밥을 (rice-object)",
-      "exPron": "bab-eul"
+      "exPron": "bab-eul",
+      "gl": {
+        "ar": "علامة المفعول به 을/를",
+        "zh": "宾语标记 을/를",
+        "fr": "Particule d'objet 을/를",
+        "de": "Objektmarker 을/를",
+        "id": "Penanda objek 을/를",
+        "it": "Indicatore di oggetto 을/를",
+        "ja": "目的格助詞 을/를"
+      },
+      "gl2": {
+        "ar": "تحدد المفعول به: 을 بعد حرف ساكن، 를 بعد حرف علة.",
+        "zh": "标记宾语：辅音后用 을，元音后用 를。",
+        "fr": "Indique le COD : 을 après une consonne, 를 après une voyelle.",
+        "de": "Markiert das Objekt: 을 nach Konsonanten, 를 nach Vokalen.",
+        "id": "Menandai objek: 을 setelah konsonan, 를 setelah vokal.",
+        "it": "Marca l'oggetto: 을 dopo una consonante, 를 dopo una vocale.",
+        "ja": "目的語を示します。子音の後には「을」、母音の後には「를」を使います。"
+      }
     },
     {
       "topic": "Word order SOV",
       "detail": "Subject – Object – Verb. The verb always comes last.",
       "ex": "저는 밥을 먹어요",
-      "exPron": "jeo-neun bab-eul meo-geo-yo"
+      "exPron": "jeo-neun bab-eul meo-geo-yo",
+      "gl": {
+        "ar": "ترتيب الكلمات (فاعل - مفعول به - فعل)",
+        "zh": "语序（SOV）",
+        "fr": "Ordre des mots SOV",
+        "de": "Wortstellung SOV",
+        "id": "Urutan kata SOV",
+        "it": "Ordine delle parole SOV",
+        "ja": "語順 SOV"
+      },
+      "gl2": {
+        "ar": "فاعل – مفعول به – فعل. الفعل يأتي دائمًا في النهاية.",
+        "zh": "主语 – 宾语 – 谓语。谓语总是放在最后。",
+        "fr": "Sujet – Objet – Verbe. Le verbe est toujours à la fin.",
+        "de": "Subjekt – Objekt – Verb. Das Verb steht immer am Ende.",
+        "id": "Subjek – Objek – Kata Kerja. Kata kerja selalu berada di akhir.",
+        "it": "Soggetto – Oggetto – Verbo. Il verbo viene sempre per ultimo.",
+        "ja": "主語 － 目的語 － 動詞。動詞は常に最後に来ます。"
+      }
     },
     {
       "topic": "No articles or gender",
       "detail": "No 'a/the' and no grammatical gender. Context fills in.",
       "ex": "",
-      "exPron": ""
+      "exPron": "",
+      "gl": {
+        "ar": "لا توجد أدوات تعريف/تنكير أو جنس.",
+        "zh": "没有冠词或性别",
+        "fr": "Pas d'articles ni de genre",
+        "de": "Keine Artikel oder Geschlechter",
+        "id": "Tanpa kata sandang atau gender",
+        "it": "Nessun articolo o genere",
+        "ja": "冠詞・性（ジェンダー）なし"
+      },
+      "gl2": {
+        "ar": "لا توجد أدوات تعريف/تنكير ولا جنس نحوي. السياق يوضح المعنى.",
+        "zh": "没有冠词 'a/the'，也没有语法性别。语境补足意义。",
+        "fr": "Pas d'articles (un/le) ni de genre grammatical. Le contexte fait le reste.",
+        "de": "Keine Artikel (ein/der) und kein grammatikalisches Geschlecht. Der Kontext klärt es.",
+        "id": "Tidak ada kata sandang 'a/the' dan tidak ada gender tata bahasa. Konteks yang memperjelas maknanya.",
+        "it": "Nessun 'un/il' e nessun genere grammaticale. Il contesto completa.",
+        "ja": "冠詞（a/the）や文法上の性別はありません。文脈から判断します。"
+      }
     },
     {
       "topic": "주세요 (please give)",
       "detail": "Add 주세요 after a noun to politely ask for it.",
       "ex": "물 주세요 (water please)",
-      "exPron": "mul ju-se-yo"
+      "exPron": "mul ju-se-yo",
+      "gl": {
+        "ar": "주세요 (جوسيو) (من فضلك أعطِ)",
+        "zh": "주세요 (请给)",
+        "fr": "주세요 (donnez-moi s'il vous plaît)",
+        "de": "주세요 (bitte geben)",
+        "id": "주세요 (tolong berikan)",
+        "it": "주세요 (per favore, mi dia)"
+      },
+      "gl2": {
+        "ar": "أضف 주세요 بعد الاسم لطلب الشيء بأدب.",
+        "zh": "在名词后加 주세요 以礼貌地请求。",
+        "fr": "Ajoutez 주세요 après un nom pour le demander poliment.",
+        "de": "Hänge 주세요 an ein Nomen an, um höflich darum zu bitten.",
+        "hi": "इसे विनम्रतापूर्वक मांगने के लिए संज्ञा के बाद 주세요 जोड़ें।",
+        "id": "Tambahkan 주세요 setelah kata benda untuk memintanya dengan sopan.",
+        "it": "Aggiungi 주세요 dopo un nome per chiederlo cortesemente.",
+        "ja": "名詞の後に「주세요（ジュセヨ）」を付けると、それを丁寧に依頼する表現（〜をください）になります。"
+      }
     },
     {
       "topic": "Counting words",
       "detail": "Numbers use a counter word, and 1–99 use NATIVE Korean numbers (하나 둘 셋) not Sino.",
       "ex": "커피 두 잔 (two coffees)",
-      "exPron": "keo-pi du jan"
+      "exPron": "keo-pi du jan",
+      "gl": {
+        "ar": "كلمات العد",
+        "zh": "量词",
+        "fr": "Mots de mesure",
+        "de": "Zählwörter",
+        "hi": "गिनती शब्द",
+        "id": "Kata bantu bilangan",
+        "it": "Parole di conteggio",
+        "ja": "助数詞"
+      },
+      "gl2": {
+        "ar": "تستخدم الأعداد كلمة عد، والأرقام 1-99 تستخدم الأعداد الكورية الأصلية (하나 둘 셋) وليس الصينية.",
+        "zh": "数字使用量词，1-99 使用固有韩语数字 (하나 둘 셋) 而非汉字词。",
+        "fr": "Les nombres utilisent un spécificatif, et de 1 à 99, on utilise les nombres coréens NATIFS (하나 둘 셋) et non sino-coréens.",
+        "de": "Zahlen verwenden ein Zählwort, und 1–99 nutzen REIN koreanische Zahlen (하나 둘 셋), nicht die sinokoreanischen.",
+        "id": "Angka menggunakan kata penggolong, dan 1–99 menggunakan angka Korea ASLI (하나 둘 셋), bukan Sino-Korea.",
+        "it": "I numeri usano una parola contatore, e 1–99 usano i numeri coreani NATIVI (하나 둘 셋) non sino-coreani.",
+        "ja": "数字には助数詞が使われ、1〜99には漢字語ではなく韓国固有の数詞（하나、둘、셋）が使われます。"
+      }
     },
     {
       "topic": "Honorific 시",
       "detail": "Insert 시 to show respect toward the person you mean.",
       "ex": "가세요 (please go)",
-      "exPron": "ga-se-yo"
+      "exPron": "ga-se-yo",
+      "gl": {
+        "ar": "صيغة الاحترام 시",
+        "zh": "敬语 시",
+        "fr": "Honorifique 시",
+        "de": "Höflichkeitspartikel 시",
+        "id": "Honorifik 시",
+        "it": "Onorifico 시",
+        "ja": "尊敬の接尾辞 시"
+      },
+      "gl2": {
+        "ar": "أدخل 시 لإظهار الاحترام للشخص الذي تقصده.",
+        "zh": "插入 시 以表示对所指之人的尊敬。",
+        "fr": "Insérez 시 pour montrer du respect envers la personne dont vous parlez.",
+        "de": "Füge 시 ein, um Respekt gegenüber der Person zu zeigen, von der du sprichst.",
+        "id": "Sisipkan 시 untuk menunjukkan rasa hormat kepada orang yang dimaksud.",
+        "it": "Inserisci 시 per mostrare rispetto verso la persona a cui ti riferisci.",
+        "ja": "対象となる人物への敬意を表すために「시」を挿入します。"
+      }
     }
   ],
   "expressions": [
@@ -5347,7 +5831,7 @@
         "hi": "एक पल इंतज़ार करें",
         "id": "Tunggu sebentar",
         "it": "Aspetta un momento",
-        "ja": "ちょっと待って",
+        "ja": "少々お待ちください",
         "ko": "잠깐만 기다려 주세요",
         "pt": "Aguarde um momento",
         "ru": "Подождите минутку",
@@ -5689,31 +6173,56 @@
       "en": "Awesome! / wow!",
       "t": "대박!",
       "pron": "daebak",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Hebat! / Wow!",
+        "it": "Fantastico! / Wow!",
+        "ja": "すごい！ / わあ！"
+      }
     },
     {
       "en": "OMG! / whoa!",
       "t": "헐!",
       "pron": "heol",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "OMG! / Astaga!",
+        "it": "Oh mio Dio! / Wow!",
+        "ja": "なんてこった！ / うわー！"
+      }
     },
     {
       "en": "Damn it! / fuck!",
       "t": "씨발!",
       "pron": "ssibal",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Sialan! / Brengsek!",
+        "it": "Maledizione! / Cazzo!",
+        "ja": "くそったれ！ / ふざけんな！"
+      }
     },
     {
       "en": "Get lost!",
       "t": "꺼져!",
       "pron": "kkeojyeo",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Menyingkirlah!",
+        "it": "Sparisci!",
+        "ja": "消え失せろ！"
+      }
     },
     {
       "en": "Are you crazy?",
       "t": "미쳤어?",
       "pron": "michyeosseo",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Apa kamu gila?",
+        "it": "Sei pazzo?",
+        "ja": "正気か？ / 頭おかしいの？"
+      }
     }
   ],
   "questions": [
@@ -5769,7 +6278,7 @@
         "hi": "बाथरूम कहां है?",
         "id": "Di mana kamar mandinya?",
         "it": "Dov'è il bagno?",
-        "ja": "化粧室はどこですか？",
+        "ja": "お手洗いはどこですか？",
         "ko": "화장실은 어디에 있나요?",
         "pt": "Onde fica o banheiro?",
         "ru": "Где здесь ванная комната?",
@@ -5808,7 +6317,7 @@
         "hi": "कहाँ है...?",
         "id": "Di mana...?",
         "it": "Dov'è...?",
-        "ja": "…はどこにありますか？",
+        "ja": "〜はどこですか？",
         "ko": "…는 어디에 있나요?",
         "pt": "Onde está...?",
         "ru": "Где находится...?",
@@ -5925,7 +6434,7 @@
         "hi": "ये वक़्त क्या है?",
         "id": "Jam berapa sekarang?",
         "it": "Che ora è?",
-        "ja": "今何時ですか？",
+        "ja": "何時ですか？",
         "ko": "지금 몇 시예요?",
         "pt": "Que horas são?",
         "ru": "Который сейчас час?",
@@ -6120,7 +6629,7 @@
         "hi": "मुझे टैक्सी कहां मिल सकती है?",
         "id": "Di mana saya bisa mendapatkan taksi?",
         "it": "Dove posso prendere un taxi?",
-        "ja": "タクシーはどこでつかまりますか？",
+        "ja": "タクシーはどこで捕まえられますか？",
         "ko": "택시는 어디서 탈 수 있나요?",
         "pt": "Onde posso pegar um táxi?",
         "ru": "Где я могу поймать такси?",
@@ -6159,7 +6668,7 @@
         "hi": "कृपया बिल दें",
         "id": "Minta tagihannya",
         "it": "Il conto, per favore",
-        "ja": "お会計をお願いします",
+        "ja": "お会計お願いします",
         "ko": "계산서 주세요",
         "pt": "A conta, por favor.",
         "ru": "Счёт, пожалуйста.",
@@ -6276,7 +6785,7 @@
         "hi": "तुम्हारा नाम क्या है?",
         "id": "Siapa namamu?",
         "it": "Come ti chiami?",
-        "ja": "あなたの名前は何ですか？",
+        "ja": "お名前は何ですか？",
         "ko": "이름이 뭐에요?",
         "pt": "Qual o seu nome?",
         "ru": "Как тебя зовут?",
@@ -6432,7 +6941,7 @@
         "hi": "आपका क्या सुझाव हैं?",
         "id": "Apa yang kamu rekomendasikan?",
         "it": "Cosa mi consigli?",
-        "ja": "おすすめは何ですか？",
+        "ja": "何をおすすめしますか？",
         "ko": "추천 메뉴가 무엇인가요?",
         "pt": "O que você recomenda?",
         "ru": "Что вы порекомендуете?",

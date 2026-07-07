@@ -679,7 +679,7 @@
         "hi": "मुर्गा",
         "id": "ayam",
         "it": "pollo",
-        "ja": "チキン",
+        "ja": "鶏肉",
         "ko": "닭",
         "pt": "frango",
         "ru": "курица",
@@ -799,7 +799,7 @@
         "hi": "पके हुए चावल",
         "id": "nasi",
         "it": "riso (cotto)",
-        "ja": "ご飯（炊いたもの）",
+        "ja": "ご飯",
         "ko": "밥 (익힌 것)",
         "pt": "arroz (cozido)",
         "ru": "рис (вареный)",
@@ -1439,7 +1439,7 @@
         "hi": "वहाँ",
         "id": "di sana",
         "it": "lì / là",
-        "ja": "そこには",
+        "ja": "そこに",
         "ko": "거기",
         "pt": "lá",
         "ru": "там",
@@ -1759,7 +1759,7 @@
         "hi": "शाम",
         "id": "malam",
         "it": "sera",
-        "ja": "夕方",
+        "ja": "夕方 / 晩",
         "ko": "저녁",
         "pt": "noite",
         "ru": "вечер",
@@ -1879,7 +1879,7 @@
         "hi": "चल देना",
         "id": "pergi",
         "it": "andare",
-        "ja": "持ち帰り",
+        "ja": "行く",
         "ko": "가다",
         "pt": "ir",
         "ru": "на дорогу",
@@ -1919,7 +1919,7 @@
         "hi": "आने के",
         "id": "datang",
         "it": "venire",
-        "ja": "近日公開",
+        "ja": "来る",
         "ko": "오다",
         "pt": "por vir",
         "ru": "придёт",
@@ -2119,7 +2119,7 @@
         "hi": "खरीदने के लिए",
         "id": "membeli",
         "it": "comprare",
-        "ja": "購入する",
+        "ja": "買う",
         "ko": "구매하다",
         "pt": "comprar",
         "ru": "купить",
@@ -2159,7 +2159,7 @@
         "hi": "जानने के",
         "id": "tahu",
         "it": "sapere / conoscere",
-        "ja": "知るために",
+        "ja": "知っている",
         "ko": "알다",
         "pt": "saber",
         "ru": "знать",
@@ -2319,7 +2319,7 @@
         "hi": "स्ट्रॉबेरी",
         "id": "stroberi",
         "it": "fragola",
-        "ja": "いちご",
+        "ja": "イチゴ",
         "ko": "딸기",
         "pt": "morango",
         "ru": "клубника",
@@ -2439,7 +2439,7 @@
         "hi": "अंगूर",
         "id": "anggur",
         "it": "uva",
-        "ja": "グレープ",
+        "ja": "ぶどう",
         "ko": "포도",
         "pt": "uva",
         "ru": "виноград",
@@ -2839,7 +2839,7 @@
         "hi": "मुर्गा",
         "id": "ayam",
         "it": "pollo",
-        "ja": "チキン",
+        "ja": "鶏肉",
         "ko": "닭",
         "pt": "frango",
         "ru": "курица",
@@ -2919,7 +2919,7 @@
         "hi": "साँप",
         "id": "ular",
         "it": "serpente",
-        "ja": "蛇",
+        "ja": "ヘビ",
         "ko": "뱀",
         "pt": "cobra",
         "ru": "змея",
@@ -3239,7 +3239,7 @@
         "hi": "मंदिर",
         "id": "kuil",
         "it": "tempio",
-        "ja": "寺",
+        "ja": "お寺",
         "ko": "절",
         "pt": "templo",
         "ru": "храм",
@@ -3427,160 +3427,337 @@
       "en": "cool / awesome",
       "t": "круто",
       "pron": "KROO-to",
-      "ex": "Це круто"
+      "ex": "Це круто",
+      "gl": {
+        "id": "keren / luar biasa",
+        "it": "figo / fantastico",
+        "ja": "かっこいい / すごい"
+      }
     },
     {
       "deck": "Slang",
       "en": "nice / great (Western Ukr)",
       "t": "файно",
       "pron": "FY-no",
-      "ex": "Файно!"
+      "ex": "Файно!",
+      "gl": {
+        "id": "bagus / hebat (Ukraina Barat)",
+        "it": "bello / fantastico (Ukr occidentale)",
+        "ja": "良い / 素晴らしい（西ウクライナ）"
+      }
     },
     {
       "deck": "Slang",
       "en": "dude / guy",
       "t": "чувак",
       "pron": "chu-VAK",
-      "ex": "Гей, чувак"
+      "ex": "Гей, чувак",
+      "gl": {
+        "id": "bung / pria",
+        "it": "amico / ragazzo",
+        "ja": "おい / やつ"
+      }
     },
     {
       "deck": "Slang",
       "en": "pleasure / bliss",
       "t": "кайф",
       "pron": "kaif",
-      "ex": "Повний кайф"
+      "ex": "Повний кайф",
+      "gl": {
+        "id": "kesenangan / kebahagiaan",
+        "it": "piacere / beatitudine",
+        "ja": "喜び / 至福"
+      }
     },
     {
       "deck": "Slang",
       "en": "cool / great",
       "t": "клас",
       "pron": "klas",
-      "ex": "Клас!"
+      "ex": "Клас!",
+      "gl": {
+        "id": "keren / hebat",
+        "it": "figo / fantastico",
+        "ja": "かっこいい / 素晴らしい"
+      }
     },
     {
       "deck": "Slang",
       "en": "fine / ok",
       "t": "норм",
       "pron": "norm",
-      "ex": "Все норм"
+      "ex": "Все норм",
+      "gl": {
+        "id": "baik / oke",
+        "it": "bene / ok",
+        "ja": "大丈夫 / オーケー"
+      }
     },
     {
       "deck": "Slang",
       "en": "money / cash",
       "t": "бабки",
       "pron": "BAB-ky",
-      "ex": "Нема бабок"
+      "ex": "Нема бабок",
+      "gl": {
+        "id": "uang / tunai",
+        "it": "denaro / contanti"
+      }
     },
     {
       "deck": "Slang",
       "en": "to party / hang out",
       "t": "тусити",
       "pron": "tu-SY-ty",
-      "ex": "Ідемо тусити"
+      "ex": "Ідемо тусити",
+      "gl": {
+        "id": "pesta / nongkrong",
+        "it": "fare festa / uscire",
+        "ja": "パーティーをする / 遊ぶ"
+      }
     },
     {
       "deck": "Slang",
       "en": "forget it / never mind",
       "t": "забий",
       "pron": "za-BYY",
-      "ex": "Та забий"
+      "ex": "Та забий",
+      "gl": {
+        "id": "lupakan saja / sudahlah",
+        "it": "lascia perdere / non importa",
+        "ja": "もういい / 気にしないで"
+      }
     },
     {
       "deck": "Slang",
       "en": "chick / girl",
       "t": "чувіха",
       "pron": "chu-VEE-kha",
-      "ex": "Класна чувіха"
+      "ex": "Класна чувіха",
+      "gl": {
+        "id": "cewek / gadis",
+        "it": "ragazza / ragazza",
+        "ja": "女の子"
+      }
     },
     {
       "deck": "Slang",
       "en": "really cool",
       "t": "крутяк",
       "pron": "kru-TYAK",
-      "ex": "Оце крутяк"
+      "ex": "Оце крутяк",
+      "gl": {
+        "id": "sangat keren",
+        "it": "davvero fico",
+        "ja": "すごくかっこいい"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "fuck / damn",
       "t": "бля",
       "pron": "blya",
-      "ex": "Бля!"
+      "ex": "Бля!",
+      "gl": {
+        "id": "sialan / brengsek",
+        "it": "cazzo / dannazione",
+        "ja": "クソ / くそったれ"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "bitch / damn",
       "t": "сука",
       "pron": "SOO-ka",
-      "ex": "Ах ти сука"
+      "ex": "Ах ти сука",
+      "gl": {
+        "id": "jalang / sialan",
+        "it": "stronza / dannazione",
+        "ja": "クソ／ちくしょう"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "shit",
       "t": "гівно",
       "pron": "hiv-NO",
-      "ex": "Повне гівно"
+      "ex": "Повне гівно",
+      "gl": {
+        "id": "sial",
+        "it": "merda",
+        "ja": "くそ"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "fool / idiot",
       "t": "дурень",
       "pron": "DOO-ren",
-      "ex": "Ти дурень"
+      "ex": "Ти дурень",
+      "gl": {
+        "id": "bodoh / idiot",
+        "it": "sciocco / idiota",
+        "ja": "ばか / 愚か者"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "ass",
       "t": "срака",
       "pron": "SRA-ka",
-      "ex": "В сраку"
+      "ex": "В сраку",
+      "gl": {
+        "id": "pantat",
+        "it": "culo",
+        "ja": "お尻"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "asshole",
       "t": "мудак",
       "pron": "mu-DAK",
-      "ex": "От мудак"
+      "ex": "От мудак",
+      "gl": {
+        "id": "bajingan",
+        "it": "stronzo",
+        "ja": "嫌な奴"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "damn (lit. devil)",
       "t": "дідько",
       "pron": "DEED-ko",
-      "ex": "Дідько!"
+      "ex": "Дідько!",
+      "gl": {
+        "id": "sialan (harfiah: iblis)",
+        "it": "dannazione (lett. diavolo)",
+        "ja": "ちくしょう (直訳：悪魔)"
+      }
     }
   ],
   "culture": [
     {
       "topic": "Bread and salt",
-      "tip": "'Bread and salt' (хліб і сіль) is the traditional welcome for honored guests. Ukrainian hospitality is generous — hosts insist on feeding you, and refusing food can seem rude."
+      "tip": "'Bread and salt' (хліб і сіль) is the traditional welcome for honored guests. Ukrainian hospitality is generous — hosts insist on feeding you, and refusing food can seem rude.",
+      "gl": {
+        "id": "Roti dan garam",
+        "it": "Pane e sale",
+        "ja": "パンと塩"
+      },
+      "gl2": {
+        "id": "'Roti dan garam' (хліб і сіль) adalah sambutan tradisional untuk tamu kehormatan. Keramahan orang Ukraina sangat luar biasa — tuan rumah akan bersikeras menjamu Anda makan, dan menolak makanan bisa dianggap tidak sopan.",
+        "it": "'Pane e sale' (хліб і сіль) è il benvenuto tradizionale per gli ospiti d'onore. L'ospitalità ucraina è generosa — gli ospiti insistono per darti da mangiare, e rifiutare il cibo può sembrare maleducato.",
+        "ja": "「パンと塩」（хліб і сіль）は、賓客をもてなす伝統的な歓迎の印です。ウクライナのおもてなしは非常に手厚く、ホストは食事を勧めるので、断るのは失礼にあたることがあります。"
+      }
     },
     {
       "topic": "Remove your shoes",
-      "tip": "Take your shoes off when entering someone's home. Hosts usually offer guest slippers (тапочки)."
+      "tip": "Take your shoes off when entering someone's home. Hosts usually offer guest slippers (тапочки).",
+      "gl": {
+        "ar": "اخلع حذاءك",
+        "zh": "脱鞋",
+        "fr": "Retirez vos chaussures",
+        "de": "Zieh deine Schuhe aus",
+        "id": "Lepaskan sepatu Anda",
+        "it": "Togliti le scarpe",
+        "ja": "靴を脱いでください"
+      },
+      "gl2": {
+        "id": "Lepaskan sepatu Anda saat memasuki rumah seseorang. Tuan rumah biasanya menawarkan sandal tamu (тапочки).",
+        "it": "Togliti le scarpe quando entri nella casa di qualcuno. Gli ospiti di solito offrono pantofole per gli ospiti (тапочки).",
+        "ja": "人の家に入る際は靴を脱ぐ。ホストは通常、ゲスト用のスリッパ（тапочки）を提供する。"
+      }
     },
     {
       "topic": "Toasts",
-      "tip": "At meals, toasts are a whole ritual — wait for the host's first toast before drinking, make eye contact, and don't rush off after just one."
+      "tip": "At meals, toasts are a whole ritual — wait for the host's first toast before drinking, make eye contact, and don't rush off after just one.",
+      "gl": {
+        "ar": "أنخاب",
+        "zh": "祝酒词",
+        "fr": "Toasts",
+        "de": "Trinksprüche",
+        "id": "Ucapan bersulang",
+        "it": "Brindisi",
+        "ja": "乾杯の言葉"
+      },
+      "gl2": {
+        "id": "Saat makan bersama, bersulang adalah sebuah ritual — tunggulah sulang pertama dari tuan rumah sebelum minum, lakukan kontak mata, dan jangan langsung pergi setelah satu kali bersulang.",
+        "it": "Ai pasti, i brindisi sono un vero e proprio rituale — aspetta il primo brindisi dell'ospite prima di bere, stabilisci un contatto visivo e non scappare dopo un solo brindisi.",
+        "ja": "食事の際、乾杯は重要な儀式です。ホストが最初の乾杯をするまで飲むのを待ち、目を合わせ、1杯だけで急いで立ち去らないようにしましょう。"
+      }
     },
     {
       "topic": "Flowers in odd numbers",
-      "tip": "Give flowers in odd numbers (3, 5, 7). Even-numbered bouquets are strictly for funerals and mourning, so never give an even count."
+      "tip": "Give flowers in odd numbers (3, 5, 7). Even-numbered bouquets are strictly for funerals and mourning, so never give an even count.",
+      "gl": {
+        "id": "Bunga dalam jumlah ganjil",
+        "it": "Fiori in numero dispari",
+        "ja": "奇数の花（花束）"
+      },
+      "gl2": {
+        "id": "Berikan bunga dalam jumlah ganjil (3, 5, 7). Buket berjumlah genap hanya untuk pemakaman dan berkabung, jadi jangan pernah memberikan jumlah genap.",
+        "it": "Regala fiori in numero dispari (3, 5, 7). I bouquet con numero pari sono strettamente per funerali e lutto, quindi non dare mai un numero pari.",
+        "ja": "花を贈る際は奇数（3、5、7本など）にしましょう。偶数の花束は葬儀や追悼専用なので、絶対に偶数で贈ってはいけません。"
+      }
     },
     {
       "topic": "Ukrainian identity",
-      "tip": "Ukraine is a distinct nation with its own language, history, and culture — do not treat it as 'part of Russia' or assume people prefer Russian. Speaking a few words of Ukrainian is warmly appreciated."
+      "tip": "Ukraine is a distinct nation with its own language, history, and culture — do not treat it as 'part of Russia' or assume people prefer Russian. Speaking a few words of Ukrainian is warmly appreciated.",
+      "gl": {
+        "id": "Identitas Ukraina",
+        "it": "Identità ucraina",
+        "ja": "ウクライナのアイデンティティ"
+      },
+      "gl2": {
+        "id": "Ukraina adalah negara berdaulat dengan bahasa, sejarah, dan budayanya sendiri — jangan menganggapnya sebagai 'bagian dari Rusia' atau berasumsi bahwa masyarakatnya lebih menyukai bahasa Rusia. Mengucapkan beberapa kata dalam bahasa Ukraina akan sangat dihargai.",
+        "it": "L'Ucraina è una nazione distinta con la propria lingua, storia e cultura — non trattarla come 'parte della Russia' o presumere che le persone preferiscano il russo. Parlare qualche parola di ucraino è molto apprezzato.",
+        "ja": "ウクライナは独自の言語、歴史、文化を持つ独立した国家です。「ロシアの一部」として扱ったり、人々がロシア語を好むと決めつけたりしないでください。ウクライナ語を少し話すことは大いに歓迎されます。"
+      }
     },
     {
       "topic": "Faith traditions",
-      "tip": "Most Ukrainians are Orthodox or Greek-Catholic. Dress modestly in churches; women often cover their heads and everyone typically stands (there are few pews)."
+      "tip": "Most Ukrainians are Orthodox or Greek-Catholic. Dress modestly in churches; women often cover their heads and everyone typically stands (there are few pews).",
+      "gl": {
+        "id": "Tradisi keagamaan",
+        "it": "Tradizioni di fede",
+        "ja": "信仰の伝統"
+      },
+      "gl2": {
+        "id": "Sebagian besar orang Ukraina beragama Ortodoks atau Katolik Yunani. Berpakaianlah dengan sopan di dalam gereja; wanita sering kali menutup kepala mereka dan semua orang biasanya berdiri (jarang ada bangku jemaat).",
+        "it": "La maggior parte degli ucraini è ortodossa o greco-cattolica. Vestiti modestamente nelle chiese; le donne spesso si coprono il capo e tutti di solito stanno in piedi (ci sono pochi banchi).",
+        "ja": "多くのウクライナ人は正教徒または東方カトリック教徒です。教会では控えめな服装をし、女性は頭を覆うことが多く、通常は全員が立ったまま参拝します（礼拝堂の椅子はほとんどありません）。"
+      }
     },
     {
       "topic": "The vyshyvanka",
-      "tip": "The vyshyvanka is a traditional embroidered shirt and a proud national symbol. There's even a Vyshyvanka Day when people wear it with pride."
+      "tip": "The vyshyvanka is a traditional embroidered shirt and a proud national symbol. There's even a Vyshyvanka Day when people wear it with pride.",
+      "gl": {
+        "id": "Vyshyvanka",
+        "it": "La vyshyvanka",
+        "ja": "ヴィシヴァンカ"
+      },
+      "gl2": {
+        "id": "Vyshyvanka adalah kemeja sulam tradisional dan simbol nasional yang membanggakan. Bahkan ada Hari Vyshyvanka saat orang-orang mengenakannya dengan penuh kebanggaan.",
+        "it": "La vyshyvanka è una camicia tradizionale ricamata e un orgoglioso simbolo nazionale. Esiste persino un Vyshyvanka Day in cui le persone la indossano con orgoglio.",
+        "ja": "ヴィシヴァンカは伝統的な刺繍シャツで、誇り高い国の象徴です。人々が誇りを持って着用するヴィシヴァンカ・デーもあります。"
+      }
     },
     {
       "topic": "Tea and coffee",
-      "tip": "Coffee is hugely popular, especially in Lviv's café culture, and tea is a common hospitable offering. Expect to be offered a hot drink and something sweet when you visit."
+      "tip": "Coffee is hugely popular, especially in Lviv's café culture, and tea is a common hospitable offering. Expect to be offered a hot drink and something sweet when you visit.",
+      "gl": {
+        "id": "Teh dan kopi",
+        "it": "Tè e caffè",
+        "ja": "お茶とコーヒー"
+      },
+      "gl2": {
+        "id": "Kopi sangat populer, terutama dalam budaya kafe di Lviv, dan teh adalah suguhan ramah tamah yang umum. Bersiaplah untuk disuguhi minuman hangat dan sesuatu yang manis saat Anda berkunjung.",
+        "it": "Il caffè è estremamente popolare, specialmente nella cultura dei caffè di Leopoli, e il tè è un'offerta ospitale comune. Aspettatevi che vi vengano offerti una bevanda calda e qualcosa di dolce quando visitate.",
+        "ja": "コーヒーは非常に人気があり、特にリヴィウのカフェ文化が有名です。また、おもてなしとしてお茶もよく出されます。誰かの家を訪ねると、温かい飲み物と甘いお菓子で歓迎されるでしょう。"
+      }
     }
   ],
   "pronunciation": [
@@ -3588,73 +3765,135 @@
       "sound": "Г",
       "desc": "A soft, voiced 'h' from the throat — NOT a hard 'g'. This is the normal Ukrainian sound.",
       "ex": "гарний (nice)",
-      "exPron": "HAR-nyy"
+      "exPron": "HAR-nyy",
+      "gl": {
+        "id": "Bunyi 'h' bersuara yang lembut dari tenggorokan — BUKAN 'g' keras. Ini adalah bunyi standar dalam bahasa Ukraina.",
+        "it": "Una 'h' dolce e sonora dalla gola — NON una 'g' dura. Questo è il suono ucraino normale.",
+        "ja": "喉から出す柔らかい有声の「h」の音。強い「g」ではありません。これがウクライナ語の標準的な音です。"
+      }
     },
     {
       "sound": "Ґ",
       "desc": "A hard 'g' as in 'go' — rare, used only in certain words.",
       "ex": "ґудзик (button)",
-      "exPron": "GOOD-zyk"
+      "exPron": "GOOD-zyk",
+      "gl": {
+        "id": "Bunyi 'g' keras seperti pada kata 'go' — jarang, hanya digunakan pada kata-kata tertentu.",
+        "it": "Una 'g' dura come in 'go' — rara, usata solo in alcune parole.",
+        "ja": "「go」の「g」のような硬い「g」の音。稀で、特定の単語でのみ使われます。"
+      }
     },
     {
       "sound": "Р",
       "desc": "A rolled/trilled r — the tongue tip vibrates.",
       "ex": "риба (fish)",
-      "exPron": "RY-ba"
+      "exPron": "RY-ba",
+      "gl": {
+        "ar": "راء مدحرجة/مرعشة — طرف اللسان يهتز.",
+        "zh": "卷舌/颤音 r — 舌尖颤动。",
+        "fr": "Un r roulé — le bout de la langue vibre.",
+        "de": "Ein gerolltes r – die Zungenspitze vibriert.",
+        "hi": "एक रोल्ड/ट्रिल्ड r — जीभ की नोक कंपन करती है।",
+        "id": "Bunyi r bergetar — ujung lidah digetarkan.",
+        "it": "Una 'r' arrotata/vibrante — la punta della lingua vibra.",
+        "ja": "巻き舌の「r」の音。舌先を振動させます。"
+      }
     },
     {
       "sound": "И",
       "desc": "A hard 'y/ih' sound, like the i in 'bit', made with the tongue pulled back.",
       "ex": "ти (you)",
-      "exPron": "ty"
+      "exPron": "ty",
+      "gl": {
+        "id": "Bunyi 'y/ih' keras, seperti huruf i pada kata 'bit', diucapkan dengan lidah ditarik ke belakang.",
+        "it": "Un suono 'y/ih' duro, come la 'i' in 'bit', pronunciato con la lingua tirata indietro.",
+        "ja": "舌を後ろに引いて発音する、「bit」の「i」に似た硬い「y/ih」の音。"
+      }
     },
     {
       "sound": "І vs Ї",
       "desc": "І is a clear 'ee'; Ї is 'yee' (a y-glide plus ee).",
       "ex": "їхати (to ride)",
-      "exPron": "YEE-kha-ty"
+      "exPron": "YEE-kha-ty",
+      "gl": {
+        "id": "І adalah 'ee' yang jelas; Ї adalah 'yee' (luncuran y ditambah ee).",
+        "it": "І è una 'ee' chiara; Ї è 'yee' (una 'y' scorrevole più 'ee')."
+      }
     },
     {
       "sound": "О is always full",
       "desc": "An 'о' is always a clear 'o' — it is NOT reduced to 'a' when unstressed (unlike Russian).",
       "ex": "молоко (milk)",
-      "exPron": "mo-lo-KO"
+      "exPron": "mo-lo-KO",
+      "gl": {
+        "id": "Huruf 'о' selalu berbunyi 'o' yang jelas — TIDAK melemah menjadi 'a' saat tidak ditekankan (berbeda dengan bahasa Rusia).",
+        "it": "Una 'o' è sempre una 'o' chiara — NON si riduce ad 'a' quando non accentata (a differenza del russo).",
+        "ja": "「о」は常にハッキリとした「オ」と発音されます。ロシア語とは異なり、アクセントがない場合でも「ア」に弱化することはありません。"
+      }
     },
     {
       "sound": "Ц",
       "desc": "Pronounced 'ts', as in 'cats'.",
       "ex": "цибуля (onion)",
-      "exPron": "tsy-BOO-lya"
+      "exPron": "tsy-BOO-lya",
+      "gl": {
+        "id": "Dilafalkan seperti 'ts' dalam kata 'cats'.",
+        "it": "Pronunciato 'ts', come in 'cats'.",
+        "ja": "「cats」の「ts」のように発音します。"
+      }
     },
     {
       "sound": "Ч",
       "desc": "Pronounced 'ch', as in 'church'.",
       "ex": "час (time)",
-      "exPron": "chas"
+      "exPron": "chas",
+      "gl": {
+        "id": "Dilafalkan seperti 'ch' dalam kata 'church'.",
+        "it": "Pronunciato 'ch', come in 'church'.",
+        "ja": "「church」の「ch」のように発音します。"
+      }
     },
     {
       "sound": "Ш and Щ",
       "desc": "Ш is 'sh'; Щ is a longer 'shch' as in 'fresh cheese'.",
       "ex": "щука (pike fish)",
-      "exPron": "SHCHOO-ka"
+      "exPron": "SHCHOO-ka",
+      "gl": {
+        "id": "Ш adalah 'sh'; Щ adalah 'shch' yang lebih panjang seperti pada 'fresh cheese'.",
+        "it": "Ш è 'sh'; Щ è una 'shch' più lunga come in 'fresh cheese'."
+      }
     },
     {
       "sound": "Soft sign ь",
       "desc": "Softens (palatalizes) the consonant before it — a slight 'y' touch, no sound of its own.",
       "ex": "день (day)",
-      "exPron": "den"
+      "exPron": "den",
+      "gl": {
+        "id": "Melunakkan (membuat palatal) konsonan sebelum huruf tersebut — memberikan sedikit sentuhan bunyi 'y', tanpa memiliki bunyi sendiri.",
+        "it": "Ammorbidisce (palatalizza) la consonante che lo precede — un leggero tocco di 'y', senza suono proprio.",
+        "ja": "直前の子音を軟音化（口蓋化）させます。それ自体は発音せず、わずかに「y」のニュアンスを加えます。"
+      }
     },
     {
       "sound": "Iotated vowels",
       "desc": "Є, Ї, Ю, Я add a 'y' glide: ye, yee, yu, ya.",
       "ex": "яблуко (apple)",
-      "exPron": "YAB-loo-ko"
+      "exPron": "YAB-loo-ko",
+      "gl": {
+        "id": "Є, Ї, Ю, Я menambahkan luncuran 'y': ye, yee, yu, ya.",
+        "it": "Є, Ї, Ю, Я aggiungono una 'y' scorrevole: ye, yee, yu, ya."
+      }
     },
     {
       "sound": "Stress",
       "desc": "Stress is mobile and unpredictable, and it can change meaning — learn it word by word.",
       "ex": "замок (lock/castle)",
-      "exPron": "ZA-mok / za-MOK"
+      "exPron": "ZA-mok / za-MOK",
+      "gl": {
+        "id": "Penekanan bersifat dinamis dan tidak dapat diprediksi, serta dapat mengubah arti — pelajari kata demi kata.",
+        "it": "L'accento è mobile e imprevedibile, e può cambiare significato — imparalo parola per parola.",
+        "ja": "アクセントの位置は不規則で予測できず、意味が変わることもあります。単語ごとに覚えましょう。"
+      }
     }
   ],
   "classifiers": [],
@@ -3663,61 +3902,168 @@
       "topic": "Three genders",
       "detail": "Every noun is masculine, feminine, or neuter, which controls adjective and verb endings.",
       "ex": "стіл (m) / книга (f) / вікно (n)",
-      "exPron": "steel / KNY-ha / veek-NO"
+      "exPron": "steel / KNY-ha / veek-NO",
+      "gl": {
+        "ar": "ثلاثة أجناس",
+        "zh": "三种性别",
+        "fr": "Trois genres",
+        "de": "Drei Geschlechter",
+        "id": "Tiga gender",
+        "it": "Tre generi",
+        "ja": "3つの性別"
+      },
+      "gl2": {
+        "id": "Setiap kata benda bergender maskulin, feminin, atau netral, yang menentukan akhiran kata sifat dan kata kerja.",
+        "it": "Ogni nome è maschile, femminile o neutro, il che controlla le desinenze di aggettivi e verbi.",
+        "ja": "すべての名詞は男性、女性、または中性であり、それによって形容詞や動詞の語尾が決まります。"
+      }
     },
     {
       "topic": "No articles",
       "detail": "Ukrainian has no 'a' or 'the' — книга means 'a book' OR 'the book'.",
       "ex": "книга",
-      "exPron": "KNY-ha"
+      "exPron": "KNY-ha",
+      "gl": {
+        "ar": "لا توجد أدوات تعريف/تنكير.",
+        "zh": "没有冠词",
+        "fr": "Pas d'articles",
+        "de": "Keine Artikel",
+        "id": "Tanpa kata sandang",
+        "it": "Nessun articolo",
+        "ja": "冠詞なし"
+      },
+      "gl2": {
+        "id": "Bahasa Ukraina tidak memiliki kata sandang 'a' atau 'the' — книга berarti 'sebuah buku' ATAU 'buku itu'.",
+        "it": "L'ucraino non ha 'a' o 'the' — книга significa 'un libro' O 'il libro'.",
+        "ja": "ウクライナ語には「a」や「the」がありません。книга は「本」または「その本」を意味します。"
+      }
     },
     {
       "topic": "Seven cases",
       "detail": "Noun endings change with their role in the sentence — this is the core of the grammar.",
       "ex": "Nom / Gen / Dat / Acc / Inst / Loc / Voc",
-      "exPron": ""
+      "exPron": "",
+      "gl": {
+        "id": "Tujuh kasus",
+        "it": "Sette casi",
+        "ja": "7つの格"
+      },
+      "gl2": {
+        "id": "Akhiran kata benda berubah sesuai perannya dalam kalimat — ini adalah inti dari tata bahasanya.",
+        "it": "Le desinenze dei nomi cambiano con il loro ruolo nella frase — questo è il nucleo della grammatica.",
+        "ja": "文中の役割によって名詞の語尾が変化します。これが文法の核心です。"
+      }
     },
     {
       "topic": "Case example",
       "detail": "'Book' shifts endings by role: книга → книги → книгу, and so on.",
       "ex": "Я читаю книгу (I'm reading a book)",
-      "exPron": "ya chy-TA-yu KNY-hoo"
+      "exPron": "ya chy-TA-yu KNY-hoo",
+      "gl": {
+        "id": "Contoh kasus",
+        "it": "Esempio di caso",
+        "ja": "格変化の例"
+      },
+      "gl2": {
+        "id": "Akhiran kata 'Buku' berubah berdasarkan perannya: книга → книги → книгу, dan seterusnya.",
+        "it": "'Libro' cambia le desinenze in base al ruolo: книга → книги → книгу, e così via.",
+        "ja": "「Book」は役割によって語尾が変化します：книга → книги → книгу、など。"
+      }
     },
     {
       "topic": "Vocative case",
       "detail": "A special case just for addressing someone — the ending changes when you call to a person.",
       "ex": "Мамо! (Mom!) / Іване! (Ivan!)",
-      "exPron": "MA-mo / ee-VA-ne"
+      "exPron": "MA-mo / ee-VA-ne",
+      "gl": {
+        "id": "Kasus vokatif",
+        "it": "Caso vocativo",
+        "ja": "呼格"
+      },
+      "gl2": {
+        "id": "Kasus khusus untuk menyapa seseorang — akhiran kata berubah saat Anda memanggil seseorang.",
+        "it": "Un caso speciale solo per rivolgersi a qualcuno — la desinenza cambia quando ci si rivolge a una persona.",
+        "ja": "誰かに呼びかける時だけの特別な格（呼格）。人に呼びかける際に語尾が変化します。"
+      }
     },
     {
       "topic": "Verb aspect",
       "detail": "Verbs come in pairs: imperfective (ongoing) vs perfective (completed).",
       "ex": "робити / зробити (to do)",
-      "exPron": "ro-BY-ty / zro-BY-ty"
+      "exPron": "ro-BY-ty / zro-BY-ty",
+      "gl": {
+        "id": "Aspek kata kerja",
+        "it": "Aspetto verbale",
+        "ja": "動詞のアスペクト"
+      },
+      "gl2": {
+        "id": "Kata kerja berpasangan: imperfektif (sedang berlangsung) vs perfektif (selesai).",
+        "it": "I verbi si presentano in coppie: imperfettivo (in corso) vs perfettivo (completato).",
+        "ja": "動詞はペアで存在する：不完了体（進行中）と完了体（完了）。"
+      }
     },
     {
       "topic": "Verbs conjugate by person",
       "detail": "Verb endings change by person and number; the pronoun is often dropped.",
       "ex": "я знаю / ти знаєш (I know / you know)",
-      "exPron": "ya ZNA-yu / ty ZNA-yesh"
+      "exPron": "ya ZNA-yu / ty ZNA-yesh",
+      "gl": {
+        "id": "Kata kerja berkonjugasi berdasarkan persona",
+        "it": "I verbi si coniugano per persona",
+        "ja": "動詞は人称によって活用する"
+      },
+      "gl2": {
+        "id": "Akhiran kata kerja berubah berdasarkan persona dan jumlah; kata ganti sering kali dihilangkan.",
+        "it": "Le desinenze verbali cambiano per persona e numero; il pronome è spesso omesso.",
+        "ja": "動詞の語尾は人称と数によって変化し、代名詞はしばしば省略される。"
+      }
     },
     {
       "topic": "Adjective agreement",
       "detail": "Adjectives agree with their noun in gender, number, and case.",
       "ex": "гарний дім / гарна квітка",
-      "exPron": "HAR-nyy deem / HAR-na KVEET-ka"
+      "exPron": "HAR-nyy deem / HAR-na KVEET-ka",
+      "gl": {
+        "id": "Penyesuaian kata sifat",
+        "it": "Accordo dell'aggettivo",
+        "ja": "形容詞の一致"
+      },
+      "gl2": {
+        "id": "Kata sifat menyesuaikan dengan kata bendanya dalam hal gender, jumlah, dan kasus.",
+        "it": "Gli aggettivi concordano con il loro nome in genere, numero e caso.",
+        "ja": "形容詞は修飾する名詞の性・数・格に一致します。"
+      }
     },
     {
       "topic": "No 'to be' in present",
       "detail": "There is no spoken 'am/is/are' in the present tense — it's simply left out.",
       "ex": "Я студент (I am a student)",
-      "exPron": "ya stoo-DENT"
+      "exPron": "ya stoo-DENT",
+      "gl": {
+        "id": "Tanpa 'to be' dalam bentuk present",
+        "it": "Nessun 'essere' al presente.",
+        "ja": "現在形に「to be」動詞はない"
+      },
+      "gl2": {
+        "id": "Tidak ada pelafalan 'am/is/are' dalam present tense — kata tersebut langsung ditiadakan.",
+        "it": "Non c'è 'sono/è' parlato al presente — viene semplicemente omesso.",
+        "ja": "現在形では「am/is/are」は発音されません。単に省略されます。"
+      }
     },
     {
       "topic": "Formal vs informal you",
       "detail": "ти = informal (friends, family); ви = formal and plural (strangers, elders). Default to ви.",
       "ex": "ти / ви",
-      "exPron": "ty / vy"
+      "exPron": "ty / vy",
+      "gl": {
+        "id": "'Kamu' formal vs informal",
+        "it": "Tu formale vs informale",
+        "ja": "フォーマルとインフォーマルの『あなた』"
+      },
+      "gl2": {
+        "id": "ти = informal (teman, keluarga); ви = formal dan jamak (orang asing, orang tua). Gunakan ви secara default.",
+        "it": "ти = informale (amici, famiglia); ви = formale e plurale (sconosciuti, anziani). Predefinito: ви."
+      }
     }
   ],
   "expressions": [
@@ -4127,7 +4473,7 @@
         "hi": "कितनी शर्म की बात है",
         "id": "Sayang sekali",
         "it": "Che vergogna",
-        "ja": "残念だ",
+        "ja": "なんて残念だ",
         "ko": "정말 안타깝네요",
         "pt": "Que pena",
         "ru": "Какая жалость",
@@ -4283,7 +4629,7 @@
         "hi": "स्वागत",
         "id": "Selamat datang",
         "it": "Benvenuto",
-        "ja": "いらっしゃいませ",
+        "ja": "ようこそ",
         "ko": "환영",
         "pt": "Bem-vindo",
         "ru": "Добро пожаловать",
@@ -4700,31 +5046,64 @@
       "en": "Cool! / awesome!",
       "t": "Круто!",
       "pron": "KROO-to",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Keren! / Luar biasa!",
+        "it": "Bello! / Fantastico!",
+        "ja": "かっこいい！ / 最高！"
+      }
     },
     {
       "en": "Never mind / forget it",
       "t": "Забий",
       "pron": "za-BYY",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "ar": "لا عليك / انسَ الأمر",
+        "zh": "没关系 / 算了吧",
+        "fr": "Laisse tomber / Oublie ça",
+        "de": "Schon gut / Vergiss es",
+        "id": "Lupakan saja / Tidak apa-apa",
+        "it": "Non importa / dimentica.",
+        "ja": "気にしないで / 忘れて"
+      }
     },
     {
       "en": "How's it going?",
       "t": "Як справи?",
       "pron": "yak SPRA-vy",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "ar": "كيف تسير الأمور؟",
+        "zh": "怎么样？",
+        "fr": "Comment ça va ?",
+        "de": "Wie läuft's?",
+        "id": "Bagaimana kabarmu?",
+        "it": "Come va?",
+        "ja": "調子はどう？"
+      }
     },
     {
       "en": "Damn it!",
       "t": "Бля!",
       "pron": "blya",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Sialan!",
+        "it": "Maledizione!",
+        "ja": "ちくしょう！ / くそっ！"
+      }
     },
     {
       "en": "Go to hell!",
       "t": "Йди до біса!",
       "pron": "ydy do BEE-sa",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Pergi ke neraka!",
+        "it": "Vai all'inferno!",
+        "ja": "地獄に落ちろ！"
+      }
     }
   ],
   "questions": [
@@ -4783,7 +5162,7 @@
         "hi": "बाथरूम कहां है?",
         "id": "Di mana kamar mandinya?",
         "it": "Dov'è il bagno?",
-        "ja": "化粧室はどこですか？",
+        "ja": "お手洗いはどこですか？",
         "ko": "화장실은 어디에 있나요?",
         "pt": "Onde fica o banheiro?",
         "ru": "Где здесь ванная комната?",
@@ -4822,7 +5201,7 @@
         "hi": "कहाँ है...?",
         "id": "Di mana...?",
         "it": "Dov'è...?",
-        "ja": "…はどこにありますか？",
+        "ja": "〜はどこですか？",
         "ko": "…는 어디에 있나요?",
         "pt": "Onde está...?",
         "ru": "Где находится...?",
@@ -4939,7 +5318,7 @@
         "hi": "ये वक़्त क्या है?",
         "id": "Jam berapa sekarang?",
         "it": "Che ora è?",
-        "ja": "今何時ですか？",
+        "ja": "何時ですか？",
         "ko": "지금 몇 시예요?",
         "pt": "Que horas são?",
         "ru": "Который сейчас час?",
@@ -5134,7 +5513,7 @@
         "hi": "मुझे टैक्सी कहां मिल सकती है?",
         "id": "Di mana saya bisa mendapatkan taksi?",
         "it": "Dove posso prendere un taxi?",
-        "ja": "タクシーはどこでつかまりますか？",
+        "ja": "タクシーはどこで捕まえられますか？",
         "ko": "택시는 어디서 탈 수 있나요?",
         "pt": "Onde posso pegar um táxi?",
         "ru": "Где я могу поймать такси?",
@@ -5173,7 +5552,7 @@
         "hi": "कृपया बिल दें?",
         "id": "Minta tagihannya?",
         "it": "Il conto, per favore?",
-        "ja": "お会計をお願いします。",
+        "ja": "お会計お願いしますか？",
         "ko": "계산서 주세요.",
         "pt": "A conta, por favor?",
         "ru": "Счёт, пожалуйста?",
@@ -5290,7 +5669,7 @@
         "hi": "तुम्हारा नाम क्या है?",
         "id": "Siapa namamu?",
         "it": "Come ti chiami?",
-        "ja": "あなたの名前は何ですか？",
+        "ja": "お名前は何ですか？",
         "ko": "이름이 뭐에요?",
         "pt": "Qual o seu nome?",
         "ru": "Как тебя зовут?",
@@ -5368,7 +5747,7 @@
         "hi": "बस स्टेशन कहाँ है?",
         "id": "Di mana stasiun busnya?",
         "it": "Dov'è la stazione degli autobus?",
-        "ja": "バスターミナルはどこですか？",
+        "ja": "バス停はどこですか？",
         "ko": "버스 정류장은 어디에 있나요?",
         "pt": "Onde fica a rodoviária?",
         "ru": "Где находится автовокзал?",
@@ -5446,7 +5825,7 @@
         "hi": "आपका क्या सुझाव हैं?",
         "id": "Apa yang kamu rekomendasikan?",
         "it": "Cosa mi consigli?",
-        "ja": "おすすめは何ですか？",
+        "ja": "何をおすすめしますか？",
         "ko": "추천 메뉴가 무엇인가요?",
         "pt": "O que você recomenda?",
         "ru": "Что вы порекомендуете?",

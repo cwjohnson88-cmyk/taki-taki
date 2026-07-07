@@ -15380,7 +15380,7 @@
         "hi": "मुर्गा",
         "id": "ayam",
         "it": "pollo",
-        "ja": "チキン",
+        "ja": "鶏肉",
         "ko": "닭",
         "pt": "frango",
         "ru": "курица",
@@ -15540,7 +15540,7 @@
         "hi": "फल",
         "id": "buah",
         "it": "frutta",
-        "ja": "フルーツ",
+        "ja": "果物",
         "ko": "과일",
         "pt": "fruta",
         "ru": "фрукты",
@@ -15980,7 +15980,7 @@
         "hi": "वहाँ",
         "id": "di sana",
         "it": "lì / là",
-        "ja": "そこには",
+        "ja": "そこに",
         "ko": "거기",
         "pt": "lá",
         "ru": "там",
@@ -16260,7 +16260,7 @@
         "hi": "होना",
         "id": "adalah / berada",
         "it": "essere",
-        "ja": "である",
+        "ja": "〜である",
         "ko": "장차 ~ 가 되는",
         "pt": "ser",
         "ru": "быть",
@@ -16340,7 +16340,7 @@
         "hi": "पैदल जाना",
         "id": "pergi (jalan kaki)",
         "it": "andare (a piedi)",
-        "ja": "（徒歩で）行く",
+        "ja": "行く（徒歩で）",
         "ko": "걸어서 가다",
         "pt": "ir (a pé)",
         "ru": "идти (пешком)",
@@ -16580,7 +16580,7 @@
         "hi": "दोस्त",
         "id": "teman",
         "it": "amico",
-        "ja": "友人",
+        "ja": "友達",
         "ko": "친구",
         "pt": "amigo",
         "ru": "друг",
@@ -16820,7 +16820,7 @@
         "hi": "अंगूर",
         "id": "anggur",
         "it": "uva",
-        "ja": "グレープ",
+        "ja": "ぶどう",
         "ko": "포도",
         "pt": "uva",
         "ru": "виноград",
@@ -16900,7 +16900,7 @@
         "hi": "स्ट्रॉबेरी",
         "id": "stroberi",
         "it": "fragola",
-        "ja": "いちご",
+        "ja": "イチゴ",
         "ko": "딸기",
         "pt": "morango",
         "ru": "клубника",
@@ -17380,7 +17380,7 @@
         "hi": "साँप",
         "id": "ular",
         "it": "serpente",
-        "ja": "蛇",
+        "ja": "ヘビ",
         "ko": "뱀",
         "pt": "cobra",
         "ru": "змея",
@@ -17931,156 +17931,372 @@
       "en": "cool / awesome",
       "t": "круто",
       "pron": "KROO-ta",
-      "ex": "Это круто"
+      "ex": "Это круто",
+      "gl": {
+        "id": "keren / luar biasa",
+        "it": "figo / fantastico",
+        "ja": "かっこいい / すごい"
+      }
     },
     {
       "deck": "Slang",
       "en": "cool / great",
       "t": "клёво",
       "pron": "KLYO-va",
-      "ex": "Как клёво"
+      "ex": "Как клёво",
+      "gl": {
+        "id": "keren / hebat",
+        "it": "figo / fantastico",
+        "ja": "かっこいい / 素晴らしい"
+      }
     },
     {
       "deck": "Slang",
       "en": "dude / guy",
       "t": "чувак",
       "pron": "chu-VAK",
-      "ex": "Эй, чувак"
+      "ex": "Эй, чувак",
+      "gl": {
+        "id": "bung / pria",
+        "it": "amico / ragazzo",
+        "ja": "おい / やつ"
+      }
     },
     {
       "deck": "Slang",
       "en": "money / cash",
       "t": "бабки",
       "pron": "BAB-ki",
-      "ex": "Нет бабок"
+      "ex": "Нет бабок",
+      "gl": {
+        "id": "uang / tunai",
+        "it": "denaro / contanti"
+      }
     },
     {
       "deck": "Slang",
       "en": "fine / ok",
       "t": "норм",
       "pron": "norm",
-      "ex": "Всё норм"
+      "ex": "Всё норм",
+      "gl": {
+        "id": "baik / oke",
+        "it": "bene / ok",
+        "ja": "大丈夫 / オーケー"
+      }
     },
     {
       "deck": "Slang",
       "en": "to party / hang out",
       "t": "тусить",
       "pron": "tu-SEET",
-      "ex": "Идём тусить"
+      "ex": "Идём тусить",
+      "gl": {
+        "id": "pesta / nongkrong",
+        "it": "fare festa / uscire",
+        "ja": "パーティーをする / 遊ぶ"
+      }
     },
     {
       "deck": "Slang",
       "en": "forget it / never mind",
       "t": "забей",
       "pron": "za-BEY",
-      "ex": "Да забей"
+      "ex": "Да забей",
+      "gl": {
+        "id": "lupakan saja / sudahlah",
+        "it": "lascia perdere / non importa",
+        "ja": "もういい / 気にしないで"
+      }
     },
     {
       "deck": "Slang",
       "en": "wow / no way",
       "t": "офигеть",
       "pron": "a-fi-GYET",
-      "ex": "Офигеть!"
+      "ex": "Офигеть!",
+      "gl": {
+        "id": "wow / tidak mungkin",
+        "it": "wow / non ci credo"
+      }
     },
     {
       "deck": "Slang",
       "en": "pleasure / bliss",
       "t": "кайф",
       "pron": "kaif",
-      "ex": "Полный кайф"
+      "ex": "Полный кайф",
+      "gl": {
+        "id": "kesenangan / kebahagiaan",
+        "it": "piacere / beatitudine",
+        "ja": "喜び / 至福"
+      }
     },
     {
       "deck": "Slang",
       "en": "bro",
       "t": "братан",
       "pron": "bra-TAN",
-      "ex": "Здорово, братан"
+      "ex": "Здорово, братан",
+      "gl": {
+        "id": "bro / bung",
+        "it": "fratello",
+        "ja": "兄弟"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "fuck / damn (lit. whore)",
       "t": "блядь",
       "pron": "blyat",
-      "ex": "Блядь!"
+      "ex": "Блядь!",
+      "gl": {
+        "id": "sialan / brengsek (harfiah: jalang)",
+        "it": "cazzo / dannazione (lett. puttana)",
+        "ja": "クソ / くそったれ（文字通り、売春婦）"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "bitch / damn",
       "t": "сука",
       "pron": "SOO-ka",
-      "ex": "Вот сука"
+      "ex": "Вот сука",
+      "gl": {
+        "id": "jalang / sialan",
+        "it": "stronza / dannazione",
+        "ja": "クソ／ちくしょう"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "fucked up / disaster",
       "t": "пиздец",
       "pron": "pizd-YETS",
-      "ex": "Полный пиздец"
+      "ex": "Полный пиздец",
+      "gl": {
+        "id": "kacau balau / bencana",
+        "it": "incasinato / disastro",
+        "ja": "めちゃくちゃ / 災害"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "dick",
       "t": "хуй",
       "pron": "khuy",
-      "ex": "Иди на хуй"
+      "ex": "Иди на хуй",
+      "gl": {
+        "id": "penis",
+        "it": "cazzo",
+        "ja": "ちんちん / 陰茎"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "to fuck",
       "t": "ебать",
       "pron": "ye-BAT",
-      "ex": "Ебать!"
+      "ex": "Ебать!",
+      "gl": {
+        "id": "bercinta",
+        "it": "fare sesso",
+        "ja": "クソする"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "shit",
       "t": "говно",
       "pron": "gav-NO",
-      "ex": "Полное говно"
+      "ex": "Полное говно",
+      "gl": {
+        "id": "sial",
+        "it": "merda",
+        "ja": "くそ"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "asshole",
       "t": "мудак",
       "pron": "mu-DAK",
-      "ex": "Вот мудак"
+      "ex": "Вот мудак",
+      "gl": {
+        "id": "bajingan",
+        "it": "stronzo",
+        "ja": "嫌な奴"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "darn (mild euphemism)",
       "t": "блин",
       "pron": "blin",
-      "ex": "Блин!"
+      "ex": "Блин!",
+      "gl": {
+        "id": "sial (eufemisme ringan)",
+        "it": "cavolo (eufemismo leggero)",
+        "ja": "しまった（軽い婉曲表現）"
+      }
     }
   ],
   "culture": [
     {
       "topic": "ты vs. вы",
-      "tip": "Use вы (formal 'you') with strangers, elders, and officials; ты only with friends, family, and children. Starting with вы is always safe and polite."
+      "tip": "Use вы (formal 'you') with strangers, elders, and officials; ты only with friends, family, and children. Starting with вы is always safe and polite.",
+      "gl": {
+        "ar": "ты مقابل вы",
+        "zh": "ты 对比 вы",
+        "fr": "ты vs. вы",
+        "de": "ты vs. вы",
+        "id": "ты vs. вы",
+        "it": "ты vs. вы"
+      },
+      "gl2": {
+        "ar": "استخدم вы (صيغة \"أنت\" الرسمية) مع الغرباء، كبار السن، والمسؤولين؛ ты فقط مع الأصدقاء، العائلة، والأطفال. البدء بـ вы آمن ومهذب دائمًا.",
+        "zh": "对陌生人、长辈和官员使用“вы”（正式的“您”）；“ты”仅用于朋友、家人和孩子。先用“вы”总是最保险、最礼貌的。",
+        "fr": "Utilisez 'вы' (le 'vous' formel) avec les inconnus, les aînés et les officiels ; 'ты' uniquement avec les amis, la famille et les enfants. Commencer par 'вы' est toujours sûr et poli.",
+        "de": "Benutze вы (formal 'Sie') mit Fremden, Älteren und Beamten; ты nur mit Freunden, Familie und Kindern. Mit вы anzufangen ist immer sicher und höflich.",
+        "id": "Gunakan вы ('kamu' formal) dengan orang asing, orang tua, dan pejabat; ты hanya dengan teman, keluarga, dan anak-anak. Memulai dengan вы selalu aman dan sopan.",
+        "it": "Usa вы (il 'tu' formale) con estranei, anziani e funzionari; ты solo con amici, famiglia e bambini. Iniziare con вы è sempre sicuro ed educato.",
+        "ja": "見知らぬ人、年長者、役人には丁寧な「вы」を使い、友人、家族、子供には「ты」のみを使います。「вы」から始めるのが常に安全で丁寧です。"
+      }
     },
     {
       "topic": "Don't smile at strangers",
-      "tip": "A neutral face in public is normal — Russians smile when there's a real reason. Constant smiling at strangers can seem fake. Warmth opens up once you're acquainted."
+      "tip": "A neutral face in public is normal — Russians smile when there's a real reason. Constant smiling at strangers can seem fake. Warmth opens up once you're acquainted.",
+      "gl": {
+        "ar": "لا تبتسم للغرباء",
+        "zh": "不要对陌生人微笑",
+        "fr": "Ne souriez pas aux inconnus",
+        "de": "Fremde nicht anlächeln",
+        "id": "Jangan tersenyum pada orang asing",
+        "it": "Non sorridere agli sconosciuti",
+        "ja": "知らない人に微笑みかけないでください"
+      },
+      "gl2": {
+        "ar": "الوجه المحايد في الأماكن العامة أمر طبيعي — الروس يبتسمون عندما يكون هناك سبب حقيقي. الابتسام المستمر للغرباء قد يبدو مصطنعًا. الدفء يظهر بمجرد التعارف.",
+        "zh": "在公共场合保持面无表情是正常的 — 俄罗斯人只在有真正理由时才微笑。对陌生人一直微笑可能显得虚伪。一旦熟悉后，热情就会展现出来。",
+        "fr": "Un visage neutre en public est normal — les Russes ne sourient que s'il y a une vraie raison. Sourire constamment aux inconnus peut sembler faux. La chaleur humaine se révèle une fois qu'on se connaît.",
+        "de": "Ein neutraler Gesichtsausdruck in der Öffentlichkeit ist normal – Russen lächeln nur, wenn es einen echten Grund gibt. Ständiges Lächeln gegenüber Fremden kann unaufrichtig wirken. Herzlichkeit zeigt sich, sobald man sich kennt.",
+        "hi": "सार्वजनिक रूप से एक तटस्थ चेहरा सामान्य है — रूसी लोग तब मुस्कुराते हैं जब कोई वास्तविक कारण होता है। अजनबियों पर लगातार मुस्कुराना नकली लग सकता है। एक बार जब आप परिचित हो जाते हैं तो गर्मजोशी खुल जाती है।",
+        "id": "Ekspresi wajah datar di tempat umum adalah hal biasa — orang Rusia hanya tersenyum jika ada alasan jelas. Terlalu sering tersenyum pada orang asing bisa dianggap tidak tulus. Kehangatan akan terasa setelah saling mengenal.",
+        "it": "Un'espressione neutra in pubblico è normale — i russi sorridono quando c'è un vero motivo. Sorridere costantemente agli sconosciuti può sembrare finto. Il calore si manifesta una volta che ci si conosce.",
+        "ja": "公共の場では無表情が普通です。ロシア人は本当に理由がある時だけ微笑みます。見知らぬ人に常に笑顔でいると、作り笑いに見えてしまいます。親しくなれば温かく接してくれます。"
+      }
     },
     {
       "topic": "Greetings",
-      "tip": "Men shake hands firmly (but never across a doorway — it's bad luck). Say Здравствуйте (zdra-stvooy-tye) to be polite, Привет (pree-VYET) with friends."
+      "tip": "Men shake hands firmly (but never across a doorway — it's bad luck). Say Здравствуйте (zdra-stvooy-tye) to be polite, Привет (pree-VYET) with friends.",
+      "gl": {
+        "ar": "تحيات",
+        "zh": "问候语",
+        "fr": "Salutations",
+        "de": "Grüße",
+        "id": "Salam",
+        "it": "Saluti",
+        "ja": "挨拶"
+      },
+      "gl2": {
+        "ar": "يصافح الرجال بحزم (ولكن لا تصافح أبدًا عبر عتبة الباب — إنه يجلب سوء الحظ). قل Здравствуйте (zdra-stvooy-tye) لتكون مهذبًا، و Привет (pree-VYET) مع الأصدقاء.",
+        "zh": "男士握手要坚定（但绝不要隔着门槛握手——这会带来厄运）。说 Здравствуйте (zdra-stvooy-tye) 表示礼貌，和朋友说 Привет (pree-VYET)。",
+        "fr": "Les hommes se serrent la main fermement (mais jamais sur le seuil d'une porte — cela porte malheur). Dites Здравствуйте (zdra-stvooy-tye) pour être poli, et Привет (pree-VYET) avec des amis.",
+        "de": "Männer geben sich fest die Hand (aber nie über eine Türschwelle hinweg – das bringt Unglück). Sag höflich Здравствуйте (zdra-stvooy-tye) oder Привет (pree-VYET) zu Freunden.",
+        "id": "Pria berjabat tangan dengan erat (tetapi jangan pernah di ambang pintu — itu membawa sial). Ucapkan Здравствуйте (zdra-stvooy-tye) agar sopan, atau Привет (pree-VYET) dengan teman.",
+        "it": "Gli uomini si stringono la mano con fermezza (ma mai attraverso una porta — porta sfortuna). Dì Здравствуйте (zdra-stvooy-tye) per essere educato, Привет (pree-VYET) con gli amici.",
+        "ja": "男性はしっかりと握手を交わします（ただし、ドアの敷居越しに握手するのは縁起が悪いとされています）。丁寧にするには「Здравствуйте（ズドラーストヴィチェ）」、友達同士なら「Привет（プリヴィエト）」と言いましょう。"
+      }
     },
     {
       "topic": "Shoes off indoors",
-      "tip": "Always remove your shoes when entering someone's home. You'll usually be offered тапочки (tapochki) — house slippers."
+      "tip": "Always remove your shoes when entering someone's home. You'll usually be offered тапочки (tapochki) — house slippers.",
+      "gl": {
+        "ar": "اخلع الأحذية في الداخل",
+        "zh": "室内脱鞋",
+        "fr": "Pas de chaussures à l'intérieur",
+        "de": "Schuhe aus im Haus",
+        "id": "Lepas sepatu di dalam ruangan",
+        "it": "Scarpe tolte in casa",
+        "ja": "室内では靴を脱ぐ"
+      },
+      "gl2": {
+        "ar": "دائمًا اخلع حذائك عند دخول منزل شخص ما. عادةً ما سيُعرض عليك тапочки (tapochki) — نعال منزلية.",
+        "zh": "进入他人家中时务必脱鞋。通常会有人给你提供тапочки (tapochki)——拖鞋。",
+        "fr": "Retirez toujours vos chaussures en entrant chez quelqu'un. On vous proposera généralement des тапочки (tapochki) — des chaussons d'intérieur.",
+        "de": "Zieh immer die Schuhe aus, wenn du eine Wohnung betrittst. Meistens werden dir тапочки (tapochki) – Hausschuhe – angeboten.",
+        "hi": "हमेशा अपने जूते उतारें जब किसी के घर में प्रवेश करें। आपको आमतौर पर тапочки (टैपोचकी) — घर के चप्पल — की पेशकश की जाएगी।",
+        "id": "Selalu lepas sepatumu saat memasuki rumah seseorang. Biasanya kamu akan ditawari тапочки (tapochki) — sandal rumah.",
+        "it": "Togli sempre le scarpe quando entri in casa di qualcuno. Di solito ti verranno offerte тапочки (tapochki) — pantofole.",
+        "ja": "人の家に入る時は必ず靴を脱いでください。通常は「тапочки（タポチキ）」という室内用スリッパを勧められます。"
+      }
     },
     {
       "topic": "Bringing a gift",
-      "tip": "Invited to a home? Bring chocolates, wine, or flowers — but an ODD number of flowers. Even numbers are only for funerals."
+      "tip": "Invited to a home? Bring chocolates, wine, or flowers — but an ODD number of flowers. Even numbers are only for funerals.",
+      "gl": {
+        "ar": "إحضار هدية",
+        "zh": "带礼物",
+        "fr": "Apporter un cadeau",
+        "de": "Ein Geschenk mitbringen",
+        "hi": "उपहार लाना",
+        "id": "Membawa hadiah",
+        "it": "Portare un regalo",
+        "ja": "手土産の持参"
+      },
+      "gl2": {
+        "ar": "هل دُعيت إلى منزل؟ أحضر شوكولاتة أو نبيذًا أو زهورًا — ولكن عددًا فرديًا من الزهور. الأعداد الزوجية مخصصة للجنازات فقط.",
+        "zh": "受邀到家中做客？带巧克力、葡萄酒或鲜花——但鲜花数量要是单数。偶数只用于葬礼。",
+        "fr": "Invité chez quelqu'un ? Apportez des chocolats, du vin ou des fleurs — mais un nombre IMPAIR de fleurs. Les nombres pairs sont réservés aux obsèques.",
+        "de": "Eingeladen? Bring Pralinen, Wein oder Blumen mit – aber eine UNGERADE Anzahl an Blumen. Gerade Zahlen sind nur für Beerdigungen.",
+        "id": "Diundang ke rumah seseorang? Bawalah cokelat, anggur, atau bunga — tetapi dalam jumlah GANJIL. Jumlah genap hanya untuk pemakaman.",
+        "it": "Invitato a casa? Porta cioccolatini, vino o fiori — ma un numero DISPARI di fiori. I numeri pari sono solo per i funerali.",
+        "ja": "家に招待されましたか？チョコレート、ワイン、または花を持参しましょう。ただし、花は奇数本にします。偶数本はお葬式用です。"
+      }
     },
     {
       "topic": "Patronymics",
-      "tip": "Formal address is first name + patronymic (father's name), e.g. Иван Иванович — not 'Mr.'. It shows respect."
+      "tip": "Formal address is first name + patronymic (father's name), e.g. Иван Иванович — not 'Mr.'. It shows respect.",
+      "gl": {
+        "ar": "أسماء الأبوة",
+        "zh": "父名",
+        "fr": "Patronymes",
+        "de": "Vatersnamen",
+        "id": "Patronimik",
+        "it": "Patronimici",
+        "ja": "父称"
+      },
+      "gl2": {
+        "ar": "الخطاب الرسمي هو الاسم الأول + اسم الأب (اسم الوالد)، مثل Иван Иванович — وليس 'السيد'. هذا يظهر الاحترام.",
+        "zh": "正式称呼是名字 + 父称（父亲的名字），例如 Иван Иванович ——而不是“先生”。这表示尊重。",
+        "fr": "L'adresse formelle utilise le prénom + le patronyme (nom du père), ex. Иван Иванович — pas « M. ». C'est une marque de respect.",
+        "de": "Die formelle Anrede ist Vorname + Vatersname, z. B. Иван Иванович – nicht „Herr“. Das zeigt Respekt.",
+        "id": "Sapaan formal menggunakan nama depan + patronimik (nama ayah), contoh: Иван Иванович — bukan 'Tuan'. Ini menunjukkan rasa hormat.",
+        "it": "L'appellativo formale è nome + patronimico (nome del padre), ad es. Иван Иванович — non 'Signore'. Mostra rispetto.",
+        "ja": "丁寧な呼び方は『ファーストネーム ＋ 父称（父親の名前）』です（例：Иван Иванович）。『〜さん（Mr.）』は使いません。これで敬意を表します。"
+      }
     },
     {
       "topic": "Toasts",
-      "tip": "Drinks (especially vodka) come with toasts. A common one is За здоровье! (za zda-ROH-vye — 'to health')."
+      "tip": "Drinks (especially vodka) come with toasts. A common one is За здоровье! (za zda-ROH-vye — 'to health').",
+      "gl": {
+        "ar": "أنخاب",
+        "zh": "祝酒词",
+        "fr": "Toasts",
+        "de": "Trinksprüche",
+        "id": "Ucapan bersulang",
+        "it": "Brindisi",
+        "ja": "乾杯の言葉"
+      },
+      "gl2": {
+        "ar": "المشروبات (خاصة الفودكا) تُقدم مع أنخاب. أحدها الشائع هو За здоровье! (za zda-ROH-vye — 'في صحتك').",
+        "zh": "饮酒（尤其是伏特加）时常伴有祝酒词。常见的有 За здоровье! (za zda-ROH-vye — “为了健康！”)。",
+        "fr": "Les boissons (surtout la vodka) s'accompagnent de toasts. Un toast courant est За здоровье ! (za zda-ROH-vye — « à votre santé »).",
+        "de": "Getränke (besonders Wodka) werden mit Trinksprüchen serviert. Ein häufiger ist За здоровье! (za zda-ROH-vye – „Auf die Gesundheit!“).",
+        "id": "Minum-minum (terutama vodka) biasanya disertai dengan bersulang. Ucapan yang umum adalah За здоровье! (za zda-ROH-vye — 'untuk kesehatan').",
+        "it": "Le bevande (specialmente la vodka) sono accompagnate da brindisi. Uno comune è За здоровье! (za zda-ROH-vye — 'alla salute').",
+        "ja": "お酒（特にウォッカ）には乾杯の音頭がつきものです。一般的なのは『За здоровье!（ザ・ズダローヴィエ — 「健康のために」）』です。"
+      }
     }
   ],
   "pronunciation": [
@@ -18088,55 +18304,143 @@
       "sound": "Stress",
       "desc": "One syllable per word is stressed (longer & louder). It's unpredictable and can change meaning, so learn it per word.",
       "ex": "замо́к (lock) vs за́мок (castle)",
-      "exPron": "za-MOK / ZA-mak"
+      "exPron": "za-MOK / ZA-mak",
+      "gl": {
+        "ar": "يتم التشديد على مقطع واحد في كل كلمة (أطول وأعلى صوتًا). إنه غير متوقع ويمكن أن يغير المعنى، لذا تعلمه لكل كلمة.",
+        "zh": "每个词有一个音节重读（更长更响）。这是不可预测的，并且可以改变意义，所以请逐词学习。",
+        "fr": "Une seule syllabe par mot est accentuée (plus longue et plus forte). C'est imprévisible et cela peut changer le sens, apprenez-la donc pour chaque mot.",
+        "de": "Pro Wort wird eine Silbe betont (länger & lauter). Dies ist unvorhersehbar und kann die Bedeutung verändern, lerne es also für jedes Wort einzeln.",
+        "id": "Satu suku kata per kata diberi penekanan (lebih panjang & keras). Penekanan ini tidak dapat diprediksi dan dapat mengubah makna, jadi pelajari per kata.",
+        "it": "Una sillaba per parola è accentata (più lunga e più forte). È imprevedibile e può cambiare significato, quindi imparala per parola.",
+        "ja": "単語ごとに1つの音節が強く（長く、大きく）発音されます。規則性がなく、意味が変わることもあるため、単語ごとに覚えましょう。"
+      }
     },
     {
       "sound": "Vowel reduction",
       "desc": "An unstressed 'о' is pronounced like 'a'.",
       "ex": "молоко (milk)",
-      "exPron": "ma-la-KOH"
+      "exPron": "ma-la-KOH",
+      "gl": {
+        "ar": "حرف 'о' غير المشدد يُنطق كـ 'أ'.",
+        "zh": "不重读的“о”发音像“a”。",
+        "fr": "Un « о » non accentué se prononce comme un « a ».",
+        "de": "Ein unbetontes „о“ wird wie „a“ ausgesprochen.",
+        "hi": "एक अनस्ट्रेस्ड 'о' का उच्चारण 'ए' की तरह होता है।",
+        "id": "Huruf 'о' yang tidak ditekankan diucapkan seperti 'a'.",
+        "it": "Una 'o' non accentata si pronuncia come 'a'.",
+        "ja": "アクセントのない「о」は「ア」のように発音されます。"
+      }
     },
     {
       "sound": "ы",
       "desc": "A hard 'i' made with the tongue pulled back — no English equivalent.",
       "ex": "ты (you)",
-      "exPron": "ty"
+      "exPron": "ty",
+      "gl": {
+        "ar": "صوت 'إي' صعب يتم نطقه بسحب اللسان للخلف — لا يوجد مقابل له في الإنجليزية.",
+        "zh": "舌头后缩发出的硬“i”音 — 英语中没有对应的音。",
+        "fr": "Un « i » dur prononcé avec la langue reculée — pas d'équivalent en français.",
+        "de": "Ein hartes „i“, das mit zurückgezogener Zunge gesprochen wird – ohne deutsches Äquivalent.",
+        "hi": "जीभ को पीछे खींचकर बनाई गई एक कठिन 'i' — कोई अंग्रेजी समकक्ष नहीं।",
+        "id": "Bunyi 'i' keras dengan lidah ditarik ke belakang — tidak ada padanannya dalam bahasa Inggris.",
+        "it": "Una 'i' dura pronunciata con la lingua tirata indietro — nessun equivalente in inglese.",
+        "ja": "舌を後ろに引いて発音する硬い「i」の音。英語に相当する音はありません。"
+      }
     },
     {
       "sound": "Р",
       "desc": "A rolled/trilled r — the tongue tip vibrates.",
       "ex": "рыба (fish)",
-      "exPron": "RY-ba"
+      "exPron": "RY-ba",
+      "gl": {
+        "ar": "راء مدحرجة/مرعشة — طرف اللسان يهتز.",
+        "zh": "卷舌/颤音 r — 舌尖颤动。",
+        "fr": "Un r roulé — le bout de la langue vibre.",
+        "de": "Ein gerolltes r – die Zungenspitze vibriert.",
+        "hi": "एक रोल्ड/ट्रिल्ड r — जीभ की नोक कंपन करती है।",
+        "id": "Bunyi r bergetar — ujung lidah digetarkan.",
+        "it": "Una 'r' arrotata/vibrante — la punta della lingua vibra.",
+        "ja": "巻き舌の「r」の音。舌先を振動させます。"
+      }
     },
     {
       "sound": "Х",
       "desc": "A raspy 'kh' from the throat, like Scottish 'loch'.",
       "ex": "хлеб (bread)",
-      "exPron": "khlyep"
+      "exPron": "khlyep",
+      "gl": {
+        "ar": "صوت 'خ' خشن من الحنجرة، مثل 'loch' الاسكتلندية.",
+        "zh": "喉咙发出的沙哑“kh”音，像苏格兰语“loch”。",
+        "fr": "Un « kh » râpeux venant de la gorge, comme la jota espagnole ou la fin de « loch ».",
+        "de": "Ein kehliges, raues „kh“, wie das „ch“ in „Bach“.",
+        "hi": "गले से एक खुरदरी 'kh' आवाज़, स्कॉटिश 'loch' की तरह।",
+        "id": "Bunyi serak 'kh' dari tenggorokan, seperti 'loch' dalam bahasa Skotlandia.",
+        "it": "Una 'kh' rauca dalla gola, come nello scozzese 'loch'.",
+        "ja": "スコットランド語の「loch」のような、喉から出すかすれた「kh」の音。"
+      }
     },
     {
       "sound": "Ж and Ш",
       "desc": "Always hard 'zh' (measure) and 'sh'.",
       "ex": "жара / шапка",
-      "exPron": "zha-RA / SHAP-ka"
+      "exPron": "zha-RA / SHAP-ka",
+      "gl": {
+        "ar": "صوت 'ج' قاسية (كما في كلمة 'measure') و 'ش'.",
+        "zh": "总是发硬音“zh”（如measure）和“sh”。",
+        "fr": "Toujours un « zh » dur (comme dans « measure » en anglais) et « sh ».",
+        "de": "Immer hartes „zh“ (wie in „measure“) und „sh“.",
+        "hi": "हमेशा कठोर 'झ' (माप) और 'श'।",
+        "id": "Selalu berbunyi 'zh' tebal (seperti pada 'measure') dan 'sh'.",
+        "it": "Sempre 'zh' duro (measure) e 'sh'.",
+        "ja": "常に強い「zh」（measureのsの音）と「sh」の音になります。"
+      }
     },
     {
       "sound": "Soft sign ь",
       "desc": "Softens (palatalizes) the consonant before it — a slight 'y' touch.",
       "ex": "день (day)",
-      "exPron": "dyen"
+      "exPron": "dyen",
+      "gl": {
+        "ar": "يلطّف (يُحوّل إلى حنكي) الحرف الساكن الذي يسبقه — لمسة 'ي' خفيفة.",
+        "zh": "软化（腭化）前面的辅音——带有一点“y”的音。",
+        "fr": "Adoucit (palatise) la consonne précédente — apporte une légère touche de « y ».",
+        "de": "Palatalisiert (erweicht) den vorherigen Konsonanten – ein leichter „j“-Laut schwingt mit.",
+        "id": "Melunakkan (membuat palatal) konsonan sebelum huruf tersebut — memberikan sedikit sentuhan bunyi 'y'.",
+        "it": "Ammorbidisce (palatalizza) la consonante che lo precede — un leggero tocco di 'y'.",
+        "ja": "直前の子音を軟音化（口蓋化）させ、わずかに「y」のニュアンスを加えます。"
+      }
     },
     {
       "sound": "Soft vowels",
       "desc": "Consonants soften before е, ё, и, ю, я.",
       "ex": "нет (no)",
-      "exPron": "nyet"
+      "exPron": "nyet",
+      "gl": {
+        "ar": "تُرقّق الحروف الساكنة قبل е, ё, и, ю, я.",
+        "zh": "辅音在е, ё, и, ю, я前软化。",
+        "fr": "Les consonnes s'adoucissent devant е, ё, и, ю, я.",
+        "de": "Konsonanten werden vor е, ё, и, ю, я weich ausgesprochen.",
+        "hi": "व्यंजन е, ё, и, ю, я से पहले नरम हो जाते हैं।",
+        "id": "Konsonan melunak sebelum е, ё, и, ю, я.",
+        "it": "Le consonanti si ammorbidiscono prima di е, ё, и, ю, я.",
+        "ja": "子音は е, ё, и, ю, я の前で軟音化（口蓋化）します。"
+      }
     },
     {
       "sound": "ё",
       "desc": "Always stressed and pronounced 'yo'.",
       "ex": "ёлка (fir tree)",
-      "exPron": "YOL-ka"
+      "exPron": "YOL-ka",
+      "gl": {
+        "ar": "دائمًا مشدد ويُنطق 'يو'.",
+        "zh": "总是重读并读作“yo”。",
+        "fr": "Toujours accentué et prononcé « yo ».",
+        "de": "Immer betont und als „jo“ ausgesprochen.",
+        "hi": "हमेशा जोर दिया जाता है और 'यो' का उच्चारण किया जाता है।",
+        "id": "Selalu ditekankan dan diucapkan 'yo'.",
+        "it": "Sempre accentata e pronunciata 'yo'.",
+        "ja": "常にアクセントが置かれ、「ヨ」と発音されます。"
+      }
     }
   ],
   "classifiers": [],
@@ -18145,79 +18449,314 @@
       "topic": "Three genders",
       "detail": "Every noun is masculine, feminine, or neuter — it controls adjective & verb endings",
       "ex": "стол (m) / книга (f) / окно (n)",
-      "exPron": "stol / KNEE-ga / ak-NOH"
+      "exPron": "stol / KNEE-ga / ak-NOH",
+      "gl": {
+        "ar": "ثلاثة أجناس",
+        "zh": "三种性别",
+        "fr": "Trois genres",
+        "de": "Drei Geschlechter",
+        "id": "Tiga gender",
+        "it": "Tre generi",
+        "ja": "3つの性別"
+      },
+      "gl2": {
+        "ar": "كل اسم إما مذكر أو مؤنث أو محايد — وهو يتحكم في نهايات الصفات والأفعال.",
+        "zh": "每个名词都是阳性、阴性或中性——它决定形容词和动词的词尾。",
+        "fr": "Chaque nom est masculin, féminin ou neutre — il détermine les terminaisons des adjectifs et des verbes",
+        "de": "Jedes Nomen ist männlich, weiblich oder sächlich – es bestimmt die Endungen von Adjektiven und Verben.",
+        "id": "Setiap kata benda bergender maskulin, feminin, atau netral — gender ini menentukan akhiran kata sifat & kata kerja",
+        "it": "Ogni nome è maschile, femminile o neutro — controlla le desinenze di aggettivi e verbi",
+        "ja": "すべての名詞は男性、女性、または中性であり、それによって形容詞や動詞の語尾が決まります。"
+      }
     },
     {
       "topic": "Masculine (он)",
       "detail": "Usually ends in a consonant",
       "ex": "дом (house)",
-      "exPron": "dom"
+      "exPron": "dom",
+      "gl": {
+        "ar": "مذكر (он)",
+        "zh": "阳性 (он)",
+        "fr": "Masculin (он)",
+        "de": "Maskulin (он)",
+        "id": "Maskulin (он)",
+        "it": "Maschile (он)",
+        "ja": "男性名詞 (он)"
+      },
+      "gl2": {
+        "ar": "عادةً ما ينتهي بحرف ساكن",
+        "zh": "通常以辅音结尾",
+        "fr": "Se termine généralement par une consonne",
+        "de": "Endet normalerweise auf einen Konsonanten",
+        "id": "Biasanya berakhiran huruf konsonan",
+        "it": "Di solito finisce in una consonante",
+        "ja": "通常は子音で終わる"
+      }
     },
     {
       "topic": "Feminine (она)",
       "detail": "Usually ends in -а or -я",
       "ex": "вода (water)",
-      "exPron": "va-DA"
+      "exPron": "va-DA",
+      "gl": {
+        "ar": "مؤنث (она)",
+        "zh": "阴性 (она)",
+        "fr": "Féminin (она)",
+        "de": "Weiblich (она)",
+        "id": "Feminin (она)",
+        "it": "Femminile (она)",
+        "ja": "女性名詞（она）"
+      },
+      "gl2": {
+        "ar": "عادةً ما ينتهي بـ -а أو -я",
+        "zh": "通常以 -а 或 -я 结尾",
+        "fr": "Se termine généralement par -а ou -я",
+        "de": "Endet normalerweise auf -а oder -я",
+        "id": "Biasanya berakhiran -а atau -я",
+        "it": "Di solito finisce in -а o -я",
+        "ja": "通常は-аまたは-яで終わる"
+      }
     },
     {
       "topic": "Neuter (оно)",
       "detail": "Usually ends in -о or -е",
       "ex": "окно (window)",
-      "exPron": "ak-NOH"
+      "exPron": "ak-NOH",
+      "gl": {
+        "ar": "محايد (оно)",
+        "zh": "中性 (оно)",
+        "fr": "Neutre (оно)",
+        "de": "Neutrum (оно)",
+        "id": "Netral (оно)",
+        "it": "Neutro (оно)",
+        "ja": "中性名詞 (оно)"
+      },
+      "gl2": {
+        "ar": "عادةً ما ينتهي بـ -о أو -е",
+        "zh": "通常以 -о 或 -е 结尾",
+        "fr": "Se termine généralement par -о ou -е",
+        "de": "Endet normalerweise auf -о oder -е",
+        "id": "Biasanya berakhiran -о atau -е",
+        "it": "Di solito finisce in -о o -е",
+        "ja": "通常は-оまたは-еで終わる"
+      }
     },
     {
       "topic": "No articles",
       "detail": "Russian has no 'a' or 'the' — книга means 'a book' OR 'the book'",
       "ex": "книга",
-      "exPron": "KNEE-ga"
+      "exPron": "KNEE-ga",
+      "gl": {
+        "ar": "لا توجد أدوات تعريف/تنكير.",
+        "zh": "没有冠词",
+        "fr": "Pas d'articles",
+        "de": "Keine Artikel",
+        "id": "Tanpa kata sandang",
+        "it": "Nessun articolo",
+        "ja": "冠詞なし"
+      },
+      "gl2": {
+        "ar": "الروسية لا تحتوي على 'a' أو 'the' — كلمة книга تعني 'كتاب' أو 'الكتاب'.",
+        "zh": "俄语没有“a”或“the”——книга 意为“一本书”或“那本书”。",
+        "fr": "Le russe n'a pas d'articles (« un » ou « le ») — книга signifie « un livre » OU « le livre »",
+        "de": "Das Russische hat keine Artikel („ein“ oder „der/die/das“) – книга bedeutet sowohl „ein Buch“ als auch „das Buch“.",
+        "id": "Bahasa Rusia tidak memiliki kata sandang 'a' atau 'the' — книга berarti 'sebuah buku' ATAU 'buku itu'",
+        "it": "Il russo non ha articoli determinativi o indeterminativi — книга significa 'un libro' O 'il libro'.",
+        "ja": "ロシア語には冠詞（aやthe）がありません。例えば「книга」は「一冊の本」と「その本」の両方を意味します。"
+      }
     },
     {
       "topic": "Six cases",
       "detail": "Noun endings change by their role in the sentence — this is the heart of Russian grammar",
       "ex": "Nom / Gen / Dat / Acc / Inst / Prep",
-      "exPron": ""
+      "exPron": "",
+      "gl": {
+        "ar": "ست حالات",
+        "zh": "六种格",
+        "fr": "Six cas",
+        "de": "Sechs Fälle",
+        "id": "Enam kasus",
+        "it": "Sei casi",
+        "ja": "6つの格"
+      },
+      "gl2": {
+        "ar": "تتغير نهايات الأسماء حسب دورها في الجملة — هذا هو جوهر القواعد الروسية.",
+        "zh": "名词词尾根据其在句子中的作用而变化——这是俄语语法的核心。",
+        "fr": "La terminaison des noms change selon leur rôle dans la phrase — c'est le cœur de la grammaire russe",
+        "de": "Nomenendungen ändern sich je nach ihrer Rolle im Satz – das ist das Herzstück der russischen Grammatik.",
+        "id": "Akhiran kata benda berubah sesuai perannya dalam kalimat — ini adalah inti dari tata bahasa Rusia",
+        "it": "Le desinenze dei nomi cambiano in base al loro ruolo nella frase — questo è il cuore della grammatica russa.",
+        "ja": "文中の役割によって名詞の語尾が変化します。これがロシア語文法の核心です。"
+      }
     },
     {
       "topic": "Nominative — the subject",
       "detail": "The dictionary form; who/what does the action",
       "ex": "Это книга (This is a book)",
-      "exPron": "E-ta KNEE-ga"
+      "exPron": "E-ta KNEE-ga",
+      "gl": {
+        "ar": "حالة الرفع — الفاعل.",
+        "zh": "主格——主语",
+        "fr": "Nominatif — le sujet",
+        "de": "Nominativ – das Subjekt",
+        "id": "Nominatif — subjek",
+        "it": "Nominativo — il soggetto",
+        "ja": "主格 — 主語を表します"
+      },
+      "gl2": {
+        "ar": "صيغة القاموس؛ من/ما الذي يقوم بالفعل",
+        "zh": "词典形式；谁/什么执行动作",
+        "fr": "La forme du dictionnaire ; qui/ce qui fait l'action",
+        "de": "Die Wörterbuchform; wer/was die Handlung ausführt",
+        "id": "Bentuk kamus; siapa/apa yang melakukan tindakan",
+        "it": "La forma del dizionario; chi/cosa compie l'azione",
+        "ja": "辞書形；動作主"
+      }
     },
     {
       "topic": "Genitive — of / none",
       "detail": "Possession, quantity, and 'there isn't'",
       "ex": "нет книги (there's no book)",
-      "exPron": "nyet KNEE-gee"
+      "exPron": "nyet KNEE-gee",
+      "gl": {
+        "ar": "حالة الإضافة — لـ / لا يوجد",
+        "zh": "属格——的 / 无",
+        "fr": "Génitif — de / aucun",
+        "de": "Genitiv – von / kein",
+        "id": "Genitif — kepemilikan / tidak ada",
+        "it": "Genitivo — di / nessuno",
+        "ja": "属格（2格） — of / なし"
+      },
+      "gl2": {
+        "ar": "الملكية، الكمية، و\"لا يوجد\".",
+        "zh": "所有格、数量和“没有”",
+        "fr": "Possession, quantité et 'il n'y a pas'",
+        "de": "Besitz, Menge und „es gibt nicht“",
+        "id": "Kepemilikan, jumlah, dan 'tidak ada'",
+        "it": "Possesso, quantità e 'non c'è'",
+        "ja": "所有、数量、そして「〜がない」"
+      }
     },
     {
       "topic": "Dative — to / for",
       "detail": "The recipient; 'to someone'",
       "ex": "Я иду к другу (I'm going to a friend)",
-      "exPron": "ya ee-DOO k DROO-goo"
+      "exPron": "ya ee-DOO k DROO-goo",
+      "gl": {
+        "ar": "حالة الجر — إلى / لـ",
+        "zh": "与格 — 给 / 为",
+        "fr": "Datif — à / pour",
+        "de": "Dativ — für / zu",
+        "hi": "डेटिव — को / के लिए",
+        "id": "Datif — untuk / kepada",
+        "it": "Dativo — a / per",
+        "ja": "与格（〜に、〜のために）"
+      },
+      "gl2": {
+        "ar": "المستلم؛ \"إلى شخص ما\"",
+        "zh": "接收者；“给某人”",
+        "fr": "Le destinataire ; « à quelqu'un »",
+        "de": "Der Empfänger; „an jemanden“",
+        "id": "Penerima; 'kepada seseorang'",
+        "it": "Il destinatario; 'a qualcuno'",
+        "ja": "受益者；「誰かに」"
+      }
     },
     {
       "topic": "Accusative — direct object",
       "detail": "The thing the action is done to",
       "ex": "Я читаю книгу (I'm reading a book)",
-      "exPron": "ya chee-TA-yu KNEE-goo"
+      "exPron": "ya chee-TA-yu KNEE-goo",
+      "gl": {
+        "ar": "حالة النصب — المفعول به المباشر",
+        "zh": "宾格 — 直接宾语。",
+        "fr": "Accusatif — COD (complément d'objet direct)",
+        "de": "Akkusativ — direktes Objekt",
+        "hi": "Accusative — प्रत्यक्ष वस्तु",
+        "id": "Akusatif — objek langsung",
+        "it": "Accusativo — oggetto diretto",
+        "ja": "対格 — 直接目的語"
+      },
+      "gl2": {
+        "ar": "الشيء الذي يقع عليه الفعل",
+        "zh": "动作的对象",
+        "fr": "L'objet qui subit l'action",
+        "de": "Das Ziel der Handlung",
+        "id": "Sesuatu yang dikenai tindakan",
+        "it": "L'oggetto dell'azione",
+        "ja": "動作の対象となるもの"
+      }
     },
     {
       "topic": "Instrumental — with / by",
       "detail": "The means or tool; 'by/with'",
       "ex": "Я пишу ручкой (I write with a pen)",
-      "exPron": "ya pee-SHOO ROOCH-kai"
+      "exPron": "ya pee-SHOO ROOCH-kai",
+      "gl": {
+        "ar": "أداة — مع / بواسطة",
+        "zh": "工具格——用 / 借由",
+        "fr": "Instrumental — avec / par",
+        "de": "Instrumental – mit / durch",
+        "id": "Instrumental — dengan / oleh",
+        "it": "Strumentale — con / per mezzo di",
+        "ja": "具格（道具格） — 〜を使って / 〜によって"
+      },
+      "gl2": {
+        "ar": "الوسيلة أو الأداة؛ \"بـ/مع\"",
+        "zh": "方式或工具；“通过/用”",
+        "fr": "Le moyen ou l'outil ; « par/avec »",
+        "de": "Das Mittel oder Werkzeug; „durch/mit“",
+        "id": "Sarana atau alat; 'oleh/dengan'",
+        "it": "Il mezzo o lo strumento; 'da/con'",
+        "ja": "手段や道具；「～によって／～で」"
+      }
     },
     {
       "topic": "Prepositional — about / in",
       "detail": "Always after a preposition (в, на, о)",
       "ex": "о Москве (about Moscow)",
-      "exPron": "a mask-VYE"
+      "exPron": "a mask-VYE",
+      "gl": {
+        "ar": "حالة الجر — عن / في",
+        "zh": "介词——关于 / 在",
+        "fr": "Prépositionnel — au sujet de / dans",
+        "de": "Präpositional – über / in",
+        "id": "Preposisional — tentang / di dalam",
+        "it": "Preposizionale — su / in",
+        "ja": "前置格（〜について / 〜の中で）"
+      },
+      "gl2": {
+        "ar": "دائمًا بعد حرف جر (в, на, о)",
+        "zh": "总是跟在介词（в, на, о）后面",
+        "fr": "Toujours après une préposition (в, на, о)",
+        "de": "Immer nach einer Präposition (в, на, о)",
+        "hi": "हमेशा एक पूर्वसर्ग (в, на, о) के बाद",
+        "id": "Selalu setelah kata depan (в, на, о)",
+        "it": "Sempre dopo una preposizione (в, на, о)",
+        "ja": "常に前置詞（в, на, о）の後に置かれます。"
+      }
     },
     {
       "topic": "ты vs вы",
       "detail": "ты = informal (friends, family, kids); вы = formal & plural (strangers, elders). Default to вы.",
       "ex": "ты / вы",
-      "exPron": "ty / vy"
+      "exPron": "ty / vy",
+      "gl": {
+        "ar": "ты مقابل вы",
+        "zh": "ты 对比 вы",
+        "fr": "ты vs вы",
+        "de": "ты vs вы",
+        "id": "ты vs вы",
+        "it": "ты vs вы"
+      },
+      "gl2": {
+        "ar": "\"ты\" = غير رسمي (الأصدقاء، العائلة، الأطفال)؛ \"вы\" = رسمي وجمع (الغرباء، الكبار). استخدم \"вы\" كافتراضي.",
+        "zh": "ты = 非正式（朋友、家人、孩子）；вы = 正式且用于复数（陌生人、长辈）。默认使用 вы。",
+        "fr": "ты = informel (amis, famille, enfants) ; вы = formel et pluriel (inconnus, aînés). Utilisez вы par défaut.",
+        "de": "ты = informell (Freunde, Familie, Kinder); вы = formell & Plural (Fremde, Ältere). Standardmäßig вы verwenden.",
+        "id": "ты = informal (teman, keluarga, anak-anak); вы = formal & jamak (orang asing, orang tua). Gunakan вы secara default.",
+        "it": "ты = informale (amici, famiglia, bambini); вы = formale e plurale (sconosciuti, anziani). Predefinito: вы."
+      }
     }
   ],
   "expressions": [
@@ -18702,7 +19241,7 @@
         "hi": "बहुत खूब!",
         "id": "Wah!",
         "it": "Wow!",
-        "ja": "おお！",
+        "ja": "わあ！",
         "ko": "우와!",
         "pt": "Uau!",
         "ru": "Ух ты!",
@@ -18741,7 +19280,7 @@
         "hi": "अफ़सोस की बात है",
         "id": "Sayang sekali",
         "it": "Che peccato",
-        "ja": "お気の毒に",
+        "ja": "なんて残念だ",
         "ko": "정말 안타깝네요",
         "pt": "Que pena",
         "ru": "Как жаль",
@@ -18858,7 +19397,7 @@
         "hi": "एक पल इंतज़ार करें",
         "id": "Tunggu sebentar",
         "it": "Aspetta un momento",
-        "ja": "ちょっと待って",
+        "ja": "少々お待ちください",
         "ko": "잠깐만 기다려 주세요",
         "pt": "Aguarde um momento",
         "ru": "Подождите минутку",
@@ -19092,7 +19631,7 @@
         "hi": "बिल्कुल सही / एकदम सटीक",
         "id": "Benar sekali / Tepat",
         "it": "È giusto / Esatto",
-        "ja": "その通り／まさにその通り",
+        "ja": "その通り / まさに",
         "ko": "맞습니다 / 정확히",
         "pt": "Isso mesmo / Exatamente",
         "ru": "Совершенно верно / Именно так",
@@ -19161,31 +19700,60 @@
       "en": "Cool! / awesome!",
       "t": "Круто!",
       "pron": "KROO-ta",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Keren! / Luar biasa!",
+        "it": "Bello! / Fantastico!",
+        "ja": "かっこいい！ / 最高！"
+      }
     },
     {
       "en": "Never mind / forget it",
       "t": "Забей",
       "pron": "za-BEY",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "ar": "لا عليك / انسَ الأمر",
+        "zh": "没关系 / 算了吧",
+        "fr": "Laisse tomber / Oublie ça",
+        "de": "Schon gut / Vergiss es",
+        "id": "Lupakan saja / Tidak apa-apa",
+        "it": "Non importa / dimentica.",
+        "ja": "気にしないで / 忘れて"
+      }
     },
     {
       "en": "No way! / wow!",
       "t": "Офигеть!",
       "pron": "a-fi-GYET",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Tidak mungkin! / Wow!",
+        "it": "Non è possibile! / Wow!",
+        "ja": "まさか！ / うわー！"
+      }
     },
     {
       "en": "Damn it! / fuck!",
       "t": "Блядь!",
       "pron": "blyat",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Sialan! / Brengsek!",
+        "it": "Maledizione! / Cazzo!",
+        "ja": "くそったれ！ / ふざけんな！"
+      }
     },
     {
       "en": "Fuck off!",
       "t": "Иди нахуй!",
       "pron": "i-DEE na-KHUY",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Pergi sana!",
+        "it": "Vaffanculo!",
+        "ja": "失せろ！ / くたばれ！"
+      }
     }
   ],
   "questions": [
@@ -19280,7 +19848,7 @@
         "hi": "कहाँ है...?",
         "id": "Di mana...?",
         "it": "Dov'è...?",
-        "ja": "…はどこにありますか？",
+        "ja": "〜はどこですか？",
         "ko": "…는 어디에 있나요?",
         "pt": "Onde está...?",
         "ru": "Где находится...?",
@@ -19397,7 +19965,7 @@
         "hi": "ये वक़्त क्या है?",
         "id": "Jam berapa sekarang?",
         "it": "Che ora è?",
-        "ja": "今何時ですか？",
+        "ja": "何時ですか？",
         "ko": "지금 몇 시예요?",
         "pt": "Que horas são?",
         "ru": "Который сейчас час?",
@@ -19592,7 +20160,7 @@
         "hi": "मुझे टैक्सी कहां मिल सकती है?",
         "id": "Di mana saya bisa mendapatkan taksi?",
         "it": "Dove posso prendere un taxi?",
-        "ja": "タクシーはどこでつかまりますか？",
+        "ja": "タクシーはどこで捕まえられますか？",
         "ko": "택시는 어디서 탈 수 있나요?",
         "pt": "Onde posso pegar um táxi?",
         "ru": "Где я могу поймать такси?",
@@ -19631,7 +20199,7 @@
         "hi": "कृपया बिल दें?",
         "id": "Minta tagihannya?",
         "it": "Il conto, per favore?",
-        "ja": "お会計をお願いします。",
+        "ja": "お会計お願いしますか？",
         "ko": "계산서 주세요.",
         "pt": "A conta, por favor?",
         "ru": "Счёт, пожалуйста?",
@@ -19748,7 +20316,7 @@
         "hi": "तुम्हारा नाम क्या है?",
         "id": "Siapa namamu?",
         "it": "Come ti chiami?",
-        "ja": "あなたの名前は何ですか？",
+        "ja": "お名前は何ですか？",
         "ko": "이름이 뭐에요?",
         "pt": "Qual o seu nome?",
         "ru": "Как тебя зовут?",
@@ -19904,7 +20472,7 @@
         "hi": "आपका क्या सुझाव हैं?",
         "id": "Apa yang kamu rekomendasikan?",
         "it": "Cosa mi consigli?",
-        "ja": "おすすめは何ですか？",
+        "ja": "何をおすすめしますか？",
         "ko": "추천 메뉴가 무엇인가요?",
         "pt": "O que você recomenda?",
         "ru": "Что вы порекомендуете?",
@@ -19943,7 +20511,7 @@
         "hi": "हम कहाँ हे?",
         "id": "Di mana kita?",
         "it": "Dove siamo?",
-        "ja": "ここはどこ？",
+        "ja": "ここはどこですか？",
         "ko": "우리가 어디에 있죠?",
         "pt": "Onde estamos?",
         "ru": "Где мы?",

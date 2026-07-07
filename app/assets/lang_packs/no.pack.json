@@ -641,7 +641,7 @@
         "hi": "मुर्गा",
         "id": "ayam",
         "it": "pollo",
-        "ja": "チキン",
+        "ja": "鶏肉",
         "ko": "닭",
         "pt": "frango",
         "ru": "курица",
@@ -761,7 +761,7 @@
         "hi": "पके हुए चावल",
         "id": "nasi",
         "it": "riso (cotto)",
-        "ja": "ご飯（炊いたもの）",
+        "ja": "ご飯",
         "ko": "밥 (익힌 것)",
         "pt": "arroz (cozido)",
         "ru": "рис (вареный)",
@@ -1401,7 +1401,7 @@
         "hi": "वहाँ",
         "id": "di sana",
         "it": "lì / là",
-        "ja": "そこには",
+        "ja": "そこに",
         "ko": "거기",
         "pt": "lá",
         "ru": "там",
@@ -1721,7 +1721,7 @@
         "hi": "शाम",
         "id": "malam",
         "it": "sera",
-        "ja": "夕方",
+        "ja": "夕方 / 晩",
         "ko": "저녁",
         "pt": "noite",
         "ru": "вечер",
@@ -1841,7 +1841,7 @@
         "hi": "चल देना",
         "id": "pergi",
         "it": "andare",
-        "ja": "持ち帰り",
+        "ja": "行く",
         "ko": "가다",
         "pt": "ir",
         "ru": "на дорогу",
@@ -1881,7 +1881,7 @@
         "hi": "आने के",
         "id": "datang",
         "it": "venire",
-        "ja": "近日公開",
+        "ja": "来る",
         "ko": "오다",
         "pt": "por vir",
         "ru": "придёт",
@@ -2081,7 +2081,7 @@
         "hi": "खरीदने के लिए",
         "id": "membeli",
         "it": "comprare",
-        "ja": "購入する",
+        "ja": "買う",
         "ko": "구매하다",
         "pt": "comprar",
         "ru": "купить",
@@ -2121,7 +2121,7 @@
         "hi": "जानने के",
         "id": "tahu",
         "it": "sapere / conoscere",
-        "ja": "知るために",
+        "ja": "知っている",
         "ko": "알다",
         "pt": "saber",
         "ru": "знать",
@@ -2281,7 +2281,7 @@
         "hi": "स्ट्रॉबेरी",
         "id": "stroberi",
         "it": "fragola",
-        "ja": "いちご",
+        "ja": "イチゴ",
         "ko": "딸기",
         "pt": "morango",
         "ru": "клубника",
@@ -2401,7 +2401,7 @@
         "hi": "अंगूर",
         "id": "anggur",
         "it": "uva",
-        "ja": "グレープ",
+        "ja": "ぶどう",
         "ko": "포도",
         "pt": "uva",
         "ru": "виноград",
@@ -2801,7 +2801,7 @@
         "hi": "मुर्गा",
         "id": "ayam",
         "it": "pollo",
-        "ja": "チキン",
+        "ja": "鶏肉",
         "ko": "닭",
         "pt": "frango",
         "ru": "курица",
@@ -2881,7 +2881,7 @@
         "hi": "साँप",
         "id": "ular",
         "it": "serpente",
-        "ja": "蛇",
+        "ja": "ヘビ",
         "ko": "뱀",
         "pt": "cobra",
         "ru": "змея",
@@ -3201,7 +3201,7 @@
         "hi": "मंदिर",
         "id": "kuil",
         "it": "tempio",
-        "ja": "寺",
+        "ja": "お寺",
         "ko": "절",
         "pt": "templo",
         "ru": "храм",
@@ -3389,146 +3389,316 @@
       "en": "cool",
       "t": "kult",
       "pron": "kult",
-      "ex": "Så kult!"
+      "ex": "Så kult!",
+      "gl": {
+        "id": "keren",
+        "it": "figo / bello",
+        "ja": "かっこいい"
+      }
     },
     {
       "deck": "Slang",
       "en": "nice / delicious / great",
       "t": "digg",
       "pron": "dig",
-      "ex": "Digg mat"
+      "ex": "Digg mat",
+      "gl": {
+        "id": "enak / lezat / hebat",
+        "it": "buono / delizioso / ottimo",
+        "ja": "良い / 美味しい / 素晴らしい"
+      }
     },
     {
       "deck": "Slang",
       "en": "lame / uncool",
       "t": "kjip",
       "pron": "shyp",
-      "ex": "Det er kjipt"
+      "ex": "Det er kjipt",
+      "gl": {
+        "id": "payah / tidak keren",
+        "it": "sfigato / non fico"
+      }
     },
     {
       "deck": "Slang",
       "en": "sick / crazy / awesome",
       "t": "syk",
       "pron": "syk",
-      "ex": "Helt sykt"
+      "ex": "Helt sykt",
+      "gl": {
+        "id": "gila / keren / luar biasa",
+        "it": "malato / pazzo / fantastico",
+        "ja": "病気 / クレイジー / すごい"
+      }
     },
     {
       "deck": "Slang",
       "en": "buddy / mate",
       "t": "kompis",
       "pron": "KOM-pis",
-      "ex": "Min kompis"
+      "ex": "Min kompis",
+      "gl": {
+        "id": "teman / kawan",
+        "it": "amico / compagno",
+        "ja": "相棒／仲間"
+      }
     },
     {
       "deck": "Slang",
       "en": "fun",
       "t": "gøy",
       "pron": "goy",
-      "ex": "Så gøy"
+      "ex": "Så gøy",
+      "gl": {
+        "id": "menyenangkan",
+        "it": "divertente",
+        "ja": "楽しい"
+      }
     },
     {
       "deck": "Slang",
       "en": "damn cool",
       "t": "dritkul",
       "pron": "DRIT-kul",
-      "ex": "Dritkul film"
+      "ex": "Dritkul film",
+      "gl": {
+        "id": "keren banget",
+        "it": "dannatamente figo",
+        "ja": "めちゃくちゃかっこいい"
+      }
     },
     {
       "deck": "Slang",
       "en": "fine / ok",
       "t": "greit",
       "pron": "grayt",
-      "ex": "Det er greit"
+      "ex": "Det er greit",
+      "gl": {
+        "id": "baik / oke",
+        "it": "bene / ok",
+        "ja": "大丈夫 / オーケー"
+      }
     },
     {
       "deck": "Slang",
       "en": "dude / guy",
       "t": "fyr",
       "pron": "fyr",
-      "ex": "En kul fyr"
+      "ex": "En kul fyr",
+      "gl": {
+        "id": "bung / pria",
+        "it": "amico / ragazzo",
+        "ja": "おい / やつ"
+      }
     },
     {
       "deck": "Slang",
       "en": "keen / up for it",
       "t": "keen",
       "pron": "keen",
-      "ex": "Jeg er keen"
+      "ex": "Jeg er keen",
+      "gl": {
+        "id": "bersemangat / siap",
+        "it": "entusiasta / pronto"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "damn / fuck (lit. the devil)",
       "t": "faen",
       "pron": "fahn",
-      "ex": "Faen!"
+      "ex": "Faen!",
+      "gl": {
+        "id": "sialan / persetan (harfiah: si iblis)",
+        "it": "dannazione / fottiti (lett. il diavolo)",
+        "ja": "くそっ / ふざけんな（直訳：悪魔）"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "hell / damn",
       "t": "helvete",
       "pron": "HEL-ve-te",
-      "ex": "Helvete!"
+      "ex": "Helvete!",
+      "gl": {
+        "id": "sialan / brengsek",
+        "it": "inferno / dannazione",
+        "ja": "地獄 / くそったれ"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "shit",
       "t": "dritt",
       "pron": "drit",
-      "ex": "Noe dritt"
+      "ex": "Noe dritt",
+      "gl": {
+        "id": "sial",
+        "it": "merda",
+        "ja": "くそ"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "fucking (intensifier)",
       "t": "jævla",
       "pron": "YEV-la",
-      "ex": "Jævla idiot"
+      "ex": "Jævla idiot",
+      "gl": {
+        "id": "sangat (penguat)",
+        "it": "fottuto (intensificatore)",
+        "ja": "ファッキング（強調）"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "cunt",
       "t": "fitte",
       "pron": "FIT-te",
-      "ex": "Fitte!"
+      "ex": "Fitte!",
+      "gl": {
+        "id": "jalang",
+        "it": "figa",
+        "ja": "嫌な女"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "asshole",
       "t": "rævhøl",
       "pron": "REV-hol",
-      "ex": "Din rævhøl"
+      "ex": "Din rævhøl",
+      "gl": {
+        "id": "bajingan",
+        "it": "stronzo",
+        "ja": "嫌な奴"
+      }
     }
   ],
   "culture": [
     {
       "topic": "Janteloven",
-      "tip": "The Law of Jante is an unwritten social code: don't boast, don't think you're better than others. Modesty and understatement are valued; loud self-promotion falls flat."
+      "tip": "The Law of Jante is an unwritten social code: don't boast, don't think you're better than others. Modesty and understatement are valued; loud self-promotion falls flat.",
+      "gl": {
+        "id": "Janteloven",
+        "it": "Janteloven",
+        "ja": "ヤンテの掟（ヤンテローヴェン）"
+      },
+      "gl2": {
+        "id": "Hukum Jante adalah norma sosial tidak tertulis: jangan menyombongkan diri, jangan merasa lebih baik dari orang lain. Kesederhanaan dan sikap rendah hati sangat dihargai; promosi diri yang berlebihan tidak akan disukai.",
+        "it": "La Legge di Jante è un codice sociale non scritto: non vantarti, non pensare di essere migliore degli altri. Modestia e discrezione sono apprezzate; l'auto-promozione rumorosa non funziona.",
+        "ja": "ヤンテの掟は不文律の社会規範。自慢せず、他人より優れていると思わない。謙虚さと控えめさが尊重され、派手な自己宣伝は嫌われる。"
+      }
     },
     {
       "topic": "Friluftsliv",
-      "tip": "'Open-air life' is close to a national religion. Norwegians hike, ski and camp in almost any weather — 'there's no bad weather, only bad clothing.' Right to roam (allemannsretten) lets you walk and camp freely in nature."
+      "tip": "'Open-air life' is close to a national religion. Norwegians hike, ski and camp in almost any weather — 'there's no bad weather, only bad clothing.' Right to roam (allemannsretten) lets you walk and camp freely in nature.",
+      "gl": {
+        "id": "Friluftsliv",
+        "it": "Friluftsliv",
+        "ja": "フリルフツリフ（アウトドアライフ）"
+      },
+      "gl2": {
+        "id": "'Kehidupan alam terbuka' hampir seperti agama nasional. Orang Norwegia mendaki, bermain ski, dan berkemah dalam cuaca apa pun — 'tidak ada cuaca buruk, yang ada hanya pakaian yang salah.' Hak untuk menjelajah (allemannsretten) memungkinkan Anda berjalan dan berkemah dengan bebas di alam liar.",
+        "it": "La 'vita all'aria aperta' è quasi una religione nazionale. I norvegesi fanno escursioni, sciano e si accampano con quasi ogni tempo — 'non esiste il brutto tempo, solo il brutto abbigliamento.' Il diritto di accesso (allemannsretten) ti permette di camminare e campeggiare liberamente nella natura.",
+        "ja": "「野外生活」は国民的な宗教に近いものです。ノルウェー人はどんな天気でもハイキング、スキー、キャンプをします。「悪い天気はなく、悪い服装があるだけ」という言葉があります。自然享受権（allemannsretten）により、自然の中を自由に歩き、キャンプすることができます。"
+      }
     },
     {
       "topic": "Matpakke",
-      "tip": "Many Norwegians bring a simple packed lunch (matpakke) — open-faced sandwiches wrapped in paper — rather than buying lunch out. It's practical, not stingy."
+      "tip": "Many Norwegians bring a simple packed lunch (matpakke) — open-faced sandwiches wrapped in paper — rather than buying lunch out. It's practical, not stingy.",
+      "gl": {
+        "id": "Matpakke",
+        "it": "Matpakke",
+        "ja": "マトパッケ（Matpakke - ノルウェーの弁当）"
+      },
+      "gl2": {
+        "id": "Banyak orang Norwegia membawa bekal makan siang sederhana (matpakke) — roti tangkup terbuka yang dibungkus kertas — alih-alih membeli makan siang di luar. Ini praktis, bukan pelit.",
+        "it": "Molti norvegesi portano un semplice pranzo al sacco (matpakke) — panini aperti avvolti nella carta — invece di comprare il pranzo fuori. È pratico, non avaro.",
+        "ja": "多くのノルウェー人は、外食する代わりに、紙に包んだオープンサンドイッチなどのシンプルな弁当（matpakke）を持参します。これはケチなのではなく、実用的な習慣です。"
+      }
     },
     {
       "topic": "Shoes off",
-      "tip": "Take your shoes off when entering a home, always. Floors are kept clean and it's expected — bring or wear socks."
+      "tip": "Take your shoes off when entering a home, always. Floors are kept clean and it's expected — bring or wear socks.",
+      "gl": {
+        "ar": "اخلع الأحذية",
+        "zh": "脱鞋",
+        "fr": "Sans chaussures",
+        "de": "Schuhe aus",
+        "id": "Lepas sepatu",
+        "it": "Scarpe tolte",
+        "ja": "靴を脱ぐ"
+      },
+      "gl2": {
+        "id": "Selalu lepaskan sepatu Anda saat memasuki rumah. Lantai dijaga tetap bersih dan hal ini sudah semestinya dilakukan — bawa atau kenakan kaus kaki.",
+        "it": "Togliti sempre le scarpe quando entri in una casa. I pavimenti sono tenuti puliti ed è previsto — porta o indossa i calzini.",
+        "ja": "家に入る際は必ず靴を脱ぐ。床は清潔に保たれており、それが常識。靴下を持参または着用すること。"
+      }
     },
     {
       "topic": "Punctuality",
-      "tip": "Being on time is a sign of respect. Show up exactly when agreed; arriving late without warning is seen as inconsiderate."
+      "tip": "Being on time is a sign of respect. Show up exactly when agreed; arriving late without warning is seen as inconsiderate.",
+      "gl": {
+        "ar": "الالتزام بالمواعيد",
+        "zh": "守时",
+        "fr": "Ponctualité",
+        "de": "Pünktlichkeit",
+        "id": "Ketepatan waktu",
+        "it": "Puntualità",
+        "ja": "時間厳守"
+      },
+      "gl2": {
+        "id": "Tepat waktu adalah bentuk rasa hormat. Datanglah tepat pada waktu yang disepakati; datang terlambat tanpa memberi tahu dianggap tidak sopan.",
+        "it": "Essere puntuali è un segno di rispetto. Presentati esattamente all'ora concordata; arrivare in ritardo senza preavviso è considerato scortese.",
+        "ja": "時間を守ることは敬意の表れです。約束した時間通りに到着してください。連絡なしに遅れることは、配慮に欠けると見なされます。"
+      }
     },
     {
       "topic": "Cashless / Vipps",
-      "tip": "Norway is nearly cashless. Cards work everywhere and locals pay each other with the Vipps app. Many places won't take cash at all — carry a card."
+      "tip": "Norway is nearly cashless. Cards work everywhere and locals pay each other with the Vipps app. Many places won't take cash at all — carry a card.",
+      "gl": {
+        "id": "Nontunai / Vipps",
+        "it": "Senza contanti / Vipps",
+        "ja": "キャッシュレス / Vipps"
+      },
+      "gl2": {
+        "id": "Norwegia hampir sepenuhnya nontunai. Kartu berlaku di mana saja dan warga lokal saling membayar dengan aplikasi Vipps. Banyak tempat sama sekali tidak menerima uang tunai — bawalah kartu.",
+        "it": "La Norvegia è quasi senza contanti. Le carte funzionano ovunque e i locali si pagano a vicenda con l'app Vipps. Molti posti non accettano affatto contanti — porta una carta.",
+        "ja": "ノルウェーはほぼ完全にキャッシュレスです。どこでもカードが使え、現地の人々はVippsアプリで送金し合います。現金が一切使えない場所も多いため、カードを携帯しましょう。"
+      }
     },
     {
       "topic": "Dugnad",
-      "tip": "'Dugnad' is communal volunteer work — neighbours, clubs or parents pitching in together to clean, fix or organise. Joining in is a strong social norm."
+      "tip": "'Dugnad' is communal volunteer work — neighbours, clubs or parents pitching in together to clean, fix or organise. Joining in is a strong social norm.",
+      "gl": {
+        "id": "Dugnad",
+        "it": "Dugnad",
+        "ja": "ドゥグナード（共同奉仕活動）"
+      },
+      "gl2": {
+        "id": "'Dugnad' adalah kerja bakti gotong royong — tetangga, klub, atau orang tua bersama-sama membersihkan, memperbaiki, atau mengatur sesuatu. Ikut berpartisipasi merupakan norma sosial yang kuat.",
+        "it": "'Dugnad' è un lavoro volontario comunitario — vicini, club o genitori che collaborano per pulire, riparare o organizzare. Partecipare è una forte norma sociale.",
+        "ja": "「Dugnad」は地域共同体のボランティア活動で、近所の人々、クラブ、親たちが協力して掃除、修理、企画などを行います。参加することは強い社会規範です。"
+      }
     },
     {
       "topic": "Personal space",
-      "tip": "Norwegians value quiet and personal space. Don't sit next to a stranger if other seats are free, and keep small talk light — it opens up once trust is built."
+      "tip": "Norwegians value quiet and personal space. Don't sit next to a stranger if other seats are free, and keep small talk light — it opens up once trust is built.",
+      "gl": {
+        "ar": "مساحة شخصية",
+        "zh": "个人空间",
+        "fr": "Espace personnel",
+        "de": "Persönlicher Freiraum",
+        "id": "Ruang pribadi",
+        "it": "Spazio personale",
+        "ja": "パーソナルスペース"
+      },
+      "gl2": {
+        "id": "Orang Norwegia menghargai ketenangan dan ruang pribadi. Jangan duduk di sebelah orang asing jika ada kursi lain yang kosong, dan jagalah obrolan ringan tetap santai — mereka akan lebih terbuka setelah kepercayaan terbangun.",
+        "it": "I norvegesi apprezzano la tranquillità e lo spazio personale. Non sederti accanto a uno sconosciuto se ci sono altri posti liberi e mantieni le chiacchiere leggere — si aprono una volta che la fiducia è costruita.",
+        "ja": "ノルウェー人は静けさとパーソナルスペースを重んじます。他の席が空いているなら知らない人の隣には座らず、世間話は控えめにしましょう。信頼関係が築ければ、打ち解けてくれます。"
+      }
     }
   ],
   "pronunciation": [
@@ -3536,73 +3706,133 @@
       "sound": "kj and tj",
       "desc": "A soft sound close to the English 'ch' in 'church' or a breathy 'sh' — not a hard 'k'.",
       "ex": "kjøtt",
-      "exPron": "churt"
+      "exPron": "churt",
+      "gl": {
+        "id": "Bunyi lembut yang mirip dengan 'ch' pada kata 'church' dalam bahasa Inggris atau 'sh' yang berdesah — bukan bunyi 'k' keras.",
+        "it": "Un suono dolce vicino alla 'ch' inglese in 'church' o una 'sh' aspirata — non una 'k' dura.",
+        "ja": "英語の「church」の「ch」に近い柔らかい音、または息の漏れる「sh」のような音。強い「k」ではありません。"
+      }
     },
     {
       "sound": "skj / sj / sk(i)",
       "desc": "All make a 'sh' sound. 'sk' before i/y/ei also softens to 'sh'.",
       "ex": "skje",
-      "exPron": "shay"
+      "exPron": "shay",
+      "gl": {
+        "id": "Semuanya menghasilkan bunyi 'sh'. 'sk' sebelum i/y/ei juga melunak menjadi 'sh'.",
+        "it": "Tutti producono un suono 'sh'. 'sk' prima di i/y/ei si ammorbidisce anche in 'sh'.",
+        "ja": "すべて「シュ」の音になります。i/y/eiの前の「sk」も「シュ」と柔らかく発音されます。"
+      }
     },
     {
       "sound": "r",
       "desc": "Rolled/tapped in most of the country; in the southwest (Bergen, Stavanger) it's a throaty uvular 'r'.",
       "ex": "rød",
-      "exPron": "rur"
+      "exPron": "rur",
+      "gl": {
+        "id": "Dilafalkan bergetar/diketuk di sebagian besar wilayah; di barat daya (Bergen, Stavanger) bunyinya seperti 'r' uvular di tenggorokan.",
+        "it": "Vibrante/battuta nella maggior parte del paese; nel sud-ovest (Bergen, Stavanger) è una 'r' uvulare gutturale.",
+        "ja": "国内の大部分では巻き舌または弾き音ですが、南西部（ベルゲン、スタヴァンゲルなど）では喉の奥を震わせる口蓋垂の「r」になります。"
+      }
     },
     {
       "sound": "æ",
       "desc": "An open 'a' like the vowel in English 'cat'.",
       "ex": "lære",
-      "exPron": "LAA-ruh"
+      "exPron": "LAA-ruh",
+      "gl": {
+        "id": "Bunyi 'a' terbuka seperti huruf vokal pada kata 'cat' dalam bahasa Inggris.",
+        "it": "Una 'a' aperta come la vocale in inglese 'cat'.",
+        "ja": "英語の「cat」の母音のような、口を広く開けた「ア」の音です。"
+      }
     },
     {
       "sound": "ø",
       "desc": "A rounded 'ur' — say 'eh' with your lips pushed forward and rounded.",
       "ex": "øl",
-      "exPron": "url"
+      "exPron": "url",
+      "gl": {
+        "id": "Bunyi 'ur' bulat — ucapkan 'eh' dengan bibir dimoncongkan dan dibulatkan.",
+        "it": "Una 'ur' arrotondata — pronuncia 'eh' con le labbra protratte e arrotondate.",
+        "ja": "唇を前に突き出して丸め、「エー」と言う、丸みを帯びた「ur」の音。"
+      }
     },
     {
       "sound": "å",
       "desc": "Like the 'o' in 'for' or 'more' — a rounded 'oh'.",
       "ex": "gå",
-      "exPron": "goh"
+      "exPron": "goh",
+      "gl": {
+        "id": "Seperti huruf 'o' dalam kata 'for' atau 'more' — bunyi 'oh' yang bulat.",
+        "it": "Come la 'o' in 'for' o 'more' — una 'oh' arrotondata.",
+        "ja": "「for」や「more」の「o」のような音（唇を丸めた「オー」）。"
+      }
     },
     {
       "sound": "u",
       "desc": "A tight, forward 'ew' — say 'ee' with rounded lips, tighter than English 'oo'.",
       "ex": "hus",
-      "exPron": "hews"
+      "exPron": "hews",
+      "gl": {
+        "id": "Bunyi 'ew' rapat di depan — ucapkan 'ee' dengan bibir membulat, lebih rapat daripada 'oo' dalam bahasa Inggris.",
+        "it": "Una 'ew' stretta e avanzata — pronuncia 'ee' con le labbra arrotondate, più stretta dell'inglese 'oo'.",
+        "ja": "唇を丸めて「イー」と言う、前寄りのすぼめた「ユー」のような音。英語の「oo」よりもすぼめます。"
+      }
     },
     {
       "sound": "o",
       "desc": "The letter 'o' is often pronounced 'oo' (like 'boot'), not 'oh'.",
       "ex": "bok",
-      "exPron": "book"
+      "exPron": "book",
+      "gl": {
+        "id": "Huruf 'o' sering kali diucapkan 'oo' (seperti pada 'boot'), bukan 'oh'.",
+        "it": "La lettera 'o' è spesso pronunciata 'oo' (come in 'boot'), non 'oh'.",
+        "ja": "文字「o」はしばしば「oo」（「boot」のように）と発音され、「oh」ではない。"
+      }
     },
     {
       "sound": "eg / ei",
       "desc": "'eg' and 'ei' glide toward 'ai' as in English 'eye' / 'day'.",
       "ex": "meg",
-      "exPron": "mai"
+      "exPron": "mai",
+      "gl": {
+        "id": "'eg' dan 'ei' meluncur ke arah bunyi 'ai' seperti pada kata 'eye' / 'day' dalam bahasa Inggris.",
+        "it": "'eg' ed 'ei' scivolano verso 'ai' come nell'inglese 'eye' / 'day'.",
+        "ja": "「eg」と「ei」は、英語の「eye」や「day」のように「アイ」の音に滑らかに変化します。"
+      }
     },
     {
       "sound": "silent d",
       "desc": "A 'd' at the end of a word or after 'l/n' is usually silent.",
       "ex": "god",
-      "exPron": "goo"
+      "exPron": "goo",
+      "gl": {
+        "id": "Huruf 'd' di akhir kata atau setelah 'l/n' biasanya tidak dibaca.",
+        "it": "Una 'd' alla fine di una parola o dopo 'l/n' è di solito muta.",
+        "ja": "単語の終わりや「l/n」の後の「d」は通常発音されません。"
+      }
     },
     {
       "sound": "hv",
       "desc": "The 'h' in 'hv' is silent, so 'hv' is just said as 'v'.",
       "ex": "hva",
-      "exPron": "vah"
+      "exPron": "vah",
+      "gl": {
+        "id": "Huruf 'h' dalam 'hv' tidak diucapkan, jadi 'hv' hanya diucapkan sebagai 'v'.",
+        "it": "La 'h' in 'hv' è muta, quindi 'hv' si pronuncia semplicemente 'v'.",
+        "ja": "「hv」の「h」は黙字なので、「hv」は「v」と発音される。"
+      }
     },
     {
       "sound": "pitch accent",
       "desc": "Norwegian has two tones (a rise vs a fall) that can distinguish words. Keep it simple — a gentle sing-song rhythm is enough to be understood.",
       "ex": "bønder / bønner",
-      "exPron": "BUR-ner"
+      "exPron": "BUR-ner",
+      "gl": {
+        "id": "Bahasa Norwegia memiliki dua nada (naik vs turun) yang dapat membedakan kata. Buat tetap sederhana — ritme bernada lembut sudah cukup untuk dipahami.",
+        "it": "Il norvegese ha due toni (un'ascesa contro una caduta) che possono distinguere le parole. Mantienilo semplice — un ritmo dolce e cantilenante è sufficiente per essere compreso.",
+        "ja": "ノルウェー語には単語を区別する2つのトーン（上昇調と下降調）があります。難しく考えず、歌うような緩やかなリズムを意識すれば十分に伝わります。"
+      }
     }
   ],
   "classifiers": [],
@@ -3611,67 +3841,185 @@
       "topic": "Three genders",
       "detail": "Nouns are masculine (en), feminine (ei/en) or neuter (et). Learn each noun with its article — en bil, ei/en jente, et hus.",
       "ex": "en bil / et hus",
-      "exPron": "en beel / et hews"
+      "exPron": "en beel / et hews",
+      "gl": {
+        "ar": "ثلاثة أجناس",
+        "zh": "三种性别",
+        "fr": "Trois genres",
+        "de": "Drei Geschlechter",
+        "id": "Tiga gender",
+        "it": "Tre generi",
+        "ja": "3つの性別"
+      },
+      "gl2": {
+        "id": "Kata benda bergender maskulin (en), feminin (ei/en), atau netral (et). Pelajari setiap kata benda beserta kata sandangnya — en bil, ei/en jente, et hus.",
+        "it": "I nomi sono maschili (en), femminili (ei/en) o neutri (et). Impara ogni nome con il suo articolo — en bil, ei/en jente, et hus.",
+        "ja": "名詞には男性（en）、女性（ei/en）、中性（et）があります。en bil、ei/en jente、et hus のように、名詞は冠詞と一緒に覚えましょう。"
+      }
     },
     {
       "topic": "The postfixed 'the'",
       "detail": "'The' is tacked onto the end of the noun, not put in front: -en (m), -a (f), -et (n).",
       "ex": "bil -> bilen",
-      "exPron": "BEE-len"
+      "exPron": "BEE-len",
+      "gl": {
+        "id": "Kata sandang 'the' yang diletakkan di akhir",
+        "it": "L'articolo 'the' posposto",
+        "ja": "後置される「the」"
+      },
+      "gl2": {
+        "id": "'The' ditempelkan di akhir kata benda, bukan di depan: -en (m), -a (f), -et (n).",
+        "it": "'Il/La' è attaccato alla fine del nome, non messo davanti: -en (m), -a (f), -et (n).",
+        "ja": "「The」は名詞の前に置かれず、語尾に付けられます：-en (男性形), -a (女性形), -et (中性形)。"
+      }
     },
     {
       "topic": "Feminine -a",
       "detail": "Feminine nouns can take -a for 'the', though many are also fine with -en. -a feels a bit more everyday.",
       "ex": "jenta / jenten",
-      "exPron": "YEN-tah"
+      "exPron": "YEN-tah",
+      "gl": {
+        "id": "Feminin -a",
+        "it": "Femminile -a",
+        "ja": "女性名詞の -a"
+      },
+      "gl2": {
+        "id": "Kata benda feminin dapat menggunakan akhiran -a untuk arti 'itu/tersebut', meskipun banyak juga yang menggunakan -en. Akhiran -a terasa sedikit lebih kasual/sehari-hari.",
+        "it": "I nomi femminili possono prendere -a per 'il/la', anche se molti vanno bene anche con -en. -a suona un po' più quotidiano.",
+        "ja": "女性名詞は定冠詞（『the』に相当）として -a を取ることができますが、多くは -en でも問題ありません。-a の方がやや日常的な響きがあります。"
+      }
     },
     {
       "topic": "Verb second (V2)",
       "detail": "In a statement the verb is always the second element; other words reorder around it.",
       "ex": "I dag drar jeg hjem",
-      "exPron": "ee dahg drahr yai yem"
+      "exPron": "ee dahg drahr yai yem",
+      "gl": {
+        "id": "Kata kerja kedua (V2)",
+        "it": "Verbo secondo (V2)",
+        "ja": "動詞第二位 (V2)"
+      },
+      "gl2": {
+        "id": "Dalam kalimat pernyataan, kata kerja selalu menjadi elemen kedua; kata-kata lainnya menyesuaikan di sekitarnya.",
+        "it": "In una frase il verbo è sempre il secondo elemento; le altre parole si riordinano attorno ad esso.",
+        "ja": "平叙文では動詞は常に2番目の要素になり、他の語句はその周囲で再配置されます。"
+      }
     },
     {
       "topic": "Plural -er",
       "detail": "Most nouns add -er in the plural; the definite plural adds -ene.",
       "ex": "biler / bilene",
-      "exPron": "BEE-ler / BEE-luh-nuh"
+      "exPron": "BEE-ler / BEE-luh-nuh",
+      "gl": {
+        "id": "Bentuk jamak -er",
+        "it": "Plurale -er",
+        "ja": "複数形 -er"
+      },
+      "gl2": {
+        "id": "Sebagian besar kata benda ditambahkan -er dalam bentuk jamak; bentuk jamak definitif ditambahkan -ene.",
+        "it": "La maggior parte dei nomi aggiunge -er al plurale; il plurale definito aggiunge -ene.",
+        "ja": "ほとんどの名詞は複数形で「-er」が付き、特定（既知）の複数形では「-ene」が付きます。"
+      }
     },
     {
       "topic": "No continuous tense",
       "detail": "There is no '-ing' form. One present tense covers both 'I eat' and 'I am eating'.",
       "ex": "jeg spiser",
-      "exPron": "yai SPEE-ser"
+      "exPron": "yai SPEE-ser",
+      "gl": {
+        "id": "Tanpa continuous tense",
+        "it": "Nessun tempo continuo",
+        "ja": "進行形なし"
+      },
+      "gl2": {
+        "id": "Tidak ada bentuk '-ing'. Satu bentuk present tense mencakup 'saya makan' dan 'saya sedang makan'.",
+        "it": "Non esiste la forma in '-ing'. Un unico tempo presente copre sia 'io mangio' che 'io sto mangiando'.",
+        "ja": "「-ing」形はありません。一つの現在形が「私は食べる」と「私は食べている」の両方をカバーします。"
+      }
     },
     {
       "topic": "Adjective agreement",
       "detail": "Adjectives add -t with a neuter noun and -e in the plural or when definite.",
       "ex": "et stort hus / store hus",
-      "exPron": "et stoort hews"
+      "exPron": "et stoort hews",
+      "gl": {
+        "id": "Penyesuaian kata sifat",
+        "it": "Accordo dell'aggettivo",
+        "ja": "形容詞の一致"
+      },
+      "gl2": {
+        "id": "Kata sifat mendapat akhiran -t jika bersama kata benda netral, dan -e dalam bentuk jamak atau bentuk takrif (definite).",
+        "it": "Gli aggettivi aggiungono -t con un nome neutro e -e nel plurale o quando sono definiti.",
+        "ja": "形容詞は、中性名詞を修飾する時は「-t」を、複数形または特定（既知）のものを修飾する時は「-e」を付けます。"
+      }
     },
     {
       "topic": "Possessives",
       "detail": "'My' agrees with gender: min (m), mi (f), mitt (n); usually placed after the noun.",
       "ex": "bilen min",
-      "exPron": "BEE-len meen"
+      "exPron": "BEE-len meen",
+      "gl": {
+        "ar": "صيغ الملكية",
+        "zh": "所有格",
+        "fr": "Possessifs",
+        "de": "Possessivformen",
+        "id": "Kata ganti kepemilikan",
+        "it": "Possessivi",
+        "ja": "所有表現"
+      },
+      "gl2": {
+        "id": "'My' (milikku) menyesuaikan dengan gender: min (m), mi (f), mitt (n); biasanya diletakkan setelah kata benda.",
+        "it": "'Mio' concorda con il genere: min (m), mi (f), mitt (n); di solito posizionato dopo il nome.",
+        "ja": "「My」は性別と一致します：min (男性形), mi (女性形), mitt (中性形)。通常、名詞の後に置かれます。"
+      }
     },
     {
       "topic": "Question inversion",
       "detail": "To ask a yes/no question, put the verb before the subject.",
       "ex": "Snakker du norsk?",
-      "exPron": "SNAK-ker dew norsk"
+      "exPron": "SNAK-ker dew norsk",
+      "gl": {
+        "id": "Inversi kalimat tanya",
+        "it": "Inversione interrogativa",
+        "ja": "疑問文の語順倒置"
+      },
+      "gl2": {
+        "id": "Untuk mengajukan pertanyaan ya/tidak, letakkan kata kerja sebelum subjek.",
+        "it": "Per fare una domanda sì/no, metti il verbo prima del soggetto.",
+        "ja": "はい/いいえの質問をするには、動詞を主語の前に置きます。"
+      }
     },
     {
       "topic": "Double definite",
       "detail": "With an adjective you use both 'den/det/de' up front and the -en/-et ending: 'the big car'.",
       "ex": "den store bilen",
-      "exPron": "den STOO-ruh BEE-len"
+      "exPron": "den STOO-ruh BEE-len",
+      "gl": {
+        "id": "Definit ganda",
+        "it": "Doppia definizione",
+        "ja": "二重限定"
+      },
+      "gl2": {
+        "id": "Dengan kata sifat, Anda menggunakan 'den/det/de' di depan dan akhiran -en/-et: 'the big car'.",
+        "it": "Con un aggettivo si usano sia 'den/det/de' davanti che la desinenza -en/-et: 'l'auto grande'.",
+        "ja": "形容詞を用いる際は、『den/det/de』を前に置き、さらに語尾に-en/-etをつけます。例：'the big car'"
+      }
     },
     {
       "topic": "Genitive -s",
       "detail": "Possession is shown by adding -s (no apostrophe): 'Anna's book'.",
       "ex": "Annas bok",
-      "exPron": "AN-nas book"
+      "exPron": "AN-nas book",
+      "gl": {
+        "id": "Genitif -s",
+        "it": "Genitivo -s",
+        "ja": "属格（2格）の -s"
+      },
+      "gl2": {
+        "id": "Kepemilikan ditunjukkan dengan menambahkan -s (tanpa apostrof): 'Anna's book'.",
+        "it": "Il possesso è mostrato aggiungendo -s (senza apostrofo): 'il libro di Anna'.",
+        "ja": "所有はアポストロフィなしで -s を付けて表します（例：「Anna's book」）。"
+      }
     }
   ],
   "expressions": [
@@ -4081,7 +4429,7 @@
         "hi": "कितनी शर्म की बात है",
         "id": "Sayang sekali",
         "it": "Che vergogna",
-        "ja": "残念だ",
+        "ja": "なんて残念だ",
         "ko": "정말 안타깝네요",
         "pt": "Que pena",
         "ru": "Какая жалость",
@@ -4237,7 +4585,7 @@
         "hi": "स्वागत",
         "id": "Selamat datang",
         "it": "Benvenuto",
-        "ja": "いらっしゃいませ",
+        "ja": "ようこそ",
         "ko": "환영",
         "pt": "Bem-vindo",
         "ru": "Добро пожаловать",
@@ -4654,31 +5002,56 @@
       "en": "What's up? / how's it going?",
       "t": "Hva skjer?",
       "pron": "va sher",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Ada apa? / Bagaimana kabarmu?",
+        "it": "Che c'è? / Come va?",
+        "ja": "どうしたの？ / 調子どう？"
+      }
     },
     {
       "en": "That's so cool!",
       "t": "Så kult!",
       "pron": "soh kult",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Itu sangat keren!",
+        "it": "È così bello!",
+        "ja": "超かっこいい！"
+      }
     },
     {
       "en": "That sucks",
       "t": "Det er kjipt",
       "pron": "deh air shipt",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Itu menyebalkan",
+        "it": "Che schifo",
+        "ja": "最悪だね"
+      }
     },
     {
       "en": "Damn it! / fuck!",
       "t": "Faen!",
       "pron": "fahn",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Sialan! / Brengsek!",
+        "it": "Maledizione! / Cazzo!",
+        "ja": "くそったれ！ / ふざけんな！"
+      }
     },
     {
       "en": "Go to hell!",
       "t": "Dra til helvete!",
       "pron": "drah til HEL-ve-te",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Pergi ke neraka!",
+        "it": "Vai all'inferno!",
+        "ja": "地獄に落ちろ！"
+      }
     }
   ],
   "questions": [
@@ -4737,7 +5110,7 @@
         "hi": "बाथरूम कहां है?",
         "id": "Di mana kamar mandinya?",
         "it": "Dov'è il bagno?",
-        "ja": "化粧室はどこですか？",
+        "ja": "お手洗いはどこですか？",
         "ko": "화장실은 어디에 있나요?",
         "pt": "Onde fica o banheiro?",
         "ru": "Где здесь ванная комната?",
@@ -4776,7 +5149,7 @@
         "hi": "कहाँ है...?",
         "id": "Di mana...?",
         "it": "Dov'è...?",
-        "ja": "…はどこにありますか？",
+        "ja": "〜はどこですか？",
         "ko": "…는 어디에 있나요?",
         "pt": "Onde está...?",
         "ru": "Где находится...?",
@@ -4893,7 +5266,7 @@
         "hi": "ये वक़्त क्या है?",
         "id": "Jam berapa sekarang?",
         "it": "Che ora è?",
-        "ja": "今何時ですか？",
+        "ja": "何時ですか？",
         "ko": "지금 몇 시예요?",
         "pt": "Que horas são?",
         "ru": "Который сейчас час?",
@@ -5088,7 +5461,7 @@
         "hi": "मुझे टैक्सी कहां मिल सकती है?",
         "id": "Di mana saya bisa mendapatkan taksi?",
         "it": "Dove posso prendere un taxi?",
-        "ja": "タクシーはどこでつかまりますか？",
+        "ja": "タクシーはどこで捕まえられますか？",
         "ko": "택시는 어디서 탈 수 있나요?",
         "pt": "Onde posso pegar um táxi?",
         "ru": "Где я могу поймать такси?",
@@ -5127,7 +5500,7 @@
         "hi": "कृपया बिल दें?",
         "id": "Minta tagihannya?",
         "it": "Il conto, per favore?",
-        "ja": "お会計をお願いします。",
+        "ja": "お会計お願いしますか？",
         "ko": "계산서 주세요.",
         "pt": "A conta, por favor?",
         "ru": "Счёт, пожалуйста?",
@@ -5244,7 +5617,7 @@
         "hi": "तुम्हारा नाम क्या है?",
         "id": "Siapa namamu?",
         "it": "Come ti chiami?",
-        "ja": "あなたの名前は何ですか？",
+        "ja": "お名前は何ですか？",
         "ko": "이름이 뭐에요?",
         "pt": "Qual o seu nome?",
         "ru": "Как тебя зовут?",
@@ -5322,7 +5695,7 @@
         "hi": "बस स्टेशन कहाँ है?",
         "id": "Di mana stasiun busnya?",
         "it": "Dov'è la stazione degli autobus?",
-        "ja": "バスターミナルはどこですか？",
+        "ja": "バス停はどこですか？",
         "ko": "버스 정류장은 어디에 있나요?",
         "pt": "Onde fica a rodoviária?",
         "ru": "Где находится автовокзал?",
@@ -5400,7 +5773,7 @@
         "hi": "आपका क्या सुझाव हैं?",
         "id": "Apa yang kamu rekomendasikan?",
         "it": "Cosa mi consigli?",
-        "ja": "おすすめは何ですか？",
+        "ja": "何をおすすめしますか？",
         "ko": "추천 메뉴가 무엇인가요?",
         "pt": "O que você recomenda?",
         "ru": "Что вы порекомендуете?",

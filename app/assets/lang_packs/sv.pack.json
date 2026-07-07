@@ -640,7 +640,7 @@
         "hi": "मुर्गा",
         "id": "ayam",
         "it": "pollo",
-        "ja": "チキン",
+        "ja": "鶏肉",
         "ko": "닭",
         "pt": "frango",
         "ru": "курица",
@@ -760,7 +760,7 @@
         "hi": "पके हुए चावल",
         "id": "nasi",
         "it": "riso (cotto)",
-        "ja": "ご飯（炊いたもの）",
+        "ja": "ご飯",
         "ko": "밥 (익힌 것)",
         "pt": "arroz (cozido)",
         "ru": "рис (вареный)",
@@ -1400,7 +1400,7 @@
         "hi": "वहाँ",
         "id": "di sana",
         "it": "lì / là",
-        "ja": "そこには",
+        "ja": "そこに",
         "ko": "거기",
         "pt": "lá",
         "ru": "там",
@@ -1720,7 +1720,7 @@
         "hi": "शाम",
         "id": "malam",
         "it": "sera",
-        "ja": "夕方",
+        "ja": "夕方 / 晩",
         "ko": "저녁",
         "pt": "noite",
         "ru": "вечер",
@@ -1840,7 +1840,7 @@
         "hi": "चल देना",
         "id": "pergi",
         "it": "andare",
-        "ja": "持ち帰り",
+        "ja": "行く",
         "ko": "가다",
         "pt": "ir",
         "ru": "на дорогу",
@@ -1880,7 +1880,7 @@
         "hi": "आने के",
         "id": "datang",
         "it": "venire",
-        "ja": "近日公開",
+        "ja": "来る",
         "ko": "오다",
         "pt": "por vir",
         "ru": "придёт",
@@ -2080,7 +2080,7 @@
         "hi": "खरीदने के लिए",
         "id": "membeli",
         "it": "comprare",
-        "ja": "購入する",
+        "ja": "買う",
         "ko": "구매하다",
         "pt": "comprar",
         "ru": "купить",
@@ -2120,7 +2120,7 @@
         "hi": "जानने के",
         "id": "tahu",
         "it": "sapere / conoscere",
-        "ja": "知るために",
+        "ja": "知っている",
         "ko": "알다",
         "pt": "saber",
         "ru": "знать",
@@ -2280,7 +2280,7 @@
         "hi": "स्ट्रॉबेरी",
         "id": "stroberi",
         "it": "fragola",
-        "ja": "いちご",
+        "ja": "イチゴ",
         "ko": "딸기",
         "pt": "morango",
         "ru": "клубника",
@@ -2400,7 +2400,7 @@
         "hi": "अंगूर",
         "id": "anggur",
         "it": "uva",
-        "ja": "グレープ",
+        "ja": "ぶどう",
         "ko": "포도",
         "pt": "uva",
         "ru": "виноград",
@@ -2800,7 +2800,7 @@
         "hi": "मुर्गा",
         "id": "ayam",
         "it": "pollo",
-        "ja": "チキン",
+        "ja": "鶏肉",
         "ko": "닭",
         "pt": "frango",
         "ru": "курица",
@@ -2880,7 +2880,7 @@
         "hi": "साँप",
         "id": "ular",
         "it": "serpente",
-        "ja": "蛇",
+        "ja": "ヘビ",
         "ko": "뱀",
         "pt": "cobra",
         "ru": "змея",
@@ -3200,7 +3200,7 @@
         "hi": "मंदिर",
         "id": "kuil",
         "it": "tempio",
-        "ja": "寺",
+        "ja": "お寺",
         "ko": "절",
         "pt": "templo",
         "ru": "храм",
@@ -3387,153 +3387,327 @@
       "en": "nice",
       "t": "najs",
       "pron": "nice",
-      "ex": "Fett najs"
+      "ex": "Fett najs",
+      "gl": {
+        "id": "bagus",
+        "it": "bello / carino",
+        "ja": "良い"
+      }
     },
     {
       "deck": "Slang",
       "en": "awesome (lit. cruel)",
       "t": "grym",
       "pron": "grym",
-      "ex": "Helt grym"
+      "ex": "Helt grym",
+      "gl": {
+        "id": "luar biasa (secara harfiah: kejam)",
+        "it": "fantastico (lett. crudele)",
+        "ja": "すごい（直訳：残酷な）"
+      }
     },
     {
       "deck": "Slang",
       "en": "nice / chill / pleasant",
       "t": "skön",
       "pron": "shurn",
-      "ex": "Vad skönt"
+      "ex": "Vad skönt",
+      "gl": {
+        "id": "enak / santai / menyenangkan",
+        "it": "bello / rilassante / piacevole",
+        "ja": "良い / 落ち着いた / 快適な"
+      }
     },
     {
       "deck": "Slang",
       "en": "very / really (intensifier)",
       "t": "fett",
       "pron": "fet",
-      "ex": "Fett coolt"
+      "ex": "Fett coolt",
+      "gl": {
+        "id": "sangat / sungguh (penguat)",
+        "it": "molto / davvero (intensificatore)"
+      }
     },
     {
       "deck": "Slang",
       "en": "hi / hey",
       "t": "tjena",
       "pron": "SHE-na",
-      "ex": "Tjena!"
+      "ex": "Tjena!",
+      "gl": {
+        "id": "hai / hei",
+        "it": "ciao / ehi",
+        "ja": "こんにちは / やあ"
+      }
     },
     {
       "deck": "Slang",
       "en": "like / sort of / kinda",
       "t": "typ",
       "pron": "typ",
-      "ex": "Typ tio stycken"
+      "ex": "Typ tio stycken",
+      "gl": {
+        "id": "seperti / semacam / agak",
+        "it": "tipo / più o meno / un po'"
+      }
     },
     {
       "deck": "Slang",
       "en": "cool",
       "t": "ballt",
       "pron": "balt",
-      "ex": "Det är ballt"
+      "ex": "Det är ballt",
+      "gl": {
+        "id": "keren",
+        "it": "figo / bello",
+        "ja": "かっこいい"
+      }
     },
     {
       "deck": "Slang",
       "en": "great / nice",
       "t": "gött",
       "pron": "yurt",
-      "ex": "Gött mos"
+      "ex": "Gött mos",
+      "gl": {
+        "id": "hebat / bagus",
+        "it": "ottimo / carino",
+        "ja": "素晴らしい / 素敵"
+      }
     },
     {
       "deck": "Slang",
       "en": "cozy",
       "t": "mysigt",
       "pron": "MY-sit",
-      "ex": "Så mysigt"
+      "ex": "Så mysigt",
+      "gl": {
+        "id": "nyaman",
+        "it": "accogliente",
+        "ja": "居心地の良い"
+      }
     },
     {
       "deck": "Slang",
       "en": "just right (very Swedish)",
       "t": "lagom",
       "pron": "LAH-gom",
-      "ex": "Lagom varmt"
+      "ex": "Lagom varmt",
+      "gl": {
+        "id": "pas sekali (sangat Swedia)",
+        "it": "perfetto (molto svedese)"
+      }
     },
     {
       "deck": "Slang",
       "en": "super cool",
       "t": "asball",
       "pron": "AS-bal",
-      "ex": "Helt asball"
+      "ex": "Helt asball",
+      "gl": {
+        "id": "sangat keren",
+        "it": "super figo",
+        "ja": "超かっこいい"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "damn / fuck (lit. devil)",
       "t": "fan",
       "pron": "fahn",
-      "ex": "Fan också"
+      "ex": "Fan också",
+      "gl": {
+        "id": "sialan / persetan (harfiah: iblis)",
+        "it": "dannazione / fottiti (lett. diavolo)",
+        "ja": "くそっ / ふざけんな（直訳：悪魔）"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "fucking (intensifier)",
       "t": "jävla",
       "pron": "YEV-la",
-      "ex": "Jävla idiot"
+      "ex": "Jävla idiot",
+      "gl": {
+        "id": "sangat (penguat)",
+        "it": "fottuto (intensificatore)",
+        "ja": "ファッキング（強調）"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "shit",
       "t": "skit",
       "pron": "sheet",
-      "ex": "Vilken skit"
+      "ex": "Vilken skit",
+      "gl": {
+        "id": "sial",
+        "it": "merda",
+        "ja": "くそ"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "hell / damn",
       "t": "helvete",
       "pron": "HEL-ve-te",
-      "ex": "Helvete!"
+      "ex": "Helvete!",
+      "gl": {
+        "id": "sialan / brengsek",
+        "it": "inferno / dannazione",
+        "ja": "地獄 / くそったれ"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "damn / cursed",
       "t": "förbannat",
       "pron": "fur-BAN-at",
-      "ex": "Förbannat!"
+      "ex": "Förbannat!",
+      "gl": {
+        "id": "sialan / terkutuk",
+        "it": "dannazione / maledetto",
+        "ja": "くそっ / 呪われた"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "asshole",
       "t": "rövhål",
       "pron": "RURV-hol",
-      "ex": "Ditt rövhål"
+      "ex": "Ditt rövhål",
+      "gl": {
+        "id": "bajingan",
+        "it": "stronzo",
+        "ja": "嫌な奴"
+      }
     }
   ],
   "culture": [
     {
       "topic": "Fika",
-      "tip": "'Fika' is the sacred coffee-and-something-sweet break, often with a cinnamon bun. It's social, not just caffeine — say yes if you're invited."
+      "tip": "'Fika' is the sacred coffee-and-something-sweet break, often with a cinnamon bun. It's social, not just caffeine — say yes if you're invited.",
+      "gl": {
+        "id": "Fika",
+        "it": "Fika",
+        "ja": "フィーカ（コーヒーブレイク）"
+      },
+      "gl2": {
+        "id": "'Fika' adalah tradisi minum kopi dan camilan manis yang sangat penting, sering kali dengan roti kayu manis. Ini adalah momen sosial, bukan sekadar minum kafein — terimalah jika Anda diundang.",
+        "it": "'Fika' è la sacra pausa caffè e qualcosa di dolce, spesso con un rotolo alla cannella. È un momento sociale, non solo caffeina — di' di sì se sei invitato.",
+        "ja": "「Fika」は、シナモンロールなど甘いものと一緒にコーヒーを飲む神聖な休憩時間です。単なるカフェイン摂取ではなく、社交の場なので、誘われたらぜひ参加しましょう。"
+      }
     },
     {
       "topic": "Lagom",
-      "tip": "'Lagom' means 'just the right amount' — not too much, not too little. This ideal of moderation and balance runs through daily life."
+      "tip": "'Lagom' means 'just the right amount' — not too much, not too little. This ideal of moderation and balance runs through daily life.",
+      "gl": {
+        "id": "Lagom",
+        "it": "Lagom",
+        "ja": "ラーゴム（多すぎず少なすぎず、ちょうどいい）"
+      },
+      "gl2": {
+        "id": "'Lagom' berarti 'porsi yang pas' — tidak terlalu banyak, tidak terlalu sedikit. Konsep kesederhanaan dan keseimbangan ini diterapkan dalam kehidupan sehari-hari.",
+        "it": "'Lagom' significa 'la giusta quantità' — né troppo, né troppo poco. Questo ideale di moderazione ed equilibrio permea la vita quotidiana.",
+        "ja": "「Lagom」は「ちょうど良い量」を意味し、多すぎず少なすぎず。この中庸とバランスの理想は日常生活全体に浸透しています。"
+      }
     },
     {
       "topic": "Take a number",
-      "tip": "At pharmacies, bakeries, and many counters you take a paper number ('kölapp') and wait your turn. Look for the ticket machine on the way in."
+      "tip": "At pharmacies, bakeries, and many counters you take a paper number ('kölapp') and wait your turn. Look for the ticket machine on the way in.",
+      "gl": {
+        "id": "Ambil nomor antrean",
+        "it": "Prendi un numero",
+        "ja": "整理券を取る"
+      },
+      "gl2": {
+        "id": "Di apotek, toko roti, dan banyak loket lainnya, Anda harus mengambil nomor antrean kertas ('kölapp') dan menunggu giliran. Carilah mesin tiket saat masuk.",
+        "it": "Nelle farmacie, panetterie e molti sportelli prendi un numero di carta ('kölapp') e aspetti il tuo turno. Cerca la macchina per i biglietti all'ingresso.",
+        "ja": "薬局やパン屋、多くの受付カウンターでは、番号札（kölapp）を取って順番を待ちます。入り口付近にある発券機を探してください。"
+      }
     },
     {
       "topic": "Shoes off",
-      "tip": "Always take your shoes off when entering someone's home unless told otherwise. It's a firm and near-universal custom."
+      "tip": "Always take your shoes off when entering someone's home unless told otherwise. It's a firm and near-universal custom.",
+      "gl": {
+        "ar": "اخلع الأحذية",
+        "zh": "脱鞋",
+        "fr": "Sans chaussures",
+        "de": "Schuhe aus",
+        "id": "Lepas sepatu",
+        "it": "Scarpe tolte",
+        "ja": "靴を脱ぐ"
+      },
+      "gl2": {
+        "id": "Selalu lepas sepatumu saat memasuki rumah seseorang kecuali jika diminta sebaliknya. Ini adalah adat yang tegas dan hampir berlaku secara universal.",
+        "it": "Togli sempre le scarpe quando entri in casa di qualcuno, a meno che non ti venga detto il contrario. È un'usanza radicata e quasi universale.",
+        "ja": "特に指示がない限り、人の家に入る時は必ず靴を脱いでください。これはほぼ例外なく守られている強い習慣です。"
+      }
     },
     {
       "topic": "Cashless & Swish",
-      "tip": "Sweden is nearly cashless — cards work almost everywhere and locals pay each other with the Swish app. Many places won't accept cash at all."
+      "tip": "Sweden is nearly cashless — cards work almost everywhere and locals pay each other with the Swish app. Many places won't accept cash at all.",
+      "gl": {
+        "id": "Nontunai & Swish",
+        "it": "Senza contanti e Swish",
+        "ja": "キャッシュレスとSwish"
+      },
+      "gl2": {
+        "id": "Swedia hampir sepenuhnya nontunai — kartu dapat digunakan hampir di mana saja dan warga lokal saling membayar menggunakan aplikasi Swish. Banyak tempat sama sekali tidak menerima uang tunai.",
+        "it": "La Svezia è quasi senza contanti — le carte funzionano quasi ovunque e i locali si pagano a vicenda con l'app Swish. Molti posti non accettano affatto contanti.",
+        "ja": "スウェーデンはほぼキャッシュレスです。カードはほとんどどこでも使え、地元の人々はSwishアプリでお互いに支払いを行います。多くの場所では現金が一切受け付けられません。"
+      }
     },
     {
       "topic": "Punctuality",
-      "tip": "Being on time is expected for both work and social plans. If you'll be even a few minutes late, send a quick message."
+      "tip": "Being on time is expected for both work and social plans. If you'll be even a few minutes late, send a quick message.",
+      "gl": {
+        "ar": "الالتزام بالمواعيد",
+        "zh": "守时",
+        "fr": "Ponctualité",
+        "de": "Pünktlichkeit",
+        "id": "Ketepatan waktu",
+        "it": "Puntualità",
+        "ja": "時間厳守"
+      },
+      "gl2": {
+        "id": "Tepat waktu sangat diharapkan baik untuk urusan pekerjaan maupun acara sosial. Jika Anda akan terlambat beberapa menit saja, kirimkan pesan singkat.",
+        "it": "Essere puntuali è previsto sia per il lavoro che per gli impegni sociali. Se sarai in ritardo anche di pochi minuti, invia un messaggio veloce.",
+        "ja": "仕事でもプライベートでも、時間を守ることが求められます。数分でも遅れる場合は、事前に短いメッセージを送りましょう。"
+      }
     },
     {
       "topic": "Allemansrätten",
-      "tip": "The 'right of public access' lets anyone roam, hike, and camp on most open land. Respect it: don't disturb, don't destroy, and pack out your trash."
+      "tip": "The 'right of public access' lets anyone roam, hike, and camp on most open land. Respect it: don't disturb, don't destroy, and pack out your trash.",
+      "gl": {
+        "id": "Allemansrätten",
+        "it": "Allemansrätten",
+        "ja": "自然享受権（Allemansrätten）"
+      },
+      "gl2": {
+        "id": "'Hak akses publik' memungkinkan siapa saja untuk menjelajah, mendaki, dan berkemah di sebagian besar lahan terbuka. Hormatilah hak ini: jangan mengganggu, jangan merusak, dan bawa pulang sampah Anda.",
+        "it": "Il 'diritto di accesso pubblico' permette a chiunque di vagare, fare escursioni e campeggiare sulla maggior parte dei terreni aperti. Rispettalo: non disturbare, non distruggere e porta via i tuoi rifiuti.",
+        "ja": "「公共アクセス権」により、ほとんどの開かれた土地で自由に散策、ハイキング、キャンプができる。これを尊重し、邪魔せず、破壊せず、ゴミは持ち帰る。"
+      }
     },
     {
       "topic": "Personal space",
-      "tip": "Swedes value quiet and personal space. Queues are orderly, voices stay low on public transport, and small talk with strangers is uncommon."
+      "tip": "Swedes value quiet and personal space. Queues are orderly, voices stay low on public transport, and small talk with strangers is uncommon.",
+      "gl": {
+        "ar": "مساحة شخصية",
+        "zh": "个人空间",
+        "fr": "Espace personnel",
+        "de": "Persönlicher Freiraum",
+        "id": "Ruang pribadi",
+        "it": "Spazio personale",
+        "ja": "パーソナルスペース"
+      },
+      "gl2": {
+        "id": "Orang Swedia sangat menghargai ketenangan dan ruang pribadi. Antrean berjalan tertib, suara tetap pelan di transportasi umum, dan basa-basi dengan orang asing adalah hal yang tidak biasa.",
+        "it": "Gli svedesi apprezzano la tranquillità e lo spazio personale. Le code sono ordinate, le voci restano basse sui mezzi pubblici e le chiacchiere con gli sconosciuti sono rare.",
+        "ja": "スウェーデン人は静けさとパーソナルスペースを重んじる。列は整然とし、公共交通機関では静かにし、見知らぬ人との雑談は少ない。"
+      }
     }
   ],
   "pronunciation": [
@@ -3541,73 +3715,133 @@
       "sound": "sj / skj / stj",
       "desc": "The famous Swedish sound — a breathy 'hw' or 'sh' made far back in the mouth. Varies by region.",
       "ex": "sju",
-      "exPron": "hwoo"
+      "exPron": "hwoo",
+      "gl": {
+        "id": "Bunyi khas Swedia yang terkenal — bunyi desah 'hw' atau 'sh' yang dihasilkan jauh di bagian belakang mulut. Bervariasi tergantung wilayah.",
+        "it": "Il famoso suono svedese — un 'hw' o 'sh' aspirato prodotto in fondo alla bocca. Varia a seconda della regione.",
+        "ja": "有名なスウェーデン語の音 — 口の奥で発音される息の多い「hw」または「sh」。地域によって異なる。"
+      }
     },
     {
       "sound": "sk (before e/i/y/ä/ö)",
       "desc": "Softens to the same sh/hw sound; before other vowels it stays a hard 'sk'.",
       "ex": "sköld",
-      "exPron": "shurld"
+      "exPron": "shurld",
+      "gl": {
+        "id": "Melunak menjadi bunyi sh/hw yang sama; sebelum vokal lain, bunyinya tetap 'sk' keras.",
+        "it": "Si ammorbidisce nello stesso suono sh/hw; prima di altre vocali rimane una 'sk' dura.",
+        "ja": "同じ「sh/hw」のような音に軟音化します。その他の母音の前では、硬い「sk」の音のままです。"
+      }
     },
     {
       "sound": "k (before e/i/y/ä/ö)",
       "desc": "Softens to a 'sh'-like sound (like the start of 'shoe').",
       "ex": "kyckling",
-      "exPron": "SHICK-ling"
+      "exPron": "SHICK-ling",
+      "gl": {
+        "id": "Melunak menjadi bunyi seperti 'sh' (seperti awal kata 'shoe').",
+        "it": "Si ammorbidisce in un suono simile a 'sh' (come l'inizio di 'shoe').",
+        "ja": "「sh」のような音（「shoe」の始まりの音）に軟音化します。"
+      }
     },
     {
       "sound": "g (before e/i/y/ä/ö)",
       "desc": "Softens to a 'y' sound.",
       "ex": "ge",
-      "exPron": "yeh"
+      "exPron": "yeh",
+      "gl": {
+        "id": "Melunak menjadi bunyi 'y'.",
+        "it": "Si ammorbidisce in un suono 'y'.",
+        "ja": "「y」の音に軟音化します。"
+      }
     },
     {
       "sound": "å",
       "desc": "Like the 'aw' in 'law' or 'more'.",
       "ex": "gå",
-      "exPron": "gaw"
+      "exPron": "gaw",
+      "gl": {
+        "id": "Seperti bunyi 'aw' dalam kata 'law' atau 'more'.",
+        "it": "Come la 'aw' in 'law' o 'more'.",
+        "ja": "「law」や「more」の「aw」のような音。"
+      }
     },
     {
       "sound": "ä",
       "desc": "An open 'eh', like the 'e' in 'bed' (a bit more open before r).",
       "ex": "här",
-      "exPron": "hair"
+      "exPron": "hair",
+      "gl": {
+        "id": "Bunyi 'eh' terbuka, seperti huruf 'e' pada kata 'bed' (sedikit lebih terbuka sebelum huruf r).",
+        "it": "Una 'eh' aperta, come la 'e' in 'bed' (un po' più aperta prima di r).",
+        "ja": "「bed」の「e」のような、口を広めに開けた「エ」の音です（rの前ではさらに少し広く開きます）。"
+      }
     },
     {
       "sound": "ö",
       "desc": "A rounded 'ur' — say 'er' with your lips pushed forward and rounded.",
       "ex": "öl",
-      "exPron": "url"
+      "exPron": "url",
+      "gl": {
+        "id": "Bunyi 'ur' bulat — ucapkan 'er' dengan bibir dimoncongkan dan dibulatkan.",
+        "it": "Una 'ur' arrotondata — pronuncia 'er' con le labbra protratte e arrotondate.",
+        "ja": "唇を前に突き出して丸め、「アー」と言う、丸みを帯びた「ur」の音。"
+      }
     },
     {
       "sound": "u",
       "desc": "A tight, rounded 'ew' — not the English 'oo'. Purse your lips.",
       "ex": "hus",
-      "exPron": "hoos"
+      "exPron": "hoos",
+      "gl": {
+        "id": "Bunyi 'ew' bulat rapat — bukan seperti 'oo' dalam bahasa Inggris. Moncongkan bibir Anda.",
+        "it": "Una 'ew' stretta e arrotondata — non l'inglese 'oo'. Stringi le labbra.",
+        "ja": "英語の「oo」とは異なる、すぼめて丸めた「ユー」のような音。唇をすぼめて発音します。"
+      }
     },
     {
       "sound": "y",
       "desc": "Say 'ee' with tightly rounded lips — between English 'ee' and 'ew'.",
       "ex": "ny",
-      "exPron": "new"
+      "exPron": "new",
+      "gl": {
+        "id": "Ucapkan 'ee' dengan bibir membulat rapat — di antara bunyi 'ee' dan 'ew' dalam bahasa Inggris.",
+        "it": "Pronuncia 'ee' con le labbra strettamente arrotondate — tra l'inglese 'ee' e 'ew'.",
+        "ja": "唇をすぼめて「イー」と発音します。英語の「ee」と「ew」の中間の音です。"
+      }
     },
     {
       "sound": "Pitch accent",
       "desc": "Swedish has a musical up-and-down tone; some words differ only by melody (anden = 'the duck' vs 'the spirit').",
       "ex": "anden",
-      "exPron": "AN-den"
+      "exPron": "AN-den",
+      "gl": {
+        "id": "Bahasa Swedia memiliki nada naik-turun yang berirama; beberapa kata hanya berbeda pada melodinya (anden = 'bebek' vs 'roh').",
+        "it": "Lo svedese ha un tono musicale ascendente e discendente; alcune parole differiscono solo per la melodia (anden = 'l'anatra' vs 'lo spirito').",
+        "ja": "スウェーデン語には音楽的な抑揚があり、単語によってはメロディーだけで意味が変わるものがある（anden = 「アヒル」と「精神」）。"
+      }
     },
     {
       "sound": "rs",
       "desc": "When 'r' meets 's', they merge into a 'sh' sound.",
       "ex": "kurs",
-      "exPron": "koosh"
+      "exPron": "koosh",
+      "gl": {
+        "id": "Ketika 'r' bertemu 's', keduanya melebur menjadi bunyi 'sh'.",
+        "it": "Quando 'r' incontra 's', si fondono in un suono 'sh'.",
+        "ja": "「r」と「s」が隣接すると、「sh」の音に融合する。"
+      }
     },
     {
       "sound": "Long vs short vowels",
       "desc": "A stressed vowel is long before one consonant, short before two. This changes the whole word.",
       "ex": "vit vs vitt",
-      "exPron": "veet / vitt"
+      "exPron": "veet / vitt",
+      "gl": {
+        "id": "Vokal bertekanan diucapkan panjang sebelum satu konsonan, dan pendek sebelum dua konsonan. Hal ini mengubah arti kata secara keseluruhan.",
+        "it": "Una vocale accentata è lunga prima di una consonante, breve prima di due. Questo cambia l'intera parola.",
+        "ja": "アクセントのある母音は、子音が1つの前では長く、2つの前では短くなります。これにより単語全体の意味が変わります。"
+      }
     }
   ],
   "classifiers": [],
@@ -3616,61 +3850,164 @@
       "topic": "en / ett",
       "detail": "'a / an' has two genders: 'en' (common, ~80% of nouns) and 'ett' (neuter). Learn every noun with its article.",
       "ex": "en bil / ett hus",
-      "exPron": "en beel / ett hoos"
+      "exPron": "en beel / ett hoos",
+      "gl": {
+        "id": "en / ett",
+        "it": "en / ett",
+        "ja": "en / ett"
+      },
+      "gl2": {
+        "id": "'a / an' memiliki dua gender: 'en' (umum, ~80% kata benda) dan 'ett' (netral). Pelajari setiap kata benda beserta artikelnya.",
+        "it": "'Un / una' ha due generi: 'en' (comune, ~80% dei nomi) e 'ett' (neutro). Impara ogni nome con il suo articolo.",
+        "ja": "「a / an」には2つの性別があります：「en」（共通性、名詞の約80%）と「ett」（中性）。すべての名詞を冠詞と一緒に覚えましょう。"
+      }
     },
     {
       "topic": "The definite suffix",
       "detail": "'the' is not a separate word — it's tacked on the end: -en/-et (and -na in plural). en bil -> bilen (the car); ett hus -> huset (the house).",
       "ex": "bilen / huset",
-      "exPron": "BEEL-en / HOO-set"
+      "exPron": "BEEL-en / HOO-set",
+      "gl": {
+        "id": "Sufiks definit",
+        "it": "Il suffisso definito",
+        "ja": "定冠詞接尾辞"
+      },
+      "gl2": {
+        "id": "'the' bukanlah kata terpisah — kata ini ditempelkan di akhir: -en/-et (dan -na untuk bentuk jamak). en bil -> bilen (mobil itu); ett hus -> huset (rumah itu).",
+        "it": "'Il/La' non è una parola separata — è attaccata alla fine: -en/-et (e -na al plurale). en bil -> bilen (l'auto); ett hus -> huset (la casa).",
+        "ja": "「the」は独立した単語ではなく、語尾に付けられます：-en/-et（複数形では -na）。en bil -> bilen (その車)；ett hus -> huset (その家)。"
+      }
     },
     {
       "topic": "Verb comes second (V2)",
       "detail": "In a normal statement the verb is always the second element; the rest reorders around it.",
       "ex": "Idag åker jag hem",
-      "exPron": "ee-DAHG AW-ker yah hem"
+      "exPron": "ee-DAHG AW-ker yah hem",
+      "gl": {
+        "id": "Kata kerja di posisi kedua (V2)",
+        "it": "Il verbo viene secondo (V2)",
+        "ja": "動詞が2番目に来る (V2)"
+      },
+      "gl2": {
+        "id": "Dalam kalimat pernyataan biasa, kata kerja selalu menjadi elemen kedua; bagian kalimat lainnya menyesuaikan di sekitarnya.",
+        "it": "In una frase normale il verbo è sempre il secondo elemento; il resto si riordina attorno ad esso.",
+        "ja": "通常の平叙文では、動詞は常に2番目の要素になり、それ以外の語順がその周囲で再配置されます。"
+      }
     },
     {
       "topic": "Question inversion",
       "detail": "For yes/no questions, just swap the subject and verb.",
       "ex": "Talar du svenska?",
-      "exPron": "TAH-lar doo SVEN-skah"
+      "exPron": "TAH-lar doo SVEN-skah",
+      "gl": {
+        "id": "Inversi kalimat tanya",
+        "it": "Inversione interrogativa",
+        "ja": "疑問文の語順倒置"
+      },
+      "gl2": {
+        "id": "Untuk pertanyaan ya/tidak, cukup tukar posisi subjek dan kata kerja.",
+        "it": "Per le domande sì/no, basta scambiare soggetto e verbo.",
+        "ja": "はい/いいえで答える疑問文（Yes/No疑問文）では、主語と動詞を入れ替えるだけです。"
+      }
     },
     {
       "topic": "Plural groups",
       "detail": "Plurals vary by group: -or, -ar, -er, -n, or no ending. en flicka -> flickor; ett äpple -> äpplen.",
       "ex": "flickor / äpplen",
-      "exPron": "FLICK-oor / EPP-len"
+      "exPron": "FLICK-oor / EPP-len",
+      "gl": {
+        "id": "Kelompok jamak",
+        "it": "Gruppi plurali",
+        "ja": "複数形のグループ"
+      },
+      "gl2": {
+        "id": "Bentuk jamak bervariasi berdasarkan kelompok: -or, -ar, -er, -n, atau tanpa akhiran. en flicka -> flickor; ett äpple -> äpplen.",
+        "it": "I plurali variano per gruppo: -or, -ar, -er, -n, o nessuna desinenza. en flicka -> flickor; ett äpple -> äpplen.",
+        "ja": "複数形はグループによって異なり、-or, -ar, -er, -n、または語尾変化なしとなります（例：en flicka -> flickor、ett äpple -> äpplen）。"
+      }
     },
     {
       "topic": "No continuous tense",
       "detail": "There's no '-ing' form. 'Jag äter' means both 'I eat' and 'I am eating'.",
       "ex": "Jag äter nu",
-      "exPron": "yah AI-ter noo"
+      "exPron": "yah AI-ter noo",
+      "gl": {
+        "id": "Tanpa continuous tense",
+        "it": "Nessun tempo continuo",
+        "ja": "進行形なし"
+      },
+      "gl2": {
+        "id": "Tidak ada bentuk '-ing'. 'Jag äter' berarti 'saya makan' sekaligus 'saya sedang makan'.",
+        "it": "Non c'è la forma in '-ing'. 'Jag äter' significa sia 'io mangio' che 'io sto mangiando'.",
+        "ja": "「-ing」形はありません。「Jag äter」は「私は食べる」と「私は食べている」の両方を意味します。"
+      }
     },
     {
       "topic": "Adjective agreement",
       "detail": "Adjectives add -t with ett-words and -a in the plural or the definite form.",
       "ex": "en röd bil / ett rött hus",
-      "exPron": "en rurd beel / ett rurt hoos"
+      "exPron": "en rurd beel / ett rurt hoos",
+      "gl": {
+        "id": "Penyesuaian kata sifat",
+        "it": "Accordo dell'aggettivo",
+        "ja": "形容詞の一致"
+      },
+      "gl2": {
+        "id": "Kata sifat mendapat akhiran -t jika bersama kata berartikel 'ett', dan -a dalam bentuk jamak atau bentuk takrif (definite).",
+        "it": "Gli aggettivi aggiungono -t con le parole 'ett' e -a nel plurale o nella forma definita.",
+        "ja": "形容詞は、ett名詞を修飾する時は「-t」を、複数形または特定（既知）の形では「-a」を付けます。"
+      }
     },
     {
       "topic": "Double definite",
       "detail": "With 'the + adjective + noun' you mark it twice: the article 'den/det/de' AND the noun suffix.",
       "ex": "den röda bilen",
-      "exPron": "den RUR-dah BEEL-en"
+      "exPron": "den RUR-dah BEEL-en",
+      "gl": {
+        "id": "Definit ganda",
+        "it": "Doppia definizione",
+        "ja": "二重限定"
+      },
+      "gl2": {
+        "id": "Dengan pola 'the + kata sifat + kata benda', Anda menandainya dua kali: artikel 'den/det/de' DAN akhiran kata benda.",
+        "it": "Con 'il/la + aggettivo + nome' lo si marca due volte: l'articolo 'den/det/de' E il suffisso del nome.",
+        "ja": "『the + 形容詞 + 名詞』の形では、『den/det/de』という冠詞と名詞の接尾辞の両方で示します。"
+      }
     },
     {
       "topic": "Possessives",
       "detail": "min/mitt/mina (my), din/ditt/dina (your) agree with the noun's gender and number.",
       "ex": "min bil / mitt hus",
-      "exPron": "min beel / mitt hoos"
+      "exPron": "min beel / mitt hoos",
+      "gl": {
+        "ar": "صيغ الملكية",
+        "zh": "所有格",
+        "fr": "Possessifs",
+        "de": "Possessivformen",
+        "id": "Kata ganti kepemilikan",
+        "it": "Possessivi",
+        "ja": "所有表現"
+      },
+      "gl2": {
+        "id": "min/mitt/mina (saya), din/ditt/dina (Anda/kamu) disesuaikan dengan gender dan jumlah kata benda.",
+        "it": "min/mitt/mina (mio/mia/miei/mie), din/ditt/dina (tuo/tua/tuoi/tue) concordano con il genere e il numero del sostantivo."
+      }
     },
     {
       "topic": "The s-genitive",
       "detail": "Possession just adds -s (no apostrophe): Annas bok = Anna's book.",
       "ex": "Annas bok",
-      "exPron": "ANN-ass book"
+      "exPron": "ANN-ass book",
+      "gl": {
+        "id": "Genitif-s",
+        "it": "Il genitivo sassone",
+        "ja": "s-属格"
+      },
+      "gl2": {
+        "id": "Kepemilikan cukup menambahkan -s (tanpa apostrof): Annas bok = buku Anna.",
+        "it": "Il possesso aggiunge semplicemente -s (senza apostrofo): Annas bok = il libro di Anna.",
+        "ja": "所有はアポストロフィなしで単に -s を付けます（例：Annas bok ＝ アンナの本）。"
+      }
     }
   ],
   "expressions": [
@@ -4081,7 +4418,7 @@
         "hi": "कितनी शर्म की बात है",
         "id": "Sayang sekali",
         "it": "Che vergogna",
-        "ja": "残念だ",
+        "ja": "なんて残念だ",
         "ko": "정말 안타깝네요",
         "pt": "Que pena",
         "ru": "Какая жалость",
@@ -4237,7 +4574,7 @@
         "hi": "स्वागत",
         "id": "Selamat datang",
         "it": "Benvenuto",
-        "ja": "いらっしゃいませ",
+        "ja": "ようこそ",
         "ko": "환영",
         "pt": "Bem-vindo",
         "ru": "Добро пожаловать",
@@ -4653,31 +4990,56 @@
       "en": "Hi! / hey!",
       "t": "Tjena!",
       "pron": "SHE-na",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Hai! / Hei!",
+        "it": "Ciao! / Ehi!",
+        "ja": "やあ！ / おい！"
+      }
     },
     {
       "en": "That's really cool!",
       "t": "Fett najs!",
       "pron": "fet nice",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Itu sangat keren!",
+        "it": "È davvero bello!",
+        "ja": "すごくかっこいい！"
+      }
     },
     {
       "en": "Damn it! / fuck!",
       "t": "Fan!",
       "pron": "fahn",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Sialan! / Brengsek!",
+        "it": "Maledizione! / Cazzo!",
+        "ja": "くそったれ！ / ふざけんな！"
+      }
     },
     {
       "en": "Go to hell!",
       "t": "Dra åt helvete!",
       "pron": "drah oat HEL-ve-te",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Pergi ke neraka!",
+        "it": "Vai all'inferno!",
+        "ja": "地獄に落ちろ！"
+      }
     },
     {
       "en": "Shut up!",
       "t": "Håll käften!",
       "pron": "hol SHEF-ten",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Diam!",
+        "it": "Stai zitto!",
+        "ja": "黙れ！"
+      }
     }
   ],
   "questions": [
@@ -4737,7 +5099,7 @@
         "hi": "बाथरूम कहां है?",
         "id": "Di mana kamar mandinya?",
         "it": "Dov'è il bagno?",
-        "ja": "化粧室はどこですか？",
+        "ja": "お手洗いはどこですか？",
         "ko": "화장실은 어디에 있나요?",
         "pt": "Onde fica o banheiro?",
         "ru": "Где здесь ванная комната?",
@@ -4776,7 +5138,7 @@
         "hi": "कहाँ है...?",
         "id": "Di mana...?",
         "it": "Dov'è...?",
-        "ja": "…はどこにありますか？",
+        "ja": "〜はどこですか？",
         "ko": "…는 어디에 있나요?",
         "pt": "Onde está...?",
         "ru": "Где находится...?",
@@ -4893,7 +5255,7 @@
         "hi": "ये वक़्त क्या है?",
         "id": "Jam berapa sekarang?",
         "it": "Che ora è?",
-        "ja": "今何時ですか？",
+        "ja": "何時ですか？",
         "ko": "지금 몇 시예요?",
         "pt": "Que horas são?",
         "ru": "Который сейчас час?",
@@ -5088,7 +5450,7 @@
         "hi": "मुझे टैक्सी कहां मिल सकती है?",
         "id": "Di mana saya bisa mendapatkan taksi?",
         "it": "Dove posso prendere un taxi?",
-        "ja": "タクシーはどこでつかまりますか？",
+        "ja": "タクシーはどこで捕まえられますか？",
         "ko": "택시는 어디서 탈 수 있나요?",
         "pt": "Onde posso pegar um táxi?",
         "ru": "Где я могу поймать такси?",
@@ -5127,7 +5489,7 @@
         "hi": "कृपया बिल दें?",
         "id": "Minta tagihannya?",
         "it": "Il conto, per favore?",
-        "ja": "お会計をお願いします。",
+        "ja": "お会計お願いしますか？",
         "ko": "계산서 주세요.",
         "pt": "A conta, por favor?",
         "ru": "Счёт, пожалуйста?",
@@ -5244,7 +5606,7 @@
         "hi": "तुम्हारा नाम क्या है?",
         "id": "Siapa namamu?",
         "it": "Come ti chiami?",
-        "ja": "あなたの名前は何ですか？",
+        "ja": "お名前は何ですか？",
         "ko": "이름이 뭐에요?",
         "pt": "Qual o seu nome?",
         "ru": "Как тебя зовут?",
@@ -5322,7 +5684,7 @@
         "hi": "बस स्टेशन कहाँ है?",
         "id": "Di mana stasiun busnya?",
         "it": "Dov'è la stazione degli autobus?",
-        "ja": "バスターミナルはどこですか？",
+        "ja": "バス停はどこですか？",
         "ko": "버스 정류장은 어디에 있나요?",
         "pt": "Onde fica a rodoviária?",
         "ru": "Где находится автовокзал?",
@@ -5400,7 +5762,7 @@
         "hi": "आपका क्या सुझाव हैं?",
         "id": "Apa yang kamu rekomendasikan?",
         "it": "Cosa mi consigli?",
-        "ja": "おすすめは何ですか？",
+        "ja": "何をおすすめしますか？",
         "ko": "추천 메뉴가 무엇인가요?",
         "pt": "O que você recomenda?",
         "ru": "Что вы порекомендуете?",

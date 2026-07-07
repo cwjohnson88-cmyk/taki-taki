@@ -652,7 +652,7 @@
         "hi": "मुर्गा",
         "id": "ayam",
         "it": "pollo",
-        "ja": "チキン",
+        "ja": "鶏肉",
         "ko": "닭",
         "pt": "frango",
         "ru": "курица",
@@ -772,7 +772,7 @@
         "hi": "पके हुए चावल",
         "id": "nasi",
         "it": "riso (cotto)",
-        "ja": "ご飯（炊いたもの）",
+        "ja": "ご飯",
         "ko": "밥 (익힌 것)",
         "pt": "arroz (cozido)",
         "ru": "рис (вареный)",
@@ -1412,7 +1412,7 @@
         "hi": "वहाँ",
         "id": "di sana",
         "it": "lì / là",
-        "ja": "そこには",
+        "ja": "そこに",
         "ko": "거기",
         "pt": "lá",
         "ru": "там",
@@ -1732,7 +1732,7 @@
         "hi": "शाम",
         "id": "malam",
         "it": "sera",
-        "ja": "夕方",
+        "ja": "夕方 / 晩",
         "ko": "저녁",
         "pt": "noite",
         "ru": "вечер",
@@ -1852,7 +1852,7 @@
         "hi": "चल देना",
         "id": "pergi",
         "it": "andare",
-        "ja": "持ち帰り",
+        "ja": "行く",
         "ko": "가다",
         "pt": "ir",
         "ru": "на дорогу",
@@ -1892,7 +1892,7 @@
         "hi": "आने के",
         "id": "datang",
         "it": "venire",
-        "ja": "近日公開",
+        "ja": "来る",
         "ko": "오다",
         "pt": "por vir",
         "ru": "придёт",
@@ -2092,7 +2092,7 @@
         "hi": "खरीदने के लिए",
         "id": "membeli",
         "it": "comprare",
-        "ja": "購入する",
+        "ja": "買う",
         "ko": "구매하다",
         "pt": "comprar",
         "ru": "купить",
@@ -2132,7 +2132,7 @@
         "hi": "जानने के",
         "id": "tahu",
         "it": "sapere / conoscere",
-        "ja": "知るために",
+        "ja": "知っている",
         "ko": "알다",
         "pt": "saber",
         "ru": "знать",
@@ -2292,7 +2292,7 @@
         "hi": "स्ट्रॉबेरी",
         "id": "stroberi",
         "it": "fragola",
-        "ja": "いちご",
+        "ja": "イチゴ",
         "ko": "딸기",
         "pt": "morango",
         "ru": "клубника",
@@ -2412,7 +2412,7 @@
         "hi": "अंगूर",
         "id": "anggur",
         "it": "uva",
-        "ja": "グレープ",
+        "ja": "ぶどう",
         "ko": "포도",
         "pt": "uva",
         "ru": "виноград",
@@ -2812,7 +2812,7 @@
         "hi": "मुर्गा",
         "id": "ayam",
         "it": "pollo",
-        "ja": "チキン",
+        "ja": "鶏肉",
         "ko": "닭",
         "pt": "frango",
         "ru": "курица",
@@ -2892,7 +2892,7 @@
         "hi": "साँप",
         "id": "ular",
         "it": "serpente",
-        "ja": "蛇",
+        "ja": "ヘビ",
         "ko": "뱀",
         "pt": "cobra",
         "ru": "змея",
@@ -3212,7 +3212,7 @@
         "hi": "मंदिर",
         "id": "kuil",
         "it": "tempio",
-        "ja": "寺",
+        "ja": "お寺",
         "ko": "절",
         "pt": "templo",
         "ru": "храм",
@@ -3400,160 +3400,340 @@
       "en": "chill / hang out",
       "t": "lepak",
       "pron": "LE-pak",
-      "ex": "Jom lepak"
+      "ex": "Jom lepak",
+      "gl": {
+        "id": "santai / nongkrong",
+        "it": "rilassarsi / uscire",
+        "ja": "まったりする / 遊ぶ"
+      }
     },
     {
       "deck": "Slang",
       "en": "enjoyable / awesome",
       "t": "syok",
       "pron": "shohk",
-      "ex": "Best, syok!"
+      "ex": "Best, syok!",
+      "gl": {
+        "id": "menyenangkan / luar biasa",
+        "it": "piacevole / fantastico",
+        "ja": "楽しい / 最高"
+      }
     },
     {
       "deck": "Slang",
       "en": "try-hard / pretentious",
       "t": "poyo",
       "pron": "PO-yo",
-      "ex": "Poyo betul"
+      "ex": "Poyo betul",
+      "gl": {
+        "id": "sok rajin / sok",
+        "it": "che ci prova troppo / pretenzioso"
+      }
     },
     {
       "deck": "Slang",
       "en": "awesome / cool",
       "t": "gempak",
       "pron": "GEM-pak",
-      "ex": "Gempak gila"
+      "ex": "Gempak gila",
+      "gl": {
+        "id": "luar biasa / keren",
+        "it": "fantastico / figo",
+        "ja": "すごい／かっこいい"
+      }
     },
     {
       "deck": "Slang",
       "en": "hey (attention)",
       "t": "weh",
       "pron": "weh",
-      "ex": "Weh, tunggu"
+      "ex": "Weh, tunggu",
+      "gl": {
+        "id": "hei (perhatian)",
+        "it": "ehi (attenzione)",
+        "ja": "おい（注意を引く）"
+      }
     },
     {
       "deck": "Slang",
       "en": "awesome / great",
       "t": "best",
       "pron": "best",
-      "ex": "Best sangat"
+      "ex": "Best sangat",
+      "gl": {
+        "id": "luar biasa / hebat",
+        "it": "fantastico / grande",
+        "ja": "すごい／素晴らしい"
+      }
     },
     {
       "deck": "Slang",
       "en": "pretty / nice",
       "t": "cun",
       "pron": "choon",
-      "ex": "Cun lah"
+      "ex": "Cun lah",
+      "gl": {
+        "id": "cantik / bagus",
+        "it": "carino / bello",
+        "ja": "きれい / 良い"
+      }
     },
     {
       "deck": "Slang",
       "en": "crazy / mad",
       "t": "gila",
       "pron": "GEE-la",
-      "ex": "Gila babi (very)"
+      "ex": "Gila babi (very)",
+      "gl": {
+        "id": "gila / marah",
+        "it": "pazzo / folle",
+        "ja": "クレイジー / 狂った"
+      }
     },
     {
       "deck": "Slang",
       "en": "crazy (playful)",
       "t": "siao",
       "pron": "see-ow",
-      "ex": "Siao ah?"
+      "ex": "Siao ah?",
+      "gl": {
+        "id": "gila (bercanda)",
+        "it": "pazzo (scherzoso)",
+        "ja": "クレイジー (遊び半分)"
+      }
     },
     {
       "deck": "Slang",
       "en": "embarrassed",
       "t": "paiseh",
       "pron": "PAI-seh",
-      "ex": "Paiseh lah"
+      "ex": "Paiseh lah",
+      "gl": {
+        "id": "malu",
+        "it": "imbarazzato",
+        "ja": "恥ずかしい"
+      }
     },
     {
       "deck": "Slang",
       "en": "confused / clueless",
       "t": "blur",
       "pron": "blur",
-      "ex": "Aku blur"
+      "ex": "Aku blur",
+      "gl": {
+        "id": "bingung / tidak tahu apa-apa",
+        "it": "confuso / senza idee",
+        "ja": "混乱している / 途方に暮れている"
+      }
     },
     {
       "deck": "Slang",
       "en": "awesome / powerful",
       "t": "power",
       "pron": "POW-er",
-      "ex": "Power gila"
+      "ex": "Power gila",
+      "gl": {
+        "id": "luar biasa / kuat",
+        "it": "fantastico / potente",
+        "ja": "すごい／力強い"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "damn / cursed",
       "t": "sial",
       "pron": "SEE-al",
-      "ex": "Sial!"
+      "ex": "Sial!",
+      "gl": {
+        "id": "sialan / terkutuk",
+        "it": "dannazione / maledetto",
+        "ja": "くそっ / 呪われた"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "stupid / dumb",
       "t": "bodoh",
       "pron": "BO-doh",
-      "ex": "Bodoh betul"
+      "ex": "Bodoh betul",
+      "gl": {
+        "id": "bodoh / dungu",
+        "it": "stupido / tonto",
+        "ja": "馬鹿 / 愚か"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "dumb / foolish",
       "t": "bangang",
       "pron": "ba-NGANG",
-      "ex": "Bangang gila"
+      "ex": "Bangang gila",
+      "gl": {
+        "id": "bodoh / konyol",
+        "it": "stupido / sciocco",
+        "ja": "ばかな / 愚かな"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "damn / cursed",
       "t": "celaka",
       "pron": "che-LA-ka",
-      "ex": "Celaka!"
+      "ex": "Celaka!",
+      "gl": {
+        "id": "sialan / terkutuk",
+        "it": "dannazione / maledetto",
+        "ja": "くそっ / 呪われた"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "pig / bastard (offensive)",
       "t": "babi",
       "pron": "BA-bi",
-      "ex": "Babi!"
+      "ex": "Babi!",
+      "gl": {
+        "id": "babi / bajingan (menyinggung)",
+        "it": "maiale / bastardo (offensivo)",
+        "ja": "豚 / 野郎（侮辱的）"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "idiot",
       "t": "bahlul",
       "pron": "BAH-lul",
-      "ex": "Bahlul betul"
+      "ex": "Bahlul betul",
+      "gl": {
+        "id": "bodoh",
+        "it": "idiota"
+      }
     }
   ],
   "culture": [
     {
       "topic": "Use the right hand",
-      "tip": "Always eat, give, and receive with your right hand. The left hand is considered unclean, so avoid using it to pass money, food, or gifts."
+      "tip": "Always eat, give, and receive with your right hand. The left hand is considered unclean, so avoid using it to pass money, food, or gifts.",
+      "gl": {
+        "ar": "استخدم اليد اليمنى",
+        "zh": "使用右手",
+        "fr": "Utiliser la main droite",
+        "de": "Benutze die rechte Hand",
+        "id": "Gunakan tangan kanan",
+        "it": "Usa la mano destra",
+        "ja": "右手を使う"
+      },
+      "gl2": {
+        "id": "Selalu makan, memberi, dan menerima dengan tangan kanan. Tangan kiri dianggap tidak bersih, jadi hindari menggunakannya untuk menyerahkan uang, makanan, atau hadiah.",
+        "it": "Mangia, dai e ricevi sempre con la mano destra. La mano sinistra è considerata impura, quindi evita di usarla per passare denaro, cibo o regali.",
+        "ja": "食べる、渡す、受け取る動作は必ず右手で行ってください。左手は不浄とされているため、お金や食べ物、贈り物を渡す際には使わないようにしましょう。"
+      }
     },
     {
       "topic": "Take off your shoes",
-      "tip": "Remove your shoes before entering homes and mosques. Look for a pile of shoes at the door and follow suit."
+      "tip": "Remove your shoes before entering homes and mosques. Look for a pile of shoes at the door and follow suit.",
+      "gl": {
+        "ar": "اخلع حذاءك",
+        "zh": "脱鞋",
+        "fr": "Retirez vos chaussures",
+        "de": "Schuhe ausziehen",
+        "id": "Lepaskan sepatu Anda",
+        "it": "Togliti le scarpe",
+        "ja": "靴を脱ぐ"
+      },
+      "gl2": {
+        "id": "Lepaskan sepatu Anda sebelum memasuki rumah dan masjid. Perhatikan tumpukan sepatu di pintu dan ikuti langkah mereka.",
+        "it": "Togliti le scarpe prima di entrare in case e moschee. Cerca una pila di scarpe alla porta e fai lo stesso.",
+        "ja": "家やモスクに入る前に靴を脱いでください。玄関に靴が置かれていたら、同じようにしましょう。"
+      }
     },
     {
       "topic": "Dress modestly",
-      "tip": "Cover shoulders and knees, especially at mosques and in rural areas. At mosques, women are usually given a robe and headscarf to borrow."
+      "tip": "Cover shoulders and knees, especially at mosques and in rural areas. At mosques, women are usually given a robe and headscarf to borrow.",
+      "gl": {
+        "ar": "ارتدِ ملابس محتشمة",
+        "zh": "穿着得体",
+        "fr": "Habillez-vous modestement",
+        "de": "Angemessen kleiden",
+        "id": "Berpakaianlah dengan sopan",
+        "it": "Vesti in modo modesto",
+        "ja": "露出の少ない服装をしましょう"
+      },
+      "gl2": {
+        "id": "Tutupi bahu dan lutut, terutama di masjid dan di daerah pedesaan. Di masjid, wanita biasanya dipinjami jubah dan kerudung.",
+        "it": "Coprite spalle e ginocchia, specialmente nelle moschee e nelle aree rurali. Nelle moschee, alle donne viene solitamente data una veste e un foulard da prendere in prestito.",
+        "ja": "モスクや地方を訪れる際は、肩と膝を覆う服装をしてください。モスクでは、通常女性向けにローブやヘッドスカーフの貸し出しがあります。"
+      }
     },
     {
       "topic": "The salam greeting",
-      "tip": "A gentle two-handed handshake followed by touching your hand to your heart ('salam') is a warm, respectful greeting. Some Muslims prefer not to shake hands with the opposite sex — follow their lead."
+      "tip": "A gentle two-handed handshake followed by touching your hand to your heart ('salam') is a warm, respectful greeting. Some Muslims prefer not to shake hands with the opposite sex — follow their lead.",
+      "gl": {
+        "id": "Salam sapaan",
+        "it": "Il saluto salam",
+        "ja": "サラームの挨拶"
+      },
+      "gl2": {
+        "id": "Jabat tangan lembut dengan kedua tangan diikuti dengan menyentuhkan tangan ke dada ('salam') adalah sapaan yang hangat dan penuh hormat. Sebagian umat Muslim memilih untuk tidak berjabat tangan dengan lawan jenis — ikuti isyarat mereka.",
+        "it": "Una delicata stretta di mano a due mani seguita dal toccarsi il cuore ('salam') è un saluto caloroso e rispettoso. Alcuni musulmani preferiscono non stringere la mano al sesso opposto — segui il loro esempio.",
+        "ja": "両手での優しい握手の後、胸に手を当てる（「salam」）のは、温かく敬意のこもった挨拶です。一部のイスラム教徒は異性との握手を好まないため、相手の意向に従いましょう。"
+      }
     },
     {
       "topic": "Halal food",
-      "tip": "Malaysia is majority Muslim, so most food is halal and pork and alcohol are limited. Don't offer pork or alcohol to Muslim hosts."
+      "tip": "Malaysia is majority Muslim, so most food is halal and pork and alcohol are limited. Don't offer pork or alcohol to Muslim hosts.",
+      "gl": {
+        "id": "Makanan halal",
+        "it": "Cibo halal",
+        "ja": "ハラールフード"
+      },
+      "gl2": {
+        "id": "Malaysia adalah negara mayoritas Muslim, sehingga sebagian besar makanan halal serta daging babi dan alkohol dibatasi. Jangan menawarkan daging babi atau alkohol kepada tuan rumah yang Muslim.",
+        "it": "La Malesia è a maggioranza musulmana, quindi la maggior parte del cibo è halal e il maiale e l'alcol sono limitati. Non offrire maiale o alcol a ospiti musulmani.",
+        "ja": "マレーシアはイスラム教徒が多数派のため、ほとんどの食べ物がハラールであり、豚肉やアルコールは制限されています。イスラム教徒のホストに豚肉やアルコールを勧めないようにしましょう。"
+      }
     },
     {
       "topic": "The 'lah' particle",
-      "tip": "Malaysians often add 'lah' to the end of sentences for emphasis or softening — 'Okay lah', 'Can lah'. It's friendly, informal Manglish."
+      "tip": "Malaysians often add 'lah' to the end of sentences for emphasis or softening — 'Okay lah', 'Can lah'. It's friendly, informal Manglish.",
+      "gl": {
+        "id": "Partikel 'lah'",
+        "it": "La particella 'lah'",
+        "ja": "「lah」の助詞"
+      },
+      "gl2": {
+        "id": "Orang Malaysia sering menambahkan 'lah' di akhir kalimat untuk penekanan atau memperhalus — 'Okay lah', 'Can lah'. Ini adalah Manglish informal yang ramah.",
+        "it": "I malesi spesso aggiungono 'lah' alla fine delle frasi per enfasi o per ammorbidire — 'Okay lah', 'Can lah'. È un Manglish amichevole e informale.",
+        "ja": "マレーシア人は強調やニュアンスを和らげるために、文末に「lah」をよく付けます（「Okay lah」「Can lah」など）。これは親しみやすくカジュアルなマングリッシュ（マレーシア英語）です。"
+      }
     },
     {
       "topic": "Respect elders and royalty",
-      "tip": "Show deference to elders, and never insult Islam or the royal families (sultans) — it is deeply offensive and can even be illegal."
+      "tip": "Show deference to elders, and never insult Islam or the royal families (sultans) — it is deeply offensive and can even be illegal.",
+      "gl": {
+        "id": "Hormati orang tua dan anggota kerajaan",
+        "it": "Rispetta gli anziani e la famiglia reale",
+        "ja": "年長者や王室に敬意を払う"
+      },
+      "gl2": {
+        "id": "Tunjukkan rasa hormat kepada orang tua, dan jangan pernah menghina Islam atau keluarga kerajaan (sultan) — hal ini sangat menyinggung dan bahkan bisa ilegal.",
+        "it": "Mostra deferenza agli anziani e non insultare mai l'Islam o le famiglie reali (sultani) — è profondamente offensivo e può persino essere illegale.",
+        "ja": "年長者に敬意を払い、イスラム教や王室（スルタン）を絶対に侮辱しないでください。非常に無礼であり、違法となる場合もあります。"
+      }
     },
     {
       "topic": "Point with your thumb",
-      "tip": "Don't point with your index finger. To gesture at people or things, use your right thumb with the fingers folded under."
+      "tip": "Don't point with your index finger. To gesture at people or things, use your right thumb with the fingers folded under.",
+      "gl": {
+        "id": "Menunjuk dengan jempol",
+        "it": "Indicare con il pollice",
+        "ja": "親指で指す"
+      },
+      "gl2": {
+        "id": "Jangan menunjuk dengan jari telunjuk. Untuk menunjuk orang atau benda, gunakan jempol kanan dengan jari-jari lainnya ditekuk ke dalam.",
+        "it": "Non indicare con l'indice. Per fare un gesto verso persone o cose, usa il pollice destro con le dita piegate sotto.",
+        "ja": "人差し指で指さないでください。人や物を指し示すときは、他の指を折りたたんで右手の親指を使いましょう。"
+      }
     }
   ],
   "pronunciation": [
@@ -3561,73 +3741,137 @@
       "sound": "Spelled as it sounds",
       "desc": "Malay is phonetic and regular — every letter is pronounced and there are no silent letters or tones. Easy to read aloud.",
       "ex": "makan",
-      "exPron": "MA-kan"
+      "exPron": "MA-kan",
+      "gl": {
+        "id": "Bahasa Melayu bersifat fonetis dan teratur — setiap huruf dilafalkan dan tidak ada huruf senyap atau nada. Mudah dibaca dengan lantang.",
+        "it": "Il malese è fonetico e regolare — ogni lettera è pronunciata e non ci sono lettere mute o toni. Facile da leggere ad alta voce.",
+        "ja": "マレー語は発音通りで規則的です。すべての文字を発音し、黙字（発音しない文字）や声調はありません。音読するのも簡単です。"
+      }
     },
     {
       "sound": "c",
       "desc": "Always 'ch' as in 'chair', never a 'k' or 's' sound.",
       "ex": "cakap",
-      "exPron": "CHA-kap"
+      "exPron": "CHA-kap",
+      "gl": {
+        "id": "Selalu diucapkan 'ch' seperti pada kata 'chair', tidak pernah berbunyi 'k' atau 's'.",
+        "it": "Sempre 'ch' come in 'chair', mai un suono 'k' o 's'.",
+        "ja": "常に「chair」の「ch」の音になり、「k」や「s」の音にはなりません。"
+      }
     },
     {
       "sound": "g",
       "desc": "Always hard, as in 'go' — never soft like 'gem'.",
       "ex": "gula",
-      "exPron": "GOO-la"
+      "exPron": "GOO-la",
+      "gl": {
+        "id": "Selalu keras, seperti pada kata 'go' — tidak pernah lembut seperti pada kata 'gem'.",
+        "it": "Sempre duro, come in 'go' — mai dolce come 'gem'.",
+        "ja": "常に「go」のような濁った硬い音になり、「gem」のように柔らかい音にはなりません。"
+      }
     },
     {
       "sound": "r",
       "desc": "Lightly rolled or tapped with the tip of the tongue.",
       "ex": "rumah",
-      "exPron": "ROO-mah"
+      "exPron": "ROO-mah",
+      "gl": {
+        "id": "Digetarkan ringan atau diketuk dengan ujung lidah.",
+        "it": "Leggermente arrotolata o battuta con la punta della lingua.",
+        "ja": "舌先で軽く巻き舌にするか、弾くように発音します。"
+      }
     },
     {
       "sound": "ng",
       "desc": "A single sound, like the 'ng' in 'singer'. It can even start a word.",
       "ex": "bunga",
-      "exPron": "BOO-nga"
+      "exPron": "BOO-nga",
+      "gl": {
+        "id": "Satu bunyi utuh, seperti 'ng' pada kata 'singer'. Bunyi ini bahkan bisa berada di awal kata.",
+        "it": "Un unico suono, come la 'ng' in 'singer'. Può anche iniziare una parola.",
+        "ja": "「singer」の「ng」のような1つの音。単語の頭にくることもあります。"
+      }
     },
     {
       "sound": "ny",
       "desc": "Like 'ny' in canyon.",
       "ex": "nyamuk",
-      "exPron": "NYA-mook"
+      "exPron": "NYA-mook",
+      "gl": {
+        "ar": "مثل 'ny' في canyon.",
+        "zh": "像“canyon”中的“ny”。",
+        "fr": "Comme le 'ny' de 'canyon'.",
+        "de": "Wie das 'ny' in 'Canyon'.",
+        "id": "Seperti 'ny' dalam kata 'canyon'.",
+        "it": "Come 'ny' in canyon.",
+        "ja": "「canyon」の「ny」のような音。"
+      }
     },
     {
       "sound": "sy",
       "desc": "Like 'sh' in 'ship', found in Arabic loanwords.",
       "ex": "syarikat",
-      "exPron": "sha-REE-kat"
+      "exPron": "sha-REE-kat",
+      "gl": {
+        "id": "Seperti 'sh' dalam kata 'ship', ditemukan dalam kata serapan bahasa Arab.",
+        "it": "Come 'sh' in 'ship', presente nei prestiti arabi.",
+        "ja": "アラビア語からの借用語に見られる、「ship」の「sh」のような音。"
+      }
     },
     {
       "sound": "kh",
       "desc": "A throaty 'kh' scraped at the back of the throat, in Arabic loanwords.",
       "ex": "khabar",
-      "exPron": "KHA-bar"
+      "exPron": "KHA-bar",
+      "gl": {
+        "id": "Bunyi 'kh' tenggorokan yang digesek di bagian belakang tenggorokan, digunakan pada kata serapan dari bahasa Arab.",
+        "it": "Una 'kh' gutturale raschiata in fondo alla gola, nelle parole di origine araba.",
+        "ja": "アラビア語からの借用語に見られる、喉の奥をこするような喉音の「kh」。"
+      }
     },
     {
       "sound": "e (two sounds)",
       "desc": "Often a soft 'uh' schwa (emas = UH-mas); sometimes a clear 'eh' (meja = MEH-ja).",
       "ex": "emas / meja",
-      "exPron": "UH-mas / MEH-ja"
+      "exPron": "UH-mas / MEH-ja",
+      "gl": {
+        "id": "Sering kali berupa bunyi 'e' samar (emas = UH-mas); terkadang berupa 'e' yang jelas (meja = MEH-ja).",
+        "it": "Spesso una schwa 'uh' morbida (emas = UH-mas); a volte una 'eh' chiara (meja = MEH-ja).",
+        "ja": "多くは弱い「ア」に近い曖昧音（emas = UH-mas）ですが、はっきりとした「エ」（meja = MEH-ja）になることもあります。"
+      }
     },
     {
       "sound": "Pure vowels",
       "desc": "a, e, i, o, u are pure and clean: ah, eh/uh, ee, oh, oo — no gliding.",
       "ex": "kita",
-      "exPron": "KEE-ta"
+      "exPron": "KEE-ta",
+      "gl": {
+        "id": "a, e, i, o, u diucapkan murni dan jelas: ah, eh/uh, ee, oh, oo — tanpa peluncuran bunyi (gliding).",
+        "it": "a, e, i, o, u sono pure e pulite: ah, eh/uh, ee, oh, oo — senza dittongo.",
+        "ja": "a, e, i, o, u は純粋でクリアです：アー、エー/ア、イー、オー、ウー — 滑らかに発音しません（二重母音にならない）。"
+      }
     },
     {
       "sound": "No tones",
       "desc": "There are no tones, so pitch never changes a word's meaning.",
       "ex": "terima kasih",
-      "exPron": "tuh-REE-mah KA-seh"
+      "exPron": "tuh-REE-mah KA-seh",
+      "gl": {
+        "id": "Tidak ada nada, jadi tinggi rendahnya suara tidak pernah mengubah arti kata.",
+        "it": "Non ci sono toni, quindi l'intonazione non cambia mai il significato di una parola.",
+        "ja": "声調がないため、音の高さが単語の意味を変えることはありません。"
+      }
     },
     {
       "sound": "Stress",
       "desc": "Stress usually falls on the second-to-last syllable, and lightly. Nothing dramatic.",
       "ex": "selamat",
-      "exPron": "suh-LA-mat"
+      "exPron": "suh-LA-mat",
+      "gl": {
+        "id": "Penekanan biasanya jatuh pada suku kata kedua dari belakang, dan secara ringan. Tidak ada yang dramatis.",
+        "it": "L'accento di solito cade sulla penultima sillaba, e leggermente. Nulla di drammatico.",
+        "ja": "アクセントは通常、後ろから2番目の音節に軽く置かれます。極端に強調する必要はありません。"
+      }
     }
   ],
   "classifiers": [],
@@ -3636,61 +3880,200 @@
       "topic": "No verb tenses",
       "detail": "Verbs never change form. Time is shown with words: sudah (already), sedang (now), akan (will).",
       "ex": "saya sudah makan",
-      "exPron": "SA-ya SOO-dah MA-kan"
+      "exPron": "SA-ya SOO-dah MA-kan",
+      "gl": {
+        "ar": "لا توجد أزمنة للأفعال.",
+        "zh": "没有动词时态",
+        "fr": "Pas de temps verbaux",
+        "de": "Keine Zeitformen bei Verben",
+        "id": "Tidak ada kala (tenses) kata kerja",
+        "it": "Nessun tempo verbale",
+        "ja": "動詞の時制なし"
+      },
+      "gl2": {
+        "id": "Kata kerja tidak pernah berubah bentuk. Waktu ditunjukkan dengan kata: sudah (sudah selesai), sedang (sedang berlangsung), akan (akan datang).",
+        "it": "I verbi non cambiano mai forma. Il tempo è mostrato con parole: sudah (già), sedang (ora), akan (futuro).",
+        "ja": "動詞は形を変えない。時制は「sudah (すでに)」「sedang (今)」「akan (だろう)」などの語で示される。"
+      }
     },
     {
       "topic": "No gender or articles",
       "detail": "There is no grammatical gender and no 'a/the'. 'dia' means both he and she.",
       "ex": "dia makan",
-      "exPron": "DEE-a MA-kan"
+      "exPron": "DEE-a MA-kan",
+      "gl": {
+        "ar": "لا يوجد جنس أو أدوات تعريف/تنكير.",
+        "zh": "没有性别或冠词",
+        "fr": "Pas de genre ni d'articles",
+        "de": "Kein Geschlecht und keine Artikel",
+        "id": "Tanpa gender atau kata sandang",
+        "it": "Nessun genere o articoli",
+        "ja": "性（ジェンダー）・冠詞なし"
+      },
+      "gl2": {
+        "id": "Tidak ada gender gramatikal dan tidak ada kata sandang 'a/the'. 'dia' bisa berarti 'ia' (laki-laki) maupun 'ia' (perempuan).",
+        "it": "Non c'è genere grammaticale e non c'è 'a/the'. 'dia' significa sia lui che lei.",
+        "ja": "文法的な性はなく、「a/the」もありません。「dia」は彼と彼女の両方を意味します。"
+      }
     },
     {
       "topic": "Word order SVO",
       "detail": "Subject – Verb – Object, just like English.",
       "ex": "saya minum air",
-      "exPron": "SA-ya MEE-noom A-yer"
+      "exPron": "SA-ya MEE-noom A-yer",
+      "gl": {
+        "ar": "ترتيب الكلمات (فاعل - فعل - مفعول به)",
+        "zh": "语序（SVO）",
+        "fr": "Ordre des mots SVO",
+        "de": "Wortstellung SVO",
+        "id": "Urutan kata SVO",
+        "it": "Ordine delle parole SVO",
+        "ja": "語順 SVO"
+      },
+      "gl2": {
+        "id": "Subjek – Kata Kerja – Objek, sama seperti bahasa Inggris.",
+        "it": "Soggetto – Verbo – Oggetto, proprio come in inglese.",
+        "ja": "英語と同じく、主語 － 動詞 － 目的語の順になります。"
+      }
     },
     {
       "topic": "Plural by doubling",
       "detail": "Repeat the noun to make it plural — buku (book) becomes buku-buku (books). A number alone also works.",
       "ex": "buku-buku",
-      "exPron": "BOO-koo BOO-koo"
+      "exPron": "BOO-koo BOO-koo",
+      "gl": {
+        "ar": "الجمع بالتكرار",
+        "zh": "通过重复构成复数",
+        "fr": "Pluriel par redoublement",
+        "de": "Plural durch Verdoppelung",
+        "id": "Bentuk jamak dengan pengulangan",
+        "it": "Plurale per raddoppiamento",
+        "ja": "繰り返しによる複数形"
+      },
+      "gl2": {
+        "id": "Ulangi kata benda untuk menjadikannya jamak — buku menjadi buku-buku. Menyebutkan angka saja juga bisa.",
+        "it": "Ripeti il sostantivo per renderlo plurale — buku (libro) diventa buku-buku (libri). Anche un numero da solo funziona.",
+        "ja": "名詞を繰り返すことで複数形になります（例：buku（本）→ buku-buku（本（複数）））。数字を添えるだけでも通じます。"
+      }
     },
     {
       "topic": "Possessive after noun",
       "detail": "Ownership comes after the noun: rumah saya = 'house my'.",
       "ex": "rumah saya",
-      "exPron": "ROO-mah SA-ya"
+      "exPron": "ROO-mah SA-ya",
+      "gl": {
+        "ar": "الملكية بعد الاسم",
+        "zh": "名词后的所有格",
+        "fr": "Possessif après le nom",
+        "de": "Possessivpronomen nach dem Nomen",
+        "id": "Kepemilikan setelah kata benda",
+        "it": "Possessivo dopo il nome",
+        "ja": "名詞の後ろに置く所有表現"
+      },
+      "gl2": {
+        "ar": "الملكية تأتي بعد الاسم: rumah saya = 'منزلي'.",
+        "zh": "所有格在名词之后：rumah saya = “我的房子”。",
+        "fr": "La possession vient après le nom : rumah saya = 'maison ma'.",
+        "de": "Besitzanzeige steht nach dem Nomen: rumah saya = „mein Haus“ (wörtlich: „Haus mein“).",
+        "id": "Kepemilikan diletakkan setelah kata benda: rumah saya = 'house my'.",
+        "it": "Il possesso viene dopo il nome: rumah saya = 'casa mia'.",
+        "ja": "所有を表す語は名詞の後に来ます。例：rumah saya = 「家 私の」。"
+      }
     },
     {
       "topic": "Adjective after noun",
       "detail": "Adjectives follow the noun they describe.",
       "ex": "rumah besar",
-      "exPron": "ROO-mah buh-SAR"
+      "exPron": "ROO-mah buh-SAR",
+      "gl": {
+        "ar": "الصفة بعد الاسم",
+        "zh": "形容词在名词之后。",
+        "fr": "L'adjectif se place après le nom",
+        "de": "Adjektiv nach dem Nomen",
+        "hi": "संज्ञा के बाद विशेषण",
+        "id": "Kata sifat setelah kata benda",
+        "it": "Aggettivo dopo il nome",
+        "ja": "形容詞は名詞の後"
+      },
+      "gl2": {
+        "ar": "الصفات تتبع الاسم الذي تصفه.",
+        "zh": "形容词跟在所修饰名词的后面。",
+        "fr": "Les adjectifs suivent le nom qu'ils qualifient.",
+        "de": "Adjektive folgen dem Substantiv, das sie beschreiben.",
+        "hi": "विशेषण उस संज्ञा का अनुसरण करते हैं जिसका वे वर्णन करते हैं।",
+        "id": "Kata sifat diletakkan setelah kata benda yang diterangkannya.",
+        "it": "Gli aggettivi seguono il nome che descrivono.",
+        "ja": "形容詞は修飾する名詞の後ろに置かれます。"
+      }
     },
     {
       "topic": "ada = have / there is",
       "detail": "'ada' covers 'to have' and 'there is/are'.",
       "ex": "ada bilik?",
-      "exPron": "A-da BEE-lik"
+      "exPron": "A-da BEE-lik",
+      "gl": {
+        "id": "ada = memiliki / ada",
+        "it": "ada = avere / c'è",
+        "ja": "ada = 持っている／〜がある"
+      },
+      "gl2": {
+        "id": "'ada' mencakup arti 'mempunyai' dan 'ada' (keberadaan).",
+        "it": "'ada' copre 'avere' e 'c'è/ci sono'.",
+        "ja": "「ada」は「持っている」と「〜がある/いる」をカバーします。"
+      }
     },
     {
       "topic": "Classifiers",
       "detail": "Counting words sit between the number and noun: orang (people), buah (objects), ekor (animals).",
       "ex": "seorang lelaki",
-      "exPron": "suh-O-rang luh-LA-kee"
+      "exPron": "suh-O-rang luh-LA-kee",
+      "gl": {
+        "ar": "أدوات التصنيف",
+        "zh": "量词",
+        "fr": "Classificateurs",
+        "de": "Klassifikatoren",
+        "hi": "क्लासिफायर",
+        "id": "Kata penggolong",
+        "it": "Classificatori",
+        "ja": "助数詞"
+      },
+      "gl2": {
+        "id": "Kata bantu bilangan terletak di antara angka dan kata benda: orang (orang), buah (benda), ekor (hewan).",
+        "it": "Le parole di conteggio si trovano tra il numero e il nome: orang (persone), buah (oggetti), ekor (animali).",
+        "ja": "助数詞は数字と名詞の間に置きます（例：orang（人）、buah（物）、ekor（動物））。"
+      }
     },
     {
       "topic": "di / ke / dari",
       "detail": "Place prepositions: di (at/in), ke (to), dari (from).",
       "ex": "ke pasar",
-      "exPron": "kuh PA-sar"
+      "exPron": "kuh PA-sar",
+      "gl": {
+        "id": "di / ke / dari",
+        "it": "di / ke / dari",
+        "ja": "di / ke / dari"
+      },
+      "gl2": {
+        "id": "Preposisi tempat: di (at/in), ke (to), dari (from).",
+        "it": "Preposizioni di luogo: di (a/in), ke (a), dari (da).",
+        "ja": "場所の前置詞：di（〜で/に）、ke（〜へ）、dari（〜から）。"
+      }
     },
     {
       "topic": "Affixes (imbuhan)",
       "detail": "Prefixes and suffixes build words from a root: ber- and me- make verbs, -kan and -i extend them (masak -> memasak = to cook).",
       "ex": "bermain",
-      "exPron": "buhr-MA-in"
+      "exPron": "buhr-MA-in",
+      "gl": {
+        "id": "Imbuhan",
+        "it": "Affissi (imbuhan)",
+        "ja": "接辞（imbuhan）"
+      },
+      "gl2": {
+        "id": "Awalan dan akhiran membentuk kata dari kata dasar: ber- dan me- membentuk kata kerja, -kan dan -i memperluas maknanya (masak -> memasak).",
+        "it": "Prefissi e suffissi costruiscono parole da una radice: ber- e me- formano verbi, -kan e -i li estendono (masak -> memasak = cucinare).",
+        "ja": "接頭辞や接尾辞を使って語根から単語を作ります。ber- や me- は動詞を作り、-kan や -i はそれを拡張します（例：masak -> memasak ＝ 料理する）。"
+      }
     }
   ],
   "expressions": [
@@ -4100,7 +4483,7 @@
         "hi": "कितनी शर्म की बात है",
         "id": "Sayang sekali",
         "it": "Che vergogna",
-        "ja": "残念だ",
+        "ja": "なんて残念だ",
         "ko": "정말 안타깝네요",
         "pt": "Que pena",
         "ru": "Какая жалость",
@@ -4256,7 +4639,7 @@
         "hi": "स्वागत",
         "id": "Selamat datang",
         "it": "Benvenuto",
-        "ja": "いらっしゃいませ",
+        "ja": "ようこそ",
         "ko": "환영",
         "pt": "Bem-vindo",
         "ru": "Добро пожаловать",
@@ -4673,31 +5056,56 @@
       "en": "Let's chill / hang out",
       "t": "Jom lepak",
       "pron": "jom LE-pak",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Mari bersantai / nongkrong",
+        "it": "Rilassiamoci / Usciamo",
+        "ja": "リラックスしよう / 遊ぼう"
+      }
     },
     {
       "en": "So enjoyable / awesome!",
       "t": "Syok!",
       "pron": "shohk",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Sangat menyenangkan / luar biasa!",
+        "it": "Così divertente / fantastico!",
+        "ja": "とても楽しい / 最高！"
+      }
     },
     {
       "en": "Hey! / oi!",
       "t": "Weh!",
       "pron": "weh",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Hei! / Oi!",
+        "it": "Ehi! / Ascolta!",
+        "ja": "おい！ / よお！"
+      }
     },
     {
       "en": "Damn! / cursed!",
       "t": "Sial!",
       "pron": "SEE-al",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Sial! / Terkutuk!",
+        "it": "Maledizione! / Maledetto!",
+        "ja": "くそっ！ / 最悪！"
+      }
     },
     {
       "en": "So stupid!",
       "t": "Bodoh betul",
       "pron": "BO-doh be-TUL",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Sangat bodoh!",
+        "it": "Che stupido!",
+        "ja": "なんてバカなんだ！"
+      }
     }
   ],
   "questions": [
@@ -4756,7 +5164,7 @@
         "hi": "बाथरूम कहां है?",
         "id": "Di mana kamar mandinya?",
         "it": "Dov'è il bagno?",
-        "ja": "化粧室はどこですか？",
+        "ja": "お手洗いはどこですか？",
         "ko": "화장실은 어디에 있나요?",
         "pt": "Onde fica o banheiro?",
         "ru": "Где здесь ванная комната?",
@@ -4795,7 +5203,7 @@
         "hi": "कहाँ है...?",
         "id": "Di mana...?",
         "it": "Dov'è...?",
-        "ja": "…はどこにありますか？",
+        "ja": "〜はどこですか？",
         "ko": "…는 어디에 있나요?",
         "pt": "Onde está...?",
         "ru": "Где находится...?",
@@ -4912,7 +5320,7 @@
         "hi": "ये वक़्त क्या है?",
         "id": "Jam berapa sekarang?",
         "it": "Che ora è?",
-        "ja": "今何時ですか？",
+        "ja": "何時ですか？",
         "ko": "지금 몇 시예요?",
         "pt": "Que horas são?",
         "ru": "Который сейчас час?",
@@ -5107,7 +5515,7 @@
         "hi": "मुझे टैक्सी कहां मिल सकती है?",
         "id": "Di mana saya bisa mendapatkan taksi?",
         "it": "Dove posso prendere un taxi?",
-        "ja": "タクシーはどこでつかまりますか？",
+        "ja": "タクシーはどこで捕まえられますか？",
         "ko": "택시는 어디서 탈 수 있나요?",
         "pt": "Onde posso pegar um táxi?",
         "ru": "Где я могу поймать такси?",
@@ -5146,7 +5554,7 @@
         "hi": "कृपया बिल दें?",
         "id": "Minta tagihannya?",
         "it": "Il conto, per favore?",
-        "ja": "お会計をお願いします。",
+        "ja": "お会計お願いしますか？",
         "ko": "계산서 주세요.",
         "pt": "A conta, por favor?",
         "ru": "Счёт, пожалуйста?",
@@ -5263,7 +5671,7 @@
         "hi": "तुम्हारा नाम क्या है?",
         "id": "Siapa namamu?",
         "it": "Come ti chiami?",
-        "ja": "あなたの名前は何ですか？",
+        "ja": "お名前は何ですか？",
         "ko": "이름이 뭐에요?",
         "pt": "Qual o seu nome?",
         "ru": "Как тебя зовут?",
@@ -5341,7 +5749,7 @@
         "hi": "बस स्टेशन कहाँ है?",
         "id": "Di mana stasiun busnya?",
         "it": "Dov'è la stazione degli autobus?",
-        "ja": "バスターミナルはどこですか？",
+        "ja": "バス停はどこですか？",
         "ko": "버스 정류장은 어디에 있나요?",
         "pt": "Onde fica a rodoviária?",
         "ru": "Где находится автовокзал?",
@@ -5419,7 +5827,7 @@
         "hi": "आपका क्या सुझाव हैं?",
         "id": "Apa yang kamu rekomendasikan?",
         "it": "Cosa mi consigli?",
-        "ja": "おすすめは何ですか？",
+        "ja": "何をおすすめしますか？",
         "ko": "추천 메뉴가 무엇인가요?",
         "pt": "O que você recomenda?",
         "ru": "Что вы порекомендуете?",

@@ -1075,7 +1075,7 @@
         "hi": "मुर्गा",
         "id": "ayam",
         "it": "pollo",
-        "ja": "チキン",
+        "ja": "鶏肉",
         "ko": "닭",
         "pt": "frango",
         "ru": "курица",
@@ -1195,7 +1195,7 @@
         "hi": "पके हुए चावल",
         "id": "nasi",
         "it": "riso (cotto)",
-        "ja": "ご飯（炊いたもの）",
+        "ja": "ご飯",
         "ko": "밥 (익힌 것)",
         "pt": "arroz (cozido)",
         "ru": "рис (вареный)",
@@ -1835,7 +1835,7 @@
         "hi": "वहाँ",
         "id": "di sana",
         "it": "lì / là",
-        "ja": "そこには",
+        "ja": "そこに",
         "ko": "거기",
         "pt": "lá",
         "ru": "там",
@@ -2155,7 +2155,7 @@
         "hi": "शाम",
         "id": "malam",
         "it": "sera",
-        "ja": "夕方",
+        "ja": "夕方 / 晩",
         "ko": "저녁",
         "pt": "noite",
         "ru": "вечер",
@@ -2275,7 +2275,7 @@
         "hi": "चल देना",
         "id": "pergi",
         "it": "andare",
-        "ja": "持ち帰り",
+        "ja": "行く",
         "ko": "가다",
         "pt": "ir",
         "ru": "на дорогу",
@@ -2315,7 +2315,7 @@
         "hi": "आने के",
         "id": "datang",
         "it": "venire",
-        "ja": "近日公開",
+        "ja": "来る",
         "ko": "오다",
         "pt": "por vir",
         "ru": "придёт",
@@ -2515,7 +2515,7 @@
         "hi": "खरीदने के लिए",
         "id": "membeli",
         "it": "comprare",
-        "ja": "購入する",
+        "ja": "買う",
         "ko": "구매하다",
         "pt": "comprar",
         "ru": "купить",
@@ -2555,7 +2555,7 @@
         "hi": "जानने के",
         "id": "tahu",
         "it": "sapere / conoscere",
-        "ja": "知るために",
+        "ja": "知っている",
         "ko": "알다",
         "pt": "saber",
         "ru": "знать",
@@ -2715,7 +2715,7 @@
         "hi": "स्ट्रॉबेरी",
         "id": "stroberi",
         "it": "fragola",
-        "ja": "いちご",
+        "ja": "イチゴ",
         "ko": "딸기",
         "pt": "morango",
         "ru": "клубника",
@@ -2835,7 +2835,7 @@
         "hi": "अंगूर",
         "id": "anggur",
         "it": "uva",
-        "ja": "グレープ",
+        "ja": "ぶどう",
         "ko": "포도",
         "pt": "uva",
         "ru": "виноград",
@@ -3235,7 +3235,7 @@
         "hi": "मुर्गा",
         "id": "ayam",
         "it": "pollo",
-        "ja": "チキン",
+        "ja": "鶏肉",
         "ko": "닭",
         "pt": "frango",
         "ru": "курица",
@@ -3315,7 +3315,7 @@
         "hi": "साँप",
         "id": "ular",
         "it": "serpente",
-        "ja": "蛇",
+        "ja": "ヘビ",
         "ko": "뱀",
         "pt": "cobra",
         "ru": "змея",
@@ -3635,7 +3635,7 @@
         "hi": "मंदिर",
         "id": "kuil",
         "it": "tempio",
-        "ja": "寺",
+        "ja": "お寺",
         "ko": "절",
         "pt": "templo",
         "ru": "храм",
@@ -3823,160 +3823,341 @@
       "en": "hi",
       "t": "moi",
       "pron": "moy",
-      "ex": "Moi kaikki"
+      "ex": "Moi kaikki",
+      "gl": {
+        "id": "hai",
+        "it": "ciao",
+        "ja": "こんにちは"
+      }
     },
     {
       "deck": "Slang",
       "en": "hi (friendly)",
       "t": "moikka",
       "pron": "MOYK-ka",
-      "ex": "Moikka!"
+      "ex": "Moikka!",
+      "gl": {
+        "id": "hai (ramah)",
+        "it": "ciao (amichevole)",
+        "ja": "こんにちは（フレンドリー）"
+      }
     },
     {
       "deck": "Slang",
       "en": "hi (Tampere)",
       "t": "moro",
       "pron": "MO-ro",
-      "ex": "Moro"
+      "ex": "Moro",
+      "gl": {
+        "id": "hai (Tampere)",
+        "it": "ciao (Tampere)",
+        "ja": "こんにちは（タンペレ）"
+      }
     },
     {
       "deck": "Slang",
       "en": "bye",
       "t": "heippa",
       "pron": "HAYP-pa",
-      "ex": "Heippa!"
+      "ex": "Heippa!",
+      "gl": {
+        "id": "sampai jumpa / dadah",
+        "it": "ciao",
+        "ja": "バイバイ"
+      }
     },
     {
       "deck": "Slang",
       "en": "nice / cool",
       "t": "kiva",
       "pron": "KI-va",
-      "ex": "Tosi kiva"
+      "ex": "Tosi kiva",
+      "gl": {
+        "id": "bagus / keren",
+        "it": "bello / fico",
+        "ja": "良い / クール"
+      }
     },
     {
       "deck": "Slang",
       "en": "cool / neat",
       "t": "siisti",
       "pron": "SEES-ti",
-      "ex": "Siisti juttu"
+      "ex": "Siisti juttu",
+      "gl": {
+        "id": "keren / rapi",
+        "it": "figo / curato",
+        "ja": "かっこいい / きちんとした"
+      }
     },
     {
       "deck": "Slang",
       "en": "yes / okay / great",
       "t": "jees",
       "pron": "yees",
-      "ex": "Jees, sopii"
+      "ex": "Jees, sopii",
+      "gl": {
+        "id": "ya / oke / bagus",
+        "it": "sì / ok / fantastico"
+      }
     },
     {
       "deck": "Slang",
       "en": "super (intensifier, lit. pig)",
       "t": "sika-",
       "pron": "SI-ka",
-      "ex": "sikahyvä"
+      "ex": "sikahyvä",
+      "gl": {
+        "id": "super (penguat, harfiah: babi)",
+        "it": "super (intensificatore, lett. maiale)",
+        "ja": "スーパー（強調、文字通り「豚」）"
+      }
     },
     {
       "deck": "Slang",
       "en": "sorry",
       "t": "sori",
       "pron": "SO-ri",
-      "ex": "Sori siitä"
+      "ex": "Sori siitä",
+      "gl": {
+        "id": "maaf",
+        "it": "scusa",
+        "ja": "ごめんなさい"
+      }
     },
     {
       "deck": "Slang",
       "en": "drunk",
       "t": "känni",
       "pron": "KAN-ni",
-      "ex": "Olla kännissä"
+      "ex": "Olla kännissä",
+      "gl": {
+        "id": "mabuk",
+        "it": "ubriaco",
+        "ja": "酔っ払った"
+      }
     },
     {
       "deck": "Slang",
       "en": "pad / apartment",
       "t": "kämppä",
       "pron": "KAMP-pa",
-      "ex": "Mun kämppä"
+      "ex": "Mun kämppä",
+      "gl": {
+        "id": "apartemen",
+        "it": "appartamento / casa",
+        "ja": "アパート / 下宿"
+      }
     },
     {
       "deck": "Slang",
       "en": "work / job",
       "t": "duuni",
       "pron": "DOO-ni",
-      "ex": "Menen duuniin"
+      "ex": "Menen duuniin",
+      "gl": {
+        "id": "pekerjaan / tugas",
+        "it": "lavoro"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "damn! (lit. devil)",
       "t": "perkele",
       "pron": "PER-ke-le",
-      "ex": "Perkele!"
+      "ex": "Perkele!",
+      "gl": {
+        "id": "Sialan! (harfiah: iblis)",
+        "it": "dannazione! (lett. diavolo)",
+        "ja": "くそっ！（直訳：悪魔）"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "fuck (lit. cunt)",
       "t": "vittu",
       "pron": "VIT-tu",
-      "ex": "Voi vittu"
+      "ex": "Voi vittu",
+      "gl": {
+        "id": "sialan (harfiah: memek)",
+        "it": "fica (lett. fica)",
+        "ja": "クソ（文字通り、女性器）"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "damn (lit. Satan)",
       "t": "saatana",
       "pron": "SAA-ta-na",
-      "ex": "Saatana!"
+      "ex": "Saatana!",
+      "gl": {
+        "id": "sialan (harfiah: Setan)",
+        "it": "dannazione (lett. Satana)",
+        "ja": "ちくしょう (直訳：サタン)"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "hell / damn",
       "t": "helvetti",
       "pron": "HEL-vet-ti",
-      "ex": "Voi helvetti"
+      "ex": "Voi helvetti",
+      "gl": {
+        "id": "sialan / brengsek",
+        "it": "inferno / dannazione",
+        "ja": "地獄 / くそったれ"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "shit / crap",
       "t": "paska",
       "pron": "PAS-ka",
-      "ex": "Ihan paska"
+      "ex": "Ihan paska",
+      "gl": {
+        "id": "sial / kotoran",
+        "it": "merda / schifo",
+        "ja": "くそ / クソ"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "asshole (lit. piss-head)",
       "t": "kusipää",
       "pron": "KU-si-paa",
-      "ex": "Mikä kusipää"
+      "ex": "Mikä kusipää",
+      "gl": {
+        "id": "bajingan (secara harfiah: kepala kencing)",
+        "it": "stronzo (lett. testa di cazzo)",
+        "ja": "嫌な奴（直訳：小便頭）"
+      }
     }
   ],
   "culture": [
     {
       "topic": "Sauna",
-      "tip": "The sauna is sacred and social — often taken naked, and usually gender-separated in public saunas. Follow your host's lead, sit calmly, and don't treat it as a spa gimmick."
+      "tip": "The sauna is sacred and social — often taken naked, and usually gender-separated in public saunas. Follow your host's lead, sit calmly, and don't treat it as a spa gimmick.",
+      "gl": {
+        "id": "Sauna",
+        "it": "Sauna",
+        "ja": "サウナ"
+      },
+      "gl2": {
+        "id": "Sauna adalah hal yang sakral dan sosial — sering kali dilakukan tanpa busana, dan biasanya dipisah berdasarkan gender di sauna umum. Ikuti apa yang dilakukan tuan rumah Anda, duduklah dengan tenang, dan jangan menganggapnya sekadar gimik spa.",
+        "it": "La sauna è sacra e sociale — spesso si fa nudi, e di solito è separata per genere nelle saune pubbliche. Segui l'esempio del tuo ospite, siediti con calma e non trattarla come un espediente da spa.",
+        "ja": "サウナは神聖で社交的な場です。多くの場合裸で入り、公共のサウナでは通常男女別です。ホストの指示に従い、落ち着いて座り、スパの仕掛けのように扱わないでください。"
+      }
     },
     {
       "topic": "Silence is fine",
-      "tip": "Finns are comfortable with silence and value personal space; there's no pressure to fill every pause. Small talk with strangers is uncommon, and standing close in a queue can feel intrusive."
+      "tip": "Finns are comfortable with silence and value personal space; there's no pressure to fill every pause. Small talk with strangers is uncommon, and standing close in a queue can feel intrusive.",
+      "gl": {
+        "id": "Keheningan tidak masalah",
+        "it": "Il silenzio va bene",
+        "ja": "沈黙でも問題ありません"
+      },
+      "gl2": {
+        "id": "Orang Finlandia merasa nyaman dengan keheningan dan sangat menghargai ruang pribadi; tidak ada keharusan untuk mengisi setiap jeda obrolan. Basa-basi dengan orang asing jarang terjadi, dan berdiri terlalu dekat dalam antrean bisa dianggap mengganggu.",
+        "it": "I finlandesi sono a loro agio con il silenzio e valorizzano lo spazio personale; non c'è pressione per riempire ogni pausa. Le chiacchiere con gli sconosciuti sono rare, e stare vicini in coda può sembrare invadente.",
+        "ja": "フィンランド人は沈黙を苦にせず、パーソナルスペースを大切にします。会話の合間を無理に埋める必要はありません。見知らぬ人との世間話は珍しく、列で近くに立ちすぎると不快に思われることがあります。"
+      }
     },
     {
       "topic": "Punctuality",
-      "tip": "Being on time is a sign of respect. Arrive exactly when you said you would — a few minutes late needs a quick apology."
+      "tip": "Being on time is a sign of respect. Arrive exactly when you said you would — a few minutes late needs a quick apology.",
+      "gl": {
+        "ar": "الالتزام بالمواعيد",
+        "zh": "守时",
+        "fr": "Ponctualité",
+        "de": "Pünktlichkeit",
+        "id": "Ketepatan waktu",
+        "it": "Puntualità",
+        "ja": "時間厳守"
+      },
+      "gl2": {
+        "id": "Tepat waktu adalah bentuk rasa hormat. Datanglah tepat pada waktu yang dijanjikan — terlambat beberapa menit saja memerlukan permintaan maaf segera.",
+        "it": "Essere puntuali è un segno di rispetto. Arriva esattamente quando hai detto che avresti fatto — pochi minuti di ritardo richiedono una rapida scusa.",
+        "ja": "時間を守ることは敬意の表れです。約束した時間通りに到着してください。数分遅れる場合でも、すぐに謝罪の言葉を伝えましょう。"
+      }
     },
     {
       "topic": "Shoes off",
-      "tip": "Take your shoes off when entering someone's home; leaving them on is considered rude. It's normal to go around in socks indoors."
+      "tip": "Take your shoes off when entering someone's home; leaving them on is considered rude. It's normal to go around in socks indoors.",
+      "gl": {
+        "ar": "اخلع الأحذية",
+        "zh": "脱鞋",
+        "fr": "Sans chaussures",
+        "de": "Schuhe aus",
+        "id": "Lepas sepatu",
+        "it": "Scarpe tolte",
+        "ja": "靴を脱ぐ"
+      },
+      "gl2": {
+        "id": "Lepaskan sepatu Anda saat memasuki rumah seseorang; tetap memakainya dianggap tidak sopan. Berkeliling dengan kaus kaki di dalam ruangan adalah hal yang biasa.",
+        "it": "Togliti le scarpe quando entri nella casa di qualcuno; lasciarle addosso è considerato maleducato. È normale girare in calzini al chiuso.",
+        "ja": "人の家に入る際は靴を脱ぐ。履いたままだと失礼にあたる。室内では靴下で過ごすのが普通。"
+      }
     },
     {
       "topic": "Honesty and reserve",
-      "tip": "Finns are direct and mean what they say — few empty pleasantries. Reserve isn't coldness; warmth appears once you're genuinely acquainted."
+      "tip": "Finns are direct and mean what they say — few empty pleasantries. Reserve isn't coldness; warmth appears once you're genuinely acquainted.",
+      "gl": {
+        "id": "Kejujuran dan sikap menahan diri",
+        "it": "Onestà e riservatezza",
+        "ja": "誠実さと控えめさ"
+      },
+      "gl2": {
+        "id": "Orang Finlandia berbicara apa adanya dan jujur — jarang ada basa-basi kosong. Sikap tertutup bukan berarti dingin; kehangatan akan muncul setelah Anda benar-benar saling mengenal.",
+        "it": "I finlandesi sono diretti e intendono ciò che dicono — poche vuote formalità. La riservatezza non è freddezza; il calore appare una volta che ci si conosce veramente.",
+        "ja": "フィンランド人は率直で、お世辞をあまり言いません。控えめな態度は冷たさではなく、親しくなると温かさが表れてきます。"
+      }
     },
     {
       "topic": "Cashless",
-      "tip": "Finland is nearly cashless — cards and mobile payments work almost everywhere, even for tiny purchases. You rarely need to carry cash."
+      "tip": "Finland is nearly cashless — cards and mobile payments work almost everywhere, even for tiny purchases. You rarely need to carry cash.",
+      "gl": {
+        "id": "Nontunai",
+        "it": "Senza contanti",
+        "ja": "キャッシュレス"
+      },
+      "gl2": {
+        "id": "Finlandia hampir sepenuhnya nontunai — kartu dan pembayaran seluler dapat digunakan hampir di mana saja, bahkan untuk pembelian yang sangat kecil. Anda jarang perlu membawa uang tunai.",
+        "it": "La Finlandia è quasi senza contanti — carte e pagamenti mobili funzionano quasi ovunque, anche per piccoli acquisti. Raramente è necessario portare contanti.",
+        "ja": "フィンランドはほぼ完全にキャッシュレスです。少額の買い物であっても、ほぼどこでもカードやモバイル決済が使えます。現金を持ち歩く必要はほとんどありません。"
+      }
     },
     {
       "topic": "Coffee culture",
-      "tip": "Finns drink more coffee per person than any nation on earth. Accepting a cup and taking a kahvitauko (coffee break) is a normal part of socializing and the workday."
+      "tip": "Finns drink more coffee per person than any nation on earth. Accepting a cup and taking a kahvitauko (coffee break) is a normal part of socializing and the workday.",
+      "gl": {
+        "ar": "ثقافة القهوة",
+        "zh": "咖啡文化",
+        "fr": "Culture du café",
+        "de": "Kaffeekultur",
+        "hi": "कॉफी संस्कृति",
+        "id": "Budaya kopi",
+        "it": "Cultura del caffè",
+        "ja": "コーヒー文化"
+      },
+      "gl2": {
+        "id": "Orang Finlandia mengonsumsi lebih banyak kopi per kapita dibandingkan bangsa lain di dunia. Menerima secangkir kopi dan melakukan kahvitauko (istirahat kopi) adalah bagian normal dari bersosialisasi dan hari kerja.",
+        "it": "I finlandesi bevono più caffè pro capite di qualsiasi altra nazione al mondo. Accettare una tazza e fare una kahvitauko (pausa caffè) è una parte normale della socializzazione e della giornata lavorativa.",
+        "ja": "フィンランド人は1人あたりのコーヒー消費量が世界一です。勧められたコーヒーをいただき、『kahvitauko（コーヒーブレイク）』を取ることは、社交や仕事においてごく一般的な光景です。"
+      }
     },
     {
       "topic": "Everyman's right",
-      "tip": "Jokamiehenoikeus ('everyman's right') lets anyone roam, forage berries and mushrooms, and camp briefly on most land, with respect for nature and homes. Finns treasure the outdoors and expect you to leave no trace."
+      "tip": "Jokamiehenoikeus ('everyman's right') lets anyone roam, forage berries and mushrooms, and camp briefly on most land, with respect for nature and homes. Finns treasure the outdoors and expect you to leave no trace.",
+      "gl": {
+        "id": "Hak setiap orang (Allemansrätten)",
+        "it": "Diritto di tutti",
+        "ja": "自然享受権（万人の権利）"
+      },
+      "gl2": {
+        "id": "Jokamiehenoikeus ('hak setiap orang') mengizinkan siapa saja untuk menjelajah, memetik beri dan jamur, serta berkemah sebentar di sebagian besar lahan, dengan tetap menghormati alam dan tempat tinggal orang lain. Orang Finlandia sangat menghargai alam bebas dan berharap Anda tidak meninggalkan jejak sampah.",
+        "it": "Jokamiehenoikeus ('il diritto di ogni uomo') permette a chiunque di vagare, raccogliere bacche e funghi e campeggiare brevemente sulla maggior parte del territorio, nel rispetto della natura e delle abitazioni. I finlandesi apprezzano la vita all'aria aperta e si aspettano che tu non lasci tracce.",
+        "ja": "自然享受権（Jokamiehenoikeus）により、自然や民家に配慮すれば、誰でも自由に自然の中を散策し、ベリーやキノコを採り、一時的にキャンプをすることができます。フィンランド人はアウトドアを大切にしており、ゴミを残さないことを求めます。"
+      }
     }
   ],
   "pronunciation": [
@@ -3984,73 +4165,132 @@
       "sound": "100% phonetic",
       "desc": "Finnish is spelled exactly as it sounds — one letter, one sound, always. Once you learn the letters you can read any word correctly.",
       "ex": "kissa",
-      "exPron": "KEES-sah"
+      "exPron": "KEES-sah",
+      "gl": {
+        "id": "Bahasa Finlandia dieja persis seperti bunyinya — satu huruf, satu bunyi, selalu. Begitu Anda mempelajari huruf-hurufnya, Anda dapat membaca kata apa pun dengan benar.",
+        "it": "Il finlandese si scrive esattamente come si pronuncia — una lettera, un suono, sempre. Una volta imparate le lettere puoi leggere qualsiasi parola correttamente.",
+        "ja": "フィンランド語は発音通りに綴られます。常に1つの文字に1つの音が対応しています。文字さえ覚えれば、どんな単語でも正しく読むことができます。"
+      }
     },
     {
       "sound": "Stress first",
       "desc": "Stress always falls on the first syllable of every word, no exceptions.",
       "ex": "kiitos",
-      "exPron": "KEE-tos"
+      "exPron": "KEE-tos",
+      "gl": {
+        "id": "Penekanan selalu jatuh pada suku kata pertama di setiap kata, tanpa pengecualian.",
+        "it": "L'accento cade sempre sulla prima sillaba di ogni parola, senza eccezioni.",
+        "ja": "例外なく、アクセントは常にすべての単語の最初の音節に置かれます。"
+      }
     },
     {
       "sound": "Long vs short",
       "desc": "A doubled letter is simply held longer, and it changes the meaning — so hold it clearly.",
       "ex": "tuli / tuuli / tulli",
-      "exPron": "TOO-lee / TOO-lee / TOOL-lee"
+      "exPron": "TOO-lee / TOO-lee / TOOL-lee",
+      "gl": {
+        "id": "Huruf ganda dilafalkan lebih panjang, dan hal ini mengubah arti kata — jadi lafalkan dengan jelas.",
+        "it": "Una lettera raddoppiata è semplicemente tenuta più a lungo, e cambia il significato — quindi pronunciala chiaramente.",
+        "ja": "二重子音は単に長く保持され、意味が変わります — ですから、はっきりと長く発音しましょう。"
+      }
     },
     {
       "sound": "Double vowels",
       "desc": "aa, ii, uu, oo are the same vowel held about twice as long as the single one.",
       "ex": "kuusi",
-      "exPron": "KOO-see"
+      "exPron": "KOO-see",
+      "gl": {
+        "id": "aa, ii, uu, oo adalah vokal yang sama yang ditahan sekitar dua kali lebih lama dari vokal tunggal.",
+        "it": "aa, ii, uu, oo sono la stessa vocale tenuta circa il doppio del tempo rispetto a quella singola.",
+        "ja": "aa, ii, uu, oo は、単独の母音の約2倍の長さで発音される、同じ母音です。"
+      }
     },
     {
       "sound": "Double consonants",
       "desc": "kk, tt, pp, ll are held long — pause on the consonant before releasing.",
       "ex": "kukka",
-      "exPron": "KOOK-kah"
+      "exPron": "KOOK-kah",
+      "gl": {
+        "id": "kk, tt, pp, ll ditahan lebih lama — jeda pada konsonan sebelum dilepaskan.",
+        "it": "kk, tt, pp, ll sono tenute a lungo — si fa una pausa sulla consonante prima di rilasciarla."
+      }
     },
     {
       "sound": "ä",
       "desc": "A bright, open 'a' like the 'a' in 'cat'. Different letter from plain a.",
       "ex": "hätä",
-      "exPron": "HA-ta"
+      "exPron": "HA-ta",
+      "gl": {
+        "id": "Bunyi 'a' yang terang dan terbuka seperti 'a' pada kata 'cat'. Hurufnya berbeda dari huruf a biasa.",
+        "it": "Una 'a' luminosa e aperta come la 'a' in 'cat'. Lettera diversa dalla semplice a.",
+        "ja": "「cat」の「a」のような、明るく開いた「ア」の音。通常の「a」とは異なる文字です。"
+      }
     },
     {
       "sound": "ö",
       "desc": "A rounded 'ur' like the vowel in British 'fur'.",
       "ex": "yö",
-      "exPron": "EW-ur"
+      "exPron": "EW-ur",
+      "gl": {
+        "id": "Bunyi 'ur' bulat seperti vokal pada kata 'fur' dalam bahasa Inggris Britania.",
+        "it": "Una 'ur' arrotondata come la vocale nell'inglese britannico 'fur'.",
+        "ja": "イギリス英語の「fur」の母音のような、丸みを帯びた「ur」の音。"
+      }
     },
     {
       "sound": "y",
       "desc": "A tight 'ew' — say 'ee' with your lips rounded and pushed forward.",
       "ex": "hyvä",
-      "exPron": "HEW-va"
+      "exPron": "HEW-va",
+      "gl": {
+        "id": "Bunyi 'ew' rapat — ucapkan 'ee' dengan bibir membulat dan dimoncongkan.",
+        "it": "Una 'ew' stretta — pronuncia 'ee' con le labbra arrotondate e protratte.",
+        "ja": "唇を丸めて前に突き出し、「イー」と言う、すぼめた「ユー」のような音。"
+      }
     },
     {
       "sound": "Rolled r",
       "desc": "R is tapped or rolled with the tip of the tongue, as in Spanish or Italian.",
       "ex": "raha",
-      "exPron": "RAH-hah"
+      "exPron": "RAH-hah",
+      "gl": {
+        "id": "Huruf R diucapkan dengan ketukan atau getaran ujung lidah, seperti dalam bahasa Spanyol atau Italia.",
+        "it": "La 'R' è battuta o arrotata con la punta della lingua, come in spagnolo o italiano.",
+        "ja": "「R」はスペイン語やイタリア語のように、舌先を弾くか、または巻き舌で発音します。"
+      }
     },
     {
       "sound": "j is y",
       "desc": "The letter j is always pronounced like English 'y'.",
       "ex": "ja",
-      "exPron": "YAH"
+      "exPron": "YAH",
+      "gl": {
+        "id": "Huruf j selalu diucapkan seperti huruf 'y' dalam bahasa Inggris.",
+        "it": "La lettera j è sempre pronunciata come la 'y' inglese.",
+        "ja": "文字jは常に英語の「y」のように発音される。"
+      }
     },
     {
       "sound": "Pure vowels",
       "desc": "Every vowel keeps one clean sound and never glides; each one is pronounced fully.",
       "ex": "auto",
-      "exPron": "OW-toh"
+      "exPron": "OW-toh",
+      "gl": {
+        "id": "Setiap vokal mempertahankan satu bunyi yang jelas dan tidak pernah meluncur (tanpa diftong); masing-masing diucapkan secara penuh.",
+        "it": "Ogni vocale mantiene un suono pulito e non scivola mai; ognuna è pronunciata completamente.",
+        "ja": "すべての母音は滑らかに変化することなく、単一の澄んだ音を保ちます。それぞれの音がはっきりと発音されます。"
+      }
     },
     {
       "sound": "No silent letters",
       "desc": "Nothing is silent — every letter you see is pronounced, which makes reading predictable.",
       "ex": "kylmä",
-      "exPron": "KEWL-ma"
+      "exPron": "KEWL-ma",
+      "gl": {
+        "id": "Tidak ada huruf yang senyap — setiap huruf yang Anda lihat diucapkan, sehingga cara membacanya mudah ditebak.",
+        "it": "Niente è silenzioso — ogni lettera che vedi è pronunciata, il che rende la lettura prevedibile.",
+        "ja": "黙字（発音しない文字）はありません。書かれているすべての文字を発音するため、読み方は規則的です。"
+      }
     }
   ],
   "classifiers": [],
@@ -4059,61 +4299,177 @@
       "topic": "No articles",
       "detail": "Finnish has no words for 'a' or 'the'. 'talo' means both 'house' and 'the house'; context does the work.",
       "ex": "talo",
-      "exPron": "TAH-loh"
+      "exPron": "TAH-loh",
+      "gl": {
+        "ar": "لا توجد أدوات تعريف/تنكير.",
+        "zh": "没有冠词",
+        "fr": "Pas d'articles",
+        "de": "Keine Artikel",
+        "id": "Tanpa kata sandang",
+        "it": "Nessun articolo",
+        "ja": "冠詞なし"
+      },
+      "gl2": {
+        "id": "Bahasa Finlandia tidak memiliki kata sandang seperti 'a' atau 'the'. 'talo' bisa berarti 'sebuah rumah' atau 'rumah itu'; konteks kalimat yang menentukan maknanya.",
+        "it": "Il finlandese non ha parole per 'un/una' o 'il/la'. 'talo' significa sia 'casa' che 'la casa'; il contesto fa il lavoro.",
+        "ja": "フィンランド語には『a』や『the』に相当する冠詞がありません。『talo』は『家』と『その家』の両方を意味し、文脈で判断します。"
+      }
     },
     {
       "topic": "No gender",
       "detail": "There is no grammatical gender, and even 'he' and 'she' are the same word: hän.",
       "ex": "hän on täällä",
-      "exPron": "HAN on TAL-la"
+      "exPron": "HAN on TAL-la",
+      "gl": {
+        "ar": "لا يوجد جنس.",
+        "zh": "没有性别",
+        "fr": "Pas de genre",
+        "de": "Kein grammatikalisches Geschlecht",
+        "id": "Tanpa gender",
+        "it": "Nessun genere",
+        "ja": "性（ジェンダー）なし"
+      },
+      "gl2": {
+        "id": "Tidak ada gender gramatikal, bahkan 'dia' (laki-laki) dan 'dia' (perempuan) menggunakan kata yang sama: hän.",
+        "it": "Non c'è genere grammaticale, e persino 'lui' e 'lei' sono la stessa parola: hän.",
+        "ja": "文法的な性別はなく、「彼」と「彼女」でさえ同じ単語「hän」です。"
+      }
     },
     {
       "topic": "Cases via suffixes",
       "detail": "Instead of prepositions, Finnish glues endings onto the noun — about 15 cases. 'in a house' is one word.",
       "ex": "talossa",
-      "exPron": "TAH-los-sah"
+      "exPron": "TAH-los-sah",
+      "gl": {
+        "id": "Kasus melalui sufiks",
+        "it": "Casi tramite suffissi",
+        "ja": "接尾辞による格変化"
+      },
+      "gl2": {
+        "id": "Alih-alih kata depan, bahasa Finlandia menempelkan akhiran pada kata benda — sekitar 15 kasus (cases). 'di dalam rumah' ditulis sebagai satu kata.",
+        "it": "Invece delle preposizioni, il finlandese aggiunge desinenze al nome — circa 15 casi. 'in una casa' è una sola parola.",
+        "ja": "フィンランド語では前置詞の代わりに、名詞の後ろに語尾をくっつけます（約15の格があります）。「家の中で」は1語で表されます。"
+      }
     },
     {
       "topic": "Vowel harmony",
       "detail": "A word uses either back vowels (a, o, u) or front vowels (ä, ö, y), never mixed, so endings come in two forms.",
       "ex": "talossa / metsässä",
-      "exPron": "TAH-los-sah / MET-sas-sa"
+      "exPron": "TAH-los-sah / MET-sas-sa",
+      "gl": {
+        "ar": "تناغم الحروف المتحركة",
+        "zh": "元音和谐",
+        "fr": "Harmonie vocalique",
+        "de": "Vokalharmonie",
+        "id": "Harmoni vokal",
+        "it": "Armonia vocalica",
+        "ja": "母音調和"
+      },
+      "gl2": {
+        "id": "Sebuah kata hanya menggunakan vokal belakang (a, o, u) atau vokal depan (ä, ö, y), tidak pernah dicampur, sehingga akhiran kata memiliki dua bentuk.",
+        "it": "Una parola usa vocali posteriori (a, o, u) o vocali anteriori (ä, ö, y), mai mescolate, quindi le desinenze si presentano in due forme.",
+        "ja": "1つの単語内では、後舌母音（a, o, u）か前舌母音（ä, ö, y）のどちらか一方のみが使われ、混在することはありません。そのため、語尾の形は2種類用意されています（母音調和）。"
+      }
     },
     {
       "topic": "Agglutination",
       "detail": "Meaning is stacked with suffixes, producing very long words that pack a whole phrase into one word.",
       "ex": "talossanikin",
-      "exPron": "TAH-los-sah-nee-kin"
+      "exPron": "TAH-los-sah-nee-kin",
+      "gl": {
+        "id": "Aglutinasi",
+        "it": "Agglutinazione",
+        "ja": "膠着（こうちゃく）"
+      },
+      "gl2": {
+        "id": "Makna ditumpuk dengan akhiran, menghasilkan kata-kata yang sangat panjang yang merangkum seluruh frasa ke dalam satu kata.",
+        "it": "Il significato è stratificato con suffissi, producendo parole molto lunghe che racchiudono un'intera frase in una sola parola.",
+        "ja": "接尾辞を積み重ねることで意味が作られ、1つの単語の中にフレーズ全体の意味が詰め込まれた非常に長い単語になります。"
+      }
     },
     {
       "topic": "No future tense",
       "detail": "There is no separate future tense — the present tense covers it, with time words showing when.",
       "ex": "menen huomenna",
-      "exPron": "MEH-nen HOO-oh-men-nah"
+      "exPron": "MEH-nen HOO-oh-men-nah",
+      "gl": {
+        "id": "Tanpa future tense",
+        "it": "Nessun tempo futuro",
+        "ja": "未来時制なし"
+      },
+      "gl2": {
+        "id": "Tidak ada bentuk future tense (masa depan) yang terpisah — present tense sudah mencakupnya, dengan kata keterangan waktu untuk menunjukkan kapan terjadinya.",
+        "it": "Non esiste un tempo futuro separato — il presente lo copre, con parole di tempo che indicano quando.",
+        "ja": "独立した未来形はなく、現在形がそれをカバーし、時を表す言葉がいつかを明確にします。"
+      }
     },
     {
       "topic": "Partitive case",
       "detail": "The partitive (ending -a/-ä/-ta) marks partial amounts, ongoing action, and objects — very common.",
       "ex": "juon vettä",
-      "exPron": "YOO-on VET-ta"
+      "exPron": "YOO-on VET-ta",
+      "gl": {
+        "id": "Kasus partitif",
+        "it": "Caso partitivo",
+        "ja": "分格"
+      },
+      "gl2": {
+        "id": "Kasus partitif (akhiran -a/-ä/-ta) menandai jumlah sebagian, tindakan yang sedang berlangsung, dan objek — sangat umum digunakan.",
+        "it": "Il partitivo (desinenza -a/-ä/-ta) indica quantità parziali, azioni in corso e oggetti — molto comune.",
+        "ja": "部分格（語尾が-a/-ä/-ta）は、部分的な量、進行中の動作、目的語を示し、非常によく使われます。"
+      }
     },
     {
       "topic": "Consonant gradation",
       "detail": "Certain consonants soften when an ending is added: kk becomes k, tt becomes t, pp becomes p.",
       "ex": "kukka -> kukan",
-      "exPron": "KOOK-kah / KOO-kan"
+      "exPron": "KOOK-kah / KOO-kan",
+      "gl": {
+        "id": "Gradasi konsonan",
+        "it": "Gradazione consonantica",
+        "ja": "子音階梯変化"
+      },
+      "gl2": {
+        "id": "Beberapa konsonan melunak saat akhiran ditambahkan: kk menjadi k, tt menjadi t, pp menjadi p.",
+        "it": "Alcune consonanti si ammorbidiscono quando viene aggiunta una desinenza: kk diventa k, tt diventa t, pp diventa p.",
+        "ja": "語尾が付くと特定の修飾子（子音）が弱化します（例：kkはkに、ttはtに、ppはpに変化）。"
+      }
     },
     {
       "topic": "Postpositions",
       "detail": "Little words like 'after' or 'under' come after the noun, not before it.",
       "ex": "talon takana",
-      "exPron": "TAH-lon TAH-kah-nah"
+      "exPron": "TAH-lon TAH-kah-nah",
+      "gl": {
+        "ar": "حروف الجر اللاحقة",
+        "zh": "后置词",
+        "fr": "Postpositions",
+        "de": "Postpositionen",
+        "id": "Posposisi",
+        "it": "Posposizioni",
+        "ja": "後置詞"
+      },
+      "gl2": {
+        "id": "Kata-kata kecil seperti 'setelah' atau 'di bawah' diletakkan setelah kata benda, bukan sebelumnya.",
+        "it": "Le piccole parole come 'dopo' o 'sotto' vengono dopo il nome, non prima.",
+        "ja": "「〜の後」や「〜の下」のような短い言葉（後置詞）は、名詞の前ではなく後ろに置きます。"
+      }
     },
     {
       "topic": "Flexible word order",
       "detail": "The basic order is subject-verb-object, but endings mark the roles so word order can shift for emphasis.",
       "ex": "minä rakastan sinua",
-      "exPron": "MEE-na RAH-kas-tan SEE-noo-ah"
+      "exPron": "MEE-na RAH-kas-tan SEE-noo-ah",
+      "gl": {
+        "id": "Susunan kata yang fleksibel",
+        "it": "Ordine delle parole flessibile",
+        "ja": "自由な語順"
+      },
+      "gl2": {
+        "id": "Urutan dasarnya adalah subjek-predikat-objek, tetapi akhiran menandai peran masing-masing kata sehingga urutan kata dapat bergeser untuk penekanan.",
+        "it": "L'ordine di base è soggetto-verbo-oggetto, ma le desinenze marcano i ruoli, quindi l'ordine delle parole può cambiare per enfasi.",
+        "ja": "基本的な語順は主語-動詞-目的語だが、語尾が役割を示すため、強調のために語順が変化することがある。"
+      }
     }
   ],
   "expressions": [
@@ -4523,7 +4879,7 @@
         "hi": "कितनी शर्म की बात है",
         "id": "Sayang sekali",
         "it": "Che vergogna",
-        "ja": "残念だ",
+        "ja": "なんて残念だ",
         "ko": "정말 안타깝네요",
         "pt": "Que pena",
         "ru": "Какая жалость",
@@ -4679,7 +5035,7 @@
         "hi": "स्वागत",
         "id": "Selamat datang",
         "it": "Benvenuto",
-        "ja": "いらっしゃいませ",
+        "ja": "ようこそ",
         "ko": "환영",
         "pt": "Bem-vindo",
         "ru": "Добро пожаловать",
@@ -5096,31 +5452,56 @@
       "en": "Hi! / hey!",
       "t": "Moi!",
       "pron": "moy",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Hai! / Hei!",
+        "it": "Ciao! / Ehi!",
+        "ja": "やあ！ / おい！"
+      }
     },
     {
       "en": "What's up? / how are you?",
       "t": "Mitä kuuluu?",
       "pron": "MI-ta KOO-loo",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Ada apa? / Bagaimana kabarmu?",
+        "it": "Che c'è? / Come stai?",
+        "ja": "どうしたの？ / 元気？"
+      }
     },
     {
       "en": "Damn it!",
       "t": "Perkele!",
       "pron": "PER-ke-le",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Sialan!",
+        "it": "Maledizione!",
+        "ja": "ちくしょう！ / くそっ！"
+      }
     },
     {
       "en": "Fuck off!",
       "t": "Haista vittu!",
       "pron": "HYS-ta VIT-tu",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Pergi sana!",
+        "it": "Vaffanculo!",
+        "ja": "失せろ！ / くたばれ！"
+      }
     },
     {
       "en": "Go to hell!",
       "t": "Painu helvettiin!",
       "pron": "PY-nu HEL-vet-teen",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Pergi ke neraka!",
+        "it": "Vai all'inferno!",
+        "ja": "地獄に落ちろ！"
+      }
     }
   ],
   "questions": [
@@ -5179,7 +5560,7 @@
         "hi": "बाथरूम कहां है?",
         "id": "Di mana kamar mandinya?",
         "it": "Dov'è il bagno?",
-        "ja": "化粧室はどこですか？",
+        "ja": "お手洗いはどこですか？",
         "ko": "화장실은 어디에 있나요?",
         "pt": "Onde fica o banheiro?",
         "ru": "Где здесь ванная комната?",
@@ -5218,7 +5599,7 @@
         "hi": "कहाँ है...?",
         "id": "Di mana...?",
         "it": "Dov'è...?",
-        "ja": "…はどこにありますか？",
+        "ja": "〜はどこですか？",
         "ko": "…는 어디에 있나요?",
         "pt": "Onde está...?",
         "ru": "Где находится...?",
@@ -5335,7 +5716,7 @@
         "hi": "ये वक़्त क्या है?",
         "id": "Jam berapa sekarang?",
         "it": "Che ora è?",
-        "ja": "今何時ですか？",
+        "ja": "何時ですか？",
         "ko": "지금 몇 시예요?",
         "pt": "Que horas são?",
         "ru": "Который сейчас час?",
@@ -5530,7 +5911,7 @@
         "hi": "मुझे टैक्सी कहां मिल सकती है?",
         "id": "Di mana saya bisa mendapatkan taksi?",
         "it": "Dove posso prendere un taxi?",
-        "ja": "タクシーはどこでつかまりますか？",
+        "ja": "タクシーはどこで捕まえられますか？",
         "ko": "택시는 어디서 탈 수 있나요?",
         "pt": "Onde posso pegar um táxi?",
         "ru": "Где я могу поймать такси?",
@@ -5569,7 +5950,7 @@
         "hi": "कृपया बिल दें?",
         "id": "Minta tagihannya?",
         "it": "Il conto, per favore?",
-        "ja": "お会計をお願いします。",
+        "ja": "お会計お願いしますか？",
         "ko": "계산서 주세요.",
         "pt": "A conta, por favor?",
         "ru": "Счёт, пожалуйста?",
@@ -5686,7 +6067,7 @@
         "hi": "तुम्हारा नाम क्या है?",
         "id": "Siapa namamu?",
         "it": "Come ti chiami?",
-        "ja": "あなたの名前は何ですか？",
+        "ja": "お名前は何ですか？",
         "ko": "이름이 뭐에요?",
         "pt": "Qual o seu nome?",
         "ru": "Как тебя зовут?",
@@ -5764,7 +6145,7 @@
         "hi": "बस स्टेशन कहाँ है?",
         "id": "Di mana stasiun busnya?",
         "it": "Dov'è la stazione degli autobus?",
-        "ja": "バスターミナルはどこですか？",
+        "ja": "バス停はどこですか？",
         "ko": "버스 정류장은 어디에 있나요?",
         "pt": "Onde fica a rodoviária?",
         "ru": "Где находится автовокзал?",
@@ -5842,7 +6223,7 @@
         "hi": "आपका क्या सुझाव हैं?",
         "id": "Apa yang kamu rekomendasikan?",
         "it": "Cosa mi consigli?",
-        "ja": "おすすめは何ですか？",
+        "ja": "何をおすすめしますか？",
         "ko": "추천 메뉴가 무엇인가요?",
         "pt": "O que você recomenda?",
         "ru": "Что вы порекомендуете?",

@@ -1256,7 +1256,7 @@
         "hi": "मुर्गा",
         "id": "ayam",
         "it": "pollo",
-        "ja": "チキン",
+        "ja": "鶏肉",
         "ko": "닭",
         "pt": "frango",
         "ru": "курица",
@@ -2191,7 +2191,7 @@
         "hi": "वहाँ",
         "id": "di sana",
         "it": "lì / là",
-        "ja": "そこには",
+        "ja": "そこに",
         "ko": "거기",
         "pt": "lá",
         "ru": "там",
@@ -2631,7 +2631,7 @@
         "hi": "शाम",
         "id": "malam",
         "it": "sera",
-        "ja": "夕方",
+        "ja": "夕方 / 晩",
         "ko": "저녁",
         "pt": "noite",
         "ru": "вечер",
@@ -2796,7 +2796,7 @@
         "hi": "चल देना",
         "id": "pergi",
         "it": "andare",
-        "ja": "持ち帰り",
+        "ja": "行く",
         "ko": "가다",
         "pt": "ir",
         "ru": "на дорогу",
@@ -2851,7 +2851,7 @@
         "hi": "आने के",
         "id": "datang",
         "it": "venire",
-        "ja": "近日公開",
+        "ja": "来る",
         "ko": "오다",
         "pt": "por vir",
         "ru": "придёт",
@@ -3016,7 +3016,7 @@
         "hi": "खरीदने के लिए",
         "id": "membeli",
         "it": "comprare",
-        "ja": "購入する",
+        "ja": "買う",
         "ko": "구매하다",
         "pt": "comprar",
         "ru": "купить",
@@ -3311,7 +3311,7 @@
         "hi": "अंगूर",
         "id": "anggur",
         "it": "uva",
-        "ja": "グレープ",
+        "ja": "ぶどう",
         "ko": "포도",
         "pt": "uva",
         "ru": "виноград",
@@ -3391,7 +3391,7 @@
         "hi": "स्ट्रॉबेरी",
         "id": "stroberi",
         "it": "fragola",
-        "ja": "いちご",
+        "ja": "イチゴ",
         "ko": "딸기",
         "pt": "morango",
         "ru": "клубника",
@@ -3511,7 +3511,7 @@
         "hi": "तारीख",
         "id": "tanggal",
         "it": "data",
-        "ja": "日付",
+        "ja": "日付 / デート",
         "ko": "날짜",
         "pt": "data",
         "ru": "дата",
@@ -3831,7 +3831,7 @@
         "hi": "मुर्गा",
         "id": "ayam",
         "it": "pollo",
-        "ja": "チキン",
+        "ja": "鶏肉",
         "ko": "닭",
         "pt": "frango",
         "ru": "курица",
@@ -3871,7 +3871,7 @@
         "hi": "ऊंट",
         "id": "unta",
         "it": "cammello",
-        "ja": "キャメル",
+        "ja": "ラクダ",
         "ko": "낙다",
         "pt": "camelo",
         "ru": "верблюд",
@@ -3911,7 +3911,7 @@
         "hi": "साँप",
         "id": "ular",
         "it": "serpente",
-        "ja": "蛇",
+        "ja": "ヘビ",
         "ko": "뱀",
         "pt": "cobra",
         "ru": "змея",
@@ -4382,174 +4382,427 @@
       "en": "for sure / like that",
       "t": "كده",
       "pron": "ke-da",
-      "ex": "يعني كده"
+      "ex": "يعني كده",
+      "gl": {
+        "id": "pasti / seperti itu",
+        "it": "di sicuro / così",
+        "ja": "確かに / そのように"
+      }
     },
     {
       "deck": "Slang · Egyptian",
       "en": "it's okay / never mind",
       "t": "معلش",
       "pron": "maa-lesh",
-      "ex": "معلش يا صاحبي"
+      "ex": "معلش يا صاحبي",
+      "gl": {
+        "id": "tidak apa-apa / sudahlah",
+        "it": "va bene / non importa"
+      }
     },
     {
       "deck": "Slang · Egyptian",
       "en": "normal / no big deal",
       "t": "عادي",
       "pron": "aa-di",
-      "ex": "عادي خالص"
+      "ex": "عادي خالص",
+      "gl": {
+        "id": "normal / bukan masalah besar",
+        "it": "normale / niente di che",
+        "ja": "普通 / 大したことない"
+      }
     },
     {
       "deck": "Slang · Egyptian",
       "en": "like / I mean",
       "t": "يعني",
       "pron": "yaa-ni",
-      "ex": "يعني ايه؟"
+      "ex": "يعني ايه؟",
+      "gl": {
+        "id": "seperti / maksudku",
+        "it": "tipo / cioè"
+      }
     },
     {
       "deck": "Slang · Egyptian",
       "en": "ok / fine",
       "t": "ماشي",
       "pron": "maa-shi",
-      "ex": "ماشي تمام"
+      "ex": "ماشي تمام",
+      "gl": {
+        "id": "oke / baik",
+        "it": "ok / bene",
+        "ja": "OK / 大丈夫"
+      }
     },
     {
       "deck": "Slang · Egyptian",
       "en": "my dear / buddy",
       "t": "حبيبي",
       "pron": "ha-bee-bi",
-      "ex": "ازيك يا حبيبي"
+      "ex": "ازيك يا حبيبي",
+      "gl": {
+        "id": "sayangku / teman",
+        "it": "mio caro / amico",
+        "ja": "私の親愛なる人 / 相棒"
+      }
     },
     {
       "deck": "Slang · Egyptian",
       "en": "hey buddy (lit. hey driver)",
       "t": "يا اسطى",
       "pron": "ya os-ta",
-      "ex": "يا اسطى!"
+      "ex": "يا اسطى!",
+      "gl": {
+        "id": "hei teman (harfiah: hei sopir)",
+        "it": "ehi amico (lett. ehi autista)",
+        "ja": "おい、相棒（文字通り、おい、運転手）"
+      }
     },
     {
       "deck": "Slang · Egyptian",
       "en": "too much / a lot",
       "t": "كتير أوي",
       "pron": "ki-teer a-wi",
-      "ex": "حلو كتير أوي"
+      "ex": "حلو كتير أوي",
+      "gl": {
+        "id": "terlalu banyak / banyak sekali",
+        "it": "troppo / molto"
+      }
     },
     {
       "deck": "Slang · Levantine",
       "en": "good / well",
       "t": "منيح",
       "pron": "mneeh",
-      "ex": "أنا منيح"
+      "ex": "أنا منيح",
+      "gl": {
+        "id": "bagus / baik-baik saja",
+        "it": "buono / bene",
+        "ja": "良い / うまく"
+      }
     },
     {
       "deck": "Slang · Levantine",
       "en": "I want",
       "t": "بدي",
       "pron": "bid-di",
-      "ex": "بدي روح"
+      "ex": "بدي روح",
+      "gl": {
+        "id": "Aku mau",
+        "it": "Voglio",
+        "ja": "欲しい"
+      }
     },
     {
       "deck": "Slang · Levantine",
       "en": "no problem / easy",
       "t": "بسيطة",
       "pron": "ba-see-ta",
-      "ex": "بسيطة!"
+      "ex": "بسيطة!",
+      "gl": {
+        "id": "tidak masalah / mudah",
+        "it": "nessun problema / facile",
+        "ja": "問題ない / 簡単"
+      }
     },
     {
       "deck": "Slang · Levantine",
       "en": "now",
       "t": "هلأ",
       "pron": "hal-la",
-      "ex": "هلأ بجي"
+      "ex": "هلأ بجي",
+      "gl": {
+        "ar": "الآن",
+        "zh": "现在",
+        "fr": "maintenant",
+        "de": "jetzt",
+        "id": "sekarang",
+        "it": "ora",
+        "ja": "今"
+      }
     },
     {
       "deck": "Slang · Levantine",
       "en": "a lot / very",
       "t": "كتير",
       "pron": "kteer",
-      "ex": "منيح كتير"
+      "ex": "منيح كتير",
+      "gl": {
+        "id": "banyak / sangat",
+        "it": "molto / tanto",
+        "ja": "たくさん／とても"
+      }
     },
     {
       "deck": "Slang · Gulf",
       "en": "good",
       "t": "زين",
       "pron": "zayn",
-      "ex": "زين وايد"
+      "ex": "زين وايد",
+      "gl": {
+        "ar": "جيد",
+        "zh": "好",
+        "fr": "bon",
+        "de": "gut",
+        "id": "baik",
+        "it": "buono",
+        "ja": "良い"
+      }
     },
     {
       "deck": "Slang · Gulf",
       "en": "why",
       "t": "ليش",
       "pron": "leesh",
-      "ex": "ليش كذا؟"
+      "ex": "ليش كذا؟",
+      "gl": {
+        "id": "mengapa",
+        "it": "perché"
+      }
     },
     {
       "deck": "Slang · Gulf",
       "en": "where",
       "t": "وين",
       "pron": "wayn",
-      "ex": "وين رايح؟"
+      "ex": "وين رايح؟",
+      "gl": {
+        "id": "di mana",
+        "it": "dove"
+      }
     },
     {
       "deck": "Slang · Gulf",
       "en": "now",
       "t": "الحين",
       "pron": "al-heen",
-      "ex": "تعال الحين"
+      "ex": "تعال الحين",
+      "gl": {
+        "ar": "الآن",
+        "zh": "现在",
+        "fr": "maintenant",
+        "de": "jetzt",
+        "id": "sekarang",
+        "it": "ora",
+        "ja": "今"
+      }
     },
     {
       "deck": "Slang · Gulf",
       "en": "bored / fed up",
       "t": "طفشان",
       "pron": "taf-shaan",
-      "ex": "أنا طفشان"
+      "ex": "أنا طفشان",
+      "gl": {
+        "id": "bosan / muak",
+        "it": "annoiato / stufo",
+        "ja": "退屈した／うんざりした"
+      }
     },
     {
       "deck": "Slang · Gulf",
       "en": "a lot / very",
       "t": "وايد",
       "pron": "waa-yed",
-      "ex": "زين وايد"
+      "ex": "زين وايد",
+      "gl": {
+        "id": "banyak / sangat",
+        "it": "molto / tanto",
+        "ja": "たくさん／とても"
+      }
     },
     {
       "deck": "Slang · Gulf",
       "en": "I want",
       "t": "أبغى",
       "pron": "ab-gha",
-      "ex": "أبغى ماي"
+      "ex": "أبغى ماي",
+      "gl": {
+        "id": "Aku mau",
+        "it": "Voglio",
+        "ja": "欲しい"
+      }
     }
   ],
   "culture": [
     {
       "topic": "Greetings",
-      "tip": "'As-salaamu alaykum' (peace be upon you) is the universal greeting; reply 'wa alaykum as-salaam'. Handshakes are common between the same gender."
+      "tip": "'As-salaamu alaykum' (peace be upon you) is the universal greeting; reply 'wa alaykum as-salaam'. Handshakes are common between the same gender.",
+      "gl": {
+        "ar": "تحيات",
+        "zh": "问候语",
+        "fr": "Salutations",
+        "de": "Grüße",
+        "id": "Salam",
+        "it": "Saluti",
+        "ja": "挨拶"
+      },
+      "gl2": {
+        "ar": "'السلام عليكم' (السلام عليكم) هي التحية العالمية؛ الرد 'وعليكم السلام'. المصافحة شائعة بين نفس الجنس.",
+        "zh": "“As-salaamu alaykum”（愿你平安）是通用的问候语；回复“wa alaykum as-salaam”。同性之间握手很常见。",
+        "fr": "« As-salaamu alaykum » (que la paix soit sur vous) est la salutation universelle ; répondez « wa alaykum as-salaam ». Les poignées de main sont courantes entre personnes du même sexe.",
+        "de": "„As-salaamu alaykum“ (Friede sei mit dir) ist der universelle Gruß; antworte mit „wa alaykum as-salaam“. Händeschütteln ist unter Personen desselben Geschlechts üblich.",
+        "hi": "'As-salaamu alaykum' (आप पर शांति हो) सार्वभौमिक अभिवादन है; उत्तर 'wa alaykum as-salaam' है। समान लिंग के बीच हाथ मिलाना आम है।",
+        "id": "'As-salaamu alaykum' (semoga keselamatan bersamamu) adalah salam universal; balas dengan 'wa alaykum as-salaam'. Jabat tangan biasa dilakukan antar-gender yang sama.",
+        "it": "'As-salaamu alaykum' (la pace sia su di te) è il saluto universale; rispondi 'wa alaykum as-salaam'. Le strette di mano sono comuni tra persone dello stesso sesso.",
+        "ja": "「As-salaamu alaykum」（あなたに平安あれ）は世界共通の挨拶です。返答は「wa alaykum as-salaam」です。同性間では握手が一般的です。"
+      }
     },
     {
       "topic": "Right hand",
-      "tip": "Eat, give, and receive with the right hand. The left hand is considered unclean."
+      "tip": "Eat, give, and receive with the right hand. The left hand is considered unclean.",
+      "gl": {
+        "ar": "اليد اليمنى",
+        "zh": "右手",
+        "fr": "Main droite",
+        "de": "Rechte Hand",
+        "id": "Tangan kanan",
+        "it": "Mano destra",
+        "ja": "右手"
+      },
+      "gl2": {
+        "ar": "كل، أعطِ، واستقبل باليد اليمنى. اليد اليسرى تعتبر غير نظيفة.",
+        "zh": "用右手吃饭、给予和接受。左手被认为是不洁的。",
+        "fr": "Mangez, donnez et recevez avec la main droite. La main gauche est considérée comme impure.",
+        "de": "Iss, gib und nimm mit der rechten Hand entgegen. Die linke Hand gilt als unrein.",
+        "id": "Makan, memberi, dan menerima harus dengan tangan kanan. Tangan kiri dianggap tidak bersih.",
+        "it": "Mangia, dai e ricevi con la mano destra. La mano sinistra è considerata impura.",
+        "ja": "食事、物の受け渡しは右手で行いましょう。左手は不浄とみなされます。"
+      }
     },
     {
       "topic": "Modest dress",
-      "tip": "Dress modestly, covering shoulders and knees; women may need a headscarf at religious sites. Modesty earns respect."
+      "tip": "Dress modestly, covering shoulders and knees; women may need a headscarf at religious sites. Modesty earns respect.",
+      "gl": {
+        "ar": "لباس محتشم",
+        "zh": "端庄穿着",
+        "fr": "Tenue modeste",
+        "de": "Dezente Kleidung",
+        "id": "Pakaian sopan",
+        "it": "Abbigliamento modesto",
+        "ja": "控えめな服装 / 露出の少ない服装"
+      },
+      "gl2": {
+        "ar": "ارتدِ ملابس محتشمة، غطِ الكتفين والركبتين؛ قد تحتاج النساء إلى غطاء رأس في المواقع الدينية. الاحتشام يكسب الاحترام.",
+        "zh": "穿着得体，遮盖肩膀和膝盖；女性在宗教场所可能需要头巾。得体的穿着赢得尊重。",
+        "fr": "Habillez-vous modestement, en couvrant vos épaules et vos genoux ; les femmes peuvent avoir besoin d'un foulard sur les sites religieux. La modestie inspire le respect.",
+        "de": "Kleide dich angemessen (Schultern und Knie bedecken); Frauen benötigen an religiösen Orten eventuell ein Kopftuch. Zurückhaltung bringt Respekt.",
+        "id": "Berpakaianlah dengan sopan, tutupi bahu dan lutut; wanita mungkin perlu mengenakan kerudung di tempat ibadah. Kesopanan akan mendatangkan rasa hormat.",
+        "it": "Vesti in modo modesto, coprendo spalle e ginocchia; le donne potrebbero aver bisogno di un foulard nei siti religiosi. La modestia guadagna rispetto.",
+        "ja": "肩や膝を隠す露出の少ない服装をしてください。宗教施設では女性はヘッドスカーフが必要な場合があります。控えめな服装は敬意を表します。"
+      }
     },
     {
       "topic": "Ramadan",
-      "tip": "During the holy month of Ramadan, avoid eating, drinking, or smoking in public during daylight hours."
+      "tip": "During the holy month of Ramadan, avoid eating, drinking, or smoking in public during daylight hours.",
+      "gl": {
+        "ar": "رمضان",
+        "zh": "斋月",
+        "fr": "Ramadan",
+        "de": "Ramadan",
+        "id": "Ramadan",
+        "it": "Ramadan",
+        "ja": "ラマダン"
+      },
+      "gl2": {
+        "ar": "خلال شهر رمضان المبارك، تجنب الأكل أو الشرب أو التدخين في الأماكن العامة خلال ساعات النهار.",
+        "zh": "在斋月期间，白天避免在公共场合饮食或吸烟。",
+        "fr": "Pendant le mois sacré du Ramadan, évitez de manger, boire ou fumer en public pendant la journée.",
+        "de": "Vermeide es während des heiligen Monats Ramadan, tagsüber in der Öffentlichkeit zu essen, zu trinken oder zu rauchen.",
+        "id": "Selama bulan suci Ramadan, hindari makan, minum, atau merokok di tempat umum pada siang hari.",
+        "it": "Durante il mese sacro del Ramadan, evita di mangiare, bere o fumare in pubblico durante le ore diurne.",
+        "ja": "聖なるラマダン月（断食月）の間は、日中の公共の場での飲食や喫煙を避けてください。"
+      }
     },
     {
       "topic": "Hospitality",
-      "tip": "Guests are honored generously — expect coffee, tea, and food. Accepting is polite; a light initial refusal before accepting is customary."
+      "tip": "Guests are honored generously — expect coffee, tea, and food. Accepting is polite; a light initial refusal before accepting is customary.",
+      "gl": {
+        "ar": "الضيافة",
+        "zh": "热情好客",
+        "fr": "Hospitalité",
+        "de": "Gastfreundschaft",
+        "id": "Keramahtamahan",
+        "it": "Ospitalità",
+        "ja": "おもてなし"
+      },
+      "gl2": {
+        "ar": "يُكرم الضيوف بسخاء — توقع القهوة والشاي والطعام. القبول مهذب؛ الرفض الأولي الخفيف قبل القبول هو عادة.",
+        "zh": "客人会受到慷慨款待——期待咖啡、茶和食物。接受是礼貌的；习惯上会先轻微推辞一下再接受。",
+        "fr": "Les invités sont honorés généreusement — attendez-vous à du café, du thé et de la nourriture. Accepter est poli ; il est d'usage de refuser poliment au début avant d'accepter.",
+        "de": "Gäste werden großzügig bewirtet – stelle dich auf Kaffee, Tee und Essen ein. Es anzunehmen ist höflich; eine leichte anfängliche Ablehnung vor dem Annehmen ist üblich.",
+        "id": "Tamu dihormati dengan sangat baik — bersiaplah disuguhi kopi, teh, dan makanan. Menerimanya adalah hal yang sopan; menolak dengan halus di awal sebelum akhirnya menerima adalah hal yang biasa.",
+        "it": "Gli ospiti sono onorati generosamente — aspettati caffè, tè e cibo. Accettare è educato; un leggero rifiuto iniziale prima di accettare è consuetudine.",
+        "ja": "ゲストは手厚くもてなされ、コーヒーやお茶、食事が振る舞われます。受け入れるのが礼儀ですが、一度軽く辞退してから受け入れるのが習慣です。"
+      }
     },
     {
       "topic": "Friday",
-      "tip": "Friday is the holy day; many places close around midday prayers, and the weekend is often Friday–Saturday."
+      "tip": "Friday is the holy day; many places close around midday prayers, and the weekend is often Friday–Saturday.",
+      "gl": {
+        "ar": "الجمعة",
+        "zh": "星期五",
+        "fr": "Vendredi",
+        "de": "Freitag",
+        "id": "Hari Jumat",
+        "it": "Venerdì",
+        "ja": "金曜日"
+      },
+      "gl2": {
+        "ar": "الجمعة هو اليوم المقدس؛ تغلق العديد من الأماكن وقت صلاة الظهر، وغالبًا ما تكون عطلة نهاية الأسبوع الجمعة والسبت.",
+        "zh": "星期五是圣日；许多地方在中午祈祷时间前后关闭，周末通常是星期五至星期六。",
+        "fr": "Le vendredi est le jour saint ; de nombreux endroits ferment autour des prières de la mi-journée, et le week-end est souvent le vendredi et le samedi.",
+        "de": "Der Freitag ist der heilige Tag; viele Orte schließen um das Mittagsgebet herum, und das Wochenende ist oft Freitag–Samstag.",
+        "id": "Hari Jumat adalah hari suci; banyak tempat tutup menjelang waktu salat Jumat, dan akhir pekan sering kali jatuh pada hari Jumat–Sabtu.",
+        "it": "Il venerdì è il giorno sacro; molti luoghi chiudono intorno alle preghiere di mezzogiorno, e il fine settimana è spesso venerdì-sabato.",
+        "ja": "金曜日は聖なる日です。正午の礼拝の時間帯は多くの場所が閉まり、週末は金曜日から土曜日になることが多いです。"
+      }
     },
     {
       "topic": "Photos",
-      "tip": "Ask before photographing people — especially women — and avoid government or military sites."
+      "tip": "Ask before photographing people — especially women — and avoid government or military sites.",
+      "gl": {
+        "ar": "صور",
+        "zh": "照片",
+        "fr": "Photos",
+        "de": "Fotos",
+        "id": "Foto",
+        "it": "Foto",
+        "ja": "写真"
+      },
+      "gl2": {
+        "ar": "اسأل قبل تصوير الأشخاص — خاصة النساء — وتجنب المواقع الحكومية أو العسكرية.",
+        "zh": "拍照前请先征得他人同意——尤其是女性——并避免拍摄政府或军事场所。",
+        "fr": "Demandez l'autorisation avant de photographier des personnes — en particulier des femmes — et évitez les sites gouvernementaux ou militaires.",
+        "de": "Frage um Erlaubnis, bevor du Menschen fotografierst – besonders Frauen – und meide Regierungs- oder Militärgebäude.",
+        "hi": "लोगों की — खासकर महिलाओं की — तस्वीर लेने से पहले पूछें — और सरकारी या सैन्य स्थलों से बचें।",
+        "id": "Mintalah izin sebelum memotret orang — terutama wanita — dan hindari memotret area pemerintah atau militer.",
+        "it": "Chiedi prima di fotografare persone — specialmente donne — ed evita siti governativi o militari.",
+        "ja": "人物（特に女性）を撮影する際は事前に許可を得てください。また、政府機関や軍事施設の撮影は避けましょう。"
+      }
     },
     {
       "topic": "Feet",
-      "tip": "Don't show the sole of your foot or point it at people; it's considered rude."
+      "tip": "Don't show the sole of your foot or point it at people; it's considered rude.",
+      "gl": {
+        "ar": "أقدام",
+        "zh": "脚",
+        "fr": "Pieds",
+        "de": "Füße",
+        "id": "Kaki",
+        "it": "Piedi",
+        "ja": "足"
+      },
+      "gl2": {
+        "ar": "لا تُظهر باطن قدمك أو تُشِر به إلى الناس؛ يعتبر ذلك وقاحة.",
+        "zh": "不要露出脚底或用脚指人；这被认为是不礼貌的。",
+        "fr": "Ne montrez pas la plante de vos pieds et ne la dirigez pas vers les gens ; c'est considéré comme impoli.",
+        "de": "Zeige anderen nicht deine Fußsohlen und richte sie nicht auf Personen; das gilt als unhöflich.",
+        "id": "Jangan memperlihatkan telapak kaki Anda atau mengarahkannya ke orang lain; hal ini dianggap tidak sopan.",
+        "it": "Non mostrare la pianta del piede né puntarla verso le persone; è considerato maleducato.",
+        "ja": "足の裏を見せたり、人に向けたりしないでください。失礼にあたります。"
+      }
     }
   ],
   "pronunciation": [
@@ -4557,49 +4810,124 @@
       "sound": "Right to left",
       "desc": "Arabic is written and read from right to left.",
       "ex": "",
-      "exPron": ""
+      "exPron": "",
+      "gl": {
+        "ar": "تُكتب وتقرأ اللغة العربية من اليمين إلى اليسار.",
+        "zh": "阿拉伯语从右向左书写和阅读。",
+        "fr": "L'arabe s'écrit et se lit de droite à gauche.",
+        "de": "Arabisch wird von rechts nach links geschrieben und gelesen.",
+        "hi": "अरबी दाएं से बाएं लिखी और पढ़ी जाती है।",
+        "id": "Bahasa Arab ditulis dan dibaca dari kanan ke kiri.",
+        "it": "L'arabo si scrive e si legge da destra a sinistra.",
+        "ja": "アラビア語は右から左へと書き、読みます。"
+      }
     },
     {
       "sound": "Emphatic letters",
       "desc": "ص ض ط ظ are deep, 'heavy' versions of s, d, t, dh — tongue lower and back.",
       "ex": "",
-      "exPron": ""
+      "exPron": "",
+      "gl": {
+        "ar": "حروف ص ض ط ظ هي نسخ عميقة و\"ثقيلة\" من س، د، ت، ذ — مع وضع اللسان في الأسفل والخلف.",
+        "zh": "ص ض ط ظ 是 s、d、t、dh 的深沉“重音”版本——发音时舌位较低且靠后。",
+        "fr": "ص ض ط ظ sont des versions profondes et « lourdes » de s, d, t, dh — la langue est plus basse et reculée.",
+        "de": "ص ض ط ظ sind tiefe, 'schwere' Versionen von s, d, t, dh – Zunge tiefer und weiter hinten.",
+        "id": "ص ض ط ظ adalah versi 'berat' dan dalam dari s, d, t, dh — lidah lebih rendah dan ke belakang.",
+        "it": "ص ض ط ظ sono versioni profonde, 'pesanti' di s, d, t, dh — lingua più bassa e indietro."
+      }
     },
     {
       "sound": "ع ('ayn)",
       "desc": "A tight sound made deep in the throat — no English equivalent. Worth practicing.",
       "ex": "",
-      "exPron": ""
+      "exPron": "",
+      "gl": {
+        "ar": "صوت مشدود يُصدر من عمق الحنجرة — لا يوجد مقابل إنجليزي. يستحق التدريب.",
+        "zh": "喉咙深处发出的紧凑音 — 英语中没有对应的音。值得练习。",
+        "fr": "Un son tendu produit au fond de la gorge — pas d'équivalent en français. Cela vaut la peine de s'entraîner.",
+        "de": "Ein gepresster Laut tief aus der Kehle – ohne deutsches Äquivalent. Es lohnt sich zu üben.",
+        "hi": "गले में गहराई से बनाई गई एक टाइट आवाज़ — कोई अंग्रेजी समकक्ष नहीं। अभ्यास करने लायक।",
+        "id": "Bunyi rapat dari dalam tenggorokan — tidak ada padanannya dalam bahasa Inggris. Perlu dilatih.",
+        "it": "Un suono stretto pronunciato in fondo alla gola — nessun equivalente in inglese. Vale la pena praticare.",
+        "ja": "喉の奥深くで発音する詰まった音。英語に相当する音はありません。練習する価値があります。"
+      }
     },
     {
       "sound": "ح (Haa)",
       "desc": "A strong, breathy 'h' from the throat, heavier than English h.",
       "ex": "",
-      "exPron": ""
+      "exPron": "",
+      "gl": {
+        "ar": "صوت 'هـ' قوي ونفسي من الحنجرة، أثقل من حرف h الإنجليزي.",
+        "zh": "喉咙发出的强劲、带气流的“h”音，比英语 h 重。",
+        "fr": "Un « h » fort et aspiré venant de la gorge, plus marqué que le h anglais.",
+        "de": "Ein starkes, geauchtes „h“ aus der Kehle, kräftiger als das deutsche h.",
+        "hi": "गले से एक मजबूत, सांस वाली 'h', अंग्रेजी h से भारी।",
+        "id": "Bunyi 'h' kuat dan berdesah dari tenggorokan, lebih berat daripada h dalam bahasa Inggris.",
+        "it": "Una 'h' forte e aspirata dalla gola, più pesante della 'h' inglese.",
+        "ja": "英語の「h」よりも重い、喉から出す息の強い「h」の音。"
+      }
     },
     {
       "sound": "خ and غ",
       "desc": "خ = a raspy 'kh' (like Scottish 'loch'); غ = like a French 'r' or a gargle.",
       "ex": "",
-      "exPron": ""
+      "exPron": "",
+      "gl": {
+        "ar": "حرف الـ \"خ\" = \"خ\" خشنة (مثل \"loch\" الاسكتلندية)؛ حرف الـ \"غ\" = مثل \"r\" الفرنسية أو صوت الغرغرة.",
+        "zh": "خ = 粗糙的“kh”音（类似于苏格兰语的“loch”）；غ = 类似于法语的“r”音或漱口声。",
+        "fr": "خ = un « kh » râpeux (comme la jota espagnole ou la fin de « loch ») ; غ = comme un « r » français ou un gargarisme.",
+        "de": "خ = ein raues 'ch' (wie schottisch 'loch'); غ = wie ein französisches 'r' oder ein Gurgeln.",
+        "id": "خ = 'kh' serak (seperti 'loch' Skotlandia); غ = seperti 'r' Prancis atau berkumur.",
+        "it": "خ = una 'kh' rauca (come in 'loch' scozzese); غ = come una 'r' francese o un gargarisma."
+      }
     },
     {
       "sound": "ق (qaaf)",
       "desc": "A 'k' made far back in the throat, deeper than a normal k.",
       "ex": "",
-      "exPron": ""
+      "exPron": "",
+      "gl": {
+        "ar": "صوت 'ك' عميق من مؤخرة الحلق، أعمق من صوت الك العادي.",
+        "zh": "一个在喉咙深处发出的“k”音，比普通的 k 音更深。",
+        "fr": "Un « k » prononcé au fond de la gorge, plus profond qu'un k normal.",
+        "de": "Ein „k“, das weit hinten im Rachen gesprochen wird, tiefer als ein normales k.",
+        "hi": "गले के पिछले हिस्से से एक 'k' की आवाज़, सामान्य k से गहरी।",
+        "id": "Bunyi 'k' yang dihasilkan jauh di belakang tenggorokan, lebih dalam dari bunyi k biasa.",
+        "it": "Una 'k' prodotta in fondo alla gola, più profonda di una normale k.",
+        "ja": "通常の「k」よりも喉の奥深くで作られる「k」の音。"
+      }
     },
     {
       "sound": "Short vowels",
       "desc": "Short vowels are usually not written — text and signs show mostly consonants + long vowels.",
       "ex": "",
-      "exPron": ""
+      "exPron": "",
+      "gl": {
+        "ar": "الحروف المتحركة القصيرة عادة لا تُكتب — النصوص واللافتات تظهر في الغالب الحروف الساكنة + الحروف المتحركة الطويلة.",
+        "zh": "短元音通常不书写——文本和标志主要显示辅音+长元音。",
+        "fr": "Les voyelles courtes ne sont généralement pas écrites — les textes et les panneaux affichent surtout des consonnes et des voyelles longues.",
+        "de": "Kurze Vokale werden meist nicht geschrieben – Texte und Schilder zeigen überwiegend Konsonanten + lange Vokale.",
+        "id": "Vokal pendek biasanya tidak ditulis — teks dan tanda sebagian besar hanya menampilkan konsonan + vokal panjang.",
+        "it": "Le vocali brevi di solito non sono scritte — testi e cartelli mostrano principalmente consonanti + vocali lunghe.",
+        "ja": "短母音は通常表記されません。テキストや看板には主に子音と長母音のみが表示されます。"
+      }
     },
     {
       "sound": "Sun & moon letters",
       "desc": "After 'al-' (the), 'sun letters' double the next sound (ash-shams), 'moon letters' don't (al-qamar).",
       "ex": "",
-      "exPron": ""
+      "exPron": "",
+      "gl": {
+        "ar": "بعد 'الـ' (أداة التعريف)، 'الحروف الشمسية' تضاعف الصوت التالي (الشمس)، و'الحروف القمرية' لا تضاعفه (القمر).",
+        "zh": "在“al-”之后，“太阳字母”会使下一个音双写（ash-shams），“月亮字母”则不会（al-qamar）。",
+        "fr": "Après « al- » (le/la), les « lettres solaires » doublent le son suivant (ash-shams), contrairement aux « lettres lunaires » (al-qamar).",
+        "de": "Nach „al-“ (der/die/das) verdoppeln „Sonnenbuchstaben“ den folgenden Laut (ash-shams), „Mondbuchstaben“ nicht (al-qamar).",
+        "hi": "अल-'- (द) के बाद, 'सूर्य अक्षर' अगली ध्वनि को दोगुना करते हैं (अश-शम्स), 'चंद्र अक्षर' नहीं करते (अल-क़मर)।",
+        "id": "Setelah 'al-' (kata sandang), 'huruf syamsiyah' melipatgandakan bunyi berikutnya (ash-shams), sedangkan 'huruf qamariyah' tidak (al-qamar).",
+        "it": "Dopo 'al-' (il/la), le 'lettere solari' raddoppiano il suono successivo (ash-shams), le 'lettere lunari' no (al-qamar).",
+        "ja": "「al-」（定冠詞）の後ろでは、「太陽文字」は次の音を重ねて発音し（ash-shams）、「月文字」は重ねません（al-qamar）。"
+      }
     }
   ],
   "classifiers": [],
@@ -4608,61 +4936,248 @@
       "topic": "Right to left",
       "detail": "Arabic is written and read from right to left.",
       "ex": "",
-      "exPron": ""
+      "exPron": "",
+      "gl": {
+        "ar": "من اليمين إلى اليسار",
+        "zh": "从右到左",
+        "fr": "De droite à gauche",
+        "de": "Von rechts nach links",
+        "id": "Kanan ke kiri",
+        "it": "Da destra a sinistra",
+        "ja": "右から左"
+      },
+      "gl2": {
+        "ar": "تُكتب وتقرأ اللغة العربية من اليمين إلى اليسار.",
+        "zh": "阿拉伯语从右向左书写和阅读。",
+        "fr": "L'arabe s'écrit et se lit de droite à gauche.",
+        "de": "Arabisch wird von rechts nach links geschrieben und gelesen.",
+        "hi": "अरबी दाएं से बाएं लिखी और पढ़ी जाती है।",
+        "id": "Bahasa Arab ditulis dan dibaca dari kanan ke kiri.",
+        "it": "L'arabo si scrive e si legge da destra a sinistra.",
+        "ja": "アラビア語は右から左へと書き、読みます。"
+      }
     },
     {
       "topic": "The article ال (al-)",
       "detail": "'al-' means 'the' and attaches to the front of a word.",
       "ex": "الكتاب",
-      "exPron": "al-kitaab"
+      "exPron": "al-kitaab",
+      "gl": {
+        "ar": "أداة التعريف الـ (al-)",
+        "zh": "冠词 ال (al-)",
+        "fr": "L'article ال (al-)",
+        "de": "Der Artikel ال (al-)",
+        "id": "Artikel ال (al-)",
+        "it": "L'articolo ال (al-)",
+        "ja": "冠詞 ال (al-)"
+      },
+      "gl2": {
+        "ar": "'al-' تعني 'الـ' وتضاف إلى بداية الكلمة.",
+        "zh": "“al-”表示“的”，并加在词的前面。",
+        "fr": "« al- » signifie « le/la » et s'attache au début du mot.",
+        "de": "„al-“ bedeutet „der/die/das“ und wird vorne an ein Wort angehängt.",
+        "hi": "'al-' का अर्थ है 'the' और यह शब्द के सामने जुड़ जाता है।",
+        "id": "'al-' berarti 'the' dan ditempelkan di depan kata.",
+        "it": "'al-' significa 'il/la' e si attacca all'inizio di una parola.",
+        "ja": "「al-」は「the」を意味し、単語の前に付きます。"
+      }
     },
     {
       "topic": "Sun & moon letters",
       "detail": "After al-, sun letters double the next sound (ash-shams), moon letters don't (al-qamar).",
       "ex": "الشمس / القمر",
-      "exPron": "ash-shams / al-qamar"
+      "exPron": "ash-shams / al-qamar",
+      "gl": {
+        "ar": "حروف الشمس والقمر",
+        "zh": "太阳字母与月亮字母",
+        "fr": "Lettres solaires et lunaires",
+        "de": "Sonnen- und Mondbuchstaben",
+        "id": "Huruf syamsiah & kamariah",
+        "it": "Lettere solari e lunari",
+        "ja": "太陽文字と月文字"
+      },
+      "gl2": {
+        "ar": "بعد الـ، الحروف الشمسية تضاعف الصوت التالي (الشمس)، والحروف القمرية لا تضاعفه (القمر).",
+        "zh": "在al-之后，太阳字母会使下一个音双写（ash-shams），月亮字母则不会（al-qamar）。",
+        "fr": "Après al-, les lettres solaires doublent le son suivant (ash-shams), contrairement aux lettres lunaires (al-qamar).",
+        "de": "Nach al- verdoppeln Sonnenbuchstaben den folgenden Laut (ash-shams), Mondbuchstaben nicht (al-qamar).",
+        "hi": "अल- के बाद, सूर्य अक्षर अगली ध्वनि को दोगुना करते हैं (अश-शम्स), चंद्र अक्षर नहीं करते (अल-क़मर)।",
+        "id": "Setelah al-, huruf syamsiyah melipatgandakan bunyi berikutnya (ash-shams), sedangkan huruf qamariyah tidak (al-qamar).",
+        "it": "Dopo al-, le lettere solari raddoppiano il suono successivo (ash-shams), le lettere lunari no (al-qamar).",
+        "ja": "al-の後ろでは、太陽文字は次の音を重ねて発音し（ash-shams）、月文字は重ねません（al-qamar）。"
+      }
     },
     {
       "topic": "Gender",
       "detail": "Nouns are masculine or feminine; feminine usually ends in ة (-a).",
       "ex": "طالب / طالبة",
-      "exPron": "Taalib / Taaliba"
+      "exPron": "Taalib / Taaliba",
+      "gl": {
+        "ar": "النوع النحوي",
+        "zh": "性别",
+        "fr": "Genre",
+        "de": "Genus",
+        "id": "Gender (tata bahasa)",
+        "it": "Genere",
+        "ja": "性（文法上の性）"
+      },
+      "gl2": {
+        "ar": "الأسماء مذكرة أو مؤنثة؛ المؤنث عادة ما ينتهي بـ ة (-a).",
+        "zh": "名词有阳性或阴性；阴性通常以 ة (-a) 结尾。",
+        "fr": "Les noms sont masculins ou féminins ; le féminin se termine généralement par ة (-a).",
+        "de": "Nomen sind maskulin oder feminin; feminine enden meist auf ة (-a).",
+        "id": "Kata benda bergender maskulin atau feminin; kata feminin biasanya berakhiran ة (-a).",
+        "it": "I nomi sono maschili o femminili; il femminile di solito termina in ة (-a).",
+        "ja": "名詞には男性名詞と女性名詞があり、女性名詞は通常 ة (-a) で終わります。"
+      }
     },
     {
       "topic": "Root system",
       "detail": "Most words grow from a 3-consonant root: k-t-b → kitaab (book), kaatib (writer), maktab (office).",
       "ex": "",
-      "exPron": ""
+      "exPron": "",
+      "gl": {
+        "ar": "نظام الجذر",
+        "zh": "词根系统",
+        "fr": "Système de racines",
+        "de": "Wurzelsystem",
+        "id": "Sistem akar",
+        "it": "Sistema radicale",
+        "ja": "語根システム"
+      },
+      "gl2": {
+        "ar": "معظم الكلمات تنمو من جذر ثلاثي الحروف الساكنة: ك-ت-ب → كتاب (book), كاتب (writer), مكتب (office).",
+        "zh": "大多数词都源于一个三辅音词根：k-t-b → kitaab (书), kaatib (作家), maktab (办公室)。",
+        "fr": "La plupart des mots dérivent d'une racine de 3 consonnes : k-t-b → kitaab (livre), kaatib (écrivain), maktab (bureau).",
+        "de": "Die meisten Wörter basieren auf einer dreikonsonantigen Wurzel: k-t-b → kitaab (Buch), kaatib (Schreiber), maktab (Büro).",
+        "id": "Sebagian besar kata terbentuk dari akar kata 3 konsonan: k-t-b → kitaab (buku), kaatib (penulis), maktab (kantor).",
+        "it": "La maggior parte delle parole deriva da una radice di 3 consonanti: k-t-b → kitaab (libro), kaatib (scrittore), maktab (ufficio).",
+        "ja": "ほとんどの単語は3つの子音からなる語根から派生します。例えば、k-t-b から kitaab（本）、kaatib（作家）、maktab（事務所）などが作られます。"
+      }
     },
     {
       "topic": "Adjective after noun",
       "detail": "Adjectives follow the noun and agree with its gender.",
       "ex": "بيت كبير",
-      "exPron": "bayt kabiir"
+      "exPron": "bayt kabiir",
+      "gl": {
+        "ar": "الصفة بعد الاسم",
+        "zh": "形容词在名词之后。",
+        "fr": "L'adjectif se place après le nom",
+        "de": "Adjektiv nach dem Nomen",
+        "hi": "संज्ञा के बाद विशेषण",
+        "id": "Kata sifat setelah kata benda",
+        "it": "Aggettivo dopo il nome",
+        "ja": "形容詞は名詞の後"
+      },
+      "gl2": {
+        "ar": "الصفات تتبع الاسم وتتوافق مع جنسه.",
+        "zh": "形容词跟在名词后面，并与名词的性别保持一致。",
+        "fr": "Les adjectifs suivent le nom et s'accordent en genre.",
+        "de": "Adjektive folgen dem Substantiv und passen sich dessen Geschlecht an.",
+        "hi": "विशेषण संज्ञा का अनुसरण करते हैं और उसके लिंग से सहमत होते हैं।",
+        "id": "Kata sifat diletakkan setelah kata benda dan disesuaikan dengan gendernya.",
+        "it": "Gli aggettivi seguono il nome e concordano con il suo genere.",
+        "ja": "形容詞は名詞の後ろに置かれ、名詞の性に一致します。"
+      }
     },
     {
       "topic": "No 'is' in the present",
       "detail": "There's no present-tense 'is/are' — 'the house big' means 'the house is big'.",
       "ex": "البيت كبير",
-      "exPron": "al-bayt kabiir"
+      "exPron": "al-bayt kabiir",
+      "gl": {
+        "ar": "لا يوجد فعل \"يكون\" في المضارع.",
+        "zh": "现在时没有 'is'",
+        "fr": "Pas de verbe 'être' au présent",
+        "de": "Kein „ist“ im Präsens",
+        "id": "Tidak ada kata kerja 'to be' (is/am/are) dalam bentuk present",
+        "it": "Nessun 'è' nel presente.",
+        "ja": "現在形に「is」に相当する動詞はない"
+      },
+      "gl2": {
+        "ar": "لا يوجد فعل \"يكون\" في المضارع — \"البيت كبير\" تعني \"البيت كبير\".",
+        "zh": "没有现在时态的“是”——“房子大”就表示“房子很大”。",
+        "fr": "Le verbe « être » n'existe pas au présent — « la maison grande » signifie « la maison est grande ».",
+        "de": "Es gibt kein „ist/sind“ im Präsens – „das Haus groß“ bedeutet „das Haus ist groß“.",
+        "id": "Tidak ada kata kerja 'is/are' dalam present tense — 'the house big' berarti 'rumah itu besar'.",
+        "it": "Non c'è 'è/sono' al presente — 'la casa grande' significa 'la casa è grande'.",
+        "ja": "現在形の「is/are」はありません。「the house big」は「その家は大きい」を意味します。"
+      }
     },
     {
       "topic": "The dual",
       "detail": "Besides singular and plural, Arabic has a special form for exactly two.",
       "ex": "كتابان",
-      "exPron": "kitaabaan"
+      "exPron": "kitaabaan",
+      "gl": {
+        "ar": "المثنى",
+        "zh": "双数",
+        "fr": "Le duel",
+        "de": "Der Dual (Zweizahl)",
+        "id": "Bentuk ganda (dual)",
+        "it": "Il duale",
+        "ja": "双数"
+      },
+      "gl2": {
+        "ar": "بالإضافة إلى المفرد والجمع، للعربية صيغة خاصة للمثنى.",
+        "zh": "除了单数和复数，阿拉伯语还有一种专门表示“两个”的特殊形式。",
+        "fr": "En plus du singulier et du pluriel, l'arabe possède une forme spéciale pour désigner exactement deux éléments (le duel).",
+        "de": "Neben Singular und Plural gibt es im Arabischen eine eigene Form für genau zwei (Dual).",
+        "hi": "एकवचन और बहुवचन के अलावा, अरबी में ठीक दो के लिए एक विशेष रूप है।",
+        "id": "Selain bentuk tunggal dan jamak, bahasa Arab memiliki bentuk khusus untuk jumlah tepat dua.",
+        "it": "Oltre al singolare e al plurale, l'arabo ha una forma speciale per esattamente due.",
+        "ja": "アラビア語には、単数形と複数形のほかに、ちょうど「2つ」を表す特別な形（双数形）があります。"
+      }
     },
     {
       "topic": "Possessive suffix",
       "detail": "'My' is the suffix -ii added to a noun.",
       "ex": "كتابي",
-      "exPron": "kitaabii"
+      "exPron": "kitaabii",
+      "gl": {
+        "ar": "لاحقة الملكية",
+        "zh": "所有格后缀",
+        "fr": "Suffixe possessif",
+        "de": "Possessivsuffix",
+        "id": "Akhiran kepemilikan",
+        "it": "Suffisso possessivo",
+        "ja": "所有接尾辞"
+      },
+      "gl2": {
+        "ar": "'ملكي' هي اللاحقة -ii المضافة إلى اسم.",
+        "zh": "“我的”是加在名词后的后缀 -ii。",
+        "fr": "« Mon/ma » correspond au suffixe -ii ajouté à un nom.",
+        "de": "„Mein“ ist das Suffix -ii, das an ein Nomen angehängt wird.",
+        "hi": "'मेरा' संज्ञा में जोड़ा गया प्रत्यय -ii है।",
+        "id": "'My' (milikku) adalah akhiran -ii yang ditambahkan pada kata benda.",
+        "it": "'Mio' è il suffisso -ii aggiunto a un nome.",
+        "ja": "「My」は名詞に付加される接尾辞 -ii です。"
+      }
     },
     {
       "topic": "Numbers agree",
       "detail": "Number–noun agreement is famously complex; treat these as a starting point.",
       "ex": "",
-      "exPron": ""
+      "exPron": "",
+      "gl": {
+        "ar": "الأعداد تتوافق.",
+        "zh": "数字一致",
+        "fr": "Les nombres s'accordent",
+        "de": "Zahlen passen sich an",
+        "id": "Angka menyesuaikan",
+        "it": "I numeri concordano",
+        "ja": "数詞の一致"
+      },
+      "gl2": {
+        "ar": "توافق العدد والاسم معقد بشكل مشهور؛ تعامل مع هذه كنقطة بداية.",
+        "zh": "数词与名词的一致性非常复杂；请将这些视为一个起点。",
+        "fr": "L'accord nombre-nom est réputé complexe ; considérez ceci comme un point de départ.",
+        "de": "Die Übereinstimmung von Zahl und Nomen ist bekanntermaßen komplex; betrachte dies als Ausgangspunkt.",
+        "id": "Kesesuaian antara angka dan kata benda terkenal sangat rumit; anggaplah ini sebagai langkah awal.",
+        "it": "La concordanza numero-nome è notoriamente complessa; trattali come un punto di partenza.",
+        "ja": "数詞と名詞の一致は非常に複雑なことで有名です。まずは基本として捉えてください。"
+      }
     }
   ],
   "expressions": [
@@ -5303,7 +5818,7 @@
         "hi": "स्वागत",
         "id": "Selamat datang",
         "it": "Benvenuto",
-        "ja": "いらっしゃいませ",
+        "ja": "ようこそ",
         "ko": "환영",
         "pt": "Bem-vindo",
         "ru": "Добро пожаловать",
@@ -5489,73 +6004,145 @@
       "en": "Let's go! / come on!",
       "t": "يلا",
       "pron": "yal-la",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Ayo pergi! / Ayolah!",
+        "it": "Andiamo! / Dai!",
+        "ja": "行こう！ / さあ！"
+      }
     },
     {
       "en": "Enough! / done",
       "t": "خلاص",
       "pron": "kha-laas",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Cukup! / Selesai",
+        "it": "Basta! / Finito",
+        "ja": "もう十分だ！ / 終わり！"
+      }
     },
     {
       "en": "What's up? / how are you?",
       "t": "ازيك؟",
       "pron": "ez-zay-yak",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Ada apa? / Bagaimana kabarmu?",
+        "it": "Che c'è? / Come stai?",
+        "ja": "どうしたの？ / 元気？"
+      }
     },
     {
       "en": "OK / alright",
       "t": "طيب",
       "pron": "tay-yeb",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Oke / baiklah",
+        "it": "OK / Va bene",
+        "ja": "OK / 大丈夫"
+      }
     },
     {
       "en": "How are you?",
       "t": "كيفك؟",
       "pron": "kee-fak",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "ar": "كيف حالك؟",
+        "zh": "你好吗？",
+        "fr": "Comment ça va ?",
+        "de": "Wie geht's?",
+        "id": "Apa kabar?",
+        "it": "Come stai?",
+        "ja": "お元気ですか？"
+      }
     },
     {
       "en": "What's news? / what's up?",
       "t": "شو الأخبار؟",
       "pron": "shoo el-akh-baar",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Apa kabar? / Ada apa?",
+        "it": "Che novità? / Che si dice?",
+        "ja": "何かニュースある？ / どうしたの？"
+      }
     },
     {
       "en": "Really?! / for real?",
       "t": "أنجد؟",
       "pron": "an-jad",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Benarkah?! / Sungguh?",
+        "it": "Davvero?! / Sul serio?",
+        "ja": "本当に？！ / マジで？"
+      }
     },
     {
       "en": "Don't mention it / it's fine",
       "t": "ولو",
       "pron": "wa-law",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Jangan sungkan / Tidak apa-apa",
+        "it": "Prego / Non c'è di che",
+        "ja": "どういたしまして / 大丈夫です"
+      }
     },
     {
       "en": "For sure / definitely",
       "t": "أكيد",
       "pron": "a-keed",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Pasti / Tentu saja",
+        "it": "Di sicuro / Sicuramente",
+        "ja": "確かに / 絶対に"
+      }
     },
     {
       "en": "How are you?",
       "t": "شلونك؟",
       "pron": "shlo-nak",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "ar": "كيف حالك؟",
+        "zh": "你好吗？",
+        "fr": "Comment ça va ?",
+        "de": "Wie geht's?",
+        "id": "Apa kabar?",
+        "it": "Come stai?",
+        "ja": "お元気ですか？"
+      }
     },
     {
       "en": "Hi / welcome (warm)",
       "t": "هلا والله",
       "pron": "ha-la wal-la",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Hai / selamat datang (hangat)",
+        "it": "Ciao / Benvenuto (caloroso)",
+        "ja": "こんにちは / ようこそ (温かい)"
+      }
     },
     {
       "en": "No problem",
       "t": "مافي مشكلة",
       "pron": "maa-fee mush-ki-la",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "ar": "لا مشكلة",
+        "zh": "没问题",
+        "fr": "Pas de problème",
+        "de": "Kein Problem",
+        "id": "Tidak masalah",
+        "it": "Nessun problema",
+        "ja": "問題ありません"
+      }
     }
   ],
   "questions": [
@@ -5611,7 +6198,7 @@
         "hi": "बाथरूम कहां है?",
         "id": "Di mana kamar mandinya?",
         "it": "Dov'è il bagno?",
-        "ja": "化粧室はどこですか？",
+        "ja": "お手洗いはどこですか？",
         "ko": "화장실은 어디에 있나요?",
         "pt": "Onde fica o banheiro?",
         "ru": "Где здесь ванная комната?",
@@ -5665,7 +6252,7 @@
         "hi": "कहाँ है...?",
         "id": "Di mana...?",
         "it": "Dov'è...?",
-        "ja": "…はどこにありますか？",
+        "ja": "〜はどこですか？",
         "ko": "…는 어디에 있나요?",
         "pt": "Onde está...?",
         "ru": "Где находится...?",
@@ -5782,7 +6369,7 @@
         "hi": "ये वक़्त क्या है?",
         "id": "Jam berapa sekarang?",
         "it": "Che ora è?",
-        "ja": "今何時ですか？",
+        "ja": "何時ですか？",
         "ko": "지금 몇 시예요?",
         "pt": "Que horas são?",
         "ru": "Который сейчас час?",
@@ -5977,7 +6564,7 @@
         "hi": "मुझे टैक्सी कहाँ मिल सकती है?",
         "id": "Di mana saya bisa menemukan taksi?",
         "it": "Dove posso trovare un taxi?",
-        "ja": "タクシーはどこで見つけられますか？",
+        "ja": "タクシーはどこで捕まえられますか？",
         "ko": "택시는 어디서 찾을 수 있나요?",
         "pt": "Onde posso encontrar um táxi?",
         "ru": "Где я могу найти такси?",
@@ -6016,7 +6603,7 @@
         "hi": "कृपया बिल दें",
         "id": "Minta tagihannya",
         "it": "Il conto, per favore",
-        "ja": "お会計をお願いします",
+        "ja": "お会計お願いします",
         "ko": "계산서 주세요",
         "pt": "A conta, por favor.",
         "ru": "Счёт, пожалуйста.",
@@ -6133,7 +6720,7 @@
         "hi": "तुम्हारा नाम क्या है?",
         "id": "Siapa namamu?",
         "it": "Come ti chiami?",
-        "ja": "あなたの名前は何ですか？",
+        "ja": "お名前は何ですか？",
         "ko": "이름이 뭐에요?",
         "pt": "Qual o seu nome?",
         "ru": "Как тебя зовут?",
@@ -6289,7 +6876,7 @@
         "hi": "आपका क्या सुझाव हैं?",
         "id": "Apa yang kamu rekomendasikan?",
         "it": "Cosa mi consigli?",
-        "ja": "おすすめは何ですか？",
+        "ja": "何をおすすめしますか？",
         "ko": "추천 메뉴가 무엇인가요?",
         "pt": "O que você recomenda?",
         "ru": "Что вы порекомендуете?",

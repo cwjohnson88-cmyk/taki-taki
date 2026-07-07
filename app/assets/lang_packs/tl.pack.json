@@ -661,7 +661,7 @@
         "hi": "मुर्गा",
         "id": "ayam",
         "it": "pollo",
-        "ja": "チキン",
+        "ja": "鶏肉",
         "ko": "닭",
         "pt": "frango",
         "ru": "курица",
@@ -781,7 +781,7 @@
         "hi": "पके हुए चावल",
         "id": "nasi",
         "it": "riso (cotto)",
-        "ja": "ご飯（炊いたもの）",
+        "ja": "ご飯",
         "ko": "밥 (익힌 것)",
         "pt": "arroz (cozido)",
         "ru": "рис (вареный)",
@@ -1421,7 +1421,7 @@
         "hi": "वहाँ",
         "id": "di sana",
         "it": "lì / là",
-        "ja": "そこには",
+        "ja": "そこに",
         "ko": "거기",
         "pt": "lá",
         "ru": "там",
@@ -1741,7 +1741,7 @@
         "hi": "शाम",
         "id": "malam",
         "it": "sera",
-        "ja": "夕方",
+        "ja": "夕方 / 晩",
         "ko": "저녁",
         "pt": "noite",
         "ru": "вечер",
@@ -1861,7 +1861,7 @@
         "hi": "चल देना",
         "id": "pergi",
         "it": "andare",
-        "ja": "持ち帰り",
+        "ja": "行く",
         "ko": "가다",
         "pt": "ir",
         "ru": "на дорогу",
@@ -1901,7 +1901,7 @@
         "hi": "आने के",
         "id": "datang",
         "it": "venire",
-        "ja": "近日公開",
+        "ja": "来る",
         "ko": "오다",
         "pt": "por vir",
         "ru": "придёт",
@@ -2101,7 +2101,7 @@
         "hi": "खरीदने के लिए",
         "id": "membeli",
         "it": "comprare",
-        "ja": "購入する",
+        "ja": "買う",
         "ko": "구매하다",
         "pt": "comprar",
         "ru": "купить",
@@ -2141,7 +2141,7 @@
         "hi": "जानने के",
         "id": "tahu",
         "it": "sapere / conoscere",
-        "ja": "知るために",
+        "ja": "知っている",
         "ko": "알다",
         "pt": "saber",
         "ru": "знать",
@@ -2301,7 +2301,7 @@
         "hi": "स्ट्रॉबेरी",
         "id": "stroberi",
         "it": "fragola",
-        "ja": "いちご",
+        "ja": "イチゴ",
         "ko": "딸기",
         "pt": "morango",
         "ru": "клубника",
@@ -2421,7 +2421,7 @@
         "hi": "अंगूर",
         "id": "anggur",
         "it": "uva",
-        "ja": "グレープ",
+        "ja": "ぶどう",
         "ko": "포도",
         "pt": "uva",
         "ru": "виноград",
@@ -2821,7 +2821,7 @@
         "hi": "मुर्गा",
         "id": "ayam",
         "it": "pollo",
-        "ja": "チキン",
+        "ja": "鶏肉",
         "ko": "닭",
         "pt": "frango",
         "ru": "курица",
@@ -2901,7 +2901,7 @@
         "hi": "साँप",
         "id": "ular",
         "it": "serpente",
-        "ja": "蛇",
+        "ja": "ヘビ",
         "ko": "뱀",
         "pt": "cobra",
         "ru": "змея",
@@ -3221,7 +3221,7 @@
         "hi": "मंदिर",
         "id": "kuil",
         "it": "tempio",
-        "ja": "寺",
+        "ja": "お寺",
         "ko": "절",
         "pt": "templo",
         "ru": "храм",
@@ -3408,167 +3408,345 @@
       "en": "cool / badass (tigas reversed)",
       "t": "astig",
       "pron": "as-TIG",
-      "ex": "Ang astig!"
+      "ex": "Ang astig!",
+      "gl": {
+        "id": "keren / jagoan (tigas terbalik)",
+        "it": "figo / tosto (tigas al contrario)",
+        "ja": "かっこいい / ワルい (tigasを逆にしたスラング)"
+      }
     },
     {
       "deck": "Slang",
       "en": "idol (idol reversed)",
       "t": "lodi",
       "pron": "LO-di",
-      "ex": "Lodi ka!"
+      "ex": "Lodi ka!",
+      "gl": {
+        "id": "idola (idola terbalik)",
+        "it": "idol (idol al contrario)"
+      }
     },
     {
       "deck": "Slang",
       "en": "awesome (malupit reversed)",
       "t": "petmalu",
       "pron": "pet-ma-LU",
-      "ex": "Petmalu 'to"
+      "ex": "Petmalu 'to",
+      "gl": {
+        "id": "luar biasa (malupit terbalik)",
+        "it": "fantastico (malupit al contrario)",
+        "ja": "すごい（malupitを逆にしたスラング）"
+      }
     },
     {
       "deck": "Slang",
       "en": "power (pawer reversed)",
       "t": "werpa",
       "pron": "WER-pa",
-      "ex": "Werpa!"
+      "ex": "Werpa!",
+      "gl": {
+        "id": "kekuatan (pawer terbalik)",
+        "it": "potere (pawer al contrario)",
+        "ja": "力（powerを逆さにしたもの）"
+      }
     },
     {
       "deck": "Slang",
       "en": "gossip / chat",
       "t": "chika",
       "pron": "CHEE-ka",
-      "ex": "Anong chika?"
+      "ex": "Anong chika?",
+      "gl": {
+        "id": "gosip / obrolan",
+        "it": "pettegolezzi / chiacchierare",
+        "ja": "ゴシップ / おしゃべり"
+      }
     },
     {
       "deck": "Slang",
       "en": "boyfriend / girlfriend",
       "t": "jowa",
       "pron": "JO-wa",
-      "ex": "May jowa ka?"
+      "ex": "May jowa ka?",
+      "gl": {
+        "id": "pacar",
+        "it": "fidanzato / fidanzata",
+        "ja": "彼氏／彼女"
+      }
     },
     {
       "deck": "Slang",
       "en": "bestie / bff",
       "t": "beshie",
       "pron": "BE-shee",
-      "ex": "Uy beshie"
+      "ex": "Uy beshie",
+      "gl": {
+        "id": "sahabat / sahabat terbaik",
+        "it": "migliore amico/a / bff",
+        "ja": "親友／大親友"
+      }
     },
     {
       "deck": "Slang",
       "en": "just kidding",
       "t": "charot",
       "pron": "cha-ROT",
-      "ex": "Charot lang"
+      "ex": "Charot lang",
+      "gl": {
+        "id": "hanya bercanda",
+        "it": "sto scherzando"
+      }
     },
     {
       "deck": "Slang",
       "en": "can do / manageable",
       "t": "keri",
       "pron": "KE-ri",
-      "ex": "Keri lang"
+      "ex": "Keri lang",
+      "gl": {
+        "id": "bisa dilakukan / bisa diatasi",
+        "it": "si può fare / gestibile",
+        "ja": "できる / なんとかできる"
+      }
     },
     {
       "deck": "Slang",
       "en": "into it / like it",
       "t": "bet",
       "pron": "bet",
-      "ex": "Bet na bet"
+      "ex": "Bet na bet",
+      "gl": {
+        "id": "tertarik / menyukainya",
+        "it": "preso / mi piace"
+      }
     },
     {
       "deck": "Slang",
       "en": "lucky you / wish I had that",
       "t": "sana all",
       "pron": "SA-na all",
-      "ex": "Sana all"
+      "ex": "Sana all",
+      "gl": {
+        "id": "beruntungnya kamu / semoga aku punya itu",
+        "it": "beato te / magari l'avessi io"
+      }
     },
     {
       "deck": "Slang",
       "en": "down for it / game",
       "t": "G",
       "pron": "jee",
-      "ex": "G na G ako"
+      "ex": "G na G ako",
+      "gl": {
+        "id": "siap / mau ikut",
+        "it": "ci sto / in gioco",
+        "ja": "乗り気だ / やる気がある"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "motherfucker / fuck",
       "t": "putangina",
       "pron": "poo-tang-EE-na",
-      "ex": "Putangina!"
+      "ex": "Putangina!",
+      "gl": {
+        "id": "brengsek / sialan",
+        "it": "figlio di puttana / cazzo",
+        "ja": "クソ野郎 / くそ"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "idiot / asshole",
       "t": "gago",
       "pron": "GA-go",
-      "ex": "Gago ka"
+      "ex": "Gago ka",
+      "gl": {
+        "id": "bodoh / brengsek",
+        "it": "idiota / stronzo"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "stupid / idiot",
       "t": "tanga",
       "pron": "TA-nga",
-      "ex": "Ang tanga"
+      "ex": "Ang tanga",
+      "gl": {
+        "id": "bodoh / idiot",
+        "it": "stupido / idiota",
+        "ja": "馬鹿 / 愚か者"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "dumb / stupid",
       "t": "bobo",
       "pron": "BO-bo",
-      "ex": "Bobo talaga"
+      "ex": "Bobo talaga",
+      "gl": {
+        "id": "bodoh / tolol",
+        "it": "stupido / scemo",
+        "ja": "ばかな / 愚かな"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "crazy / idiot",
       "t": "ulol",
       "pron": "OO-lol",
-      "ex": "Ulol!"
+      "ex": "Ulol!",
+      "gl": {
+        "id": "gila / idiot",
+        "it": "pazzo / idiota",
+        "ja": "クレイジー / バカ"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "fuck this / damn",
       "t": "pakshet",
       "pron": "pak-SHET",
-      "ex": "Pakshet!"
+      "ex": "Pakshet!",
+      "gl": {
+        "id": "Persetan! / Sialan!",
+        "it": "che palle / dannazione",
+        "ja": "クソったれ / ちくしょう"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "damn / crap",
       "t": "leche",
       "pron": "LE-che",
-      "ex": "Leche naman"
+      "ex": "Leche naman",
+      "gl": {
+        "id": "sialan / omong kosong",
+        "it": "dannazione / schifo",
+        "ja": "くそっ / ちぇっ"
+      }
     }
   ],
   "culture": [
     {
       "topic": "Po and opo",
-      "tip": "Add 'po' to sentences and say 'opo' for 'yes' when speaking to elders or anyone older — it signals respect and is expected, not optional."
+      "tip": "Add 'po' to sentences and say 'opo' for 'yes' when speaking to elders or anyone older — it signals respect and is expected, not optional.",
+      "gl": {
+        "id": "Po dan opo",
+        "it": "Po e opo",
+        "ja": "po と opo"
+      },
+      "gl2": {
+        "id": "Tambahkan 'po' dalam kalimat dan ucapkan 'opo' untuk 'ya' saat berbicara dengan orang tua atau siapa pun yang lebih tua — ini menunjukkan rasa hormat dan wajib dilakukan.",
+        "it": "Aggiungi 'po' alle frasi e dì 'opo' per 'sì' quando parli con gli anziani o chiunque sia più grande — segnala rispetto ed è atteso, non opzionale.",
+        "ja": "年上の人や目上の人と話す時は、文末に「po」を付け、「はい」と言う時は「opo」と言います。これは敬意を示すために必須の表現です。"
+      }
     },
     {
       "topic": "Mano",
-      "tip": "To greet an elder respectfully, take the back of their hand and touch it to your forehead. This gesture is called 'mano' or 'pagmamano'."
+      "tip": "To greet an elder respectfully, take the back of their hand and touch it to your forehead. This gesture is called 'mano' or 'pagmamano'.",
+      "gl": {
+        "id": "Mano",
+        "it": "Mano",
+        "ja": "マノ（Mano - フィリピンの敬意を示すジェスチャー）"
+      },
+      "gl2": {
+        "id": "Untuk menyapa orang yang lebih tua dengan hormat, ambil punggung tangan mereka dan sentuhkan ke dahi Anda. Isyarat ini disebut 'mano' atau 'pagmamano'.",
+        "it": "Per salutare un anziano con rispetto, prendi il dorso della sua mano e toccalo con la tua fronte. Questo gesto si chiama 'mano' o 'pagmamano'.",
+        "ja": "目上の人に敬意を表して挨拶するには、相手の手の甲を取り、自分の額に触れます。このジェスチャーは「マノ」または「パグママノ」と呼ばれます。"
+      }
     },
     {
       "topic": "Hospitality",
-      "tip": "Filipinos are famously warm and generous. You'll often be offered food or drink — accepting even a little is polite, and hosts may insist you eat more."
+      "tip": "Filipinos are famously warm and generous. You'll often be offered food or drink — accepting even a little is polite, and hosts may insist you eat more.",
+      "gl": {
+        "ar": "الضيافة",
+        "zh": "热情好客",
+        "fr": "Hospitalité",
+        "de": "Gastfreundschaft",
+        "id": "Keramahtamahan",
+        "it": "Ospitalità",
+        "ja": "おもてなし"
+      },
+      "gl2": {
+        "id": "Orang Filipina terkenal ramah dan murah hati. Anda akan sering ditawari makanan atau minuman — menerima sedikit saja sudah dianggap sopan, dan tuan rumah mungkin akan mendesak Anda untuk makan lebih banyak.",
+        "it": "I filippini sono notoriamente calorosi e generosi. Ti verrà spesso offerto cibo o bevande — accettare anche solo un po' è educato, e gli ospiti potrebbero insistere che tu mangi di più.",
+        "ja": "フィリピン人は温厚で寛大なことで有名です。食べ物や飲み物を勧められることがよくありますが、少しでも受け取るのが礼儀です。ホストからもっと食べるよう勧められることもあります。"
+      }
     },
     {
       "topic": "Filipino time",
-      "tip": "Social gatherings often start later than the stated time; arriving 15-30 minutes late to casual events is common. Business and flights, though, run on the clock."
+      "tip": "Social gatherings often start later than the stated time; arriving 15-30 minutes late to casual events is common. Business and flights, though, run on the clock.",
+      "gl": {
+        "id": "Jam karet Filipina (Filipino time)",
+        "it": "Ora filippina",
+        "ja": "フィリピン・タイム（のんびりとした時間感覚）"
+      },
+      "gl2": {
+        "id": "Pertemuan sosial sering kali dimulai lebih lambat dari waktu yang ditentukan; datang terlambat 15-30 menit ke acara santai adalah hal yang biasa. Namun, bisnis dan penerbangan berjalan tepat waktu.",
+        "it": "Gli incontri sociali spesso iniziano più tardi dell'orario stabilito; arrivare con 15-30 minuti di ritardo agli eventi informali è comune. Affari e voli, tuttavia, sono puntuali.",
+        "ja": "カジュアルな集まりは予定時間より遅れて始まることが多く、15〜30分遅れて到着するのが一般的です。ただし、ビジネスや飛行機は時間通りに進行します。"
+      }
     },
     {
       "topic": "Pointing with lips",
-      "tip": "People often point by pursing their lips toward something rather than using a finger. Watch for it when asking directions."
+      "tip": "People often point by pursing their lips toward something rather than using a finger. Watch for it when asking directions.",
+      "gl": {
+        "id": "Menunjuk dengan bibir",
+        "it": "Indicare con le labbra",
+        "ja": "唇で指し示す"
+      },
+      "gl2": {
+        "id": "Orang-orang sering menunjuk dengan memonyongkan bibir ke arah sesuatu alih-alih menggunakan jari. Perhatikan hal ini saat menanyakan arah.",
+        "it": "Le persone spesso indicano qualcosa stringendo le labbra piuttosto che usando un dito. Fai attenzione a questo quando chiedi indicazioni.",
+        "ja": "指を使う代わりに、唇を尖らせてその方向を指し示すことがよくあります。道を尋ねるときは、その仕草に注目してみてください。"
+      }
     },
     {
       "topic": "Shoes off",
-      "tip": "Remove your shoes before entering many homes. Look for a pile of footwear at the door and follow suit."
+      "tip": "Remove your shoes before entering many homes. Look for a pile of footwear at the door and follow suit.",
+      "gl": {
+        "ar": "اخلع الأحذية",
+        "zh": "脱鞋",
+        "fr": "Sans chaussures",
+        "de": "Schuhe aus",
+        "id": "Lepas sepatu",
+        "it": "Scarpe tolte",
+        "ja": "靴を脱ぐ"
+      },
+      "gl2": {
+        "id": "Lepaskan sepatu Anda sebelum memasuki banyak rumah. Perhatikan tumpukan alas kaki di pintu dan ikuti langkah mereka.",
+        "it": "Togliti le scarpe prima di entrare in molte case. Cerca una pila di calzature alla porta e fai lo stesso.",
+        "ja": "多くの家では入る前に靴を脱ぎます。玄関に靴が置かれていたら、同じようにしましょう。"
+      }
     },
     {
       "topic": "Fiestas and faith",
-      "tip": "The Philippines is majority Catholic, and towns hold vibrant annual fiestas honoring their patron saint — expect processions, food, and open houses welcoming visitors."
+      "tip": "The Philippines is majority Catholic, and towns hold vibrant annual fiestas honoring their patron saint — expect processions, food, and open houses welcoming visitors.",
+      "gl": {
+        "id": "Festival dan keyakinan",
+        "it": "Feste e fede",
+        "ja": "お祭りと信仰"
+      },
+      "gl2": {
+        "id": "Filipina mayoritas beragama Katolik, dan kota-kotanya menyelenggarakan pesta tahunan (fiesta) yang meriah untuk menghormati santo pelindung mereka — bersiaplah untuk melihat prosesi, makanan, dan open house yang menyambut para pengunjung.",
+        "it": "Le Filippine sono a maggioranza cattolica, e le città tengono vivaci feste annuali in onore del loro santo patrono — aspettati processioni, cibo e case aperte che accolgono i visitatori.",
+        "ja": "フィリピンはカトリック教徒が多数。各町では守護聖人を称える活気ある年次フィエスタが開催される。行列、食べ物、訪問者を歓迎するオープンハウスが期待できる。"
+      }
     },
     {
       "topic": "Tipping and Taglish",
-      "tip": "Tipping isn't mandatory but rounding up or leaving small change ('tip') is appreciated. Locals freely mix English and Tagalog ('Taglish'), so feel free to use English words too."
+      "tip": "Tipping isn't mandatory but rounding up or leaving small change ('tip') is appreciated. Locals freely mix English and Tagalog ('Taglish'), so feel free to use English words too.",
+      "gl": {
+        "id": "Pemberian tip dan Taglish",
+        "it": "Mancia e Taglish",
+        "ja": "チップとタガリッシュ"
+      },
+      "gl2": {
+        "id": "Pemberian tip tidak wajib, tetapi membulatkan tagihan atau meninggalkan uang kembalian kecil ('tip') sangat dihargai. Warga lokal biasa mencampur bahasa Inggris dan Tagalog ('Taglish'), jadi jangan ragu untuk menggunakan kata-kata bahasa Inggris juga.",
+        "it": "La mancia non è obbligatoria, ma arrotondare o lasciare il resto ('tip') è apprezzato. I locali mescolano liberamente inglese e tagalog ('Taglish'), quindi sentiti libero di usare anche parole inglesi.",
+        "ja": "チップは義務ではありませんが、料金を切り上げたり、小銭（「チップ」）を残したりすると喜ばれます。地元の人々は英語とタガログ語を自由に混ぜて話す（「タガリッシュ」）ので、英語の単語も自由に使いましょう。"
+      }
     }
   ],
   "pronunciation": [
@@ -3576,61 +3754,111 @@
       "sound": "Read as written",
       "desc": "Tagalog is highly phonetic — words are pronounced exactly as spelled, so once you know the letters you can read anything.",
       "ex": "salamat",
-      "exPron": "sa-la-MAT"
+      "exPron": "sa-la-MAT",
+      "gl": {
+        "id": "Bahasa Tagalog sangat fonetis — kata-kata diucapkan persis seperti ejaannya, jadi begitu Anda mengetahui huruf-hurufnya, Anda bisa membaca apa saja.",
+        "it": "Il tagalog è altamente fonetico — le parole sono pronunciate esattamente come scritte, quindi una volta che conosci le lettere puoi leggere qualsiasi cosa.",
+        "ja": "タガログ語は非常に表音的。単語は綴り通りに発音されるため、文字を知れば何でも読める。"
+      }
     },
     {
       "sound": "Pure vowels",
       "desc": "The five vowels a, e, i, o, u are pure and short, Spanish-style: a='ah', e='eh', i='ee', o='oh', u='oo'. No silent or gliding vowels.",
       "ex": "araw",
-      "exPron": "A-raw"
+      "exPron": "A-raw",
+      "gl": {
+        "id": "Kelima vokal a, e, i, o, u diucapkan murni dan pendek, seperti gaya bahasa Spanyol: a='ah', e='eh', i='ee', o='oh', u='oo'. Tidak ada vokal yang tidak diucapkan atau vokal luncur (diftong).",
+        "it": "Le cinque vocali a, e, i, o, u sono pure e brevi, in stile spagnolo: a='ah', e='eh', i='ee', o='oh', u='oo'. Nessuna vocale muta o scivolosa.",
+        "ja": "5つの母音a, e, i, o, uは、スペイン語のように純粋で短い：a='ah', e='eh', i='ee', o='oh', u='oo'。黙字や二重母音はない。"
+      }
     },
     {
       "sound": "The NG sound",
       "desc": "'ng' is a single nasal sound (like the end of English 'sing') and can start a word — practice saying it up front.",
       "ex": "ngipin",
-      "exPron": "NGI-pin"
+      "exPron": "NGI-pin",
+      "gl": {
+        "id": "'ng' adalah satu bunyi sengau (seperti akhir kata 'sing' dalam bahasa Inggris) dan bisa berada di awal kata — latihlah melafalkannya di depan.",
+        "it": "'ng' è un unico suono nasale (come la fine dell'inglese 'sing') e può iniziare una parola — esercitati a pronunciarlo all'inizio.",
+        "ja": "「ng」は単一の鼻音（英語の「sing」の語尾のような音）で、単語の頭に来ることもあります — 最初に発音する練習をしましょう。"
+      }
     },
     {
       "sound": "Glottal stop",
       "desc": "A tiny catch in the throat can end a word (marked in dictionaries but not always written). It separates otherwise identical words.",
       "ex": "bata",
-      "exPron": "ba-TA"
+      "exPron": "ba-TA",
+      "gl": {
+        "id": "Hentian kecil di tenggorokan dapat mengakhiri suatu kata (ditandai di kamus tetapi tidak selalu ditulis). Ini membedakan kata-kata yang pelafalannya mirip.",
+        "it": "Un piccolo colpo di glottide può terminare una parola (segnalato nei dizionari ma non sempre scritto). Separa parole altrimenti identiche.",
+        "ja": "語尾に喉を軽く詰まらせる音（声門閉鎖音）が入ることがあります（辞書には表記されますが、常に書かれるとは限りません）。これにより、それ以外は同じ発音の単語を区別します。"
+      }
     },
     {
       "sound": "Stress matters",
       "desc": "Stress can change meaning entirely. 'BA-ba' (chin) versus 'ba-BA' (to go down) — put the emphasis where shown.",
       "ex": "baba",
-      "exPron": "ba-BA"
+      "exPron": "ba-BA",
+      "gl": {
+        "id": "Penekanan dapat mengubah arti sepenuhnya. 'BA-ba' (dagu) versus 'ba-BA' (turun) — letakkan penekanan pada bagian yang ditunjukkan.",
+        "it": "L'accento può cambiare completamente il significato. 'BA-ba' (mento) contro 'ba-BA' (scendere) — metti l'enfasi dove indicato.",
+        "ja": "アクセントの位置によって意味が完全に変わることがあります（例：「BA-ba」（あご）と「ba-BA」（下りる））。示されている位置を強調して発音してください。"
+      }
     },
     {
       "sound": "Hard G",
       "desc": "'g' is always hard as in 'go', never soft like in 'gem'.",
       "ex": "gabi",
-      "exPron": "ga-BI"
+      "exPron": "ga-BI",
+      "gl": {
+        "id": "'g' selalu dibaca keras seperti pada kata 'go', tidak pernah lembut seperti pada kata 'gem'.",
+        "it": "'g' è sempre dura come in 'go', mai dolce come in 'gem'.",
+        "ja": "「g」は常に「go」のように硬く発音され、「gem」のように柔らかく発音されることはありません。"
+      }
     },
     {
       "sound": "Tapped R",
       "desc": "'r' is a light tap of the tongue, similar to Spanish, not the English gliding r.",
       "ex": "araw",
-      "exPron": "A-raw"
+      "exPron": "A-raw",
+      "gl": {
+        "id": "'r' diucapkan dengan ketukan lidah yang ringan, mirip seperti dalam bahasa Spanyol, bukan r meluncur seperti dalam bahasa Inggris.",
+        "it": "La 'r' è un leggero tocco della lingua, simile allo spagnolo, non la 'r' scivolata inglese.",
+        "ja": "「r」は舌を軽く叩くような音で、スペイン語に似ており、英語の滑らかな r とは異なります。"
+      }
     },
     {
       "sound": "F, V, Z",
       "desc": "Native Tagalog has no f, v, or z sounds — they appear only in loanwords and are often softened toward p, b, and s.",
       "ex": "kape",
-      "exPron": "ka-PE"
+      "exPron": "ka-PE",
+      "gl": {
+        "id": "Bahasa Tagalog asli tidak memiliki bunyi f, v, atau z — bunyi tersebut hanya muncul dalam kata serapan dan sering kali diperhalus menjadi p, b, dan s.",
+        "it": "Il tagalog nativo non ha suoni f, v o z — appaiono solo nei prestiti e sono spesso ammorbiditi verso p, b e s.",
+        "ja": "本来のタガログ語には f, v, z の音がありません。これらは借用語にのみ現れ、発音する際はそれぞれ p, b, s に近くなるよう和らげられることが多いです。"
+      }
     },
     {
       "sound": "The 'po' particle",
       "desc": "'po' is not a word you translate but a short politeness marker you sprinkle in; say it lightly as 'poh'.",
       "ex": "Salamat po",
-      "exPron": "sa-la-MAT po"
+      "exPron": "sa-la-MAT po",
+      "gl": {
+        "id": "'po' bukanlah kata yang diterjemahkan, melainkan penanda kesopanan singkat yang disisipkan; ucapkan dengan lembut seperti 'poh'.",
+        "it": "'po' non è una parola da tradurre ma un breve marcatore di cortesia da inserire; pronuncialo leggermente come 'poh'.",
+        "ja": "「po」は翻訳する単語ではなく、軽く散りばめる短い丁寧語の印です。「ポー」と軽く発音します。"
+      }
     },
     {
       "sound": "Even syllables",
       "desc": "Syllables are clear and evenly timed; don't swallow endings the way English does. Each vowel gets its own beat.",
       "ex": "maganda",
-      "exPron": "ma-gan-DA"
+      "exPron": "ma-gan-DA",
+      "gl": {
+        "id": "Suku kata diucapkan dengan jelas dan tempo yang rata; jangan menyamarkan bunyi akhir seperti dalam bahasa Inggris. Setiap huruf vokal memiliki ketukannya sendiri.",
+        "it": "Le sillabe sono chiare e ritmate in modo uniforme; non ingoiare le desinenze come fa l'inglese. Ogni vocale ha il suo ritmo.",
+        "ja": "音節は明瞭で均等なリズム。英語のように語尾を飲み込まず、各母音に拍がある。"
+      }
     }
   ],
   "classifiers": [],
@@ -3639,67 +3867,185 @@
       "topic": "Verb comes first",
       "detail": "Tagalog word order is usually verb-first (VSO): the verb starts the sentence, then the doer and the rest.",
       "ex": "Kumain ako ng kanin",
-      "exPron": "ku-MA-in a-KO nang KA-nin"
+      "exPron": "ku-MA-in a-KO nang KA-nin",
+      "gl": {
+        "id": "Kata kerja di awal",
+        "it": "Il verbo viene prima",
+        "ja": "動詞が最初に来る"
+      },
+      "gl2": {
+        "id": "Urutan kata dalam bahasa Tagalog biasanya diawali dengan kata kerja (VSO): kata kerja memulai kalimat, diikuti oleh pelaku dan bagian lainnya.",
+        "it": "L'ordine delle parole in tagalog è solitamente verbo-soggetto-oggetto (VSO): il verbo inizia la frase, poi chi compie l'azione e il resto.",
+        "ja": "タガログ語の語順は通常、動詞が最初（VSO）。動詞で文が始まり、次に動作主、残りが続く。"
+      }
     },
     {
       "topic": "Markers ang / ng / sa",
       "detail": "Little words mark roles: 'ang' marks the focus/subject, 'ng' marks the object or possessor, 'sa' marks location or direction.",
       "ex": "Kumain ang bata ng mansanas",
-      "exPron": "ku-MA-in ang ba-TA nang man-SA-nas"
+      "exPron": "ku-MA-in ang ba-TA nang man-SA-nas",
+      "gl": {
+        "id": "Penanda ang / ng / sa",
+        "it": "Marcatori ang / ng / sa",
+        "ja": "マーカー：ang / ng / sa"
+      },
+      "gl2": {
+        "id": "Kata-kata kecil menandai peran: 'ang' menandai fokus/subjek, 'ng' menandai objek atau pemilik, 'sa' menandai lokasi atau arah.",
+        "it": "Le piccole parole marcano i ruoli: 'ang' marca il focus/soggetto, 'ng' marca l'oggetto o il possessore, 'sa' marca la posizione o la direzione.",
+        "ja": "短い言葉（マーカー）が役割を示します：「ang」はフォーカス/主語、「ng」は目的語または所有者、「sa」は場所や方向を表します。"
+      }
     },
     {
       "topic": "Focus system",
       "detail": "Verbs change form to spotlight who or what the sentence is about (doer, object, place). This 'focus' is the heart of Tagalog and shifts the affixes.",
       "ex": "Binili ko ang libro",
-      "exPron": "bi-ni-LI ko ang lib-RO"
+      "exPron": "bi-ni-LI ko ang lib-RO",
+      "gl": {
+        "id": "Sistem fokus",
+        "it": "Sistema di focalizzazione",
+        "ja": "フォーカスシステム"
+      },
+      "gl2": {
+        "id": "Kata kerja berubah bentuk untuk menyoroti siapa atau apa yang dibicarakan dalam kalimat (pelaku, objek, tempat). 'Fokus' ini adalah inti dari bahasa Tagalog dan mengubah imbuhannya.",
+        "it": "I verbi cambiano forma per evidenziare chi o cosa riguarda la frase (soggetto, oggetto, luogo). Questo 'focus' è il cuore del Tagalog e sposta gli affissi.",
+        "ja": "動詞は、文が誰または何についてであるか（行為者、目的語、場所）を強調するために形を変える。この「焦点」がタガログ語の核心であり、接辞を変化させる。"
+      }
     },
     {
       "topic": "No gender",
       "detail": "Nouns and pronouns have no gender — 'siya' means both he and she.",
       "ex": "Maganda siya",
-      "exPron": "ma-gan-DA si-YA"
+      "exPron": "ma-gan-DA si-YA",
+      "gl": {
+        "ar": "لا يوجد جنس.",
+        "zh": "没有性别",
+        "fr": "Pas de genre",
+        "de": "Kein grammatikalisches Geschlecht",
+        "id": "Tanpa gender",
+        "it": "Nessun genere",
+        "ja": "性（ジェンダー）なし"
+      },
+      "gl2": {
+        "id": "Kata benda dan kata ganti tidak memiliki gender — 'siya' berarti 'he' sekaligus 'she'.",
+        "it": "Nomi e pronomi non hanno genere — 'siya' significa sia lui che lei.",
+        "ja": "名詞や代名詞に性別（ジェンダー）はありません。「siya」は「彼」と「彼女」の両方を意味します。"
+      }
     },
     {
       "topic": "Po and ho",
       "detail": "Insert 'po' (or the softer 'ho') into a sentence to be polite or respectful, especially with elders.",
       "ex": "Salamat po",
-      "exPron": "sa-la-MAT po"
+      "exPron": "sa-la-MAT po",
+      "gl": {
+        "id": "Po dan ho",
+        "it": "Po e ho",
+        "ja": "po と ho"
+      },
+      "gl2": {
+        "id": "Sisipkan 'po' (atau 'ho' yang lebih halus) ke dalam kalimat agar lebih sopan atau hormat, terutama kepada orang yang lebih tua.",
+        "it": "Inserisci 'po' (o il più dolce 'ho') in una frase per essere educato o rispettoso, specialmente con gli anziani.",
+        "ja": "丁寧さや敬意を表すために、特に目上の人に対しては文中に「po」（またはより柔らかい「ho」）を挿入します。"
+      }
     },
     {
       "topic": "Pronouns",
       "detail": "Core pronouns: ako (I), ikaw/ka (you), siya (he/she), tayo/kami (we), kayo (you all), sila (they).",
       "ex": "Ikaw ba?",
-      "exPron": "i-KAW ba"
+      "exPron": "i-KAW ba",
+      "gl": {
+        "ar": "الضمائر",
+        "zh": "代词",
+        "fr": "Pronoms",
+        "de": "Pronomen",
+        "id": "Kata ganti",
+        "it": "Pronomi",
+        "ja": "代名詞"
+      },
+      "gl2": {
+        "id": "Kata ganti inti: ako (saya), ikaw/ka (kamu), siya (dia), tayo/kami (kita/kami), kayo (kalian), sila (mereka).",
+        "it": "Pronomi principali: ako (io), ikaw/ka (tu), siya (lui/lei), tayo/kami (noi), kayo (voi tutti), sila (loro).",
+        "ja": "基本の人称代名詞：ako（私）、ikaw/ka（あなた）、siya（彼/彼女）、tayo/kami（私たち）、kayo（あなたたち）、sila（彼ら）。"
+      }
     },
     {
       "topic": "Aspect not tense",
       "detail": "Verbs mark aspect, not time: completed, ongoing (incompleted), or not-yet-begun (contemplated), rather than past/present/future.",
       "ex": "Kakain pa ako",
-      "exPron": "ka-KA-in pa a-KO"
+      "exPron": "ka-KA-in pa a-KO",
+      "gl": {
+        "id": "Aspek, bukan kala (tense)",
+        "it": "Aspetto, non tempo",
+        "ja": "時制ではなく相（アスペクト）"
+      },
+      "gl2": {
+        "id": "Kata kerja menandai aspek, bukan waktu: selesai, sedang berlangsung (belum selesai), atau belum dimulai, alih-alih masa lalu/sekarang/depan.",
+        "it": "I verbi marcano l'aspetto, non il tempo: completato, in corso (incompiuto) o non ancora iniziato (contemplato), piuttosto che passato/presente/futuro.",
+        "ja": "動詞は時制ではなくアスペクトを示す：過去/現在/未来ではなく、完了、進行中（未完了）、または未開始（考慮中）。"
+      }
     },
     {
       "topic": "Linker na / -ng",
       "detail": "Words are joined with the linker 'na', which becomes '-ng' after a vowel — it connects adjectives to nouns.",
       "ex": "magandang umaga",
-      "exPron": "ma-gan-DANG u-MA-ga"
+      "exPron": "ma-gan-DANG u-MA-ga",
+      "gl": {
+        "id": "Penghubung na / -ng",
+        "it": "Connettore na / -ng",
+        "ja": "リンカー na / -ng"
+      },
+      "gl2": {
+        "id": "Kata-kata digabungkan dengan penghubung 'na', yang menjadi '-ng' setelah huruf vokal — ini menghubungkan kata sifat dengan kata benda.",
+        "it": "Le parole sono unite dal connettivo 'na', che diventa '-ng' dopo una vocale — collega gli aggettivi ai nomi.",
+        "ja": "単語は連結詞『na』で繋がれます。母音の後では『-ng』になり、形容詞と名詞を接続します。"
+      }
     },
     {
       "topic": "May and mayroon",
       "detail": "To say 'there is' or 'have', use 'may' before a noun, or 'mayroon' when standing more on its own.",
       "ex": "May tanong ako",
-      "exPron": "may ta-NONG a-KO"
+      "exPron": "may ta-NONG a-KO",
+      "gl": {
+        "id": "May dan mayroon",
+        "it": "May e mayroon",
+        "ja": "may と mayroon"
+      },
+      "gl2": {
+        "id": "Untuk menyatakan 'ada' atau 'memiliki', gunakan 'may' sebelum kata benda, atau 'mayroon' jika berdiri sendiri.",
+        "it": "Per dire 'c'è' o 'avere', usa 'may' prima di un nome, o 'mayroon' quando è più autonomo.",
+        "ja": "「〜がある」または「〜を持っている」と言うには、名詞の前に「may」を使うか、単独で使う場合は「mayroon」を使います。"
+      }
     },
     {
       "topic": "Ma- adjectives",
       "detail": "Many adjectives are formed with the prefix 'ma-' added to a root: ganda (beauty) becomes maganda (beautiful).",
       "ex": "mabait",
-      "exPron": "ma-BA-it"
+      "exPron": "ma-BA-it",
+      "gl": {
+        "id": "Kata sifat berawalan Ma-",
+        "it": "Aggettivi Ma-",
+        "ja": "Ma- 形容詞"
+      },
+      "gl2": {
+        "id": "Banyak kata sifat dibentuk dengan awalan 'ma-' yang ditambahkan pada kata dasar: ganda (keindahan) menjadi maganda (indah).",
+        "it": "Molti aggettivi sono formati con il prefisso 'ma-' aggiunto a una radice: ganda (bellezza) diventa maganda (bello).",
+        "ja": "多くの形容詞は、語根に接頭辞「ma-」を付けて作られます。例えば、ganda（美）は maganda（美しい）になります。"
+      }
     },
     {
       "topic": "Reduplication",
       "detail": "Repeating a syllable or word shows plural, intensity, or ongoing action: 'araw-araw' means every day.",
       "ex": "araw-araw",
-      "exPron": "A-raw A-raw"
+      "exPron": "A-raw A-raw",
+      "gl": {
+        "id": "Reduplikasi (pengulangan kata)",
+        "it": "Raddoppiamento",
+        "ja": "畳語（言葉の繰り返し）"
+      },
+      "gl2": {
+        "id": "Pengulangan suku kata atau kata menunjukkan bentuk jamak, intensitas, atau tindakan yang sedang berlangsung: 'araw-araw' berarti setiap hari.",
+        "it": "Ripetere una sillaba o una parola indica plurale, intensità o azione continua: 'araw-araw' significa ogni giorno.",
+        "ja": "音節や単語を繰り返すことで、複数、強調、継続中の動作を表します（例：'araw-araw' は「毎日」）。"
+      }
     }
   ],
   "expressions": [
@@ -4110,7 +4456,7 @@
         "hi": "कितनी शर्म की बात है",
         "id": "Sayang sekali",
         "it": "Che vergogna",
-        "ja": "残念だ",
+        "ja": "なんて残念だ",
         "ko": "정말 안타깝네요",
         "pt": "Que pena",
         "ru": "Какая жалость",
@@ -4266,7 +4612,7 @@
         "hi": "स्वागत",
         "id": "Selamat datang",
         "it": "Benvenuto",
-        "ja": "いらっしゃいませ",
+        "ja": "ようこそ",
         "ko": "환영",
         "pt": "Bem-vindo",
         "ru": "Добро пожаловать",
@@ -4682,31 +5028,56 @@
       "en": "What's the latest? / what's up?",
       "t": "Anong balita?",
       "pron": "a-nong ba-LEE-ta",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Ada kabar terbaru? / Ada apa?",
+        "it": "Quali sono le ultime? / Che si dice?",
+        "ja": "最近どう？ / どうしたの？"
+      }
     },
     {
       "en": "Just kidding!",
       "t": "Charot!",
       "pron": "cha-ROT",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Hanya bercanda!",
+        "it": "Sto scherzando!",
+        "ja": "冗談だよ！"
+      }
     },
     {
       "en": "That's so cool!",
       "t": "Ang astig!",
       "pron": "ang as-TIG",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Itu sangat keren!",
+        "it": "È così bello!",
+        "ja": "超かっこいい！"
+      }
     },
     {
       "en": "Damn it! / fuck!",
       "t": "Putangina!",
       "pron": "poo-tang-EE-na",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Sialan! / Brengsek!",
+        "it": "Maledizione! / Cazzo!",
+        "ja": "くそったれ！ / ふざけんな！"
+      }
     },
     {
       "en": "You idiot!",
       "t": "Gago ka!",
       "pron": "GA-go ka",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Dasar bodoh!",
+        "it": "Idiota!",
+        "ja": "このバカ！"
+      }
     }
   ],
   "questions": [
@@ -4766,7 +5137,7 @@
         "hi": "बाथरूम कहां है?",
         "id": "Di mana kamar mandinya?",
         "it": "Dov'è il bagno?",
-        "ja": "化粧室はどこですか？",
+        "ja": "お手洗いはどこですか？",
         "ko": "화장실은 어디에 있나요?",
         "pt": "Onde fica o banheiro?",
         "ru": "Где здесь ванная комната?",
@@ -4805,7 +5176,7 @@
         "hi": "कहाँ है...?",
         "id": "Di mana...?",
         "it": "Dov'è...?",
-        "ja": "…はどこにありますか？",
+        "ja": "〜はどこですか？",
         "ko": "…는 어디에 있나요?",
         "pt": "Onde está...?",
         "ru": "Где находится...?",
@@ -4922,7 +5293,7 @@
         "hi": "ये वक़्त क्या है?",
         "id": "Jam berapa sekarang?",
         "it": "Che ora è?",
-        "ja": "今何時ですか？",
+        "ja": "何時ですか？",
         "ko": "지금 몇 시예요?",
         "pt": "Que horas são?",
         "ru": "Который сейчас час?",
@@ -5117,7 +5488,7 @@
         "hi": "मुझे टैक्सी कहां मिल सकती है?",
         "id": "Di mana saya bisa mendapatkan taksi?",
         "it": "Dove posso prendere un taxi?",
-        "ja": "タクシーはどこでつかまりますか？",
+        "ja": "タクシーはどこで捕まえられますか？",
         "ko": "택시는 어디서 탈 수 있나요?",
         "pt": "Onde posso pegar um táxi?",
         "ru": "Где я могу поймать такси?",
@@ -5156,7 +5527,7 @@
         "hi": "कृपया बिल दें?",
         "id": "Minta tagihannya?",
         "it": "Il conto, per favore?",
-        "ja": "お会計をお願いします。",
+        "ja": "お会計お願いしますか？",
         "ko": "계산서 주세요.",
         "pt": "A conta, por favor?",
         "ru": "Счёт, пожалуйста?",
@@ -5273,7 +5644,7 @@
         "hi": "तुम्हारा नाम क्या है?",
         "id": "Siapa namamu?",
         "it": "Come ti chiami?",
-        "ja": "あなたの名前は何ですか？",
+        "ja": "お名前は何ですか？",
         "ko": "이름이 뭐에요?",
         "pt": "Qual o seu nome?",
         "ru": "Как тебя зовут?",
@@ -5351,7 +5722,7 @@
         "hi": "बस स्टेशन कहाँ है?",
         "id": "Di mana stasiun busnya?",
         "it": "Dov'è la stazione degli autobus?",
-        "ja": "バスターミナルはどこですか？",
+        "ja": "バス停はどこですか？",
         "ko": "버스 정류장은 어디에 있나요?",
         "pt": "Onde fica a rodoviária?",
         "ru": "Где находится автовокзал?",
@@ -5429,7 +5800,7 @@
         "hi": "आपका क्या सुझाव हैं?",
         "id": "Apa yang kamu rekomendasikan?",
         "it": "Cosa mi consigli?",
-        "ja": "おすすめは何ですか？",
+        "ja": "何をおすすめしますか？",
         "ko": "추천 메뉴가 무엇인가요?",
         "pt": "O que você recomenda?",
         "ru": "Что вы порекомендуете?",

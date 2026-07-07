@@ -1102,7 +1102,7 @@
         "hi": "मुर्गा",
         "id": "ayam",
         "it": "pollo",
-        "ja": "チキン",
+        "ja": "鶏肉",
         "ko": "닭",
         "pt": "frango",
         "ru": "курица",
@@ -1222,7 +1222,7 @@
         "hi": "पके हुए चावल",
         "id": "nasi",
         "it": "riso (cotto)",
-        "ja": "ご飯（炊いたもの）",
+        "ja": "ご飯",
         "ko": "밥 (익힌 것)",
         "pt": "arroz (cozido)",
         "ru": "рис (вареный)",
@@ -1862,7 +1862,7 @@
         "hi": "वहाँ",
         "id": "di sana",
         "it": "lì / là",
-        "ja": "そこには",
+        "ja": "そこに",
         "ko": "거기",
         "pt": "lá",
         "ru": "там",
@@ -2182,7 +2182,7 @@
         "hi": "शाम",
         "id": "malam",
         "it": "sera",
-        "ja": "夕方",
+        "ja": "夕方 / 晩",
         "ko": "저녁",
         "pt": "noite",
         "ru": "вечер",
@@ -2302,7 +2302,7 @@
         "hi": "चल देना",
         "id": "pergi",
         "it": "andare",
-        "ja": "持ち帰り",
+        "ja": "行く",
         "ko": "가다",
         "pt": "ir",
         "ru": "на дорогу",
@@ -2342,7 +2342,7 @@
         "hi": "आने के",
         "id": "datang",
         "it": "venire",
-        "ja": "近日公開",
+        "ja": "来る",
         "ko": "오다",
         "pt": "por vir",
         "ru": "придёт",
@@ -2542,7 +2542,7 @@
         "hi": "खरीदने के लिए",
         "id": "membeli",
         "it": "comprare",
-        "ja": "購入する",
+        "ja": "買う",
         "ko": "구매하다",
         "pt": "comprar",
         "ru": "купить",
@@ -2582,7 +2582,7 @@
         "hi": "जानने के",
         "id": "tahu",
         "it": "sapere / conoscere",
-        "ja": "知るために",
+        "ja": "知っている",
         "ko": "알다",
         "pt": "saber",
         "ru": "знать",
@@ -2742,7 +2742,7 @@
         "hi": "स्ट्रॉबेरी",
         "id": "stroberi",
         "it": "fragola",
-        "ja": "いちご",
+        "ja": "イチゴ",
         "ko": "딸기",
         "pt": "morango",
         "ru": "клубника",
@@ -2862,7 +2862,7 @@
         "hi": "अंगूर",
         "id": "anggur",
         "it": "uva",
-        "ja": "グレープ",
+        "ja": "ぶどう",
         "ko": "포도",
         "pt": "uva",
         "ru": "виноград",
@@ -3262,7 +3262,7 @@
         "hi": "मुर्गा",
         "id": "ayam",
         "it": "pollo",
-        "ja": "チキン",
+        "ja": "鶏肉",
         "ko": "닭",
         "pt": "frango",
         "ru": "курица",
@@ -3342,7 +3342,7 @@
         "hi": "साँप",
         "id": "ular",
         "it": "serpente",
-        "ja": "蛇",
+        "ja": "ヘビ",
         "ko": "뱀",
         "pt": "cobra",
         "ru": "змея",
@@ -3662,7 +3662,7 @@
         "hi": "मंदिर",
         "id": "kuil",
         "it": "tempio",
-        "ja": "寺",
+        "ja": "お寺",
         "ko": "절",
         "pt": "templo",
         "ru": "храм",
@@ -3853,160 +3853,396 @@
       "en": "cool / stylish / quality",
       "t": "chất",
       "pron": "chuht",
-      "ex": "Nhìn chất ghê"
+      "ex": "Nhìn chất ghê",
+      "gl": {
+        "id": "keren / bergaya / berkualitas",
+        "it": "figo / elegante / di qualità",
+        "ja": "かっこいい / スタイリッシュ / 高品質"
+      }
     },
     {
       "deck": "Slang",
       "en": "high-quality / fancy / awesome",
       "t": "xịn sò",
       "pron": "sin saw",
-      "ex": "Đồ xịn sò"
+      "ex": "Đồ xịn sò",
+      "gl": {
+        "id": "berkualitas tinggi / mewah / luar biasa",
+        "it": "di alta qualità / elegante / fantastico",
+        "ja": "高品質 / おしゃれ / すごい"
+      }
     },
     {
       "deck": "Slang",
       "en": "awesome / top-tier",
       "t": "đỉnh",
       "pron": "ding",
-      "ex": "Đỉnh thật"
+      "ex": "Đỉnh thật",
+      "gl": {
+        "id": "luar biasa / kelas atas",
+        "it": "fantastico / di prim'ordine",
+        "ja": "すごい／最高級の"
+      }
     },
     {
       "deck": "Slang",
       "en": "to party energetically",
       "t": "quẩy",
       "pron": "kway",
-      "ex": "Đi quẩy"
+      "ex": "Đi quẩy",
+      "gl": {
+        "id": "pesta dengan energik",
+        "it": "fare festa energicamente / scatenarsi",
+        "ja": "元気にパーティーする"
+      }
     },
     {
       "deck": "Slang",
       "en": "boyfriend / girlfriend (lit. bear)",
       "t": "gấu",
       "pron": "gow",
-      "ex": "Có gấu chưa?"
+      "ex": "Có gấu chưa?",
+      "gl": {
+        "id": "pacar (secara harfiah: beruang)",
+        "it": "fidanzato / fidanzata (lett. orso)",
+        "ja": "彼氏／彼女（直訳：クマ）"
+      }
     },
     {
       "deck": "Slang",
       "en": "crush / person you like",
       "t": "crush",
       "pron": "crush",
-      "ex": "Crush của tớ"
+      "ex": "Crush của tớ",
+      "gl": {
+        "id": "gebetan / orang yang kamu suka",
+        "it": "cotta / persona che ti piace",
+        "ja": "片思いの相手 / 好きな人"
+      }
     },
     {
       "deck": "Slang",
       "en": "screwed / fell apart",
       "t": "toang",
       "pron": "tawng",
-      "ex": "Toang rồi"
+      "ex": "Toang rồi",
+      "gl": {
+        "id": "kacau / berantakan",
+        "it": "fregato / andato in pezzi",
+        "ja": "台無しになった / 壊れた"
+      }
     },
     {
       "deck": "Slang",
       "en": "to playfully mock",
       "t": "cà khịa",
       "pron": "ka khia",
-      "ex": "Đừng cà khịa"
+      "ex": "Đừng cà khịa",
+      "gl": {
+        "id": "menggoda / mengejek dengan bercanda",
+        "it": "prendere in giro scherzosamente",
+        "ja": "からかう"
+      }
     },
     {
       "deck": "Slang",
       "en": "eagerly wait for gossip",
       "t": "hóng",
       "pron": "hawng",
-      "ex": "Hóng drama"
+      "ex": "Hóng drama",
+      "gl": {
+        "id": "menunggu gosip dengan antusias",
+        "it": "aspettare con ansia i pettegolezzi",
+        "ja": "うわさを心待ちにする"
+      }
     },
     {
       "deck": "Slang",
       "en": "to flirt",
       "t": "thả thính",
       "pron": "tha tin",
-      "ex": "Thả thính hoài"
+      "ex": "Thả thính hoài",
+      "gl": {
+        "id": "menggoda",
+        "it": "flirtare",
+        "ja": "いちゃつく"
+      }
     },
     {
       "deck": "Slang",
       "en": "jealous / envious",
       "t": "gato",
       "pron": "ga-to",
-      "ex": "Đừng gato"
+      "ex": "Đừng gato",
+      "gl": {
+        "id": "cemburu / iri",
+        "it": "geloso / invidioso"
+      }
     },
     {
       "deck": "Slang",
       "en": "snobby / stuck-up",
       "t": "chảnh",
       "pron": "chang",
-      "ex": "Con nhỏ chảnh"
+      "ex": "Con nhỏ chảnh",
+      "gl": {
+        "id": "sombong / angkuh",
+        "it": "snob / altezzoso",
+        "ja": "気取り屋 / 横柄"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "fuck (đm / địt mẹ)",
       "t": "đm",
       "pron": "duh-muh",
-      "ex": "Đm!"
+      "ex": "Đm!",
+      "gl": {
+        "id": "sialan (đm / địt mẹ)",
+        "it": "cazzo (đm / địt mẹ)",
+        "ja": "クソ（ベトナム語）"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "hell no / fucking",
       "t": "đéo",
       "pron": "dew",
-      "ex": "Đéo biết"
+      "ex": "Đéo biết",
+      "gl": {
+        "id": "tidak mungkin / sialan",
+        "it": "col cazzo / fottuto",
+        "ja": "絶対にない / ファッキング"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "damn / holy (intensifier)",
       "t": "vãi",
       "pron": "vai",
-      "ex": "Vãi thật"
+      "ex": "Vãi thật",
+      "gl": {
+        "id": "sialan / suci (penguat)",
+        "it": "dannazione / santo (intensificatore)",
+        "ja": "くそっ / 全くもう（強調）"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "stupid / idiot",
       "t": "ngu",
       "pron": "ngoo",
-      "ex": "Đồ ngu"
+      "ex": "Đồ ngu",
+      "gl": {
+        "id": "bodoh / idiot",
+        "it": "stupido / idiota",
+        "ja": "馬鹿 / 愚か者"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "crazy / nuts",
       "t": "khùng",
       "pron": "khoong",
-      "ex": "Mày khùng à"
+      "ex": "Mày khùng à",
+      "gl": {
+        "id": "gila / sinting",
+        "it": "pazzo / matto",
+        "ja": "クレイジー / 頭がおかしい"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "bastard / scoundrel",
       "t": "đồ khốn",
       "pron": "doh khon",
-      "ex": "Đồ khốn"
+      "ex": "Đồ khốn",
+      "gl": {
+        "id": "bajingan / berandal",
+        "it": "bastardo / canaglia",
+        "ja": "ろくでなし／悪党"
+      }
     }
   ],
   "culture": [
     {
       "topic": "Address by relationship",
-      "tip": "Vietnamese 'you' and 'I' change with age and relationship: anh (older man), chị (older woman), em (younger), ông/bà (elderly). Using the right one shows respect."
+      "tip": "Vietnamese 'you' and 'I' change with age and relationship: anh (older man), chị (older woman), em (younger), ông/bà (elderly). Using the right one shows respect.",
+      "gl": {
+        "ar": "المخاطبة حسب العلاقة",
+        "zh": "按关系称呼。",
+        "fr": "S'adresser selon le lien de parenté/relation",
+        "de": "Anrede nach Beziehung",
+        "hi": "रिश्ते से संबोधित करें",
+        "id": "Menyapa berdasarkan hubungan kekerabatan",
+        "it": "Rivolgersi in base al rapporto",
+        "ja": "関係性に応じた呼びかけ"
+      },
+      "gl2": {
+        "ar": "تتغير \"أنت\" و \"أنا\" في الفيتنامية حسب العمر والعلاقة: anh (رجل أكبر)، chị (امرأة أكبر)، em (أصغر)، ông/bà (مسن/مسنة). استخدام الكلمة الصحيحة يظهر الاحترام.",
+        "zh": "越南语中的“你”和“我”会根据年龄和关系而变化：anh（年长男性）、chị（年长女性）、em（年幼者）、ông/bà（长辈）。使用正确的称呼代表尊重。",
+        "fr": "En vietnamien, les pronoms pour 'tu/vous' et 'je' changent selon l'âge et la relation : anh (homme plus âgé), chị (femme plus âgée), em (plus jeune), ông/bà (personnes âgées). Utiliser le bon pronom est une marque de respect.",
+        "de": "Vietnamesische 'Sie' und 'Ich' ändern sich je nach Alter und Beziehung: anh (älterer Mann), chị (ältere Frau), em (jünger), ông/bà (alt). Die richtige Wahl zu treffen zeigt Respekt.",
+        "id": "Kata ganti 'kamu' dan 'saya' dalam bahasa Vietnam berubah sesuai usia dan hubungan: anh (pria lebih tua), chị (wanita lebih tua), em (lebih muda), ông/bà (lansia). Menggunakan kata ganti yang tepat menunjukkan rasa hormat.",
+        "it": "I 'tu' e 'io' vietnamiti cambiano con l'età e la relazione: anh (uomo più anziano), chị (donna più anziana), em (più giovane), ông/bà (anziano). Usare quello giusto mostra rispetto.",
+        "ja": "ベトナム語の「あなた」と「私」は年齢や関係性によって変化する：anh（年上の男性）、chị（年上の女性）、em（年下）、ông/bà（高齢者）。適切なものを使うことで敬意を示す。"
+      }
     },
     {
       "topic": "Two-handed giving",
-      "tip": "Give and receive things — money, cards, gifts — with two hands, or your right hand, especially with elders."
+      "tip": "Give and receive things — money, cards, gifts — with two hands, or your right hand, especially with elders.",
+      "gl": {
+        "ar": "العطاء باليدين",
+        "zh": "双手递物",
+        "fr": "Donner à deux mains",
+        "de": "Zweihändiges Geben",
+        "id": "Memberi dengan dua tangan",
+        "it": "Dare con due mani",
+        "ja": "両手で渡すこと"
+      },
+      "gl2": {
+        "ar": "أعطِ واستقبل الأشياء — المال، البطاقات، الهدايا — بكلتا يديك، أو بيدك اليمنى، خاصة مع كبار السن.",
+        "zh": "用双手或右手给予和接受物品——金钱、卡片、礼物——尤其是在长辈面前。",
+        "fr": "Donnez et recevez les choses — argent, cartes, cadeaux — à deux mains, ou avec la main droite, surtout avec les aînés.",
+        "de": "Übergib und nimm Dinge – Geld, Karten, Geschenke – mit beiden Händen oder der rechten Hand entgegen, besonders bei älteren Personen.",
+        "id": "Berikan dan terima sesuatu — uang, kartu, hadiah — dengan kedua tangan, atau tangan kanan Anda, terutama kepada orang yang lebih tua.",
+        "it": "Dai e ricevi le cose — denaro, carte, regali — con due mani, o con la mano destra, specialmente con gli anziani.",
+        "ja": "お金、カード、贈り物などの受け渡しは、特に目上の人に対しては両手、または右手で行いましょう。"
+      }
     },
     {
       "topic": "Remove your shoes",
-      "tip": "Take off your shoes when entering homes and many temples."
+      "tip": "Take off your shoes when entering homes and many temples.",
+      "gl": {
+        "ar": "اخلع حذاءك",
+        "zh": "脱鞋",
+        "fr": "Retirez vos chaussures",
+        "de": "Zieh deine Schuhe aus",
+        "id": "Lepaskan sepatu Anda",
+        "it": "Togliti le scarpe",
+        "ja": "靴を脱いでください"
+      },
+      "gl2": {
+        "ar": "اخلع حذاءك عند دخول المنازل والعديد من المعابد.",
+        "zh": "进入住宅和许多寺庙时请脱鞋。",
+        "fr": "Retirez vos chaussures en entrant dans les maisons et dans de nombreux temples.",
+        "de": "Ziehen Sie Ihre Schuhe aus, wenn Sie Häuser und viele Tempel betreten.",
+        "id": "Lepaskan sepatu Anda saat memasuki rumah dan banyak kuil.",
+        "it": "Togliti le scarpe quando entri in case e molti templi.",
+        "ja": "家や多くの寺院に入る際は靴を脱ぐ。"
+      }
     },
     {
       "topic": "Bargaining",
-      "tip": "Haggle politely at markets and with taxis (or insist on the meter). Malls and supermarkets have fixed prices."
+      "tip": "Haggle politely at markets and with taxis (or insist on the meter). Malls and supermarkets have fixed prices.",
+      "gl": {
+        "ar": "المساومة",
+        "zh": "讨价还价",
+        "fr": "Négociation",
+        "de": "Feilschen",
+        "hi": "मोलभाव",
+        "id": "Tawar-menawar",
+        "it": "Contrattazione",
+        "ja": "値段交渉"
+      },
+      "gl2": {
+        "ar": "ساوم بلطف في الأسواق ومع سيارات الأجرة (أو أصر على العداد). المراكز التجارية ومحلات السوبر ماركت لديها أسعار ثابتة.",
+        "zh": "在市场和乘坐出租车时礼貌地讨价还价（或坚持使用计价器）。商场和超市价格固定。",
+        "fr": "Marchandez poliment sur les marchés et avec les taxis (ou exigez le compteur). Les centres commerciaux et les supermarchés ont des prix fixes.",
+        "de": "Feilsche höflich auf Märkten und bei Taxis (oder bestehe auf das Taxameter). Einkaufszentren und Supermärkte haben Festpreise.",
+        "id": "Tawarlah dengan sopan di pasar dan saat naik taksi (atau mintalah menggunakan argo). Mal dan supermarket memiliki harga pas.",
+        "it": "Contratta educatamente ai mercati e con i taxi (o insisti sul tassametro). I centri commerciali e i supermercati hanno prezzi fissi.",
+        "ja": "市場やタクシーでは、礼儀正しく価格交渉をしましょう（またはメーターを使うよう求めます）。モールやスーパーマーケットは定価です。"
+      }
     },
     {
       "topic": "Keep your cool",
-      "tip": "Stay calm and smile. Public anger or confrontation causes loss of face and rarely helps."
+      "tip": "Stay calm and smile. Public anger or confrontation causes loss of face and rarely helps.",
+      "gl": {
+        "ar": "حافظ على هدوئك",
+        "zh": "保持冷静",
+        "fr": "Gardez votre calme",
+        "de": "Einen kühlen Kopf bewahren",
+        "id": "Tetap tenang",
+        "it": "Mantieni la calma",
+        "ja": "冷静に"
+      },
+      "gl2": {
+        "ar": "حافظ على هدوئك وابتسم. الغضب أو المواجهة العلنية تسبب فقدان ماء الوجه ونادراً ما تساعد.",
+        "zh": "保持冷静和微笑。公开的愤怒或冲突会让人丢面子，而且很少有帮助。",
+        "fr": "Restez calme et souriez. La colère ou la confrontation en public fait perdre la face et n'aide que rarement.",
+        "de": "Ruhig bleiben und lächeln. Wutausbrüche oder Konfrontationen in der Öffentlichkeit führen zu Gesichtsverlust und helfen selten.",
+        "id": "Tetap tenang dan tersenyumlah. Kemarahan atau konfrontasi di depan umum membuat kehilangan muka dan jarang membantu.",
+        "it": "Mantieni la calma e sorridi. Rabbia o confronto in pubblico causano perdita di reputazione e raramente aiutano.",
+        "ja": "冷静に、笑顔を保ちましょう。人前で怒ったり対立したりすると、お互いに面目を失い、解決にもつながりません。"
+      }
     },
     {
       "topic": "Temple etiquette",
-      "tip": "Dress modestly, remove your shoes, and never point your feet toward altars or Buddha images."
+      "tip": "Dress modestly, remove your shoes, and never point your feet toward altars or Buddha images.",
+      "gl": {
+        "ar": "آداب المعبد",
+        "zh": "寺庙礼仪",
+        "fr": "Règles de bienséance dans les temples",
+        "de": "Tempel-Etikette",
+        "id": "Etika di kuil",
+        "it": "Etichetta del tempio",
+        "ja": "寺院でのエチケット"
+      },
+      "gl2": {
+        "ar": "ارتدِ ملابس محتشمة، اخلع حذاءك، ولا تُشِر بقدميك أبدًا نحو المذابح أو تماثيل بوذا.",
+        "zh": "穿着得体，脱鞋，绝不要将脚指向祭坛或佛像。",
+        "fr": "Habillez-vous modestement, retirez vos chaussures et ne dirigez jamais vos pieds vers les autels ou les représentations de Bouddha.",
+        "de": "Kleide dich angemessen, ziehe die Schuhe aus und richte deine Füße niemals auf Altäre oder Buddha-Statuen.",
+        "id": "Berpakaianlah dengan sopan, lepaskan sepatu Anda, dan jangan pernah mengarahkan kaki ke altar atau patung Buddha.",
+        "it": "Vesti in modo modesto, togli le scarpe e non puntare mai i piedi verso altari o immagini di Buddha.",
+        "ja": "露出の少ない服装をし、靴を脱いでください。また、祭壇や仏像に絶対に足を向けないでください。"
+      }
     },
     {
       "topic": "Tipping",
-      "tip": "Not traditionally expected but increasingly appreciated in tourist areas — round up or leave small change."
+      "tip": "Not traditionally expected but increasingly appreciated in tourist areas — round up or leave small change.",
+      "gl": {
+        "ar": "الإكرامية",
+        "zh": "小费",
+        "fr": "Le pourboire",
+        "de": "Trinkgeld",
+        "id": "Pemberian tip",
+        "it": "Brindare",
+        "ja": "チップ"
+      },
+      "gl2": {
+        "ar": "ليس متوقعًا تقليديًا ولكنه يحظى بتقدير متزايد في المناطق السياحية — قرّب الفاتورة أو اترك بعض الفكة.",
+        "zh": "传统上不要求，但在旅游区越来越受欢迎——可以凑整或留下零钱。",
+        "fr": "Pas traditionnel mais de plus en plus apprécié dans les zones touristiques — arrondissez ou laissez de la petite monnaie.",
+        "de": "Traditionell nicht üblich, aber in Touristengebieten gern gesehen – runde auf oder lass etwas Kleingeld liegen.",
+        "id": "Secara tradisional tidak diharapkan tetapi makin dihargai di daerah wisata — bulatkan nominalnya atau tinggalkan kembalian kecil.",
+        "it": "Non tradizionalmente previsto ma sempre più apprezzato nelle zone turistiche — arrotonda o lascia il resto.",
+        "ja": "伝統的な習慣ではありませんが、観光地では喜ばれることが増えています。端数を切り上げるか、小銭を残しましょう。"
+      }
     },
     {
       "topic": "Coffee culture",
-      "tip": "Vietnamese coffee (cà phê) is strong, often with sweet condensed milk. Sitting on low sidewalk stools is part of the experience."
+      "tip": "Vietnamese coffee (cà phê) is strong, often with sweet condensed milk. Sitting on low sidewalk stools is part of the experience.",
+      "gl": {
+        "ar": "ثقافة القهوة",
+        "zh": "咖啡文化",
+        "fr": "Culture du café",
+        "de": "Kaffeekultur",
+        "hi": "कॉफी संस्कृति",
+        "id": "Budaya kopi",
+        "it": "Cultura del caffè",
+        "ja": "コーヒー文化"
+      },
+      "gl2": {
+        "ar": "القهوة الفيتنامية (cà phê) قوية، وغالبًا ما تُقدم مع حليب مكثف محلى. الجلوس على مقاعد الرصيف المنخفضة جزء من التجربة.",
+        "zh": "越南咖啡（cà phê）味道浓郁，通常加入甜炼乳。坐在路边的小矮凳上喝咖啡是当地的特色体验。",
+        "fr": "Le café vietnamien (cà phê) est fort, souvent servi avec du lait concentré sucré. S'asseoir sur de petits tabourets de trottoir fait partie intégrante de l'expérience.",
+        "de": "Vietnamesischer Kaffee (cà phê) ist stark, oft mit süßer Kondensmilch. Auf niedrigen Gehwegen zu sitzen, gehört zum Erlebnis.",
+        "id": "Kopi Vietnam (cà phê) sangat kuat, sering kali disajikan dengan susu kental manis. Duduk di kursi trotoar yang rendah adalah bagian dari pengalamannya.",
+        "it": "Il caffè vietnamita (cà phê) è forte, spesso con latte condensato dolce. Sedersi su sgabelli bassi sul marciapiede fa parte dell'esperienza.",
+        "ja": "ベトナムコーヒー（cà phê）は濃く、甘い練乳が入っていることが多い。低い歩道の椅子に座るのも体験の一部。"
+      }
     }
   ],
   "pronunciation": [
@@ -4014,61 +4250,149 @@
       "sound": "Tones change meaning",
       "desc": "Vietnamese has 6 tones. The same letters with a different tone mark are a totally different word — see the Tones section.",
       "ex": "ma",
-      "exPron": "ma"
+      "exPron": "ma",
+      "gl": {
+        "ar": "الفيتنامية لديها 6 نغمات. نفس الحروف بعلامة نغمة مختلفة تشكل كلمة مختلفة تمامًا — انظر قسم النغمات.",
+        "zh": "越南语有6个声调。相同的字母配上不同的声调符号就是完全不同的单词——请参阅“声调”部分。",
+        "fr": "Le vietnamien possède 6 tons. Les mêmes lettres avec un accent de ton différent forment un mot totalement différent (voir la section sur les tons).",
+        "de": "Vietnamesisch hat 6 Töne. Die gleichen Buchstaben mit einer anderen Tonmarkierung sind ein völlig anderes Wort – siehe Abschnitt Töne.",
+        "id": "Bahasa Vietnam memiliki 6 nada. Huruf yang sama dengan tanda nada berbeda memiliki arti yang sama sekali berbeda — lihat bagian Nada.",
+        "it": "Il vietnamita ha 6 toni. Le stesse lettere con un segno tonale diverso sono una parola totalmente diversa — vedi la sezione Toni.",
+        "ja": "ベトナム語には6つの声調がある。同じ文字でも声調記号が異なると全く別の単語になる — 「声調」のセクションを参照。"
+      }
     },
     {
       "sound": "đ vs d",
       "desc": "Đ (with a bar) is English 'd'. Plain d is 'z' in the north and 'y' in the south.",
       "ex": "đi",
-      "exPron": "dee"
+      "exPron": "dee",
+      "gl": {
+        "ar": "حرف الـ \"Đ\" (مع خط) هو \"د\" الإنجليزية. حرف الـ \"d\" العادي هو \"ز\" في الشمال و \"ي\" في الجنوب.",
+        "zh": "带横杠的 Đ 发英语“d”音。普通的 d 在北方发“z”音，在南方发“y”音。",
+        "fr": "Đ (barré) se prononce comme le « d » anglais. Le d simple se prononce « z » dans le nord et « y » dans le sud.",
+        "de": "Đ (mit Strich) ist englisches 'd'. Plain d ist 'z' im Norden und 'j' im Süden.",
+        "id": "Đ (dengan garis) adalah 'd' Inggris. 'd' biasa adalah 'z' di utara dan 'y' di selatan.",
+        "it": "Đ (con una barra) è la 'd' inglese. La 'd' semplice è 'z' al nord e 'y' al sud."
+      }
     },
     {
       "sound": "ư and ơ",
       "desc": "Unrounded vowels — like 'uh' but with your lips spread, not rounded.",
       "ex": "cơm",
-      "exPron": "kuhm"
+      "exPron": "kuhm",
+      "gl": {
+        "ar": "حروف العلة غير المدورة — مثل 'uh' ولكن بشفتين مفرودتين، لا مدورتين.",
+        "zh": "不圆唇元音——发音类似“uh”，但嘴唇要扁平张开，不要变圆。",
+        "fr": "Voyelles non arrondies : comme le son 'e' mais avec les lèvres étirées, pas arrondies.",
+        "de": "Unrunde Vokale – wie 'uh', aber mit gespreizten Lippen, nicht gerundeten.",
+        "id": "Vokal tak bulat — seperti bunyi 'uh' tetapi dengan bibir melebar, tidak membulat.",
+        "it": "Vocali non arrotondate — come 'uh' ma con le labbra distese, non arrotondate.",
+        "ja": "非円唇母音 — 「uh」のような音ですが、唇を丸めずに広げて発音します。"
+      }
     },
     {
       "sound": "ng / ngh",
       "desc": "Like the 'ng' in 'singer' — and it can START a word.",
       "ex": "ngon",
-      "exPron": "ngon"
+      "exPron": "ngon",
+      "gl": {
+        "ar": "مثل 'ng' في 'singer' — ويمكن أن تبدأ كلمة.",
+        "zh": "像“singer”中的“ng”——并且它可以作为词的开头。",
+        "fr": "Comme le 'ng' de 'singer' en anglais — et il peut COMMENCER un mot.",
+        "de": "Wie das 'ng' in 'Sänger' – und es kann am Wortanfang stehen.",
+        "id": "Seperti 'ng' dalam kata 'singer' — dan bisa berada di AWAL kata.",
+        "it": "Come la 'ng' in 'singer' — e può INIZIARE una parola.",
+        "ja": "「singer」の「ng」のような音で、語頭に来ることもあります。"
+      }
     },
     {
       "sound": "nh",
       "desc": "Like 'ny' in canyon.",
       "ex": "nhà",
-      "exPron": "nya"
+      "exPron": "nya",
+      "gl": {
+        "ar": "مثل 'ny' في canyon.",
+        "zh": "像“canyon”中的“ny”。",
+        "fr": "Comme le 'ny' de 'canyon'.",
+        "de": "Wie das 'ny' in 'Canyon'.",
+        "id": "Seperti 'ny' dalam kata 'canyon'.",
+        "it": "Come 'ny' in canyon.",
+        "ja": "「canyon」の「ny」のような音。"
+      }
     },
     {
       "sound": "x vs s",
       "desc": "x = 's'; s = 's' (north) or 'sh' (south).",
       "ex": "xe",
-      "exPron": "se"
+      "exPron": "se",
+      "gl": {
+        "ar": "حرف الـ \"x\" يُنطق \"س\"؛ وحرف الـ \"s\" يُنطق \"س\" (في الشمال) أو \"ش\" (في الجنوب).",
+        "zh": "x 发“s”音；s 在北方发“s”音，在南方发“sh”音。",
+        "fr": "x = « s » ; s = « s » (nord) ou « sh » (sud).",
+        "de": "x = 's'; s = 's' (Norden) oder 'sch' (Süden).",
+        "id": "x = 's'; s = 's' (utara) atau 'sh' (selatan).",
+        "it": "la 'x' è come la 's'; la 's' è come la 's' (nord) o 'sh' (sud)."
+      }
     },
     {
       "sound": "ch and tr",
       "desc": "ch = soft 'ch'; tr = a harder 'ch/tr'.",
       "ex": "cha",
-      "exPron": "cha"
+      "exPron": "cha",
+      "gl": {
+        "ar": "ch = 'تش' ناعمة؛ tr = 'تش/تر' أقسى.",
+        "zh": "ch = 软音“ch”；tr = 较硬的“ch/tr”音。",
+        "fr": "ch = 'tch' doux ; tr = 'tch/tr' plus dur.",
+        "de": "ch = weiches 'ch'; tr = ein härteres 'ch/tr'.",
+        "id": "ch = 'ch' lembut; tr = 'ch/tr' yang lebih keras.",
+        "it": "ch = 'ch' dolce; tr = una 'ch/tr' più dura.",
+        "ja": "chは柔らかい「チ」、trは硬い「チ/トゥル」。"
+      }
     },
     {
       "sound": "Final consonants",
       "desc": "Final p, t, c, ch are 'unreleased' — you stop the sound short.",
       "ex": "bánh mì",
-      "exPron": "bahn mee"
+      "exPron": "bahn mee",
+      "gl": {
+        "ar": "الحروف النهائية p, t, c, ch 'غير مطلقة' — توقف الصوت فجأة.",
+        "zh": "词尾的 p, t, c, ch 是“不送气”的——你短促地停止发音。",
+        "fr": "Les consonnes finales p, t, c, ch sont « non relâchées » — le son est coupé net.",
+        "de": "Auslautende p, t, c, ch werden nicht gelöst – der Ton wird abrupt gestoppt.",
+        "id": "Huruf mati akhir p, t, c, ch diucapkan tanpa pelepasan udara — bunyinya langsung dihentikan.",
+        "it": "Le finali p, t, c, ch sono 'non rilasciate' — si interrompe il suono bruscamente.",
+        "ja": "語尾の p, t, c, ch は『内破音（聞こえない破裂音）』です。音を途中で素早く止めます。"
+      }
     },
     {
       "sound": "a vs â vs ă",
       "desc": "a = long 'ah'; â = 'uh'; ă = a short, clipped 'ah'.",
       "ex": "cân",
-      "exPron": "kuhn"
+      "exPron": "kuhn",
+      "gl": {
+        "ar": "a = 'آه' طويلة؛ â = 'أهـ'؛ ă = 'آه' قصيرة ومقطوعة.",
+        "zh": "a = 长音“啊”；â = “呃”；ă = 短促的“啊”。",
+        "fr": "a = 'ah' long ; â = 'euh' ; ă = 'ah' court et sec.",
+        "de": "a = langes 'ah'; â = 'uh'; ă = ein kurzes, abgehacktes 'ah'.",
+        "id": "a = 'ah' panjang; â = 'uh'; ă = 'ah' pendek dan cepat.",
+        "it": "a = 'ah' lunga; â = 'uh'; ă = 'ah' breve e troncata.",
+        "ja": "a = 長い『アー』； â = 『ア』； ă = 短く区切る『ア』。"
+      }
     },
     {
       "sound": "Vowel-heavy",
       "desc": "Many words are one syllable built around a vowel + tone, so vowels carry the meaning.",
       "ex": "áo",
-      "exPron": "ow"
+      "exPron": "ow",
+      "gl": {
+        "ar": "العديد من الكلمات تتكون من مقطع لفظي واحد مبني حول حرف علة + نغمة، لذا تحمل حروف العلة المعنى.",
+        "zh": "许多词都是围绕一个元音和声调构成的一个音节，因此元音承载着意义。",
+        "fr": "De nombreux mots sont monosyllabiques, formés d'une voyelle + un ton ; ce sont donc les voyelles qui portent le sens.",
+        "de": "Viele Wörter sind einsilbig und bestehen aus einem Vokal + Ton, daher tragen die Vokale die Bedeutung.",
+        "id": "Banyak kata hanya terdiri dari satu suku kata yang dibangun dari vokal + nada, sehingga vokal membawa makna kata tersebut.",
+        "it": "Molte parole sono monosillabiche costruite attorno a una vocale + tono, quindi le vocali portano il significato.",
+        "ja": "多くの単語は「母音＋声調」からなる1音節で構成されているため、母音が意味を担っています。"
+      }
     }
   ],
   "classifiers": [],
@@ -4077,61 +4401,247 @@
       "topic": "The 6 tones",
       "detail": "Vietnamese has 6 tones; the tone mark changes the meaning entirely — ma, má, mà, mả, mã, mạ are six different words.",
       "ex": "ma / má / mà",
-      "exPron": "ma"
+      "exPron": "ma",
+      "gl": {
+        "ar": "النغمات الستة",
+        "zh": "六个声调",
+        "fr": "Les 6 tons",
+        "de": "Die 6 Töne",
+        "id": "6 nada",
+        "it": "I 6 toni",
+        "ja": "6つの声調"
+      },
+      "gl2": {
+        "ar": "الفيتنامية لديها 6 نغمات؛ علامة النغمة تغير المعنى بالكامل — ma, má, mà, mả, mã, mạ هي ست كلمات مختلفة.",
+        "zh": "越南语有6个声调；声调符号会完全改变词义——ma、má、mà、mả、mã、mạ 是六个完全不同的单词。",
+        "fr": "Le vietnamien possède 6 tons ; l'accent de ton change complètement le sens : ma, má, mà, mả, mã, mạ sont six mots différents.",
+        "de": "Vietnamesisch hat 6 Töne; die Tonmarkierung ändert die Bedeutung vollständig – ma, má, mà, mả, mã, mạ sind sechs verschiedene Wörter.",
+        "id": "Bahasa Vietnam memiliki 6 nada; tanda nada mengubah arti sepenuhnya — ma, má, mà, mả, mã, mạ adalah enam kata yang berbeda.",
+        "it": "Il vietnamita ha 6 toni; il segno tonale cambia completamente il significato — ma, má, mà, mả, mã, mạ sono sei parole diverse.",
+        "ja": "ベトナム語には6つの声調がある。声調記号が意味を完全に変える — ma, má, mà, mả, mã, mạ は6つの異なる単語である。"
+      }
     },
     {
       "topic": "Level (ngang)",
       "detail": "No mark — a flat, steady mid pitch.",
       "ex": "ma (ghost)",
-      "exPron": "ma"
+      "exPron": "ma",
+      "gl": {
+        "ar": "مستوى (ngang)",
+        "zh": "平调 (ngang)",
+        "fr": "Ton plat (ngang)",
+        "de": "Eben (ngang)",
+        "id": "Datar (ngang)",
+        "it": "Livello (ngang)",
+        "ja": "平らな声調（ngang）"
+      },
+      "gl2": {
+        "ar": "لا توجد علامة — نبرة متوسطة ثابتة ومستوية.",
+        "zh": "无标记——一个平稳的中音调。",
+        "fr": "Pas de signe — ton moyen, plat et stable.",
+        "de": "Kein Zeichen – eine flache, gleichmäßige mittlere Tonhöhe.",
+        "id": "Tanpa tanda — nada sedang yang datar dan stabil.",
+        "it": "Nessun segno — un tono medio, piatto e costante.",
+        "ja": "記号なし — 平らで安定した中音調。"
+      }
     },
     {
       "topic": "Rising (sắc)",
       "detail": "Acute mark ´ — the voice rises sharply.",
       "ex": "má (mother)",
-      "exPron": "ma (up)"
+      "exPron": "ma (up)",
+      "gl": {
+        "ar": "نبرة صاعدة (sắc)",
+        "zh": "升调 (sắc)",
+        "fr": "Montant (sắc)",
+        "de": "Steigend (sắc)",
+        "id": "Naik (sắc)",
+        "it": "Ascendente (sắc)",
+        "ja": "上声（sắc）"
+      },
+      "gl2": {
+        "ar": "علامة التشكيل الحادة ´ — الصوت يرتفع بحدة.",
+        "zh": "尖音符 ´ — 语调急剧上升。",
+        "fr": "Accent aigu ´ — la voix monte nettement.",
+        "de": "Akut-Akzent ´ — die Stimme steigt deutlich an.",
+        "hi": "तीव्र चिह्न ´ — आवाज़ तेजी से बढ़ती है।",
+        "id": "Tanda akut ´ — nada suara naik dengan tajam.",
+        "it": "Accento acuto ´ — la voce sale bruscamente.",
+        "ja": "鋭アクセント記号「´」 — 声のトーンが急に上がります。"
+      }
     },
     {
       "topic": "Falling (huyền)",
       "detail": "Grave mark ` — the voice falls low and smooth.",
       "ex": "mà (but)",
-      "exPron": "ma (down)"
+      "exPron": "ma (down)",
+      "gl": {
+        "ar": "نبرة هابطة (huyền)",
+        "zh": "降调 (huyền)",
+        "fr": "Descendant (huyền)",
+        "de": "Fallend (huyền)",
+        "id": "Nada turun (huyền)",
+        "it": "Tono discendente (huyền)",
+        "ja": "下がり調子（huyền）"
+      },
+      "gl2": {
+        "ar": "علامة النبرة المنخفضة ` — ينخفض الصوت بهدوء وسلاسة.",
+        "zh": "降调符号 ` ——声音低沉平滑。",
+        "fr": "Accent grave ` — la voix descend, basse et fluide.",
+        "de": "Gravis-Zeichen ` – die Stimme fällt tief und sanft ab.",
+        "id": "Tanda grave ` — nada suara turun rendah dan lembut.",
+        "it": "Accento grave ` — la voce scende bassa e morbida.",
+        "ja": "重音記号（`） — 声を低く、なめらかに下げます。"
+      }
     },
     {
       "topic": "Dipping (hỏi)",
       "detail": "Hook mark — dips down then rises back up.",
       "ex": "mả (tomb)",
-      "exPron": "ma (dip)"
+      "exPron": "ma (dip)",
+      "gl": {
+        "ar": "نبرة هابطة (hỏi)",
+        "zh": "下降声调 (hỏi)",
+        "fr": "Descendant-montant (hỏi)",
+        "de": "Fallend-steigend (hỏi)",
+        "id": "Nada turun-naik (hỏi)",
+        "it": "Tono discendente (hỏi)",
+        "ja": "問う声調（hỏi / 低く抑えてから上がる音）"
+      },
+      "gl2": {
+        "ar": "علامة الخطاف — تنخفض ثم ترتفع مرة أخرى.",
+        "zh": "钩形符号——先下降再上升。",
+        "fr": "Le crochet — descend puis remonte.",
+        "de": "Haken-Tonzeichen – fällt ab und steigt dann wieder an.",
+        "id": "Tanda kait — turun lalu naik kembali.",
+        "it": "Segno a uncino — scende e poi risale.",
+        "ja": "フックマーク（問符） — 音が一度下がってから再び上がります。"
+      }
     },
     {
       "topic": "Heavy (nặng)",
       "detail": "Dot below — short and low, cut off with a catch.",
       "ex": "mạ (seedling)",
-      "exPron": "ma (stop)"
+      "exPron": "ma (stop)",
+      "gl": {
+        "ar": "ثقيل (nặng)",
+        "zh": "重 (nặng)",
+        "fr": "Lourd (nặng)",
+        "de": "Schwer (nặng)",
+        "id": "Berat (nặng)",
+        "it": "Pesante (nặng)",
+        "ja": "重い（nặng）"
+      },
+      "gl2": {
+        "ar": "نقطة بالأسفل — قصيرة ومنخفضة، تُقطع بوقفة.",
+        "zh": "下方点——短促低沉，戛然而止。",
+        "fr": "Point en dessous — court et bas, coupé par un coup de glotte.",
+        "de": "Punkt darunter – kurz und tief, abrupt abgehackt.",
+        "id": "Titik di bawah — pendek dan rendah, diakhiri dengan sentakan (hambat glotal).",
+        "it": "Punto sotto — breve e basso, interrotto con un colpo di glottide.",
+        "ja": "下点（文字の下の点） — 短く低く、息を止めるようにして音を遮ります。"
+      }
     },
     {
       "topic": "No conjugation",
       "detail": "Verbs never change. Time uses đã (past), đang (now), sẽ (will).",
       "ex": "tôi sẽ đi",
-      "exPron": "toy seh dee"
+      "exPron": "toy seh dee",
+      "gl": {
+        "ar": "لا يوجد تصريف.",
+        "zh": "没有变位",
+        "fr": "Pas de conjugaison",
+        "de": "Keine Konjugation",
+        "id": "Tanpa konjugasi",
+        "it": "Nessuna coniugazione",
+        "ja": "活用なし"
+      },
+      "gl2": {
+        "ar": "الأفعال لا تتغير أبدًا. يُستخدم الزمن بـ đã (ماضٍ)، đang (الآن)، sẽ (سوف).",
+        "zh": "动词形式永远不变。时态使用 đã（过去）、đang（正在）、sẽ（将要）。",
+        "fr": "Les verbes ne changent jamais. Le temps utilise đã (passé), đang (présent continu), sẽ (futur).",
+        "de": "Verben ändern sich nie. Die Zeit verwendet đã (Vergangenheit), đang (jetzt), sẽ (werden).",
+        "id": "Kata kerja tidak pernah berubah. Waktu menggunakan đã (lampau), đang (sedang), sẽ (akan).",
+        "it": "I verbi non cambiano mai. Il tempo usa đã (passato), đang (ora), sẽ (futuro).",
+        "ja": "動詞は変化しない。時制は「đã (過去)」「đang (今)」「sẽ (だろう)」を使う。"
+      }
     },
     {
       "topic": "Classifiers",
       "detail": "Counting words go before nouns: con (animals), cái (objects), người (people).",
       "ex": "hai con chó",
-      "exPron": "hai kon chaw"
+      "exPron": "hai kon chaw",
+      "gl": {
+        "ar": "أدوات التصنيف",
+        "zh": "量词",
+        "fr": "Classificateurs",
+        "de": "Klassifikatoren",
+        "hi": "क्लासिफायर",
+        "id": "Kata penggolong",
+        "it": "Classificatori",
+        "ja": "助数詞"
+      },
+      "gl2": {
+        "ar": "كلمات العد تأتي قبل الأسماء: con (للحيوانات), cái (للأشياء), người (للأشخاص).",
+        "zh": "量词放在名词前面：con（动物），cái（物品），người（人）。",
+        "fr": "Les mots de mesure se placent avant les noms : con (animaux), cái (objets), người (personnes).",
+        "de": "Zählwörter stehen vor Substantiven: con (Tiere), cái (Gegenstände), người (Menschen).",
+        "hi": "गिनती शब्द संज्ञाओं से पहले आते हैं: कोन (जानवर), काई (वस्तुएं), न्गुई (लोग)।",
+        "id": "Kata bantu bilangan diletakkan sebelum kata benda: con (hewan), cái (benda), người (orang).",
+        "it": "Le parole di conteggio vanno prima dei nomi: con (animali), cái (oggetti), người (persone).",
+        "ja": "助数詞は名詞の前に置きます（例：con（動物）、cái（物）、người（人））。"
+      }
     },
     {
       "topic": "Adjective after noun",
       "detail": "Adjectives come AFTER the noun; order is Subject – Verb – Object.",
       "ex": "nhà đẹp",
-      "exPron": "nya dep"
+      "exPron": "nya dep",
+      "gl": {
+        "ar": "الصفة بعد الاسم",
+        "zh": "形容词在名词之后。",
+        "fr": "L'adjectif se place après le nom",
+        "de": "Adjektiv nach dem Nomen",
+        "hi": "संज्ञा के बाद विशेषण",
+        "id": "Kata sifat setelah kata benda",
+        "it": "Aggettivo dopo il nome",
+        "ja": "形容詞は名詞の後"
+      },
+      "gl2": {
+        "ar": "الصفات تأتي بعد الاسم؛ الترتيب هو الفاعل – الفعل – المفعول به.",
+        "zh": "形容词放在名词后面；语序是主语-谓语-宾语。",
+        "fr": "Les adjectifs se placent APRÈS le nom ; l'ordre est Sujet – Verbe – Objet.",
+        "de": "Adjektive stehen NACH dem Substantiv; die Satzstellung ist Subjekt – Verb – Objekt.",
+        "hi": "विशेषण संज्ञा के बाद आते हैं; क्रम है कर्ता – क्रिया – कर्म।",
+        "id": "Kata sifat diletakkan SETELAH kata benda; urutan kalimatnya adalah Subjek – Predikat – Objek.",
+        "it": "Gli aggettivi vengono DOPO il nome; l'ordine è Soggetto – Verbo – Oggetto.",
+        "ja": "形容詞は名詞の「後ろ」に置かれます。語順は 主語 － 動詞 － 目的語 です。"
+      }
     },
     {
       "topic": "Pronouns by relationship",
       "detail": "'You/I' depend on age: anh (older man), chị (older woman), em (younger).",
       "ex": "cảm ơn anh",
-      "exPron": "kahm uhn an"
+      "exPron": "kahm uhn an",
+      "gl": {
+        "ar": "الضمائر حسب العلاقة",
+        "zh": "按关系区分的代词",
+        "fr": "Pronoms selon la relation",
+        "de": "Pronomen je nach Beziehung",
+        "id": "Kata ganti berdasarkan hubungan",
+        "it": "Pronomi per relazione",
+        "ja": "関係性による代名詞の使い分け"
+      },
+      "gl2": {
+        "ar": "'أنت/أنا' تعتمد على العمر: anh (رجل أكبر)، chị (امرأة أكبر)، em (أصغر).",
+        "zh": "“你/我”取决于年龄：anh（年长男性），chị（年长女性），em（年幼者）。",
+        "fr": "Les pronoms dépendent de l'âge : anh (homme plus âgé), chị (femme plus âgée), em (plus jeune).",
+        "de": "„Du/Ich“ hängen vom Alter ab: anh (älterer Mann), chị (ältere Frau), em (jüngere Person).",
+        "hi": "'आप/मैं' उम्र पर निर्भर करते हैं: anh (बड़े पुरुष), chị (बड़ी महिला), em (छोटे)।",
+        "id": "Kata ganti 'Kamu/Saya' bergantung pada usia: anh (pria yang lebih tua), chị (wanita yang lebih tua), em (yang lebih muda).",
+        "it": "'Tu/Io' dipendono dall'età: anh (uomo più anziano), chị (donna più anziana), em (più giovane).",
+        "ja": "「You/I」は年齢によって異なります：anh (年上の男性), chị (年上の女性), em (年下)。"
+      }
     }
   ],
   "expressions": [
@@ -4538,7 +5048,7 @@
         "hi": "कितनी शर्म की बात है",
         "id": "Sayang sekali",
         "it": "Che vergogna",
-        "ja": "残念だ",
+        "ja": "なんて残念だ",
         "ko": "정말 안타깝네요",
         "pt": "Que pena",
         "ru": "Какая жалость",
@@ -4694,7 +5204,7 @@
         "hi": "स्वागत",
         "id": "Selamat datang",
         "it": "Benvenuto",
-        "ja": "いらっしゃいませ",
+        "ja": "ようこそ",
         "ko": "환영",
         "pt": "Bem-vindo",
         "ru": "Добро пожаловать",
@@ -5114,31 +5624,56 @@
       "en": "What's up? / what's going on?",
       "t": "Gì vậy?",
       "pron": "zee vay",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Ada apa? / Apa yang terjadi?",
+        "it": "Che c'è? / Cosa succede?",
+        "ja": "どうしたの？ / 何が起こってるの？"
+      }
     },
     {
       "en": "That's awesome!",
       "t": "Đỉnh vậy!",
       "pron": "ding vay",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Itu luar biasa!",
+        "it": "È fantastico!",
+        "ja": "すごいね！"
+      }
     },
     {
       "en": "Oh my god!",
       "t": "Trời ơi!",
       "pron": "choy oy",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Ya Tuhan!",
+        "it": "Oh mio Dio!",
+        "ja": "なんてこった！"
+      }
     },
     {
       "en": "Damn! / holy!",
       "t": "Vãi!",
       "pron": "vai",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Sial! / Astaga!",
+        "it": "Accidenti! / Santo cielo!",
+        "ja": "くそっ！ / マジか！"
+      }
     },
     {
       "en": "Get lost!",
       "t": "Cút đi!",
       "pron": "koot dee",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Menyingkirlah!",
+        "it": "Sparisci!",
+        "ja": "消え失せろ！"
+      }
     }
   ],
   "questions": [
@@ -5194,7 +5729,7 @@
         "hi": "बाथरूम कहां है?",
         "id": "Di mana kamar mandinya?",
         "it": "Dov'è il bagno?",
-        "ja": "化粧室はどこですか？",
+        "ja": "お手洗いはどこですか？",
         "ko": "화장실은 어디에 있나요?",
         "pt": "Onde fica o banheiro?",
         "ru": "Где здесь ванная комната?",
@@ -5233,7 +5768,7 @@
         "hi": "कहाँ है...?",
         "id": "Di mana...?",
         "it": "Dov'è...?",
-        "ja": "…はどこにありますか？",
+        "ja": "〜はどこですか？",
         "ko": "…는 어디에 있나요?",
         "pt": "Onde está...?",
         "ru": "Где находится...?",
@@ -5350,7 +5885,7 @@
         "hi": "ये वक़्त क्या है?",
         "id": "Jam berapa sekarang?",
         "it": "Che ora è?",
-        "ja": "今何時ですか？",
+        "ja": "何時ですか？",
         "ko": "지금 몇 시예요?",
         "pt": "Que horas são?",
         "ru": "Который сейчас час?",
@@ -5545,7 +6080,7 @@
         "hi": "मुझे टैक्सी कहां मिल सकती है?",
         "id": "Di mana saya bisa mendapatkan taksi?",
         "it": "Dove posso prendere un taxi?",
-        "ja": "タクシーはどこでつかまりますか？",
+        "ja": "タクシーはどこで捕まえられますか？",
         "ko": "택시는 어디서 탈 수 있나요?",
         "pt": "Onde posso pegar um táxi?",
         "ru": "Где я могу поймать такси?",
@@ -5584,7 +6119,7 @@
         "hi": "कृपया बिल दें?",
         "id": "Minta tagihannya?",
         "it": "Il conto, per favore?",
-        "ja": "お会計をお願いします。",
+        "ja": "お会計お願いしますか？",
         "ko": "계산서 주세요.",
         "pt": "A conta, por favor?",
         "ru": "Счёт, пожалуйста?",
@@ -5701,7 +6236,7 @@
         "hi": "तुम्हारा नाम क्या है?",
         "id": "Siapa namamu?",
         "it": "Come ti chiami?",
-        "ja": "あなたの名前は何ですか？",
+        "ja": "お名前は何ですか？",
         "ko": "이름이 뭐에요?",
         "pt": "Qual o seu nome?",
         "ru": "Как тебя зовут?",
@@ -5779,7 +6314,7 @@
         "hi": "बस स्टेशन कहाँ है?",
         "id": "Di mana stasiun busnya?",
         "it": "Dov'è la stazione degli autobus?",
-        "ja": "バスターミナルはどこですか？",
+        "ja": "バス停はどこですか？",
         "ko": "버스 정류장은 어디에 있나요?",
         "pt": "Onde fica a rodoviária?",
         "ru": "Где находится автовокзал?",
@@ -5857,7 +6392,7 @@
         "hi": "आपका क्या सुझाव हैं?",
         "id": "Apa yang kamu rekomendasikan?",
         "it": "Cosa mi consigli?",
-        "ja": "おすすめは何ですか？",
+        "ja": "何をおすすめしますか？",
         "ko": "추천 메뉴가 무엇인가요?",
         "pt": "O que você recomenda?",
         "ru": "Что вы порекомендуете?",

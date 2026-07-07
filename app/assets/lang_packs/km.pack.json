@@ -1020,7 +1020,7 @@
         "hi": "चावल / भोजन",
         "id": "nasi / makanan",
         "it": "riso / cibo",
-        "ja": "米/食品",
+        "ja": "米 / 食べ物",
         "ko": "쌀 / 음식",
         "pt": "arroz / comida",
         "ru": "рис / еда",
@@ -1220,7 +1220,7 @@
         "hi": "मुर्गा",
         "id": "ayam",
         "it": "pollo",
-        "ja": "チキン",
+        "ja": "鶏肉",
         "ko": "닭",
         "pt": "frango",
         "ru": "курица",
@@ -1420,7 +1420,7 @@
         "hi": "फल",
         "id": "buah",
         "it": "frutta",
-        "ja": "フルーツ",
+        "ja": "果物",
         "ko": "과일",
         "pt": "fruta",
         "ru": "фрукты",
@@ -1620,7 +1620,7 @@
         "hi": "सड़क गली",
         "id": "jalan / jalan raya",
         "it": "strada / via",
-        "ja": "道路／通り",
+        "ja": "道 / 通り",
         "ko": "도로/거리",
         "pt": "rua/estrada",
         "ru": "дорога / улица",
@@ -1780,7 +1780,7 @@
         "hi": "वहाँ",
         "id": "di sana",
         "it": "lì / là",
-        "ja": "そこには",
+        "ja": "そこに",
         "ko": "거기",
         "pt": "lá",
         "ru": "там",
@@ -2180,7 +2180,7 @@
         "hi": "चल देना",
         "id": "pergi",
         "it": "andare",
-        "ja": "持ち帰り",
+        "ja": "行く",
         "ko": "가다",
         "pt": "ir",
         "ru": "на дорогу",
@@ -2220,7 +2220,7 @@
         "hi": "आने के",
         "id": "datang",
         "it": "venire",
-        "ja": "近日公開",
+        "ja": "来る",
         "ko": "오다",
         "pt": "por vir",
         "ru": "придёт",
@@ -2340,7 +2340,7 @@
         "hi": "खरीदने के लिए",
         "id": "membeli",
         "it": "comprare",
-        "ja": "購入する",
+        "ja": "買う",
         "ko": "구매하다",
         "pt": "comprar",
         "ru": "купить",
@@ -2660,7 +2660,7 @@
         "hi": "मुर्गा",
         "id": "ayam",
         "it": "pollo",
-        "ja": "チキン",
+        "ja": "鶏肉",
         "ko": "닭",
         "pt": "frango",
         "ru": "курица",
@@ -2940,7 +2940,7 @@
         "hi": "मंदिर / पगोडा",
         "id": "kuil / pagoda",
         "it": "tempio / pagoda",
-        "ja": "寺院／仏塔",
+        "ja": "寺 / 仏塔",
         "ko": "사원/탑",
         "pt": "templo / pagode",
         "ru": "храм / пагода",
@@ -3051,111 +3051,311 @@
       "en": "beautiful / pretty",
       "t": "ស្អាត",
       "pron": "sa'at",
-      "ex": "ស្អាតណាស់"
+      "ex": "ស្អាតណាស់",
+      "gl": {
+        "id": "cantik / indah",
+        "it": "bello / carino",
+        "ja": "美しい／可愛い"
+      }
     },
     {
       "deck": "Slang",
       "en": "sweetheart / partner",
       "t": "សង្សារ",
       "pron": "song-saa",
-      "ex": "សង្សារខ្ញុំ"
+      "ex": "សង្សារខ្ញុំ",
+      "gl": {
+        "id": "sayang / pasangan",
+        "it": "tesoro / partner",
+        "ja": "恋人 / パートナー"
+      }
     },
     {
       "deck": "Slang",
       "en": "to share (social media)",
       "t": "ស៊ែ",
       "pron": "share",
-      "ex": "ស៊ែផុស"
+      "ex": "ស៊ែផុស",
+      "gl": {
+        "id": "berbagi (media sosial)",
+        "it": "condividere (social media)",
+        "ja": "（SNSで）シェアする"
+      }
     },
     {
       "deck": "Slang",
       "en": "no problem / it's fine",
       "t": "អត់អី",
       "pron": "ot ei",
-      "ex": "អត់អីទេ"
+      "ex": "អត់អីទេ",
+      "gl": {
+        "id": "tidak masalah / tidak apa-apa",
+        "it": "nessun problema / va bene",
+        "ja": "問題ない / 大丈夫"
+      }
     },
     {
       "deck": "Slang",
       "en": "very / a lot",
       "t": "ណាស់",
       "pron": "nas",
-      "ex": "ល្អណាស់"
+      "ex": "ល្អណាស់",
+      "gl": {
+        "id": "sangat / banyak",
+        "it": "molto / un sacco"
+      }
     },
     {
       "deck": "Slang",
       "en": "fine / well",
       "t": "សុខសប្បាយ",
       "pron": "sok-sa-bay",
-      "ex": "សុខសប្បាយទេ"
+      "ex": "សុខសប្បាយទេ",
+      "gl": {
+        "id": "baik / baik-baik saja",
+        "it": "bene",
+        "ja": "元気 / よく"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "you (rude)",
       "t": "ហែង",
       "pron": "haeng",
-      "ex": "ហែងទៅណា?"
+      "ex": "ហែងទៅណា?",
+      "gl": {
+        "id": "kau (kasar)",
+        "it": "tu (maleducato)"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "I / me (rude)",
       "t": "អញ",
       "pron": "anh",
-      "ex": "រឿងអញ"
+      "ex": "រឿងអញ",
+      "gl": {
+        "id": "Aku / saya (kasar)",
+        "it": "Io / me (maleducato)",
+        "ja": "俺 / 私 (失礼な言い方)"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "dumb / stupid",
       "t": "អាភ្លើ",
       "pron": "ah-pleu",
-      "ex": "អាភ្លើ!"
+      "ex": "អាភ្លើ!",
+      "gl": {
+        "id": "bodoh / tolol",
+        "it": "stupido / scemo",
+        "ja": "ばかな / 愚かな"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "shit / bullshit",
       "t": "អាចម៍",
       "pron": "ach",
-      "ex": "អាចម៍!"
+      "ex": "អាចម៍!",
+      "gl": {
+        "id": "sial / omong kosong",
+        "it": "merda / stronzate",
+        "ja": "くそ / たわごと"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "damn it",
       "t": "ចង្រៃ",
       "pron": "chang-rai",
-      "ex": "ចង្រៃយ៎!"
+      "ex": "ចង្រៃយ៎!",
+      "gl": {
+        "id": "sialan",
+        "it": "dannazione",
+        "ja": "くそっ！"
+      }
     }
   ],
   "culture": [
     {
       "topic": "The sampeah greeting",
-      "tip": "Greet with the 'sampeah' — palms pressed together at chest height with a slight bow. Higher hands and a deeper bow show more respect. A handshake is also fine with men."
+      "tip": "Greet with the 'sampeah' — palms pressed together at chest height with a slight bow. Higher hands and a deeper bow show more respect. A handshake is also fine with men.",
+      "gl": {
+        "ar": "تحية السامبياه",
+        "zh": "Sampeah 问候语",
+        "fr": "La salutation sampeah",
+        "de": "Der Sampeah-Gruß",
+        "id": "Sapaan sampeah",
+        "it": "Il saluto sampeah",
+        "ja": "サンペアの挨拶"
+      },
+      "gl2": {
+        "ar": "حيِّ بـ 'sampeah' — كفان مضمومتان عند مستوى الصدر مع انحناءة خفيفة. الأيدي المرتفعة والانحناءة الأعمق تظهر احترامًا أكبر. المصافحة مقبولة أيضًا مع الرجال.",
+        "zh": "用“sampeah”打招呼——双手合十于胸前，微微鞠躬。手举得越高，鞠躬越深，表示越尊重。与男士握手也可以。",
+        "fr": "Saluez avec le « sampeah » — paumes jointes à hauteur de poitrine avec une légère inclinaison. Des mains plus hautes et une inclinaison plus prononcée montrent plus de respect. Une poignée de main convient aussi avec les hommes.",
+        "de": "Grüße mit dem „Sampeah“ – die Handflächen auf Brusthöhe zusammengepresst mit einer leichten Verbeugung. Höhere Hände und eine tiefere Verbeugung zeigen mehr Respekt. Bei Männern ist auch ein Händedruck in Ordnung.",
+        "id": "Sapa dengan 'sampeah' — telapak tangan dirapatkan di dada dengan sedikit membungkuk. Tangan yang lebih tinggi dan bungkukan yang lebih dalam menunjukkan rasa hormat yang lebih besar. Berjabat tangan juga tidak apa-apa dengan pria.",
+        "it": "Saluta con il 'sampeah' — palmi premuti insieme all'altezza del petto con un leggero inchino. Mani più alte e un inchino più profondo mostrano più rispetto. Una stretta di mano va bene anche con gli uomini.",
+        "ja": "胸の高さで両手を合わせ、軽くお辞儀をする「サンプア（sampeah）」で挨拶しましょう。手を高く上げ、深くお辞儀をするほど、より深い敬意を表します。男性相手なら握手でも構いません。"
+      }
     },
     {
       "topic": "Respect monks",
-      "tip": "Monks are highly revered. Don't touch them; women should never hand anything directly to a monk. Dress modestly and remove shoes near temples."
+      "tip": "Monks are highly revered. Don't touch them; women should never hand anything directly to a monk. Dress modestly and remove shoes near temples.",
+      "gl": {
+        "ar": "احترام الرهبان",
+        "zh": "尊重僧侣",
+        "fr": "Respecter les moines",
+        "de": "Mönche respektieren",
+        "id": "Hormati biksu",
+        "it": "Rispetta i monaci",
+        "ja": "僧侶に敬意を払う"
+      },
+      "gl2": {
+        "ar": "الرهبان يحظون بتقدير كبير. لا تلمسهم؛ يجب ألا تسلم النساء أي شيء مباشرة لراهب. ارتدِ ملابس محتشمة واخلع حذائك بالقرب من المعابد.",
+        "zh": "僧侣备受尊敬。不要触碰他们；女性绝不应直接递东西给僧侣。穿着要端庄，并在寺庙附近脱鞋。",
+        "fr": "Les moines sont très respectés. Ne les touchez pas ; les femmes ne doivent jamais rien leur remettre directement. Habillez-vous de manière couvrante et retirez vos chaussures près des temples.",
+        "de": "Mönche werden sehr verehrt. Berühre sie nicht; Frauen sollten einem Mönch niemals etwas direkt überreichen. Kleide dich dezent und ziehe in Tempeln die Schuhe aus.",
+        "id": "Biksu sangat dihormati. Jangan menyentuh mereka; wanita tidak boleh menyerahkan apa pun secara langsung kepada biksu. Berpakaianlah dengan sopan dan lepaskan sepatu di dekat kuil.",
+        "it": "I monaci sono molto venerati. Non toccarli; le donne non dovrebbero mai consegnare nulla direttamente a un monaco. Vestiti modestamente e togli le scarpe vicino ai templi.",
+        "ja": "僧侶は非常に敬われています。体に触れてはいけません。特に女性は僧侶に直接物を手渡してはいけません。寺院の近くでは露出の少ない服装をし、靴を脱ぎましょう。"
+      }
     },
     {
       "topic": "Head and feet",
-      "tip": "The head is sacred — don't touch anyone's head, even children. The feet are lowest — never point your feet at people or Buddha images."
+      "tip": "The head is sacred — don't touch anyone's head, even children. The feet are lowest — never point your feet at people or Buddha images.",
+      "gl": {
+        "ar": "الرأس والقدمان",
+        "zh": "头部和脚部",
+        "fr": "Tête et pieds",
+        "de": "Kopf und Füße",
+        "id": "Kepala dan kaki",
+        "it": "Testa e piedi",
+        "ja": "頭と足"
+      },
+      "gl2": {
+        "ar": "الرأس مقدس — لا تلمس رأس أي شخص، حتى الأطفال. الأقدام هي الأدنى — لا توجه قدميك أبدًا نحو الناس أو تماثيل بوذا.",
+        "zh": "头部是神圣的——不要触摸任何人的头部，即使是小孩。脚是最低的——切勿将脚指向人或佛像。",
+        "fr": "La tête est sacrée — ne touchez la tête de personne, même celle des enfants. Les pieds sont la partie la plus basse — ne pointez jamais vos pieds vers des personnes ou des représentations de Bouddha.",
+        "de": "Der Kopf gilt als heilig – berühren Sie niemanden am Kopf, auch keine Kinder. Die Füße gelten als unrein – zeigen Sie niemals mit den Füßen auf Personen oder Buddha-Figuren.",
+        "id": "Kepala adalah bagian tubuh yang suci — jangan menyentuh kepala siapa pun, bahkan anak-anak. Kaki adalah bagian terendah — jangan pernah mengarahkan kaki Anda ke orang lain atau patung Buddha.",
+        "it": "La testa è sacra — non toccare la testa di nessuno, nemmeno dei bambini. I piedi sono la parte più bassa — non puntare mai i piedi verso persone o immagini di Buddha.",
+        "ja": "頭は神聖。子供であっても他人の頭に触れない。足は最も低い部分。人や仏像に足を向けない。"
+      }
     },
     {
       "topic": "Use the right hand",
-      "tip": "Give and receive with the right hand (or both hands) — especially money and gifts, and with elders."
+      "tip": "Give and receive with the right hand (or both hands) — especially money and gifts, and with elders.",
+      "gl": {
+        "ar": "استخدم اليد اليمنى",
+        "zh": "使用右手",
+        "fr": "Utiliser la main droite",
+        "de": "Benutze die rechte Hand",
+        "id": "Gunakan tangan kanan",
+        "it": "Usa la mano destra",
+        "ja": "右手を使う"
+      },
+      "gl2": {
+        "ar": "أعطِ واستقبل باليد اليمنى (أو بكلتا اليدين) — خاصة المال والهدايا، ومع كبار السن.",
+        "zh": "用右手（或双手）给予和接受——尤其是金钱和礼物，以及在长辈面前。",
+        "fr": "Donnez et recevez avec la main droite (ou les deux mains) — surtout l'argent et les cadeaux, et avec les aînés.",
+        "de": "Übergib und nimm Dinge mit der rechten Hand (oder beiden Händen) entgegen – besonders Geld und Geschenke sowie bei älteren Personen.",
+        "id": "Berikan dan terima dengan tangan kanan (atau kedua tangan) — terutama uang dan hadiah, serta kepada orang yang lebih tua.",
+        "it": "Dai e ricevi con la mano destra (o entrambe le mani) — specialmente denaro e regali, e con gli anziani.",
+        "ja": "特に目上の人とお金や贈り物の受け渡しをする際は、右手（または両手）を使いましょう。"
+      }
     },
     {
       "topic": "Keep calm",
-      "tip": "Stay calm and smiling. Raising your voice or showing anger makes everyone lose face and rarely helps."
+      "tip": "Stay calm and smiling. Raising your voice or showing anger makes everyone lose face and rarely helps.",
+      "gl": {
+        "ar": "حافظ على هدوئك",
+        "zh": "保持冷静",
+        "fr": "Restez calme",
+        "de": "Ruhig bleiben",
+        "id": "Tetap tenang",
+        "it": "Mantieni la calma",
+        "ja": "落ち着いて"
+      },
+      "gl2": {
+        "ar": "حافظ على هدوئك وابتسم. رفع صوتك أو إظهار الغضب يجعل الجميع يفقدون ماء الوجه ونادراً ما يساعد.",
+        "zh": "保持冷静和微笑。提高嗓门或表现出愤怒会让所有人丢面子，而且很少有帮助。",
+        "fr": "Restez calme et souriant. Hausser le ton ou montrer sa colère fait perdre la face à tout le monde et n'aide que rarement.",
+        "de": "Ruhig bleiben und lächeln. Lautwerden oder Wut zeigen führt bei allen Beteiligten zu Gesichtsverlust und hilft selten.",
+        "id": "Tetap tenang dan tersenyumlah. Meninggikan suara atau menunjukkan kemarahan membuat semua orang kehilangan muka dan jarang membantu.",
+        "it": "Mantieni la calma e sorridi. Alzare la voce o mostrare rabbia fa perdere la reputazione a tutti e raramente aiuta.",
+        "ja": "冷静に、笑顔を保ちましょう。大声を上げたり怒りを示したりすると、全員が面目を失い、解決にもつながりません。"
+      }
     },
     {
       "topic": "Bargaining",
-      "tip": "Haggle politely with a smile at markets and with tuk-tuks (agree the price first). Malls have fixed prices."
+      "tip": "Haggle politely with a smile at markets and with tuk-tuks (agree the price first). Malls have fixed prices.",
+      "gl": {
+        "ar": "المساومة",
+        "zh": "讨价还价",
+        "fr": "Négociation",
+        "de": "Feilschen",
+        "hi": "मोलभाव",
+        "id": "Tawar-menawar",
+        "it": "Contrattazione",
+        "ja": "値段交渉"
+      },
+      "gl2": {
+        "ar": "ساوم بلطف بابتسامة في الأسواق ومع عربات التوك توك (اتفق على السعر أولاً). المراكز التجارية لديها أسعار ثابتة.",
+        "zh": "在市场和乘坐嘟嘟车时，微笑着礼貌地讨价还价（先商定价格）。商场价格固定。",
+        "fr": "Marchandez poliment avec le sourire sur les marchés et avec les tuk-tuks (convenez d'abord du prix). Les centres commerciaux ont des prix fixes.",
+        "de": "Feilsche höflich und mit einem Lächeln auf Märkten und bei Tuk-Tuks (einige dich vorher auf den Preis). Einkaufszentren haben Festpreise.",
+        "id": "Tawarlah dengan sopan sambil tersenyum di pasar dan saat naik tuk-tuk (sepakati harga terlebih dahulu). Mal memiliki harga pas.",
+        "it": "Contratta educatamente con un sorriso ai mercati e con i tuk-tuk (concorda prima il prezzo). I centri commerciali hanno prezzi fissi.",
+        "ja": "市場やトゥクトゥクでは、笑顔で礼儀正しく価格交渉をしましょう（事前に価格を決めます）。ショッピングモールは定価です。"
+      }
     },
     {
       "topic": "Currency",
-      "tip": "Both Cambodian riel and US dollars are used everywhere; you'll often get change in a mix of both."
+      "tip": "Both Cambodian riel and US dollars are used everywhere; you'll often get change in a mix of both.",
+      "gl": {
+        "ar": "العملة",
+        "zh": "货币",
+        "fr": "Devise",
+        "de": "Währung",
+        "hi": "मुद्रा",
+        "id": "Mata uang",
+        "it": "Valuta",
+        "ja": "通貨"
+      },
+      "gl2": {
+        "ar": "يُستخدم الريال الكمبودي والدولار الأمريكي في كل مكان؛ غالبًا ما ستحصل على الباقي مزيجًا من الاثنين.",
+        "zh": "柬埔寨瑞尔和美元都普遍使用；你经常会收到两种货币混合的找零。",
+        "fr": "Le riel cambodgien et le dollar américain sont tous deux utilisés partout ; on vous rendra souvent la monnaie dans un mélange des deux.",
+        "de": "Sowohl kambodschanische Riel als auch US-Dollar werden überall akzeptiert; das Wechselgeld ist oft eine Mischung aus beidem.",
+        "hi": "कंबोडियन रिएल और अमेरिकी डॉलर दोनों हर जगह उपयोग किए जाते हैं; आपको अक्सर दोनों का मिश्रण मिलेगा।",
+        "id": "Riel Kamboja dan dolar AS sama-sama digunakan di mana-mana; Anda akan sering menerima kembalian dalam campuran kedua mata uang tersebut.",
+        "it": "Sia i riel cambogiani che i dollari USA sono usati ovunque; spesso riceverai il resto in un mix di entrambi.",
+        "ja": "カンボジアではリエルと米ドルの両方がどこでも使えます。お釣りは両方が混ざって返ってくることがよくあります。"
+      }
     },
     {
       "topic": "Tipping",
-      "tip": "Not traditionally required but appreciated — round up, or leave a dollar or two for good service."
+      "tip": "Not traditionally required but appreciated — round up, or leave a dollar or two for good service.",
+      "gl": {
+        "ar": "الإكرامية",
+        "zh": "小费",
+        "fr": "Le pourboire",
+        "de": "Trinkgeld",
+        "id": "Pemberian tip",
+        "it": "Brindare",
+        "ja": "チップ"
+      },
+      "gl2": {
+        "ar": "ليس مطلوبًا تقليديًا ولكنه محل تقدير — قرّب الفاتورة، أو اترك دولارًا أو اثنين مقابل الخدمة الجيدة.",
+        "zh": "传统上不要求，但会受到赞赏——可以凑整，或者为优质服务留一两美元。",
+        "fr": "Pas obligatoire traditionnellement mais apprécié — arrondissez ou laissez un dollar ou deux pour un bon service.",
+        "de": "Traditionell nicht erforderlich, aber gern gesehen – runde auf oder gib ein, zwei Dollar für guten Service.",
+        "id": "Secara tradisional tidak wajib tetapi dihargai — bulatkan nominalnya, atau tinggalkan satu atau dua dolar untuk pelayanan yang baik.",
+        "it": "Non tradizionalmente richiesto ma apprezzato — arrotonda, o lascia uno o due dollari per un buon servizio.",
+        "ja": "伝統的に必須ではありませんが、良いサービスに対しては端数を切り上げるか、1〜2ドル残すと喜ばれます。"
+      }
     }
   ],
   "pronunciation": [
@@ -3163,43 +3363,107 @@
       "sound": "No tones",
       "desc": "Unlike Thai or Vietnamese, Khmer has NO tones — a big relief. Meaning comes from the consonants and vowels.",
       "ex": "",
-      "exPron": ""
+      "exPron": "",
+      "gl": {
+        "ar": "بخلاف التايلاندية أو الفيتنامية، لا تحتوي الخميرية على نغمات — وهذا مريح جدًا. المعنى يأتي من الحروف الساكنة والمتحركة.",
+        "zh": "与泰语或越南语不同，高棉语没有声调——这让人轻松不少。词义由辅音和元音决定。",
+        "fr": "Contrairement au thaï ou au vietnamien, le khmer n'a AUCUN ton (un grand soulagement !). Le sens vient des consonnes et des voyelles.",
+        "de": "Im Gegensatz zum Thai oder Vietnamesischen hat Khmer KEINE Töne – eine große Erleichterung. Die Bedeutung kommt von den Konsonanten und Vokalen.",
+        "id": "Tidak seperti bahasa Thai atau Vietnam, bahasa Khmer TIDAK memiliki nada — sebuah kelegaan besar. Arti kata berasal dari konsonan dan vokalnya.",
+        "it": "A differenza del thailandese o del vietnamita, il khmer NON ha toni — un grande sollievo. Il significato deriva dalle consonanti e dalle vocali.",
+        "ja": "タイ語やベトナム語とは異なり、クメール語には声調がありません。これは大きな安心です。意味は子音と母音から来ます。"
+      }
     },
     {
       "sound": "Two consonant series",
       "desc": "Each vowel sound differs depending on whether the consonant is in the 'a-series' or 'o-series'. This is the core of Khmer reading.",
       "ex": "",
-      "exPron": ""
+      "exPron": "",
+      "gl": {
+        "ar": "يختلف كل صوت حرف علة حسب ما إذا كان الحرف الساكن ينتمي إلى 'سلسلة-أ' أو 'سلسلة-أو'. هذا هو جوهر قراءة اللغة الخميرية.",
+        "zh": "每个元音发音因辅音属于“a系列”或“o系列”而异。这是高棉语阅读的核心。",
+        "fr": "Chaque son de voyelle diffère selon que la consonne appartient à la « série a » ou à la « série o ». C'est la base de la lecture en khmer.",
+        "de": "Jeder Vokal klingt anders, je nachdem, ob der Konsonant zur „a-Reihe“ oder „o-Reihe“ gehört. Das ist der Kern des Khmer-Lesens.",
+        "id": "Setiap bunyi vokal berbeda-beda tergantung apakah konsonannya termasuk dalam 'seri-a' atau 'seri-o'. Ini adalah inti dari membaca bahasa Khmer.",
+        "it": "Ogni suono vocalico differisce a seconda che la consonante sia nella 'serie a' o nella 'serie o'. Questo è il fulcro della lettura Khmer.",
+        "ja": "子音が『aシリーズ』か『oシリーズ』かによって、それぞれの母音の響きが異なります。これがクメール語を読む上での核心です。"
+      }
     },
     {
       "sound": "Aspirated vs plain",
       "desc": "kh, ch, th, ph are 'breathy' (a puff of air); k, c, t, p are plain. The 'h' marks the puff.",
       "ex": "",
-      "exPron": ""
+      "exPron": "",
+      "gl": {
+        "ar": "kh, ch, th, ph أحرف 'نفسية' (مع نفخة هواء)؛ k, c, t, p أحرف عادية. الحرف 'h' يشير إلى النفخة.",
+        "zh": "kh、ch、th、ph 是“送气音”（带有一股气流）；k、c、t、p 是“不送气音”。字母“h”表示送气。",
+        "fr": "kh, ch, th, ph sont aspirés (un souffle d'air) ; k, c, t, p sont simples. Le « h » indique l'aspiration.",
+        "de": "kh, ch, th, ph sind 'hauchend' (ein Luftzug); k, c, t, p sind normal. Das 'h' markiert den Hauch.",
+        "id": "kh, ch, th, ph diucapkan dengan desah napas (hembusan udara); k, c, t, p diucapkan biasa. Huruf 'h' menandakan hembusan tersebut.",
+        "it": "kh, ch, th, ph sono 'aspirate' (un soffio d'aria); k, c, t, p sono semplici. La 'h' indica l'aspirazione."
+      }
     },
     {
       "sound": "Subscript consonants",
       "desc": "A second consonant can be written UNDER the first (a 'foot') to form a cluster — e.g. ស្ត, ្រ.",
       "ex": "",
-      "exPron": ""
+      "exPron": "",
+      "gl": {
+        "ar": "يمكن كتابة حرف ساكن ثانٍ تحت الأول ('قدم') لتشكيل مجموعة — مثال: ស្ត, ្រ.",
+        "zh": "第二个辅音可以写在第一个辅音的下方（一个“脚”），形成辅音丛 — 例如 ស្ត, ្រ。",
+        "fr": "Une deuxième consonne peut s'écrire SOUS la première (un « pied ») pour former un groupe consonantique — ex. ស្ត, ្រ.",
+        "de": "Ein zweiter Konsonant kann UNTER den ersten geschrieben werden (ein „Fuß“), um eine Konsonantenverbindung zu bilden – z. B. ស្ត, ្រ.",
+        "hi": "एक दूसरा व्यंजन क्लस्टर बनाने के लिए पहले के नीचे लिखा जा सकता है (एक 'पैर') — उदा. ស្ត, ្រ।",
+        "id": "Konsonan kedua dapat ditulis di BAWAH konsonan pertama (disebut 'kaki') untuk membentuk kluster — contoh: ស្ត, ្រ.",
+        "it": "Una seconda consonante può essere scritta SOTTO la prima (un 'piede') per formare un gruppo — es. ស្ត, ្រ.",
+        "ja": "子音の塊（重子音）を作るために、1つ目の子音の「下」に2つ目の子音（脚文字）を書くことができます（例：ស្ត, ្រ）。"
+      }
     },
     {
       "sound": "Final consonants",
       "desc": "Final stops (k, t, p) are unreleased — you stop short without a vowel after.",
       "ex": "",
-      "exPron": ""
+      "exPron": "",
+      "gl": {
+        "ar": "الوقفات النهائية (k, t, p) غير مطلقة — تتوقف فجأة دون حرف علة بعدها.",
+        "zh": "词尾的塞音 (k, t, p) 是不送气的——你短促地停止发音，后面没有元音。",
+        "fr": "Les occlusives finales (k, t, p) sont non relâchées — le son s'arrête net sans voyelle après.",
+        "de": "Auslautende Plosive (k, t, p) werden nicht gelöst – man stoppt abrupt ohne nachfolgenden Vokal.",
+        "id": "Konsonan letup akhir (k, t, p) diucapkan tanpa pelepasan udara — bunyinya langsung dihentikan tanpa ada vokal setelahnya.",
+        "it": "Le occlusive finali (k, t, p) sono non rilasciate — si interrompe bruscamente senza una vocale dopo.",
+        "ja": "語尾の閉鎖音（k, t, p）は内破音です。後ろに母音を伴わずに、音を素早く止めます。"
+      }
     },
     {
       "sound": "r often softens",
       "desc": "In casual speech the 'r' is often lightly tapped or nearly dropped.",
       "ex": "",
-      "exPron": ""
+      "exPron": "",
+      "gl": {
+        "ar": "في الكلام العادي، غالبًا ما يُنطق حرف 'r' بنقرة خفيفة أو يكاد يُسقط.",
+        "zh": "在非正式讲话中，“r”音通常轻弹或几乎省略。",
+        "fr": "Dans le langage familier, le 'r' est souvent légèrement battu ou presque omis.",
+        "de": "In der Umgangssprache wird das 'r' oft nur kurz angetippt oder fast weggelassen.",
+        "id": "Dalam percakapan santai, huruf 'r' sering kali diucapkan dengan ketukan ringan atau hampir tidak terdengar.",
+        "it": "Nel parlato informale la 'r' è spesso leggermente battuta o quasi omessa.",
+        "ja": "カジュアルな話し言葉では、「r」は軽く弾くように発音されるか、ほとんど脱落します。"
+      }
     },
     {
       "sound": "Inherent vowel",
       "desc": "A bare consonant already carries a built-in vowel ('â' in a-series, 'ô' in o-series).",
       "ex": "",
-      "exPron": ""
+      "exPron": "",
+      "gl": {
+        "ar": "الحرف الساكن العاري يحمل بالفعل حرف علة مدمج ('â' في سلسلة a، 'ô' في سلسلة o).",
+        "zh": "单个辅音本身就带有一个内置元音（a 系列中的“â”，o 系列中的“ô”）。",
+        "fr": "Une consonne seule porte déjà une voyelle inhérente (« â » dans la série a, « ô » dans la série o).",
+        "de": "Ein einzelner Konsonant enthält bereits einen eingebauten Vokal („â“ in der a-Reihe, „ô“ in der o-Reihe).",
+        "hi": "एक खाली व्यंजन पहले से ही एक अंतर्निहित स्वर ('â' a-श्रृंखला में, 'ô' o-श्रृंखला में) वहन करता है।",
+        "id": "Konsonan tunggal sudah membawa bunyi vokal bawaan ('â' pada seri-a, 'ô' pada seri-o).",
+        "it": "Una consonante nuda porta già una vocale incorporata ('â' nella serie a, 'ô' nella serie o).",
+        "ja": "単独の子音は、すでに内蔵された母音（a系列では「â」、o系列では「ô」）を持っています。"
+      }
     }
   ],
   "classifiers": [],
@@ -3208,49 +3472,197 @@
       "topic": "No verb tenses",
       "detail": "Verbs never change. Time is shown with helper words: នឹង (will), កំពុង (now), បាន (past).",
       "ex": "",
-      "exPron": ""
+      "exPron": "",
+      "gl": {
+        "ar": "لا توجد أزمنة للأفعال.",
+        "zh": "没有动词时态",
+        "fr": "Pas de temps verbaux",
+        "de": "Keine Zeitformen bei Verben",
+        "id": "Tidak ada kala (tenses) kata kerja",
+        "it": "Nessun tempo verbale",
+        "ja": "動詞の時制なし"
+      },
+      "gl2": {
+        "ar": "الأفعال لا تتغير أبدًا. يُشار إلى الزمن بكلمات مساعدة: នឹង (سوف)، កំពុង (الآن)، បាន (ماضٍ).",
+        "zh": "动词形式永远不变。时态通过助词表示：នឹង（将要）、កំពុង（正在）、បាន（过去）。",
+        "fr": "Les verbes ne changent jamais. Le temps est indiqué par des mots outils : នឹង (futur), កំពុង (présent continu), បាន (passé).",
+        "de": "Verben ändern sich nie. Die Zeit wird mit Hilfswörtern angezeigt: នឹង (werden), កំពុង (jetzt), បាន (Vergangenheit).",
+        "id": "Kata kerja tidak pernah berubah. Waktu ditunjukkan dengan kata bantu: នឹង (akan), កំពុង (sedang), បាន (lampau).",
+        "it": "I verbi non cambiano mai. Il tempo è mostrato con parole ausiliarie: នឹង (will), កំពុង (now), បាន (past).",
+        "ja": "動詞は変化しない。時制は助動詞「នឹង (だろう)」「កំពុង (今)」「បាន (過去)」で示される。"
+      }
     },
     {
       "topic": "No gender or 'the'",
       "detail": "No grammatical gender and no articles. Context carries the meaning.",
       "ex": "",
-      "exPron": ""
+      "exPron": "",
+      "gl": {
+        "ar": "لا يوجد جنس أو \"الـ\".",
+        "zh": "没有性别或 'the'",
+        "fr": "Pas de genre ni d'article défini",
+        "de": "Kein Geschlecht und kein Artikel",
+        "id": "Tanpa gender atau kata sandang 'the'",
+        "it": "Nessun genere o 'il/la'",
+        "ja": "性（ジェンダー）や「the」はなし"
+      },
+      "gl2": {
+        "ar": "لا يوجد جنس نحوي ولا أدوات تعريف/تنكير. السياق يحمل المعنى.",
+        "zh": "没有语法性别和冠词。语境承载意义。",
+        "fr": "Pas de genre grammatical ni d'articles. Le contexte donne le sens.",
+        "de": "Kein grammatikalisches Geschlecht und keine Artikel. Die Bedeutung ergibt sich aus dem Kontext.",
+        "id": "Tidak ada gender tata bahasa dan kata sandang. Makna ditentukan oleh konteks.",
+        "it": "Nessun genere grammaticale e nessun articolo. Il contesto veicola il significato.",
+        "ja": "文法上の性（ジェンダー）や冠詞はありません。文脈で意味を判断します。"
+      }
     },
     {
       "topic": "Word order SVO",
       "detail": "Subject – Verb – Object, like English.",
       "ex": "",
-      "exPron": ""
+      "exPron": "",
+      "gl": {
+        "ar": "ترتيب الكلمات (فاعل - فعل - مفعول به)",
+        "zh": "语序（SVO）",
+        "fr": "Ordre des mots SVO",
+        "de": "Wortstellung SVO",
+        "id": "Urutan kata SVO",
+        "it": "Ordine delle parole SVO",
+        "ja": "語順 SVO"
+      },
+      "gl2": {
+        "ar": "فاعل – فعل – مفعول به، مثل الإنجليزية.",
+        "zh": "主语 – 谓语 – 宾语，像英语一样。",
+        "fr": "Sujet – Verbe – Objet, comme en anglais.",
+        "de": "Subjekt – Verb – Objekt, wie im Englischen.",
+        "id": "Subjek – Kata Kerja – Objek, seperti bahasa Inggris.",
+        "it": "Soggetto – Verbo – Oggetto, come in inglese.",
+        "ja": "英語と同じく、主語 － 動詞 － 目的語の順です。"
+      }
     },
     {
       "topic": "Adjective after noun",
       "detail": "Adjectives come AFTER the noun they describe.",
       "ex": "",
-      "exPron": ""
+      "exPron": "",
+      "gl": {
+        "ar": "الصفة بعد الاسم",
+        "zh": "形容词在名词之后。",
+        "fr": "L'adjectif se place après le nom",
+        "de": "Adjektiv nach dem Nomen",
+        "hi": "संज्ञा के बाद विशेषण",
+        "id": "Kata sifat setelah kata benda",
+        "it": "Aggettivo dopo il nome",
+        "ja": "形容詞は名詞の後"
+      },
+      "gl2": {
+        "ar": "الصفات تأتي بعد الاسم الذي تصفه.",
+        "zh": "形容词放在所修饰名词的后面。",
+        "fr": "Les adjectifs se placent APRÈS le nom qu'ils qualifient.",
+        "de": "Adjektive stehen NACH dem Substantiv, das sie beschreiben.",
+        "hi": "विशेषण उस संज्ञा के बाद आते हैं जिसका वे वर्णन करते हैं।",
+        "id": "Kata sifat diletakkan SETELAH kata benda yang diterangkan.",
+        "it": "Gli aggettivi vengono DOPO il nome che descrivono.",
+        "ja": "形容詞は、修飾する名詞の「後ろ」に置かれます。"
+      }
     },
     {
       "topic": "Classifiers",
       "detail": "Counting uses a classifier after the number: number + classifier + noun.",
       "ex": "",
-      "exPron": ""
+      "exPron": "",
+      "gl": {
+        "ar": "أدوات التصنيف",
+        "zh": "量词",
+        "fr": "Classificateurs",
+        "de": "Klassifikatoren",
+        "hi": "क्लासिफायर",
+        "id": "Kata penggolong",
+        "it": "Classificatori",
+        "ja": "助数詞"
+      },
+      "gl2": {
+        "ar": "العد يستخدم أداة تصنيف بعد العدد: عدد + أداة تصنيف + اسم.",
+        "zh": "计数时，数字后面使用量词：数字 + 量词 + 名词。",
+        "fr": "Pour compter, on utilise un classificateur après le nombre : nombre + classificateur + nom.",
+        "de": "Beim Zählen wird ein Klassifikator nach der Zahl verwendet: Zahl + Klassifikator + Substantiv.",
+        "hi": "गिनती के लिए संख्या के बाद एक क्लासिफायर का उपयोग किया जाता है: संख्या + क्लासिफायर + संज्ञा।",
+        "id": "Penghitungan menggunakan kata penggolong setelah angka: angka + kata penggolong + kata benda.",
+        "it": "Il conteggio usa un classificatore dopo il numero: numero + classificatore + nome.",
+        "ja": "数を数えるときは、数字の後ろに助数詞を置きます（語順：数字 ＋ 助数詞 ＋ 名詞）。"
+      }
     },
     {
       "topic": "Politeness with baat / chaa",
       "detail": "Men end polite sentences with បាទ (baat), women with ចាស (chaa) — also meaning 'yes'.",
       "ex": "",
-      "exPron": ""
+      "exPron": "",
+      "gl": {
+        "ar": "التهذيب مع baat / chaa",
+        "zh": "使用 baat / chaa 的礼貌表达",
+        "fr": "Politesse avec baat / chaa",
+        "de": "Höflichkeit mit baat / chaa",
+        "id": "Kesopanan dengan baat / chaa",
+        "it": "Cortesia con baat / chaa",
+        "ja": "baat / chaa を使った丁寧な表現"
+      },
+      "gl2": {
+        "ar": "ينهي الرجال الجمل المهذبة بـ បាទ (baat)، والنساء بـ ចាស (chaa) — وتعني أيضًا 'نعم'.",
+        "zh": "男士用 បាទ (baat) 结束礼貌的句子，女士用 ចាស (chaa) 结束——两者也表示“是”。",
+        "fr": "Les hommes terminent les phrases polies par បាទ (baat), les femmes par ចាស (chaa) — qui signifient aussi 'oui'.",
+        "de": "Männer beenden höfliche Sätze mit បាទ (baat), Frauen mit ចាស (chaa) – was auch „Ja“ bedeutet.",
+        "id": "Pria mengakhiri kalimat sopan dengan បាទ (baat), wanita dengan ចាស (chaa) — yang juga berarti 'ya'.",
+        "it": "Gli uomini terminano le frasi educate con បាទ (baat), le donne con ចាស (chaa) — che significa anche 'sì'.",
+        "ja": "丁寧な文の結びとして、男性は「បាទ (baat)」、女性は「ចាស (chaa)」を使います（これらは「はい」という意味でもあります）。"
+      }
     },
     {
       "topic": "No spaces between words",
       "detail": "Khmer is written with spaces only between phrases, not every word — so reading takes practice.",
       "ex": "",
-      "exPron": ""
+      "exPron": "",
+      "gl": {
+        "ar": "لا توجد مسافات بين الكلمات.",
+        "zh": "词之间没有空格",
+        "fr": "Pas d'espaces entre les mots",
+        "de": "Keine Leerzeichen zwischen den Wörtern",
+        "id": "Tidak ada spasi di antara kata",
+        "it": "Nessuno spazio tra le parole",
+        "ja": "単語間にスペースなし"
+      },
+      "gl2": {
+        "ar": "تُكتب اللغة الخميرية بمسافات بين العبارات فقط، وليس بين كل كلمة — لذا تتطلب القراءة ممارسة.",
+        "zh": "高棉语只在短语之间使用空格，而不是每个词之间——所以阅读需要练习。",
+        "fr": "Le khmer s'écrit avec des espaces uniquement entre les phrases, pas entre chaque mot — la lecture demande donc de l'entraînement.",
+        "de": "Khmer wird nur mit Leerzeichen zwischen Phrasen geschrieben, nicht zwischen einzelnen Wörtern – das Lesen erfordert also Übung.",
+        "id": "Bahasa Khmer ditulis dengan spasi hanya di antara frasa, bukan di setiap kata — jadi membacanya butuh latihan.",
+        "it": "Il khmer è scritto con spazi solo tra le frasi, non tra ogni parola — quindi la lettura richiede pratica.",
+        "ja": "クメール語は単語ごとではなく、フレーズの間にのみスペースを空けて書かれるため、読むには練習が必要です。"
+      }
     },
     {
       "topic": "Pronouns by status",
       "detail": "The word for 'I/you' changes with age and respect, as in Thai.",
       "ex": "",
-      "exPron": ""
+      "exPron": "",
+      "gl": {
+        "ar": "الضمائر حسب المكانة",
+        "zh": "按地位区分的代词",
+        "fr": "Pronoms selon le statut",
+        "de": "Pronomen je nach Status",
+        "id": "Kata ganti berdasarkan status",
+        "it": "Pronomi per status",
+        "ja": "地位・身分による代名詞の使い分け"
+      },
+      "gl2": {
+        "ar": "تتغير كلمة \"أنا/أنت\" حسب العمر والاحترام، كما هو الحال في التايلاندية.",
+        "zh": "“我/你”的说法会随着年龄和尊敬程度而变化，就像泰语一样。",
+        "fr": "Les mots pour « je/tu » changent selon l'âge et le respect, comme en thaï.",
+        "de": "Die Wörter für „ich/du“ ändern sich je nach Alter und Respekt, wie im Thailändischen.",
+        "id": "Kata untuk 'saya/kamu' berubah tergantung usia dan rasa hormat, seperti dalam bahasa Thai.",
+        "it": "La parola per 'io/tu' cambia con l'età e il rispetto, come in thailandese.",
+        "ja": "「私/あなた」を表す言葉は、タイ語のように年齢や敬意によって変化します。"
+      }
     }
   ],
   "expressions": [
@@ -3345,7 +3757,7 @@
         "hi": "आपका बहुत-बहुत धन्यवाद",
         "id": "Terima kasih banyak",
         "it": "Grazie mille",
-        "ja": "どうもありがとうございます。",
+        "ja": "どうもありがとう",
         "ko": "매우 감사합니다",
         "pt": "Muito obrigado",
         "ru": "Большое спасибо",
@@ -3384,7 +3796,7 @@
         "hi": "हाँ आदमी)",
         "id": "Ya (pria)",
         "it": "Sì (uomo)",
-        "ja": "はい（男性）",
+        "ja": "はい（男性が使う）",
         "ko": "예 (남자)",
         "pt": "Sim (cara)",
         "ru": "Да (мужчина)",
@@ -3423,7 +3835,7 @@
         "hi": "हां (महिला)",
         "id": "Ya (wanita)",
         "it": "Sì (donna)",
-        "ja": "はい（女性）",
+        "ja": "はい（女性が使う）",
         "ko": "네 (여성)",
         "pt": "Sim (mulher)",
         "ru": "Да (женщина)",
@@ -3930,7 +4342,7 @@
         "hi": "स्वागत",
         "id": "Selamat datang",
         "it": "Benvenuto",
-        "ja": "いらっしゃいませ",
+        "ja": "ようこそ",
         "ko": "환영",
         "pt": "Bem-vindo",
         "ru": "Добро пожаловать",
@@ -3960,31 +4372,56 @@
       "en": "Hi / hello (casual)",
       "t": "សួស្តី",
       "pron": "suos-dey",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Hai / halo (santai)",
+        "it": "Ciao / Salve (informale)",
+        "ja": "やあ / こんにちは (カジュアル)"
+      }
     },
     {
       "en": "Cheers! (bump one)",
       "t": "តោះជល់មួយ",
       "pron": "taoh chol muoy",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Bersulang! (adu gelas)",
+        "it": "Salute! (brindisi)",
+        "ja": "乾杯！"
+      }
     },
     {
       "en": "Are you crazy?",
       "t": "ហែងឆ្កួតមែន?",
       "pron": "haeng chhkuot men",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Apa kamu gila?",
+        "it": "Sei pazzo?",
+        "ja": "正気か？ / 頭おかしいの？"
+      }
     },
     {
       "en": "Damn it!",
       "t": "ចង្រៃយ៎",
       "pron": "chang-rai yo",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Sialan!",
+        "it": "Maledizione!",
+        "ja": "ちくしょう！ / くそっ！"
+      }
     },
     {
       "en": "Go away!",
       "t": "ទៅអោយឆ្ងាយ",
       "pron": "tov aoy chhngay",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Pergi!",
+        "it": "Vattene!",
+        "ja": "あっち行け！"
+      }
     }
   ],
   "questions": [
@@ -4079,7 +4516,7 @@
         "hi": "कहाँ है...?",
         "id": "Di mana...?",
         "it": "Dov'è...?",
-        "ja": "…はどこにありますか？",
+        "ja": "〜はどこですか？",
         "ko": "…는 어디에 있나요?",
         "pt": "Onde está...?",
         "ru": "Где находится...?",
@@ -4235,7 +4672,7 @@
         "hi": "ये वक़्त क्या है?",
         "id": "Jam berapa sekarang?",
         "it": "Che ora è?",
-        "ja": "今何時ですか？",
+        "ja": "何時ですか？",
         "ko": "지금 몇 시예요?",
         "pt": "Que horas são?",
         "ru": "Который сейчас час?",
@@ -4313,7 +4750,7 @@
         "hi": "कृपया बिल दें",
         "id": "Minta tagihannya",
         "it": "Il conto, per favore",
-        "ja": "お会計をお願いします",
+        "ja": "お会計お願いします",
         "ko": "계산서 주세요",
         "pt": "A conta, por favor.",
         "ru": "Счёт, пожалуйста.",
@@ -4391,7 +4828,7 @@
         "hi": "तुम्हारा नाम क्या है?",
         "id": "Siapa namamu?",
         "it": "Come ti chiami?",
-        "ja": "あなたの名前は何ですか？",
+        "ja": "お名前は何ですか？",
         "ko": "이름이 뭐에요?",
         "pt": "Qual o seu nome?",
         "ru": "Как тебя зовут?",

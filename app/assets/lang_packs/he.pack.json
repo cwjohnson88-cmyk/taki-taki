@@ -1074,7 +1074,7 @@
         "hi": "मुर्गा",
         "id": "ayam",
         "it": "pollo",
-        "ja": "チキン",
+        "ja": "鶏肉",
         "ko": "닭",
         "pt": "frango",
         "ru": "курица",
@@ -1194,7 +1194,7 @@
         "hi": "पके हुए चावल",
         "id": "nasi",
         "it": "riso (cotto)",
-        "ja": "ご飯（炊いたもの）",
+        "ja": "ご飯",
         "ko": "밥 (익힌 것)",
         "pt": "arroz (cozido)",
         "ru": "рис (вареный)",
@@ -1834,7 +1834,7 @@
         "hi": "वहाँ",
         "id": "di sana",
         "it": "lì / là",
-        "ja": "そこには",
+        "ja": "そこに",
         "ko": "거기",
         "pt": "lá",
         "ru": "там",
@@ -2154,7 +2154,7 @@
         "hi": "शाम",
         "id": "malam",
         "it": "sera",
-        "ja": "夕方",
+        "ja": "夕方 / 晩",
         "ko": "저녁",
         "pt": "noite",
         "ru": "вечер",
@@ -2274,7 +2274,7 @@
         "hi": "चल देना",
         "id": "pergi",
         "it": "andare",
-        "ja": "持ち帰り",
+        "ja": "行く",
         "ko": "가다",
         "pt": "ir",
         "ru": "на дорогу",
@@ -2314,7 +2314,7 @@
         "hi": "आने के",
         "id": "datang",
         "it": "venire",
-        "ja": "近日公開",
+        "ja": "来る",
         "ko": "오다",
         "pt": "por vir",
         "ru": "придёт",
@@ -2514,7 +2514,7 @@
         "hi": "खरीदने के लिए",
         "id": "membeli",
         "it": "comprare",
-        "ja": "購入する",
+        "ja": "買う",
         "ko": "구매하다",
         "pt": "comprar",
         "ru": "купить",
@@ -2554,7 +2554,7 @@
         "hi": "जानने के",
         "id": "tahu",
         "it": "sapere / conoscere",
-        "ja": "知るために",
+        "ja": "知っている",
         "ko": "알다",
         "pt": "saber",
         "ru": "знать",
@@ -2714,7 +2714,7 @@
         "hi": "स्ट्रॉबेरी",
         "id": "stroberi",
         "it": "fragola",
-        "ja": "いちご",
+        "ja": "イチゴ",
         "ko": "딸기",
         "pt": "morango",
         "ru": "клубника",
@@ -2834,7 +2834,7 @@
         "hi": "अंगूर",
         "id": "anggur",
         "it": "uva",
-        "ja": "グレープ",
+        "ja": "ぶどう",
         "ko": "포도",
         "pt": "uva",
         "ru": "виноград",
@@ -3234,7 +3234,7 @@
         "hi": "मुर्गा",
         "id": "ayam",
         "it": "pollo",
-        "ja": "チキン",
+        "ja": "鶏肉",
         "ko": "닭",
         "pt": "frango",
         "ru": "курица",
@@ -3314,7 +3314,7 @@
         "hi": "साँप",
         "id": "ular",
         "it": "serpente",
-        "ja": "蛇",
+        "ja": "ヘビ",
         "ko": "뱀",
         "pt": "cobra",
         "ru": "змея",
@@ -3634,7 +3634,7 @@
         "hi": "मंदिर",
         "id": "kuil",
         "it": "tempio",
-        "ja": "寺",
+        "ja": "お寺",
         "ko": "절",
         "pt": "templo",
         "ru": "храм",
@@ -3822,146 +3822,308 @@
       "en": "cool / great / no problem",
       "t": "סבבה",
       "pron": "sa-BA-ba",
-      "ex": "הכל סבבה"
+      "ex": "הכל סבבה",
+      "gl": {
+        "id": "keren / hebat / tidak masalah",
+        "it": "figo / fantastico / nessun problema",
+        "ja": "かっこいい / 素晴らしい / 問題ない"
+      }
     },
     {
       "deck": "Slang",
       "en": "great / awesome",
       "t": "אחלה",
       "pron": "AKH-la",
-      "ex": "אחלה גבר"
+      "ex": "אחלה גבר",
+      "gl": {
+        "id": "hebat / luar biasa",
+        "it": "ottimo / fantastico",
+        "ja": "素晴らしい / すごい"
+      }
     },
     {
       "deck": "Slang",
       "en": "really / wow / no way",
       "t": "וואלה",
       "pron": "WA-la",
-      "ex": "וואלה?"
+      "ex": "וואלה?",
+      "gl": {
+        "id": "sungguh / wow / tidak mungkin",
+        "it": "davvero / wow / non è possibile",
+        "ja": "本当に / わあ / まさか"
+      }
     },
     {
       "deck": "Slang",
       "en": "cool",
       "t": "מגניב",
       "pron": "mag-NIV",
-      "ex": "זה מגניב"
+      "ex": "זה מגניב",
+      "gl": {
+        "id": "keren",
+        "it": "figo / bello",
+        "ja": "かっこいい"
+      }
     },
     {
       "deck": "Slang",
       "en": "let's go / come on",
       "t": "יאללה",
       "pron": "YA-la",
-      "ex": "יאללה, בוא"
+      "ex": "יאללה, בוא",
+      "gl": {
+        "id": "ayo / mari",
+        "it": "andiamo / dai"
+      }
     },
     {
       "deck": "Slang",
       "en": "bro (lit. my brother)",
       "t": "אח שלי",
       "pron": "akh she-LI",
-      "ex": "אח שלי!"
+      "ex": "אח שלי!",
+      "gl": {
+        "id": "bro (secara harfiah: saudaraku)",
+        "it": "fratello (lett. mio fratello)",
+        "ja": "兄弟（直訳：私の兄弟）"
+      }
     },
     {
       "deck": "Slang",
       "en": "dude / man",
       "t": "גבר",
       "pron": "GE-ver",
-      "ex": "תודה גבר"
+      "ex": "תודה גבר",
+      "gl": {
+        "id": "bung / kawan",
+        "it": "amico / uomo",
+        "ja": "おい / あんた"
+      }
     },
     {
       "deck": "Slang",
       "en": "amazing (lit. waste of time)",
       "t": "חבל על הזמן",
       "pron": "kha-VAL al ha-zman",
-      "ex": "חבל על הזמן"
+      "ex": "חבל על הזמן",
+      "gl": {
+        "id": "menakjubkan (secara harfiah: buang-buang waktu)",
+        "it": "incredibile (lett. spreco di tempo)",
+        "ja": "素晴らしい（直訳：時間の無駄）"
+      }
     },
     {
       "deck": "Slang",
       "en": "sweetie / dear",
       "t": "כפרה",
       "pron": "ka-PA-ra",
-      "ex": "כפרה עליך"
+      "ex": "כפרה עליך",
+      "gl": {
+        "id": "sayang / manis",
+        "it": "tesoro / caro/a",
+        "ja": "ダーリン / 愛しい人"
+      }
     },
     {
       "deck": "Slang",
       "en": "embarrassment / awkward",
       "t": "פדיחה",
       "pron": "fa-DI-kha",
-      "ex": "איזו פדיחה"
+      "ex": "איזו פדיחה",
+      "gl": {
+        "id": "rasa malu / canggung",
+        "it": "imbarazzo / imbarazzante",
+        "ja": "恥ずかしさ / 気まずい"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "dick / fuck",
       "t": "זין",
       "pron": "ZA-yin",
-      "ex": "על הזין שלי"
+      "ex": "על הזין שלי",
+      "gl": {
+        "id": "penis / persetan",
+        "it": "cazzo / fottiti",
+        "ja": "ちんちん / ふざけんな"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "shit",
       "t": "חרא",
       "pron": "KHA-ra",
-      "ex": "חרא!"
+      "ex": "חרא!",
+      "gl": {
+        "id": "sial",
+        "it": "merda",
+        "ja": "くそ"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "son of a bitch",
       "t": "בן זונה",
       "pron": "ben ZO-na",
-      "ex": "בן זונה"
+      "ex": "בן זונה",
+      "gl": {
+        "id": "anak jalang",
+        "it": "figlio di puttana",
+        "ja": "野郎"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "bastard / asshole",
       "t": "מניאק",
       "pron": "man-YAK",
-      "ex": "איזה מניאק"
+      "ex": "איזה מניאק",
+      "gl": {
+        "id": "bajingan / brengsek",
+        "it": "bastardo / stronzo",
+        "ja": "ろくでなし／嫌な奴"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "trash / scumbag",
       "t": "זבל",
       "pron": "ZE-vel",
-      "ex": "הוא זבל"
+      "ex": "הוא זבל",
+      "gl": {
+        "id": "sampah / bajingan",
+        "it": "spazzatura / feccia"
+      }
     },
     {
       "deck": "Slang · Vulgar",
       "en": "sucker / pushover",
       "t": "פראייר",
       "pron": "FRA-yer",
-      "ex": "אל תהיה פראייר"
+      "ex": "אל תהיה פראייר",
+      "gl": {
+        "id": "bodoh / mudah dimanfaatkan",
+        "it": "ingenuo / facile da manipolare",
+        "ja": "カモ / 騙されやすい人"
+      }
     }
   ],
   "culture": [
     {
       "topic": "Shabbat",
-      "tip": "The Jewish Sabbath runs from Friday sunset to Saturday nightfall. Many shops, restaurants and public transport (buses, trains) shut down, especially in Jerusalem; Tel Aviv stays livelier. Plan travel and groceries for Friday afternoon."
+      "tip": "The Jewish Sabbath runs from Friday sunset to Saturday nightfall. Many shops, restaurants and public transport (buses, trains) shut down, especially in Jerusalem; Tel Aviv stays livelier. Plan travel and groceries for Friday afternoon.",
+      "gl": {
+        "id": "Shabbat",
+        "it": "Shabbat",
+        "ja": "シャバット（安息日）"
+      },
+      "gl2": {
+        "id": "Sabat Yahudi berlangsung dari matahari terbenam hari Jumat hingga malam hari Sabtu. Banyak toko, restoran, dan transportasi umum (bus, kereta) yang tutup, terutama di Yerusalem; Tel Aviv tetap lebih ramai. Rencanakan perjalanan dan belanja bahan makanan Anda pada hari Jumat siang.",
+        "it": "Il sabato ebraico va dal tramonto di venerdì al calar della notte di sabato. Molti negozi, ristoranti e trasporti pubblici (autobus, treni) chiudono, specialmente a Gerusalemme; Tel Aviv rimane più vivace. Pianifica viaggi e spesa per il venerdì pomeriggio.",
+        "ja": "ユダヤ教の安息日は金曜日の日没から土曜日の夜まで。特にエルサレムでは、多くの店、レストラン、公共交通機関（バス、電車）が閉まる。テルアビブはより活気がある。旅行と買い物は金曜の午後に計画する。"
+      }
     },
     {
       "topic": "Shalom",
-      "tip": "'Shalom' means peace and works for both hello and goodbye. 'Lehitraot' is a more casual 'see you later'."
+      "tip": "'Shalom' means peace and works for both hello and goodbye. 'Lehitraot' is a more casual 'see you later'.",
+      "gl": {
+        "id": "Shalom",
+        "it": "Shalom",
+        "ja": "シャローム"
+      },
+      "gl2": {
+        "id": "'Shalom' berarti damai dan bisa digunakan untuk menyapa maupun berpamitan. 'Lehitraot' adalah ucapan santai untuk 'sampai jumpa lagi'.",
+        "it": "'Shalom' significa pace e funziona sia per 'ciao' che per 'arrivederci'. 'Lehitraot' è un 'a dopo' più informale.",
+        "ja": "「Shalom」は平和を意味し、「こんにちは」と「さようなら」の両方に使えます。「Lehitraot」はよりカジュアルな「またね」です。"
+      }
     },
     {
       "topic": "Direct communication",
-      "tip": "Israelis often speak bluntly and directly — it's called 'dugri' and isn't meant as rude. Frankness and interrupting are normal; don't take it personally."
+      "tip": "Israelis often speak bluntly and directly — it's called 'dugri' and isn't meant as rude. Frankness and interrupting are normal; don't take it personally.",
+      "gl": {
+        "id": "Komunikasi langsung",
+        "it": "Comunicazione diretta",
+        "ja": "率直なコミュニケーション"
+      },
+      "gl2": {
+        "id": "Orang Israel sering berbicara blak-blakan dan langsung — ini disebut 'dugri' dan tidak bermaksud kasar. Keterusterangan dan menyela adalah hal biasa; jangan dimasukkan ke dalam hati.",
+        "it": "Gli israeliani spesso parlano in modo schietto e diretto — si chiama 'dugri' e non è inteso come maleducazione. La franchezza e l'interruzione sono normali; non prenderla sul personale.",
+        "ja": "イスラエル人はしばしば率直で直接的な話し方をします。これは「ドゥグリ」と呼ばれ、失礼な意図はありません。率直さや会話に割り込むことは普通なので、個人的に受け止めないようにしましょう。"
+      }
     },
     {
       "topic": "Religious sites",
-      "tip": "At holy sites, dress modestly (covered shoulders and knees). Men cover their heads with a kippah at Jewish sites and the Western Wall; women may need a head covering at some sites. Removing shoes is not generally customary in Judaism."
+      "tip": "At holy sites, dress modestly (covered shoulders and knees). Men cover their heads with a kippah at Jewish sites and the Western Wall; women may need a head covering at some sites. Removing shoes is not generally customary in Judaism.",
+      "gl": {
+        "id": "Tempat ibadah",
+        "it": "Siti religiosi",
+        "ja": "宗教的な場所"
+      },
+      "gl2": {
+        "id": "Di tempat suci, berpakaianlah yang sopan (bahu dan lutut tertutup). Pria menutup kepala mereka dengan kippah di situs Yahudi dan Tembok Ratapan; wanita mungkin perlu penutup kepala di beberapa situs. Melepas sepatu umumnya bukan kebiasaan dalam ajaran Yahudi.",
+        "it": "Nei luoghi sacri, vestiti modestamente (spalle e ginocchia coperte). Gli uomini si coprono la testa con una kippah nei siti ebraici e al Muro Occidentale; le donne potrebbero aver bisogno di un copricapo in alcuni siti. Togliere le scarpe non è generalmente consuetudine nell'ebraismo.",
+        "ja": "聖地では、露出の少ない服装（肩と膝が隠れるもの）をしてください。ユダヤ教の聖地や「嘆きの壁」では男性はキッパで頭を覆い、一部の聖地では女性も頭を覆う必要があります。ユダヤ教では一般的に靴を脱ぐ習慣はありません。"
+      }
     },
     {
       "topic": "Kosher food",
-      "tip": "Many restaurants are kosher: meat and dairy are never mixed, and pork and shellfish are absent. Kosher places typically close for Shabbat. Tel Aviv has plenty of non-kosher options too."
+      "tip": "Many restaurants are kosher: meat and dairy are never mixed, and pork and shellfish are absent. Kosher places typically close for Shabbat. Tel Aviv has plenty of non-kosher options too.",
+      "gl": {
+        "id": "Makanan kosher",
+        "it": "Cibo kosher",
+        "ja": "コーシャフード（ユダヤ教の規定に沿った食事）"
+      },
+      "gl2": {
+        "id": "Banyak restoran menyajikan makanan kosher: daging dan produk susu tidak pernah dicampur, serta tidak ada daging babi dan kerang. Tempat makan kosher biasanya tutup saat Sabat. Tel Aviv juga memiliki banyak pilihan non-kosher.",
+        "it": "Molti ristoranti sono kosher: carne e latticini non sono mai mescolati, e maiale e frutti di mare sono assenti. I locali kosher di solito chiudono per lo Shabbat. Tel Aviv ha anche molte opzioni non-kosher.",
+        "ja": "多くのレストランがコーシャ（ユダヤ教の食事規定）に対応しています。肉と乳製品を混ぜることはなく、豚肉や甲殻類はありません。コーシャの店は通常、安息日（シャバット）に閉まります。テルアビブにはコーシャ以外の選択肢もたくさんあります。"
+      }
     },
     {
       "topic": "Tipping",
-      "tip": "Tipping about 10–12% is expected in sit-down restaurants and cafes. Check whether service is already included, and tip in cash when possible."
+      "tip": "Tipping about 10–12% is expected in sit-down restaurants and cafes. Check whether service is already included, and tip in cash when possible.",
+      "gl": {
+        "ar": "الإكرامية",
+        "zh": "小费",
+        "fr": "Le pourboire",
+        "de": "Trinkgeld",
+        "id": "Pemberian tip",
+        "it": "Brindare",
+        "ja": "チップ"
+      },
+      "gl2": {
+        "id": "Tip sekitar 10–12% biasanya diharapkan di restoran formal dan kafe. Periksa apakah biaya layanan sudah termasuk, dan berikan tip dalam bentuk tunai jika memungkinkan.",
+        "it": "Si prevede una mancia del 10-12% nei ristoranti e caffè con servizio al tavolo. Controlla se il servizio è già incluso e, se possibile, lascia la mancia in contanti.",
+        "ja": "シットダウンレストランやカフェでは、約10～12%のチップが期待されます。サービス料が含まれているか確認し、可能な場合は現金でチップを渡しましょう。"
+      }
     },
     {
       "topic": "Security checks",
-      "tip": "Bag checks and security guards at malls, stations and public buildings are routine and quick. It's normal — carry ID and be patient."
+      "tip": "Bag checks and security guards at malls, stations and public buildings are routine and quick. It's normal — carry ID and be patient.",
+      "gl": {
+        "id": "Pemeriksaan keamanan",
+        "it": "Controlli di sicurezza",
+        "ja": "保安検査"
+      },
+      "gl2": {
+        "id": "Pemeriksaan tas dan petugas keamanan di mal, stasiun, dan gedung umum adalah hal yang rutin dan cepat. Ini normal — bawalah kartu identitas dan bersabarlah.",
+        "it": "I controlli delle borse e le guardie di sicurezza nei centri commerciali, nelle stazioni e negli edifici pubblici sono di routine e veloci. È normale — porta un documento d'identità e sii paziente.",
+        "ja": "モール、駅、公共の建物での手荷物検査や警備員の配置は日常的で、すぐに終わります。一般的なことなので、身分証明書を携帯し、落ち着いて対応しましょう。"
+      }
     },
     {
       "topic": "Cafe and hummus culture",
-      "tip": "Israel has a strong cafe scene and hummus is a national staple — a 'hummusiya' serves fresh hummus, often with pita and salads. Casual, social, and everywhere."
+      "tip": "Israel has a strong cafe scene and hummus is a national staple — a 'hummusiya' serves fresh hummus, often with pita and salads. Casual, social, and everywhere.",
+      "gl": {
+        "id": "Budaya kafe dan hummus",
+        "it": "Cultura del caffè e dell'hummus",
+        "ja": "カフェとフムスの文化"
+      },
+      "gl2": {
+        "id": "Israel memiliki budaya kafe yang kuat dan hummus adalah makanan pokok nasional — sebuah 'hummusiya' menyajikan hummus segar, sering kali dengan roti pita dan salad. Santai, sosial, dan ada di mana-mana.",
+        "it": "Israele ha una vivace scena di caffè e l'hummus è un alimento base nazionale — una 'hummusiya' serve hummus fresco, spesso con pita e insalate. Informale, sociale e ovunque.",
+        "ja": "イスラエルには盛んなカフェ文化があり、フムスは国民食です。「フムシヤ」では、ピタパンやサラダと一緒に新鮮なフムスが提供されます。カジュアルで社交的、そして至る所にあります。"
+      }
     }
   ],
   "pronunciation": [
@@ -3969,73 +4131,131 @@
       "sound": "Right to left",
       "desc": "Hebrew is written and read from right to left.",
       "ex": "",
-      "exPron": ""
+      "exPron": "",
+      "gl": {
+        "id": "Bahasa Ibrani ditulis dan dibaca dari kanan ke kiri.",
+        "it": "L'ebraico si scrive e si legge da destra a sinistra.",
+        "ja": "ヘブライ語は右から左へと書き、読みます。"
+      }
     },
     {
       "sound": "ח and כ (kh)",
       "desc": "Both ח (khet) and כ without a dagesh make a raspy 'kh' from the throat, like the 'ch' in Scottish 'loch'.",
       "ex": "חלב",
-      "exPron": "kha-LAV"
+      "exPron": "kha-LAV",
+      "gl": {
+        "id": "Baik ח (khet) maupun כ tanpa dagesh menghasilkan bunyi serak 'kh' dari tenggorokan, seperti 'ch' dalam kata 'loch' bahasa Skotlandia.",
+        "it": "Sia ח (khet) che כ senza dagesh producono una 'kh' rauca dalla gola, come la 'ch' nello scozzese 'loch'.",
+        "ja": "ダゲッシュ（点）のない ח（ヘット）と כ の両方は、スコットランド語の「loch」の「ch」のように、喉から出すかすれた「kh」の音になります。"
+      }
     },
     {
       "sound": "ר (resh)",
       "desc": "A guttural 'r' made in the back of the throat, close to a French r — not a rolled or American r.",
       "ex": "רחוב",
-      "exPron": "re-KHOV"
+      "exPron": "re-KHOV",
+      "gl": {
+        "id": "Bunyi 'r' gutural yang dihasilkan di bagian belakang tenggorokan, mirip dengan r Prancis — bukan r bergetar atau r Amerika.",
+        "it": "Una 'r' gutturale prodotta nella parte posteriore della gola, vicina a una 'r' francese — non una 'r' arrotata o americana.",
+        "ja": "喉の奥で作られる喉音の「r」で、フランス語の r に近く、巻き舌やアメリカ英語の r とは異なります。"
+      }
     },
     {
       "sound": "ע and א",
       "desc": "In modern Israeli Hebrew, ע (ayin) and א (alef) are mostly silent — they just carry a vowel or a light glottal catch.",
       "ex": "עברית",
-      "exPron": "iv-REET"
+      "exPron": "iv-REET",
+      "gl": {
+        "id": "Dalam bahasa Ibrani Israel modern, ע (ayin) dan א (alef) sebagian besar senyap — keduanya hanya membawa vokal atau bunyi hambat glotal ringan.",
+        "it": "Nell'ebraico israeliano moderno, ע (ayin) e א (alef) sono per lo più silenti — portano solo una vocale o una leggera occlusiva glottidale.",
+        "ja": "現代イスラエル・ヘブライ語では、ע（アイン）とא（アレフ）はほとんど発音されず、母音のみを伴うか、軽い声門閉鎖音になります。"
+      }
     },
     {
       "sound": "ה (he)",
       "desc": "A light 'h' as in English 'hat'. It is often dropped in fast speech, especially at the end of a word.",
       "ex": "הר",
-      "exPron": "har"
+      "exPron": "har",
+      "gl": {
+        "id": "Bunyi 'h' lembut seperti pada kata 'hat' dalam bahasa Inggris. Sering kali luluh dalam percakapan cepat, terutama di akhir kata.",
+        "it": "Una 'h' leggera come nell'inglese 'hat'. Spesso viene omessa nel parlato veloce, specialmente alla fine di una parola.",
+        "ja": "英語の「hat」のような軽い「h」の音。早口では、特に語尾において省略されることがよくあります。"
+      }
     },
     {
       "sound": "צ (tsadi)",
       "desc": "Always pronounced 'ts', like the end of 'cats' — never a plain s or z.",
       "ex": "צהריים",
-      "exPron": "tso-ho-RA-yim"
+      "exPron": "tso-ho-RA-yim",
+      "gl": {
+        "id": "Selalu diucapkan 'ts', seperti akhiran kata 'cats' — tidak pernah hanya s atau z.",
+        "it": "Sempre pronunciato 'ts', come la fine di 'cats' — mai una semplice s o z.",
+        "ja": "常に「cats」の語尾のような「ts」と発音し、単なる「s」や「z」の音にはなりません。"
+      }
     },
     {
       "sound": "Dagesh: b/v",
       "desc": "The letter ב is 'b' with a dot (dagesh) inside and 'v' without it. The dot is usually not written in everyday text.",
       "ex": "בית / אביב",
-      "exPron": "BA-yit / a-VEEV"
+      "exPron": "BA-yit / a-VEEV",
+      "gl": {
+        "id": "Huruf ב dibaca 'b' jika ada titik (dagesh) di dalamnya, dan dibaca 'v' jika tanpa titik. Titik tersebut biasanya tidak ditulis dalam teks sehari-hari.",
+        "it": "La lettera ב è 'b' con un punto (dagesh) all'interno e 'v' senza. Il punto di solito non è scritto nel testo quotidiano.",
+        "ja": "文字בは、点（ダゲシュ）があると「b」、ないと「v」と発音される。この点は通常、日常の文章では書かれない。"
+      }
     },
     {
       "sound": "Dagesh: k/kh",
       "desc": "כ is 'k' with a dagesh and 'kh' without it. Its final form ך is always 'kh'.",
       "ex": "כלב / לך",
-      "exPron": "KE-lev / lekh"
+      "exPron": "KE-lev / lekh",
+      "gl": {
+        "id": "כ adalah 'k' dengan dagesh dan 'kh' tanpanya. Bentuk akhirnya ך selalu 'kh'.",
+        "it": "כ è 'k' con un dagesh e 'kh' senza. La sua forma finale ך è sempre 'kh'."
+      }
     },
     {
       "sound": "Dagesh: p/f",
       "desc": "פ is 'p' with a dagesh and 'f' without it. Its final form ף is always 'f'.",
       "ex": "פה / יפה",
-      "exPron": "pe / ya-FE"
+      "exPron": "pe / ya-FE",
+      "gl": {
+        "id": "פ adalah 'p' dengan dagesh dan 'f' tanpanya. Bentuk akhirnya ף selalu 'f'.",
+        "it": "פ è 'p' con un dagesh e 'f' senza. La sua forma finale ף è sempre 'f'."
+      }
     },
     {
       "sound": "Stress usually final",
       "desc": "Stress most often falls on the last syllable (milra), though many everyday and borrowed words stress an earlier one (mil'el).",
       "ex": "שלום",
-      "exPron": "sha-LOM"
+      "exPron": "sha-LOM",
+      "gl": {
+        "id": "Penekanan paling sering jatuh pada suku kata terakhir (milra), meskipun banyak kata sehari-hari dan kata serapan yang menekankan suku kata sebelumnya (mil'el).",
+        "it": "L'accento cade più spesso sull'ultima sillaba (milra), sebbene molte parole di uso comune e prestiti accentino una sillaba precedente (mil'el).",
+        "ja": "アクセントは最後の音節（ミルラ）に置かれることが最も多いですが、日常語や外来語の多くはそれより前の音節（ミルエル）に置かれます。"
+      }
     },
     {
       "sound": "Pure vowels",
       "desc": "There are five vowels — a, e, i, o, u — each pronounced cleanly and consistently, without English-style gliding.",
       "ex": "תודה",
-      "exPron": "to-DA"
+      "exPron": "to-DA",
+      "gl": {
+        "id": "Ada lima huruf vokal — a, e, i, o, u — masing-masing diucapkan dengan jelas dan konsisten, tanpa peluncuran suara (gliding) seperti dalam bahasa Inggris.",
+        "it": "Ci sono cinque vocali — a, e, i, o, u — ognuna pronunciata in modo pulito e coerente, senza le 'scivolate' all'inglese.",
+        "ja": "5つの母音（a, e, i, o, u）があり、それぞれ英語のような滑らかな発音ではなく、はっきりと一貫して発音されます。"
+      }
     },
     {
       "sound": "Unwritten vowels",
       "desc": "Everyday Hebrew is written without vowel marks (niqqud); you infer the vowels from the word. Signs and books for learners may add the dots.",
       "ex": "",
-      "exPron": ""
+      "exPron": "",
+      "gl": {
+        "id": "Bahasa Ibrani sehari-hari ditulis tanpa tanda vokal (niqqud); Anda menyimpulkan sendiri vokalnya dari kata tersebut. Papan petunjuk dan buku untuk pembelajar biasanya menambahkan tanda titik tersebut.",
+        "it": "L'ebraico quotidiano è scritto senza segni vocalici (niqqud); si deducono le vocali dalla parola. Segnali e libri per studenti possono aggiungere i punti.",
+        "ja": "日常のヘブライ語は母音記号（ニクード）なしで書かれるため、単語から母音を推測します。学習者向けの標識や本には、この点（記号）が付けられていることがあります。"
+      }
     }
   ],
   "classifiers": [],
@@ -4044,61 +4264,165 @@
       "topic": "Right to left",
       "detail": "Hebrew is written and read from right to left. Numbers, however, are written left to right.",
       "ex": "",
-      "exPron": ""
+      "exPron": "",
+      "gl": {
+        "ar": "من اليمين إلى اليسار",
+        "zh": "从右到左",
+        "fr": "De droite à gauche",
+        "de": "Von rechts nach links",
+        "id": "Kanan ke kiri",
+        "it": "Da destra a sinistra",
+        "ja": "右から左"
+      },
+      "gl2": {
+        "id": "Bahasa Ibrani ditulis dan dibaca dari kanan ke kiri. Namun, angka ditulis dari kiri ke kanan.",
+        "it": "L'ebraico si scrive e si legge da destra a sinistra. I numeri, tuttavia, si scrivono da sinistra a destra.",
+        "ja": "ヘブライ語は右から左へと書き、読みます。ただし、数字は左から右へと書きます。"
+      }
     },
     {
       "topic": "Root-and-pattern system",
       "detail": "Most words are built from a 3-consonant root (shoresh) slotted into vowel patterns. From k-t-b: katav (wrote), kotev (writing), miktav (letter).",
       "ex": "כתב / כותב / מכתב",
-      "exPron": "ka-TAV / ko-TEV / mikh-TAV"
+      "exPron": "ka-TAV / ko-TEV / mikh-TAV",
+      "gl": {
+        "id": "Sistem akar-dan-pola",
+        "it": "Sistema radice-e-schema",
+        "ja": "語根とパターンのシステム"
+      },
+      "gl2": {
+        "id": "Sebagian besar kata dibentuk dari akar kata 3 konsonan (shoresh) yang dimasukkan ke dalam pola vokal. Dari k-t-b: katav (menulis - lampau), kotev (menulis - sedang berlangsung), miktav (surat).",
+        "it": "La maggior parte delle parole è costruita da una radice di 3 consonanti (shoresh) inserita in schemi vocalici. Da k-t-b: katav (scrisse), kotev (scrivendo), miktav (lettera).",
+        "ja": "ほとんどの単語は、3つの子音からなる語根（ショレシュ）を母音パターンに当てはめて作られます。例えば、k-t-b からは、katav（書いた）、kotev（書いている）、miktav（手紙）などが作られます。"
+      }
     },
     {
       "topic": "Grammatical gender",
       "detail": "Every noun is masculine or feminine, with no neuter. Gender affects verbs, adjectives, and numbers that go with it. Feminine nouns often end in -a (ה) or -t (ת).",
       "ex": "ילד / ילדה",
-      "exPron": "YE-led / yal-DA"
+      "exPron": "YE-led / yal-DA",
+      "gl": {
+        "id": "Gender gramatikal",
+        "it": "Genere grammaticale",
+        "ja": "文法上の性"
+      },
+      "gl2": {
+        "id": "Setiap kata benda bergender maskulin atau feminin, tanpa gender netral. Gender memengaruhi kata kerja, kata sifat, dan angka yang menyertainya. Kata benda feminin sering kali berakhiran -a (ה) atau -t (ת).",
+        "it": "Ogni nome è maschile o femminile, senza neutro. Il genere influenza verbi, aggettivi e numeri che lo accompagnano. I nomi femminili spesso terminano in -a (ה) o -t (ת).",
+        "ja": "すべての名詞は男性名詞か女性名詞であり、中性名詞はありません。性別は、修飾する動詞、形容詞、数字に影響します。女性名詞は多くの場合 -a (ה) または -t (ת) で終わります。"
+      }
     },
     {
       "topic": "No 'to be' in present",
       "detail": "There is no present-tense 'is/are'. 'The house big' means 'the house is big'.",
       "ex": "הבית גדול",
-      "exPron": "ha-BA-yit ga-DOL"
+      "exPron": "ha-BA-yit ga-DOL",
+      "gl": {
+        "id": "Tanpa 'to be' dalam bentuk present",
+        "it": "Nessun 'essere' al presente.",
+        "ja": "現在形に「to be」動詞はない"
+      },
+      "gl2": {
+        "id": "Tidak ada kata kerja 'is/are' dalam present tense. 'The house big' berarti 'rumah itu besar'.",
+        "it": "Non c'è 'è/sono' al presente. 'La casa grande' significa 'la casa è grande'.",
+        "ja": "現在形の「is/are」はありません。「The house big」は「その家は大きい」を意味します。"
+      }
     },
     {
       "topic": "Definite article ה",
       "detail": "'The' is the prefix ha- (ה) attached to the front of the word; there is no 'a/an'.",
       "ex": "הבית",
-      "exPron": "ha-BA-yit"
+      "exPron": "ha-BA-yit",
+      "gl": {
+        "id": "Kata sandang definit ה",
+        "it": "Articolo determinativo ה",
+        "ja": "定冠詞 ה"
+      },
+      "gl2": {
+        "id": "'The' adalah awalan ha- (ה) yang ditempelkan di depan kata; tidak ada padanan untuk 'a/an'.",
+        "it": "'Il/La' è il prefisso ha- (ה) attaccato all'inizio della parola; non esiste 'un/una'.",
+        "ja": "「The」は単語の前に付く接頭辞 ha- (ה) です。「a/an」はありません。"
+      }
     },
     {
       "topic": "Verb agreement",
       "detail": "Verbs conjugate for gender, number and person. A man and a woman use different verb forms even for the same action.",
       "ex": "אני אוכל / אני אוכלת",
-      "exPron": "a-NEE o-KHEL / a-NEE o-KHE-let"
+      "exPron": "a-NEE o-KHEL / a-NEE o-KHE-let",
+      "gl": {
+        "id": "Kesesuaian kata kerja",
+        "it": "Accordo del verbo",
+        "ja": "動詞の一致"
+      },
+      "gl2": {
+        "id": "Kata kerja berkonjugasi berdasarkan gender, jumlah, dan persona. Laki-laki dan perempuan menggunakan bentuk kata kerja yang berbeda bahkan untuk tindakan yang sama.",
+        "it": "I verbi si coniugano per genere, numero e persona. Un uomo e una donna usano forme verbali diverse anche per la stessa azione.",
+        "ja": "動詞は性別、数、人称によって活用する。男性と女性は同じ行動でも異なる動詞の形を使う。"
+      }
     },
     {
       "topic": "Adjective agrees and follows",
       "detail": "Adjectives come after the noun and match its gender and number.",
       "ex": "בית גדול / דירה גדולה",
-      "exPron": "BA-yit ga-DOL / dee-RA gdo-LA"
+      "exPron": "BA-yit ga-DOL / dee-RA gdo-LA",
+      "gl": {
+        "id": "Kata sifat menyesuaikan dan diletakkan di belakang",
+        "it": "L'aggettivo concorda e segue",
+        "ja": "形容詞は名詞の後ろに置かれ、性・数に一致します"
+      },
+      "gl2": {
+        "id": "Kata sifat diletakkan setelah kata benda dan disesuaikan dengan gender serta jumlahnya.",
+        "it": "Gli aggettivi seguono il nome e concordano in genere e numero.",
+        "ja": "形容詞は名詞の後ろに置かれ、名詞の性・数に一致します。"
+      }
     },
     {
       "topic": "Possession with של",
       "detail": "Possession uses the word 'shel' (of): 'the book of me' = my book. 'My' can also attach as a suffix.",
       "ex": "הספר שלי",
-      "exPron": "ha-SE-fer she-LEE"
+      "exPron": "ha-SE-fer she-LEE",
+      "gl": {
+        "id": "Kepemilikan dengan של",
+        "it": "Possesso con של",
+        "ja": "של を使った所有表現"
+      },
+      "gl2": {
+        "id": "Kepemilikan menggunakan kata 'shel' (dari): 'buku dari saya' = buku saya. 'Saya' juga bisa ditempelkan sebagai akhiran.",
+        "it": "Il possesso usa la parola 'shel' (di): 'il libro di me' = il mio libro. 'Mio' può anche attaccarsi come suffisso.",
+        "ja": "所有を表すには「shel」（〜の）という単語を使い、「私を修飾する本」＝「私の本」のように表現します。また、「私の」を接尾辞として直接名詞に付けることもできます。"
+      }
     },
     {
       "topic": "Construct state (smichut)",
       "detail": "To join two nouns ('X of Y'), Hebrew puts them side by side in a bound form, sometimes changing the first word.",
       "ex": "בית ספר",
-      "exPron": "beyt SE-fer"
+      "exPron": "beyt SE-fer",
+      "gl": {
+        "id": "Status konstruk (smichut)",
+        "it": "Stato costrutto (smichut)",
+        "ja": "連鎖体（スミフート）"
+      },
+      "gl2": {
+        "id": "Untuk menggabungkan dua kata benda ('X dari Y'), bahasa Ibrani menempatkannya berdampingan dalam bentuk terikat, terkadang mengubah kata pertama.",
+        "it": "Per unire due nomi ('X di Y'), l'ebraico li mette affiancati in una forma legata, a volte cambiando la prima parola.",
+        "ja": "2つの名詞（「YのX」）を結合するには、ヘブライ語ではそれらを結合形で並べ、時には最初の単語が変化します。"
+      }
     },
     {
       "topic": "Plurals by gender",
       "detail": "Masculine plurals usually end in -im (ים), feminine plurals in -ot (ות).",
       "ex": "ספרים / דירות",
-      "exPron": "sfa-REEM / dee-ROT"
+      "exPron": "sfa-REEM / dee-ROT",
+      "gl": {
+        "id": "Bentuk jamak berdasarkan gender",
+        "it": "Plurali per genere",
+        "ja": "性別による複数形"
+      },
+      "gl2": {
+        "id": "Bentuk jamak maskulin biasanya berakhiran -im (ים), bentuk jamak feminin berakhiran -ot (ות).",
+        "it": "I plurali maschili di solito terminano in -im (ים), i plurali femminili in -ot (ות).",
+        "ja": "男性名詞の複数形は通常「-im (ים)」、女性名詞の複数形は「-ot (ות)」で終わります。"
+      }
     }
   ],
   "expressions": [
@@ -4508,7 +4832,7 @@
         "hi": "कितनी शर्म की बात है",
         "id": "Sayang sekali",
         "it": "Che vergogna",
-        "ja": "残念だ",
+        "ja": "なんて残念だ",
         "ko": "정말 안타깝네요",
         "pt": "Que pena",
         "ru": "Какая жалость",
@@ -4664,7 +4988,7 @@
         "hi": "स्वागत",
         "id": "Selamat datang",
         "it": "Benvenuto",
-        "ja": "いらっしゃいませ",
+        "ja": "ようこそ",
         "ko": "환영",
         "pt": "Bem-vindo",
         "ru": "Добро пожаловать",
@@ -5081,31 +5405,56 @@
       "en": "What's up? / how are you?",
       "t": "מה נשמע?",
       "pron": "ma nish-MA",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Ada apa? / Bagaimana kabarmu?",
+        "it": "Che c'è? / Come stai?",
+        "ja": "どうしたの？ / 元気？"
+      }
     },
     {
       "en": "It's all good / cool",
       "t": "סבבה",
       "pron": "sa-BA-ba",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Semuanya baik / keren",
+        "it": "Va tutto bene / Bello",
+        "ja": "全然大丈夫 / いいよ"
+      }
     },
     {
       "en": "Really?! / wow",
       "t": "וואלה?",
       "pron": "WA-la",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Benarkah?! / Wow",
+        "it": "Davvero?! / Wow",
+        "ja": "本当に？！ / うわー"
+      }
     },
     {
       "en": "Damn it! / shit!",
       "t": "חרא!",
       "pron": "KHA-ra",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Sialan! / Sial!",
+        "it": "Maledizione! / Merda!",
+        "ja": "ちくしょう！ / クソ！"
+      }
     },
     {
       "en": "Fuck off! / go to hell",
       "t": "לך תזדיין!",
       "pron": "lekh tiz-da-YEN",
-      "st": "verified"
+      "st": "verified",
+      "gl": {
+        "id": "Pergi sana! / Pergi ke neraka",
+        "it": "Vaffanculo! / Vai all'inferno",
+        "ja": "くたばれ！ / 地獄に落ちろ！"
+      }
     }
   ],
   "questions": [
@@ -5164,7 +5513,7 @@
         "hi": "बाथरूम कहां है?",
         "id": "Di mana kamar mandinya?",
         "it": "Dov'è il bagno?",
-        "ja": "化粧室はどこですか？",
+        "ja": "お手洗いはどこですか？",
         "ko": "화장실은 어디에 있나요?",
         "pt": "Onde fica o banheiro?",
         "ru": "Где здесь ванная комната?",
@@ -5203,7 +5552,7 @@
         "hi": "कहाँ है...?",
         "id": "Di mana...?",
         "it": "Dov'è...?",
-        "ja": "…はどこにありますか？",
+        "ja": "〜はどこですか？",
         "ko": "…는 어디에 있나요?",
         "pt": "Onde está...?",
         "ru": "Где находится...?",
@@ -5320,7 +5669,7 @@
         "hi": "ये वक़्त क्या है?",
         "id": "Jam berapa sekarang?",
         "it": "Che ora è?",
-        "ja": "今何時ですか？",
+        "ja": "何時ですか？",
         "ko": "지금 몇 시예요?",
         "pt": "Que horas são?",
         "ru": "Который сейчас час?",
@@ -5515,7 +5864,7 @@
         "hi": "मुझे टैक्सी कहां मिल सकती है?",
         "id": "Di mana saya bisa mendapatkan taksi?",
         "it": "Dove posso prendere un taxi?",
-        "ja": "タクシーはどこでつかまりますか？",
+        "ja": "タクシーはどこで捕まえられますか？",
         "ko": "택시는 어디서 탈 수 있나요?",
         "pt": "Onde posso pegar um táxi?",
         "ru": "Где я могу поймать такси?",
@@ -5554,7 +5903,7 @@
         "hi": "कृपया बिल दें?",
         "id": "Minta tagihannya?",
         "it": "Il conto, per favore?",
-        "ja": "お会計をお願いします。",
+        "ja": "お会計お願いしますか？",
         "ko": "계산서 주세요.",
         "pt": "A conta, por favor?",
         "ru": "Счёт, пожалуйста?",
@@ -5671,7 +6020,7 @@
         "hi": "तुम्हारा नाम क्या है?",
         "id": "Siapa namamu?",
         "it": "Come ti chiami?",
-        "ja": "あなたの名前は何ですか？",
+        "ja": "お名前は何ですか？",
         "ko": "이름이 뭐에요?",
         "pt": "Qual o seu nome?",
         "ru": "Как тебя зовут?",
@@ -5749,7 +6098,7 @@
         "hi": "बस स्टेशन कहाँ है?",
         "id": "Di mana stasiun busnya?",
         "it": "Dov'è la stazione degli autobus?",
-        "ja": "バスターミナルはどこですか？",
+        "ja": "バス停はどこですか？",
         "ko": "버스 정류장은 어디에 있나요?",
         "pt": "Onde fica a rodoviária?",
         "ru": "Где находится автовокзал?",
@@ -5827,7 +6176,7 @@
         "hi": "आपका क्या सुझाव हैं?",
         "id": "Apa yang kamu rekomendasikan?",
         "it": "Cosa mi consigli?",
-        "ja": "おすすめは何ですか？",
+        "ja": "何をおすすめしますか？",
         "ko": "추천 메뉴가 무엇인가요?",
         "pt": "O que você recomenda?",
         "ru": "Что вы порекомендуете?",
