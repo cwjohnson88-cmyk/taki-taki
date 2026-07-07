@@ -51,18 +51,19 @@ class SlangGlossTranslator implements Translator {
 
   static const String _edge = '¿¡!?.,:;"\'()[]…—-–«»।•*“”‘’';
 
-  static String _norm(String s) {
-    String t = s.trim().toLowerCase();
-    int a = 0, b = t.length;
-    while (a < b && _edge.contains(t[a])) {
+  static String _stripEdge(String s) {
+    int a = 0, b = s.length;
+    while (a < b && _edge.contains(s[a])) {
       a++;
     }
-    while (b > a && _edge.contains(t[b - 1])) {
+    while (b > a && _edge.contains(s[b - 1])) {
       b--;
     }
-    t = t.substring(a, b);
-    return t.replaceAll(RegExp(r'\s+'), ' ').trim();
+    return s.substring(a, b);
   }
+
+  static String _norm(String s) =>
+      _stripEdge(s.trim().toLowerCase()).replaceAll(RegExp(r'\s+'), ' ').trim();
 
   static String _base(String lang) =>
       lang.split(RegExp(r'[-_]')).first.toLowerCase();
@@ -93,8 +94,10 @@ class SlangGlossTranslator implements Translator {
     final Map<String, dynamic>? lex = _lex?[_base(source)];
     if (lex == null || lex.isEmpty) return engineOut;
     final String n = _norm(original);
-    final Set<String> tokens = n.split(' ').toSet();
-    final String padded = ' $n ';
+    // Strip punctuation OFF each token so "güey," still matches "güey".
+    final Set<String> tokens =
+        n.split(' ').map(_stripEdge).where((String t) => t.isNotEmpty).toSet();
+    final String padded = ' ${n.replaceAll(RegExp('[,;.!?]'), ' ')} ';
     final List<String> notes = <String>[];
     for (final MapEntry<String, dynamic> ent in lex.entries) {
       final String term = ent.key;
