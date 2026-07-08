@@ -813,7 +813,7 @@
         "id": "nasi",
         "it": "riso (cotto)",
         "ja": "ご飯",
-        "ko": "밥 (익힌 것)",
+        "ko": "밥",
         "pt": "arroz (cozido)",
         "ru": "рис (вареный)",
         "es": "arroz (cocido)",
@@ -853,7 +853,7 @@
         "id": "ayam",
         "it": "pollo",
         "ja": "鶏肉",
-        "ko": "닭",
+        "ko": "닭 / 치킨",
         "pt": "frango",
         "ru": "курица",
         "es": "pollo",
@@ -933,7 +933,7 @@
         "id": "telur",
         "it": "uovo",
         "ja": "卵",
-        "ko": "계란",
+        "ko": "달걀",
         "pt": "ovo",
         "ru": "яйцо",
         "es": "huevo",
@@ -1773,7 +1773,7 @@
         "id": "hari",
         "it": "giorno",
         "ja": "日",
-        "ko": "낮",
+        "ko": "하루 / 낮",
         "pt": "dia",
         "ru": "день",
         "es": "día",
@@ -2173,7 +2173,7 @@
         "id": "melihat",
         "it": "guardare / vedere",
         "ja": "見る",
-        "ko": "보다/보다",
+        "ko": "보다",
         "pt": "olhar / ver",
         "ru": "смотреть / видеть",
         "es": "mirar / ver",
@@ -2213,7 +2213,7 @@
         "id": "membeli",
         "it": "comprare",
         "ja": "買う",
-        "ko": "구매하다",
+        "ko": "사다",
         "pt": "comprar",
         "ru": "купить",
         "es": "comprar",
@@ -2293,7 +2293,7 @@
         "id": "adalah / berada",
         "it": "essere",
         "ja": "〜である",
-        "ko": "장차 ~ 가 되는",
+        "ko": "이다",
         "pt": "ser",
         "ru": "быть",
         "es": "ser",
@@ -2853,7 +2853,7 @@
         "id": "ikan",
         "it": "pesce",
         "ja": "魚",
-        "ko": "물고기",
+        "ko": "물고기 / 생선",
         "pt": "peixe",
         "ru": "рыба",
         "es": "pez",
@@ -2933,7 +2933,7 @@
         "id": "sapi",
         "it": "mucca",
         "ja": "牛",
-        "ko": "암소",
+        "ko": "소",
         "pt": "vaca",
         "ru": "корова",
         "es": "vaca",
@@ -2973,7 +2973,7 @@
         "id": "ayam",
         "it": "pollo",
         "ja": "鶏肉",
-        "ko": "닭",
+        "ko": "닭 / 치킨",
         "pt": "frango",
         "ru": "курица",
         "es": "pollo",
@@ -3373,7 +3373,7 @@
         "id": "kuil",
         "it": "tempio",
         "ja": "お寺",
-        "ko": "절",
+        "ko": "사원",
         "pt": "templo",
         "ru": "храм",
         "es": "templo",
@@ -3527,7 +3527,8 @@
       "gl": {
         "id": "luar biasa / jagoan",
         "it": "fantastico / tosto",
-        "ja": "すごい／いけてる"
+        "ja": "すごい／いけてる",
+        "ko": "멋진 / 끝내주는"
       }
     },
     {
@@ -3539,7 +3540,8 @@
       "gl": {
         "id": "bro / teman",
         "it": "fratello / amico",
-        "ja": "兄弟／相棒"
+        "ja": "兄弟／相棒",
+        "ko": "형제 / 친구"
       }
     },
     {
@@ -3551,7 +3553,8 @@
       "gl": {
         "id": "luar biasa / mengesankan",
         "it": "fantastico / impressionante",
-        "ja": "すごい／印象的な"
+        "ja": "すごい／印象的な",
+        "ko": "멋진 / 인상적인"
       }
     },
     {
@@ -3563,7 +3566,8 @@
       "gl": {
         "id": "bos / ahli",
         "it": "capo / esperto",
-        "ja": "上司／専門家"
+        "ja": "上司／専門家",
+        "ko": "상사 / 전문가"
       }
     },
     {
@@ -3575,7 +3579,8 @@
       "gl": {
         "id": "andal / sah",
         "it": "affidabile / legittimo",
-        "ja": "信頼できる / 本物"
+        "ja": "信頼できる / 本物",
+        "ko": "믿을 수 있는 / 합법적인"
       }
     },
     {
@@ -3586,7 +3591,9 @@
       "ex": "卧槽!",
       "gl": {
         "id": "wah / astaga (ringan)",
-        "it": "wow / oh mio Dio (leggero)"
+        "it": "wow / oh mio Dio (leggero)",
+        "ja": "うわー / マジで (軽い驚き)",
+        "ko": "세상에 / 이런 (약간)"
       }
     },
     {
@@ -3597,7 +3604,9 @@
       "ex": "她是学霸",
       "gl": {
         "id": "murid terbaik / jenius",
-        "it": "studente modello / genio"
+        "it": "studente modello / genio",
+        "ja": "優等生 / 秀才",
+        "ko": "모범생 / 브레인"
       }
     },
     {
@@ -3609,7 +3618,8 @@
       "gl": {
         "id": "orang lajang (lelucon)",
         "it": "persona single (scherzo)",
-        "ja": "独身者（冗談）"
+        "ja": "独身者（冗談）",
+        "ko": "독신자 (농담)"
       }
     },
     {
@@ -3620,7 +3630,9 @@
       "ex": "吃瓜群众",
       "gl": {
         "id": "menonton drama / bergosip",
-        "it": "guardare il dramma / spettegolare"
+        "it": "guardare il dramma / spettegolare",
+        "ja": "ドラマを見る / 噂話をする",
+        "ko": "드라마를 보다 / 뒷담화하다"
       }
     },
     {
@@ -3631,7 +3643,9 @@
       "ex": "我柠檬精了",
       "gl": {
         "id": "orang pencemburu",
-        "it": "persona gelosa"
+        "it": "persona gelosa",
+        "ja": "嫉妬深い人",
+        "ko": "질투심 많은 사람"
       }
     },
     {
@@ -3643,7 +3657,8 @@
       "gl": {
         "id": "GOAT / yang terbaik (yyds)",
         "it": "Il migliore di tutti i tempi / il migliore (yyds)",
-        "ja": "史上最高 / 最高 (yyds)"
+        "ja": "史上最高 / 最高 (yyds)",
+        "ko": "GOAT / 최고 (yyds)"
       }
     },
     {
@@ -3655,7 +3670,8 @@
       "gl": {
         "id": "benar-benar menakjubkan",
         "it": "assolutamente incredibile",
-        "ja": "まさに驚くべき"
+        "ja": "まさに驚くべき",
+        "ko": "정말 놀라운"
       }
     },
     {
@@ -3667,7 +3683,8 @@
       "gl": {
         "id": "terharu / terpukul",
         "it": "commosso / crollato",
-        "ja": "感動した / 感情的になった"
+        "ja": "感動した / 感情的になった",
+        "ko": "감동받은 / 감정이 북받친"
       }
     },
     {
@@ -3679,7 +3696,8 @@
       "gl": {
         "id": "terima kasih sarkastik",
         "it": "grazie sarcastico",
-        "ja": "皮肉な感謝"
+        "ja": "皮肉な感謝",
+        "ko": "비꼬는 감사"
       }
     },
     {
@@ -3691,7 +3709,8 @@
       "gl": {
         "id": "LMAO (xswl)",
         "it": "Sto morendo dal ridere (xswl)",
-        "ja": "爆笑 (xswl)"
+        "ja": "爆笑 (xswl)",
+        "ko": "ㅋㅋㅋ (xswl)"
       }
     },
     {
@@ -3703,7 +3722,8 @@
       "gl": {
         "id": "perlombaan tikus / kompetisi tanpa tujuan",
         "it": "corsa al successo / competizione inutile",
-        "ja": "ラットレース / 無意味な競争"
+        "ja": "ラットレース / 無意味な競争",
+        "ko": "쥐 경주 / 무의미한 경쟁"
       }
     },
     {
@@ -3715,7 +3735,8 @@
       "gl": {
         "id": "bermalas-malasan di tempat kerja",
         "it": "bigiare al lavoro / perdere tempo al lavoro",
-        "ja": "仕事のサボり"
+        "ja": "仕事のサボり",
+        "ko": "직장에서 빈둥거림"
       }
     },
     {
@@ -3727,7 +3748,8 @@
       "gl": {
         "id": "bagus! / kerja bagus (666)",
         "it": "bello! / ben fatto (666)",
-        "ja": "よくやった！ / お見事！（666）"
+        "ja": "よくやった！ / お見事！（666）",
+        "ko": "잘했어! / 수고했어! (666)"
       }
     },
     {
@@ -3739,7 +3761,8 @@
       "gl": {
         "id": "habis / permainan berakhir",
         "it": "finito / gioco finito",
-        "ja": "終わりだ / ゲームオーバー"
+        "ja": "終わりだ / ゲームオーバー",
+        "ko": "끝장난 / 게임 오버"
       }
     },
     {
@@ -3750,7 +3773,9 @@
       "ex": "芭比Q了",
       "gl": {
         "id": "kamu selesai / habis",
-        "it": "sei finito / bruciato"
+        "it": "sei finito / bruciato",
+        "ja": "終わりだ / 燃えた",
+        "ko": "너는 끝났어 / 망했어"
       }
     }
   ],
@@ -3765,7 +3790,8 @@
         "de": "Grüße",
         "id": "Salam",
         "it": "Saluti",
-        "ja": "挨拶"
+        "ja": "挨拶",
+        "ko": "인사말"
       },
       "gl2": {
         "ar": "\"你好\" (nǐ hǎo) تحية ودية. قد يسأل الناس أيضاً \"吃了吗؟\" (هل أكلت؟) — وهي تحية دافئة، وليست سؤالاً حرفياً.",
@@ -3773,7 +3799,9 @@
         "fr": "你好 (nǐ hǎo) est un salut amical. On peut aussi vous demander « 吃了吗 ? » (as-tu mangé ?) — une salutation chaleureuse, pas une question littérale.",
         "de": "你好 (nǐ hǎo) ist ein freundliches Hallo. Leute fragen vielleicht auch '吃了吗?' (Hast du gegessen?) – eine herzliche Begrüßung, keine wörtliche Frage.",
         "id": "你好 (nǐ hǎo) adalah sapaan ramah. Orang juga mungkin bertanya '吃了吗?' (sudah makan?) — sapaan hangat, bukan pertanyaan harfiah.",
-        "it": "你好 (nǐ hǎo) è un saluto amichevole. Le persone potrebbero anche chiedere '吃了吗?' (hai mangiato?) — un saluto caloroso, non una domanda letterale."
+        "it": "你好 (nǐ hǎo) è un saluto amichevole. Le persone potrebbero anche chiedere '吃了吗?' (hai mangiato?) — un saluto caloroso, non una domanda letterale.",
+        "ja": "你好 (nǐ hǎo) は友好的な挨拶です。人々は「吃了吗?」（ご飯食べた？）と尋ねることもあります — 文字通りの質問ではなく、温かい挨拶です。",
+        "ko": "니하오 (nǐ hǎo)는 다정한 인사입니다. 사람들은 '밥 먹었니?' (chī le ma?)라고 묻기도 하는데, 이는 문자 그대로의 질문이 아니라 따뜻한 인사입니다."
       }
     },
     {
@@ -3786,7 +3814,8 @@
         "de": "Zwei Hände",
         "id": "Dua tangan",
         "it": "Due mani",
-        "ja": "両手"
+        "ja": "両手",
+        "ko": "두 손"
       },
       "gl2": {
         "ar": "قدم واستقبل البطاقات والهدايا والمال بكلتا اليدين لإظهار الاحترام.",
@@ -3795,7 +3824,8 @@
         "de": "Überreiche und nimm Visitenkarten, Geschenke und Geld mit beiden Händen entgegen, um Respekt zu zeigen.",
         "id": "Berikan dan terima kartu, hadiah, serta uang dengan kedua tangan untuk menunjukkan rasa hormat.",
         "it": "Offri e ricevi carte, regali e denaro con due mani per mostrare rispetto.",
-        "ja": "敬意を示すため、名刺や贈り物、お金は両手で渡したり受け取ったりしましょう。"
+        "ja": "敬意を示すため、名刺や贈り物、お金は両手で渡したり受け取ったりしましょう。",
+        "ko": "존경을 표하기 위해 카드, 선물, 돈을 두 손으로 주고받아라."
       }
     },
     {
@@ -3808,7 +3838,8 @@
         "de": "Trinkgeld",
         "id": "Pemberian tip",
         "it": "Brindare",
-        "ja": "チップ"
+        "ja": "チップ",
+        "ko": "팁 주기"
       },
       "gl2": {
         "ar": "الإكرامية غير متوقعة بشكل عام في الصين القارية وقد تُرفض. الخدمة مشمولة.",
@@ -3817,7 +3848,8 @@
         "de": "In Festlandchina wird im Allgemeinen kein Trinkgeld erwartet und es kann sogar abgelehnt werden. Der Service ist inbegriffen.",
         "id": "Pemberian tip umumnya tidak diharapkan di Tiongkok daratan dan mungkin akan ditolak. Biaya layanan sudah termasuk.",
         "it": "La mancia generalmente non è prevista nella Cina continentale e potrebbe essere rifiutata. Il servizio è incluso.",
-        "ja": "中国本土では一般的にチップは期待されず、拒否されることもあります。サービス料は含まれています。"
+        "ja": "中国本土では一般的にチップは期待されず、拒否されることもあります。サービス料は含まれています。",
+        "ko": "중국 본토에서는 일반적으로 팁을 기대하지 않으며 거절될 수도 있습니다. 서비스 요금은 포함되어 있습니다."
       }
     },
     {
@@ -3830,7 +3862,8 @@
         "de": "Mobiles Bezahlen",
         "id": "Pembayaran seluler",
         "it": "Pagamento mobile",
-        "ja": "モバイル決済"
+        "ja": "モバイル決済",
+        "ko": "모바일 결제"
       },
       "gl2": {
         "ar": "الصين تعتمد بشكل كبير على الدفع غير النقدي — WeChat Pay و Alipay يُستخدمان في كل مكان. قد يكون التعامل بالنقد والبطاقات الأجنبية صعبًا؛ قم بإعداد الدفع عبر الهاتف المحمول إذا استطعت.",
@@ -3840,7 +3873,8 @@
         "hi": "चीन भारी रूप से कैशलेस है — वीचैट पे और अलीपे हर जगह उपयोग किए जाते हैं। नकदी और विदेशी कार्ड मुश्किल हो सकते हैं; यदि आप कर सकते हैं तो मोबाइल भुगतान सेट करें।",
         "id": "Tiongkok sangat bergantung pada sistem nontunai — WeChat Pay dan Alipay digunakan di mana-mana. Uang tunai dan kartu asing bisa sulit digunakan; siapkan pembayaran seluler jika memungkinkan.",
         "it": "La Cina è fortemente cashless — WeChat Pay e Alipay sono usati ovunque. Contanti e carte straniere possono essere difficili; configurate il pagamento mobile se potete.",
-        "ja": "中国は極めてキャッシュレス化が進んでおり、どこでもWeChat PayやAlipayが使われます。現金や海外のカードは使えないことがあるため、事前にモバイル決済を設定しておくのがおすすめです。"
+        "ja": "中国は極めてキャッシュレス化が進んでおり、どこでもWeChat PayやAlipayが使われます。現金や海外のカードは使えないことがあるため、事前にモバイル決済を設定しておくのがおすすめです。",
+        "ko": "중국은 현금 없는 사회가 매우 발달했습니다. 위챗 페이와 알리페이가 어디서나 사용됩니다. 현금과 해외 카드는 사용하기 어려울 수 있으니, 가능하다면 모바일 결제를 설정하세요."
       }
     },
     {
@@ -3853,7 +3887,8 @@
         "de": "Gesicht (面子)",
         "id": "Menjaga muka (面子)",
         "it": "Faccia (面子)",
-        "ja": "面子（メンツ）"
+        "ja": "面子（メンツ）",
+        "ko": "체면 (面子)"
       },
       "gl2": {
         "ar": "تجنب النقد العلني أو أي شيء يحرج شخصًا ('فقدان ماء الوجه'). حافظ على هدوئك وقدم المجاملات.",
@@ -3863,7 +3898,8 @@
         "hi": "सार्वजनिक आलोचना या कुछ भी जो किसी को शर्मिंदा करता है ('चेहरा खोना') से बचें। शांत रहें और प्रशंसा करें।",
         "id": "Hindari mengkritik di depan umum atau apa pun yang membuat seseorang malu ('kehilangan muka'). Tetaplah tenang dan berikan pujian.",
         "it": "Evita critiche pubbliche o qualsiasi cosa che possa mettere in imbarazzo qualcuno ('perdere la faccia'). Mantieni la calma e offri complimenti.",
-        "ja": "人前で他人を批判したり、恥をかかせたりする（「メンツを潰す」）行為は避けてください。冷静さを保ち、相手を褒めるようにしましょう。"
+        "ja": "人前で他人を批判したり、恥をかかせたりする（「メンツを潰す」）行為は避けてください。冷静さを保ち、相手を褒めるようにしましょう。",
+        "ko": "공개적인 비판이나 누군가를 당황하게 하는 것('체면을 잃게 하는 것')을 피하세요. 침착함을 유지하고 칭찬을 건네세요."
       }
     },
     {
@@ -3876,7 +3912,8 @@
         "de": "Glückszahlen",
         "id": "Angka keberuntungan",
         "it": "Numeri fortunati",
-        "ja": "ラッキーナンバー"
+        "ja": "ラッキーナンバー",
+        "ko": "행운의 숫자"
       },
       "gl2": {
         "ar": "8 هو رقم محظوظ (يبدو مثل 'ثروة')؛ 4 يتم تجنبه (يبدو مثل 'موت'). ستراه في الأسعار وطوابق المباني.",
@@ -3886,7 +3923,8 @@
         "hi": "8 भाग्यशाली है ( 'धन' जैसा लगता है); 4 से बचा जाता है ( 'मृत्यु' जैसा लगता है)। आप इसे कीमतों और भवन मंजिलों में देखेंगे।",
         "id": "Angka 8 membawa keberuntungan (terdengar seperti 'kemakmuran'); angka 4 dihindari (terdengar seperti 'kematian'). Anda akan sering melihatnya pada harga barang dan lantai gedung.",
         "it": "L'8 porta fortuna (suona come 'ricchezza'); il 4 è evitato (suona come 'morte'). Lo vedrai nei prezzi e nei piani degli edifici.",
-        "ja": "8は縁起が良い（「富」に似た音）とされ、4は避けられます（「死」に似た音）。価格や建物の階数でこれらを見かけるでしょう。"
+        "ja": "8は縁起が良い（「富」に似た音）とされ、4は避けられます（「死」に似た音）。価格や建物の階数でこれらを見かけるでしょう。",
+        "ko": "8은 행운을 가져다줍니다 ('부'와 발음이 비슷). 4는 피합니다 ('죽음'과 발음이 비슷). 가격이나 건물 층수에서 볼 수 있습니다."
       }
     },
     {
@@ -3899,7 +3937,8 @@
         "de": "Gemeinsames Essen",
         "id": "Makan bersama",
         "it": "Pasto condiviso",
-        "ja": "料理のシェア"
+        "ja": "料理のシェア",
+        "ko": "음식 공유 / 함께 식사하기"
       },
       "gl2": {
         "ar": "تُشارك الوجبات من أطباق مشتركة. دع الكبار أو المضيف يبدأون، وجرب قليلاً من كل شيء.",
@@ -3908,7 +3947,8 @@
         "de": "Gerichte werden geteilt. Lass Ältere oder den Gastgeber anfangen und probiere von allem ein bisschen.",
         "id": "Makanan disantap bersama dari piring komunal. Biarkan orang yang lebih tua atau tuan rumah memulai terlebih dahulu, dan cobalah sedikit dari setiap hidangan.",
         "it": "I pasti sono condivisi da piatti comuni. Lascia che gli anziani o l'ospite inizino, e prova un po' di tutto.",
-        "ja": "食事は大皿から取り分けて共有します。年長者やホストが食べ始めるのを待ち、すべての料理を少しずつ試してみましょう。"
+        "ja": "食事は大皿から取り分けて共有します。年長者やホストが食べ始めるのを待ち、すべての料理を少しずつ試してみましょう。",
+        "ko": "식사는 공동 접시에서 함께 나눕니다. 어른이나 주인이 먼저 시작하게 하고, 모든 음식을 조금씩 맛보세요."
       }
     },
     {
@@ -3921,7 +3961,8 @@
         "de": "Anstoßen",
         "id": "Bersulang",
         "it": "Brindare",
-        "ja": "乾杯"
+        "ja": "乾杯",
+        "ko": "건배하기"
       },
       "gl2": {
         "ar": "عند الشرب، أمسك كأسك أخفض قليلاً من كأس الأكبر سناً لإظهار الاحترام.",
@@ -3930,7 +3971,8 @@
         "de": "Beim Anstoßen halte dein Glas etwas tiefer als das eines Älteren, um Respekt zu zeigen.",
         "id": "Saat bersulang, pegang gelas Anda sedikit lebih rendah dari gelas orang yang lebih tua untuk menunjukkan rasa hormat.",
         "it": "Quando si brinda, tieni il bicchiere leggermente più in basso di quello di un anziano per mostrare rispetto.",
-        "ja": "乾杯するときは、年長者への敬意を示すため、自分のグラスを少し低く持つ。"
+        "ja": "乾杯するときは、年長者への敬意を示すため、自分のグラスを少し低く持つ。",
+        "ko": "건배할 때는 어른보다 잔을 약간 낮게 들어 존경을 표하세요."
       }
     }
   ],
@@ -3947,7 +3989,8 @@
         "de": "Mandarin hat 4 Töne + einen neutralen Ton. Dieselbe Silbe ändert je nach Ton ihre Bedeutung: mā (Mutter), má (Hanf), mǎ (Pferd), mà (schimpfen).",
         "id": "Bahasa Mandarin memiliki 4 nada + satu nada netral. Suku kata yang SAMA bisa berubah arti: mā (ibu), má (rami), mǎ (kuda), mà (memarahi).",
         "it": "Il mandarino ha 4 toni + uno neutro. La STESSA sillaba cambia significato: mā (madre), má (canapa), mǎ (cavallo), mà (sgridare).",
-        "ja": "中国語（普通話）には4つの声調（四声）と軽声があります。同じ音節でも声調によって意味が変わります：mā（母）、má（麻）、mǎ（馬）、mà（叱る）。"
+        "ja": "中国語（普通話）には4つの声調（四声）と軽声があります。同じ音節でも声調によって意味が変わります：mā（母）、má（麻）、mǎ（馬）、mà（叱る）。",
+        "ko": "만다린어는 4개의 성조와 중성 성조가 있습니다. 같은 음절이라도 성조에 따라 의미가 달라집니다: mā (엄마), má (삼), mǎ (말), mà (꾸짖다)."
       }
     },
     {
@@ -3962,7 +4005,8 @@
         "de": "flach)",
         "id": "datar)",
         "it": "piatto)",
-        "ja": "平らな）"
+        "ja": "平らな）",
+        "ko": "평평한)"
       }
     },
     {
@@ -3977,7 +4021,8 @@
         "de": "Stimme steigt an, wie bei der Frage 'hä?'.",
         "id": "Suara naik, seperti bertanya 'hah?'.",
         "it": "La voce sale, come a chiedere 'eh?'.",
-        "ja": "声が上がる、「え？」と尋ねるように。"
+        "ja": "声が上がる、「え？」と尋ねるように。",
+        "ko": "'응?' 하고 묻는 것처럼 목소리가 올라갑니다."
       }
     },
     {
@@ -3992,7 +4037,8 @@
         "de": "Stimme fällt ab und kommt dann wieder hoch.",
         "id": "Suara turun lalu naik kembali.",
         "it": "La voce scende e poi risale.",
-        "ja": "声が下がってからまた上がる。"
+        "ja": "声が下がってからまた上がる。",
+        "ko": "목소리가 내려갔다가 다시 올라옵니다."
       }
     },
     {
@@ -4007,7 +4053,8 @@
         "de": "Stimme fällt scharf ab, wie ein fester Befehl.",
         "id": "Suara turun dengan tajam, seperti perintah yang tegas.",
         "it": "La voce cala bruscamente, come un comando fermo.",
-        "ja": "声が鋭く下がる、強い命令のように。"
+        "ja": "声が鋭く下がる、強い命令のように。",
+        "ko": "단호한 명령처럼 목소리가 급격히 떨어집니다."
       }
     },
     {
@@ -4022,7 +4069,8 @@
         "de": "Pinyin schreibt Mandarin-Laute mit dem lateinischen Alphabet – lerne es, und du kannst jede Aussprache lesen.",
         "id": "Pinyin mengeja bunyi bahasa Mandarin dengan alfabet Latin — pelajari ini dan Anda akan bisa membaca pelafalan apa pun.",
         "it": "Il Pinyin scrive i suoni del mandarino con l'alfabeto latino — imparalo e potrai leggere qualsiasi pronuncia.",
-        "ja": "ピンインは中国語（北京語）の発音をラテンアルファベットで表記したものです。これを覚えれば、どんな発音でも読めるようになります。"
+        "ja": "ピンインは中国語（北京語）の発音をラテンアルファベットで表記したものです。これを覚えれば、どんな発音でも読めるようになります。",
+        "ko": "병음은 라틴 알파벳으로 중국어 발음을 표기한다 — 이것을 배우면 어떤 발음이든 읽을 수 있다."
       }
     },
     {
@@ -4037,7 +4085,8 @@
         "de": "q ≈ 'ch' (Wange), x ≈ 'sh' (Schaf); zh/ch/sh sind retroflex (Zunge nach hinten gerollt).",
         "id": "q ≈ 'ch' (cheek), x ≈ 'sh' (sheep); zh/ch/sh adalah retrofleks (lidah ditekuk ke belakang).",
         "it": "q ≈ 'ch' (cheek), x ≈ 'sh' (sheep); zh/ch/sh sono retroflesse (lingua piegata all'indietro).",
-        "ja": "q ≈ 'ch'（cheek）、x ≈ 'sh'（sheep）；zh/ch/shはそり舌音（舌を後ろに巻く）。"
+        "ja": "q ≈ 'ch'（cheek）、x ≈ 'sh'（sheep）；zh/ch/shはそり舌音（舌を後ろに巻く）。",
+        "ko": "q ≈ 'ch' (볼), x ≈ 'sh' (양); zh/ch/sh는 권설음 (혀를 뒤로 말음)."
       }
     },
     {
@@ -4052,7 +4101,8 @@
         "de": "c = 'ts' (cats), z = 'dz' (adds).",
         "id": "c = 'ts' (seperti pada 'cats'), z = 'dz' (seperti pada 'adds').",
         "it": "c = 'ts' (cats), z = 'dz' (adds).",
-        "ja": "cは「ツ」(cats)、zは「ヅ」(adds)。"
+        "ja": "cは「ツ」(cats)、zは「ヅ」(adds)。",
+        "ko": "c는 '츠' (cats), z는 '즈' (adds) 발음."
       }
     },
     {
@@ -4068,7 +4118,8 @@
         "hi": "एक गोल 'ew' — गोल होंठों के साथ 'ee' कहें (j/q/x/y के बाद u लिखा जाता है)।",
         "id": "Bunyi 'ew' bulat — ucapkan 'ee' dengan bibir membulat (ditulis u setelah j/q/x/y).",
         "it": "Una 'ew' arrotondata — pronuncia 'ee' con le labbra arrotondate (scritta 'u' dopo j/q/x/y).",
-        "ja": "唇を丸めて「イー」と言う、丸みを帯びた「ユー」のような音（j/q/x/yの後では「u」と表記されます）。"
+        "ja": "唇を丸めて「イー」と言う、丸みを帯びた「ユー」のような音（j/q/x/yの後では「u」と表記されます）。",
+        "ko": "둥근 'ew' 소리 — 입술을 둥글게 하고 'ee'라고 말하세요 (j/q/x/y 뒤에 u로 표기됩니다)."
       }
     }
   ],
@@ -4086,7 +4137,8 @@
         "de": "Zählwörter",
         "id": "Kata penggolong",
         "it": "Classificatori",
-        "ja": "助数詞（量詞）"
+        "ja": "助数詞（量詞）",
+        "ko": "수량사 / 단위 명사"
       },
       "gl2": {
         "ar": "العد يتطلب كلمة قياس بين العدد والاسم: عدد + قياس + اسم.",
@@ -4096,7 +4148,8 @@
         "hi": "गिनती के लिए संख्या और संज्ञा के बीच एक माप शब्द की आवश्यकता होती है: संख्या + माप + संज्ञा।",
         "id": "Penghitungan memerlukan kata bantu bilangan di antara angka dan kata benda: angka + kata bantu bilangan + kata benda.",
         "it": "Il conteggio richiede una parola di misura tra il numero e il nome: numero + misura + nome.",
-        "ja": "数を数えるときは、数字と名詞の間に助数詞（量詞）が必要です（語順：数字 ＋ 助数詞 ＋ 名詞）。"
+        "ja": "数を数えるときは、数字と名詞の間に助数詞（量詞）が必要です（語順：数字 ＋ 助数詞 ＋ 名詞）。",
+        "ko": "수를 셀 때는 숫자와 명사 사이에 수량사가 필요합니다: 숫자 + 수량사 + 명사."
       }
     },
     {
@@ -4110,7 +4163,9 @@
         "fr": "个 (gè) est le classificateur général",
         "de": "个 (gè) ist allgemein",
         "id": "个 (gè) adalah umum",
-        "it": "个 (gè) è generale"
+        "it": "个 (gè) è generale",
+        "ja": "个 (gè) は一般的な量詞",
+        "ko": "개 (gè)는 일반적인 양사입니다."
       },
       "gl2": {
         "ar": "عندما تكون غير متأكد من كلمة القياس التي تستخدمها، فإن 个 تعمل لمعظم الأشياء.",
@@ -4119,7 +4174,8 @@
         "de": "Wenn du unsicher bist, welches Zählwort du verwenden sollst, funktioniert 个 für die meisten Dinge.",
         "id": "Jika ragu kata penggolong mana yang harus digunakan, 个 bisa digunakan untuk sebagian besar hal.",
         "it": "Quando non sei sicuro quale classificatore usare, 个 funziona per la maggior parte delle cose.",
-        "ja": "どの助数詞を使うか迷ったときは、「個」がほとんどのものに使える。"
+        "ja": "どの助数詞を使うか迷ったときは、「個」がほとんどのものに使える。",
+        "ko": "어떤 수량사를 사용해야 할지 모를 때는 个가 대부분의 경우에 통합니다."
       }
     },
     {
@@ -4133,7 +4189,9 @@
         "fr": "两 vs 二",
         "de": "两 vs 二",
         "id": "两 vs 二",
-        "it": "两 vs 二"
+        "it": "两 vs 二",
+        "ja": "两 と 二 の違い",
+        "ko": "两 vs 二"
       },
       "gl2": {
         "ar": "استخدم 两 (liǎng)، وليس 二، قبل كلمة قياس.",
@@ -4142,7 +4200,8 @@
         "de": "Benutze 两 (liǎng), nicht 二, vor einem Zählwort.",
         "id": "Gunakan 两 (liǎng), bukan 二, sebelum kata penggolong (measure word).",
         "it": "Usa 两 (liǎng), non 二, prima di un classificatore.",
-        "ja": "助数詞の前では「二」ではなく「两 (liǎng)」を使う。"
+        "ja": "助数詞の前では「二」ではなく「两 (liǎng)」を使う。",
+        "ko": "수량사 앞에서는 二 대신 两 (liǎng)를 사용합니다."
       }
     },
     {
@@ -4157,7 +4216,8 @@
         "de": "Keine Verbkonjugation",
         "id": "Tidak ada konjugasi kata kerja",
         "it": "Nessuna coniugazione verbale",
-        "ja": "動詞の活用なし"
+        "ja": "動詞の活用なし",
+        "ko": "동사 활용 없음"
       },
       "gl2": {
         "ar": "الأفعال لا تتغير أبدًا. كلمات الزمن و 了 تُظهر متى يحدث شيء ما.",
@@ -4166,7 +4226,8 @@
         "de": "Verben ändern sich nie. Zeitwörter und 了 zeigen an, wann etwas passiert.",
         "id": "Kata kerja tidak pernah berubah. Kata keterangan waktu dan 了 menunjukkan kapan sesuatu terjadi.",
         "it": "I verbi non cambiano mai. Le parole di tempo e 了 mostrano quando succede qualcosa.",
-        "ja": "動詞は変化しない。時制は時を表す語と「了」で示される。"
+        "ja": "動詞は変化しない。時制は時を表す語と「了」で示される。",
+        "ko": "동사는 변하지 않습니다. 시제 단어와 了가 사건 발생 시점을 나타냅니다."
       }
     },
     {
@@ -4181,7 +4242,8 @@
         "de": "Kein Plural",
         "id": "Tidak ada bentuk jamak",
         "it": "Nessun plurale",
-        "ja": "複数形なし"
+        "ja": "複数形なし",
+        "ko": "복수형 없음"
       },
       "gl2": {
         "ar": "لا تتغير الأسماء للجمع — العدد أو السياق يوضحه.",
@@ -4190,7 +4252,8 @@
         "de": "Nomen ändern sich im Plural nicht – die Zahl oder der Kontext zeigt es an.",
         "id": "Kata benda tidak berubah dalam bentuk jamak — jumlah atau konteks yang menunjukkannya.",
         "it": "I nomi non cambiano per il plurale — il numero o il contesto lo indicano.",
-        "ja": "名詞は複数形になっても変化しません。数や文脈で判断します。"
+        "ja": "名詞は複数形になっても変化しません。数や文脈で判断します。",
+        "ko": "명사는 복수형으로 변하지 않는다 — 숫자나 문맥이 복수임을 나타낸다."
       }
     },
     {
@@ -4204,7 +4267,9 @@
         "fr": "是 (shì) = être",
         "de": "是 (shì) = sein",
         "id": "是 (shì) = adalah",
-        "it": "是 (shì) = essere"
+        "it": "是 (shì) = essere",
+        "ja": "是 (shì) = 〜である",
+        "ko": "스 (shì) = ~이다"
       },
       "gl2": {
         "ar": "是 تربط اسمين (أ هو ب)؛ لا تستخدمها قبل الصفة.",
@@ -4212,7 +4277,9 @@
         "fr": "是 relie deux noms (A est B) ; ne l'utilisez pas devant un adjectif.",
         "de": "是 verbindet zwei Nomen (A ist B); nicht vor einem Adjektiv verwenden.",
         "id": "是 menghubungkan dua kata benda (A adalah B); jangan gunakan sebelum kata sifat.",
-        "it": "是 collega due nomi (A è B); non usarlo prima di un aggettivo."
+        "it": "是 collega due nomi (A è B); non usarlo prima di un aggettivo.",
+        "ja": "是 は2つの名詞をつなぎます（AはBである）；形容詞の前には使いません。",
+        "ko": "是는 두 명사를 연결합니다 (A는 B이다); 형용사 앞에는 사용하지 마세요."
       }
     },
     {
@@ -4226,7 +4293,9 @@
         "fr": "的 (de) possessif",
         "de": "的 (de) Possessivpartikel",
         "id": "的 (de) kepemilikan",
-        "it": "的 (de) possessivo"
+        "it": "的 (de) possessivo",
+        "ja": "的 (de) 所有",
+        "ko": "더 (de) 소유격"
       },
       "gl2": {
         "ar": "的 تربط المالك بالشيء: 我的 = ملكي.",
@@ -4234,7 +4303,9 @@
         "fr": "的 relie le possesseur et l'objet : 我的 = mon.",
         "de": "的 verbindet Besitzer und Ding: 我的 = mein.",
         "id": "的 menghubungkan pemilik dan benda: 我的 = milikku.",
-        "it": "的 collega il possessore e l'oggetto: 我的 = mio."
+        "it": "的 collega il possessore e l'oggetto: 我的 = mio.",
+        "ja": "的 は所有者と物をつなぎます：我的 = 私の。",
+        "ko": "的는 소유주와 사물을 연결합니다: 我的 = 나의."
       }
     },
     {
@@ -4248,7 +4319,9 @@
         "fr": "吗 (ma) particule interrogative",
         "de": "吗 (ma) Fragepartikel",
         "id": "吗 (ma) pertanyaan",
-        "it": "吗 (ma) domanda"
+        "it": "吗 (ma) domanda",
+        "ja": "吗 (ma) 疑問",
+        "ko": "마 (ma) 의문"
       },
       "gl2": {
         "ar": "أضف 吗 إلى الجملة لتكوين سؤال بنعم/لا.",
@@ -4258,7 +4331,8 @@
         "hi": "एक हाँ/नहीं प्रश्न बनाने के लिए एक कथन में 吗 जोड़ें।",
         "id": "Tambahkan 吗 pada pernyataan untuk membuat pertanyaan ya/tidak.",
         "it": "Aggiungi 吗 a un'affermazione per fare una domanda sì/no.",
-        "ja": "文末に「吗」を付けると、はい/いいえで答える疑問文になります。"
+        "ja": "文末に「吗」を付けると、はい/いいえで答える疑問文になります。",
+        "ko": "평서문에 吗를 추가하여 예/아니요 질문을 만드세요."
       }
     },
     {
@@ -4273,7 +4347,8 @@
         "de": "Wortstellung SVO",
         "id": "Urutan kata SVO",
         "it": "Ordine delle parole SVO",
-        "ja": "語順 SVO"
+        "ja": "語順 SVO",
+        "ko": "어순 주어-동사-목적어"
       },
       "gl2": {
         "ar": "فاعل – فعل – مفعول به، مثل الإنجليزية.",
@@ -4282,7 +4357,8 @@
         "de": "Subjekt – Verb – Objekt, wie im Englischen.",
         "id": "Subjek – Kata Kerja – Objek, seperti bahasa Inggris.",
         "it": "Soggetto – Verbo – Oggetto, come in inglese.",
-        "ja": "英語と同じく、主語 － 動詞 － 目的語の順です。"
+        "ja": "英語と同じく、主語 － 動詞 － 目的語の順です。",
+        "ko": "주어 – 동사 – 목적어, 영어처럼."
       }
     },
     {
@@ -4296,7 +4372,9 @@
         "fr": "不 vs 没",
         "de": "不 vs 没",
         "id": "不 vs 没",
-        "it": "不 vs 没"
+        "it": "不 vs 没",
+        "ja": "不 と 没 の違い",
+        "ko": "不 vs 没"
       },
       "gl2": {
         "ar": "不 تنفي المضارع/المستقبل؛ 没 تنفي 'يملك' والماضي.",
@@ -4304,7 +4382,9 @@
         "fr": "不 nie le présent/futur ; 没 nie 'avoir' et le passé.",
         "de": "不 verneint Gegenwart/Zukunft; 没 verneint 'haben' und die Vergangenheit.",
         "id": "不 menyangkal masa kini/masa depan; 没 menyangkal 'memiliki' dan masa lalu.",
-        "it": "不 nega presente/futuro; 没 nega 'avere' e il passato."
+        "it": "不 nega presente/futuro; 没 nega 'avere' e il passato.",
+        "ja": "不 は現在/未来を否定； 没 は「持っている」と過去を否定。",
+        "ko": "不는 현재/미래를 부정하고; 没는 '가지다'와 과거를 부정합니다."
       }
     }
   ],
@@ -4440,7 +4520,7 @@
         "id": "Ya / benar",
         "it": "Sì / Corretto",
         "ja": "はい／その通り",
-        "ko": "예/맞습니다",
+        "ko": "네 / 맞아요",
         "pt": "Sim / correto",
         "ru": "Да / правильно",
         "es": "Sí / correcto",
@@ -4479,7 +4559,7 @@
         "id": "Tidak / Bukan",
         "it": "No / non",
         "ja": "いいえ / 〜ではない",
-        "ko": "아니오 / 아니다",
+        "ko": "아니요 / 아니다",
         "pt": "Não / não",
         "ru": "Нет / нет",
         "es": "No",
@@ -4518,7 +4598,7 @@
         "id": "Maaf",
         "it": "Scusa / Mi dispiace",
         "ja": "ごめんなさい / すみません",
-        "ko": "죄송합니다",
+        "ko": "미안합니다 / 죄송합니다",
         "pt": "Desculpe",
         "ru": "Извини",
         "es": "Lo siento",
@@ -4596,7 +4676,7 @@
         "id": "Oke / Bagus",
         "it": "OK / bene",
         "ja": "OK / いいね",
-        "ko": "괜찮다 / 좋다",
+        "ko": "좋습니다",
         "pt": "OK bom",
         "ru": "ОК / хорошо",
         "es": "Está bien",
@@ -4635,7 +4715,7 @@
         "id": "Tidak masalah",
         "it": "Nessun problema",
         "ja": "問題ありません",
-        "ko": "괜찮아요",
+        "ko": "문제 없어 / 괜찮아",
         "pt": "Sem problemas",
         "ru": "Без проблем",
         "es": "Ningún problema",
@@ -4674,7 +4754,7 @@
         "id": "Saya tidak tahu",
         "it": "Non lo so",
         "ja": "分かりません",
-        "ko": "모르겠습니다",
+        "ko": "몰라요",
         "pt": "Não sei",
         "ru": "Я не знаю",
         "es": "No sé",
@@ -4713,7 +4793,7 @@
         "id": "Saya tidak mengerti",
         "it": "Non capisco",
         "ja": "理解できません / 分かりません",
-        "ko": "모르겠어요",
+        "ko": "이해가 안 돼요",
         "pt": "Eu não entendo",
         "ru": "Я не понимаю",
         "es": "No entiendo",
@@ -4752,7 +4832,7 @@
         "id": "Benarkah?",
         "it": "Davvero?",
         "ja": "本当に？",
-        "ko": "정말?",
+        "ko": "정말요?",
         "pt": "Realmente?",
         "ru": "Действительно?",
         "es": "¿En realidad?",
@@ -4791,7 +4871,7 @@
         "id": "Saya juga",
         "it": "Anch'io",
         "ja": "私も / 私もそうです",
-        "ko": "저도요",
+        "ko": "나도 / 저도",
         "pt": "Eu também",
         "ru": "Я тоже",
         "es": "Yo también",
@@ -4830,7 +4910,7 @@
         "id": "Mungkin",
         "it": "Forse",
         "ja": "たぶん / もしかしたら",
-        "ko": "아마도",
+        "ko": "아마도 / 어쩌면",
         "pt": "Talvez",
         "ru": "Может быть",
         "es": "Tal vez",
@@ -4869,7 +4949,7 @@
         "id": "Sangat bagus",
         "it": "Molto bene",
         "ja": "とても良い",
-        "ko": "매우 좋은",
+        "ko": "아주 좋습니다.",
         "pt": "Muito bom",
         "ru": "Очень хороший",
         "es": "Muy bien",
@@ -4986,7 +5066,7 @@
         "id": "Selamat tinggal",
         "it": "Arrivederci",
         "ja": "さようなら",
-        "ko": "안녕히 가세요",
+        "ko": "안녕히 계세요 / 안녕히 가세요",
         "pt": "Adeus",
         "ru": "До свидания",
         "es": "Adiós",
@@ -5025,7 +5105,7 @@
         "id": "Ayo pergi",
         "it": "Andiamo",
         "ja": "行きましょう",
-        "ko": "갑시다",
+        "ko": "가자",
         "pt": "Vamos",
         "ru": "Пойдем",
         "es": "Vamos",
@@ -5064,7 +5144,7 @@
         "id": "Tunggu sebentar",
         "it": "Aspetta un momento",
         "ja": "少々お待ちください",
-        "ko": "잠깐만 기다려 주세요",
+        "ko": "잠시만요.",
         "pt": "Aguarde um momento",
         "ru": "Подождите минутку",
         "es": "Espera un momento",
@@ -5103,7 +5183,7 @@
         "id": "Apa kabar?",
         "it": "Come stai?",
         "ja": "お元気ですか？",
-        "ko": "어떻게 지내세요?",
+        "ko": "잘 지내세요?",
         "pt": "Como vai você?",
         "ru": "Как вы?",
         "es": "¿Cómo estás?",
@@ -5142,7 +5222,7 @@
         "id": "Tidak usah / tidak apa-apa",
         "it": "Non c'è bisogno / Va bene",
         "ja": "不要です / 大丈夫です",
-        "ko": "괜찮아요",
+        "ko": "필요 없어 / 괜찮아",
         "pt": "Não precisa / está tudo bem",
         "ru": "Не нужно / всё в порядке",
         "es": "No es necesario / está bien",
@@ -5175,7 +5255,8 @@
       "gl": {
         "id": "Hidup ini sangat sulit",
         "it": "La vita è così dura",
-        "ja": "人生はつらい"
+        "ja": "人生はつらい",
+        "ko": "인생은 너무 힘들어"
       }
     },
     {
@@ -5186,7 +5267,8 @@
       "gl": {
         "id": "Masa mudaku kembali (nostalgia)",
         "it": "La mia giovinezza è tornata (nostalgia)",
-        "ja": "青春が戻ってきた (ノスタルジー)"
+        "ja": "青春が戻ってきた (ノスタルジー)",
+        "ko": "나의 젊음이 돌아왔다 (향수)"
       }
     },
     {
@@ -5197,7 +5279,8 @@
       "gl": {
         "id": "Kamu benar (sering sarkastik)",
         "it": "Hai ragione (spesso sarcastico)",
-        "ja": "その通り（皮肉を込めて使われることが多い）"
+        "ja": "その通り（皮肉を込めて使われることが多い）",
+        "ko": "네 말이 맞아 (종종 비꼬는 의미)"
       }
     }
   ],
@@ -5216,7 +5299,7 @@
         "id": "Berapa?",
         "it": "Quanto?",
         "ja": "いくらですか？",
-        "ko": "얼마나 많이?",
+        "ko": "얼마예요?",
         "pt": "Quanto?",
         "ru": "Сколько?",
         "es": "¿Cuánto cuesta?",
@@ -5294,7 +5377,7 @@
         "id": "Di mana...?",
         "it": "Dov'è...?",
         "ja": "〜はどこですか？",
-        "ko": "…는 어디에 있나요?",
+        "ko": "...은/는 어디에 있나요?",
         "pt": "Onde está...?",
         "ru": "Где находится...?",
         "es": "Dónde es...?",
@@ -5333,7 +5416,7 @@
         "id": "Apakah Anda punya...?",
         "it": "Hai...?",
         "ja": "〜はありますか？",
-        "ko": "혹시 가지고 계신가요...?",
+        "ko": "~이/가 있나요?",
         "pt": "Você tem...?",
         "ru": "У вас есть...?",
         "es": "Tiene...?",
@@ -5372,7 +5455,7 @@
         "id": "Apa ini?",
         "it": "Cos'è questo?",
         "ja": "これは何ですか？",
-        "ko": "이게 뭔가요?",
+        "ko": "이것은 무엇입니까?",
         "pt": "O que é isso?",
         "ru": "Что это?",
         "es": "¿Qué es esto?",
@@ -5411,7 +5494,7 @@
         "id": "Jam berapa sekarang?",
         "it": "Che ora è?",
         "ja": "何時ですか？",
-        "ko": "지금 몇 시예요?",
+        "ko": "몇 시예요?",
         "pt": "Que horas são?",
         "ru": "Который сейчас час?",
         "es": "¿Qué hora es?",
@@ -5528,7 +5611,7 @@
         "id": "Bisa bantu saya?",
         "it": "Puoi aiutarmi?",
         "ja": "手伝ってもらえますか？",
-        "ko": "도와주시겠어요?",
+        "ko": "도와주실 수 있나요?",
         "pt": "Pode me ajudar?",
         "ru": "Вы можете помочь мне?",
         "es": "¿Me puedes ayudar?",
@@ -5606,7 +5689,7 @@
         "id": "Di mana saya bisa mendapatkan taksi?",
         "it": "Dove posso prendere un taxi?",
         "ja": "タクシーはどこで捕まえられますか？",
-        "ko": "택시는 어디서 탈 수 있나요?",
+        "ko": "택시를 어디서 잡을 수 있나요?",
         "pt": "Onde posso pegar um táxi?",
         "ru": "Где я могу поймать такси?",
         "es": "¿Dónde puedo conseguir un taxi?",
@@ -5684,7 +5767,7 @@
         "id": "Bisa bayar pakai kartu?",
         "it": "Posso pagare con la carta?",
         "ja": "カードで支払えますか？",
-        "ko": "카드로 결제할 수 있나요?",
+        "ko": "카드로 계산할 수 있나요?",
         "pt": "Posso pagar com cartão?",
         "ru": "Можно ли оплатить картой?",
         "es": "¿Puedo pagar con tarjeta?",
@@ -5723,7 +5806,7 @@
         "id": "Apakah ada wifi?",
         "it": "C'è il wifi?",
         "ja": "Wi-Fiはありますか？",
-        "ko": "Wi-Fi가 되나요?",
+        "ko": "와이파이 있나요?",
         "pt": "Tem Wi-Fi aqui?",
         "ru": "Здесь есть Wi-Fi?",
         "es": "¿Hay conexión Wi-Fi?",
@@ -5762,7 +5845,7 @@
         "id": "Siapa namamu?",
         "it": "Come ti chiami?",
         "ja": "お名前は何ですか？",
-        "ko": "이름이 뭐에요?",
+        "ko": "이름이 뭐예요?",
         "pt": "Qual o seu nome?",
         "ru": "Как тебя зовут?",
         "es": "¿Cómo te llamas?",
@@ -5801,7 +5884,7 @@
         "id": "Berapa tarif per malam?",
         "it": "Quanto a notte?",
         "ja": "1泊いくらですか？",
-        "ko": "하룻밤에 얼마인가요?",
+        "ko": "하룻밤에 얼마예요?",
         "pt": "Quanto por noite?",
         "ru": "Сколько за ночь?",
         "es": "¿Cuánto por noche?",
@@ -5840,7 +5923,7 @@
         "id": "Di mana kereta bawah tanahnya?",
         "it": "Dov'è la metropolitana?",
         "ja": "地下鉄はどこですか？",
-        "ko": "지하철역은 어디에 있나요?",
+        "ko": "지하철은 어디에 있나요?",
         "pt": "Onde fica o metrô?",
         "ru": "Где находится метро?",
         "es": "¿Dónde está el metro?",
@@ -5879,7 +5962,7 @@
         "id": "Bisa tolong ambilkan foto?",
         "it": "Puoi scattare una foto?",
         "ja": "写真を撮ってもらえますか？",
-        "ko": "사진 찍을 수 있어요?",
+        "ko": "사진 좀 찍어주시겠어요?",
         "pt": "Você pode tirar uma foto?",
         "ru": "Вы можете сделать фото?",
         "es": "¿Puedes tomar una foto?",
@@ -5918,7 +6001,7 @@
         "id": "Apa yang kamu rekomendasikan?",
         "it": "Cosa mi consigli?",
         "ja": "何をおすすめしますか？",
-        "ko": "추천 메뉴가 무엇인가요?",
+        "ko": "무엇을 추천하시나요?",
         "pt": "O que você recomenda?",
         "ru": "Что вы порекомендуете?",
         "es": "¿Qué me recomienda?",
@@ -5957,7 +6040,7 @@
         "id": "Saya mau ini",
         "it": "Voglio questo",
         "ja": "これが欲しいです",
-        "ko": "나는 이것을 원한다",
+        "ko": "이거 원해요",
         "pt": "Eu quero isso",
         "ru": "Я хочу это",
         "es": "Quiero esto",
@@ -6026,7 +6109,7 @@
       "id": "Bepergian",
       "it": "Muoversi",
       "ja": "移動方法",
-      "ko": "이동 수단",
+      "ko": "돌아다니기 / 이동하기",
       "pt": "Como se locomover",
       "ru": "Передвижение",
       "es": "Cómo desplazarse",
@@ -6092,7 +6175,7 @@
       "id": "Kata kerja umum",
       "it": "Verbi comuni",
       "ja": "よく使う動詞",
-      "ko": "일반적인 동사",
+      "ko": "흔한 동사",
       "pt": "Verbos comuns",
       "ru": "Общие глаголы",
       "es": "verbos comunes",
