@@ -1237,7 +1237,7 @@
         "it": "uovo",
         "ja": "卵",
         "ko": "달걀",
-        "pt": "ovo",
+        "pt": "Ovo",
         "ru": "яйцо",
         "es": "huevo",
         "th": "ไข่",
@@ -1278,7 +1278,7 @@
         "ja": "麺スープ",
         "ko": "국수",
         "pt": "sopa de macarrão",
-        "ru": "суп с лапшой",
+        "ru": "лапша в супе",
         "es": "sopa de fideos",
         "th": "ซุปก๋วยเตี๋ยว",
         "tr": "erişte çorbası",
@@ -1357,7 +1357,7 @@
         "it": "pesce",
         "ja": "魚",
         "ko": "물고기 / 생선",
-        "pt": "peixe",
+        "pt": "Peixe",
         "ru": "рыба",
         "es": "pez",
         "th": "ปลา",
@@ -1757,7 +1757,7 @@
         "it": "destra",
         "ja": "右",
         "ko": "오른쪽",
-        "pt": "certo",
+        "pt": "direita",
         "ru": "верно",
         "es": "bien",
         "th": "ขวา",
@@ -2037,7 +2037,7 @@
         "it": "giorno",
         "ja": "日",
         "ko": "하루 / 낮",
-        "pt": "dia",
+        "pt": "Dia",
         "ru": "день",
         "es": "día",
         "th": "วัน",
@@ -2157,7 +2157,7 @@
         "it": "sera",
         "ja": "夕方 / 晩",
         "ko": "저녁",
-        "pt": "noite",
+        "pt": "Noite",
         "ru": "вечер",
         "es": "noche",
         "th": "ตอนเย็น",
@@ -2197,7 +2197,7 @@
         "it": "mangiare",
         "ja": "食べる",
         "ko": "먹다",
-        "pt": "para comer",
+        "pt": "comer",
         "ru": "есть",
         "es": "para comer",
         "th": "กิน",
@@ -2237,7 +2237,7 @@
         "it": "bere",
         "ja": "飲む",
         "ko": "마시다",
-        "pt": "para beber",
+        "pt": "beber",
         "ru": "пить",
         "es": "beber",
         "th": "ดื่ม",
@@ -2317,7 +2317,7 @@
         "it": "venire",
         "ja": "来る",
         "ko": "오다",
-        "pt": "por vir",
+        "pt": "vir",
         "ru": "придёт",
         "es": "venir",
         "th": "ที่จะมาถึง",
@@ -2917,7 +2917,7 @@
         "it": "lime",
         "ja": "ライム",
         "ko": "라임",
-        "pt": "Lima",
+        "pt": "limão",
         "ru": "лайм",
         "es": "cal",
         "th": "มะนาว",
@@ -2997,7 +2997,7 @@
         "it": "cane",
         "ja": "犬",
         "ko": "개",
-        "pt": "cachorro",
+        "pt": "Cachorro",
         "ru": "собака",
         "es": "perro",
         "th": "สุนัข",
@@ -3117,7 +3117,7 @@
         "it": "pesce",
         "ja": "魚",
         "ko": "물고기 / 생선",
-        "pt": "peixe",
+        "pt": "Peixe",
         "ru": "рыба",
         "es": "pez",
         "th": "ปลา",
@@ -3437,7 +3437,7 @@
         "it": "stazione di polizia",
         "ja": "警察署",
         "ko": "경찰서",
-        "pt": "delegacia de polícia",
+        "pt": "esquadra de polícia",
         "ru": "полицейский участок",
         "es": "comisaría de policía",
         "th": "สถานีตำรวจ",
@@ -3797,7 +3797,7 @@
         "it": "ambasciata",
         "ja": "大使館",
         "ko": "대사관",
-        "pt": "embaixada",
+        "pt": "Embaixada",
         "ru": "посольство",
         "es": "embajada",
         "th": "สถานทูต",
@@ -3828,7 +3828,9 @@
         "id": "hai",
         "it": "ciao",
         "ja": "こんにちは",
-        "ko": "안녕"
+        "ko": "안녕",
+        "pt": "olá",
+        "ru": "привет"
       }
     },
     {
@@ -3841,7 +3843,9 @@
         "id": "hai (ramah)",
         "it": "ciao (amichevole)",
         "ja": "こんにちは（フレンドリー）",
-        "ko": "안녕 (친근하게)"
+        "ko": "안녕 (친근하게)",
+        "pt": "olá (amigável)",
+        "ru": "привет (дружелюбно)"
       }
     },
     {
@@ -3854,7 +3858,9 @@
         "id": "hai (Tampere)",
         "it": "ciao (Tampere)",
         "ja": "こんにちは（タンペレ）",
-        "ko": "안녕 (탐페레)"
+        "ko": "안녕 (탐페레)",
+        "pt": "olá (Tampere)",
+        "ru": "привет (Тампере)"
       }
     },
     {
@@ -3867,7 +3873,8 @@
         "id": "sampai jumpa / dadah",
         "it": "ciao",
         "ja": "バイバイ",
-        "ko": "안녕 (헤어질 때)"
+        "ko": "안녕 (헤어질 때)",
+        "pt": "tchau"
       }
     },
     {
@@ -3880,7 +3887,9 @@
         "id": "bagus / keren",
         "it": "bello / fico",
         "ja": "良い / クール",
-        "ko": "좋은 / 멋진"
+        "ko": "좋은 / 멋진",
+        "pt": "legal / bacana",
+        "ru": "хороший / классный"
       }
     },
     {
@@ -3893,7 +3902,8 @@
         "id": "keren / rapi",
         "it": "figo / curato",
         "ja": "かっこいい / きちんとした",
-        "ko": "멋진 / 깔끔한"
+        "ko": "멋진 / 깔끔한",
+        "pt": "legal / arrumado"
       }
     },
     {
@@ -3906,7 +3916,8 @@
         "id": "ya / oke / bagus",
         "it": "sì / ok / fantastico",
         "ja": "はい / オーケー / 素晴らしい",
-        "ko": "네 / 좋아요 / 좋아요"
+        "ko": "네 / 좋아요 / 좋아요",
+        "pt": "sim / ok / ótimo"
       }
     },
     {
@@ -3919,7 +3930,8 @@
         "id": "super (penguat, harfiah: babi)",
         "it": "super (intensificatore, lett. maiale)",
         "ja": "スーパー（強調、文字通り「豚」）",
-        "ko": "최고의 (직역: 돼지)"
+        "ko": "최고의 (직역: 돼지)",
+        "pt": "super (intensificador, literal. porco)"
       }
     },
     {
@@ -3932,7 +3944,8 @@
         "id": "maaf",
         "it": "scusa",
         "ja": "ごめんなさい",
-        "ko": "미안해"
+        "ko": "미안해",
+        "pt": "desculpa"
       }
     },
     {
@@ -3945,7 +3958,8 @@
         "id": "mabuk",
         "it": "ubriaco",
         "ja": "酔っ払った",
-        "ko": "취한"
+        "ko": "취한",
+        "pt": "Bêbado"
       }
     },
     {
@@ -3958,7 +3972,9 @@
         "id": "apartemen",
         "it": "appartamento / casa",
         "ja": "アパート / 下宿",
-        "ko": "방 / 아파트"
+        "ko": "방 / 아파트",
+        "pt": "apartamento / quitinete",
+        "ru": "квартира / апартаменты"
       }
     },
     {
@@ -3971,7 +3987,8 @@
         "id": "pekerjaan / tugas",
         "it": "lavoro",
         "ja": "仕事",
-        "ko": "일 / 직업"
+        "ko": "일 / 직업",
+        "pt": "trabalho / emprego"
       }
     },
     {
@@ -3984,7 +4001,8 @@
         "id": "Sialan! (harfiah: iblis)",
         "it": "dannazione! (lett. diavolo)",
         "ja": "くそっ！（直訳：悪魔）",
-        "ko": "젠장! (직역: 악마)"
+        "ko": "젠장! (직역: 악마)",
+        "pt": "Droga! (lit. diabo)"
       }
     },
     {
@@ -3997,7 +4015,9 @@
         "id": "sialan (harfiah: memek)",
         "it": "fica (lett. fica)",
         "ja": "クソ（文字通り、女性器）",
-        "ko": "씨발 (직역: 보지)"
+        "ko": "씨발 (직역: 보지)",
+        "pt": "foda-se (lit. cona)",
+        "ru": "трахать (букв. пизда)"
       }
     },
     {
@@ -4010,7 +4030,8 @@
         "id": "sialan (harfiah: Setan)",
         "it": "dannazione (lett. Satana)",
         "ja": "ちくしょう (直訳：サタン)",
-        "ko": "젠장 (직역: 사탄)"
+        "ko": "젠장 (직역: 사탄)",
+        "pt": "Droga (lit. Satanás)"
       }
     },
     {
@@ -4023,7 +4044,9 @@
         "id": "sialan / brengsek",
         "it": "inferno / dannazione",
         "ja": "地獄 / くそったれ",
-        "ko": "지옥 / 제기랄"
+        "ko": "지옥 / 제기랄",
+        "pt": "inferno / droga",
+        "ru": "ад / черт"
       }
     },
     {
@@ -4036,7 +4059,8 @@
         "id": "sial / kotoran",
         "it": "merda / schifo",
         "ja": "くそ / クソ",
-        "ko": "젠장 / 똥"
+        "ko": "젠장 / 똥",
+        "pt": "merda / cagada"
       }
     },
     {
@@ -4049,7 +4073,9 @@
         "id": "bajingan (secara harfiah: kepala kencing)",
         "it": "stronzo (lett. testa di cazzo)",
         "ja": "嫌な奴（直訳：小便頭）",
-        "ko": "개자식 (직역: 오줌 머리)"
+        "ko": "개자식 (직역: 오줌 머리)",
+        "pt": "cabeça de mijo (lit. cabeça de mijo)",
+        "ru": "придурок (букв. моча-голова)"
       }
     }
   ],
@@ -4061,13 +4087,16 @@
         "id": "Sauna",
         "it": "Sauna",
         "ja": "サウナ",
-        "ko": "사우나"
+        "ko": "사우나",
+        "pt": "Sauna",
+        "ru": "Сауна"
       },
       "gl2": {
         "id": "Sauna adalah hal yang sakral dan sosial — sering kali dilakukan tanpa busana, dan biasanya dipisah berdasarkan gender di sauna umum. Ikuti apa yang dilakukan tuan rumah Anda, duduklah dengan tenang, dan jangan menganggapnya sekadar gimik spa.",
         "it": "La sauna è sacra e sociale — spesso si fa nudi, e di solito è separata per genere nelle saune pubbliche. Segui l'esempio del tuo ospite, siediti con calma e non trattarla come un espediente da spa.",
         "ja": "サウナは神聖で社交的な場です。多くの場合裸で入り、公共のサウナでは通常男女別です。ホストの指示に従い、落ち着いて座り、スパの仕掛けのように扱わないでください。",
-        "ko": "사우나는 신성하고 사교적인 공간입니다. 종종 나체로 이용하며, 공공 사우나에서는 보통 남녀가 분리됩니다. 주인의 안내를 따르고, 조용히 앉아 스파의 유행처럼 여기지 마세요."
+        "ko": "사우나는 신성하고 사교적인 공간입니다. 종종 나체로 이용하며, 공공 사우나에서는 보통 남녀가 분리됩니다. 주인의 안내를 따르고, 조용히 앉아 스파의 유행처럼 여기지 마세요.",
+        "pt": "A sauna é sagrada e social — frequentemente tomada nu, e geralmente separada por gênero em saunas públicas. Siga o exemplo do seu anfitrião, sente-se calmamente e não a trate como um truque de spa."
       }
     },
     {
@@ -4077,13 +4106,17 @@
         "id": "Keheningan tidak masalah",
         "it": "Il silenzio va bene",
         "ja": "沈黙でも問題ありません",
-        "ko": "침묵은 괜찮습니다."
+        "ko": "침묵은 괜찮습니다.",
+        "pt": "O silêncio é aceitável",
+        "ru": "Тишина уместна"
       },
       "gl2": {
         "id": "Orang Finlandia merasa nyaman dengan keheningan dan sangat menghargai ruang pribadi; tidak ada keharusan untuk mengisi setiap jeda obrolan. Basa-basi dengan orang asing jarang terjadi, dan berdiri terlalu dekat dalam antrean bisa dianggap mengganggu.",
         "it": "I finlandesi sono a loro agio con il silenzio e valorizzano lo spazio personale; non c'è pressione per riempire ogni pausa. Le chiacchiere con gli sconosciuti sono rare, e stare vicini in coda può sembrare invadente.",
         "ja": "フィンランド人は沈黙を苦にせず、パーソナルスペースを大切にします。会話の合間を無理に埋める必要はありません。見知らぬ人との世間話は珍しく、列で近くに立ちすぎると不快に思われることがあります。",
-        "ko": "핀란드인들은 침묵을 편안하게 여기고 개인 공간을 중요하게 생각합니다. 모든 침묵을 채워야 한다는 압박이 없습니다. 낯선 사람과의 잡담은 흔치 않으며, 줄을 서서 가까이 서는 것은 침해적으로 느껴질 수 있습니다."
+        "ko": "핀란드인들은 침묵을 편안하게 여기고 개인 공간을 중요하게 생각합니다. 모든 침묵을 채워야 한다는 압박이 없습니다. 낯선 사람과의 잡담은 흔치 않으며, 줄을 서서 가까이 서는 것은 침해적으로 느껴질 수 있습니다.",
+        "pt": "Os finlandeses sentem-se confortáveis com o silêncio e valorizam o espaço pessoal; não há pressão para preencher cada pausa. Conversas informais com estranhos são incomuns, e ficar muito perto em uma fila pode parecer intrusivo.",
+        "ru": "Финны комфортно чувствуют себя в тишине и ценят личное пространство; нет необходимости заполнять каждую паузу. Светская беседа с незнакомцами необычна, а стоять близко в очереди может показаться навязчивым."
       }
     },
     {
@@ -4097,13 +4130,17 @@
         "id": "Ketepatan waktu",
         "it": "Puntualità",
         "ja": "時間厳守",
-        "ko": "시간 엄수"
+        "ko": "시간 엄수",
+        "pt": "Pontualidade",
+        "ru": "Пунктуальность"
       },
       "gl2": {
         "id": "Tepat waktu adalah bentuk rasa hormat. Datanglah tepat pada waktu yang dijanjikan — terlambat beberapa menit saja memerlukan permintaan maaf segera.",
         "it": "Essere puntuali è un segno di rispetto. Arriva esattamente quando hai detto che avresti fatto — pochi minuti di ritardo richiedono una rapida scusa.",
         "ja": "時間を守ることは敬意の表れです。約束した時間通りに到着してください。数分遅れる場合でも、すぐに謝罪の言葉を伝えましょう。",
-        "ko": "시간을 지키는 것은 존중의 표시입니다. 약속한 시간에 정확히 도착하세요. 몇 분 늦으면 즉시 사과해야 합니다."
+        "ko": "시간을 지키는 것은 존중의 표시입니다. 약속한 시간에 정확히 도착하세요. 몇 분 늦으면 즉시 사과해야 합니다.",
+        "pt": "Ser pontual é um sinal de respeito. Chegue exatamente na hora combinada — alguns minutos de atraso exigem um pedido de desculpas rápido.",
+        "ru": "Пунктуальность — признак уважения. Приезжайте точно в назначенное время — опоздание на несколько минут требует быстрого извинения."
       }
     },
     {
@@ -4117,13 +4154,17 @@
         "id": "Lepas sepatu",
         "it": "Scarpe tolte",
         "ja": "靴を脱ぐ",
-        "ko": "신발 벗기"
+        "ko": "신발 벗기",
+        "pt": "Tirar os sapatos",
+        "ru": "Снимайте обувь"
       },
       "gl2": {
         "id": "Lepaskan sepatu Anda saat memasuki rumah seseorang; tetap memakainya dianggap tidak sopan. Berkeliling dengan kaus kaki di dalam ruangan adalah hal yang biasa.",
         "it": "Togliti le scarpe quando entri nella casa di qualcuno; lasciarle addosso è considerato maleducato. È normale girare in calzini al chiuso.",
         "ja": "人の家に入る際は靴を脱ぐ。履いたままだと失礼にあたる。室内では靴下で過ごすのが普通。",
-        "ko": "남의 집에 들어갈 때는 신발을 벗으세요. 신발을 신은 채 있는 것은 무례하다고 여겨집니다. 실내에서 양말을 신고 다니는 것이 일반적입니다."
+        "ko": "남의 집에 들어갈 때는 신발을 벗으세요. 신발을 신은 채 있는 것은 무례하다고 여겨집니다. 실내에서 양말을 신고 다니는 것이 일반적입니다.",
+        "pt": "Tire os sapatos ao entrar na casa de alguém; deixá-los é considerado rude. É normal andar de meias dentro de casa.",
+        "ru": "Снимайте обувь при входе в чей-либо дом; оставлять её считается невежливым. Внутри нормально ходить в носках."
       }
     },
     {
@@ -4133,13 +4174,17 @@
         "id": "Kejujuran dan sikap menahan diri",
         "it": "Onestà e riservatezza",
         "ja": "誠実さと控えめさ",
-        "ko": "정직함과 신중함"
+        "ko": "정직함과 신중함",
+        "pt": "Honestidade e reserva",
+        "ru": "Честность и сдержанность"
       },
       "gl2": {
         "id": "Orang Finlandia berbicara apa adanya dan jujur — jarang ada basa-basi kosong. Sikap tertutup bukan berarti dingin; kehangatan akan muncul setelah Anda benar-benar saling mengenal.",
         "it": "I finlandesi sono diretti e intendono ciò che dicono — poche vuote formalità. La riservatezza non è freddezza; il calore appare una volta che ci si conosce veramente.",
         "ja": "フィンランド人は率直で、お世辞をあまり言いません。控えめな態度は冷たさではなく、親しくなると温かさが表れてきます。",
-        "ko": "핀란드인들은 직설적이며 말하는 바를 그대로 의미합니다. 빈말은 거의 없습니다. 내성적인 것이 차가움을 의미하지 않으며, 진정으로 알게 되면 따뜻함이 나타납니다."
+        "ko": "핀란드인들은 직설적이며 말하는 바를 그대로 의미합니다. 빈말은 거의 없습니다. 내성적인 것이 차가움을 의미하지 않으며, 진정으로 알게 되면 따뜻함이 나타납니다.",
+        "pt": "Os finlandeses são diretos e dizem o que pensam — poucas amenidades vazias. Reserva não é frieza; o calor aparece quando você está genuinamente familiarizado.",
+        "ru": "Финны прямолинейны и говорят то, что думают — мало пустых любезностей. Сдержанность — это не холодность; теплота появляется, как только вы по-настоящему познакомитесь."
       }
     },
     {
@@ -4149,13 +4194,17 @@
         "id": "Nontunai",
         "it": "Senza contanti",
         "ja": "キャッシュレス",
-        "ko": "현금 없는"
+        "ko": "현금 없는",
+        "pt": "Sem dinheiro",
+        "ru": "Безналичный расчет"
       },
       "gl2": {
         "id": "Finlandia hampir sepenuhnya nontunai — kartu dan pembayaran seluler dapat digunakan hampir di mana saja, bahkan untuk pembelian yang sangat kecil. Anda jarang perlu membawa uang tunai.",
         "it": "La Finlandia è quasi senza contanti — carte e pagamenti mobili funzionano quasi ovunque, anche per piccoli acquisti. Raramente è necessario portare contanti.",
         "ja": "フィンランドはほぼ完全にキャッシュレスです。少額の買い物であっても、ほぼどこでもカードやモバイル決済が使えます。現金を持ち歩く必要はほとんどありません。",
-        "ko": "핀란드는 거의 현금 없는 사회입니다. 카드와 모바일 결제는 작은 구매에도 거의 모든 곳에서 가능합니다. 현금을 가지고 다닐 필요가 거의 없습니다."
+        "ko": "핀란드는 거의 현금 없는 사회입니다. 카드와 모바일 결제는 작은 구매에도 거의 모든 곳에서 가능합니다. 현금을 가지고 다닐 필요가 거의 없습니다.",
+        "pt": "A Finlândia é quase sem dinheiro — cartões e pagamentos móveis funcionam em quase todos os lugares, mesmo para pequenas compras. Raramente você precisa carregar dinheiro em espécie.",
+        "ru": "Финляндия почти безналична — карты и мобильные платежи работают почти везде, даже для мелких покупок. Наличные вам редко понадобятся."
       }
     },
     {
@@ -4170,13 +4219,17 @@
         "id": "Budaya kopi",
         "it": "Cultura del caffè",
         "ja": "コーヒー文化",
-        "ko": "커피 문화"
+        "ko": "커피 문화",
+        "pt": "Cultura do café",
+        "ru": "Кофейная культура"
       },
       "gl2": {
         "id": "Orang Finlandia mengonsumsi lebih banyak kopi per kapita dibandingkan bangsa lain di dunia. Menerima secangkir kopi dan melakukan kahvitauko (istirahat kopi) adalah bagian normal dari bersosialisasi dan hari kerja.",
         "it": "I finlandesi bevono più caffè pro capite di qualsiasi altra nazione al mondo. Accettare una tazza e fare una kahvitauko (pausa caffè) è una parte normale della socializzazione e della giornata lavorativa.",
         "ja": "フィンランド人は1人あたりのコーヒー消費量が世界一です。勧められたコーヒーをいただき、『kahvitauko（コーヒーブレイク）』を取ることは、社交や仕事においてごく一般的な光景です。",
-        "ko": "핀란드인들은 지구상의 어떤 나라보다 1인당 커피를 더 많이 마십니다. 커피 한 잔을 받아들이고 kahvitauko (커피 브레이크)를 갖는 것은 사교 활동과 업무의 정상적인 부분입니다."
+        "ko": "핀란드인들은 지구상의 어떤 나라보다 1인당 커피를 더 많이 마십니다. 커피 한 잔을 받아들이고 kahvitauko (커피 브레이크)를 갖는 것은 사교 활동과 업무의 정상적인 부분입니다.",
+        "pt": "Os finlandeses bebem mais café por pessoa do que qualquer nação na terra. Aceitar uma xícara e fazer um kahvitauko (pausa para o café) é uma parte normal da socialização e do dia de trabalho.",
+        "ru": "Финны пьют больше кофе на человека, чем любая другая нация на Земле. Принять чашку и сделать kahvitauko (кофе-брейк) — это нормальная часть общения и рабочего дня."
       }
     },
     {
@@ -4186,13 +4239,17 @@
         "id": "Hak setiap orang (Allemansrätten)",
         "it": "Diritto di tutti",
         "ja": "自然享受権（万人の権利）",
-        "ko": "만인의 권리"
+        "ko": "만인의 권리",
+        "pt": "Direito de todos",
+        "ru": "Право каждого."
       },
       "gl2": {
         "id": "Jokamiehenoikeus ('hak setiap orang') mengizinkan siapa saja untuk menjelajah, memetik beri dan jamur, serta berkemah sebentar di sebagian besar lahan, dengan tetap menghormati alam dan tempat tinggal orang lain. Orang Finlandia sangat menghargai alam bebas dan berharap Anda tidak meninggalkan jejak sampah.",
         "it": "Jokamiehenoikeus ('il diritto di ogni uomo') permette a chiunque di vagare, raccogliere bacche e funghi e campeggiare brevemente sulla maggior parte del territorio, nel rispetto della natura e delle abitazioni. I finlandesi apprezzano la vita all'aria aperta e si aspettano che tu non lasci tracce.",
         "ja": "自然享受権（Jokamiehenoikeus）により、自然や民家に配慮すれば、誰でも自由に自然の中を散策し、ベリーやキノコを採り、一時的にキャンプをすることができます。フィンランド人はアウトドアを大切にしており、ゴミを残さないことを求めます。",
-        "ko": "요카미에헤노이케우스('모두의 권리')는 자연과 주거지를 존중하는 한, 대부분의 땅에서 자유롭게 돌아다니고, 베리와 버섯을 채집하며, 짧게 캠핑할 수 있도록 합니다. 핀란드인들은 야외 활동을 소중히 여기며 흔적을 남기지 않기를 기대합니다."
+        "ko": "요카미에헤노이케우스('모두의 권리')는 자연과 주거지를 존중하는 한, 대부분의 땅에서 자유롭게 돌아다니고, 베리와 버섯을 채집하며, 짧게 캠핑할 수 있도록 합니다. 핀란드인들은 야외 활동을 소중히 여기며 흔적을 남기지 않기를 기대합니다.",
+        "pt": "Jokamiehenoikeus ('direito de todos') permite que qualquer pessoa vagueie, colha frutas e cogumelos, e acampe brevemente na maioria das terras, com respeito pela natureza e pelas casas. Os finlandeses valorizam o ar livre e esperam que você não deixe vestígios.",
+        "ru": "Йокамиехенойкеус («право каждого человека») позволяет любому свободно перемещаться, собирать ягоды и грибы, а также ненадолго разбивать лагерь на большинстве земель, с уважением к природе и частной собственности. Финны ценят природу и ожидают, что вы не оставите следов."
       }
     }
   ],
@@ -4206,7 +4263,9 @@
         "id": "Bahasa Finlandia dieja persis seperti bunyinya — satu huruf, satu bunyi, selalu. Begitu Anda mempelajari huruf-hurufnya, Anda dapat membaca kata apa pun dengan benar.",
         "it": "Il finlandese si scrive esattamente come si pronuncia — una lettera, un suono, sempre. Una volta imparate le lettere puoi leggere qualsiasi parola correttamente.",
         "ja": "フィンランド語は発音通りに綴られます。常に1つの文字に1つの音が対応しています。文字さえ覚えれば、どんな単語でも正しく読むことができます。",
-        "ko": "핀란드어는 소리 나는 대로 정확히 철자됩니다. 한 글자, 한 소리, 항상 그렇습니다. 글자를 배우면 어떤 단어든 정확하게 읽을 수 있습니다."
+        "ko": "핀란드어는 소리 나는 대로 정확히 철자됩니다. 한 글자, 한 소리, 항상 그렇습니다. 글자를 배우면 어떤 단어든 정확하게 읽을 수 있습니다.",
+        "pt": "O finlandês é escrito exatamente como soa — uma letra, um som, sempre. Depois de aprender as letras, você pode ler qualquer palavra corretamente.",
+        "ru": "Финский язык пишется точно так, как звучит — одна буква, один звук, всегда. Как только вы выучите буквы, вы сможете правильно прочитать любое слово."
       }
     },
     {
@@ -4218,7 +4277,9 @@
         "id": "Penekanan selalu jatuh pada suku kata pertama di setiap kata, tanpa pengecualian.",
         "it": "L'accento cade sempre sulla prima sillaba di ogni parola, senza eccezioni.",
         "ja": "例外なく、アクセントは常にすべての単語の最初の音節に置かれます。",
-        "ko": "강세는 예외 없이 모든 단어의 첫 음절에 옵니다."
+        "ko": "강세는 예외 없이 모든 단어의 첫 음절에 옵니다.",
+        "pt": "A sílaba tônica sempre recai na primeira sílaba de cada palavra, sem exceções.",
+        "ru": "Ударение всегда падает на первый слог каждого слова, без исключений."
       }
     },
     {
@@ -4230,7 +4291,9 @@
         "id": "Huruf ganda dilafalkan lebih panjang, dan hal ini mengubah arti kata — jadi lafalkan dengan jelas.",
         "it": "Una lettera raddoppiata è semplicemente tenuta più a lungo, e cambia il significato — quindi pronunciala chiaramente.",
         "ja": "二重子音は単に長く保持され、意味が変わります — ですから、はっきりと長く発音しましょう。",
-        "ko": "겹자음은 단순히 더 길게 유지되며, 의미를 바꿉니다 — 그러므로 명확하게 유지하세요."
+        "ko": "겹자음은 단순히 더 길게 유지되며, 의미를 바꿉니다 — 그러므로 명확하게 유지하세요.",
+        "pt": "Uma letra dobrada é simplesmente mantida por mais tempo, e isso muda o significado — então, pronuncie-a claramente.",
+        "ru": "Удвоенная буква просто произносится дольше, и это меняет значение — поэтому произносите ее четко."
       }
     },
     {
@@ -4242,7 +4305,9 @@
         "id": "aa, ii, uu, oo adalah vokal yang sama yang ditahan sekitar dua kali lebih lama dari vokal tunggal.",
         "it": "aa, ii, uu, oo sono la stessa vocale tenuta circa il doppio del tempo rispetto a quella singola.",
         "ja": "aa, ii, uu, oo は、単独の母音の約2倍の長さで発音される、同じ母音です。",
-        "ko": "aa, ii, uu, oo는 단일 모음보다 약 두 배 길게 발음되는 같은 모음입니다."
+        "ko": "aa, ii, uu, oo는 단일 모음보다 약 두 배 길게 발음되는 같은 모음입니다.",
+        "pt": "aa, ii, uu, oo são a mesma vogal mantida por cerca de duas vezes mais tempo que a simples.",
+        "ru": "аа, ии, уу, оо — это тот же гласный, произнесенный примерно в два раза дольше, чем одиночный."
       }
     },
     {
@@ -4254,7 +4319,9 @@
         "id": "kk, tt, pp, ll ditahan lebih lama — jeda pada konsonan sebelum dilepaskan.",
         "it": "kk, tt, pp, ll sono tenute a lungo — si fa una pausa sulla consonante prima di rilasciarla.",
         "ja": "kk, tt, pp, ll は長く保持される — 子音を解放する前に一時停止する。",
-        "ko": "kk, tt, pp, ll은 길게 발음됩니다 — 방출하기 전에 자음에서 잠시 멈춥니다."
+        "ko": "kk, tt, pp, ll은 길게 발음됩니다 — 방출하기 전에 자음에서 잠시 멈춥니다.",
+        "pt": "kk, tt, pp, ll são longos — pause na consoante antes de soltar.",
+        "ru": "kk, tt, pp, ll - долгие — пауза на согласной перед произнесением."
       }
     },
     {
@@ -4266,7 +4333,9 @@
         "id": "Bunyi 'a' yang terang dan terbuka seperti 'a' pada kata 'cat'. Hurufnya berbeda dari huruf a biasa.",
         "it": "Una 'a' luminosa e aperta come la 'a' in 'cat'. Lettera diversa dalla semplice a.",
         "ja": "「cat」の「a」のような、明るく開いた「ア」の音。通常の「a」とは異なる文字です。",
-        "ko": "'cat'의 'a'처럼 밝고 열린 '아' 소리. 일반적인 'a'와는 다른 문자입니다."
+        "ko": "'cat'의 'a'처럼 밝고 열린 '아' 소리. 일반적인 'a'와는 다른 문자입니다.",
+        "pt": "Um 'a' brilhante e aberto como o 'a' em 'cat'. Letra diferente do 'a' simples.",
+        "ru": "Яркий, открытый звук «а», как «a» в английском «cat». Отличается от обычной буквы «а»."
       }
     },
     {
@@ -4278,7 +4347,9 @@
         "id": "Bunyi 'ur' bulat seperti vokal pada kata 'fur' dalam bahasa Inggris Britania.",
         "it": "Una 'ur' arrotondata come la vocale nell'inglese britannico 'fur'.",
         "ja": "イギリス英語の「fur」の母音のような、丸みを帯びた「ur」の音。",
-        "ko": "영국식 'fur'의 모음처럼 둥근 'ur' 소리."
+        "ko": "영국식 'fur'의 모음처럼 둥근 'ur' 소리.",
+        "pt": "Um 'ur' arredondado como a vogal no inglês britânico 'fur'.",
+        "ru": "Огубленный 'ё', как гласная в британском 'fur'."
       }
     },
     {
@@ -4290,7 +4361,9 @@
         "id": "Bunyi 'ew' rapat — ucapkan 'ee' dengan bibir membulat dan dimoncongkan.",
         "it": "Una 'ew' stretta — pronuncia 'ee' con le labbra arrotondate e protratte.",
         "ja": "唇を丸めて前に突き出し、「イー」と言う、すぼめた「ユー」のような音。",
-        "ko": "조이는 'ew' 소리 — 입술을 둥글게 하고 앞으로 내밀어 'ee'라고 말하세요."
+        "ko": "조이는 'ew' 소리 — 입술을 둥글게 하고 앞으로 내밀어 'ee'라고 말하세요.",
+        "pt": "Um 'ew' tenso — diga 'ee' com os lábios arredondados e projetados para a frente.",
+        "ru": "Напряжённое 'ю' — произнесите 'и' с округлёнными и вытянутыми вперёд губами."
       }
     },
     {
@@ -4302,7 +4375,9 @@
         "id": "Huruf R diucapkan dengan ketukan atau getaran ujung lidah, seperti dalam bahasa Spanyol atau Italia.",
         "it": "La 'R' è battuta o arrotata con la punta della lingua, come in spagnolo o italiano.",
         "ja": "「R」はスペイン語やイタリア語のように、舌先を弾くか、または巻き舌で発音します。",
-        "ko": "R은 스페인어나 이탈리아어처럼 혀끝으로 가볍게 치거나 굴려서 발음됩니다."
+        "ko": "R은 스페인어나 이탈리아어처럼 혀끝으로 가볍게 치거나 굴려서 발음됩니다.",
+        "pt": "O R é vibrado ou enrolado com a ponta da língua, como em espanhol ou italiano.",
+        "ru": "Звук 'r' произносится как ударный или раскатистый кончиком языка, как в испанском или итальянском."
       }
     },
     {
@@ -4314,7 +4389,9 @@
         "id": "Huruf j selalu diucapkan seperti huruf 'y' dalam bahasa Inggris.",
         "it": "La lettera j è sempre pronunciata come la 'y' inglese.",
         "ja": "文字jは常に英語の「y」のように発音される。",
-        "ko": "글자 j는 항상 영어 'y'처럼 발음됩니다."
+        "ko": "글자 j는 항상 영어 'y'처럼 발음됩니다.",
+        "pt": "A letra j é sempre pronunciada como o 'y' do inglês.",
+        "ru": "Буква j всегда произносится как английская «y»."
       }
     },
     {
@@ -4326,7 +4403,9 @@
         "id": "Setiap vokal mempertahankan satu bunyi yang jelas dan tidak pernah meluncur (tanpa diftong); masing-masing diucapkan secara penuh.",
         "it": "Ogni vocale mantiene un suono pulito e non scivola mai; ognuna è pronunciata completamente.",
         "ja": "すべての母音は滑らかに変化することなく、単一の澄んだ音を保ちます。それぞれの音がはっきりと発音されます。",
-        "ko": "모든 모음은 하나의 깨끗한 소리를 유지하며 활음이 없습니다. 각 모음은 완전히 발음됩니다."
+        "ko": "모든 모음은 하나의 깨끗한 소리를 유지하며 활음이 없습니다. 각 모음은 완전히 발음됩니다.",
+        "pt": "Toda vogal mantém um som puro e nunca desliza; cada uma é pronunciada completamente.",
+        "ru": "Каждая гласная сохраняет один чистый звук и никогда не скользит; каждая произносится полностью."
       }
     },
     {
@@ -4338,7 +4417,9 @@
         "id": "Tidak ada huruf yang senyap — setiap huruf yang Anda lihat diucapkan, sehingga cara membacanya mudah ditebak.",
         "it": "Niente è silenzioso — ogni lettera che vedi è pronunciata, il che rende la lettura prevedibile.",
         "ja": "黙字（発音しない文字）はありません。書かれているすべての文字を発音するため、読み方は規則的です。",
-        "ko": "모든 글자가 발음되므로 읽기가 예측 가능하다."
+        "ko": "모든 글자가 발음되므로 읽기가 예측 가능하다.",
+        "pt": "Nada é silencioso — cada letra que você vê é pronunciada, o que torna a leitura previsível.",
+        "ru": "Всё произносится — каждая буква, которую вы видите, читается, что делает чтение предсказуемым."
       }
     }
   ],
@@ -4357,13 +4438,17 @@
         "id": "Tanpa kata sandang",
         "it": "Nessun articolo",
         "ja": "冠詞なし",
-        "ko": "관사 없음"
+        "ko": "관사 없음",
+        "pt": "Sem artigos",
+        "ru": "Нет артиклей"
       },
       "gl2": {
         "id": "Bahasa Finlandia tidak memiliki kata sandang seperti 'a' atau 'the'. 'talo' bisa berarti 'sebuah rumah' atau 'rumah itu'; konteks kalimat yang menentukan maknanya.",
         "it": "Il finlandese non ha parole per 'un/una' o 'il/la'. 'talo' significa sia 'casa' che 'la casa'; il contesto fa il lavoro.",
         "ja": "フィンランド語には『a』や『the』に相当する冠詞がありません。『talo』は『家』と『その家』の両方を意味し、文脈で判断します。",
-        "ko": "핀란드어에는 'a'나 'the'에 해당하는 단어가 없습니다. 'talo'는 '집'과 '그 집'을 모두 의미하며, 문맥이 그 역할을 합니다."
+        "ko": "핀란드어에는 'a'나 'the'에 해당하는 단어가 없습니다. 'talo'는 '집'과 '그 집'을 모두 의미하며, 문맥이 그 역할을 합니다.",
+        "pt": "O finlandês não tem palavras para 'um/uma' ou 'o/a'. 'talo' significa tanto 'casa' quanto 'a casa'; o contexto faz o trabalho.",
+        "ru": "В финском языке нет слов для 'a' или 'the'. 'talo' означает как 'дом', так и 'этот дом'; контекст делает свою работу."
       }
     },
     {
@@ -4379,13 +4464,16 @@
         "id": "Tanpa gender",
         "it": "Nessun genere",
         "ja": "性（ジェンダー）なし",
-        "ko": "성 없음"
+        "ko": "성 없음",
+        "pt": "Sem gênero",
+        "ru": "Нет рода"
       },
       "gl2": {
         "id": "Tidak ada gender gramatikal, bahkan 'dia' (laki-laki) dan 'dia' (perempuan) menggunakan kata yang sama: hän.",
         "it": "Non c'è genere grammaticale, e persino 'lui' e 'lei' sono la stessa parola: hän.",
         "ja": "文法的な性別はなく、「彼」と「彼女」でさえ同じ単語「hän」です。",
-        "ko": "문법적 성별이 없으며, '그'와 '그녀'도 같은 단어인 hän입니다."
+        "ko": "문법적 성별이 없으며, '그'와 '그녀'도 같은 단어인 hän입니다.",
+        "pt": "Não há gênero gramatical, e até 'ele' e 'ela' são a mesma palavra: hän."
       }
     },
     {
@@ -4397,13 +4485,17 @@
         "id": "Kasus melalui sufiks",
         "it": "Casi tramite suffissi",
         "ja": "接尾辞による格変化",
-        "ko": "접미사를 통한 격"
+        "ko": "접미사를 통한 격",
+        "pt": "Casos via sufixos",
+        "ru": "Падежи через суффиксы"
       },
       "gl2": {
         "id": "Alih-alih kata depan, bahasa Finlandia menempelkan akhiran pada kata benda — sekitar 15 kasus (cases). 'di dalam rumah' ditulis sebagai satu kata.",
         "it": "Invece delle preposizioni, il finlandese aggiunge desinenze al nome — circa 15 casi. 'in una casa' è una sola parola.",
         "ja": "フィンランド語では前置詞の代わりに、名詞の後ろに語尾をくっつけます（約15の格があります）。「家の中で」は1語で表されます。",
-        "ko": "전치사 대신 핀란드어는 명사에 어미를 붙입니다 — 약 15가지 격이 있습니다. '집 안에'는 한 단어입니다."
+        "ko": "전치사 대신 핀란드어는 명사에 어미를 붙입니다 — 약 15가지 격이 있습니다. '집 안에'는 한 단어입니다.",
+        "pt": "Em vez de preposições, o finlandês cola terminações no substantivo — cerca de 15 casos. 'em uma casa' é uma palavra.",
+        "ru": "Вместо предлогов финский язык приклеивает окончания к существительному — около 15 падежей. 'В доме' — это одно слово."
       }
     },
     {
@@ -4419,13 +4511,17 @@
         "id": "Harmoni vokal",
         "it": "Armonia vocalica",
         "ja": "母音調和",
-        "ko": "모음 조화"
+        "ko": "모음 조화",
+        "pt": "Harmonia vocálica",
+        "ru": "Гармония гласных."
       },
       "gl2": {
         "id": "Sebuah kata hanya menggunakan vokal belakang (a, o, u) atau vokal depan (ä, ö, y), tidak pernah dicampur, sehingga akhiran kata memiliki dua bentuk.",
         "it": "Una parola usa vocali posteriori (a, o, u) o vocali anteriori (ä, ö, y), mai mescolate, quindi le desinenze si presentano in due forme.",
         "ja": "1つの単語内では、後舌母音（a, o, u）か前舌母音（ä, ö, y）のどちらか一方のみが使われ、混在することはありません。そのため、語尾の形は2種類用意されています（母音調和）。",
-        "ko": "단어는 후설 모음(a, o, u) 또는 전설 모음(ä, ö, y) 중 하나만 사용하며, 섞이지 않으므로 어미는 두 가지 형태로 나타납니다."
+        "ko": "단어는 후설 모음(a, o, u) 또는 전설 모음(ä, ö, y) 중 하나만 사용하며, 섞이지 않으므로 어미는 두 가지 형태로 나타납니다.",
+        "pt": "Uma palavra usa vogais posteriores (a, o, u) ou vogais anteriores (ä, ö, y), nunca misturadas, então as terminações vêm em duas formas.",
+        "ru": "В слове используются либо гласные заднего ряда (a, o, u), либо гласные переднего ряда (ä, ö, y), никогда не смешиваются, поэтому окончания имеют две формы."
       }
     },
     {
@@ -4437,13 +4533,17 @@
         "id": "Aglutinasi",
         "it": "Agglutinazione",
         "ja": "膠着（こうちゃく）",
-        "ko": "교착 (어미 변화)"
+        "ko": "교착 (어미 변화)",
+        "pt": "Aglutinação",
+        "ru": "Агглютинация."
       },
       "gl2": {
         "id": "Makna ditumpuk dengan akhiran, menghasilkan kata-kata yang sangat panjang yang merangkum seluruh frasa ke dalam satu kata.",
         "it": "Il significato è stratificato con suffissi, producendo parole molto lunghe che racchiudono un'intera frase in una sola parola.",
         "ja": "接尾辞を積み重ねることで意味が作られ、1つの単語の中にフレーズ全体の意味が詰め込まれた非常に長い単語になります。",
-        "ko": "의미는 접미사와 함께 쌓여서, 한 단어에 전체 구절을 담는 매우 긴 단어를 만듭니다."
+        "ko": "의미는 접미사와 함께 쌓여서, 한 단어에 전체 구절을 담는 매우 긴 단어를 만듭니다.",
+        "pt": "O significado é construído com sufixos, produzindo palavras muito longas que condensam uma frase inteira numa só palavra.",
+        "ru": "Значение наслаивается суффиксами, образуя очень длинные слова, которые вмещают целую фразу в одно слово."
       }
     },
     {
@@ -4455,13 +4555,16 @@
         "id": "Tanpa future tense",
         "it": "Nessun tempo futuro",
         "ja": "未来時制なし",
-        "ko": "미래 시제 없음"
+        "ko": "미래 시제 없음",
+        "pt": "Sem tempo futuro",
+        "ru": "Нет будущего времени"
       },
       "gl2": {
         "id": "Tidak ada bentuk future tense (masa depan) yang terpisah — present tense sudah mencakupnya, dengan kata keterangan waktu untuk menunjukkan kapan terjadinya.",
         "it": "Non esiste un tempo futuro separato — il presente lo copre, con parole di tempo che indicano quando.",
         "ja": "独立した未来形はなく、現在形がそれをカバーし、時を表す言葉がいつかを明確にします。",
-        "ko": "별도의 미래 시제가 없습니다. 현재 시제가 미래를 나타내며, 시간 부사가 시점을 보여줍니다."
+        "ko": "별도의 미래 시제가 없습니다. 현재 시제가 미래를 나타내며, 시간 부사가 시점을 보여줍니다.",
+        "pt": "Não há um tempo futuro separado — o presente o cobre, com palavras de tempo indicando quando."
       }
     },
     {
@@ -4473,13 +4576,16 @@
         "id": "Kasus partitif",
         "it": "Caso partitivo",
         "ja": "分格",
-        "ko": "부분격"
+        "ko": "부분격",
+        "pt": "Caso partitivo",
+        "ru": "Партитивный падеж"
       },
       "gl2": {
         "id": "Kasus partitif (akhiran -a/-ä/-ta) menandai jumlah sebagian, tindakan yang sedang berlangsung, dan objek — sangat umum digunakan.",
         "it": "Il partitivo (desinenza -a/-ä/-ta) indica quantità parziali, azioni in corso e oggetti — molto comune.",
         "ja": "部分格（語尾が-a/-ä/-ta）は、部分的な量、進行中の動作、目的語を示し、非常によく使われます。",
-        "ko": "부분격(어미 -a/-ä/-ta)은 부분적인 양, 진행 중인 행동, 목적어를 나타내며 매우 흔합니다."
+        "ko": "부분격(어미 -a/-ä/-ta)은 부분적인 양, 진행 중인 행동, 목적어를 나타내며 매우 흔합니다.",
+        "pt": "O partitivo (terminação -a/-ä/-ta) marca quantidades parciais, ações em andamento e objetos — muito comum."
       }
     },
     {
@@ -4491,13 +4597,17 @@
         "id": "Gradasi konsonan",
         "it": "Gradazione consonantica",
         "ja": "子音階梯変化",
-        "ko": "자음 교체"
+        "ko": "자음 교체",
+        "pt": "Gradação consonantal",
+        "ru": "Чередование согласных"
       },
       "gl2": {
         "id": "Beberapa konsonan melunak saat akhiran ditambahkan: kk menjadi k, tt menjadi t, pp menjadi p.",
         "it": "Alcune consonanti si ammorbidiscono quando viene aggiunta una desinenza: kk diventa k, tt diventa t, pp diventa p.",
         "ja": "語尾が付くと特定の修飾子（子音）が弱化します（例：kkはkに、ttはtに、ppはpに変化）。",
-        "ko": "어미가 붙으면 특정 자음이 약해집니다: kk는 k로, tt는 t로, pp는 p로 변합니다."
+        "ko": "어미가 붙으면 특정 자음이 약해집니다: kk는 k로, tt는 t로, pp는 p로 변합니다.",
+        "pt": "Certas consoantes suavizam quando um final é adicionado: kk vira k, tt vira t, pp vira p.",
+        "ru": "Некоторые согласные смягчаются при добавлении окончания: kk становится k, tt становится t, pp становится p."
       }
     },
     {
@@ -4513,13 +4623,17 @@
         "id": "Posposisi",
         "it": "Posposizioni",
         "ja": "後置詞",
-        "ko": "후치사"
+        "ko": "후치사",
+        "pt": "Pós-posições",
+        "ru": "Послелоги"
       },
       "gl2": {
         "id": "Kata-kata kecil seperti 'setelah' atau 'di bawah' diletakkan setelah kata benda, bukan sebelumnya.",
         "it": "Le piccole parole come 'dopo' o 'sotto' vengono dopo il nome, non prima.",
         "ja": "「〜の後」や「〜の下」のような短い言葉（後置詞）は、名詞の前ではなく後ろに置きます。",
-        "ko": "'after'나 'under'와 같은 작은 단어들은 명사 앞에 오지 않고 뒤에 옵니다."
+        "ko": "'after'나 'under'와 같은 작은 단어들은 명사 앞에 오지 않고 뒤에 옵니다.",
+        "pt": "Pequenas palavras como 'depois' ou 'sob' vêm depois do substantivo, não antes.",
+        "ru": "Маленькие слова, такие как «после» или «под», идут после существительного, а не перед ним."
       }
     },
     {
@@ -4531,13 +4645,17 @@
         "id": "Susunan kata yang fleksibel",
         "it": "Ordine delle parole flessibile",
         "ja": "自由な語順",
-        "ko": "유연한 어순"
+        "ko": "유연한 어순",
+        "pt": "Ordem de palavras flexível",
+        "ru": "Гибкий порядок слов."
       },
       "gl2": {
         "id": "Urutan dasarnya adalah subjek-predikat-objek, tetapi akhiran menandai peran masing-masing kata sehingga urutan kata dapat bergeser untuk penekanan.",
         "it": "L'ordine di base è soggetto-verbo-oggetto, ma le desinenze marcano i ruoli, quindi l'ordine delle parole può cambiare per enfasi.",
         "ja": "基本的な語順は主語-動詞-目的語だが、語尾が役割を示すため、強調のために語順が変化することがある。",
-        "ko": "기본 어순은 주어-동사-목적어이지만, 어미가 역할을 표시하므로 강조를 위해 어순이 바뀔 수 있습니다."
+        "ko": "기본 어순은 주어-동사-목적어이지만, 어미가 역할을 표시하므로 강조를 위해 어순이 바뀔 수 있습니다.",
+        "pt": "A ordem básica é sujeito-verbo-objeto, mas as terminações marcam os papéis, então a ordem das palavras pode mudar para ênfase.",
+        "ru": "Базовый порядок — подлежащее-глагол-дополнение, но окончания обозначают роли, поэтому порядок слов может меняться для акцента."
       }
     }
   ],
@@ -4599,8 +4717,8 @@
         "it": "Davvero?",
         "ja": "本当に？",
         "ko": "정말요?",
-        "pt": "Realmente?",
-        "ru": "Действительно?",
+        "pt": "Sério?",
+        "ru": "Правда?",
         "es": "¿En realidad?",
         "th": "จริงหรือ",
         "tr": "Gerçekten mi?",
@@ -4755,8 +4873,8 @@
         "it": "Credo di sì",
         "ja": "そう思います",
         "ko": "그렇게 생각해요",
-        "pt": "Eu penso que sim",
-        "ru": "я так думаю",
+        "pt": "Acho que sim",
+        "ru": "Я так думаю",
         "es": "Creo que sí",
         "th": "ฉันคิดอย่างนั้น",
         "tr": "Bence de",
@@ -4795,7 +4913,7 @@
         "ja": "場合によります",
         "ko": "경우에 따라 달라요",
         "pt": "Depende",
-        "ru": "Это зависит",
+        "ru": "Зависит от обстоятельств",
         "es": "Eso depende",
         "th": "ขึ้นอยู่กับสถานการณ์",
         "tr": "Duruma göre değişir",
@@ -4833,8 +4951,8 @@
         "it": "Approssimativamente / più o meno",
         "ja": "だいたい / おおよそ",
         "ko": "대략 / 거의 / 얼추",
-        "pt": "Aproximadamente / mais ou menos",
-        "ru": "Примерно / более или менее",
+        "pt": "Mais ou menos / aproximadamente",
+        "ru": "Примерно / более-менее",
         "es": "Aproximadamente / más o menos",
         "th": "โดยประมาณ / มากบ้างน้อยบ้าง",
         "tr": "Kabaca / aşağı yukarı",
@@ -4873,7 +4991,7 @@
         "ja": "心配しないでください",
         "ko": "걱정 마세요",
         "pt": "Não se preocupe",
-        "ru": "Не волнуйся",
+        "ru": "Не волнуйтесь.",
         "es": "No te preocupes",
         "th": "ไม่ต้องกังวล",
         "tr": "Merak etme",
@@ -4911,8 +5029,8 @@
         "it": "Non importa / va bene.",
         "ja": "気にしないで / 大丈夫だよ",
         "ko": "신경 쓰지 마 / 괜찮아",
-        "pt": "Não importa / tudo bem",
-        "ru": "Неважно / все в порядке",
+        "pt": "Deixa pra lá / está tudo bem",
+        "ru": "Неважно / всё в порядке",
         "es": "No importa / está bien",
         "th": "ไม่เป็นไร / โอเค",
         "tr": "Sorun değil",
@@ -4951,7 +5069,7 @@
         "ja": "なんて残念だ",
         "ko": "정말 부끄럽다.",
         "pt": "Que pena",
-        "ru": "Какая жалость",
+        "ru": "Как стыдно.",
         "es": "Qué vergüenza",
         "th": "น่าเสียดายจัง",
         "tr": "Ne ayıp",
@@ -4990,7 +5108,7 @@
         "ja": "素晴らしい！",
         "ko": "좋다! / 훌륭하다!",
         "pt": "Ótimo!",
-        "ru": "Большой!",
+        "ru": "Отлично!",
         "es": "¡Excelente!",
         "th": "ยอดเยี่ยม!",
         "tr": "Harika!",
@@ -5068,7 +5186,7 @@
         "ja": "おめでとうございます",
         "ko": "축하합니다",
         "pt": "Parabéns",
-        "ru": "Поздравляем!",
+        "ru": "Поздравляю",
         "es": "Felicidades",
         "th": "ยินดีด้วย",
         "tr": "Tebrikler",
@@ -5107,7 +5225,7 @@
         "ja": "ようこそ",
         "ko": "환영합니다.",
         "pt": "Bem-vindo",
-        "ru": "Добро пожаловать",
+        "ru": "Добро пожаловать.",
         "es": "Bienvenido",
         "th": "ยินดีต้อนรับ",
         "tr": "Hoş geldin",
@@ -5145,8 +5263,8 @@
         "it": "Cosa c'è che non va?",
         "ja": "どうしたの？",
         "ko": "무슨 문제 있어요?",
-        "pt": "O que está errado?",
-        "ru": "В чем дело?",
+        "pt": "Qual é o problema?",
+        "ru": "Что не так?",
         "es": "¿Qué ocurre?",
         "th": "เกิดอะไรขึ้น?",
         "tr": "Sorun nedir?",
@@ -5263,7 +5381,7 @@
         "ja": "行きましょう！",
         "ko": "가자!",
         "pt": "Vamos!",
-        "ru": "Пойдем!",
+        "ru": "Пойдем! / Вперед!",
         "es": "¡Vamos!",
         "th": "ไปกันเลย!",
         "tr": "Haydi gidelim!",
@@ -5301,8 +5419,8 @@
         "it": "Sbrigati!",
         "ja": "急いで！",
         "ko": "서둘러요!",
-        "pt": "Se apresse!",
-        "ru": "Торопиться!",
+        "pt": "Depressa!",
+        "ru": "Поторопись!",
         "es": "¡Apresúrate!",
         "th": "รีบหน่อย!",
         "tr": "Acele etmek!",
@@ -5340,8 +5458,8 @@
         "it": "Calmati",
         "ja": "落ち着いて",
         "ko": "진정해",
-        "pt": "Acalmar",
-        "ru": "Успокоиться",
+        "pt": "Acalme-se",
+        "ru": "Успокойся",
         "es": "Cálmate",
         "th": "ใจเย็นๆ",
         "tr": "Sakin ol",
@@ -5379,7 +5497,7 @@
         "it": "Nessun problema",
         "ja": "問題ありません",
         "ko": "문제 없어 / 괜찮아",
-        "pt": "Sem problemas",
+        "pt": "Sem problema",
         "ru": "Без проблем",
         "es": "Ningún problema",
         "th": "ไม่มีปัญหา",
@@ -5418,7 +5536,7 @@
         "it": "Grazie",
         "ja": "ありがとう",
         "ko": "감사합니다",
-        "pt": "Obrigado",
+        "pt": "Obrigado/a",
         "ru": "Спасибо",
         "es": "Gracias",
         "th": "ขอบคุณ",
@@ -5458,7 +5576,7 @@
         "ja": "どういたしまして",
         "ko": "천만에요",
         "pt": "De nada",
-        "ru": "Пожалуйста",
+        "ru": "Пожалуйста (в ответ на благодарность)",
         "es": "De nada",
         "th": "ด้วยความยินดี",
         "tr": "Rica ederim",
@@ -5496,8 +5614,8 @@
         "it": "Scusa / Mi scusi",
         "ja": "すみません / 失礼します",
         "ko": "미안합니다 / 죄송합니다 / 실례합니다",
-        "pt": "Desculpe/com licença",
-        "ru": "Извините / прошу прощения",
+        "pt": "Desculpe / Com licença",
+        "ru": "Извините / Прошу прощения",
         "es": "Lo siento / disculpe",
         "th": "ขอโทษ / ขออภัย",
         "tr": "Özür dilerim / Affedersiniz",
@@ -5526,7 +5644,9 @@
         "id": "Hai! / Hei!",
         "it": "Ciao! / Ehi!",
         "ja": "やあ！ / おい！",
-        "ko": "안녕! / 야!"
+        "ko": "안녕! / 야!",
+        "pt": "Oi! / Ei!",
+        "ru": "Привет! / Эй!"
       }
     },
     {
@@ -5538,7 +5658,9 @@
         "id": "Ada apa? / Bagaimana kabarmu?",
         "it": "Che c'è? / Come stai?",
         "ja": "どうしたの？ / 元気？",
-        "ko": "잘 지내세요? / 어떻게 지내세요?"
+        "ko": "잘 지내세요? / 어떻게 지내세요?",
+        "pt": "E aí? / Como você está?",
+        "ru": "Как дела? / Как вы?"
       }
     },
     {
@@ -5550,7 +5672,9 @@
         "id": "Sialan!",
         "it": "Maledizione!",
         "ja": "ちくしょう！ / くそっ！",
-        "ko": "젠장!"
+        "ko": "젠장!",
+        "pt": "Droga!",
+        "ru": "Черт возьми!"
       }
     },
     {
@@ -5562,7 +5686,9 @@
         "id": "Pergi sana!",
         "it": "Vaffanculo!",
         "ja": "失せろ！ / くたばれ！",
-        "ko": "꺼져!"
+        "ko": "꺼져!",
+        "pt": "Vai se ferrar!",
+        "ru": "Отвали!"
       }
     },
     {
@@ -5574,7 +5700,9 @@
         "id": "Pergi ke neraka!",
         "it": "Vai all'inferno!",
         "ja": "地獄に落ちろ！",
-        "ko": "지옥에나 가!"
+        "ko": "지옥에나 가!",
+        "pt": "Vá para o inferno!",
+        "ru": "Иди к чёрту!"
       }
     }
   ],
@@ -5597,7 +5725,7 @@
         "it": "Quanto costa?",
         "ja": "いくらですか？",
         "ko": "얼마예요?",
-        "pt": "Quanto isso custa?",
+        "pt": "Quanto custa?",
         "ru": "Сколько это стоит?",
         "es": "¿Cuánto cuesta?",
         "th": "ราคาเท่าไหร่ครับ/คะ?",
@@ -5636,8 +5764,8 @@
         "it": "Dov'è il bagno?",
         "ja": "お手洗いはどこですか？",
         "ko": "화장실은 어디에 있나요?",
-        "pt": "Onde fica o banheiro?",
-        "ru": "Где здесь ванная комната?",
+        "pt": "Onde é o banheiro?",
+        "ru": "Где находится туалет?",
         "es": "¿Dónde está el baño?",
         "th": "ห้องน้ำอยู่ตรงไหน?",
         "tr": "Banyo nerede?",
@@ -5675,7 +5803,7 @@
         "it": "Dov'è...?",
         "ja": "〜はどこですか？",
         "ko": "...은/는 어디에 있나요?",
-        "pt": "Onde está...?",
+        "pt": "Onde fica...?",
         "ru": "Где находится...?",
         "es": "Dónde es...?",
         "th": "อยู่ที่ไหน...?",
@@ -5793,7 +5921,7 @@
         "ja": "何時ですか？",
         "ko": "몇 시예요?",
         "pt": "Que horas são?",
-        "ru": "Который сейчас час?",
+        "ru": "Который час?",
         "es": "¿Qué hora es?",
         "th": "ตอนนี้กี่โมงแล้ว?",
         "tr": "Saat kaç?",
@@ -5831,7 +5959,7 @@
         "it": "Come arrivo a...?",
         "ja": "...へはどう行けばいいですか？",
         "ko": "...에 어떻게 가나요?",
-        "pt": "Como faço para chegar até...?",
+        "pt": "Como chego a...?",
         "ru": "Как мне добраться до...?",
         "es": "Cómo llego a...?",
         "th": "ฉันจะไปที่นั่นได้อย่างไร...?",
@@ -5910,7 +6038,7 @@
         "ja": "手伝ってもらえますか？",
         "ko": "도와주실 수 있나요?",
         "pt": "Pode me ajudar?",
-        "ru": "Вы можете помочь мне?",
+        "ru": "Можешь мне помочь?",
         "es": "¿Me puedes ayudar?",
         "th": "คุณช่วยฉันได้ไหม?",
         "tr": "Bana yardım eder misiniz?",
@@ -5988,7 +6116,7 @@
         "ja": "タクシーはどこで捕まえられますか？",
         "ko": "택시를 어디서 잡을 수 있나요?",
         "pt": "Onde posso pegar um táxi?",
-        "ru": "Где я могу поймать такси?",
+        "ru": "Где я могу взять такси?",
         "es": "¿Dónde puedo conseguir un taxi?",
         "th": "ฉันจะเรียกแท็กซี่ได้ที่ไหน?",
         "tr": "Nereden taksi bulabilirim?",
@@ -6066,7 +6194,7 @@
         "ja": "カードで支払えますか？",
         "ko": "카드로 계산할 수 있나요?",
         "pt": "Posso pagar com cartão?",
-        "ru": "Можно ли оплатить картой?",
+        "ru": "Могу я заплатить картой?",
         "es": "¿Puedo pagar con tarjeta?",
         "th": "ฉันสามารถชำระด้วยบัตรได้ไหม?",
         "tr": "Kartla ödeme yapabilir miyim?",
@@ -6104,8 +6232,8 @@
         "it": "C'è il wifi?",
         "ja": "Wi-Fiはありますか？",
         "ko": "와이파이 있나요?",
-        "pt": "Tem Wi-Fi aqui?",
-        "ru": "Здесь есть Wi-Fi?",
+        "pt": "Tem wi-fi?",
+        "ru": "Есть ли Wi-Fi?",
         "es": "¿Hay conexión Wi-Fi?",
         "th": "มี Wi-Fi ไหม?",
         "tr": "Kablosuz bağlantı var mı?",
@@ -6143,8 +6271,8 @@
         "it": "Come ti chiami?",
         "ja": "お名前は何ですか？",
         "ko": "이름이 뭐예요?",
-        "pt": "Qual o seu nome?",
-        "ru": "Как тебя зовут?",
+        "pt": "Qual é o seu nome?",
+        "ru": "Как вас зовут?",
         "es": "¿Cómo te llamas?",
         "th": "คุณชื่ออะไร?",
         "tr": "Adınız ne?",
@@ -6221,8 +6349,8 @@
         "it": "Dov'è la stazione degli autobus?",
         "ja": "バス停はどこですか？",
         "ko": "버스 정류장은 어디에 있나요?",
-        "pt": "Onde fica a rodoviária?",
-        "ru": "Где находится автовокзал?",
+        "pt": "Onde fica a estação de ônibus?",
+        "ru": "Где автобусная станция?",
         "es": "¿Dónde está la estación de autobuses?",
         "th": "สถานีขนส่งอยู่ที่ไหน?",
         "tr": "Otobüs terminali nerede?",
@@ -6260,8 +6388,8 @@
         "it": "Puoi scattare una foto?",
         "ja": "写真を撮ってもらえますか？",
         "ko": "사진 좀 찍어주시겠어요?",
-        "pt": "Você pode tirar uma foto?",
-        "ru": "Вы можете сделать фото?",
+        "pt": "Pode tirar uma foto?",
+        "ru": "Можешь сфотографировать?",
         "es": "¿Puedes tomar una foto?",
         "th": "คุณถ่ายรูปได้ไหม?",
         "tr": "Fotoğraf çekebilir misiniz?",
@@ -6300,7 +6428,7 @@
         "ja": "何をおすすめしますか？",
         "ko": "무엇을 추천하시나요?",
         "pt": "O que você recomenda?",
-        "ru": "Что вы порекомендуете?",
+        "ru": "Что вы рекомендуете?",
         "es": "¿Qué me recomienda?",
         "th": "คุณแนะนำเมนูใด",
         "tr": "Ne tavsiye edersiniz?",
@@ -6338,8 +6466,8 @@
         "it": "Vorrei...",
         "ja": "〜をお願いします",
         "ko": "...을 부탁해요",
-        "pt": "Gostaria...",
-        "ru": "Я хотел бы...",
+        "pt": "Eu gostaria...",
+        "ru": "Я бы хотел...",
         "es": "Me gustaría...",
         "th": "ฉันอยากจะ...",
         "tr": "Ben isterim...",
@@ -6407,7 +6535,7 @@
       "it": "Muoversi",
       "ja": "移動方法",
       "ko": "돌아다니기 / 이동하기",
-      "pt": "Como se locomover",
+      "pt": "Locomover-se",
       "ru": "Передвижение",
       "es": "Cómo desplazarse",
       "th": "การเดินทาง",
@@ -6540,7 +6668,7 @@
       "ja": "動物",
       "ko": "동물",
       "pt": "Animais",
-      "ru": "Животные",
+      "ru": "Животные.",
       "es": "Animales",
       "th": "สัตว์",
       "tr": "Hayvanlar",
