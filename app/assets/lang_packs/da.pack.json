@@ -1126,7 +1126,7 @@
         "pt": "carne",
         "ru": "мясо",
         "es": "carne",
-        "th": "เนื้อ",
+        "th": "เนื้อสัตว์",
         "tr": "et",
         "vi": "thịt",
         "nl": "vlees",
@@ -1204,7 +1204,7 @@
         "ja": "ご飯",
         "ko": "밥",
         "pt": "arroz (cozido)",
-        "ru": "рис (вареный)",
+        "ru": "рис (приготовленный)",
         "es": "arroz (cocido)",
         "th": "ข้าว (หุงสุก)",
         "tr": "pirinç (pişmiş)",
@@ -1244,7 +1244,7 @@
         "ja": "卵",
         "ko": "달걀",
         "pt": "Ovo",
-        "ru": "яйцо",
+        "ru": "Яйцо",
         "es": "huevo",
         "th": "ไข่",
         "tr": "yumurta",
@@ -1286,7 +1286,7 @@
         "pt": "sopa de macarrão",
         "ru": "лапша в супе",
         "es": "sopa de fideos",
-        "th": "ซุปก๋วยเตี๋ยว",
+        "th": "ก๋วยเตี๋ยว",
         "tr": "erişte çorbası",
         "vi": "súp mì",
         "nl": "noedelsoep",
@@ -1326,7 +1326,7 @@
         "pt": "leite",
         "ru": "молоко",
         "es": "leche",
-        "th": "น้ำนม",
+        "th": "นม",
         "tr": "süt",
         "vi": "sữa",
         "nl": "melk",
@@ -1364,7 +1364,7 @@
         "ja": "魚",
         "ko": "물고기 / 생선",
         "pt": "Peixe",
-        "ru": "рыба",
+        "ru": "Рыба",
         "es": "pez",
         "th": "ปลา",
         "tr": "balık",
@@ -1405,7 +1405,7 @@
         "ko": "어디?",
         "pt": "onde?",
         "ru": "где?",
-        "es": "¿dónde?",
+        "es": "dónde?",
         "th": "ที่ไหน?",
         "tr": "Neresi?",
         "vi": "Ở đâu?",
@@ -1526,7 +1526,7 @@
         "pt": "ônibus",
         "ru": "автобус",
         "es": "autobús",
-        "th": "รสบัส",
+        "th": "รถประจำทาง",
         "tr": "otobüs",
         "vi": "xe buýt",
         "nl": "bus",
@@ -1564,7 +1564,7 @@
         "ja": "電車",
         "ko": "기차",
         "pt": "trem",
-        "ru": "тренироваться",
+        "ru": "поезд",
         "es": "tren",
         "th": "รถไฟ",
         "tr": "tren",
@@ -1764,8 +1764,8 @@
         "ja": "右",
         "ko": "오른쪽",
         "pt": "direita",
-        "ru": "верно",
-        "es": "bien",
+        "ru": "правый / правильно",
+        "es": "derecha",
         "th": "ขวา",
         "tr": "Sağ",
         "vi": "Phải",
@@ -1845,7 +1845,7 @@
         "ko": "거기",
         "pt": "lá",
         "ru": "там",
-        "es": "allá",
+        "es": "allí",
         "th": "ที่นั่น",
         "tr": "Orası",
         "vi": "ở đó",
@@ -2044,7 +2044,7 @@
         "ja": "日",
         "ko": "하루 / 낮",
         "pt": "Dia",
-        "ru": "день",
+        "ru": "День",
         "es": "día",
         "th": "วัน",
         "tr": "gün",
@@ -2164,8 +2164,8 @@
         "ja": "夕方 / 晩",
         "ko": "저녁",
         "pt": "Noite",
-        "ru": "вечер",
-        "es": "noche",
+        "ru": "Вечер",
+        "es": "tarde",
         "th": "ตอนเย็น",
         "tr": "akşam",
         "vi": "buổi tối",
@@ -2204,8 +2204,8 @@
         "ja": "食べる",
         "ko": "먹다",
         "pt": "comer",
-        "ru": "есть",
-        "es": "para comer",
+        "ru": "есть / кушать",
+        "es": "comer",
         "th": "กิน",
         "tr": "yemek",
         "vi": "để ăn",
@@ -2244,7 +2244,7 @@
         "ja": "飲む",
         "ko": "마시다",
         "pt": "beber",
-        "ru": "пить",
+        "ru": "пить / выпить",
         "es": "beber",
         "th": "ดื่ม",
         "tr": "içmek",
@@ -2284,7 +2284,7 @@
         "ja": "行く",
         "ko": "가다",
         "pt": "ir",
-        "ru": "на дорогу",
+        "ru": "идти / ехать",
         "es": "ir",
         "th": "ไป",
         "tr": "gitmek",
@@ -2324,9 +2324,9 @@
         "ja": "来る",
         "ko": "오다",
         "pt": "vir",
-        "ru": "придёт",
+        "ru": "приходить / приехать",
         "es": "venir",
-        "th": "ที่จะมาถึง",
+        "th": "มา",
         "tr": "gelecek",
         "vi": "sắp tới",
         "nl": "komen",
@@ -2364,7 +2364,7 @@
         "ja": "欲しい",
         "ko": "원하다",
         "pt": "querer",
-        "ru": "желать",
+        "ru": "хотеть",
         "es": "querer",
         "th": "ต้องการ",
         "tr": "istemek",
@@ -2404,9 +2404,9 @@
         "ja": "持つ",
         "ko": "가지다",
         "pt": "ter",
-        "ru": "иметь",
+        "ru": "иметь / у меня есть",
         "es": "tener",
-        "th": "ที่จะมี",
+        "th": "มี",
         "tr": "sahip olmak",
         "vi": "để có",
         "nl": "hebben",
@@ -2484,9 +2484,9 @@
         "ja": "見る",
         "ko": "보다",
         "pt": "ver",
-        "ru": "чтобы увидеть",
+        "ru": "видеть",
         "es": "ver",
-        "th": "เพื่อดู",
+        "th": "เห็น",
         "tr": "görmek için",
         "vi": "để xem",
         "nl": "om te zien",
@@ -2524,7 +2524,7 @@
         "ja": "買う",
         "ko": "사다",
         "pt": "comprar",
-        "ru": "купить",
+        "ru": "покупать / купить",
         "es": "comprar",
         "th": "ซื้อ",
         "tr": "satın almak",
@@ -2566,7 +2566,7 @@
         "pt": "saber",
         "ru": "знать",
         "es": "saber",
-        "th": "เพื่อที่จะรู้",
+        "th": "รู้",
         "tr": "bilmek",
         "vi": "để biết",
         "nl": "weten",
@@ -2605,7 +2605,7 @@
         "ko": "바나나",
         "pt": "banana",
         "ru": "банан",
-        "es": "banana",
+        "es": "plátano / banana",
         "th": "กล้วย",
         "tr": "muz",
         "vi": "chuối",
@@ -2646,7 +2646,7 @@
         "pt": "maçã",
         "ru": "яблоко",
         "es": "manzana",
-        "th": "แอปเปิล",
+        "th": "แอปเปิ้ล",
         "tr": "elma",
         "vi": "quả táo",
         "nl": "appel",
@@ -2726,7 +2726,7 @@
         "pt": "morango",
         "ru": "клубника",
         "es": "fresa",
-        "th": "สตรอว์เบอร์รี",
+        "th": "สตรอว์เบอร์รี่",
         "tr": "çilek",
         "vi": "quả dâu",
         "nl": "aardbei",
@@ -2886,7 +2886,7 @@
         "pt": "abacaxi",
         "ru": "ананас",
         "es": "piña",
-        "th": "สัปปะรด",
+        "th": "สับปะรด",
         "tr": "ananas",
         "vi": "quả dứa",
         "nl": "ananas",
@@ -2925,7 +2925,7 @@
         "ko": "라임",
         "pt": "limão",
         "ru": "лайм",
-        "es": "cal",
+        "es": "lima",
         "th": "มะนาว",
         "tr": "kireç",
         "vi": "chanh xanh",
@@ -2965,7 +2965,7 @@
         "ko": "코코넛",
         "pt": "coco",
         "ru": "кокос",
-        "es": "Coco",
+        "es": "coco",
         "th": "มะพร้าว",
         "tr": "Hindistan cevizi",
         "vi": "dừa",
@@ -3004,9 +3004,9 @@
         "ja": "犬",
         "ko": "개",
         "pt": "Cachorro",
-        "ru": "собака",
+        "ru": "Собака",
         "es": "perro",
-        "th": "สุนัข",
+        "th": "หมา",
         "tr": "köpek",
         "vi": "chó",
         "nl": "hond",
@@ -3044,7 +3044,7 @@
         "ja": "猫",
         "ko": "고양이",
         "pt": "gato",
-        "ru": "кот",
+        "ru": "кошка / кот",
         "es": "gato",
         "th": "แมว",
         "tr": "kedi",
@@ -3085,7 +3085,7 @@
         "ko": "새",
         "pt": "pássaro",
         "ru": "птица",
-        "es": "pájaro",
+        "es": "pájaro / ave",
         "th": "นก",
         "tr": "kuş",
         "vi": "chim",
@@ -3124,7 +3124,7 @@
         "ja": "魚",
         "ko": "물고기 / 생선",
         "pt": "Peixe",
-        "ru": "рыба",
+        "ru": "Рыба",
         "es": "pez",
         "th": "ปลา",
         "tr": "balık",
@@ -3606,7 +3606,7 @@
         "pt": "parque",
         "ru": "парк",
         "es": "parque",
-        "th": "สวน",
+        "th": "สวนสาธารณะ",
         "tr": "park",
         "vi": "công viên",
         "nl": "park",
@@ -3804,7 +3804,7 @@
         "ja": "大使館",
         "ko": "대사관",
         "pt": "Embaixada",
-        "ru": "посольство",
+        "ru": "Посольство",
         "es": "embajada",
         "th": "สถานทูต",
         "tr": "elçilik",
@@ -3835,7 +3835,10 @@
         "it": "figo / fantastico (lett. grasso)",
         "ja": "かっこいい / すごい (直訳：太い)",
         "ko": "멋진 / 굉장한 (직역: 뚱뚱한)",
-        "pt": "legal / incrível (lit. gordo)"
+        "pt": "legal / incrível (lit. gordo)",
+        "ru": "круто / потрясающе (букв. жирный)",
+        "es": "genial / increíble (lit. gordo)",
+        "th": "เจ๋ง / ยอดเยี่ยม (ตามตัวอักษร: อ้วน)"
       }
     },
     {
@@ -3849,7 +3852,10 @@
         "it": "figo / tosto (di una persona)",
         "ja": "かっこいい / タフな (人について)",
         "ko": "멋진 / 강인한 (사람에게)",
-        "pt": "legal / durão (de uma pessoa)"
+        "pt": "legal / durão (de uma pessoa)",
+        "ru": "крутой / крепкий (о человеке)",
+        "es": "genial / rudo (de una persona)",
+        "th": "เจ๋ง / แกร่ง (เกี่ยวกับคน)"
       }
     },
     {
@@ -3864,7 +3870,9 @@
         "ja": "暑い / 魅力的な / 素敵な",
         "ko": "뜨거운 / 매력적인 / 멋진",
         "pt": "quente / atraente / legal",
-        "ru": "горячий / привлекательный / приятный"
+        "ru": "горячий / привлекательный / приятный",
+        "es": "caliente / atractivo / agradable",
+        "th": "ร้อน / น่าดึงดูด / ดี"
       }
     },
     {
@@ -3878,7 +3886,9 @@
         "it": "selvaggio / pazzo / fantastico",
         "ja": "ワイルド / クレイジー / 最高",
         "ko": "야생의 / 미친 / 멋진",
-        "pt": "selvagem / louco / incrível"
+        "pt": "selvagem / louco / incrível",
+        "ru": "дикий / сумасшедший / классный",
+        "es": "salvaje / loco / increíble"
       }
     },
     {
@@ -3893,7 +3903,9 @@
         "ja": "狂ったように / 超",
         "ko": "엄청나게 / 매우",
         "pt": "insanamente / super",
-        "ru": "безумно / супер"
+        "ru": "безумно / супер",
+        "es": "insanamente / súper",
+        "th": "อย่างบ้าคลั่ง / สุดยอด"
       }
     },
     {
@@ -3908,7 +3920,9 @@
         "ja": "すごい／本当に",
         "ko": "멋진 / 정말",
         "pt": "incrível / realmente",
-        "ru": "потрясающий / действительно"
+        "ru": "потрясающий / действительно",
+        "es": "genial / de verdad",
+        "th": "สุดยอด / จริงๆ"
       }
     },
     {
@@ -3923,7 +3937,9 @@
         "ja": "ダサい / 最悪だ",
         "ko": "구린 / 별로다",
         "pt": "chato / que droga",
-        "ru": "хреново / отстой"
+        "ru": "хреново / отстой",
+        "es": "lame / eso apesta",
+        "th": "น่าเบื่อ / แย่จัง"
       }
     },
     {
@@ -3938,7 +3954,9 @@
         "ja": "ばか / 愚か者",
         "ko": "바보 / 멍청이",
         "pt": "tolo / idiota",
-        "ru": "дурак / идиот"
+        "ru": "дурак / идиот",
+        "es": "tonto / idiota",
+        "th": "คนโง่ / คนทึ่ม"
       }
     },
     {
@@ -3953,7 +3971,9 @@
         "ja": "迷惑な／うんざりする",
         "ko": "짜증나는 / 지루한",
         "pt": "irritante / cansativo",
-        "ru": "раздражающий / утомительный"
+        "ru": "раздражающий / утомительный",
+        "es": "molesto / pesado",
+        "th": "น่ารำคาญ / น่าเบื่อ"
       }
     },
     {
@@ -3968,7 +3988,9 @@
         "ja": "ああ／ちくしょう",
         "ko": "아 / 젠장",
         "pt": "ah / droga",
-        "ru": "эх / черт"
+        "ru": "эх / черт",
+        "es": "¡ay! / ¡caray!",
+        "th": "โธ่ / ให้ตายสิ"
       }
     },
     {
@@ -3983,7 +4005,9 @@
         "ja": "ファッキング（強調）",
         "ko": "씨발 (강조)",
         "pt": "fodido (intensificador)",
-        "ru": "чертовски (усилитель)"
+        "ru": "чертовски (усилитель)",
+        "es": "jodido (intensificador)",
+        "th": "ไอ้เวร (คำเสริม)"
       }
     },
     {
@@ -3997,7 +4021,10 @@
         "it": "dannazione / maledetto (intensificatore)",
         "ja": "くそっ / 全くもう（強調）",
         "ko": "존나 / 빌어먹을 (강조어)",
-        "pt": "Droga / maldito (intensificador)"
+        "pt": "Droga / maldito (intensificador)",
+        "ru": "Чёрт / проклятый (усилитель)",
+        "es": "maldición / sangriento (intensificador)",
+        "th": "คำสบถ / คำเน้นความรู้สึก"
       }
     },
     {
@@ -4011,7 +4038,10 @@
         "it": "merda / schifo",
         "ja": "くそ / クソ",
         "ko": "젠장 / 똥",
-        "pt": "merda / cagada"
+        "pt": "merda / cagada",
+        "ru": "дерьмо / фигня",
+        "es": "mierda / basura",
+        "th": "อึ / ห่วย"
       }
     },
     {
@@ -4025,7 +4055,10 @@
         "it": "piscio / merda",
         "ja": "小便 / クソ",
         "ko": "오줌 / 똥",
-        "pt": "mij/cag"
+        "pt": "mij/cag",
+        "ru": "моча / дерьмо",
+        "es": "orinar / cagar",
+        "th": "ฉี่ / อึ"
       }
     },
     {
@@ -4039,7 +4072,10 @@
         "it": "dannazione (lett. che il cancro mi mangi)",
         "ja": "ちくしょう (直訳：癌に食われますように)",
         "ko": "젠장 (직역: 암에 걸려 죽을)",
-        "pt": "Droga (lit. que o câncer me coma)"
+        "pt": "Droga (lit. que o câncer me coma)",
+        "ru": "Чёрт (букв. пусть рак меня съест)",
+        "es": "maldición (lit. que el cáncer me coma)",
+        "th": "คำสบถ (แปลตรงตัวว่า ขอให้มะเร็งกิน)"
       }
     },
     {
@@ -4054,7 +4090,9 @@
         "ja": "嫌な奴",
         "ko": "개자식",
         "pt": "idiota",
-        "ru": "придурок"
+        "ru": "придурок",
+        "es": "gilipollas / pendejo",
+        "th": "คนเฮงซวย / ไอ้สารเลว"
       }
     },
     {
@@ -4068,7 +4106,10 @@
         "it": "testa di cazzo",
         "ja": "ばか野郎 / あほ",
         "ko": "개새끼",
-        "pt": "Idiota"
+        "pt": "Idiota",
+        "ru": "Мудак",
+        "es": "cabezadepolla",
+        "th": "ไอ้หัวควย / ไอ้โง่"
       }
     }
   ],
@@ -4082,7 +4123,9 @@
         "ja": "ヒュッゲ（心地よい時間や空間）",
         "ko": "휘게",
         "pt": "Hygge",
-        "ru": "Хюгге"
+        "ru": "Хюгге",
+        "es": "Hygge",
+        "th": "ฮุกกะ"
       },
       "gl2": {
         "id": "'Hygge' — kenyamanan dan kehangatan yang dibagikan bersama orang lain (lilin, kopi, teman yang menyenangkan) — sangat penting dalam kehidupan masyarakat Denmark. Diundang ke dalam momen 'hygge' seseorang adalah bentuk sambutan yang tulus.",
@@ -4090,7 +4133,9 @@
         "ja": "「Hygge」は、キャンドル、コーヒー、良い仲間と共に分かち合う、居心地の良い温かい満足感を意味し、デンマークの生活の中心です。誰かの hygge に招かれることは、心からの歓迎の印です。",
         "ko": "'Hygge' — 다른 사람들과 공유하는 아늑하고 따뜻한 만족감 (양초, 커피, 좋은 사람들과 함께) — 은 덴마크 생활의 중심입니다. 누군가의 hygge에 초대받는 것은 진정한 환영입니다.",
         "pt": "'Hygge' — contentamento aconchegante e caloroso compartilhado com outros (velas, café, boa companhia) — é central na vida dinamarquesa. Ser convidado para o hygge de alguém é uma verdadeira acolhida.",
-        "ru": "«Хюгге» — уютное, теплое удовлетворение, разделяемое с другими (свечи, кофе, хорошая компания) — занимает центральное место в датской жизни. Приглашение в чье-то хюгге — это настоящий знак гостеприимства."
+        "ru": "«Хюгге» — уютное, теплое удовлетворение, разделяемое с другими (свечи, кофе, хорошая компания) — занимает центральное место в датской жизни. Приглашение в чье-то хюгге — это настоящий знак гостеприимства.",
+        "es": "'Hygge' — acogedora y cálida satisfacción compartida con otros (velas, café, buena compañía) — es central en la vida danesa. Ser invitado al hygge de alguien es una verdadera bienvenida.",
+        "th": "'Hygge' — ความสุขสบายอบอุ่นที่แบ่งปันกับผู้อื่น (เทียน, กาแฟ, เพื่อนที่ดี) — เป็นหัวใจสำคัญของชีวิตชาวเดนมาร์ก การได้รับเชิญให้เข้าร่วม hygge ของใครบางคนคือการต้อนรับอย่างแท้จริง"
       }
     },
     {
@@ -4102,7 +4147,9 @@
         "ja": "ヤンテの掟（ヤンテローヴェン）",
         "ko": "얀테의 법칙",
         "pt": "Janteloven",
-        "ru": "Янтеловен"
+        "ru": "Янтеловен",
+        "es": "Janteloven",
+        "th": "Janteloven"
       },
       "gl2": {
         "id": "'Hukum Jante' adalah norma sosial tidak tertulis: jangan menyombongkan diri atau bersikap seolah Anda lebih baik dari orang lain. Kesederhanaan dan sikap rendah hati jauh lebih dihargai daripada pamer.",
@@ -4110,7 +4157,9 @@
         "ja": "「ヤンテの掟」は不文律の社会規範。自慢したり、他人より優れているように振る舞ったりしない。謙虚さと控えめさが、見せびらかすよりもはるかに良い印象を与える。",
         "ko": "'얀테의 법칙'은 불문율의 사회 규범입니다. 자랑하거나 남보다 낫다고 행동하지 마세요. 겸손과 절제는 과시보다 훨씬 더 좋습니다.",
         "pt": "A 'Lei de Jante' é um código social não escrito: não se gabe nem aja como se fosse melhor que os outros. Modéstia e discrição são muito mais valorizadas do que se exibir.",
-        "ru": "«Закон Янте» — это неписаный социальный кодекс: не хвастайтесь и не ведите себя так, будто вы лучше других. Скромность и сдержанность ценятся гораздо больше, чем показуха."
+        "ru": "«Закон Янте» — это неписаный социальный кодекс: не хвастайтесь и не ведите себя так, будто вы лучше других. Скромность и сдержанность ценятся гораздо больше, чем показуха.",
+        "es": "La 'Ley de Jante' es un código social no escrito: no presumas ni actúes como si fueras mejor que los demás. La modestia y la discreción son mucho mejor recibidas que la ostentación.",
+        "th": "กฎ 'Law of Jante' เป็นหลักปฏิบัติทางสังคมที่ไม่ได้เขียนไว้: อย่าโอ้อวดหรือทำตัวเหนือกว่าคนอื่น ความถ่อมตนและการพูดน้อยๆ ได้ผลดีกว่าการอวดตัว"
       }
     },
     {
@@ -4122,7 +4171,9 @@
         "ja": "自転車",
         "ko": "자전거 타기",
         "pt": "Ciclismo",
-        "ru": "Езда на велосипеде"
+        "ru": "Езда на велосипеде",
+        "es": "Ciclismo",
+        "th": "การปั่นจักรยาน"
       },
       "gl2": {
         "id": "Denmark adalah negara pesepeda dengan jalur sepeda khusus. Jangan pernah berjalan di jalur sepeda, dan selalu perhatikan pesepeda sebelum menyeberang — mereka memiliki hak jalan dan melaju dengan cepat.",
@@ -4130,7 +4181,9 @@
         "ja": "デンマークは自転車大国で、専用の自転車レーンが整備されています。自転車レーンは絶対に歩かないでください。また、横断する前は必ず自転車が来ないか確認しましょう。自転車が優先で、スピードも速いです。",
         "ko": "덴마크는 전용 자전거 도로가 있는 자전거의 나라입니다. 자전거 도로에서 걷지 마시고, 건너기 전에 항상 자전거를 확인하세요. 자전거는 통행 우선권이 있으며 빠르게 움직입니다.",
         "pt": "A Dinamarca é uma nação ciclista com ciclovias dedicadas. Nunca ande na ciclovia e sempre procure por ciclistas antes de atravessar — eles têm a prioridade e se movem rápido.",
-        "ru": "Дания — велосипедная страна со специальными велодорожками. Никогда не ходите по велодорожкам и всегда смотрите на велосипедистов перед переходом — у них приоритет, и они едут быстро."
+        "ru": "Дания — велосипедная страна со специальными велодорожками. Никогда не ходите по велодорожкам и всегда смотрите на велосипедистов перед переходом — у них приоритет, и они едут быстро.",
+        "es": "Dinamarca es una nación ciclista con carriles bici dedicados. Nunca camines por el carril bici y siempre busca ciclistas antes de cruzar: tienen prioridad y se mueven rápido.",
+        "th": "เดนมาร์กเป็นประเทศแห่งการปั่นจักรยาน มีเลนจักรยานโดยเฉพาะ ห้ามเดินในเลนจักรยานเด็ดขาด และมองหาคนปั่นจักรยานเสมอก่อนข้ามถนน พวกเขามีสิทธิ์ไปก่อนและเคลื่อนที่เร็ว"
       }
     },
     {
@@ -4142,7 +4195,9 @@
         "ja": "キャッシュレス / MobilePay",
         "ko": "현금 없는 / 모바일페이",
         "pt": "Sem dinheiro / MobilePay",
-        "ru": "Безналичный расчет / MobilePay"
+        "ru": "Безналичный расчет / MobilePay",
+        "es": "Sin efectivo / MobilePay",
+        "th": "ไร้เงินสด / MobilePay"
       },
       "gl2": {
         "id": "Denmark hampir sepenuhnya nontunai. Kartu diterima hampir di mana-mana, dan penduduk setempat saling membayar menggunakan aplikasi MobilePay. Beberapa tempat bahkan tidak lagi menerima uang tunai sama sekali.",
@@ -4150,7 +4205,9 @@
         "ja": "デンマークはほぼ完全にキャッシュレス化されています。ほぼどこでもカードが使え、現地の人同士の送金には「MobilePay」アプリが使われます。現金が一切使えない店もあります。",
         "ko": "덴마크는 거의 현금 없는 사회입니다. 카드는 거의 모든 곳에서 사용 가능하며, 현지인들은 MobilePay 앱으로 서로 결제합니다. 일부 장소에서는 더 이상 현금을 받지 않습니다.",
         "pt": "A Dinamarca é quase sem dinheiro. Cartões são aceitos em quase todos os lugares, e os locais pagam uns aos outros com o aplicativo MobilePay. Alguns lugares já não aceitam dinheiro em espécie.",
-        "ru": "Дания почти безналична. Карты принимаются почти везде, а местные жители расплачиваются друг с другом через приложение MobilePay. Некоторые места вообще больше не принимают наличные."
+        "ru": "Дания почти безналична. Карты принимаются почти везде, а местные жители расплачиваются друг с другом через приложение MobilePay. Некоторые места вообще больше не принимают наличные.",
+        "es": "Dinamarca es casi un país sin efectivo. Las tarjetas se aceptan en casi todas partes, y los lugareños se pagan entre sí con la aplicación MobilePay. Algunos lugares ya no aceptan efectivo en absoluto.",
+        "th": "เดนมาร์กเกือบจะเป็นสังคมไร้เงินสด รับบัตรเกือบทุกที่ และคนท้องถิ่นจ่ายเงินกันด้วยแอป MobilePay บางแห่งไม่รับเงินสดเลย"
       }
     },
     {
@@ -4166,7 +4223,9 @@
         "ja": "靴を脱ぐ",
         "ko": "신발 벗기",
         "pt": "Tirar os sapatos",
-        "ru": "Снимайте обувь"
+        "ru": "Снимайте обувь",
+        "es": "Quítate los zapatos",
+        "th": "ถอดรองเท้า"
       },
       "gl2": {
         "id": "Melepas sepatu saat memasuki rumah orang Denmark adalah hal yang biasa. Perhatikan apakah ada sepatu di dekat pintu dan ikuti kebiasaan tersebut kecuali jika diminta sebaliknya.",
@@ -4174,7 +4233,9 @@
         "ja": "デンマークの家庭に入る時は、靴を脱ぐのが一般的です。玄関に靴があるか確認し、特に指示がない限りは同様に靴を脱ぎましょう。",
         "ko": "덴마크 가정에 들어갈 때는 신발을 벗는 것이 일반적입니다. 문 옆에 신발이 있는지 확인하고, 다른 지시가 없으면 따르세요.",
         "pt": "É normal tirar os sapatos ao entrar numa casa dinamarquesa. Procure sapatos perto da porta e faça o mesmo, a menos que lhe digam o contrário.",
-        "ru": "Входя в датский дом, принято снимать обувь. Ищите обувь у двери и поступайте так же, если не сказано иное."
+        "ru": "Входя в датский дом, принято снимать обувь. Ищите обувь у двери и поступайте так же, если не сказано иное.",
+        "es": "Es normal quitarse los zapatos al entrar en una casa danesa. Busca zapatos junto a la puerta y haz lo mismo a menos que te digan lo contrario.",
+        "th": "เป็นเรื่องปกติที่จะถอดรองเท้าเมื่อเข้าบ้านชาวเดนมาร์ก มองหารองเท้าที่ประตูและทำตาม เว้นแต่จะได้รับคำบอกเป็นอย่างอื่น"
       }
     },
     {
@@ -4186,7 +4247,9 @@
         "ja": "率直かつ丁寧",
         "ko": "직설적이지만 공손한",
         "pt": "Direto, mas educado",
-        "ru": "Прямолинейно, но вежливо."
+        "ru": "Прямолинейно, но вежливо.",
+        "es": "Directo pero educado",
+        "th": "ตรงไปตรงมาแต่สุภาพ"
       },
       "gl2": {
         "id": "Orang Denmark berbicara secara langsung dan apa adanya — mereka mengatakan apa yang mereka maksud tanpa banyak basa-basi. Ini bukan ketidaksopanan, dan tidak perlu meminta maaf atau berterima kasih secara berlebihan.",
@@ -4194,7 +4257,9 @@
         "ja": "デンマーク人はストレートで控えめです。世間話をあまりせず、言いたいことを率直に伝えます。これは無礼なわけではないので、過度に謝ったり感謝したりする必要はありません。",
         "ko": "덴마크인들은 직설적이고 절제되어 있습니다. 잡담 없이 본론만 말합니다. 이는 무례함이 아니며, 과도하게 사과하거나 감사할 필요가 없습니다.",
         "pt": "Os dinamarqueses são diretos e discretos — eles dizem o que querem dizer sem muita conversa fiada. Não é grosseria, e não há necessidade de pedir desculpas ou agradecer em excesso.",
-        "ru": "Датчане прямолинейны и сдержанны — они говорят то, что думают, без лишних любезностей. Это не грубость, и нет необходимости чрезмерно извиняться или благодарить."
+        "ru": "Датчане прямолинейны и сдержанны — они говорят то, что думают, без лишних любезностей. Это не грубость, и нет необходимости чрезмерно извиняться или благодарить.",
+        "es": "Los daneses son directos y discretos: dicen lo que piensan sin mucha charla trivial. No es grosería, y no hay necesidad de disculparse o agradecer en exceso.",
+        "th": "ชาวเดนมาร์กเป็นคนตรงไปตรงมาและไม่โอ้อวด — พวกเขาพูดในสิ่งที่คิดโดยไม่พูดคุยเล็กน้อยมากนัก นี่ไม่ใช่ความหยาบคาย และไม่จำเป็นต้องขอโทษหรือขอบคุณมากเกินไป"
       }
     },
     {
@@ -4210,7 +4275,9 @@
         "ja": "時間厳守",
         "ko": "시간 엄수",
         "pt": "Pontualidade",
-        "ru": "Пунктуальность"
+        "ru": "Пунктуальность",
+        "es": "Puntualidad",
+        "th": "การตรงต่อเวลา"
       },
       "gl2": {
         "id": "Tepat waktu sangat diharapkan baik untuk urusan pekerjaan maupun acara sosial. Datang terlambat tanpa memberi tahu dianggap tidak sopan.",
@@ -4218,7 +4285,9 @@
         "ja": "仕事でもプライベートでも、時間を守ることが求められます。連絡なしに遅れることは、配慮に欠けると見なされます。",
         "ko": "업무 및 사교 약속 모두에서 시간을 지키는 것이 기대됩니다. 예고 없이 늦게 도착하는 것은 무례하게 여겨집니다.",
         "pt": "A pontualidade é esperada tanto para compromissos de trabalho quanto sociais. Chegar atrasado sem avisar é visto como desconsideração.",
-        "ru": "Пунктуальность ожидается как для работы, так и для социальных планов. Опоздание без предупреждения считается невнимательностью."
+        "ru": "Пунктуальность ожидается как для работы, так и для социальных планов. Опоздание без предупреждения считается невнимательностью.",
+        "es": "Se espera puntualidad tanto en el trabajo como en planes sociales. Llegar tarde sin avisar se considera una falta de consideración.",
+        "th": "การตรงต่อเวลาเป็นที่คาดหวังทั้งในการทำงานและแผนการทางสังคม การมาสายโดยไม่แจ้งล่วงหน้าถือว่าไม่เกรงใจ"
       }
     },
     {
@@ -4233,7 +4302,10 @@
         "it": "Brindare",
         "ja": "チップ",
         "ko": "팁 주기",
-        "pt": "Gorjeta"
+        "pt": "Gorjeta",
+        "ru": "Чаевые",
+        "es": "Propinas",
+        "th": "การให้ทิป"
       },
       "gl2": {
         "id": "Biaya layanan dan pajak sudah termasuk dalam harga berdasarkan hukum, jadi tip tidak diharuskan. Membulatkan nominal atau menyisakan sedikit uang untuk pelayanan yang memuaskan akan dihargai, tetapi tidak pernah diwajibkan.",
@@ -4241,7 +4313,9 @@
         "ja": "法律によりサービス料と税金が価格に含まれているため、チップは不要です。素晴らしいサービスに対して端数を切り上げたり、少し残したりすると喜ばれますが、義務ではありません。",
         "ko": "법적으로 서비스료와 세금이 가격에 포함되어 있어 팁은 기대되지 않습니다. 훌륭한 서비스에 대해 잔돈을 올리거나 약간의 팁을 남기는 것은 감사하지만 필수는 아닙니다.",
         "pt": "Serviço e impostos estão incluídos no preço por lei, então gorjetas não são esperadas. Arredondar ou deixar um pouco por um ótimo serviço é apreciado, mas nunca obrigatório.",
-        "ru": "По закону, обслуживание и налоги включены в цену, поэтому чаевые не обязательны. Округление суммы или небольшие чаевые за отличное обслуживание ценятся, но не требуются."
+        "ru": "По закону, обслуживание и налоги включены в цену, поэтому чаевые не обязательны. Округление суммы или небольшие чаевые за отличное обслуживание ценятся, но не требуются.",
+        "es": "El servicio y los impuestos están incluidos en el precio por ley, por lo que no se esperan propinas. Redondear o dejar un poco por un gran servicio es apreciado, pero nunca obligatorio.",
+        "th": "ค่าบริการและภาษีรวมอยู่ในราคาตามกฎหมายแล้ว จึงไม่จำเป็นต้องให้ทิป การปัดเศษขึ้นหรือให้เล็กน้อยสำหรับบริการที่ดีก็เป็นที่ชื่นชม แต่ไม่เคยบังคับ"
       }
     }
   ],
@@ -4257,7 +4331,9 @@
         "ja": "デンマーク語は綴り通りに読まないことで有名です。多くの文字が弱化したり、発音されなかったりします。綴りよりも音声のヒントを頼りにしましょう。",
         "ko": "덴마크어는 쓰여진 대로 읽히지 않는 것으로 유명합니다. 많은 글자들이 부드러워지거나 생략됩니다. 철자보다는 소리 힌트를 믿으세요.",
         "pt": "O dinamarquês é conhecido por não ser lido como é escrito — muitas letras são suavizadas ou engolidas. Confie nas dicas de som em vez da ortografia.",
-        "ru": "Датский язык, как известно, не читается так, как пишется — многие буквы смягчаются или проглатываются. Доверяйте звуковым подсказкам больше, чем написанию."
+        "ru": "Датский язык, как известно, не читается так, как пишется — многие буквы смягчаются или проглатываются. Доверяйте звуковым подсказкам больше, чем написанию.",
+        "es": "El danés es famoso por no leerse como se escribe: muchas letras se suavizan o se omiten. Confía en las pistas de sonido más que en la ortografía.",
+        "th": "ภาษาเดนมาร์กขึ้นชื่อว่าไม่ได้อ่านตามที่เขียน ตัวอักษรหลายตัวจะออกเสียงเบาลงหรือกลืนหายไป ให้เชื่อการออกเสียงมากกว่าการสะกด"
       }
     },
     {
@@ -4271,7 +4347,9 @@
         "ja": "母音の間や母音の後の「d」は、舌を下前歯の裏に低く置いて発音する、柔らかい「th」の音になります — 英語の「th」とは異なります。",
         "ko": "모음 사이 또는 모음 뒤의 'd'는 아래 이빨 뒤에 혀를 낮게 두고 내는 부드러운 'th' 소리가 됩니다 — 영어의 'th'와는 다릅니다.",
         "pt": "Um 'd' entre ou depois de vogais torna-se um 'th' suave feito com a língua baixa atrás dos dentes inferiores — não o 'th' inglês.",
-        "ru": "«d» между или после гласных становится мягким «th», произносимым с языком низко за нижними зубами — не как английский «th»."
+        "ru": "«d» между или после гласных становится мягким «th», произносимым с языком низко за нижними зубами — не как английский «th».",
+        "es": "Una 'd' entre o después de vocales se convierte en una 'th' suave hecha con la lengua baja detrás de los dientes inferiores — no la 'th' inglesa.",
+        "th": "ตัว 'd' ที่อยู่ระหว่างหรือหลังสระจะกลายเป็นเสียง 'ธ' ที่อ่อนนุ่ม โดยใช้ลิ้นอยู่ต่ำหลังฟันล่าง — ไม่ใช่เสียง 'th' แบบภาษาอังกฤษ"
       }
     },
     {
@@ -4285,7 +4363,9 @@
         "ja": "単語を区別するための、ごく短い声の詰まり（声門閉鎖音）。英語に相当する音はありません。短い一拍のポーズとして近似させてください。",
         "ko": "일부 단어를 구별하는 작은 성문 파열음 (목소리의 짧은 멈춤). 영어에는 해당 발음이 없으며, 작은 끊김으로 비슷하게 발음할 수 있습니다.",
         "pt": "Uma pequena oclusiva glotal (uma breve interrupção na voz) que distingue algumas palavras. O inglês não tem equivalente; aproxime-a como uma pequena pausa.",
-        "ru": "Небольшая гортанная смычка (кратковременная остановка голоса), которая различает некоторые слова. В английском нет эквивалента; аппроксимируйте её как небольшую паузу."
+        "ru": "Небольшая гортанная смычка (кратковременная остановка голоса), которая различает некоторые слова. В английском нет эквивалента; аппроксимируйте её как небольшую паузу.",
+        "es": "Un pequeño cierre glotal (una breve interrupción en la voz) que distingue algunas palabras. El inglés no tiene equivalente; aproxímalo como una pequeña pausa.",
+        "th": "เสียงกักในลำคอเล็กน้อย (การหยุดเสียงชั่วครู่) ที่ทำให้บางคำแตกต่างกัน ภาษาอังกฤษไม่มีเสียงเทียบเท่า ให้ประมาณว่าเป็นเสียงหยุดสั้นๆ"
       }
     },
     {
@@ -4299,7 +4379,9 @@
         "ja": "「r」は喉の奥で発音される口蓋垂音/喉音で、はっきりとした「r」の音としてではなく、母音に色を付けることが多いです。",
         "ko": "'r'은 목구멍 뒤쪽의 목젖/목구멍 소리이며, 명확한 'r' 소리보다는 모음을 착색시키는 경우가 많습니다.",
         "pt": "'r' é uvular/gutural na parte de trás da garganta e frequentemente colore a vogal em vez de soar como um 'r' claro.",
-        "ru": "«r» — это увулярный/гортанный звук в задней части горла, который часто окрашивает гласный, а не звучит как четкий «r»."
+        "ru": "«r» — это увулярный/гортанный звук в задней части горла, который часто окрашивает гласный, а не звучит как четкий «r».",
+        "es": "La 'r' es uvular/gutural en la parte posterior de la garganta y a menudo tiñe la vocal en lugar de sonar como una 'r' clara.",
+        "th": "'r' เป็นเสียงจากลิ้นไก่/ลำคอที่ด้านหลังลำคอ และมักจะทำให้สระมีสีสันมากกว่าที่จะออกเสียงเป็น 'r' ที่ชัดเจน"
       }
     },
     {
@@ -4313,7 +4395,9 @@
         "ja": "話し言葉では、語尾や語中の多くの子音が弱まったり消失したりするため、単語が視覚的な綴りよりも短く聞こえます。",
         "ko": "많은 어말 및 어중 자음은 말할 때 약해지거나 사라지므로, 단어가 보이는 것보다 짧게 들립니다.",
         "pt": "Muitas consoantes finais e no meio da palavra suavizam ou desaparecem na fala, então as palavras soam mais curtas do que parecem.",
-        "ru": "Многие конечные и срединные согласные смягчаются или исчезают в речи, поэтому слова звучат короче, чем выглядят."
+        "ru": "Многие конечные и срединные согласные смягчаются или исчезают в речи, поэтому слова звучат короче, чем выглядят.",
+        "es": "Muchas consonantes finales y de mitad de palabra se suavizan o desaparecen al hablar, por lo que las palabras suenan más cortas de lo que parecen.",
+        "th": "พยัญชนะท้ายคำและกลางคำหลายตัวจะออกเสียงเบาลงหรือหายไปในการพูด ทำให้คำฟังดูสั้นกว่าที่เห็น"
       }
     },
     {
@@ -4327,7 +4411,9 @@
         "ja": "「g」は、特に単語の終わりで、しばしば無音になるか、柔らかい「y」や「w」のような音に変化します。",
         "ko": "'g'는 특히 단어 끝에서 자주 묵음이 되거나 부드러운 'y'/'w' 활음으로 변합니다.",
         "pt": "'g' é frequentemente silencioso ou se transforma em um deslizamento suave de 'y'/'w', especialmente no final das palavras.",
-        "ru": "«g» часто не произносится или превращается в мягкий скользящий звук «й»/«у», особенно в конце слов."
+        "ru": "«g» часто не произносится или превращается в мягкий скользящий звук «й»/«у», особенно в конце слов.",
+        "es": "La 'g' es frecuentemente silenciosa o se convierte en un suave deslizamiento 'y'/'w', especialmente al final de las palabras.",
+        "th": "'g' มักจะไม่ออกเสียง หรือเปลี่ยนเป็นเสียง 'ย'/'ว' ที่อ่อนนุ่ม โดยเฉพาะอย่างยิ่งเมื่ออยู่ท้ายคำ"
       }
     },
     {
@@ -4341,7 +4427,9 @@
         "ja": "デンマーク語には多くの母音があり、力を抜いて発音されるため、単語同士がつながって聞こえることがあります。",
         "ko": "덴마크어는 모음 소리가 많고 편안하며 힘들이지 않는 발음이 특징입니다. 단어들이 서로 이어지는 것처럼 들릴 수 있습니다.",
         "pt": "O dinamarquês tem muitos sons vocálicos e uma pronúncia relaxada, com pouco esforço — pode soar como se as palavras se juntassem.",
-        "ru": "В датском языке много гласных звуков и расслабленная, не требующая больших усилий манера произношения — может показаться, что слова сливаются."
+        "ru": "В датском языке много гласных звуков и расслабленная, не требующая больших усилий манера произношения — может показаться, что слова сливаются.",
+        "es": "El danés tiene muchos sonidos vocálicos y una pronunciación relajada y de bajo esfuerzo; puede sonar como si las palabras se unieran.",
+        "th": "ภาษาเดนมาร์กมีเสียงสระมากมายและการออกเสียงที่ผ่อนคลาย ใช้ความพยายามน้อย — อาจฟังดูเหมือนคำต่างๆ เชื่อมติดกัน"
       }
     },
     {
@@ -4354,7 +4442,10 @@
         "it": "Tre vocali extra: æ = 'e' come in 'cat', ø = una 'ur' arrotondata (pronuncia 'ee' con le labbra arrotondate), å = 'aw' come in 'law'.",
         "ja": "3つの追加母音：æ = 「cat」の「e」のような音、ø = 唇を丸めて「ur」と発音する音（唇を丸めて「ee」と言う）、å = 「law」の「aw」のような音。",
         "ko": "세 개의 추가 모음: æ = 'cat'의 'e'와 같은 소리, ø = 입술을 둥글게 한 'ur' (입술을 둥글게 하고 'ee'라고 말해보세요), å = 'law'의 'aw'와 같은 소리.",
-        "pt": "Três vogais extras: æ = 'e' como em 'cat', ø = um 'ur' arredondado (diga 'ee' com os lábios arredondados), å = 'aw' como em 'law'."
+        "pt": "Três vogais extras: æ = 'e' como em 'cat', ø = um 'ur' arredondado (diga 'ee' com os lábios arredondados), å = 'aw' como em 'law'.",
+        "ru": "Три дополнительные гласные: æ = \"э\", как в \"cat\", ø = округлённое \"ур\" (произнесите \"и\" с округлёнными губами), å = \"о\", как в \"law\".",
+        "es": "Tres vocales extra: æ = 'e' como en 'cat', ø = una 'ur' redondeada (di 'ee' con labios redondeados), å = 'aw' como en 'law'.",
+        "th": "สระสามตัวพิเศษ: æ = 'e' เหมือนใน 'cat', ø = 'ur' แบบมีเสียงกลมปาก (พูด 'ee' โดยห่อปาก), å = 'aw' เหมือนใน 'law'"
       }
     },
     {
@@ -4368,7 +4459,9 @@
         "ja": "「h」は黙字。「hv」は「v」のように、「hj」は「y」のように発音される。",
         "ko": "'h'는 묵음입니다. 'hv'는 'v'처럼, 'hj'는 'y'처럼 발음됩니다.",
         "pt": "O 'h' é mudo: 'hv' soa como 'v' e 'hj' soa como 'y'.",
-        "ru": "Буква «h» не произносится: «hv» звучит как «v», а «hj» — как «y»."
+        "ru": "Буква «h» не произносится: «hv» звучит как «v», а «hj» — как «y».",
+        "es": "La 'h' es muda: 'hv' suena como 'v' y 'hj' suena como 'y'.",
+        "th": "ตัว 'h' ไม่ออกเสียง: 'hv' ออกเสียงเหมือน 'v' และ 'hj' ออกเสียงเหมือน 'y'"
       }
     },
     {
@@ -4382,7 +4475,9 @@
         "ja": "発音しない「h」のほかに、「d」も「t」の前や「l/n」の後ろでは発音しないことがよくあります。",
         "ko": "묵음 h 외에도, 'd'는 t 앞이나 l/n 뒤에서 종종 묵음입니다.",
         "pt": "Além do 'h' silencioso, um 'd' é frequentemente silencioso antes de 't' ou depois de 'l/n'.",
-        "ru": "Помимо немого 'h', 'd' часто не произносится перед 't' или после 'l/n'."
+        "ru": "Помимо немого 'h', 'd' часто не произносится перед 't' или после 'l/n'.",
+        "es": "Además de la 'h' muda, una 'd' a menudo es silenciosa antes de 't' o después de 'l/n'.",
+        "th": "นอกจาก h ที่ไม่ออกเสียง 'd' มักจะไม่ออกเสียงเมื่ออยู่หน้า t หรือหลัง l/n"
       }
     },
     {
@@ -4396,7 +4491,9 @@
         "ja": "「u」は深い「ウー」の音です。「y」は口を丸めて「イー」と言うような、きつく丸められた「ユー」の音で、英語にはない音です。",
         "ko": "'u'는 깊은 '우' 소리입니다. 'y'는 입술을 둥글게 오므린 꽉 조인 '으' 소리입니다 ('이'를 입술을 둥글게 하여 발음) — 영어에는 없는 소리입니다.",
         "pt": "'u' é um 'oo' profundo; 'y' é um 'ew' arredondado e tenso (diga 'ee' com lábios arredondados) — um som que o inglês não possui.",
-        "ru": "«u» — это глубокий «у»; «y» — это плотный округленный «ю» (произнесите «и» с округленными губами) — звук, которого нет в английском."
+        "ru": "«u» — это глубокий «у»; «y» — это плотный округленный «ю» (произнесите «и» с округленными губами) — звук, которого нет в английском.",
+        "es": "La 'u' es una 'oo' profunda; la 'y' es una 'ew' cerrada y redondeada (di 'ee' con los labios redondeados) — un sonido que el inglés no tiene.",
+        "th": "'u' คือเสียง 'อู' ลึกๆ; 'y' คือเสียง 'อิว' ที่กลมแน่น (ออกเสียง 'อี' โดยห่อปาก) — เป็นเสียงที่ไม่มีในภาษาอังกฤษ"
       }
     },
     {
@@ -4410,7 +4507,9 @@
         "ja": "弱い「d」や「ストゥ（stød）」を大体でも正しく発音できれば、格段に伝わりやすくなります。現地の人もその努力に気づいてくれます。",
         "ko": "부드러운 'd'와 stød를 대략적으로라도 제대로 발음하면 훨씬 더 이해하기 쉬워집니다. 현지인들은 그 노력을 알아차립니다.",
         "pt": "Acertar o 'd' suave e o stød, mesmo que aproximadamente, torna você muito mais fácil de entender — os locais percebem o esforço.",
-        "ru": "Даже приблизительно правильное произношение мягкого «d» и stød значительно облегчает понимание — местные жители замечают старание."
+        "ru": "Даже приблизительно правильное произношение мягкого «d» и stød значительно облегчает понимание — местные жители замечают старание.",
+        "es": "Pronunciar la 'd' suave y el stød, aunque sea aproximadamente, te hace mucho más fácil de entender — los locales notan el esfuerzo.",
+        "th": "การออกเสียง 'd' แบบนุ่มนวลและ stød ได้ถูกต้องแม้เพียงคร่าวๆ จะทำให้คุณเข้าใจง่ายขึ้นมาก — คนท้องถิ่นจะสังเกตเห็นความพยายาม"
       }
     }
   ],
@@ -4426,7 +4525,10 @@
         "it": "genere en / et",
         "ja": "en / et の性",
         "ko": "en / et 성별",
-        "pt": "gênero en / et"
+        "pt": "gênero en / et",
+        "ru": "Род en / et",
+        "es": "género en / et",
+        "th": "เพศ en / et (ในภาษากลุ่มสแกนดิเนเวีย)"
       },
       "gl2": {
         "id": "Kata benda dikategorikan sebagai 'common' (en) atau 'neuter' (et). Sekitar 75% adalah kata 'en', tetapi tidak ada aturan pasti — pelajari setiap kata benda beserta kata sandangnya.",
@@ -4434,7 +4536,9 @@
         "ja": "名詞には「共性」（en）と「中性」（et）があります。約75%が「en」名詞ですが、確実なルールはないため、名詞は冠詞と一緒に覚えましょう。",
         "ko": "명사는 '공통성' (en) 또는 '중성' (et)이다. 약 75%가 'en' 단어이지만, 확실한 규칙은 없다 — 각 명사를 관사와 함께 배워라.",
         "pt": "Os substantivos são 'comuns' (en) ou 'neutros' (et). Cerca de 75% são palavras 'en', mas não há uma regra confiável — aprenda cada substantivo com seu artigo.",
-        "ru": "Существительные бывают 'общего' (en) или 'среднего' (et) рода. Около 75% слов относятся к 'en', но надёжного правила нет — учите каждое существительное с его артиклем."
+        "ru": "Существительные бывают 'общего' (en) или 'среднего' (et) рода. Около 75% слов относятся к 'en', но надёжного правила нет — учите каждое существительное с его артиклем.",
+        "es": "Los sustantivos son 'comunes' (en) o 'neutros' (et). Aproximadamente el 75% son palabras 'en', pero no hay una regla fiable — aprende cada sustantivo con su artículo.",
+        "th": "คำนามเป็นแบบ 'common' (en) หรือ 'neuter' (et) ประมาณ 75% เป็นคำแบบ 'en' แต่ไม่มีกฎที่แน่นอน — ให้เรียนรู้คำนามแต่ละคำพร้อมกับคำนำหน้านาม"
       }
     },
     {
@@ -4448,7 +4552,9 @@
         "ja": "定冠詞は語尾に付く",
         "ko": "정관사는 끝에 붙습니다.",
         "pt": "O definido vai no final",
-        "ru": "Определённый артикль ставится в конце."
+        "ru": "Определённый артикль ставится в конце.",
+        "es": "El definido va al final",
+        "th": "คำนำหน้านามแบบชี้เฉพาะอยู่ท้ายคำ"
       },
       "gl2": {
         "id": "'the' bukan kata terpisah — Anda menempelkan -en atau -et pada kata benda itu sendiri: bil -> bilen (mobil itu), hus -> huset (rumah itu).",
@@ -4456,7 +4562,9 @@
         "ja": "「the」は独立した単語ではなく、名詞自体に -en または -et を付けます：bil -> bilen (その車), hus -> huset (その家)。",
         "ko": "'the'는 별개의 단어가 아닙니다 — 명사 자체에 -en 또는 -et을 붙입니다: bil -> bilen (그 차), hus -> huset (그 집).",
         "pt": "'O/A' não é uma palavra separada — você anexa -en ou -et ao próprio substantivo: bil -> bilen (o carro), hus -> huset (a casa).",
-        "ru": "Определенный артикль — это не отдельное слово, вы присоединяете -en или -et к самому существительному: bil -> bilen (машина), hus -> huset (дом)."
+        "ru": "Определенный артикль — это не отдельное слово, вы присоединяете -en или -et к самому существительному: bil -> bilen (машина), hus -> huset (дом).",
+        "es": "'El/La' no es una palabra separada — se adjunta -en o -et al propio sustantivo: bil -> bilen (el coche), hus -> huset (la casa).",
+        "th": "'the' ไม่ใช่คำแยกต่างหาก — คุณเติม -en หรือ -et เข้าไปที่คำนามนั้นเอง: bil -> bilen (รถคันนั้น), hus -> huset (บ้านหลังนั้น)"
       }
     },
     {
@@ -4470,7 +4578,8 @@
         "ja": "動詞が2番目に来る (V2)",
         "ko": "동사가 두 번째에 옵니다 (V2).",
         "pt": "Verbo vem em segundo (V2)",
-        "ru": "Глагол стоит вторым (V2)."
+        "ru": "Глагол стоит вторым (V2).",
+        "es": "El verbo va segundo (V2)"
       },
       "gl2": {
         "id": "Dalam kalimat pernyataan biasa, kata kerja selalu menjadi elemen kedua; jika ada kata lain yang memulai kalimat, subjek berpindah ke setelah kata kerja.",
@@ -4478,7 +4587,9 @@
         "ja": "通常の平叙文では、動詞は常に2番目の要素になります。他の語句が文頭に来る場合、主語は動詞の後に移動します。",
         "ko": "일반적인 문장에서는 동사가 항상 두 번째 요소입니다; 다른 것으로 문장이 시작되면 주어는 동사 뒤로 이동합니다.",
         "pt": "Numa frase normal, o verbo é sempre o segundo elemento; se outra coisa iniciar a frase, o sujeito move-se para depois do verbo.",
-        "ru": "В обычном утвердительном предложении глагол всегда является вторым элементом; если предложение начинается с чего-то другого, подлежащее перемещается после глагола."
+        "ru": "В обычном утвердительном предложении глагол всегда является вторым элементом; если предложение начинается с чего-то другого, подлежащее перемещается после глагола.",
+        "es": "En una oración normal, el verbo es siempre el segundo elemento; si algo más inicia la oración, el sujeto se mueve después del verbo.",
+        "th": "ในประโยคบอกเล่าปกติ กริยาจะอยู่เป็นลำดับที่สองเสมอ; หากมีสิ่งอื่นขึ้นต้นประโยค ประธานจะย้ายไปอยู่หลังกริยา"
       }
     },
     {
@@ -4492,7 +4603,9 @@
         "ja": "複数形 -er / -e / 変化なし",
         "ko": "복수형 -er / -e / 없음",
         "pt": "Plurais -er / -e / nada",
-        "ru": "Множественное число -er / -e / без изменения"
+        "ru": "Множественное число -er / -e / без изменения",
+        "es": "Plurales -er / -e / nada",
+        "th": "พหูพจน์ -er / -e / ไม่มีอะไรเลย"
       },
       "gl2": {
         "id": "Bentuk jamak menambahkan -er (sebagian besar), -e (beberapa), atau tidak sama sekali — Anda harus menghafal masing-masing. Kata sandang jamak 'the' menambahkan -ne: bilerne.",
@@ -4500,7 +4613,9 @@
         "ja": "複数形は -er（大半）、-e（一部）、または変化なしのいずれかで、個別に覚える必要があります。複数形の定冠詞（〜の）は -ne を追加します（例：bilerne）。",
         "ko": "복수형은 -er (대부분), -e (일부), 또는 아무것도 붙지 않는다 — 각각을 배워야 한다. 복수형 'the'는 -ne를 붙인다: bilerne.",
         "pt": "Os plurais adicionam -er (a maioria), -e (alguns) ou nada — você precisa aprender cada um. O plural de 'o/a' adiciona -ne: bilerne.",
-        "ru": "Множественное число добавляет -er (большинство), -e (некоторые) или ничего — нужно учить каждое. Множественный артикль 'the' добавляет -ne: bilerne."
+        "ru": "Множественное число добавляет -er (большинство), -e (некоторые) или ничего — нужно учить каждое. Множественный артикль 'the' добавляет -ne: bilerne.",
+        "es": "Los plurales añaden -er (la mayoría), -e (algunos), o nada en absoluto — tienes que aprender cada uno. El 'el/la' plural añade -ne: bilerne.",
+        "th": "พหูพจน์เติม -er (ส่วนใหญ่), -e (บางคำ) หรือไม่เติมอะไรเลย — คุณต้องเรียนรู้แต่ละคำ คำว่า 'the' ในรูปพหูพจน์จะเติม -ne: bilerne"
       }
     },
     {
@@ -4514,7 +4629,9 @@
         "ja": "進行形なし",
         "ko": "진행형 없음",
         "pt": "Sem tempo contínuo",
-        "ru": "Нет длительного времени"
+        "ru": "Нет длительного времени",
+        "es": "No hay tiempo continuo",
+        "th": "ไม่มีกาลต่อเนื่อง"
       },
       "gl2": {
         "id": "Bahasa Denmark tidak memiliki bentuk '-ing'. 'Saya sedang makan' dan 'Saya makan' keduanya hanya diterjemahkan sebagai 'jeg spiser'.",
@@ -4522,7 +4639,9 @@
         "ja": "デンマーク語には進行形（-ing）がありません。「私は食べている」も「私は食べる」も、どちらも「jeg spiser」と表現します。",
         "ko": "덴마크어에는 '-ing' 형태가 없습니다. 'I am eating'과 'I eat' 모두 'jeg spiser'입니다.",
         "pt": "O dinamarquês não tem forma '-ing'. 'Eu estou comendo' e 'Eu como' são ambos apenas 'jeg spiser'.",
-        "ru": "В датском языке нет формы на '-ing'. 'Я ем' (сейчас) и 'Я ем' (вообще) выражаются одним 'jeg spiser'."
+        "ru": "В датском языке нет формы на '-ing'. 'Я ем' (сейчас) и 'Я ем' (вообще) выражаются одним 'jeg spiser'.",
+        "es": "El danés no tiene forma '-ing'. 'Estoy comiendo' y 'Yo como' son ambas simplemente 'jeg spiser'.",
+        "th": "ภาษาเดนมาร์กไม่มีรูป '-ing' ทั้ง 'I am eating' และ 'I eat' ใช้แค่ 'jeg spiser'"
       }
     },
     {
@@ -4536,7 +4655,9 @@
         "ja": "形容詞の一致",
         "ko": "형용사 일치",
         "pt": "Concordância do adjetivo",
-        "ru": "Согласование прилагательных"
+        "ru": "Согласование прилагательных",
+        "es": "Concordancia del adjetivo",
+        "th": "การผันคำคุณศัพท์ให้สอดคล้อง"
       },
       "gl2": {
         "id": "Tambahkan -t untuk kata berartikel 'et', -e untuk bentuk jamak atau setelah kata 'the'. Kata tunggal berartikel 'en' tidak memerlukan akhiran.",
@@ -4544,7 +4665,9 @@
         "ja": "et名詞（中性名詞）には「-t」を付け、複数形や「the」に相当する語の後では「-e」を付けます。en名詞（通性名詞）の単数形には語尾変化はありません。",
         "ko": "et-단어에는 -t를, 복수형이나 'the' 뒤에는 -e를 추가하세요. en-단어 단수형은 어미가 없습니다.",
         "pt": "Adicione -t com uma palavra 'et', -e no plural ou depois de 'the'. Palavras 'en' no singular não levam terminação.",
-        "ru": "Добавьте -t к слову на 'et', -e во множественном числе или после 'the'. Единственное число слова на 'en' не имеет окончания."
+        "ru": "Добавьте -t к слову на 'et', -e во множественном числе или после 'the'. Единственное число слова на 'en' не имеет окончания.",
+        "es": "Añade -t con una palabra 'et', -e en plural o después de 'the'. La palabra 'en' en singular no lleva terminación.",
+        "th": "เติม -t กับคำ et, -e ในรูปพหูพจน์หรือหลัง 'the' คำ en เอกพจน์ไม่มีคำลงท้าย"
       }
     },
     {
@@ -4558,7 +4681,9 @@
         "ja": "所有格 min / mit / mine",
         "ko": "소유격 min / mit / mine",
         "pt": "Possessivos min / mit / mine",
-        "ru": "Притяжательные min / mit / mine"
+        "ru": "Притяжательные min / mit / mine",
+        "es": "Posesivos min / mit / mine",
+        "th": "คำแสดงความเป็นเจ้าของ min / mit / mine"
       },
       "gl2": {
         "id": "'my' (milikku) menyesuaikan dengan kata benda: min (kata berartikel 'en'), mit (kata berartikel 'et'), mine (jamak). Pola yang sama berlaku untuk din (milikmu).",
@@ -4566,7 +4691,9 @@
         "ja": "「my」は名詞と一致します：min (en-語), mit (et-語), mine (複数形)。din (your) も同じパターンです。",
         "ko": "'나의'는 명사와 일치합니다: min (en-단어), mit (et-단어), mine (복수). din (너의)도 같은 패턴입니다.",
         "pt": "'Meu' concorda com o substantivo: min (palavra-en), mit (palavra-et), mine (plural). Mesmo padrão para din (seu/sua).",
-        "ru": "«Мой» согласуется с существительным: min (слово с «en»), mit (слово с «et»), mine (мн.ч.). Тот же шаблон для din (твой)."
+        "ru": "«Мой» согласуется с существительным: min (слово с «en»), mit (слово с «et»), mine (мн.ч.). Тот же шаблон для din (твой).",
+        "es": "'Mi' concuerda con el sustantivo: min (palabra 'en'), mit (palabra 'et'), mine (plural). El mismo patrón para din (tu).",
+        "th": "'my' ผันตามคำนาม: min (คำ en), mit (คำ et), mine (พหูพจน์) รูปแบบเดียวกันสำหรับ din (your)"
       }
     },
     {
@@ -4580,7 +4707,9 @@
         "ja": "疑問文の語順倒置",
         "ko": "의문문 도치",
         "pt": "Inversão de pergunta",
-        "ru": "Инверсия в вопросе"
+        "ru": "Инверсия в вопросе",
+        "es": "Inversión de la pregunta",
+        "th": "การสลับตำแหน่งประโยคคำถาม"
       },
       "gl2": {
         "id": "Pertanyaan ya/tidak hanya menukar subjek dan kata kerja — tidak perlu kata bantu.",
@@ -4588,7 +4717,9 @@
         "ja": "はい／いいえの質問は、主語と動詞を入れ替えるだけで、補助語は不要です。",
         "ko": "예/아니오 질문은 주어와 동사를 바꾸기만 하면 됩니다. 보조 단어는 필요 없습니다.",
         "pt": "Perguntas de sim/não apenas trocam sujeito e verbo — nenhuma palavra auxiliar é necessária.",
-        "ru": "Вопросительные предложения «да/нет» просто меняют местами подлежащее и сказуемое — вспомогательное слово не требуется."
+        "ru": "Вопросительные предложения «да/нет» просто меняют местами подлежащее и сказуемое — вспомогательное слово не требуется.",
+        "es": "Las preguntas de sí/no simplemente intercambian sujeto y verbo — no se necesita palabra auxiliar.",
+        "th": "คำถามใช่/ไม่ใช่แค่สลับประธานและกริยา ไม่ต้องใช้คำช่วย"
       }
     },
     {
@@ -4602,7 +4733,9 @@
         "ja": "二重限定",
         "ko": "이중 정관사",
         "pt": "Duplo definido",
-        "ru": "Двойной определённый артикль."
+        "ru": "Двойной определённый артикль.",
+        "es": "Doble definido",
+        "th": "คำชี้เฉพาะซ้อน"
       },
       "gl2": {
         "id": "Ketika kata sifat ditambahkan, kata sandang 'the' menjadi kata terpisah (den / det / de) DAN kata bendanya tetap tidak tentu.",
@@ -4610,7 +4743,8 @@
         "ja": "形容詞が追加されると、「the」は別の単語（den / det / de）になり、名詞は不定のままになる。",
         "ko": "형용사가 추가되면 'the'는 별도의 단어(den / det / de)가 되고 명사는 여전히 한정되지 않은 상태로 남습니다.",
         "pt": "Quando um adjetivo é adicionado, 'o/a' torna-se uma palavra separada (den / det / de) E o substantivo permanece indefinido.",
-        "ru": "Когда добавляется прилагательное, 'the' становится отдельным словом (den / det / de), И существительное остается неопределенным."
+        "ru": "Когда добавляется прилагательное, 'the' становится отдельным словом (den / det / de), И существительное остается неопределенным.",
+        "es": "Cuando se añade un adjetivo, 'el/la/los/las' se convierte en una palabra separada (den / det / de) Y el sustantivo permanece indefinido."
       }
     },
     {
@@ -4624,7 +4758,9 @@
         "ja": "属格（2格）の -s",
         "ko": "소유격 -s",
         "pt": "Genitivo -s",
-        "ru": "Родительный падеж -s"
+        "ru": "Родительный падеж -s",
+        "es": "Genitivo -s",
+        "th": "กรรมสิทธิ์ -s"
       },
       "gl2": {
         "id": "Kepemilikan menambahkan -s pada pemiliknya, tanpa tanda penyingkat (apostrof): Peters bil = mobil Peter.",
@@ -4632,7 +4768,9 @@
         "ja": "所有を表すには、アポストロフィなしで所有者の後ろに -s を付けます（例：Peters bil ＝ ピーターの車）。",
         "ko": "소유는 소유주에 -s를 붙여 나타내며, 아포스트로피는 없습니다: Peters bil = Peter의 차.",
         "pt": "A posse adiciona -s ao proprietário, sem apóstrofo: Peters bil = carro do Peter.",
-        "ru": "Притяжательность образуется добавлением -s к владельцу, без апострофа: Peters bil = машина Питера."
+        "ru": "Притяжательность образуется добавлением -s к владельцу, без апострофа: Peters bil = машина Питера.",
+        "es": "La posesión añade -s al poseedor, sin apóstrofe: Peters bil = el coche de Peter.",
+        "th": "การแสดงความเป็นเจ้าของโดยการเติม -s ท้ายชื่อเจ้าของ โดยไม่มีเครื่องหมายอะพอสทรอฟี: Peters bil = รถของปีเตอร์"
       }
     }
   ],
@@ -4696,8 +4834,8 @@
         "ko": "정말요?",
         "pt": "Sério?",
         "ru": "Правда?",
-        "es": "¿En realidad?",
-        "th": "จริงหรือ",
+        "es": "¿De verdad?",
+        "th": "จริงเหรอ?",
         "tr": "Gerçekten mi?",
         "vi": "Thật sự?",
         "nl": "Echt?",
@@ -4891,8 +5029,8 @@
         "ko": "경우에 따라 달라요",
         "pt": "Depende",
         "ru": "Зависит от обстоятельств",
-        "es": "Eso depende",
-        "th": "ขึ้นอยู่กับสถานการณ์",
+        "es": "Depende",
+        "th": "แล้วแต่กรณี / ขึ้นอยู่กับ",
         "tr": "Duruma göre değişir",
         "vi": "Điều đó còn tùy thuộc vào từng trường hợp.",
         "nl": "Het hangt ervan af.",
@@ -4931,7 +5069,7 @@
         "pt": "Mais ou menos / aproximadamente",
         "ru": "Примерно / более-менее",
         "es": "Aproximadamente / más o menos",
-        "th": "โดยประมาณ / มากบ้างน้อยบ้าง",
+        "th": "ประมาณ / คร่าวๆ / โดยประมาณ",
         "tr": "Kabaca / aşağı yukarı",
         "vi": "Khoảng / ít nhiều",
         "nl": "Ongeveer / min of meer",
@@ -4970,7 +5108,7 @@
         "pt": "Não se preocupe",
         "ru": "Не волнуйтесь.",
         "es": "No te preocupes",
-        "th": "ไม่ต้องกังวล",
+        "th": "ไม่ต้องกังวล / ไม่ต้องห่วง",
         "tr": "Merak etme",
         "vi": "Đừng lo",
         "nl": "Maak je geen zorgen",
@@ -5009,7 +5147,7 @@
         "pt": "Deixa pra lá / está tudo bem",
         "ru": "Неважно / всё в порядке",
         "es": "No importa / está bien",
-        "th": "ไม่เป็นไร / โอเค",
+        "th": "ช่างเถอะ / ไม่เป็นไร",
         "tr": "Sorun değil",
         "vi": "Không sao đâu / Không vấn đề gì cả",
         "nl": "Geeft niet / het is oké",
@@ -5047,7 +5185,7 @@
         "ko": "정말 부끄럽다.",
         "pt": "Que pena",
         "ru": "Как стыдно.",
-        "es": "Qué vergüenza",
+        "es": "¡Qué pena!",
         "th": "น่าเสียดายจัง",
         "tr": "Ne ayıp",
         "vi": "Thật đáng tiếc",
@@ -5086,8 +5224,8 @@
         "ko": "좋다! / 훌륭하다!",
         "pt": "Ótimo!",
         "ru": "Отлично!",
-        "es": "¡Excelente!",
-        "th": "ยอดเยี่ยม!",
+        "es": "¡Genial!",
+        "th": "เยี่ยม!",
         "tr": "Harika!",
         "vi": "Tuyệt vời!",
         "nl": "Geweldig!",
@@ -5126,7 +5264,7 @@
         "pt": "Boa sorte",
         "ru": "Удачи",
         "es": "Buena suerte",
-        "th": "ขอให้โชคดี",
+        "th": "โชคดี",
         "tr": "İyi şanlar",
         "vi": "Chúc may mắn",
         "nl": "Succes",
@@ -5164,7 +5302,7 @@
         "ko": "축하합니다",
         "pt": "Parabéns",
         "ru": "Поздравляю",
-        "es": "Felicidades",
+        "es": "Felicitaciones",
         "th": "ยินดีด้วย",
         "tr": "Tebrikler",
         "vi": "Chúc mừng",
@@ -5203,7 +5341,7 @@
         "ko": "환영합니다.",
         "pt": "Bem-vindo",
         "ru": "Добро пожаловать.",
-        "es": "Bienvenido",
+        "es": "Bienvenido/a",
         "th": "ยินดีต้อนรับ",
         "tr": "Hoş geldin",
         "vi": "Chào mừng",
@@ -5242,7 +5380,7 @@
         "ko": "무슨 문제 있어요?",
         "pt": "Qual é o problema?",
         "ru": "Что не так?",
-        "es": "¿Qué ocurre?",
+        "es": "¿Qué pasa?",
         "th": "เกิดอะไรขึ้น?",
         "tr": "Sorun nedir?",
         "vi": "Có chuyện gì vậy?",
@@ -5281,8 +5419,8 @@
         "ko": "아마도 / 어쩌면",
         "pt": "Talvez",
         "ru": "Может быть",
-        "es": "Tal vez",
-        "th": "อาจจะ",
+        "es": "Quizás",
+        "th": "บางที",
         "tr": "Belki",
         "vi": "Có lẽ",
         "nl": "Misschien",
@@ -5320,8 +5458,8 @@
         "ko": "알겠습니다 / 좋습니다",
         "pt": "OK / Tudo bem",
         "ru": "ОК / Хорошо",
-        "es": "De acuerdo / Bien",
-        "th": "ตกลง / โอเค",
+        "es": "OK / De acuerdo",
+        "th": "ตกลง / ได้เลย",
         "tr": "Tamam / Pekala",
         "vi": "Được rồi",
         "nl": "Oké / Goed",
@@ -5360,7 +5498,7 @@
         "pt": "Vamos!",
         "ru": "Пойдем! / Вперед!",
         "es": "¡Vamos!",
-        "th": "ไปกันเลย!",
+        "th": "ไปกันเถอะ!",
         "tr": "Haydi gidelim!",
         "vi": "Đi thôi!",
         "nl": "Laten we gaan!",
@@ -5398,8 +5536,8 @@
         "ko": "서둘러요!",
         "pt": "Depressa!",
         "ru": "Поторопись!",
-        "es": "¡Apresúrate!",
-        "th": "รีบหน่อย!",
+        "es": "¡Date prisa!",
+        "th": "เร็วเข้า!",
         "tr": "Acele etmek!",
         "vi": "Nhanh lên!",
         "nl": "Schiet op!",
@@ -5476,7 +5614,7 @@
         "ko": "문제 없어 / 괜찮아",
         "pt": "Sem problema",
         "ru": "Без проблем",
-        "es": "Ningún problema",
+        "es": "No hay problema",
         "th": "ไม่มีปัญหา",
         "tr": "Sorun değil",
         "vi": "Không có gì",
@@ -5555,7 +5693,7 @@
         "pt": "De nada",
         "ru": "Пожалуйста (в ответ на благодарность)",
         "es": "De nada",
-        "th": "ด้วยความยินดี",
+        "th": "ไม่เป็นไร",
         "tr": "Rica ederim",
         "vi": "Không có gì",
         "nl": "Graag gedaan",
@@ -5593,7 +5731,7 @@
         "ko": "미안합니다 / 죄송합니다 / 실례합니다",
         "pt": "Desculpe / Com licença",
         "ru": "Извините / Прошу прощения",
-        "es": "Lo siento / disculpe",
+        "es": "Lo siento / disculpa",
         "th": "ขอโทษ / ขออภัย",
         "tr": "Özür dilerim / Affedersiniz",
         "vi": "Xin lỗi/ thứ lỗi cho tôi",
@@ -5623,7 +5761,8 @@
         "ja": "どうしたの？",
         "ko": "잘 지내세요?",
         "pt": "E aí?",
-        "ru": "Как дела?"
+        "ru": "Как дела?",
+        "es": "¿Qué tal?"
       }
     },
     {
@@ -5637,7 +5776,9 @@
         "ja": "最悪だね",
         "ko": "정말 별로다 / 최악이다",
         "pt": "Que chato",
-        "ru": "Отстой"
+        "ru": "Отстой",
+        "es": "Qué mal",
+        "th": "แย่จัง"
       }
     },
     {
@@ -5651,7 +5792,9 @@
         "ja": "ちくしょう！ / くそっ！",
         "ko": "젠장!",
         "pt": "Droga!",
-        "ru": "Черт возьми!"
+        "ru": "Черт возьми!",
+        "es": "¡Maldita sea!",
+        "th": "ให้ตายสิ!"
       }
     },
     {
@@ -5665,7 +5808,9 @@
         "ja": "一体全体！ / くそっ！",
         "ko": "젠장! / 빌어먹을!",
         "pt": "Pelo amor de Deus! / Droga!",
-        "ru": "Чёрт возьми! / Проклятье!"
+        "ru": "Чёрт возьми! / Проклятье!",
+        "es": "¡Por el amor de Dios! / ¡Maldita sea!",
+        "th": "ให้ตายสิ! / บ้าจริง!"
       }
     },
     {
@@ -5679,7 +5824,9 @@
         "ja": "黙れ！",
         "ko": "닥쳐! / 조용히 해!",
         "pt": "Cala a boca!",
-        "ru": "Заткнись!"
+        "ru": "Заткнись!",
+        "es": "¡Cállate!",
+        "th": "หุบปาก!"
       }
     }
   ],
@@ -5705,7 +5852,7 @@
         "pt": "Quanto custa?",
         "ru": "Сколько это стоит?",
         "es": "¿Cuánto cuesta?",
-        "th": "ราคาเท่าไหร่ครับ/คะ?",
+        "th": "ราคาเท่าไหร่?",
         "tr": "Ne kadar?",
         "vi": "Giá bao nhiêu?",
         "nl": "Hoeveel kost het?",
@@ -5744,7 +5891,7 @@
         "pt": "Onde é o banheiro?",
         "ru": "Где находится туалет?",
         "es": "¿Dónde está el baño?",
-        "th": "ห้องน้ำอยู่ตรงไหน?",
+        "th": "ห้องน้ำอยู่ที่ไหน?",
         "tr": "Banyo nerede?",
         "vi": "Phòng tắm ở đâu?",
         "nl": "Waar is het toilet?",
@@ -5782,7 +5929,7 @@
         "ko": "...은/는 어디에 있나요?",
         "pt": "Onde fica...?",
         "ru": "Где находится...?",
-        "es": "Dónde es...?",
+        "es": "¿Dónde está...?",
         "th": "อยู่ที่ไหน...?",
         "tr": "Nerede...?",
         "vi": "Ở đâu...?",
@@ -5821,7 +5968,7 @@
         "ko": "~이/가 있나요?",
         "pt": "Você tem...?",
         "ru": "У вас есть...?",
-        "es": "Tiene...?",
+        "es": "¿Tienes...?",
         "th": "คุณมี...?",
         "tr": "Sende var mı...?",
         "vi": "Bạn có...?",
@@ -5938,8 +6085,8 @@
         "ko": "...에 어떻게 가나요?",
         "pt": "Como chego a...?",
         "ru": "Как мне добраться до...?",
-        "es": "Cómo llego a...?",
-        "th": "ฉันจะไปที่นั่นได้อย่างไร...?",
+        "es": "¿Cómo llego a...?",
+        "th": "ฉันจะไปที่...ได้อย่างไร?",
         "tr": "Nasıl ... yapabilirim...?",
         "vi": "Tôi phải làm thế nào để đến được...?",
         "nl": "Hoe kom ik daar...?",
@@ -6095,7 +6242,7 @@
         "pt": "Onde posso pegar um táxi?",
         "ru": "Где я могу взять такси?",
         "es": "¿Dónde puedo conseguir un taxi?",
-        "th": "ฉันจะเรียกแท็กซี่ได้ที่ไหน?",
+        "th": "ฉันจะหารถแท็กซี่ได้ที่ไหน?",
         "tr": "Nereden taksi bulabilirim?",
         "vi": "Tôi có thể bắt taxi ở đâu?",
         "nl": "Waar kan ik een taxi nemen?",
@@ -6134,7 +6281,7 @@
         "pt": "A conta, por favor?",
         "ru": "Счёт, пожалуйста?",
         "es": "¿La cuenta, por favor?",
-        "th": "ขอใบเสร็จหน่อยครับ/ค่ะ?",
+        "th": "เช็คบิลด้วยครับ/ค่ะ?",
         "tr": "Hesap lütfen?",
         "vi": "Cho tôi tính tiền được không?",
         "nl": "De rekening, alstublieft?",
@@ -6173,7 +6320,7 @@
         "pt": "Posso pagar com cartão?",
         "ru": "Могу я заплатить картой?",
         "es": "¿Puedo pagar con tarjeta?",
-        "th": "ฉันสามารถชำระด้วยบัตรได้ไหม?",
+        "th": "จ่ายด้วยบัตรได้ไหมครับ/คะ?",
         "tr": "Kartla ödeme yapabilir miyim?",
         "vi": "Tôi có thể thanh toán bằng thẻ được không?",
         "nl": "Kan ik met een kaart betalen?",
@@ -6211,7 +6358,7 @@
         "ko": "와이파이 있나요?",
         "pt": "Tem wi-fi?",
         "ru": "Есть ли Wi-Fi?",
-        "es": "¿Hay conexión Wi-Fi?",
+        "es": "¿Hay wifi?",
         "th": "มี Wi-Fi ไหม?",
         "tr": "Kablosuz bağlantı var mı?",
         "vi": "Ở đó có Wi-Fi không?",
@@ -6290,7 +6437,7 @@
         "pt": "Quanto por noite?",
         "ru": "Сколько за ночь?",
         "es": "¿Cuánto por noche?",
-        "th": "ราคาต่อคืนเท่าไหร่?",
+        "th": "คืนละเท่าไหร่?",
         "tr": "Gecelik ücret ne kadar?",
         "vi": "Giá mỗi đêm là bao nhiêu?",
         "nl": "Hoeveel kost het per nacht?",
@@ -6329,7 +6476,7 @@
         "pt": "Onde fica a estação de ônibus?",
         "ru": "Где автобусная станция?",
         "es": "¿Dónde está la estación de autobuses?",
-        "th": "สถานีขนส่งอยู่ที่ไหน?",
+        "th": "สถานีรถบัสอยู่ที่ไหน?",
         "tr": "Otobüs terminali nerede?",
         "vi": "Bến xe buýt ở đâu?",
         "nl": "Waar is het busstation?",
@@ -6368,7 +6515,7 @@
         "pt": "Pode tirar uma foto?",
         "ru": "Можешь сфотографировать?",
         "es": "¿Puedes tomar una foto?",
-        "th": "คุณถ่ายรูปได้ไหม?",
+        "th": "ถ่ายรูปให้หน่อยได้ไหม?",
         "tr": "Fotoğraf çekebilir misiniz?",
         "vi": "Bạn có thể chụp ảnh không?",
         "nl": "Kun je een foto maken?",
@@ -6406,7 +6553,7 @@
         "ko": "무엇을 추천하시나요?",
         "pt": "O que você recomenda?",
         "ru": "Что вы рекомендуете?",
-        "es": "¿Qué me recomienda?",
+        "es": "¿Qué recomiendas?",
         "th": "คุณแนะนำเมนูใด",
         "tr": "Ne tavsiye edersiniz?",
         "vi": "Bạn đề xuất món gì?",
@@ -6446,7 +6593,7 @@
         "pt": "Eu gostaria...",
         "ru": "Я бы хотел...",
         "es": "Me gustaría...",
-        "th": "ฉันอยากจะ...",
+        "th": "ฉันอยากได้...",
         "tr": "Ben isterim...",
         "vi": "Tôi muốn...",
         "nl": "Ik zou graag...",
@@ -6514,7 +6661,7 @@
       "ko": "돌아다니기 / 이동하기",
       "pt": "Locomover-se",
       "ru": "Передвижение",
-      "es": "Cómo desplazarse",
+      "es": "Moverse",
       "th": "การเดินทาง",
       "tr": "Ulaşım",
       "vi": "Di chuyển",
@@ -6580,8 +6727,8 @@
       "ko": "흔한 동사",
       "pt": "Verbos comuns",
       "ru": "Распространенные глаголы",
-      "es": "verbos comunes",
-      "th": "คำกริยาทั่วไป",
+      "es": "Verbos comunes",
+      "th": "กริยาทั่วไป",
       "tr": "Yaygın fiiller",
       "vi": "Động từ thông dụng",
       "nl": "Veelvoorkomende werkwoorden",

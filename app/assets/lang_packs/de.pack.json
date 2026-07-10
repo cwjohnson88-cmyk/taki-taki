@@ -1125,7 +1125,7 @@
         "pt": "carne",
         "ru": "мясо",
         "es": "carne",
-        "th": "เนื้อ",
+        "th": "เนื้อสัตว์",
         "tr": "et",
         "vi": "thịt",
         "nl": "vlees",
@@ -1243,7 +1243,7 @@
         "ja": "卵",
         "ko": "달걀",
         "pt": "Ovo",
-        "ru": "яйцо",
+        "ru": "Яйцо",
         "es": "huevo",
         "th": "ไข่",
         "tr": "yumurta",
@@ -1285,7 +1285,7 @@
         "pt": "leite",
         "ru": "молоко",
         "es": "leche",
-        "th": "น้ำนม",
+        "th": "นม",
         "tr": "süt",
         "vi": "sữa",
         "nl": "melk",
@@ -1404,7 +1404,7 @@
         "ko": "어디?",
         "pt": "onde?",
         "ru": "где?",
-        "es": "¿dónde?",
+        "es": "dónde?",
         "th": "ที่ไหน?",
         "tr": "Neresi?",
         "vi": "Ở đâu?",
@@ -1525,7 +1525,7 @@
         "pt": "ônibus",
         "ru": "автобус",
         "es": "autobús",
-        "th": "รสบัส",
+        "th": "รถประจำทาง",
         "tr": "otobüs",
         "vi": "xe buýt",
         "nl": "bus",
@@ -1563,7 +1563,7 @@
         "ja": "電車",
         "ko": "기차",
         "pt": "trem",
-        "ru": "тренироваться",
+        "ru": "поезд",
         "es": "tren",
         "th": "รถไฟ",
         "tr": "tren",
@@ -1763,8 +1763,8 @@
         "ja": "右",
         "ko": "오른쪽",
         "pt": "direita",
-        "ru": "верно",
-        "es": "bien",
+        "ru": "правый / правильно",
+        "es": "derecha",
         "th": "ขวา",
         "tr": "Sağ",
         "vi": "Phải",
@@ -1844,7 +1844,7 @@
         "ko": "거기",
         "pt": "lá",
         "ru": "там",
-        "es": "allá",
+        "es": "allí",
         "th": "ที่นั่น",
         "tr": "Orası",
         "vi": "ở đó",
@@ -2043,7 +2043,7 @@
         "ja": "日",
         "ko": "하루 / 낮",
         "pt": "Dia",
-        "ru": "день",
+        "ru": "День",
         "es": "día",
         "th": "วัน",
         "tr": "gün",
@@ -2163,8 +2163,8 @@
         "ja": "夕方 / 晩",
         "ko": "저녁",
         "pt": "Noite",
-        "ru": "вечер",
-        "es": "noche",
+        "ru": "Вечер",
+        "es": "tarde",
         "th": "ตอนเย็น",
         "tr": "akşam",
         "vi": "buổi tối",
@@ -2205,7 +2205,7 @@
         "pt": "ser",
         "ru": "быть",
         "es": "ser",
-        "th": "จะเป็น",
+        "th": "เป็น",
         "tr": "olmak",
         "vi": "để được",
         "nl": "zijn",
@@ -2243,9 +2243,9 @@
         "ja": "持つ",
         "ko": "가지다",
         "pt": "ter",
-        "ru": "иметь",
+        "ru": "иметь / у меня есть",
         "es": "tener",
-        "th": "ที่จะมี",
+        "th": "มี",
         "tr": "sahip olmak",
         "vi": "để có",
         "nl": "hebben",
@@ -2283,7 +2283,7 @@
         "ja": "欲しい",
         "ko": "원하다",
         "pt": "querer",
-        "ru": "желать",
+        "ru": "хотеть",
         "es": "querer",
         "th": "ต้องการ",
         "tr": "istemek",
@@ -2323,7 +2323,7 @@
         "ja": "行く",
         "ko": "가다",
         "pt": "ir",
-        "ru": "на дорогу",
+        "ru": "идти / ехать",
         "es": "ir",
         "th": "ไป",
         "tr": "gitmek",
@@ -2363,8 +2363,8 @@
         "ja": "食べる",
         "ko": "먹다",
         "pt": "comer",
-        "ru": "есть",
-        "es": "para comer",
+        "ru": "есть / кушать",
+        "es": "comer",
         "th": "กิน",
         "tr": "yemek",
         "vi": "để ăn",
@@ -2403,7 +2403,7 @@
         "ja": "飲む",
         "ko": "마시다",
         "pt": "beber",
-        "ru": "пить",
+        "ru": "пить / выпить",
         "es": "beber",
         "th": "ดื่ม",
         "tr": "içmek",
@@ -2483,8 +2483,8 @@
         "ja": "する / 作る",
         "ko": "하다 / 만들다",
         "pt": "fazer / criar",
-        "ru": "делать / создавать",
-        "es": "hacer / realizar",
+        "ru": "делать / сделать",
+        "es": "hacer / crear",
         "th": "ทำ / สร้าง",
         "tr": "yapmak / oluşturmak",
         "vi": "làm/thực hiện",
@@ -2523,9 +2523,9 @@
         "ja": "来る",
         "ko": "오다",
         "pt": "vir",
-        "ru": "придёт",
+        "ru": "приходить / приехать",
         "es": "venir",
-        "th": "ที่จะมาถึง",
+        "th": "มา",
         "tr": "gelecek",
         "vi": "sắp tới",
         "nl": "komen",
@@ -2563,9 +2563,9 @@
         "ja": "見る",
         "ko": "보다",
         "pt": "ver",
-        "ru": "чтобы увидеть",
+        "ru": "видеть",
         "es": "ver",
-        "th": "เพื่อดู",
+        "th": "เห็น",
         "tr": "görmek için",
         "vi": "để xem",
         "nl": "om te zien",
@@ -2604,7 +2604,7 @@
         "ko": "바나나",
         "pt": "banana",
         "ru": "банан",
-        "es": "banana",
+        "es": "plátano / banana",
         "th": "กล้วย",
         "tr": "muz",
         "vi": "chuối",
@@ -2645,7 +2645,7 @@
         "pt": "maçã",
         "ru": "яблоко",
         "es": "manzana",
-        "th": "แอปเปิล",
+        "th": "แอปเปิ้ล",
         "tr": "elma",
         "vi": "quả táo",
         "nl": "appel",
@@ -2725,7 +2725,7 @@
         "pt": "morango",
         "ru": "клубника",
         "es": "fresa",
-        "th": "สตรอว์เบอร์รี",
+        "th": "สตรอว์เบอร์รี่",
         "tr": "çilek",
         "vi": "quả dâu",
         "nl": "aardbei",
@@ -2885,7 +2885,7 @@
         "pt": "abacaxi",
         "ru": "ананас",
         "es": "piña",
-        "th": "สัปปะรด",
+        "th": "สับปะรด",
         "tr": "ananas",
         "vi": "quả dứa",
         "nl": "ananas",
@@ -2964,8 +2964,8 @@
         "ko": "복숭아",
         "pt": "pêssego",
         "ru": "персик",
-        "es": "durazno",
-        "th": "พีช",
+        "es": "melocotón",
+        "th": "ลูกพีช",
         "tr": "şeftali",
         "vi": "quả đào",
         "nl": "perzik",
@@ -3003,9 +3003,9 @@
         "ja": "犬",
         "ko": "개",
         "pt": "Cachorro",
-        "ru": "собака",
+        "ru": "Собака",
         "es": "perro",
-        "th": "สุนัข",
+        "th": "หมา",
         "tr": "köpek",
         "vi": "chó",
         "nl": "hond",
@@ -3043,7 +3043,7 @@
         "ja": "猫",
         "ko": "고양이",
         "pt": "gato",
-        "ru": "кот",
+        "ru": "кошка / кот",
         "es": "gato",
         "th": "แมว",
         "tr": "kedi",
@@ -3084,7 +3084,7 @@
         "ko": "새",
         "pt": "pássaro",
         "ru": "птица",
-        "es": "pájaro",
+        "es": "pájaro / ave",
         "th": "นก",
         "tr": "kuş",
         "vi": "chim",
@@ -3123,7 +3123,7 @@
         "ja": "魚",
         "ko": "물고기 / 생선",
         "pt": "Peixe",
-        "ru": "рыба",
+        "ru": "Рыба",
         "es": "pez",
         "th": "ปลา",
         "tr": "balık",
@@ -3245,7 +3245,7 @@
         "pt": "galinha",
         "ru": "курица",
         "es": "gallina",
-        "th": "ไก่",
+        "th": "แม่ไก่",
         "tr": "tavuk",
         "vi": "gà mái",
         "nl": "kip",
@@ -3605,7 +3605,7 @@
         "pt": "parque",
         "ru": "парк",
         "es": "parque",
-        "th": "สวน",
+        "th": "สวนสาธารณะ",
         "tr": "park",
         "vi": "công viên",
         "nl": "park",
@@ -3645,7 +3645,7 @@
         "pt": "igreja",
         "ru": "церковь",
         "es": "iglesia",
-        "th": "คริสตจักร",
+        "th": "โบสถ์",
         "tr": "kilise",
         "vi": "nhà thờ",
         "nl": "kerk",
@@ -3803,7 +3803,7 @@
         "ja": "大使館",
         "ko": "대사관",
         "pt": "Embaixada",
-        "ru": "посольство",
+        "ru": "Посольство",
         "es": "embajada",
         "th": "สถานทูต",
         "tr": "elçilik",
@@ -3843,7 +3843,7 @@
         "ja": "駅",
         "ko": "기차역",
         "pt": "estação de trem",
-        "ru": "железнодорожный вокзал",
+        "ru": "вокзал",
         "es": "estación de tren",
         "th": "สถานีรถไฟ",
         "tr": "tren istasyonu",
@@ -3878,7 +3878,9 @@
         "ja": "すごい／かっこいい",
         "ko": "멋진 / 쿨한",
         "pt": "incrível / legal",
-        "ru": "потрясающий / классный"
+        "ru": "потрясающий / классный",
+        "es": "genial / chido",
+        "th": "สุดยอด / เจ๋ง"
       }
     },
     {
@@ -3893,7 +3895,9 @@
         "ja": "強烈な / クレイジーな / 最高",
         "ko": "강렬한 / 미친 / 멋진",
         "pt": "intenso / louco / incrível",
-        "ru": "интенсивный / сумасшедший / потрясающий"
+        "ru": "интенсивный / сумасшедший / потрясающий",
+        "es": "intenso / loco / increíble",
+        "th": "เข้มข้น / บ้าคลั่ง / ยอดเยี่ยม"
       }
     },
     {
@@ -3907,7 +3911,10 @@
         "it": "amico / fratello / uomo",
         "ja": "おい / 兄ちゃん / あんた",
         "ko": "친구 / 야 / 형씨",
-        "pt": "Cara / mano / homem"
+        "pt": "Cara / mano / homem",
+        "ru": "Чувак / братан / мужик",
+        "es": "tío / colega / hombre",
+        "th": "นาย / เพื่อน / แก"
       }
     },
     {
@@ -3922,7 +3929,9 @@
         "ja": "兄弟／おい（ハンブルク）",
         "ko": "형제 / 야 (함부르크)",
         "pt": "mano / cara (Hamburgo)",
-        "ru": "бро / чувак (Гамбург)"
+        "ru": "бро / чувак (Гамбург)",
+        "es": "bro / tío (Hamburgo)",
+        "th": "พวก / นาย (ฮัมบูร์ก)"
       }
     },
     {
@@ -3936,7 +3945,10 @@
         "it": "aver voglia di / essere dell'umore per",
         "ja": "〜したい気分である / 〜する気がある",
         "ko": "~하고 싶다 / ~할 기분이다",
-        "pt": "ter vontade de / estar a fim de"
+        "pt": "ter vontade de / estar a fim de",
+        "ru": "хотеть / быть в настроении",
+        "es": "tener ganas de / estar de humor para",
+        "th": "รู้สึกอยาก / พร้อมที่จะ"
       }
     },
     {
@@ -3951,7 +3963,9 @@
         "ja": "お金 / 金",
         "ko": "돈 / 돈",
         "pt": "dinheiro / grana",
-        "ru": "деньги / бабло"
+        "ru": "деньги / бабло",
+        "es": "dinero / pasta",
+        "th": "เงิน / เงินสด"
       }
     },
     {
@@ -3965,7 +3979,10 @@
         "it": "amico / compagno",
         "ja": "相棒／仲間",
         "ko": "친구 / 동료",
-        "pt": "amigo / colega"
+        "pt": "amigo / colega",
+        "ru": "приятель / друг",
+        "es": "colega / amigo",
+        "th": "เพื่อน / สหาย"
       }
     },
     {
@@ -3979,7 +3996,10 @@
         "it": "rilassarsi / uscire",
         "ja": "リラックスする / ぶらぶらする",
         "ko": "쉬다 / 어울리다",
-        "pt": "sair / relaxar"
+        "pt": "sair / relaxar",
+        "ru": "отдыхать / тусоваться",
+        "es": "pasar el rato / relajarse",
+        "th": "พักผ่อน / สังสรรค์"
       }
     },
     {
@@ -3994,7 +4014,9 @@
         "ja": "くだらない / ゴミ",
         "ko": "말도 안 되는 / 쓰레기",
         "pt": "sem sentido / lixo",
-        "ru": "ерунда / чушь"
+        "ru": "ерунда / чушь",
+        "es": "tonterías / basura",
+        "th": "ไร้สาระ / ขยะ"
       }
     },
     {
@@ -4009,7 +4031,9 @@
         "ja": "メガ / スーパー",
         "ko": "엄청난 / 매우",
         "pt": "mega / super",
-        "ru": "мега / супер"
+        "ru": "мега / супер",
+        "es": "mega / súper",
+        "th": "สุดยอด / มากๆ"
       }
     },
     {
@@ -4024,7 +4048,9 @@
         "ja": "は？ / 何？",
         "ko": "응? / 뭐라고?",
         "pt": "hã? / o quê?",
-        "ru": "а? / что?"
+        "ru": "а? / что?",
+        "es": "¿eh? / ¿qué?",
+        "th": "หือ? / อะไรนะ?"
       }
     },
     {
@@ -4038,7 +4064,10 @@
         "it": "merda",
         "ja": "くそ",
         "ko": "젠장",
-        "pt": "merda"
+        "pt": "merda",
+        "ru": "дерьмо",
+        "es": "mierda",
+        "th": "อึ"
       }
     },
     {
@@ -4052,7 +4081,10 @@
         "it": "dannazione / dannato",
         "ja": "くそっ / 呪われた",
         "ko": "빌어먹을",
-        "pt": "Droga / condenado"
+        "pt": "Droga / condenado",
+        "ru": "Чёрт / проклятый",
+        "es": "maldición / condenado",
+        "th": "บัดซบ / ให้ตายเถอะ"
       }
     },
     {
@@ -4067,7 +4099,9 @@
         "ja": "嫌な奴",
         "ko": "개자식",
         "pt": "idiota",
-        "ru": "придурок"
+        "ru": "придурок",
+        "es": "gilipollas / pendejo",
+        "th": "คนเฮงซวย / ไอ้สารเลว"
       }
     },
     {
@@ -4081,7 +4115,10 @@
         "it": "schifo / cavolo (leggero)",
         "ja": "クソ / ちくしょう (軽い)",
         "ko": "젠장 / 이런 (약한 표현)",
-        "pt": "porcaria / puxa (leve)"
+        "pt": "porcaria / puxa (leve)",
+        "ru": "ерунда / блин (мягко)",
+        "es": "mierda / diablo (leve)",
+        "th": "ห่วยแตก / บ้าบอ (เบา)"
       }
     },
     {
@@ -4095,7 +4132,10 @@
         "it": "stronzo / idiota",
         "ja": "バカ / 間抜け",
         "ko": "녀석 / 얼간이",
-        "pt": "otário / idiota"
+        "pt": "otário / idiota",
+        "ru": "придурок / болван",
+        "es": "gilipollas / imbécil",
+        "th": "ไอ้โง่ / ไอ้บ้า"
       }
     },
     {
@@ -4110,7 +4150,9 @@
         "ja": "ろくでなし（直訳：豚犬）",
         "ko": "개자식 (직역: 돼지 개)",
         "pt": "bastardo (lit. porco-cão)",
-        "ru": "ублюдок (букв. свино-собака)"
+        "ru": "ублюдок (букв. свино-собака)",
+        "es": "bastardo (lit. perro-cerdo)",
+        "th": "ไอ้สารเลว (แปลตรงตัว: หมาหมู)"
       }
     }
   ],
@@ -4128,7 +4170,9 @@
         "ja": "Du（親称）と Sie（敬称）",
         "ko": "Du vs. Sie (너 vs. 당신)",
         "pt": "Du vs. Sie",
-        "ru": "Du против Sie."
+        "ru": "Du против Sie.",
+        "es": "Du vs. Sie",
+        "th": "Du กับ Sie"
       },
       "gl2": {
         "ar": "طريقتان لقول \"أنت\". استخدم \"Sie\" (رسمي) مع الغرباء، كبار السن، المسؤولين، وفي العمل؛ \"du\" (غير رسمي) مع الأصدقاء، العائلة، والأطفال. انتظر حتى يُعرض عليك استخدام \"du\" قبل التحول.",
@@ -4139,7 +4183,10 @@
         "it": "Due modi per dire 'tu/voi'. Usa 'Sie' (formale) con estranei, anziani, funzionari e al lavoro; 'du' (informale) con amici, familiari, bambini. Aspetta che ti venga offerto il 'du' prima di cambiare.",
         "ja": "「あなた」の言い方は2通りあります。「Sie」（丁寧）は見知らぬ人、目上の人、公務員、職場で使い、「du」（くだけた）は友人、家族、子供に使います。「du」を提案されるまで切り替えるのを待ちましょう。",
         "ko": "'당신'을 말하는 두 가지 방법. 낯선 사람, 어른, 공무원, 직장에서는 'Sie'(격식체)를 사용하고, 친구, 가족, 아이들에게는 'du'(비격식체)를 사용하세요. 'du'를 제안받기 전까지는 전환하지 마세요.",
-        "pt": "Duas formas de dizer 'você'. Use 'Sie' (formal) com estranhos, idosos, autoridades e no trabalho; 'du' (informal) com amigos, família, crianças. Espere que lhe ofereçam 'du' antes de mudar."
+        "pt": "Duas formas de dizer 'você'. Use 'Sie' (formal) com estranhos, idosos, autoridades e no trabalho; 'du' (informal) com amigos, família, crianças. Espere que lhe ofereçam 'du' antes de mudar.",
+        "ru": "Два способа сказать \"вы\". Используйте \"Sie\" (формальное) с незнакомцами, старшими, официальными лицами и на работе; \"du\" (неформальное) с друзьями, семьёй, детьми. Дождитесь, пока вам предложат \"du\", прежде чем переходить.",
+        "es": "Dos formas de decir 'tú'. Usa 'Sie' (formal) con extraños, mayores, funcionarios y en el trabajo; 'du' (informal) con amigos, familia, niños. Espera a que te ofrezcan 'du' antes de cambiar.",
+        "th": "สองวิธีในการพูดว่า 'คุณ' ใช้ 'Sie' (เป็นทางการ) กับคนแปลกหน้า ผู้สูงอายุ เจ้าหน้าที่ และที่ทำงาน; 'du' (ไม่เป็นทางการ) กับเพื่อน ครอบครัว เด็ก รอให้เสนอ 'du' ก่อนที่จะเปลี่ยน"
       }
     },
     {
@@ -4155,7 +4202,9 @@
         "ja": "時間厳守",
         "ko": "시간 엄수",
         "pt": "Pontualidade",
-        "ru": "Пунктуальность"
+        "ru": "Пунктуальность",
+        "es": "Puntualidad",
+        "th": "การตรงต่อเวลา"
       },
       "gl2": {
         "ar": "يؤخذ الالتزام بالوقت على محمل الجد. احضر في الموعد المحدد للمواعيد والخطط الاجتماعية — التأخر قد يبدو عدم احترام.",
@@ -4168,7 +4217,9 @@
         "ja": "時間を守ることは非常に重視されます。仕事の約束でもプライベートの予定でも時間通りに到着してください。遅刻は失礼な印象を与えかねません。",
         "ko": "시간을 지키는 것은 중요하게 여겨집니다. 약속과 사교 모임에 정시에 도착하세요. 늦는 것은 무례하게 비춰질 수 있습니다.",
         "pt": "A pontualidade é levada a sério. Chegue prontamente para compromissos e planos sociais — o atraso pode parecer desrespeitoso.",
-        "ru": "К пунктуальности относятся серьёзно. Приходите вовремя на встречи и социальные мероприятия — опоздание может быть воспринято как неуважение."
+        "ru": "К пунктуальности относятся серьёзно. Приходите вовремя на встречи и социальные мероприятия — опоздание может быть воспринято как неуважение.",
+        "es": "La puntualidad se toma en serio. Llega a tiempo a las citas y planes sociales; la tardanza puede parecer una falta de respeto.",
+        "th": "การตรงต่อเวลาเป็นเรื่องที่จริงจัง มาถึงตรงเวลาสำหรับการนัดหมายและแผนการทางสังคม — การมาสายอาจถูกมองว่าไม่เคารพ"
       }
     },
     {
@@ -4184,7 +4235,9 @@
         "ja": "挨拶",
         "ko": "인사말",
         "pt": "Saudações",
-        "ru": "Приветствия"
+        "ru": "Приветствия",
+        "es": "Saludos",
+        "th": "คำทักทาย"
       },
       "gl2": {
         "ar": "'Guten Morgen' (صباح)، 'Guten Tag' (نهار)، 'Guten Abend' (مساء). المصافحة القوية مع التواصل البصري هي التحية القياسية.",
@@ -4197,7 +4250,9 @@
         "ja": "「Guten Morgen」（おはよう）、「Guten Tag」（こんにちは）、「Guten Abend」（こんばんは）。アイコンタクトを伴うしっかりとした握手が標準的な挨拶です。",
         "ko": "'Guten Morgen' (아침), 'Guten Tag' (낮), 'Guten Abend' (저녁). 눈을 맞추며 굳게 악수하는 것이 표준 인사입니다.",
         "pt": "'Guten Morgen' (manhã), 'Guten Tag' (dia), 'Guten Abend' (noite). Um aperto de mãos firme com contato visual é a saudação padrão.",
-        "ru": "«Guten Morgen» (доброе утро), «Guten Tag» (добрый день), «Guten Abend» (добрый вечер). Крепкое рукопожатие с зрительным контактом — стандартное приветствие."
+        "ru": "«Guten Morgen» (доброе утро), «Guten Tag» (добрый день), «Guten Abend» (добрый вечер). Крепкое рукопожатие с зрительным контактом — стандартное приветствие.",
+        "es": "'Guten Morgen' (mañana), 'Guten Tag' (día), 'Guten Abend' (tarde). Un apretón de manos firme con contacto visual es el saludo estándar.",
+        "th": "'Guten Morgen' (ตอนเช้า), 'Guten Tag' (ตอนกลางวัน), 'Guten Abend' (ตอนเย็น). การจับมือที่มั่นคงพร้อมสบตาคือคำทักทายมาตรฐาน"
       }
     },
     {
@@ -4213,7 +4268,9 @@
         "ja": "率直さ",
         "ko": "직설성",
         "pt": "Franqueza",
-        "ru": "Прямолинейность."
+        "ru": "Прямолинейность.",
+        "es": "Franqueza",
+        "th": "ความตรงไปตรงมา"
       },
       "gl2": {
         "ar": "يميل الألمان إلى أن يكونوا مباشرين وواقعيين. الملاحظات الصريحة ليست وقاحة — بل تُعتبر صادقة وفعالة.",
@@ -4225,7 +4282,9 @@
         "ja": "ドイツ人は率直で事実を重視する傾向があります。率直なフィードバックは失礼ではなく、誠実で効率的であると捉えられます。",
         "ko": "독일인들은 직설적이고 사실적인 경향이 있습니다. 솔직한 피드백은 무례함이 아니라 정직하고 효율적인 것으로 간주됩니다.",
         "pt": "Os alemães tendem a ser diretos e factuais. Um feedback franco não é grosseria — é visto como honesto e eficiente.",
-        "ru": "Немцы склонны быть прямыми и фактологичными. Откровенная обратная связь — это не грубость, а честность и эффективность."
+        "ru": "Немцы склонны быть прямыми и фактологичными. Откровенная обратная связь — это не грубость, а честность и эффективность.",
+        "es": "Los alemanes tienden a ser directos y objetivos. La retroalimentación franca no es grosería, se ve como honesta y eficiente.",
+        "th": "ชาวเยอรมันมักจะตรงไปตรงมาและยึดตามข้อเท็จจริง การให้ข้อเสนอแนะอย่างตรงไปตรงมาไม่ใช่ความหยาบคาย — แต่ถือว่าเป็นการซื่อสัตย์และมีประสิทธิภาพ"
       }
     },
     {
@@ -4242,7 +4301,9 @@
         "ja": "現金とプファンド（容器回収デポジット）",
         "ko": "현금과 판트",
         "pt": "Dinheiro e Pfand",
-        "ru": "Наличные и залог (Pfand)"
+        "ru": "Наличные и залог (Pfand)",
+        "es": "Efectivo y Pfand",
+        "th": "เงินสดและ Pfand"
       },
       "gl2": {
         "ar": "لا تزال العديد من الأماكن تفضل الدفع النقدي، لذا احمل بعض النقود. تحمل الزجاجات وديعة ('Pfand') تستردها بإعادتها إلى آلة.",
@@ -4254,7 +4315,9 @@
         "ja": "まだ現金払いを好む場所が多いので、いくらか持ち歩きましょう。ボトルにはデポジット（Pfand）がかかっており、回収機に返却するとお金が戻ってきます。",
         "ko": "많은 곳에서 여전히 현금을 선호하므로, 약간의 현금을 소지하세요. 병에는 보증금('판트')이 있으며, 기계에 반납하면 돌려받을 수 있습니다.",
         "pt": "Muitos lugares ainda preferem dinheiro em espécie, então leve algum. Garrafas têm um depósito ('Pfand') que você recupera ao devolvê-las a uma máquina.",
-        "ru": "Во многих местах до сих пор предпочитают наличные, поэтому носите с собой немного. Бутылки имеют залог («Pfand»), который вы возвращаете, сдавая их в автомат."
+        "ru": "Во многих местах до сих пор предпочитают наличные, поэтому носите с собой немного. Бутылки имеют залог («Pfand»), который вы возвращаете, сдавая их в автомат.",
+        "es": "Muchos lugares todavía prefieren efectivo, así que lleva algo. Las botellas tienen un depósito ('Pfand') que recuperas al devolverlas a una máquina.",
+        "th": "หลายที่ยังคงนิยมเงินสด ดังนั้นควรพกติดตัวไปด้วย ขวดมีค่ามัดจำ ('Pfand') ซึ่งคุณสามารถขอคืนได้โดยการนำขวดไปคืนที่เครื่อง"
       }
     },
     {
@@ -4269,7 +4332,10 @@
         "it": "Mancia (Trinkgeld)",
         "ja": "チップ（Trinkgeld）",
         "ko": "팁 (Trinkgeld)",
-        "pt": "Gorjeta (Trinkgeld)"
+        "pt": "Gorjeta (Trinkgeld)",
+        "ru": "Чаевые (Trinkgeld)",
+        "es": "Propinas (Trinkgeld)",
+        "th": "การให้ทิป (Trinkgeld)"
       },
       "gl2": {
         "ar": "قرّب المبلغ أو أضف حوالي 5-10%، وأخبر النادل بالمبلغ الإجمالي عند الدفع بدلاً من تركه على الطاولة.",
@@ -4281,7 +4347,9 @@
         "ja": "端数を切り上げるか5〜10%ほど上乗せし、テーブルに残すのではなく、支払う際に合計額を店員に伝えます。",
         "ko": "5~10% 정도를 더해 계산 시 서버에게 총액을 말하고, 테이블에 두지 마세요.",
         "pt": "Arredonde ou adicione cerca de 5–10%, e diga o total ao garçom ao pagar, em vez de deixar na mesa.",
-        "ru": "Округлите сумму или добавьте 5–10%, и назовите официанту общую сумму при оплате, вместо того чтобы оставлять деньги на столе."
+        "ru": "Округлите сумму или добавьте 5–10%, и назовите официанту общую сумму при оплате, вместо того чтобы оставлять деньги на столе.",
+        "es": "Redondea o añade un 5-10% aproximadamente, y dile al camarero el total al pagar en lugar de dejarlo en la mesa.",
+        "th": "ปัดเศษขึ้นหรือเพิ่มประมาณ 5–10% แล้วบอกยอดรวมกับพนักงานตอนจ่ายเงิน แทนที่จะวางทิ้งไว้บนโต๊ะ"
       }
     },
     {
@@ -4297,7 +4365,9 @@
         "ja": "静粛時間（ルーエツァイト）",
         "ko": "정숙 시간 (Ruhezeit)",
         "pt": "Horas de silêncio (Ruhezeit)",
-        "ru": "Тихие часы (Ruhezeit)"
+        "ru": "Тихие часы (Ruhezeit)",
+        "es": "Horas de silencio (Ruhezeit)",
+        "th": "ช่วงเวลาเงียบสงบ (Ruhezeit)"
       },
       "gl2": {
         "ar": "الأحد والليل هما ساعات هدوء — تجنب الحفر أو الموسيقى الصاخبة أو الضوضاء الشديدة. معظم المحلات تغلق يوم الأحد.",
@@ -4309,7 +4379,9 @@
         "ja": "日曜日と夜間は静かにする時間です。ドリル作業、大音量の音楽、大きな騒音は避けてください。ほとんどの店は日曜日に閉まります。",
         "ko": "일요일과 밤 시간은 조용한 시간입니다. — 드릴 작업, 시끄러운 음악, 큰 소음을 피하세요. 대부분의 상점은 일요일에 문을 닫습니다.",
         "pt": "Domingos e o período noturno são horas de silêncio — evite furar, música alta ou ruído intenso. A maioria das lojas fecha aos domingos.",
-        "ru": "Воскресенья и ночное время — это тихие часы — избегайте сверления, громкой музыки или сильного шума. Большинство магазинов закрыты по воскресеньям."
+        "ru": "Воскресенья и ночное время — это тихие часы — избегайте сверления, громкой музыки или сильного шума. Большинство магазинов закрыты по воскресеньям.",
+        "es": "Los domingos y las noches son horas de tranquilidad — evita taladrar, la música alta o el ruido fuerte. La mayoría de las tiendas cierran los domingos.",
+        "th": "วันอาทิตย์และเวลากลางคืนเป็นช่วงเวลาที่เงียบสงบ — หลีกเลี่ยงการเจาะ, เพลงเสียงดัง หรือเสียงรบกวนหนักๆ ร้านค้าส่วนใหญ่ปิดในวันอาทิตย์"
       }
     },
     {
@@ -4325,7 +4397,9 @@
         "ja": "リサイクル",
         "ko": "재활용",
         "pt": "Reciclagem",
-        "ru": "Переработка отходов"
+        "ru": "Переработка отходов",
+        "es": "Reciclaje",
+        "th": "การรีไซเคิล"
       },
       "gl2": {
         "ar": "يتم فصل القمامة بعناية — ورق، بلاستيك، زجاج (حسب اللون)، ونفايات عضوية. اتبع الصناديق المحددة.",
@@ -4336,7 +4410,10 @@
         "it": "I rifiuti sono separati con cura — carta, plastica, vetro (per colore) e rifiuti organici. Segui i contenitori etichettati.",
         "ja": "ゴミは慎重に分別されます。紙、プラスチック、ガラス（色別）、生ごみです。表示されたゴミ箱に従ってください。",
         "ko": "쓰레기는 종이, 플라스틱, 유리(색깔별), 유기성 폐기물로 조심스럽게 분리됩니다. 표시된 쓰레기통을 따르세요.",
-        "pt": "O lixo é separado cuidadosamente — papel, plástico, vidro (por cor) e lixo orgânico. Siga as lixeiras rotuladas."
+        "pt": "O lixo é separado cuidadosamente — papel, plástico, vidro (por cor) e lixo orgânico. Siga as lixeiras rotuladas.",
+        "ru": "Мусор тщательно разделяется — бумага, пластик, стекло (по цвету) и органические отходы. Следуйте указаниям на контейнерах.",
+        "es": "La basura se separa cuidadosamente — papel, plástico, vidrio (por color) y residuos orgánicos. Sigue los contenedores etiquetados.",
+        "th": "ขยะถูกแยกอย่างระมัดระวัง — กระดาษ พลาสติก แก้ว (ตามสี) และขยะอินทรีย์ ปฏิบัติตามถังที่ติดป้ายไว้"
       }
     }
   ],
@@ -4357,7 +4434,9 @@
         "ja": "a/o/uの後ろでは喉の奥から出す音（Bach）、e/iの後ろでは軽い摩擦音（ich）になります。",
         "ko": "a/o/u 뒤에서는 목구멍 소리(Bach)가 나고, e/i 뒤에서는 부드러운 쉿 소리(ich)가 납니다.",
         "pt": "Depois de a/o/u é um som gutural (Bach); depois de e/i é um chiado suave (ich).",
-        "ru": "После a/o/u это гортанный звук (Bach); после e/i это мягкое шипение (ich)."
+        "ru": "После a/o/u это гортанный звук (Bach); после e/i это мягкое шипение (ich).",
+        "es": "Después de a/o/u es un sonido gutural (Bach); después de e/i es un siseo suave (ich).",
+        "th": "หลัง a/o/u จะเป็นเสียงในลำคอ (Bach); หลัง e/i จะเป็นเสียงฟู่เบาๆ (ich)"
       }
     },
     {
@@ -4375,7 +4454,9 @@
         "ja": "英語の「sh」のような音。",
         "ko": "영어 'sh'처럼.",
         "pt": "Como o 'sh' inglês.",
-        "ru": "Как английское «ш»."
+        "ru": "Как английское «ш».",
+        "es": "Como la 'sh' inglesa.",
+        "th": "เหมือนเสียง 'sh' ในภาษาอังกฤษ"
       }
     },
     {
@@ -4393,7 +4474,9 @@
         "ja": "「shp」や「sht」のような音になります。",
         "ko": "'shp'와 'sht'처럼 소리 납니다.",
         "pt": "Soa como 'shp' e 'sht'.",
-        "ru": "Звучит как 'шп' и 'шт'."
+        "ru": "Звучит как 'шп' и 'шт'.",
+        "es": "Suenan como 'shp' y 'sht'.",
+        "th": "ออกเสียงเหมือน 'shp' และ 'sht'"
       }
     },
     {
@@ -4410,7 +4493,10 @@
         "it": "la 'w' suona come la 'v' inglese; la 'v' suona come la 'f'.",
         "ja": "wは英語の「v」のように発音し、vは「f」のように発音する。",
         "ko": "w는 영어 'v'처럼 발음되고, v는 'f'처럼 발음됩니다.",
-        "pt": "o som 'w' soa como 'v' em inglês; o som 'v' soa como 'f'."
+        "pt": "o som 'w' soa como 'v' em inglês; o som 'v' soa como 'f'.",
+        "ru": "'w' звучит как английское 'v'; 'v' звучит как 'f'.",
+        "es": "la 'w' suena como la 'v' en inglés; la 'v' suena como la 'f'.",
+        "th": "เสียง 'w' เหมือน 'v' ของอังกฤษ เสียง 'v' เหมือน 'f'."
       }
     },
     {
@@ -4429,7 +4515,9 @@
         "ja": "常に「ts」の音になります。",
         "ko": "항상 'ts'로 발음합니다.",
         "pt": "Sempre 'ts'.",
-        "ru": "Всегда 'ц'."
+        "ru": "Всегда 'ц'.",
+        "es": "Siempre 'ts'.",
+        "th": "ออกเสียง 'ts' เสมอ"
       }
     },
     {
@@ -4447,7 +4535,9 @@
         "ja": "英語の「y」のような音。",
         "ko": "영어 'y'처럼.",
         "pt": "Como o 'y' inglês.",
-        "ru": "Как английское «й»."
+        "ru": "Как английское «й».",
+        "es": "Como la 'y' inglesa.",
+        "th": "เหมือนเสียง 'y' ในภาษาอังกฤษ"
       }
     },
     {
@@ -4465,7 +4555,9 @@
         "ja": "喉の奥から発音します（または軽く巻き舌にします）。",
         "ko": "목구멍 뒤쪽에서 (또는 가볍게 굴려서).",
         "pt": "Do fundo da garganta (ou levemente vibrado).",
-        "ru": "Из задней части горла (или слегка раскатисто)."
+        "ru": "Из задней части горла (или слегка раскатисто).",
+        "es": "Desde la parte posterior de la garganta (o ligeramente vibrante).",
+        "th": "ออกเสียงจากโคนลิ้น (หรือกระดกลิ้นเบาๆ)"
       }
     },
     {
@@ -4482,7 +4574,9 @@
         "it": "ä = 'eh'; ö = una 'ur' arrotondata; ü = una 'ew' stretta (pronuncia 'ee' con le labbra arrotondate).",
         "ja": "ä は「エ」；ö は丸めた「アー」；ü はきつく丸めた「イー」（唇を丸めて「イー」と言う）。",
         "ko": "ä = '에'; ö = 둥근 '어' 소리; ü = 꽉 다문 '우' 소리 (입술을 둥글게 하고 '이'라고 말해보세요).",
-        "pt": "ä = 'eh'; ö = um 'ur' arredondado; ü = um 'ew' apertado (diga 'ee' com lábios arredondados)."
+        "pt": "ä = 'eh'; ö = um 'ur' arredondado; ü = um 'ew' apertado (diga 'ee' com lábios arredondados).",
+        "ru": "ä = 'э'; ö = округленное 'ур'; ü = плотное 'ю' (произнесите 'и' с округленными губами).",
+        "es": "ä = 'eh'; ö = una 'ur' redondeada; ü = una 'ew' cerrada (di 'ee' con los labios redondeados)."
       }
     },
     {
@@ -4501,7 +4595,9 @@
         "ja": "「ei」は「アイ」のように聞こえ、「ie」は「イー」のように聞こえます。",
         "ko": "'ei'는 'eye'처럼 들리고, 'ie'는 'ee'처럼 들립니다.",
         "pt": "'ei' soa como 'eye'; 'ie' soa como 'ee'.",
-        "ru": "«ei» звучит как «ай»; «ie» звучит как «и»."
+        "ru": "«ei» звучит как «ай»; «ie» звучит как «и».",
+        "es": "'ei' suena como 'eye'; 'ie' suena como 'ee'.",
+        "th": "'ei' ออกเสียงเหมือน 'eye'; 'ie' ออกเสียงเหมือน 'ee'"
       }
     },
     {
@@ -4520,7 +4616,9 @@
         "ja": "鋭い「ss」の音。",
         "ko": "날카로운 'ss' 소리.",
         "pt": "Um 'ss' forte.",
-        "ru": "Резкое 'сс'."
+        "ru": "Резкое 'сс'.",
+        "es": "Una 'ss' fuerte.",
+        "th": "เสียง 'ss' ที่คมชัด"
       }
     },
     {
@@ -4539,7 +4637,9 @@
         "ja": "弱い「ア」のような音（あいまい母音 / シュワ）。",
         "ko": "부드러운 'uh' 소리 (슈와).",
         "pt": "Um 'uh' suave (schwa).",
-        "ru": "Мягкое 'э' (шва)."
+        "ru": "Мягкое 'э' (шва).",
+        "es": "Una 'uh' suave (schwa).",
+        "th": "เสียง 'uh' เบาๆ (schwa)"
       }
     }
   ],
@@ -4559,7 +4659,10 @@
         "it": "der / die / das",
         "ja": "der / die / das",
         "ko": "der / die / das (정관사)",
-        "pt": "der / die / das"
+        "pt": "der / die / das",
+        "ru": "der / die / das",
+        "es": "der / die / das",
+        "th": "der / die / das (คำนำหน้านามในภาษาเยอรมัน)"
       },
       "gl2": {
         "ar": "'الـ' لها ثلاثة أجناس: der (مذكر) / die (مؤنث) / das (محايد). تعلم كل اسم مع أداته.",
@@ -4572,7 +4675,9 @@
         "ja": "「the」には3つの性別があります：der (男性形) / die (女性形) / das (中性形)。すべての名詞を冠詞と一緒に覚えましょう。",
         "ko": "'the'는 세 가지 성별을 가집니다: der (남성) / die (여성) / das (중성). 모든 명사를 관사와 함께 배우세요.",
         "pt": "'O/A' tem TRÊS gêneros: der (masc.) / die (fem.) / das (neutro). Aprenda cada substantivo com seu artigo.",
-        "ru": "Определенный артикль имеет ТРИ рода: der (м.р.) / die (ж.р.) / das (ср.р.). Учите каждое существительное с его артиклем."
+        "ru": "Определенный артикль имеет ТРИ рода: der (м.р.) / die (ж.р.) / das (ср.р.). Учите каждое существительное с его артиклем.",
+        "es": "'El/La' tiene TRES géneros: der (masc.) / die (fem.) / das (neutro). Aprende cada sustantivo con su artículo.",
+        "th": "'the' มีสามเพศ: der (เพศชาย) / die (เพศหญิง) / das (เพศกลาง) เรียนรู้คำนามทุกคำพร้อมกับคำนำหน้านาม"
       }
     },
     {
@@ -4589,7 +4694,10 @@
         "it": "ein / eine",
         "ja": "ein / eine",
         "ko": "ein / eine (부정관사)",
-        "pt": "ein / eine"
+        "pt": "ein / eine",
+        "ru": "ein / eine",
+        "es": "ein / eine",
+        "th": "ein / eine (คำนำหน้านามในภาษาเยอรมัน)"
       },
       "gl2": {
         "ar": "'a / an' — ein (مذكر و محايد) / eine (مؤنث).",
@@ -4602,7 +4710,9 @@
         "ja": "「a / an」 — ein (男性形 & 中性形) / eine (女性形)。",
         "ko": "'a / an' — ein (남성 및 중성) / eine (여성).",
         "pt": "'Um / uma' — ein (masc. e neutro) / eine (fem.).",
-        "ru": "Неопределенный артикль — ein (м.р. и ср.р.) / eine (ж.р.)."
+        "ru": "Неопределенный артикль — ein (м.р. и ср.р.) / eine (ж.р.).",
+        "es": "'Un / una' — ein (masc. y neutro) / eine (fem.).",
+        "th": "'a / an' — ein (เพศชาย & เพศกลาง) / eine (เพศหญิง)"
       }
     },
     {
@@ -4620,7 +4730,9 @@
         "ja": "名詞の性は予測できません",
         "ko": "성별은 예측 불가능하다",
         "pt": "O gênero é imprevisível",
-        "ru": "Род непредсказуем"
+        "ru": "Род непредсказуем",
+        "es": "El género es impredecible",
+        "th": "เพศคาดเดาไม่ได้"
       },
       "gl2": {
         "ar": "غالبًا ما يكون النوع النحوي غير منطقي (das Mädchen، 'الفتاة'، محايد)، لذا احفظ der/die/das مع كل اسم.",
@@ -4632,7 +4744,9 @@
         "ja": "名詞の性は論理的でないことが多いため（例：女の子を意味する das Mädchen は中性）、名詞ごとに der/die/das を一緒に覚えましょう。",
         "ko": "성별은 종종 논리적이지 않습니다 (das Mädchen, '소녀'는 중성입니다). 따라서 각 명사와 함께 der/die/das를 외우세요.",
         "pt": "O gênero frequentemente não é lógico (das Mädchen, 'a menina', é neutro), então memorize der/die/das com cada substantivo.",
-        "ru": "Род часто нелогичен (das Mädchen, «девочка», среднего рода), поэтому запоминайте der/die/das с каждым существительным."
+        "ru": "Род часто нелогичен (das Mädchen, «девочка», среднего рода), поэтому запоминайте der/die/das с каждым существительным.",
+        "es": "El género a menudo no es lógico (das Mädchen, 'la niña', es neutro), así que memoriza der/die/das con cada sustantivo.",
+        "th": "เพศมักไม่สมเหตุสมผล (das Mädchen, 'เด็กผู้หญิง', เป็นคำนามเพศกลาง) ดังนั้นควรจำ der/die/das พร้อมกับคำนามแต่ละคำ"
       }
     },
     {
@@ -4650,7 +4764,9 @@
         "ja": "名詞の頭文字は大文字にします",
         "ko": "명사는 대문자로 시작한다.",
         "pt": "Substantivos são capitalizados",
-        "ru": "Существительные пишутся с заглавной буквы."
+        "ru": "Существительные пишутся с заглавной буквы.",
+        "es": "Los sustantivos se escriben con mayúscula.",
+        "th": "คำนามขึ้นต้นด้วยตัวพิมพ์ใหญ่"
       },
       "gl2": {
         "ar": "كل اسم يُكتب دائمًا بحرف كبير.",
@@ -4662,7 +4778,9 @@
         "ja": "すべての名詞は常に頭文字を大文字で書きます。",
         "ko": "모든 명사는 항상 대문자로 시작합니다.",
         "pt": "Todo substantivo é sempre escrito com letra maiúscula.",
-        "ru": "Каждое существительное всегда пишется с заглавной буквы."
+        "ru": "Каждое существительное всегда пишется с заглавной буквы.",
+        "es": "Cada sustantivo se escribe siempre con mayúscula.",
+        "th": "คำนามทุกคำจะเขียนด้วยตัวพิมพ์ใหญ่เสมอ"
       }
     },
     {
@@ -4680,7 +4798,9 @@
         "ja": "複数形の冠詞は常に die",
         "ko": "복수형은 항상 die이다.",
         "pt": "O plural é sempre die",
-        "ru": "Множественное число всегда die"
+        "ru": "Множественное число всегда die",
+        "es": "El plural es siempre die.",
+        "th": "พหูพจน์คือ die เสมอ"
       },
       "gl2": {
         "ar": "جميع الجموع تأخذ 'die'؛ نهاية الاسم تختلف (-e, -en, -er, -s).",
@@ -4693,7 +4813,9 @@
         "ja": "複数形はすべて定冠詞が「die」になり、名詞の語尾は様々に変化します（-e, -en, -er, -sなど）。",
         "ko": "모든 복수형은 'die'를 취하며, 명사 어미는 다양합니다 (-e, -en, -er, -s).",
         "pt": "Todos os plurais usam 'die'; a terminação do substantivo varia (-e, -en, -er, -s).",
-        "ru": "Все существительные во множественном числе принимают артикль 'die'; окончание существительного варьируется (-e, -en, -er, -s)."
+        "ru": "Все существительные во множественном числе принимают артикль 'die'; окончание существительного варьируется (-e, -en, -er, -s).",
+        "es": "Todos los plurales llevan 'die'; la terminación del sustantivo varía (-e, -en, -er, -s).",
+        "th": "คำนามพหูพจน์ทั้งหมดใช้ 'die'; ส่วนท้ายของคำนามจะแตกต่างกันไป (-e, -en, -er, -s)"
       }
     },
     {
@@ -4711,7 +4833,9 @@
         "ja": "4つの格",
         "ko": "4가지 격",
         "pt": "Os quatro casos",
-        "ru": "Четыре падежа"
+        "ru": "Четыре падежа",
+        "es": "Los cuatro casos",
+        "th": "การกสี่แบบ"
       },
       "gl2": {
         "ar": "تتغير أدوات التعريف حسب الدور: الفاعل (der)، المفعول به (den)، المجرور (dem)، المضاف إليه (des). ابدأ بحالة الفاعل.",
@@ -4724,7 +4848,9 @@
         "ja": "冠詞は役割（格）によって変化します：主格（der）、対格（den）、与格（dem）、属格（des）。まずは主格から覚えましょう。",
         "ko": "관사는 역할에 따라 변합니다: 주격 (der), 대격 (den), 여격 (dem), 속격 (des). 주격부터 시작하세요.",
         "pt": "Artigos mudam de acordo com a função: nominativo (der), acusativo (den), dativo (dem), genitivo (des). Comece com o nominativo.",
-        "ru": "Артикли меняются по роли: именительный (der), винительный (den), дательный (dem), родительный (des). Начинайте с именительного."
+        "ru": "Артикли меняются по роли: именительный (der), винительный (den), дательный (dem), родительный (des). Начинайте с именительного.",
+        "es": "Los artículos cambian según el rol: nominativo (der), acusativo (den), dativo (dem), genitivo (des). Empieza con el nominativo.",
+        "th": "คำนำหน้านามเปลี่ยนไปตามหน้าที่: คือประธาน (der), กรรมตรง (den), กรรมรอง (dem), แสดงความเป็นเจ้าของ (des) เริ่มต้นด้วยรูปประธาน"
       }
     },
     {
@@ -4742,7 +4868,9 @@
         "ja": "kein (〜ではない)",
         "ko": "아닌 (아니다)",
         "pt": "kein (não um)",
-        "ru": "кейн (не)"
+        "ru": "кейн (не)",
+        "es": "kein (no un)",
+        "th": "เคอิน (ไม่ใช่)"
       },
       "gl2": {
         "ar": "'kein' تنفي الاسم: kein (مذكر/محايد) / keine (مؤنث).",
@@ -4755,7 +4883,9 @@
         "ja": "「kein」は名詞を否定します：kein (男性形/中性形) / keine (女性形)。",
         "ko": "'kein'은 명사를 부정합니다: kein (남성/중성) / keine (여성).",
         "pt": "'kein' nega um substantivo: kein (masc./neutro) / keine (fem.).",
-        "ru": "«kein» отрицает существительное: kein (м.р./ср.р.) / keine (ж.р.)."
+        "ru": "«kein» отрицает существительное: kein (м.р./ср.р.) / keine (ж.р.).",
+        "es": "'kein' niega un sustantivo: kein (masc./neutro) / keine (fem.).",
+        "th": "'kein' ใช้ปฏิเสธคำนาม: kein (เพศชาย/เพศกลาง) / keine (เพศหญิง)"
       }
     },
     {
@@ -4773,7 +4903,9 @@
         "ja": "所有表現",
         "ko": "소유격",
         "pt": "Possessivos",
-        "ru": "Притяжательные"
+        "ru": "Притяжательные",
+        "es": "Posesivos",
+        "th": "คำแสดงความเป็นเจ้าของ"
       },
       "gl2": {
         "ar": "'ملكي' = mein (مذكر/محايد) / meine (مؤنث)، تماماً مثل ein/eine.",
@@ -4786,7 +4918,9 @@
         "ja": "「my」＝ mein (男性形/中性形) / meine (女性形) で、ein/eine と同じパターンです。",
         "ko": "'나의' = mein (남성/중성) / meine (여성), ein/eine와 같습니다.",
         "pt": "'Meu' = mein (masc./neutro) / meine (fem.), assim como ein/eine.",
-        "ru": "«Мой» = mein (м.р./ср.р.) / meine (ж.р.), так же как ein/eine."
+        "ru": "«Мой» = mein (м.р./ср.р.) / meine (ж.р.), так же как ein/eine.",
+        "es": "'Mi' = mein (masc./neutro) / meine (fem.), igual que ein/eine.",
+        "th": "'my' = mein (เพศชาย/เพศกลาง) / meine (เพศหญิง), เหมือนกับ ein/eine"
       }
     },
     {
@@ -4805,7 +4939,9 @@
         "ja": "形容詞の語尾",
         "ko": "형용사 어미",
         "pt": "Terminações de adjetivos",
-        "ru": "Окончания прилагательных"
+        "ru": "Окончания прилагательных",
+        "es": "Terminaciones del adjetivo",
+        "th": "คำลงท้ายของคำคุณศัพท์"
       },
       "gl2": {
         "ar": "تتغير نهايات الصفات حسب الجنس، الحالة الإعرابية، والأداة المستخدمة.",
@@ -4818,7 +4954,9 @@
         "ja": "形容詞の語尾は、性、格、および使用される冠詞によって変化します。",
         "ko": "형용사 어미는 성별, 격, 사용된 관사에 따라 변합니다.",
         "pt": "As terminações dos adjetivos mudam com o gênero, caso e o artigo usado.",
-        "ru": "Окончания прилагательных меняются в зависимости от рода, падежа и используемого артикля."
+        "ru": "Окончания прилагательных меняются в зависимости от рода, падежа и используемого артикля.",
+        "es": "Las terminaciones del adjetivo cambian con el género, el caso y el artículo utilizado.",
+        "th": "คำลงท้ายของคำคุณศัพท์เปลี่ยนไปตามเพศ, การก และคำนำหน้านามที่ใช้"
       }
     },
     {
@@ -4836,7 +4974,8 @@
         "ja": "動詞が2番目に来る",
         "ko": "동사가 두 번째에 옵니다.",
         "pt": "Verbo vai em segundo",
-        "ru": "Глагол стоит вторым."
+        "ru": "Глагол стоит вторым.",
+        "es": "El verbo va segundo"
       },
       "gl2": {
         "ar": "في الجملة العادية، الفعل هو العنصر الثاني.",
@@ -4848,7 +4987,9 @@
         "ja": "通常の平叙文では、動詞は2番目の要素になります。",
         "ko": "일반적인 문장에서는 동사가 두 번째 요소입니다.",
         "pt": "Numa frase normal, o verbo é o segundo elemento.",
-        "ru": "В обычном утвердительном предложении глагол является вторым элементом."
+        "ru": "В обычном утвердительном предложении глагол является вторым элементом.",
+        "es": "En una oración normal, el verbo es el segundo elemento.",
+        "th": "ในประโยคบอกเล่าปกติ กริยาจะอยู่เป็นลำดับที่สอง"
       }
     }
   ],
@@ -4910,7 +5051,7 @@
         "pt": "Sério? / A sério?",
         "ru": "Правда? / Серьёзно?",
         "es": "¿De verdad? / ¿En serio?",
-        "th": "จริงเหรอ? / จริงจังเหรอ?",
+        "th": "จริงเหรอ? / จริงจังนะ?",
         "tr": "Gerçekten mi? / Ciddi misin?",
         "vi": "Thật sao? / Nghiêm túc chứ?",
         "nl": "Echt waar? / Serieus?",
@@ -4988,7 +5129,7 @@
         "pt": "Eu também não",
         "ru": "Я тоже нет",
         "es": "Yo tampoco",
-        "th": "ฉันก็เหมือนกัน",
+        "th": "ฉันก็ไม่เหมือนกัน",
         "tr": "Ben de değil",
         "vi": "Tôi cũng vậy",
         "nl": "Ik ook niet",
@@ -5143,7 +5284,7 @@
         "ko": "그렇게 생각하지 않아요",
         "pt": "Acho que não",
         "ru": "Я так не думаю",
-        "es": "No me parece",
+        "es": "No lo creo",
         "th": "ฉันไม่คิดอย่างนั้น",
         "tr": "Öyle düşünmüyorum",
         "vi": "Tôi không nghĩ vậy.",
@@ -5182,8 +5323,8 @@
         "ko": "경우에 따라 달라요",
         "pt": "Depende",
         "ru": "Зависит от обстоятельств",
-        "es": "Eso depende",
-        "th": "ขึ้นอยู่กับสถานการณ์",
+        "es": "Depende",
+        "th": "แล้วแต่กรณี / ขึ้นอยู่กับ",
         "tr": "Duruma göre değişir",
         "vi": "Điều đó còn tùy thuộc vào từng trường hợp.",
         "nl": "Het hangt ervan af.",
@@ -5261,7 +5402,7 @@
         "pt": "Não se preocupe",
         "ru": "Не волнуйтесь.",
         "es": "No te preocupes",
-        "th": "ไม่ต้องกังวล",
+        "th": "ไม่ต้องกังวล / ไม่ต้องห่วง",
         "tr": "Merak etme",
         "vi": "Đừng lo",
         "nl": "Maak je geen zorgen",
@@ -5300,7 +5441,7 @@
         "pt": "Não importa",
         "ru": "Это не имеет значения",
         "es": "No importa",
-        "th": "ไม่สำคัญ",
+        "th": "ไม่เป็นไร / ไม่สำคัญ",
         "tr": "Önemli değil",
         "vi": "Điều đó không quan trọng",
         "nl": "Het maakt niet uit.",
@@ -5338,7 +5479,7 @@
         "ko": "정말 부끄럽다.",
         "pt": "Que pena",
         "ru": "Как стыдно.",
-        "es": "Qué vergüenza",
+        "es": "¡Qué pena!",
         "th": "น่าเสียดายจัง",
         "tr": "Ne ayıp",
         "vi": "Thật đáng tiếc",
@@ -5417,7 +5558,7 @@
         "pt": "Boa sorte",
         "ru": "Удачи",
         "es": "Buena suerte",
-        "th": "ขอให้โชคดี",
+        "th": "โชคดี",
         "tr": "İyi şanlar",
         "vi": "Chúc may mắn",
         "nl": "Succes",
@@ -5455,7 +5596,7 @@
         "ko": "축하합니다",
         "pt": "Parabéns",
         "ru": "Поздравляю",
-        "es": "Felicidades",
+        "es": "Felicitaciones",
         "th": "ยินดีด้วย",
         "tr": "Tebrikler",
         "vi": "Chúc mừng",
@@ -5494,7 +5635,7 @@
         "ko": "환영합니다.",
         "pt": "Bem-vindo",
         "ru": "Добро пожаловать.",
-        "es": "Bienvenido",
+        "es": "Bienvenido/a",
         "th": "ยินดีต้อนรับ",
         "tr": "Hoş geldin",
         "vi": "Chào mừng",
@@ -5533,7 +5674,7 @@
         "ko": "무슨 문제 있어요?",
         "pt": "Qual é o problema?",
         "ru": "Что не так?",
-        "es": "¿Qué ocurre?",
+        "es": "¿Qué pasa?",
         "th": "เกิดอะไรขึ้น?",
         "tr": "Sorun nedir?",
         "vi": "Có chuyện gì vậy?",
@@ -5572,8 +5713,8 @@
         "ko": "아마도 / 어쩌면",
         "pt": "Talvez",
         "ru": "Может быть",
-        "es": "Tal vez",
-        "th": "อาจจะ",
+        "es": "Quizás",
+        "th": "บางที",
         "tr": "Belki",
         "vi": "Có lẽ",
         "nl": "Misschien",
@@ -5611,8 +5752,8 @@
         "ko": "알겠습니다 / 좋습니다",
         "pt": "OK / Tudo bem",
         "ru": "ОК / Хорошо",
-        "es": "De acuerdo / Bien",
-        "th": "ตกลง / โอเค",
+        "es": "OK / De acuerdo",
+        "th": "ตกลง / ได้เลย",
         "tr": "Tamam / Pekala",
         "vi": "Được rồi",
         "nl": "Oké / Goed",
@@ -5650,8 +5791,8 @@
         "ko": "어디 보자 / 한번 보자",
         "pt": "Vamos ver",
         "ru": "Посмотрим",
-        "es": "Vamos a ver",
-        "th": "มาดูกัน",
+        "es": "Veamos",
+        "th": "ขอดูหน่อย / ลองดูสิ",
         "tr": "Görelim",
         "vi": "Hãy xem nào",
         "nl": "Laten we eens kijken",
@@ -5689,8 +5830,8 @@
         "ko": "서둘러요!",
         "pt": "Depressa!",
         "ru": "Поторопись!",
-        "es": "¡Apresúrate!",
-        "th": "รีบหน่อย!",
+        "es": "¡Date prisa!",
+        "th": "เร็วเข้า!",
         "tr": "Acele etmek!",
         "vi": "Nhanh lên!",
         "nl": "Schiet op!",
@@ -5767,7 +5908,7 @@
         "ko": "문제 없어 / 괜찮아",
         "pt": "Sem problema",
         "ru": "Без проблем",
-        "es": "Ningún problema",
+        "es": "No hay problema",
         "th": "ไม่มีปัญหา",
         "tr": "Sorun değil",
         "vi": "Không có gì",
@@ -5845,8 +5986,8 @@
         "ko": "나쁘지 않아 / 괜찮아",
         "pt": "Nada mal",
         "ru": "Неплохо",
-        "es": "Nada mal",
-        "th": "ไม่เลวเลย",
+        "es": "No está mal",
+        "th": "ก็ดี",
         "tr": "Fena değil",
         "vi": "Không tệ",
         "nl": "Niet slecht",
@@ -5884,8 +6025,8 @@
         "ko": "미안해요",
         "pt": "Sinto muito",
         "ru": "Извините",
-        "es": "Lo lamento",
-        "th": "ฉันเสียใจ",
+        "es": "Lo siento",
+        "th": "ฉันขอโทษ",
         "tr": "Üzgünüm",
         "vi": "Tôi xin lỗi",
         "nl": "het spijt me",
@@ -5917,7 +6058,8 @@
         "ja": "どうしたの？ / 調子どう？",
         "ko": "잘 지내세요? / 어떻게 돼가요?",
         "pt": "E aí? / Como vai?",
-        "ru": "Как дела? / Как идет?"
+        "ru": "Как дела? / Как идет?",
+        "es": "¿Qué tal? / ¿Cómo va?"
       }
     },
     {
@@ -5931,7 +6073,9 @@
         "ja": "まさか！ / 信じられない！",
         "ko": "말도 안 돼! / 미쳤어!",
         "pt": "De jeito nenhum! / Que loucura!",
-        "ru": "Не может быть! / Сумасшествие!"
+        "ru": "Не может быть! / Сумасшествие!",
+        "es": "¡De ninguna manera! / ¡Qué locura!",
+        "th": "ไม่มีทาง! / บ้าไปแล้ว!"
       }
     },
     {
@@ -5945,7 +6089,9 @@
         "ja": "ちくしょう！ / クソ！",
         "ko": "젠장! / 엿 같네!",
         "pt": "Droga! / Merda!",
-        "ru": "Черт возьми! / Дерьмо!"
+        "ru": "Черт возьми! / Дерьмо!",
+        "es": "¡Maldita sea! / ¡Mierda!",
+        "th": "ให้ตายสิ! / ฉิบหาย!"
       }
     },
     {
@@ -5959,7 +6105,9 @@
         "ja": "失せろ！",
         "ko": "꺼져!",
         "pt": "Cai fora!",
-        "ru": "Отвали!"
+        "ru": "Отвали!",
+        "es": "¡Lárgate!",
+        "th": "ไปให้พ้น! / ไสหัวไป!"
       }
     },
     {
@@ -5973,7 +6121,9 @@
         "ja": "黙れ！",
         "ko": "닥쳐! / 조용히 해!",
         "pt": "Cala a boca!",
-        "ru": "Заткнись!"
+        "ru": "Заткнись!",
+        "es": "¡Cállate!",
+        "th": "หุบปาก!"
       }
     }
   ],
@@ -5996,7 +6146,7 @@
         "pt": "Quanto custa?",
         "ru": "Сколько это стоит?",
         "es": "¿Cuánto cuesta?",
-        "th": "ราคาเท่าไหร่ครับ/คะ?",
+        "th": "ราคาเท่าไหร่?",
         "tr": "Ne kadar?",
         "vi": "Giá bao nhiêu?",
         "nl": "Hoeveel kost het?",
@@ -6035,7 +6185,7 @@
         "pt": "Onde é o banheiro?",
         "ru": "Где находится туалет?",
         "es": "¿Dónde está el baño?",
-        "th": "ห้องน้ำอยู่ตรงไหน?",
+        "th": "ห้องน้ำอยู่ที่ไหน?",
         "tr": "Banyo nerede?",
         "vi": "Phòng tắm ở đâu?",
         "nl": "Waar is het toilet?",
@@ -6073,7 +6223,7 @@
         "ko": "...은/는 어디에 있나요?",
         "pt": "Onde fica...?",
         "ru": "Где находится...?",
-        "es": "Dónde es...?",
+        "es": "¿Dónde está...?",
         "th": "อยู่ที่ไหน...?",
         "tr": "Nerede...?",
         "vi": "Ở đâu...?",
@@ -6112,7 +6262,7 @@
         "ko": "~이/가 있나요?",
         "pt": "Você tem...?",
         "ru": "У вас есть...?",
-        "es": "Tiene...?",
+        "es": "¿Tienes...?",
         "th": "คุณมี...?",
         "tr": "Sende var mı...?",
         "vi": "Bạn có...?",
@@ -6229,8 +6379,8 @@
         "ko": "...에 어떻게 가나요?",
         "pt": "Como chego a...?",
         "ru": "Как мне добраться до...?",
-        "es": "Cómo llego a...?",
-        "th": "ฉันจะไปที่นั่นได้อย่างไร...?",
+        "es": "¿Cómo llego a...?",
+        "th": "ฉันจะไปที่...ได้อย่างไร?",
         "tr": "Nasıl ... yapabilirim...?",
         "vi": "Tôi phải làm thế nào để đến được...?",
         "nl": "Hoe kom ik daar...?",
@@ -6386,7 +6536,7 @@
         "pt": "Onde posso pegar um táxi?",
         "ru": "Где я могу взять такси?",
         "es": "¿Dónde puedo conseguir un taxi?",
-        "th": "ฉันจะเรียกแท็กซี่ได้ที่ไหน?",
+        "th": "ฉันจะหารถแท็กซี่ได้ที่ไหน?",
         "tr": "Nereden taksi bulabilirim?",
         "vi": "Tôi có thể bắt taxi ở đâu?",
         "nl": "Waar kan ik een taxi nemen?",
@@ -6425,7 +6575,7 @@
         "pt": "A conta, por favor?",
         "ru": "Счёт, пожалуйста?",
         "es": "¿La cuenta, por favor?",
-        "th": "ขอใบเสร็จหน่อยครับ/ค่ะ?",
+        "th": "เช็คบิลด้วยครับ/ค่ะ?",
         "tr": "Hesap lütfen?",
         "vi": "Cho tôi tính tiền được không?",
         "nl": "De rekening, alstublieft?",
@@ -6464,7 +6614,7 @@
         "pt": "Posso pagar com cartão?",
         "ru": "Могу я заплатить картой?",
         "es": "¿Puedo pagar con tarjeta?",
-        "th": "ฉันสามารถชำระด้วยบัตรได้ไหม?",
+        "th": "จ่ายด้วยบัตรได้ไหมครับ/คะ?",
         "tr": "Kartla ödeme yapabilir miyim?",
         "vi": "Tôi có thể thanh toán bằng thẻ được không?",
         "nl": "Kan ik met een kaart betalen?",
@@ -6502,7 +6652,7 @@
         "ko": "와이파이 있나요?",
         "pt": "Tem wi-fi?",
         "ru": "Есть ли Wi-Fi?",
-        "es": "¿Hay conexión Wi-Fi?",
+        "es": "¿Hay wifi?",
         "th": "มี Wi-Fi ไหม?",
         "tr": "Kablosuz bağlantı var mı?",
         "vi": "Ở đó có Wi-Fi không?",
@@ -6581,7 +6731,7 @@
         "pt": "Quanto por noite?",
         "ru": "Сколько за ночь?",
         "es": "¿Cuánto por noche?",
-        "th": "ราคาต่อคืนเท่าไหร่?",
+        "th": "คืนละเท่าไหร่?",
         "tr": "Gecelik ücret ne kadar?",
         "vi": "Giá mỗi đêm là bao nhiêu?",
         "nl": "Hoeveel kost het per nacht?",
@@ -6659,7 +6809,7 @@
         "pt": "Pode tirar uma foto?",
         "ru": "Можешь сфотографировать?",
         "es": "¿Puedes tomar una foto?",
-        "th": "คุณถ่ายรูปได้ไหม?",
+        "th": "ถ่ายรูปให้หน่อยได้ไหม?",
         "tr": "Fotoğraf çekebilir misiniz?",
         "vi": "Bạn có thể chụp ảnh không?",
         "nl": "Kun je een foto maken?",
@@ -6697,7 +6847,7 @@
         "ko": "무엇을 추천하시나요?",
         "pt": "O que você recomenda?",
         "ru": "Что вы рекомендуете?",
-        "es": "¿Qué me recomienda?",
+        "es": "¿Qué recomiendas?",
         "th": "คุณแนะนำเมนูใด",
         "tr": "Ne tavsiye edersiniz?",
         "vi": "Bạn đề xuất món gì?",
@@ -6737,7 +6887,7 @@
         "pt": "Eu gostaria...",
         "ru": "Я бы хотел...",
         "es": "Me gustaría...",
-        "th": "ฉันอยากจะ...",
+        "th": "ฉันอยากได้...",
         "tr": "Ben isterim...",
         "vi": "Tôi muốn...",
         "nl": "Ik zou graag...",
@@ -6805,7 +6955,7 @@
       "ko": "돌아다니기 / 이동하기",
       "pt": "Locomover-se",
       "ru": "Передвижение",
-      "es": "Cómo desplazarse",
+      "es": "Moverse",
       "th": "การเดินทาง",
       "tr": "Ulaşım",
       "vi": "Di chuyển",
@@ -6871,8 +7021,8 @@
       "ko": "흔한 동사",
       "pt": "Verbos comuns",
       "ru": "Распространенные глаголы",
-      "es": "verbos comunes",
-      "th": "คำกริยาทั่วไป",
+      "es": "Verbos comunes",
+      "th": "กริยาทั่วไป",
       "tr": "Yaygın fiiller",
       "vi": "Động từ thông dụng",
       "nl": "Veelvoorkomende werkwoorden",
