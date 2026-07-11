@@ -659,7 +659,7 @@
         "es": "agua",
         "th": "น้ำ",
         "tr": "su",
-        "vi": "Nước",
+        "vi": "nước",
         "nl": "water",
         "sv": "vatten",
         "pl": "woda",
@@ -738,7 +738,7 @@
         "ru": "кофе",
         "es": "café",
         "th": "กาแฟ",
-        "tr": "Kahve",
+        "tr": "kahve",
         "vi": "cà phê",
         "nl": "koffie",
         "sv": "kaffe",
@@ -818,8 +818,8 @@
         "ru": "рис (приготовленный)",
         "es": "arroz (cocido)",
         "th": "ข้าว (หุงสุก)",
-        "tr": "pirinç (pişmiş)",
-        "vi": "cơm (đã nấu chín)",
+        "tr": "pilav",
+        "vi": "cơm",
         "nl": "rijst (gekookt)",
         "sv": "ris (kokt)",
         "pl": "ryż (ugotowany)",
@@ -859,7 +859,7 @@
         "es": "pollo",
         "th": "ไก่",
         "tr": "tavuk",
-        "vi": "thịt gà",
+        "vi": "gà",
         "nl": "kip",
         "sv": "kyckling",
         "pl": "kurczak",
@@ -938,7 +938,7 @@
         "ru": "Яйцо",
         "es": "huevo",
         "th": "ไข่",
-        "tr": "yumurta",
+        "tr": "Yumurta",
         "vi": "trứng",
         "nl": "ei",
         "sv": "ägg",
@@ -978,10 +978,10 @@
         "ru": "лапша",
         "es": "fideos",
         "th": "เส้นก๋วยเตี๋ยว",
-        "tr": "erişte",
-        "vi": "mì",
+        "tr": "erişte / noodle",
+        "vi": "mì sợi",
         "nl": "noedels",
-        "sv": "spaghetti",
+        "sv": "nudlar",
         "pl": "kluski",
         "tl": "pansit",
         "no": "nudler",
@@ -1019,7 +1019,7 @@
         "es": "pan",
         "th": "ขนมปัง",
         "tr": "ekmek",
-        "vi": "bánh mỳ",
+        "vi": "bánh mì",
         "nl": "brood",
         "sv": "bröd",
         "pl": "chleb",
@@ -1098,9 +1098,9 @@
         "ru": "Вкусный",
         "es": "delicioso",
         "th": "อร่อย",
-        "tr": "lezzetli",
-        "vi": "thơm ngon",
-        "nl": "verrukkelijk",
+        "tr": "Lezzetli",
+        "vi": "ngon",
+        "nl": "heerlijk",
         "sv": "utsökt",
         "pl": "pyszne",
         "tl": "masarap",
@@ -1138,8 +1138,8 @@
         "ru": "где?",
         "es": "dónde?",
         "th": "ที่ไหน?",
-        "tr": "Neresi?",
-        "vi": "Ở đâu?",
+        "tr": "nerede?",
+        "vi": "ở đâu?",
         "nl": "waar?",
         "sv": "där?",
         "pl": "Gdzie?",
@@ -1179,7 +1179,7 @@
         "es": "baño",
         "th": "ห้องน้ำ",
         "tr": "banyo",
-        "vi": "phòng tắm",
+        "vi": "nhà tắm",
         "nl": "badkamer",
         "sv": "badrum",
         "pl": "łazienka",
@@ -1339,7 +1339,7 @@
         "es": "tren",
         "th": "รถไฟ",
         "tr": "tren",
-        "vi": "xe lửa",
+        "vi": "tàu hỏa",
         "nl": "trein",
         "sv": "tåg",
         "pl": "pociąg",
@@ -1380,7 +1380,7 @@
         "th": "ตั๋ว",
         "tr": "bilet",
         "vi": "vé",
-        "nl": "ticket",
+        "nl": "kaartje",
         "sv": "biljett",
         "pl": "bilet",
         "tl": "tiket",
@@ -1418,9 +1418,9 @@
         "ru": "аэропорт",
         "es": "aeropuerto",
         "th": "สนามบิน",
-        "tr": "havalimanı",
+        "tr": "havaalanı",
         "vi": "sân bay",
-        "nl": "luchthaven",
+        "nl": "vliegveld",
         "sv": "flygplats",
         "pl": "lotnisko",
         "tl": "paliparan",
@@ -1499,7 +1499,7 @@
         "es": "izquierda",
         "th": "ซ้าย",
         "tr": "sol",
-        "vi": "bên trái",
+        "vi": "trái",
         "nl": "links",
         "sv": "vänster",
         "pl": "lewy",
@@ -1538,9 +1538,9 @@
         "ru": "правый / правильно",
         "es": "derecha",
         "th": "ขวา",
-        "tr": "Sağ",
-        "vi": "Phải",
-        "nl": "rechts",
+        "tr": "sağ",
+        "vi": "phải",
+        "nl": "rechts / juist",
         "sv": "rätt",
         "pl": "Prawidłowy",
         "tl": "kanan",
@@ -1578,8 +1578,8 @@
         "ru": "здесь",
         "es": "aquí",
         "th": "ที่นี่",
-        "tr": "Burada",
-        "vi": "đây",
+        "tr": "burada",
+        "vi": "ở đây",
         "nl": "hier",
         "sv": "här",
         "pl": "Tutaj",
@@ -1618,9 +1618,9 @@
         "ru": "сегодня",
         "es": "hoy",
         "th": "วันนี้",
-        "tr": "Bugün",
-        "vi": "Hôm nay",
-        "nl": "Vandaag",
+        "tr": "bugün",
+        "vi": "hôm nay",
+        "nl": "vandaag",
         "sv": "i dag",
         "pl": "Dzisiaj",
         "tl": "ngayon",
@@ -1658,8 +1658,8 @@
         "ru": "завтра",
         "es": "mañana",
         "th": "พรุ่งนี้",
-        "tr": "Yarın",
-        "vi": "Ngày mai",
+        "tr": "yarın",
+        "vi": "ngày mai",
         "nl": "morgen",
         "sv": "i morgon",
         "pl": "jutro",
@@ -1698,8 +1698,8 @@
         "ru": "вчера",
         "es": "ayer",
         "th": "เมื่อวาน",
-        "tr": "Dün",
-        "vi": "Hôm qua",
+        "tr": "dün",
+        "vi": "hôm qua",
         "nl": "gisteren",
         "sv": "i går",
         "pl": "Wczoraj",
@@ -1738,8 +1738,8 @@
         "ru": "сейчас",
         "es": "ahora",
         "th": "ตอนนี้",
-        "tr": "Şimdi",
-        "vi": "Hiện nay",
+        "tr": "şimdi",
+        "vi": "bây giờ",
         "nl": "nu",
         "sv": "nu",
         "pl": "Teraz",
@@ -1778,7 +1778,7 @@
         "ru": "День",
         "es": "día",
         "th": "วัน",
-        "tr": "gün",
+        "tr": "Gün",
         "vi": "ngày",
         "nl": "dag",
         "sv": "dag",
@@ -1819,7 +1819,7 @@
         "es": "noche",
         "th": "กลางคืน",
         "tr": "gece",
-        "vi": "đêm",
+        "vi": "buổi tối",
         "nl": "nacht",
         "sv": "natt",
         "pl": "noc",
@@ -1858,7 +1858,7 @@
         "ru": "утро",
         "es": "mañana",
         "th": "เช้า",
-        "tr": "Sabah",
+        "tr": "sabah",
         "vi": "buổi sáng",
         "nl": "ochtend",
         "sv": "morgon",
@@ -1939,8 +1939,8 @@
         "es": "comer",
         "th": "กิน",
         "tr": "yemek",
-        "vi": "để ăn",
-        "nl": "om te eten",
+        "vi": "ăn",
+        "nl": "eten",
         "sv": "att äta",
         "pl": "jeść",
         "tl": "kumain",
@@ -1979,7 +1979,7 @@
         "es": "beber",
         "th": "ดื่ม",
         "tr": "içmek",
-        "vi": "để uống",
+        "vi": "uống",
         "nl": "drinken",
         "sv": "att dricka",
         "pl": "pić",
@@ -2058,8 +2058,8 @@
         "ru": "приходить / приехать",
         "es": "venir",
         "th": "มา",
-        "tr": "gelecek",
-        "vi": "sắp tới",
+        "tr": "gelmek",
+        "vi": "đến",
         "nl": "komen",
         "sv": "att komma",
         "pl": "przyjść",
@@ -2139,7 +2139,7 @@
         "es": "tener",
         "th": "มี",
         "tr": "sahip olmak",
-        "vi": "để có",
+        "vi": "có",
         "nl": "hebben",
         "sv": "att ha",
         "pl": "mieć",
@@ -2179,7 +2179,7 @@
         "es": "mirar / ver",
         "th": "มอง / ดู",
         "tr": "bakmak / görmek",
-        "vi": "nhìn/thấy",
+        "vi": "nhìn / xem",
         "nl": "kijken / zien",
         "sv": "att titta / se",
         "pl": "patrzeć / widzieć",
@@ -2219,7 +2219,7 @@
         "es": "comprar",
         "th": "ซื้อ",
         "tr": "satın almak",
-        "vi": "để mua",
+        "vi": "mua",
         "nl": "kopen",
         "sv": "att köpa",
         "pl": "kupić",
@@ -2259,7 +2259,7 @@
         "es": "hablar",
         "th": "พูด",
         "tr": "konuşmak",
-        "vi": "để nói",
+        "vi": "nói",
         "nl": "spreken",
         "sv": "att tala",
         "pl": "mówić",
@@ -2299,7 +2299,7 @@
         "es": "ser",
         "th": "เป็น",
         "tr": "olmak",
-        "vi": "để được",
+        "vi": "là",
         "nl": "zijn",
         "sv": "att vara",
         "pl": "być",
@@ -2418,10 +2418,10 @@
         "ru": "апельсин",
         "es": "naranja",
         "th": "ส้ม",
-        "tr": "turuncu",
-        "vi": "quả cam",
-        "nl": "oranje",
-        "sv": "orange",
+        "tr": "portakal",
+        "vi": "màu cam",
+        "nl": "sinaasappel / oranje",
+        "sv": "apelsin",
         "pl": "pomarańczowy",
         "tl": "kahel",
         "no": "oransje",
@@ -2459,7 +2459,7 @@
         "es": "fresa",
         "th": "สตรอว์เบอร์รี่",
         "tr": "çilek",
-        "vi": "quả dâu",
+        "vi": "dâu tây",
         "nl": "aardbei",
         "sv": "jordgubbe",
         "pl": "truskawka",
@@ -2539,9 +2539,9 @@
         "es": "uva",
         "th": "องุ่น",
         "tr": "üzüm",
-        "vi": "quả nho",
+        "vi": "nho",
         "nl": "druif",
-        "sv": "druva",
+        "sv": "vindruva",
         "pl": "winogrono",
         "tl": "ubas",
         "no": "drue",
@@ -2579,7 +2579,7 @@
         "es": "melocotón",
         "th": "ลูกพีช",
         "tr": "şeftali",
-        "vi": "quả đào",
+        "vi": "đào",
         "nl": "perzik",
         "sv": "persika",
         "pl": "brzoskwinia",
@@ -2619,7 +2619,7 @@
         "es": "pera",
         "th": "ลูกแพร์",
         "tr": "armut",
-        "vi": "quả lê",
+        "vi": "lê",
         "nl": "peer",
         "sv": "päron",
         "pl": "gruszka",
@@ -2658,8 +2658,8 @@
         "ru": "манго",
         "es": "mango",
         "th": "มะม่วง",
-        "tr": "Mango",
-        "vi": "quả xoài",
+        "tr": "mango",
+        "vi": "xoài",
         "nl": "mango",
         "sv": "mango",
         "pl": "mango",
@@ -2699,7 +2699,7 @@
         "es": "piña",
         "th": "สับปะรด",
         "tr": "ananas",
-        "vi": "quả dứa",
+        "vi": "dứa",
         "nl": "ananas",
         "sv": "ananas",
         "pl": "ananas",
@@ -2738,7 +2738,7 @@
         "ru": "Собака",
         "es": "perro",
         "th": "หมา",
-        "tr": "köpek",
+        "tr": "Köpek",
         "vi": "chó",
         "nl": "hond",
         "sv": "hund",
@@ -2779,7 +2779,7 @@
         "es": "gato",
         "th": "แมว",
         "tr": "kedi",
-        "vi": "con mèo",
+        "vi": "mèo",
         "nl": "kat",
         "sv": "katt",
         "pl": "kot",
@@ -2819,7 +2819,7 @@
         "es": "pájaro / ave",
         "th": "นก",
         "tr": "kuş",
-        "vi": "chim",
+        "vi": "con chim",
         "nl": "vogel",
         "sv": "fågel",
         "pl": "ptak",
@@ -2858,7 +2858,7 @@
         "ru": "Рыба",
         "es": "pez",
         "th": "ปลา",
-        "tr": "balık",
+        "tr": "Balık",
         "vi": "cá",
         "nl": "vis",
         "sv": "fisk",
@@ -2898,7 +2898,7 @@
         "ru": "лошадь",
         "es": "caballo",
         "th": "ม้า",
-        "tr": "atış",
+        "tr": "at",
         "vi": "ngựa",
         "nl": "paard",
         "sv": "häst",
@@ -2939,7 +2939,7 @@
         "es": "vaca",
         "th": "วัว",
         "tr": "inek",
-        "vi": "con bò",
+        "vi": "bò",
         "nl": "koe",
         "sv": "ko",
         "pl": "krowa",
@@ -2979,7 +2979,7 @@
         "es": "pollo",
         "th": "ไก่",
         "tr": "tavuk",
-        "vi": "thịt gà",
+        "vi": "gà",
         "nl": "kip",
         "sv": "kyckling",
         "pl": "kurczak",
@@ -3019,7 +3019,7 @@
         "es": "cerdo",
         "th": "หมู",
         "tr": "domuz",
-        "vi": "con lợn",
+        "vi": "lợn",
         "nl": "varken",
         "sv": "gris",
         "pl": "świnia",
@@ -3178,7 +3178,7 @@
         "ru": "полицейский участок",
         "es": "comisaría de policía",
         "th": "สถานีตำรวจ",
-        "tr": "polis karakolu",
+        "tr": "karakol",
         "vi": "đồn cảnh sát",
         "nl": "politiebureau",
         "sv": "polisstation",
@@ -3298,10 +3298,10 @@
         "ru": "рынок",
         "es": "mercado",
         "th": "ตลาด",
-        "tr": "pazar",
+        "tr": "pazar / market",
         "vi": "chợ",
         "nl": "markt",
-        "sv": "marknadsföra",
+        "sv": "marknad",
         "pl": "rynek",
         "tl": "pamilihan",
         "no": "marked",
@@ -3341,7 +3341,7 @@
         "tr": "park",
         "vi": "công viên",
         "nl": "park",
-        "sv": "parkera",
+        "sv": "park",
         "pl": "park",
         "tl": "parke",
         "no": "parkere",
@@ -3379,7 +3379,7 @@
         "es": "templo",
         "th": "วัด",
         "tr": "tapınak",
-        "vi": "ngôi đền",
+        "vi": "đền",
         "nl": "tempel",
         "sv": "tempel",
         "pl": "świątynia",
@@ -3458,7 +3458,7 @@
         "ru": "пляж",
         "es": "playa",
         "th": "ชายหาด",
-        "tr": "sahil",
+        "tr": "plaj",
         "vi": "bãi biển",
         "nl": "strand",
         "sv": "strand",
@@ -3532,7 +3532,11 @@
         "pt": "incrível / foda",
         "ru": "потрясающий / крутой",
         "es": "genial / chingón",
-        "th": "สุดยอด / เจ๋งเป้ง"
+        "th": "สุดยอด / เจ๋งเป้ง",
+        "tr": "harika / süper",
+        "vi": "tuyệt vời / ngầu",
+        "nl": "geweldig / stoer",
+        "sv": "grym / tuffing"
       }
     },
     {
@@ -3549,7 +3553,11 @@
         "pt": "mano / amigo",
         "ru": "бро / приятель",
         "es": "bro / colega",
-        "th": "พวก / เพื่อนซี้"
+        "th": "พวก / เพื่อนซี้",
+        "tr": "kanka / arkadaş",
+        "vi": "anh bạn / bạn",
+        "nl": "broer / maatje",
+        "sv": "bro / polare"
       }
     },
     {
@@ -3566,7 +3574,11 @@
         "pt": "incrível / impressionante",
         "ru": "потрясающий / впечатляющий",
         "es": "genial / impresionante",
-        "th": "สุดยอด / น่าประทับใจ"
+        "th": "สุดยอด / น่าประทับใจ",
+        "tr": "harika / etkileyici",
+        "vi": "tuyệt vời / ấn tượng",
+        "nl": "geweldig / indrukwekkend",
+        "sv": "grym / imponerande"
       }
     },
     {
@@ -3583,7 +3595,11 @@
         "pt": "chefe / especialista",
         "ru": "босс / эксперт",
         "es": "jefe / experto",
-        "th": "หัวหน้า / ผู้เชี่ยวชาญ"
+        "th": "หัวหน้า / ผู้เชี่ยวชาญ",
+        "tr": "patron / uzman",
+        "vi": "sếp / chuyên gia",
+        "nl": "baas / expert",
+        "sv": "chef / expert"
       }
     },
     {
@@ -3600,7 +3616,10 @@
         "pt": "confiável / legítimo",
         "ru": "надежный / настоящий",
         "es": "confiable / legítimo",
-        "th": "น่าเชื่อถือ / ถูกกฎหมาย"
+        "th": "น่าเชื่อถือ / ถูกกฎหมาย",
+        "tr": "güvenilir / sağlam",
+        "vi": "đáng tin cậy / hợp pháp",
+        "nl": "betrouwbaar / legitiem"
       }
     },
     {
@@ -3617,7 +3636,10 @@
         "pt": "uau / OMG (leve)",
         "ru": "ого / боже мой (мягко)",
         "es": "guau / oh Dios mío (suave)",
-        "th": "โอ้โห / พระเจ้า (เล็กน้อย)"
+        "th": "โอ้โห / พระเจ้า (เล็กน้อย)",
+        "tr": "oha / aman Tanrım (hafif)",
+        "vi": "ôi trời / ôi trời (nhẹ)",
+        "nl": "wauw / oh mijn god (mild)"
       }
     },
     {
@@ -3634,7 +3656,10 @@
         "pt": "aluno nota 10 / gênio",
         "ru": "лучший студент / умник",
         "es": "estudiante sobresaliente / cerebrito",
-        "th": "นักเรียนดีเด่น / หัวกะทิ"
+        "th": "นักเรียนดีเด่น / หัวกะทิ",
+        "tr": "inek (çalışkan öğrenci) / zehir gibi",
+        "vi": "học sinh giỏi / mọt sách",
+        "nl": "topstudent / bolleboos"
       }
     },
     {
@@ -3651,7 +3676,10 @@
         "pt": "pessoa solteira (piada)",
         "ru": "одинокий человек (шутка)",
         "es": "persona soltera (broma)",
-        "th": "คนโสด (มุกตลก)"
+        "th": "คนโสด (มุกตลก)",
+        "tr": "bekar (şaka yollu)",
+        "vi": "người độc thân (đùa)",
+        "nl": "vrijgezel (grapje)"
       }
     },
     {
@@ -3668,7 +3696,10 @@
         "pt": "assistir ao drama / fofocar",
         "ru": "смотреть драму / сплетничать",
         "es": "ver el drama / chismear",
-        "th": "ดูละคร / นินทา"
+        "th": "ดูละคร / นินทา",
+        "tr": "dramayı izlemek / dedikodu takip etmek",
+        "vi": "hóng drama / buôn chuyện",
+        "nl": "het drama volgen / roddelen"
       }
     },
     {
@@ -3685,7 +3716,11 @@
         "pt": "pessoa ciumenta",
         "ru": "ревнивый человек",
         "es": "persona celosa",
-        "th": "คนขี้อิจฉา"
+        "th": "คนขี้อิจฉา",
+        "tr": "kıskanç kişi",
+        "vi": "người ghen tị",
+        "nl": "jaloers persoon",
+        "sv": "avundsjuk person"
       }
     },
     {
@@ -3702,7 +3737,11 @@
         "pt": "GOAT / o melhor (yyds)",
         "ru": "GOAT / лучший (yyds)",
         "es": "GOAT / el mejor (yyds)",
-        "th": "GOAT / ที่สุดยอด (yyds)"
+        "th": "GOAT / ที่สุดยอด (yyds)",
+        "tr": "GOAT / en iyisi (yyds)",
+        "vi": "Đỉnh nhất / Đỉnh của chóp (yyds)",
+        "nl": "GOAT / de beste (yyds)",
+        "sv": "GOAT / bäst genom tiderna (yyds)"
       }
     },
     {
@@ -3719,7 +3758,11 @@
         "pt": "absolutamente incrível",
         "ru": "абсолютно потрясающе",
         "es": "absolutamente increíble",
-        "th": "ยอดเยี่ยมมาก"
+        "th": "ยอดเยี่ยมมาก",
+        "tr": "kesinlikle harika",
+        "vi": "tuyệt vời không thể tả",
+        "nl": "absoluut geweldig",
+        "sv": "helt fantastiskt"
       }
     },
     {
@@ -3736,7 +3779,11 @@
         "pt": "Emocionado / desabou",
         "ru": "Эмоционально тронут / сломался",
         "es": "emocionalmente conmovido / desmoronado",
-        "th": "ซาบซึ้ง / กลั้นน้ำตาไว้ไม่อยู่"
+        "th": "ซาบซึ้ง / กลั้นน้ำตาไว้ไม่อยู่",
+        "tr": "Duygusal olarak etkilendi / Yıkıldı",
+        "vi": "xúc động / suy sụp",
+        "nl": "emotioneel geraakt / ingestort",
+        "sv": "känslomässigt rörd / bröt ihop"
       }
     },
     {
@@ -3753,7 +3800,10 @@
         "pt": "agradecimento sarcástico",
         "ru": "саркастическая благодарность",
         "es": "gracias sarcásticas",
-        "th": "ขอบคุณแบบประชดประชัน"
+        "th": "ขอบคุณแบบประชดประชัน",
+        "tr": "iğneleyici teşekkür",
+        "vi": "lời cảm ơn mỉa mai",
+        "nl": "sarcastisch bedankje"
       }
     },
     {
@@ -3770,7 +3820,11 @@
         "pt": "Rindo muito (xswl)",
         "ru": "Ржунимагу (xswl)",
         "es": "LMAO (xswl)",
-        "th": "ขำกลิ้ง (xswl)"
+        "th": "ขำกลิ้ง (xswl)",
+        "tr": "Gülmekten öldüm (xswl)",
+        "vi": "Cười bò (xswl)",
+        "nl": "LMAO (xswl)",
+        "sv": "LOL (xswl)"
       }
     },
     {
@@ -3787,7 +3841,10 @@
         "pt": "corrida de ratos / competição sem sentido",
         "ru": "крысиные бега / бессмысленная конкуренция",
         "es": "carrera de ratas / competencia inútil",
-        "th": "การแข่งขันที่ไร้ความหมาย / การวิ่งหนู"
+        "th": "การแข่งขันที่ไร้ความหมาย / การวิ่งหนู",
+        "tr": "anlamsız koşturmaca / boş yarış",
+        "vi": "cuộc đua chuột / cạnh tranh vô nghĩa",
+        "nl": "ratrace / zinloze concurrentie"
       }
     },
     {
@@ -3804,7 +3861,10 @@
         "pt": "matando tempo no trabalho",
         "ru": "отлынивать от работы",
         "es": "holgazanear en el trabajo",
-        "th": "การทำงานแบบไม่เต็มใจ / การอู้งาน"
+        "th": "การทำงานแบบไม่เต็มใจ / การอู้งาน",
+        "tr": "işten kaytarma",
+        "vi": "làm việc riêng / lười biếng ở chỗ làm",
+        "nl": "luieren op het werk"
       }
     },
     {
@@ -3821,7 +3881,11 @@
         "pt": "legal! / bem feito (666)",
         "ru": "отлично! / молодец! (666)",
         "es": "¡agradable! / ¡bien hecho! (666)",
-        "th": "เยี่ยม! / ทำได้ดีมาก (666)"
+        "th": "เยี่ยม! / ทำได้ดีมาก (666)",
+        "tr": "harika! / helal olsun (666)",
+        "vi": "tốt! / làm tốt lắm (666)",
+        "nl": "mooi! / goed gedaan (666)",
+        "sv": "bra gjort! / väl utfört (666)"
       }
     },
     {
@@ -3838,7 +3902,11 @@
         "pt": "Acabou / fim de jogo",
         "ru": "Покончено / игра окончена",
         "es": "acabado / juego terminado",
-        "th": "จบเห่ / ไม่รอดแน่"
+        "th": "จบเห่ / ไม่รอดแน่",
+        "tr": "Bitti / Oyun bitti",
+        "vi": "xong đời / hết cách",
+        "nl": "klaar / game over",
+        "sv": "kört / slut"
       }
     },
     {
@@ -3854,7 +3922,11 @@
         "ko": "너는 끝났어 / 망했어",
         "pt": "você está acabado / queimado",
         "ru": "тебе конец / ты пропал",
-        "es": "estás acabado / quemado"
+        "es": "estás acabado / quemado",
+        "th": "คุณจบแล้ว / ไหม้แล้ว",
+        "tr": "bittin sen / yandın",
+        "vi": "bạn xong rồi / bị cháy rồi",
+        "nl": "je bent er geweest / verloren"
       }
     }
   ],
@@ -3874,7 +3946,11 @@
         "pt": "Saudações",
         "ru": "Приветствия",
         "es": "Saludos",
-        "th": "คำทักทาย"
+        "th": "คำทักทาย",
+        "tr": "Selamlaşmalar",
+        "vi": "Chào hỏi",
+        "nl": "Groeten",
+        "sv": "Hälsningar"
       },
       "gl2": {
         "ar": "\"你好\" (nǐ hǎo) تحية ودية. قد يسأل الناس أيضاً \"吃了吗؟\" (هل أكلت؟) — وهي تحية دافئة، وليست سؤالاً حرفياً.",
@@ -3887,7 +3963,11 @@
         "ko": "니하오 (nǐ hǎo)는 다정한 인사입니다. 사람들은 '밥 먹었니?' (chī le ma?)라고 묻기도 하는데, 이는 문자 그대로의 질문이 아니라 따뜻한 인사입니다.",
         "pt": "你好 (nǐ hǎo) é um olá amigável. As pessoas também podem perguntar '吃了吗?' (você comeu?) — uma saudação calorosa, não uma pergunta literal.",
         "ru": "你好 (nǐ hǎo) — это дружеское приветствие. Люди также могут спросить '吃了吗?' (вы ели?) — это теплое приветствие, а не буквальный вопрос.",
-        "es": "你好 (nǐ hǎo) es un saludo amistoso. La gente también puede preguntar '吃了吗?' (¿has comido?) — un saludo cordial, no una pregunta literal."
+        "es": "你好 (nǐ hǎo) es un saludo amistoso. La gente también puede preguntar '吃了吗?' (¿has comido?) — un saludo cordial, no una pregunta literal.",
+        "th": "你好 (หนีห่าว) คือการทักทายที่เป็นมิตร ผู้คนอาจถามว่า '吃了吗?' (กินข้าวหรือยัง?) — เป็นการทักทายที่อบอุ่น ไม่ใช่คำถามตามตัวอักษร",
+        "tr": "你好 (nǐ hǎo) samimi bir selamlaşmadır. İnsanlar ayrıca '吃了吗?' (Yemek yedin mi?) diye de sorabilir — bu samimi bir selamlaşmadır, gerçek bir soru değildir.",
+        "vi": "你好 (nǐ hǎo) là lời chào thân thiện. Mọi người cũng có thể hỏi '吃了吗?' (bạn đã ăn chưa?) — một lời chào ấm áp, không phải câu hỏi nghĩa đen.",
+        "nl": "你好 (nǐ hǎo) is een vriendelijke groet. Mensen vragen soms ook '吃了吗?' (heb je al gegeten?) — dit is een warme begroeting, geen letterlijke vraag."
       }
     },
     {
@@ -3905,7 +3985,11 @@
         "pt": "Duas mãos",
         "ru": "Две руки",
         "es": "Dos manos",
-        "th": "สองมือ"
+        "th": "สองมือ",
+        "tr": "İki el",
+        "vi": "Hai tay",
+        "nl": "Twee handen",
+        "sv": "Två händer"
       },
       "gl2": {
         "ar": "قدم واستقبل البطاقات والهدايا والمال بكلتا اليدين لإظهار الاحترام.",
@@ -3919,7 +4003,11 @@
         "pt": "Ofereça e receba cartões, presentes e dinheiro com as duas mãos para demonstrar respeito.",
         "ru": "Предлагайте и принимайте открытки, подарки и деньги двумя руками, чтобы показать уважение.",
         "es": "Ofrece y recibe tarjetas, regalos y dinero con ambas manos para mostrar respeto.",
-        "th": "การให้และรับบัตร ของขวัญ และเงิน ให้ใช้สองมือเพื่อแสดงความเคารพ"
+        "th": "การให้และรับบัตร ของขวัญ และเงิน ให้ใช้สองมือเพื่อแสดงความเคารพ",
+        "tr": "Saygı göstermek için kartları, hediyeleri ve parayı iki elle verin ve alın.",
+        "vi": "Trao và nhận thiệp, quà tặng và tiền bằng hai tay để thể hiện sự tôn trọng.",
+        "nl": "Bied kaarten, cadeaus en geld aan en ontvang ze met twee handen om respect te tonen.",
+        "sv": "Ta emot och ge kort, presenter och pengar med två händer för att visa respekt."
       }
     },
     {
@@ -3937,7 +4025,11 @@
         "pt": "Gorjeta",
         "ru": "Чаевые",
         "es": "Propinas",
-        "th": "การให้ทิป"
+        "th": "การให้ทิป",
+        "tr": "Bahşiş",
+        "vi": "Tiền boa",
+        "nl": "Fooi geven",
+        "sv": "Dricks"
       },
       "gl2": {
         "ar": "الإكرامية غير متوقعة بشكل عام في الصين القارية وقد تُرفض. الخدمة مشمولة.",
@@ -3951,7 +4043,11 @@
         "pt": "Gorjetas geralmente não são esperadas na China continental e podem ser recusadas. O serviço está incluído.",
         "ru": "Чаевые, как правило, не ожидаются в материковом Китае и могут быть отклонены. Обслуживание включено в счёт.",
         "es": "Generalmente no se esperan propinas en China continental y pueden ser rechazadas. El servicio está incluido.",
-        "th": "โดยทั่วไปแล้ว การให้ทิปไม่เป็นที่คาดหวังในจีนแผ่นดินใหญ่ และอาจถูกปฏิเสธ ค่าบริการรวมอยู่ในราคาแล้ว"
+        "th": "โดยทั่วไปแล้ว การให้ทิปไม่เป็นที่คาดหวังในจีนแผ่นดินใหญ่ และอาจถูกปฏิเสธ ค่าบริการรวมอยู่ในราคาแล้ว",
+        "tr": "Anakara Çin'de bahşiş genellikle beklenmez ve reddedilebilir. Servis ücrete dahildir.",
+        "vi": "Tiền boa thường không được mong đợi ở Trung Quốc đại lục và có thể bị từ chối. Dịch vụ đã bao gồm.",
+        "nl": "Fooi geven wordt over het algemeen niet verwacht in het vasteland van China en kan worden geweigerd. Service is inbegrepen.",
+        "sv": "Dricks förväntas generellt inte i Kina och kan nekas. Service är inkluderat."
       }
     },
     {
@@ -3969,7 +4065,11 @@
         "pt": "Pagamento móvel",
         "ru": "Мобильная оплата",
         "es": "Pago móvil",
-        "th": "การชำระเงินผ่านมือถือ"
+        "th": "การชำระเงินผ่านมือถือ",
+        "tr": "Mobil ödeme",
+        "vi": "Thanh toán di động",
+        "nl": "Mobiel betalen",
+        "sv": "Mobilbetalning"
       },
       "gl2": {
         "ar": "الصين تعتمد بشكل كبير على الدفع غير النقدي — WeChat Pay و Alipay يُستخدمان في كل مكان. قد يكون التعامل بالنقد والبطاقات الأجنبية صعبًا؛ قم بإعداد الدفع عبر الهاتف المحمول إذا استطعت.",
@@ -3984,7 +4084,11 @@
         "pt": "A China é fortemente sem dinheiro — WeChat Pay e Alipay são usados em todo lugar. Dinheiro e cartões estrangeiros podem ser difíceis; configure o pagamento móvel se puder.",
         "ru": "Китай в значительной степени безналичный — WeChat Pay и Alipay используются повсеместно. Наличные и иностранные карты могут быть проблематичны; настройте мобильную оплату, если можете.",
         "es": "China es en gran medida un país sin efectivo: WeChat Pay y Alipay se usan en todas partes. El efectivo y las tarjetas extranjeras pueden ser difíciles; configura el pago móvil si puedes.",
-        "th": "จีนเป็นสังคมไร้เงินสดอย่างมาก — WeChat Pay และ Alipay ใช้กันทุกที่ การใช้เงินสดและบัตรต่างประเทศอาจเป็นเรื่องยาก หากทำได้ควรตั้งค่าการชำระเงินผ่านมือถือ"
+        "th": "จีนเป็นสังคมไร้เงินสดอย่างมาก — WeChat Pay และ Alipay ใช้กันทุกที่ การใช้เงินสดและบัตรต่างประเทศอาจเป็นเรื่องยาก หากทำได้ควรตั้งค่าการชำระเงินผ่านมือถือ",
+        "tr": "Çin büyük ölçüde nakitsizdir — WeChat Pay ve Alipay her yerde kullanılır. Nakit ve yabancı kartlar zorluk çıkarabilir; yapabiliyorsanız mobil ödeme kurun.",
+        "vi": "Trung Quốc hầu như không dùng tiền mặt — WeChat Pay và Alipay được sử dụng ở khắp mọi nơi. Tiền mặt và thẻ nước ngoài có thể gặp khó khăn; hãy thiết lập thanh toán di động nếu có thể.",
+        "nl": "China is grotendeels cashloos — WeChat Pay en Alipay worden overal gebruikt. Contant geld en buitenlandse kaarten kunnen lastig zijn; stel mobiel betalen in als je kunt.",
+        "sv": "Kina är i hög grad kontantlöst – WeChat Pay och Alipay används överallt. Kontanter och utländska kort kan vara svårt; skaffa mobilbetalning om du kan."
       }
     },
     {
@@ -4002,7 +4106,11 @@
         "pt": "Face (面子)",
         "ru": "Лицо (面子).",
         "es": "Cara (面子)",
-        "th": "หน้าตา (面子)"
+        "th": "หน้าตา (面子)",
+        "tr": "İtibar (面子)",
+        "vi": "Thể diện (面子)",
+        "nl": "Gezicht (面子)",
+        "sv": "Ansikte (面子)"
       },
       "gl2": {
         "ar": "تجنب النقد العلني أو أي شيء يحرج شخصًا ('فقدان ماء الوجه'). حافظ على هدوئك وقدم المجاملات.",
@@ -4017,7 +4125,11 @@
         "pt": "Evite críticas públicas ou qualquer coisa que envergonhe alguém ('perder a face'). Mantenha a calma e ofereça elogios.",
         "ru": "Избегайте публичной критики или всего, что может смутить кого-либо («потерять лицо»). Сохраняйте спокойствие и делайте комплименты.",
         "es": "Evita las críticas públicas o cualquier cosa que avergüence a alguien ('perder la cara'). Mantén la calma y ofrece cumplidos.",
-        "th": "หลีกเลี่ยงการวิจารณ์ในที่สาธารณะ หรืออะไรก็ตามที่ทำให้ผู้อื่นอับอาย ('เสียหน้า') ใจเย็นและกล่าวคำชมเชย"
+        "th": "หลีกเลี่ยงการวิจารณ์ในที่สาธารณะ หรืออะไรก็ตามที่ทำให้ผู้อื่นอับอาย ('เสียหน้า') ใจเย็นและกล่าวคำชมเชย",
+        "tr": "Herkese açık eleştiriden veya birini utandıracak ('itibar kaybetme') herhangi bir şeyden kaçının. Sakin kalın ve iltifat edin.",
+        "vi": "Tránh chỉ trích công khai hoặc bất cứ điều gì làm người khác xấu hổ (\"mất mặt\"). Hãy giữ bình tĩnh và đưa ra những lời khen ngợi.",
+        "nl": "Vermijd openbare kritiek of iets dat iemand in verlegenheid brengt ('gezichtsverlies'). Blijf kalm en geef complimenten.",
+        "sv": "Undvik offentlig kritik eller annat som kan göra att någon tappar ansiktet. Håll dig lugn och ge komplimanger."
       }
     },
     {
@@ -4035,7 +4147,11 @@
         "pt": "Números da sorte",
         "ru": "Счастливые числа",
         "es": "Números de la suerte",
-        "th": "เลขนำโชค"
+        "th": "เลขนำโชค",
+        "tr": "Şanslı sayılar",
+        "vi": "Con số may mắn",
+        "nl": "Geluksgetallen",
+        "sv": "Lyckonummer"
       },
       "gl2": {
         "ar": "8 هو رقم محظوظ (يبدو مثل 'ثروة')؛ 4 يتم تجنبه (يبدو مثل 'موت'). ستراه في الأسعار وطوابق المباني.",
@@ -4050,7 +4166,11 @@
         "pt": "8 é sorte (soa como 'riqueza'); 4 é evitado (soa como 'morte'). Você o verá em preços e andares de edifícios.",
         "ru": "8 — счастливое число (звучит как «богатство»); 4 избегается (звучит как «смерть»). Вы увидите это в ценах и на этажах зданий.",
         "es": "El 8 es de buena suerte (suena como 'riqueza'); el 4 se evita (suena como 'muerte'). Lo verás en precios y plantas de edificios.",
-        "th": "เลข 8 ถือเป็นเลขนำโชค (ออกเสียงคล้าย 'ร่ำรวย'); เลข 4 ถูกหลีกเลี่ยง (ออกเสียงคล้าย 'ตาย') คุณจะเห็นสิ่งนี้ในราคาและชั้นอาคาร"
+        "th": "เลข 8 ถือเป็นเลขนำโชค (ออกเสียงคล้าย 'ร่ำรวย'); เลข 4 ถูกหลีกเลี่ยง (ออกเสียงคล้าย 'ตาย') คุณจะเห็นสิ่งนี้ในราคาและชั้นอาคาร",
+        "tr": "8 şanslıdır ('zenginlik' gibi ses verir); 4'ten kaçınılır ('ölüm' gibi ses verir). Fiyatlarda ve bina katlarında göreceksiniz.",
+        "vi": "Số 8 là số may mắn (phát âm giống từ \"phát tài\"); số 4 bị tránh (phát âm giống từ \"tử\" - chết). Bạn sẽ thấy điều này trong giá cả và số tầng nhà.",
+        "nl": "8 is geluk (klinkt als 'rijkdom'); 4 wordt vermeden (klinkt als 'dood'). Je ziet het in prijzen en verdiepingen van gebouwen.",
+        "sv": "8 ger tur (låter som 'rikedom'); 4 undviks (låter som 'död'). Du kommer att se det i priser och på våningsplan."
       }
     },
     {
@@ -4068,7 +4188,10 @@
         "pt": "Refeição compartilhada",
         "ru": "Совместная трапеза",
         "es": "Comida compartida",
-        "th": "การรับประทานอาหารร่วมกัน"
+        "th": "การรับประทานอาหารร่วมกัน",
+        "tr": "Ortak yemek",
+        "vi": "Ăn chung",
+        "nl": "Shared dining / Samen delen"
       },
       "gl2": {
         "ar": "تُشارك الوجبات من أطباق مشتركة. دع الكبار أو المضيف يبدأون، وجرب قليلاً من كل شيء.",
@@ -4082,7 +4205,11 @@
         "pt": "As refeições são partilhadas de pratos comuns. Deixe os mais velhos ou o anfitrião começarem, e experimente um pouco de tudo.",
         "ru": "Блюда подаются из общих тарелок. Пусть старшие или хозяин начнут первыми, и попробуйте всего понемногу.",
         "es": "Las comidas se comparten de platos comunes. Deja que los mayores o el anfitrión empiecen, y prueba un poco de todo.",
-        "th": "อาหารจะถูกแบ่งปันจากจานรวม ให้ผู้สูงอายุหรือเจ้าบ้านเริ่มก่อน และลองชิมทุกอย่าง"
+        "th": "อาหารจะถูกแบ่งปันจากจานรวม ให้ผู้สูงอายุหรือเจ้าบ้านเริ่มก่อน และลองชิมทุกอย่าง",
+        "tr": "Yemekler ortak tabaklardan paylaşılır. Büyüklerin veya ev sahibinin başlamasına izin verin ve her şeyden biraz deneyin.",
+        "vi": "Bữa ăn được chia sẻ từ các đĩa chung. Hãy để người lớn tuổi hoặc chủ nhà bắt đầu, và thử một chút mọi thứ.",
+        "nl": "Maaltijden worden gedeeld uit gemeenschappelijke schalen. Laat ouderen of de gastheer beginnen en probeer van alles wat.",
+        "sv": "Måltider delas från gemensamma fat. Låt äldre eller värden börja, och prova lite av allt."
       }
     },
     {
@@ -4100,7 +4227,11 @@
         "pt": "Brindar",
         "ru": "Тосты",
         "es": "Brindis",
-        "th": "การกล่าวอวยพร"
+        "th": "การกล่าวอวยพร",
+        "tr": "Kadeh kaldırma",
+        "vi": "Nâng ly chúc mừng",
+        "nl": "Proosten",
+        "sv": "Skålar"
       },
       "gl2": {
         "ar": "عند الشرب، أمسك كأسك أخفض قليلاً من كأس الأكبر سناً لإظهار الاحترام.",
@@ -4113,7 +4244,12 @@
         "ko": "건배할 때는 어른보다 잔을 약간 낮게 들어 존경을 표하세요.",
         "pt": "Ao brindar, segure seu copo ligeiramente mais baixo que o de um idoso para mostrar respeito.",
         "ru": "При тосте держите свой бокал немного ниже, чем у старшего, чтобы показать уважение.",
-        "es": "Al brindar, sostén tu copa ligeramente más baja que la de una persona mayor para mostrar respeto."
+        "es": "Al brindar, sostén tu copa ligeramente más baja que la de una persona mayor para mostrar respeto.",
+        "th": "เมื่อชนแก้ว ให้ถือแก้วของคุณต่ำกว่าของผู้สูงอายุเล็กน้อยเพื่อแสดงความเคารพ",
+        "tr": "Kadeh kaldırırken, saygı göstermek için bardağınızı yaşlı birinden biraz daha alçakta tutun.",
+        "vi": "Khi nâng ly chúc mừng, hãy giữ ly của bạn thấp hơn một chút so với người lớn tuổi hơn để thể hiện sự tôn trọng.",
+        "nl": "Bij het proosten houd je je glas iets lager dan dat van een oudere om respect te tonen.",
+        "sv": "När du skålar, håll ditt glas lite lägre än en äldres för att visa respekt."
       }
     }
   ],
@@ -4135,7 +4271,11 @@
         "pt": "O mandarim tem 4 tons + um neutro. A MESMA sílaba muda de significado: mā (mãe), má (cânhamo), mǎ (cavalo), mà (repreender).",
         "ru": "В мандаринском языке 4 тона + нейтральный. ОДИН И ТОТ ЖЕ слог меняет значение: mā (мать), má (конопля), mǎ (лошадь), mà (ругать).",
         "es": "El mandarín tiene 4 tonos + uno neutro. La MISMA sílaba cambia de significado: mā (madre), má (cáñamo), mǎ (caballo), mà (regañar).",
-        "th": "ภาษาจีนกลางมี 4 วรรณยุกต์ + เสียงกลางหนึ่งเสียง พยางค์เดียวกันเปลี่ยนความหมาย: mā (แม่), má (ป่าน), mǎ (ม้า), mà (ด่า)"
+        "th": "ภาษาจีนกลางมี 4 วรรณยุกต์ + เสียงกลางหนึ่งเสียง พยางค์เดียวกันเปลี่ยนความหมาย: mā (แม่), má (ป่าน), mǎ (ม้า), mà (ด่า)",
+        "tr": "Mandarin'in 4 tonu ve bir nötr tonu vardır. AYNI hece anlamı değiştirir: mā (anne), má (kenevir), mǎ (at), mà (azarlamak).",
+        "vi": "Tiếng Trung giản thể có 4 thanh điệu + 1 thanh nhẹ. Cùng một âm tiết sẽ thay đổi ý nghĩa khi đổi thanh điệu: mā (mẹ), má (gai/đay), mǎ (ngựa), mà (mắng).",
+        "nl": "Mandarijn heeft 4 tonen + een neutrale toon. Dezelfde lettergreep verandert van betekenis: mā (moeder), má (hennep), mǎ (paard), mà (schelden).",
+        "sv": "Mandarin har 4 toner + en neutral. Samma stavelse ändrar betydelse: mā (mamma), má (hampa), mǎ (häst), mà (skälla)."
       }
     },
     {
@@ -4155,7 +4295,11 @@
         "pt": "plano)",
         "ru": "плоский)",
         "es": "plano)",
-        "th": "แบน)"
+        "th": "แบน)",
+        "tr": "düz)",
+        "vi": "phẳng",
+        "nl": "plat)",
+        "sv": "platt)"
       }
     },
     {
@@ -4174,7 +4318,12 @@
         "ko": "'응?' 하고 묻는 것처럼 목소리가 올라갑니다.",
         "pt": "A voz sobe, como perguntar 'hã?'.",
         "ru": "Голос повышается, как при вопросе \"а?\".",
-        "es": "La voz sube, como al preguntar '¿eh?'."
+        "es": "La voz sube, como al preguntar '¿eh?'.",
+        "th": "เสียงสูงขึ้น เหมือนถามว่า 'ห๊ะ?'",
+        "tr": "Ses yükselir, 'ha?' diye sormak gibi.",
+        "vi": "Giọng lên cao, như hỏi 'hả?'.",
+        "nl": "Stem stijgt, alsof je 'hè?' vraagt.",
+        "sv": "Rösten stiger, som att fråga 'va?'."
       }
     },
     {
@@ -4193,7 +4342,12 @@
         "ko": "목소리가 내려갔다가 다시 올라옵니다.",
         "pt": "A voz desce e depois sobe.",
         "ru": "Голос опускается, затем поднимается.",
-        "es": "La voz baja y luego vuelve a subir."
+        "es": "La voz baja y luego vuelve a subir.",
+        "th": "เสียงต่ำลงแล้วสูงขึ้น",
+        "tr": "Ses önce alçalır sonra yükselir.",
+        "vi": "Giọng đi xuống rồi lại lên.",
+        "nl": "Stem daalt en komt dan weer omhoog.",
+        "sv": "Rösten sjunker ner och kommer sedan tillbaka upp."
       }
     },
     {
@@ -4212,7 +4366,12 @@
         "ko": "단호한 명령처럼 목소리가 급격히 떨어집니다.",
         "pt": "A voz cai bruscamente, como uma ordem firme.",
         "ru": "Голос резко падает, как при строгом приказе.",
-        "es": "La voz baja bruscamente, como una orden firme."
+        "es": "La voz baja bruscamente, como una orden firme.",
+        "th": "เสียงต่ำลงอย่างรวดเร็ว เหมือนคำสั่งที่หนักแน่น",
+        "tr": "Ses keskin bir şekilde düşer, sert bir komut gibi.",
+        "vi": "Giọng trầm xuống đột ngột, như một mệnh lệnh dứt khoát.",
+        "nl": "Stem daalt scherp, als een streng bevel.",
+        "sv": "Rösten sjunker skarpt, som ett bestämt kommando."
       }
     },
     {
@@ -4232,7 +4391,11 @@
         "pt": "Pinyin soletra os sons do mandarim com o alfabeto latino — aprenda-o e você poderá ler qualquer pronúncia.",
         "ru": "Пиньинь записывает звуки мандаринского языка латинским алфавитом — выучите его, и вы сможете прочитать любое произношение.",
         "es": "El pinyin escribe los sonidos del mandarín con el alfabeto latino — apréndelo y podrás leer cualquier pronunciación.",
-        "th": "พินอินสะกดเสียงภาษาจีนกลางด้วยอักษรละติน — เรียนรู้แล้วจะอ่านออกเสียงได้ทุกคำ"
+        "th": "พินอินสะกดเสียงภาษาจีนกลางด้วยอักษรละติน — เรียนรู้แล้วจะอ่านออกเสียงได้ทุกคำ",
+        "tr": "Pinyin, Mandarin seslerini Latin alfabesiyle yazar — bunu öğrenin ve herhangi bir telaffuzu okuyabilirsiniz.",
+        "vi": "Pinyin đánh vần âm tiếng Quan Thoại bằng bảng chữ cái Latin — học nó và bạn có thể đọc bất kỳ cách phát âm nào.",
+        "nl": "Pinyin spelt Mandarijnse klanken met het Latijnse alfabet — leer het en je kunt elke uitspraak lezen.",
+        "sv": "Pinyin stavar mandarinljud med det latinska alfabetet – lär dig det och du kan läsa alla uttal."
       }
     },
     {
@@ -4252,7 +4415,10 @@
         "pt": "q ≈ 'ch' (bochecha), x ≈ 'sh' (ovelha); zh/ch/sh são retroflexos (língua enrolada para trás).",
         "ru": "q ≈ 'ч' (щека), x ≈ 'ш' (овца); zh/ch/sh — ретрофлексные (язык загнут назад).",
         "es": "q ≈ 'ch' (mejilla), x ≈ 'sh' (oveja); zh/ch/sh son retroflejas (lengua curvada hacia atrás).",
-        "th": "q ≈ 'ch' (แก้ม), x ≈ 'sh' (แกะ); zh/ch/sh เป็นเสียงม้วนลิ้น (ม้วนลิ้นไปข้างหลัง)"
+        "th": "q ≈ 'ch' (แก้ม), x ≈ 'sh' (แกะ); zh/ch/sh เป็นเสียงม้วนลิ้น (ม้วนลิ้นไปข้างหลัง)",
+        "tr": "q ≈ 'ç' (Türkçedeki ç gibi), x ≈ 'ş' (Türkçedeki ş gibi); zh/ch/sh retrofleks seslerdir (dil geriye doğru kıvrılır).",
+        "vi": "q ≈ 'ch' (má), x ≈ 'sh' (cừu); zh/ch/sh là âm uốn lưỡi (lưỡi cong về phía sau).",
+        "nl": "q ≈ 'ch' (cheek), x ≈ 'sh' (sheep); zh/ch/sh zijn retroflex (tong naar achteren gekruld)."
       }
     },
     {
@@ -4272,7 +4438,11 @@
         "pt": "c = 'ts' (cats), z = 'dz' (adds).",
         "ru": "c = 'ц' (как в \"коты\"), z = 'дз' (как в \"добавляет\").",
         "es": "c = 'ts' (cats), z = 'dz' (adds).",
-        "th": "c = 'ts' (เช่น cats), z = 'dz' (เช่น adds)."
+        "th": "c = 'ts' (เช่น cats), z = 'dz' (เช่น adds).",
+        "tr": "c = 'ts' (cats), z = 'dz' (adds).",
+        "vi": "c = 'ts' (như 'cats'), z = 'dz' (như 'adds').",
+        "nl": "c = 'ts' (cats), z = 'dz' (adds).",
+        "sv": "c = 'ts' (cats), z = 'dz' (adds)."
       }
     },
     {
@@ -4293,7 +4463,11 @@
         "pt": "Um 'ew' arredondado — diga 'ee' com os lábios arredondados (escrito 'u' depois de j/q/x/y).",
         "ru": "Огубленный 'ю' — произнесите 'и' с округлёнными губами (пишется 'u' после j/q/x/y).",
         "es": "Una 'ew' redondeada — di 'ee' con los labios redondeados (escrita 'u' después de j/q/x/y).",
-        "th": "เสียง 'ew' ที่ริมฝีปากกลม — ออกเสียง 'ee' โดยทำปากกลม (เขียน 'u' หลัง j/q/x/y)"
+        "th": "เสียง 'ew' ที่ริมฝีปากกลม — ออกเสียง 'ee' โดยทำปากกลม (เขียน 'u' หลัง j/q/x/y)",
+        "tr": "Yuvarlak bir 'ew' — 'ee' derken dudaklarınızı yuvarlayın (j/q/x/y'den sonra u olarak yazılır).",
+        "vi": "Âm 'ew' tròn môi — phát âm 'ee' với môi tròn (viết là u sau j/q/x/y).",
+        "nl": "Een geronde 'ew' — zeg 'ie' met geronde lippen (geschreven 'u' na j/q/x/y).",
+        "sv": "Ett rundat 'ew'-ljud — säg 'i' med rundade läppar (skrivs u efter j/q/x/y)."
       }
     }
   ],
@@ -4316,7 +4490,11 @@
         "pt": "Palavras de medida",
         "ru": "Счётные слова",
         "es": "Clasificadores",
-        "th": "คำลักษณนาม"
+        "th": "คำลักษณนาม",
+        "tr": "Sayıcı kelimeler",
+        "vi": "Từ chỉ loại",
+        "nl": "Maatwoorden",
+        "sv": "Måttord"
       },
       "gl2": {
         "ar": "العد يتطلب كلمة قياس بين العدد والاسم: عدد + قياس + اسم.",
@@ -4331,7 +4509,11 @@
         "pt": "A contagem precisa de uma palavra de medida entre o número e o substantivo: número + medida + substantivo.",
         "ru": "При счете требуется счетное слово между числительным и существительным: числительное + счетное слово + существительное.",
         "es": "El conteo necesita una palabra de medida entre el número y el sustantivo: número + medida + sustantivo.",
-        "th": "การนับต้องมีคำลักษณนามอยู่ระหว่างตัวเลขและคำนาม: ตัวเลข + ลักษณนาม + คำนาม"
+        "th": "การนับต้องมีคำลักษณนามอยู่ระหว่างตัวเลขและคำนาม: ตัวเลข + ลักษณนาม + คำนาม",
+        "tr": "Sayma, sayı ile isim arasına bir ölçü sözcüğü gerektirir: sayı + ölçü sözcüğü + isim.",
+        "vi": "Đếm cần có một từ chỉ loại giữa số và danh từ: số + từ chỉ loại + danh từ.",
+        "nl": "Tellen vereist een telwoord tussen het getal en het zelfstandig naamwoord: getal + telwoord + zelfstandig naamwoord.",
+        "sv": "Räkning kräver ett måttsord mellan talet och substantivet: tal + måttsord + substantiv."
       }
     },
     {
@@ -4350,7 +4532,11 @@
         "ko": "개 (gè)는 일반적인 양사입니다.",
         "pt": "个 (gè) é geral",
         "ru": "个 (gè) — это универсальный счетный суффикс",
-        "es": "个 (gè) es general"
+        "es": "个 (gè) es general",
+        "th": "เก้อ (gè) เป็นคำลักษณนามทั่วไป",
+        "tr": "个 (gè) genel sınıflandırıcıdır",
+        "vi": "个 (gè) là lượng từ chung",
+        "nl": "个 (gè) is algemeen"
       },
       "gl2": {
         "ar": "عندما تكون غير متأكد من كلمة القياس التي تستخدمها، فإن 个 تعمل لمعظم الأشياء.",
@@ -4363,7 +4549,12 @@
         "ko": "어떤 수량사를 사용해야 할지 모를 때는 个가 대부분의 경우에 통합니다.",
         "pt": "Quando não tiver certeza de qual classificador usar, 个 funciona para a maioria das coisas.",
         "ru": "Если не уверены, какое счетное слово использовать, 个 подходит для большинства вещей.",
-        "es": "Cuando no estés seguro de qué clasificador usar, 个 funciona para la mayoría de las cosas."
+        "es": "Cuando no estés seguro de qué clasificador usar, 个 funciona para la mayoría de las cosas.",
+        "th": "เมื่อไม่แน่ใจว่าจะใช้คำลักษณนามใด 个 ใช้ได้กับสิ่งของส่วนใหญ่",
+        "tr": "Hangi ölçü birimini kullanacağınızdan emin değilseniz, 个 çoğu şey için işe yarar.",
+        "vi": "Khi không chắc chắn nên dùng lượng từ nào, 个 có thể dùng cho hầu hết mọi thứ.",
+        "nl": "Als je niet zeker weet welk maatwoord je moet gebruiken, werkt 个 voor de meeste dingen.",
+        "sv": "När du är osäker på vilket måttsord du ska använda, fungerar 个 för de flesta saker."
       }
     },
     {
@@ -4382,7 +4573,11 @@
         "ko": "两 vs 二",
         "pt": "两 vs 二",
         "ru": "两 против 二",
-        "es": "两 vs 二"
+        "es": "两 vs 二",
+        "th": "两 เทียบกับ 二",
+        "tr": "两 ve 二 karşılaştırması",
+        "vi": "两 và 二",
+        "nl": "两 vs 二"
       },
       "gl2": {
         "ar": "استخدم 两 (liǎng)، وليس 二، قبل كلمة قياس.",
@@ -4395,7 +4590,12 @@
         "ko": "수량사 앞에서는 二 대신 两 (liǎng)를 사용합니다.",
         "pt": "Use 两 (liǎng), não 二, antes de um classificador.",
         "ru": "Используйте 两 (liǎng), а не 二, перед счетным словом.",
-        "es": "Usa 两 (liǎng), no 二, antes de un clasificador."
+        "es": "Usa 两 (liǎng), no 二, antes de un clasificador.",
+        "th": "ใช้ 两 (liǎng) ไม่ใช่ 二 หน้าคำลักษณนาม",
+        "tr": "Bir ölçü biriminden önce 二 değil, 两 (liǎng) kullanın.",
+        "vi": "Sử dụng 两 (liǎng), không dùng 二, trước một lượng từ.",
+        "nl": "Gebruik 两 (liǎng), niet 二, vóór een maatwoord.",
+        "sv": "Använd 两 (liǎng), inte 二, före ett måttsord."
       }
     },
     {
@@ -4415,7 +4615,11 @@
         "pt": "Sem conjugação verbal",
         "ru": "Нет спряжения глаголов",
         "es": "Sin conjugación verbal",
-        "th": "ไม่มีการผันคำกริยา"
+        "th": "ไม่มีการผันคำกริยา",
+        "tr": "Fiil çekimi yok",
+        "vi": "Không chia động từ",
+        "nl": "Geen werkwoordvervoeging",
+        "sv": "Ingen verbböjning"
       },
       "gl2": {
         "ar": "الأفعال لا تتغير أبدًا. كلمات الزمن و 了 تُظهر متى يحدث شيء ما.",
@@ -4428,7 +4632,12 @@
         "ko": "동사는 변하지 않습니다. 시제 단어와 了가 사건 발생 시점을 나타냅니다.",
         "pt": "Os verbos nunca mudam. Palavras de tempo e 了 mostram quando algo acontece.",
         "ru": "Глаголы никогда не меняются. Слова времени и 了 показывают, когда что-то происходит.",
-        "es": "Los verbos nunca cambian. Las palabras de tiempo y 了 muestran cuándo ocurre algo."
+        "es": "Los verbos nunca cambian. Las palabras de tiempo y 了 muestran cuándo ocurre algo.",
+        "th": "กริยาไม่เปลี่ยนรูป คำบอกเวลาและ 了 แสดงว่าสิ่งใดเกิดขึ้นเมื่อใด",
+        "tr": "Fiiller asla değişmez. Zaman kelimeleri ve 了 bir şeyin ne zaman olduğunu gösterir.",
+        "vi": "Động từ không bao giờ thay đổi. Các từ chỉ thời gian và 了 cho biết khi nào điều gì đó xảy ra.",
+        "nl": "Werkwoorden veranderen nooit. Tijdwoorden en 了 laten zien wanneer iets gebeurt.",
+        "sv": "Verb ändrar sig aldrig. Tidsord och 了 visar när något händer."
       }
     },
     {
@@ -4448,7 +4657,11 @@
         "pt": "Sem plurais",
         "ru": "Нет множественного числа",
         "es": "Sin plurales",
-        "th": "ไม่มีรูปพหูพจน์"
+        "th": "ไม่มีรูปพหูพจน์",
+        "tr": "Çoğul yok",
+        "vi": "Không có số nhiều",
+        "nl": "Geen meervouden",
+        "sv": "Inga plural"
       },
       "gl2": {
         "ar": "لا تتغير الأسماء للجمع — العدد أو السياق يوضحه.",
@@ -4462,7 +4675,11 @@
         "pt": "Os substantivos não mudam para o plural — o número ou o contexto o indica.",
         "ru": "Существительные не меняются во множественном числе — число или контекст указывают на это.",
         "es": "Los sustantivos no cambian en plural — el número o el contexto lo indican.",
-        "th": "คำนามไม่เปลี่ยนรูปเมื่อเป็นพหูพจน์ — จำนวนหรือบริบทจะแสดงให้เห็นเอง"
+        "th": "คำนามไม่เปลี่ยนรูปเมื่อเป็นพหูพจน์ — จำนวนหรือบริบทจะแสดงให้เห็นเอง",
+        "tr": "İsimler çoğul için değişmez — sayı veya bağlam bunu gösterir.",
+        "vi": "Danh từ không thay đổi để chỉ số nhiều — số lượng hoặc ngữ cảnh sẽ cho biết điều đó.",
+        "nl": "Zelfstandige naamwoorden veranderen niet voor meervoud — het getal of de context geeft het aan.",
+        "sv": "Substantiv ändras inte för plural – antalet eller sammanhanget visar det."
       }
     },
     {
@@ -4481,7 +4698,11 @@
         "ko": "스 (shì) = ~이다",
         "pt": "是 (shì) = ser/estar",
         "ru": "是 (shì) = быть",
-        "es": "是 (shì) = ser/estar"
+        "es": "是 (shì) = ser/estar",
+        "th": "是 (ชื่อ) = เป็น / คือ / ใช่",
+        "tr": "是 (shì) = olmak (dır/dir)",
+        "vi": "是 (shì) = là",
+        "nl": "是 (shì) = zijn"
       },
       "gl2": {
         "ar": "是 تربط اسمين (أ هو ب)؛ لا تستخدمها قبل الصفة.",
@@ -4494,7 +4715,11 @@
         "ko": "是는 두 명사를 연결합니다 (A는 B이다); 형용사 앞에는 사용하지 마세요.",
         "pt": "是 liga dois substantivos (A é B); não o use antes de um adjetivo.",
         "ru": "是 связывает два существительных (А есть В); не используйте его перед прилагательным.",
-        "es": "是 une dos sustantivos (A es B); no lo uses antes de un adjetivo."
+        "es": "是 une dos sustantivos (A es B); no lo uses antes de un adjetivo.",
+        "th": "是 เชื่อมคำนามสองคำ (A คือ B); อย่าใช้ก่อนคำคุณศัพท์",
+        "tr": "是 iki ismi birbirine bağlar (A, B'dir); bir sıfattan önce kullanmayın.",
+        "vi": "是 nối hai danh từ (A là B); không dùng nó trước tính từ.",
+        "nl": "是 verbindt twee zelfstandige naamwoorden (A is B); gebruik het niet voor een bijvoeglijk naamwoord."
       }
     },
     {
@@ -4513,7 +4738,11 @@
         "ko": "더 (de) 소유격",
         "pt": "的 (de) possessivo",
         "ru": "的 (de) притяжательный",
-        "es": "的 (de) posesivo"
+        "es": "的 (de) posesivo",
+        "th": "เตอะ (de) แสดงความเป็นเจ้าของ",
+        "tr": "的 (de) iyelik eki",
+        "vi": "的 (de) sở hữu",
+        "nl": "的 (de) bezittelijk"
       },
       "gl2": {
         "ar": "的 تربط المالك بالشيء: 我的 = ملكي.",
@@ -4526,7 +4755,11 @@
         "ko": "的는 소유주와 사물을 연결합니다: 我的 = 나의.",
         "pt": "的 liga possuidor e coisa: 我的 = meu/minha.",
         "ru": "의 связывает владельца и предмет: 我的 = мой.",
-        "es": "的 une poseedor y cosa: 我的 = mi/mío."
+        "es": "的 une poseedor y cosa: 我的 = mi/mío.",
+        "th": "的 เชื่อมเจ้าของและสิ่งของ: 我的 = ของฉัน",
+        "tr": "的 sahiplik bildiren kişi ile nesneyi bağlar: 我的 = benim.",
+        "vi": "의 nối chủ sở hữu và vật: 我的 = của tôi.",
+        "nl": "的 verbindt bezitter en bezit: 我的 = mijn."
       }
     },
     {
@@ -4545,7 +4778,11 @@
         "ko": "마 (ma) 의문",
         "pt": "吗 (ma) pergunta",
         "ru": "吗 (ma) вопрос",
-        "es": "吗 (ma) pregunta"
+        "es": "吗 (ma) pregunta",
+        "th": "มา (ma) คำถาม",
+        "tr": "吗 (ma) soru eki",
+        "vi": "吗 (ma) câu hỏi",
+        "nl": "吗 (ma) vraag"
       },
       "gl2": {
         "ar": "أضف 吗 إلى الجملة لتكوين سؤال بنعم/لا.",
@@ -4560,7 +4797,11 @@
         "pt": "Adicione 吗 a uma afirmação para fazer uma pergunta de sim/não.",
         "ru": "Добавьте 吗 к утверждению, чтобы задать вопрос 'да/нет'.",
         "es": "Añade 吗 a una afirmación para hacer una pregunta de sí/no.",
-        "th": "เติม 吗 ที่ประโยคบอกเล่าเพื่อสร้างประโยคคำถามแบบใช่/ไม่ใช่"
+        "th": "เติม 吗 ที่ประโยคบอกเล่าเพื่อสร้างประโยคคำถามแบบใช่/ไม่ใช่",
+        "tr": "Evet/hayır sorusu yapmak için bir ifadeye 吗 ekleyin.",
+        "vi": "Thêm 吗 vào cuối câu trần thuật để tạo câu hỏi có/không.",
+        "nl": "Voeg 吗 toe aan een bewering om een ja/nee-vraag te maken.",
+        "sv": "Lägg till 吗 till ett påstående för att göra det till en ja/nej-fråga."
       }
     },
     {
@@ -4580,7 +4821,11 @@
         "pt": "Ordem das palavras SVO",
         "ru": "Порядок слов SVO",
         "es": "Orden de palabras SVO",
-        "th": "ลำดับคำ SVO"
+        "th": "ลำดับคำ SVO",
+        "tr": "Kelime sırası SVO",
+        "vi": "Trật tự từ SVO",
+        "nl": "Woordvolgorde SVO",
+        "sv": "Ordföljd SVO"
       },
       "gl2": {
         "ar": "فاعل – فعل – مفعول به، مثل الإنجليزية.",
@@ -4594,7 +4839,10 @@
         "pt": "Sujeito – Verbo – Objeto, como no inglês.",
         "ru": "Подлежащее – Глагол – Дополнение, как в английском.",
         "es": "Sujeto – Verbo – Objeto, como en inglés.",
-        "th": "ประธาน – กริยา – กรรม เหมือนภาษาอังกฤษ"
+        "th": "ประธาน – กริยา – กรรม เหมือนภาษาอังกฤษ",
+        "tr": "Özne – Fiil – Nesne, İngilizce gibi.",
+        "vi": "Chủ ngữ – Động từ – Tân ngữ, giống tiếng Anh.",
+        "nl": "Onderwerp – Werkwoord – Lijdend voorwerp, zoals in het Engels."
       }
     },
     {
@@ -4613,7 +4861,11 @@
         "ko": "不 vs 没",
         "pt": "不 vs 没",
         "ru": "不 против 没",
-        "es": "不 vs 没"
+        "es": "不 vs 没",
+        "th": "不 เทียบกับ 没",
+        "tr": "不 ve 没 karşılaştırması",
+        "vi": "不 và 没",
+        "nl": "不 vs 没"
       },
       "gl2": {
         "ar": "不 تنفي المضارع/المستقبل؛ 没 تنفي 'يملك' والماضي.",
@@ -4626,7 +4878,11 @@
         "ko": "不는 현재/미래를 부정하고; 没는 '가지다'와 과거를 부정합니다.",
         "pt": "不 nega presente/futuro; 没 nega 'ter' e o passado.",
         "ru": "不 отрицает настоящее/будущее; 没 отрицает 'иметь' и прошедшее время.",
-        "es": "不 niega presente/futuro; 没 niega 'tener' y el pasado."
+        "es": "不 niega presente/futuro; 没 niega 'tener' y el pasado.",
+        "th": "不 ปฏิเสธปัจจุบัน/อนาคต; 没 ปฏิเสธ 'มี' และอดีต",
+        "tr": "不 şimdiki/gelecek zamanı olumsuz yapar; 没 ise 'sahip olmak' fiilini ve geçmiş zamanı olumsuz yapar.",
+        "vi": "不 phủ định hiện tại/tương lai; 没 phủ định 'có' và quá khứ.",
+        "nl": "不 ontkent tegenwoordige/toekomstige tijd; 没 ontkent 'hebben' en de verleden tijd."
       }
     }
   ],
@@ -4691,8 +4947,8 @@
         "th": "ขอบคุณ",
         "tr": "Teşekkür ederim",
         "vi": "Cảm ơn",
-        "nl": "Bedankt",
-        "sv": "Tack så mycket",
+        "nl": "Dank u wel / Bedankt",
+        "sv": "Tack",
         "pl": "Dziękuję",
         "tl": "Salamat",
         "no": "Takk deg",
@@ -4768,7 +5024,7 @@
         "es": "Sí / correcto",
         "th": "ใช่ / ถูกต้อง",
         "tr": "Evet / doğru",
-        "vi": "Đúng / chính xác",
+        "vi": "Vâng / Đúng",
         "nl": "Ja / correct",
         "sv": "Ja / korrekt",
         "pl": "Tak / poprawnie",
@@ -4806,8 +5062,8 @@
         "ru": "Нет / не",
         "es": "No",
         "th": "ไม่ / ไม่ใช่",
-        "tr": "Hayır / değil",
-        "vi": "Không",
+        "tr": "Hayır / Değil",
+        "vi": "Không / không",
         "nl": "Nee / niet",
         "sv": "Nej / inte",
         "pl": "Nie / nie",
@@ -4846,8 +5102,8 @@
         "es": "Lo siento",
         "th": "ขอโทษ",
         "tr": "Üzgünüm",
-        "vi": "Lấy làm tiếc",
-        "nl": "Sorry",
+        "vi": "Xin lỗi",
+        "nl": "Sorry / Het spijt me",
         "sv": "Ledsen",
         "pl": "Przepraszam",
         "tl": "Paumanhin",
@@ -4884,9 +5140,9 @@
         "ru": "Извините.",
         "es": "Disculpa",
         "th": "ขอโทษครับ/ค่ะ",
-        "tr": "Affedersin",
-        "vi": "Xin lỗi",
-        "nl": "Pardon",
+        "tr": "Affedersiniz",
+        "vi": "Xin lỗi (khi làm phiền)",
+        "nl": "Excuseer mij",
         "sv": "Ursäkta mig",
         "pl": "Przepraszam",
         "tl": "Pasensya na",
@@ -4924,9 +5180,9 @@
         "es": "OK / bueno",
         "th": "ตกลง / ดี",
         "tr": "Tamam / iyi",
-        "vi": "Được rồi / tốt",
+        "vi": "OK / Tốt",
         "nl": "OK / goed",
-        "sv": "Okej / bra",
+        "sv": "OK / Bra",
         "pl": "OK / dobrze",
         "tl": "Mabuti / maayos",
         "no": "OK / bra",
@@ -4963,9 +5219,9 @@
         "es": "No hay problema",
         "th": "ไม่มีปัญหา",
         "tr": "Sorun değil",
-        "vi": "Không có gì",
+        "vi": "Không vấn đề",
         "nl": "Geen probleem",
-        "sv": "Inga problem",
+        "sv": "Inget problem",
         "pl": "Bez problemu",
         "tl": "Walang problema",
         "no": "Ikke noe problem",
@@ -5080,7 +5336,7 @@
         "es": "¿De verdad?",
         "th": "จริงเหรอ?",
         "tr": "Gerçekten mi?",
-        "vi": "Thật sự?",
+        "vi": "Thật sao?",
         "nl": "Echt?",
         "sv": "Verkligen?",
         "pl": "Naprawdę?",
@@ -5121,7 +5377,7 @@
         "tr": "Ben de",
         "vi": "Tôi cũng vậy",
         "nl": "Ik ook",
-        "sv": "Jag också",
+        "sv": "Jag med",
         "pl": "Ja też",
         "tl": "Ako rin",
         "no": "Meg også",
@@ -5196,9 +5452,9 @@
         "ru": "Очень хорошо.",
         "es": "Muy bien",
         "th": "ดีมาก",
-        "tr": "Çok güzel",
+        "tr": "Çok iyi.",
         "vi": "Rất tốt",
-        "nl": "Erg goed",
+        "nl": "Heel goed",
         "sv": "Mycket bra",
         "pl": "Bardzo dobry",
         "tl": "Napakaganda",
@@ -5236,9 +5492,9 @@
         "es": "Delicioso",
         "th": "อร่อย",
         "tr": "Lezzetli",
-        "vi": "Thơm ngon",
-        "nl": "Verrukkelijk",
-        "sv": "Utsökt",
+        "vi": "Ngon",
+        "nl": "Heerlijk",
+        "sv": "Gott",
         "pl": "Pyszne",
         "tl": "Masarap",
         "no": "Nydelig",
@@ -5277,7 +5533,7 @@
         "tr": "Şerefe!",
         "vi": "Chúc mừng!",
         "nl": "Proost!",
-        "sv": "skål!",
+        "sv": "Skål!",
         "pl": "Dzięki!",
         "tl": "Cheers!",
         "no": "Skål!",
@@ -5313,10 +5569,10 @@
         "ru": "До свидания",
         "es": "Adiós",
         "th": "ลาก่อน",
-        "tr": "Güle güle",
+        "tr": "Güle güle / Hoşça kal",
         "vi": "Tạm biệt",
         "nl": "Tot ziens",
-        "sv": "Adjö",
+        "sv": "Hejdå",
         "pl": "Do widzenia",
         "tl": "Paalam",
         "no": "Adjø",
@@ -5352,10 +5608,10 @@
         "ru": "Пойдем",
         "es": "¡Vamos!",
         "th": "ไปกันเถอะ",
-        "tr": "Haydi gidelim",
+        "tr": "Gidelim",
         "vi": "Đi thôi",
         "nl": "Laten we gaan",
-        "sv": "Nu går vi",
+        "sv": "Nu kör vi",
         "pl": "Chodźmy",
         "tl": "Tara na",
         "no": "La oss gå",
@@ -5391,10 +5647,10 @@
         "ru": "Подождите минутку.",
         "es": "Espera un momento",
         "th": "รอสักครู่",
-        "tr": "Bir dakika bekleyin",
+        "tr": "Bir dakika bekle.",
         "vi": "Chờ một chút",
         "nl": "Wacht even",
-        "sv": "Vänta ett ögonblick",
+        "sv": "Vänta en stund",
         "pl": "Poczekaj chwilę",
         "tl": "Sandali lang",
         "no": "Vent et øyeblikk",
@@ -5430,9 +5686,9 @@
         "ru": "Как дела?",
         "es": "¿Cómo estás?",
         "th": "สบายดีไหม?",
-        "tr": "Nasılsın?",
+        "tr": "Nasılsınız?",
         "vi": "Bạn có khỏe không?",
-        "nl": "Hoe is het met je?",
+        "nl": "Hoe gaat het?",
         "sv": "Hur mår du?",
         "pl": "Jak się masz?",
         "tl": "Kumusta ka?",
@@ -5469,10 +5725,10 @@
         "ru": "Нет необходимости / всё в порядке",
         "es": "No hace falta / está bien",
         "th": "ไม่จำเป็น / ไม่เป็นไร",
-        "tr": "Gerek yok / sorun değil",
-        "vi": "Không cần thiết / Không sao cả",
-        "nl": "Niet nodig / het is prima",
-        "sv": "Inget behov / det är bra",
+        "tr": "Gerek yok / Sorun değil",
+        "vi": "Không cần / ổn rồi",
+        "nl": "Niet nodig / het is goed",
+        "sv": "Ingen fara / det är lugnt",
         "pl": "Nie ma potrzeby / wszystko w porządku",
         "tl": "Hindi na kailangan / ayos lang",
         "no": "Ikke nødvendig / det går bra",
@@ -5502,7 +5758,11 @@
         "pt": "A vida é tão difícil",
         "ru": "Жизнь так тяжела",
         "es": "La vida es tan difícil",
-        "th": "ชีวิตมันยากจัง"
+        "th": "ชีวิตมันยากจัง",
+        "tr": "Hayat çok zor",
+        "vi": "Cuộc sống thật khó khăn",
+        "nl": "Het leven is zo zwaar",
+        "sv": "Livet är så hårt"
       }
     },
     {
@@ -5518,7 +5778,11 @@
         "pt": "Minha juventude está de volta (nostalgia)",
         "ru": "Моя молодость вернулась (ностальгия)",
         "es": "Mi juventud ha vuelto (nostalgia)",
-        "th": "วัยหนุ่มสาวของฉันกลับมาแล้ว (ความรู้สึกคิดถึงอดีต)"
+        "th": "วัยหนุ่มสาวของฉันกลับมาแล้ว (ความรู้สึกคิดถึงอดีต)",
+        "tr": "Gençliğim geri geldi (nostalji)",
+        "vi": "Tuổi trẻ của tôi trở lại (nỗi nhớ)",
+        "nl": "Mijn jeugd is terug (nostalgie)",
+        "sv": "Min ungdom är tillbaka (nostalgi)"
       }
     },
     {
@@ -5534,7 +5798,11 @@
         "pt": "Você está certo (muitas vezes sarcástico)",
         "ru": "Ты прав (часто саркастически)",
         "es": "Tienes razón (a menudo sarcástico)",
-        "th": "คุณพูดถูก (มักจะประชด)"
+        "th": "คุณพูดถูก (มักจะประชด)",
+        "tr": "Haklısın (genellikle alaycı)",
+        "vi": "Bạn nói đúng (thường mang tính mỉa mai)",
+        "nl": "Je hebt gelijk (vaak sarcastisch)",
+        "sv": "Du har rätt (ofta sarkastiskt)"
       }
     }
   ],
@@ -5560,7 +5828,7 @@
         "th": "เท่าไหร่?",
         "tr": "Ne kadar?",
         "vi": "Bao nhiêu?",
-        "nl": "Hoe veel?",
+        "nl": "Hoeveel?",
         "sv": "Hur mycket?",
         "pl": "Ile?",
         "tl": "Magkano?",
@@ -5597,8 +5865,8 @@
         "ru": "Где находится туалет?",
         "es": "¿Dónde está el baño?",
         "th": "ห้องน้ำอยู่ที่ไหน?",
-        "tr": "Banyo nerede?",
-        "vi": "Phòng tắm ở đâu?",
+        "tr": "Tuvalet nerede?",
+        "vi": "Nhà vệ sinh ở đâu?",
         "nl": "Waar is het toilet?",
         "sv": "Var är toaletten?",
         "pl": "Gdzie jest toaleta?",
@@ -5636,7 +5904,7 @@
         "ru": "Где находится...?",
         "es": "¿Dónde está...?",
         "th": "อยู่ที่ไหน...?",
-        "tr": "Nerede...?",
+        "tr": "... nerede?",
         "vi": "Ở đâu...?",
         "nl": "Waar is...?",
         "sv": "Var är...?",
@@ -5675,8 +5943,8 @@
         "ru": "У вас есть...?",
         "es": "¿Tienes...?",
         "th": "คุณมี...?",
-        "tr": "Sende var mı...?",
-        "vi": "Bạn có...?",
+        "tr": "Var mı...?",
+        "vi": "Bạn có... không?",
         "nl": "Heeft u...?",
         "sv": "Har du...?",
         "pl": "Czy masz...?",
@@ -5715,9 +5983,9 @@
         "es": "¿Qué es esto?",
         "th": "นี่คืออะไร?",
         "tr": "Bu nedir?",
-        "vi": "Đây là cái gì vậy?",
+        "vi": "Đây là cái gì?",
         "nl": "Wat is dit?",
-        "sv": "Vad är det här?",
+        "sv": "Vad är detta?",
         "pl": "Co to jest?",
         "tl": "Ano ito?",
         "no": "Hva er dette?",
@@ -5752,9 +6020,9 @@
         "pt": "Que horas são?",
         "ru": "Который час?",
         "es": "¿Qué hora es?",
-        "th": "ตอนนี้กี่โมงแล้ว?",
+        "th": "กี่โมงแล้ว?",
         "tr": "Saat kaç?",
-        "vi": "Bây giờ là mấy giờ rồi?",
+        "vi": "Mấy giờ rồi?",
         "nl": "Hoe laat is het?",
         "sv": "Vad är klockan?",
         "pl": "Która godzina?",
@@ -5792,9 +6060,9 @@
         "ru": "Как мне добраться до...?",
         "es": "¿Cómo llego a...?",
         "th": "ฉันจะไปที่...ได้อย่างไร?",
-        "tr": "Nasıl ... yapabilirim...?",
-        "vi": "Tôi phải làm thế nào để đến được...?",
-        "nl": "Hoe kom ik daar...?",
+        "tr": "...'ya nasıl giderim?",
+        "vi": "Tôi đi đến... bằng cách nào?",
+        "nl": "Hoe kom ik bij...?",
         "sv": "Hur kommer jag till...?",
         "pl": "Jak dojechać do...?",
         "tl": "Paano ako makakarating sa...?",
@@ -5870,7 +6138,7 @@
         "ru": "Можешь мне помочь?",
         "es": "¿Me puedes ayudar?",
         "th": "คุณช่วยฉันได้ไหม?",
-        "tr": "Bana yardım eder misiniz?",
+        "tr": "Bana yardım edebilir misin?",
         "vi": "Bạn có thể giúp tôi không?",
         "nl": "Kun je me helpen?",
         "sv": "Kan du hjälpa mig?",
@@ -5909,9 +6177,9 @@
         "ru": "Вы говорите по-английски?",
         "es": "¿Hablas inglés?",
         "th": "คุณพูดภาษาอังกฤษได้ไหม?",
-        "tr": "İngilizce biliyor musunuz?",
+        "tr": "İngilizce konuşuyor musunuz?",
         "vi": "Bạn có nói tiếng Anh không?",
-        "nl": "Spreek je Engels?",
+        "nl": "Spreekt u Engels?",
         "sv": "Pratar du engelska?",
         "pl": "Czy mówi Pan po angielsku?",
         "tl": "Nakakapagsalita ka ba ng Ingles?",
@@ -5950,7 +6218,7 @@
         "th": "ฉันจะหารถแท็กซี่ได้ที่ไหน?",
         "tr": "Nereden taksi bulabilirim?",
         "vi": "Tôi có thể bắt taxi ở đâu?",
-        "nl": "Waar kan ik een taxi nemen?",
+        "nl": "Waar kan ik een taxi krijgen?",
         "sv": "Var kan jag få tag på en taxi?",
         "pl": "Gdzie mogę znaleźć taksówkę?",
         "tl": "Saan ako makakakuha ng taxi?",
@@ -5987,9 +6255,9 @@
         "ru": "Счёт, пожалуйста",
         "es": "La cuenta, por favor",
         "th": "เช็คบิลด้วยครับ/ค่ะ",
-        "tr": "Hesabı lütfen.",
-        "vi": "Cho tôi tính tiền nhé.",
-        "nl": "De rekening graag",
+        "tr": "Hesabı alabilir miyim lütfen",
+        "vi": "Tính tiền",
+        "nl": "De rekening alstublieft",
         "sv": "Notan tack",
         "pl": "Proszę o rachunek",
         "tl": "Ang bayarin po",
@@ -6026,9 +6294,9 @@
         "ru": "Могу я заплатить картой?",
         "es": "¿Puedo pagar con tarjeta?",
         "th": "จ่ายด้วยบัตรได้ไหมครับ/คะ?",
-        "tr": "Kartla ödeme yapabilir miyim?",
-        "vi": "Tôi có thể thanh toán bằng thẻ được không?",
-        "nl": "Kan ik met een kaart betalen?",
+        "tr": "Kartla ödeyebilir miyim?",
+        "vi": "Tôi có thể thanh toán bằng thẻ không?",
+        "nl": "Kan ik met de kaart betalen?",
         "sv": "Kan jag betala med kort?",
         "pl": "Czy mogę zapłacić kartą?",
         "tl": "Maaari ba akong magbayad gamit ang card?",
@@ -6065,10 +6333,10 @@
         "ru": "Есть ли Wi-Fi?",
         "es": "¿Hay wifi?",
         "th": "มี Wi-Fi ไหม?",
-        "tr": "Kablosuz bağlantı var mı?",
-        "vi": "Ở đó có Wi-Fi không?",
-        "nl": "Is er wifi beschikbaar?",
-        "sv": "Finns det Wi-Fi här?",
+        "tr": "Wi-fi var mı?",
+        "vi": "Có wifi không?",
+        "nl": "Is er wifi?",
+        "sv": "Finns det wifi?",
         "pl": "Czy jest Wi-Fi?",
         "tl": "Mayroon bang Wi-Fi?",
         "no": "Har dere Wi-Fi?",
@@ -6106,7 +6374,7 @@
         "th": "คุณชื่ออะไร?",
         "tr": "Adınız ne?",
         "vi": "Bạn tên là gì?",
-        "nl": "Wat is je naam?",
+        "nl": "Hoe heet je?",
         "sv": "Vad heter du?",
         "pl": "Jak masz na imię?",
         "tl": "Ano ang pangalan mo?",
@@ -6143,9 +6411,9 @@
         "ru": "Сколько за ночь?",
         "es": "¿Cuánto por noche?",
         "th": "คืนละเท่าไหร่?",
-        "tr": "Gecelik ücret ne kadar?",
-        "vi": "Giá mỗi đêm là bao nhiêu?",
-        "nl": "Hoeveel kost het per nacht?",
+        "tr": "Geceliği ne kadar?",
+        "vi": "Bao nhiêu một đêm?",
+        "nl": "Hoeveel per nacht?",
         "sv": "Hur mycket per natt?",
         "pl": "Ile za noc?",
         "tl": "Magkano kada gabi?",
@@ -6183,7 +6451,7 @@
         "es": "¿Dónde está el metro?",
         "th": "รถไฟใต้ดินอยู่ที่ไหน?",
         "tr": "Metro nerede?",
-        "vi": "Ga tàu điện ngầm ở đâu?",
+        "vi": "Tàu điện ngầm ở đâu?",
         "nl": "Waar is de metro?",
         "sv": "Var är tunnelbanan?",
         "pl": "Gdzie jest metro?",
@@ -6221,8 +6489,8 @@
         "ru": "Можешь сфотографировать?",
         "es": "¿Puedes tomar una foto?",
         "th": "ถ่ายรูปให้หน่อยได้ไหม?",
-        "tr": "Fotoğraf çekebilir misiniz?",
-        "vi": "Bạn có thể chụp ảnh không?",
+        "tr": "Bir fotoğraf çekebilir misin?",
+        "vi": "Bạn có thể chụp ảnh giúp tôi không?",
         "nl": "Kun je een foto maken?",
         "sv": "Kan du ta ett foto?",
         "pl": "Czy możesz zrobić zdjęcie?",
@@ -6259,11 +6527,11 @@
         "pt": "O que você recomenda?",
         "ru": "Что вы рекомендуете?",
         "es": "¿Qué recomiendas?",
-        "th": "คุณแนะนำเมนูใด",
+        "th": "คุณแนะนำอะไร?",
         "tr": "Ne tavsiye edersiniz?",
-        "vi": "Bạn đề xuất món gì?",
-        "nl": "Wat raadt u aan?",
-        "sv": "Vad rekommenderar ni?",
+        "vi": "Bạn có gợi ý gì không?",
+        "nl": "Wat raad je aan?",
+        "sv": "Vad rekommenderar du?",
         "pl": "Co warto zamówić?",
         "tl": "Ano ang mairerekumenda mo?",
         "no": "Hva anbefaler du?",
@@ -6300,9 +6568,9 @@
         "es": "Quiero esto",
         "th": "ฉันต้องการสิ่งนี้",
         "tr": "Bunu istiyorum",
-        "vi": "Tôi muốn điều này",
+        "vi": "Tôi muốn cái này",
         "nl": "Ik wil dit",
-        "sv": "Jag vill ha det här",
+        "sv": "Jag vill ha den här",
         "pl": "Chcę tego",
         "tl": "Gusto ko ito",
         "no": "Jeg vil ha dette",
@@ -6335,10 +6603,10 @@
       "ru": "Еда и напитки",
       "es": "Comida y bebida",
       "th": "อาหารและเครื่องดื่ม",
-      "tr": "Yiyecek ve içecek",
-      "vi": "Đồ ăn và thức uống",
-      "nl": "Eten en drinken",
-      "sv": "Mat och dryck",
+      "tr": "Yiyecek & içecek",
+      "vi": "Đồ ăn & thức uống",
+      "nl": "Eten & drinken",
+      "sv": "Mat & dryck",
       "pl": "Jedzenie i napoje",
       "tl": "Pagkain at inumin",
       "no": "Mat og drikke",
@@ -6368,9 +6636,9 @@
       "ru": "Передвижение",
       "es": "Moverse",
       "th": "การเดินทาง",
-      "tr": "Ulaşım",
-      "vi": "Di chuyển",
-      "nl": "Vervoer",
+      "tr": "Dolaşım / Ulaşım",
+      "vi": "Đi lại / Di chuyển",
+      "nl": "Je verplaatsen",
       "sv": "Ta sig runt",
       "pl": "Poruszanie się",
       "tl": "Paglilibot",
@@ -6435,7 +6703,7 @@
       "es": "Verbos comunes",
       "th": "กริยาทั่วไป",
       "tr": "Yaygın fiiller",
-      "vi": "Động từ thông dụng",
+      "vi": "Các động từ phổ biến",
       "nl": "Veelvoorkomende werkwoorden",
       "sv": "Vanliga verb",
       "pl": "Czasowniki powszechne",
@@ -6468,7 +6736,7 @@
       "es": "Fruta",
       "th": "ผลไม้",
       "tr": "Meyve",
-      "vi": "Hoa quả",
+      "vi": "Trái cây",
       "nl": "Fruit",
       "sv": "Frukt",
       "pl": "Owoc",
@@ -6533,7 +6801,7 @@
       "ru": "Места",
       "es": "Lugares",
       "th": "สถานที่",
-      "tr": "Yer",
+      "tr": "Yerler",
       "vi": "Địa điểm",
       "nl": "Plaatsen",
       "sv": "Platser",
