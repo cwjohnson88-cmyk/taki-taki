@@ -1192,8 +1192,8 @@
       "ex": "",
       "gl": {
         "no": "ris (kokt)",
-        "da": "ris (kogt)",
-        "fa": "برنج (پخته شده)",
+        "da": "ris (kogte)",
+        "fa": "برنج (پخته)",
         "ar": "أرز مطبوخ",
         "zh": "米饭（熟）",
         "fr": "riz (cuit)",
@@ -1273,7 +1273,7 @@
       "gl": {
         "no": "nudelsuppe",
         "da": "nudelsuppe",
-        "fa": "سوپ رشته فرنگی",
+        "fa": "سوپ نودل",
         "ar": "حساء المعكرونة",
         "zh": "汤面",
         "fr": "soupe de nouilles",
@@ -1752,8 +1752,8 @@
       "ex": "",
       "gl": {
         "no": "høyre",
-        "da": "højre",
-        "fa": "درست",
+        "da": "rigtigt",
+        "fa": "راست / درست",
         "ar": "يمين",
         "zh": "右 / 正确",
         "fr": "droite",
@@ -1993,7 +1993,7 @@
       "gl": {
         "no": "nå",
         "da": "nu",
-        "fa": "الان",
+        "fa": "اکنون / حالا",
         "ar": "الآن",
         "zh": "现在",
         "fr": "maintenant",
@@ -2352,7 +2352,7 @@
       "ex": "",
       "gl": {
         "no": "å ville ha",
-        "da": "at ville",
+        "da": "at ville have / at ønske",
         "fa": "خواستن",
         "ar": "أن يريد",
         "zh": "想要",
@@ -2433,7 +2433,7 @@
       "gl": {
         "no": "å snakke",
         "da": "at tale",
-        "fa": "صحبت کردن",
+        "fa": "صحبت کردن / حرف زدن",
         "ar": "أن يتكلم",
         "zh": "说话",
         "fr": "parler",
@@ -2473,7 +2473,7 @@
       "gl": {
         "no": "å se",
         "da": "at se",
-        "fa": "برای دیدن",
+        "fa": "دیدن",
         "ar": "أن يرى",
         "zh": "看见",
         "fr": "voir",
@@ -2513,7 +2513,7 @@
       "gl": {
         "no": "å kjøpe",
         "da": "at købe",
-        "fa": "برای خرید",
+        "fa": "خریدن",
         "ar": "أن يشتري",
         "zh": "买",
         "fr": "acheter",
@@ -2552,8 +2552,8 @@
       "ex": "",
       "gl": {
         "no": "å vite",
-        "da": "at vide",
-        "fa": "دانستن",
+        "da": "at vide / at kende",
+        "fa": "دانستن / شناختن",
         "ar": "أن يعرف",
         "zh": "知道/认识",
         "fr": "savoir / connaître",
@@ -2672,8 +2672,8 @@
       "ex": "",
       "gl": {
         "no": "oransje",
-        "da": "orange",
-        "fa": "نارنجی",
+        "da": "appelsin",
+        "fa": "پرتقال / نارنجی",
         "ar": "برتقال",
         "zh": "橙子",
         "fr": "orange",
@@ -2912,8 +2912,8 @@
       "ex": "",
       "gl": {
         "no": "lime",
-        "da": "kalk",
-        "fa": "آهک",
+        "da": "lime",
+        "fa": "لیموترش",
         "ar": "ليمون أخضر",
         "zh": "青柠",
         "fr": "citron vert",
@@ -3272,7 +3272,7 @@
       "ex": "",
       "gl": {
         "no": "gris",
-        "da": "svin",
+        "da": "gris",
         "fa": "خوک",
         "ar": "خنزير",
         "zh": "猪",
@@ -3353,7 +3353,7 @@
       "gl": {
         "no": "bøffel",
         "da": "bøffel",
-        "fa": "بوفالو",
+        "fa": "گاومیش",
         "ar": "جاموس",
         "zh": "水牛",
         "fr": "buffle",
@@ -3433,7 +3433,7 @@
       "gl": {
         "no": "politistasjon",
         "da": "politistation",
-        "fa": "کلانتری",
+        "fa": "ایستگاه پلیس",
         "ar": "مركز شرطة",
         "zh": "警察局",
         "fr": "commissariat de police",
@@ -3592,7 +3592,7 @@
       "ex": "",
       "gl": {
         "no": "park",
-        "da": "parkere",
+        "da": "park",
         "fa": "پارک",
         "ar": "حديقة",
         "zh": "公园",
@@ -3845,7 +3845,9 @@
         "sv": "cool / grym (lit. fet)",
         "pl": "fajny / super (dosł. gruby)",
         "tl": "astig / kahanga-hanga (lit. mataba)",
-        "no": "kul / fantastisk (bokstavelig talt fet)"
+        "no": "kul / fantastisk (bokstavelig talt fet)",
+        "da": "cool / fantastisk (bogst. fed)",
+        "fa": "باحال / عالی (به معنای واقعی: چاق)"
       }
     },
     {
@@ -3869,7 +3871,9 @@
         "sv": "cool / tuff (om en person)",
         "pl": "fajny / twardy (o osobie)",
         "tl": "astig / matigas (ng isang tao)",
-        "no": "kul / tøff (om en person)"
+        "no": "kul / tøff (om en person)",
+        "da": "cool / sej (om en person)",
+        "fa": "باحال / سرسخت (در مورد شخص)"
       }
     },
     {
@@ -3893,7 +3897,9 @@
         "sv": "varm / attraktiv / trevlig",
         "pl": "atrakcyjny / gorący / fajny",
         "tl": "mainit / kaakit-akit / maganda",
-        "no": "varm / attraktiv / hyggelig"
+        "no": "varm / attraktiv / hyggelig",
+        "da": "varm / attraktiv / dejlig",
+        "fa": "گرم / جذاب / خوب"
       }
     },
     {
@@ -3917,7 +3923,9 @@
         "sv": "vild / galen / grym",
         "pl": "dziki / szalony / niesamowity",
         "tl": "ligaw / baliw / astig",
-        "no": "vill / gal / fantastisk"
+        "no": "vill / gal / fantastisk",
+        "da": "vild / skør / fantastisk",
+        "fa": "وحشی / دیوانه / عالی"
       }
     },
     {
@@ -3941,7 +3949,9 @@
         "sv": "vansinnigt / super",
         "pl": "niesamowicie / super",
         "tl": "sobrang / napaka-",
-        "no": "utrolig / super"
+        "no": "utrolig / super",
+        "da": "sindssygt / super",
+        "fa": "به طرز دیوانه‌واری / فوق‌العاده"
       }
     },
     {
@@ -3965,7 +3975,9 @@
         "sv": "grym / verkligen",
         "pl": "super / naprawdę",
         "tl": "astig / talaga",
-        "no": "fantastisk / virkelig"
+        "no": "fantastisk / virkelig",
+        "da": "fantastisk / virkelig",
+        "fa": "عالی / واقعاً"
       }
     },
     {
@@ -3989,7 +4001,9 @@
         "sv": "lame / det suger",
         "pl": "słabe / do bani",
         "tl": "waley / nakakainis",
-        "no": "kjedelig / det suger"
+        "no": "kjedelig / det suger",
+        "da": "dårlig / det er noget lort",
+        "fa": "بی‌مزه / مزخرف است"
       }
     },
     {
@@ -4013,7 +4027,9 @@
         "sv": "dumhuvud / idiot",
         "pl": "głupek / idiota",
         "tl": "tanga / gago",
-        "no": "dust / idiot"
+        "no": "dust / idiot",
+        "da": "fjols / idiot",
+        "fa": "احمق / نادان"
       }
     },
     {
@@ -4037,7 +4053,9 @@
         "sv": "irriterande / tråkigt",
         "pl": "irytujący / męczący",
         "tl": "nakakainis / nakakapagod",
-        "no": "irriterende / slitsomt"
+        "no": "irriterende / slitsomt",
+        "da": "irriterende / trættende",
+        "fa": "آزاردهنده / خسته‌کننده"
       }
     },
     {
@@ -4061,7 +4079,9 @@
         "sv": "usch / synd",
         "pl": "o rany / kurczę",
         "tl": "Ay / Naku",
-        "no": "au / stakkars"
+        "no": "au / stakkars",
+        "da": "åh / pokker",
+        "fa": "ای وای / لعنتی"
       }
     },
     {
@@ -4085,7 +4105,9 @@
         "sv": "jävla (förstärkning)",
         "pl": "jebany / cholerny (wzmocnienie)",
         "tl": "putangina (pampatindi)",
-        "no": "jævla (intensiver)"
+        "no": "jævla (intensiver)",
+        "da": "fucking (forstærker)",
+        "fa": "لعنتی (تشدیدکننده)"
       }
     },
     {
@@ -4109,7 +4131,9 @@
         "sv": "fan / jävla (intensifierare)",
         "pl": "cholerny / cholernie (wzmocnienie)",
         "tl": "Punyeta / Nakakainis (pampatindi)",
-        "no": "pokker / jævlig (intensiver)"
+        "no": "pokker / jævlig (intensiver)",
+        "da": "fandens / forbandet (forstærker)",
+        "fa": "لعنتی / کوفتی (تشدید کننده)"
       }
     },
     {
@@ -4133,7 +4157,9 @@
         "sv": "skit / dynga",
         "pl": "gówno / syf",
         "tl": "tae / dumi",
-        "no": "dritt / bæsj"
+        "no": "dritt / bæsj",
+        "da": "lort / pis",
+        "fa": "گه / مدفوع"
       }
     },
     {
@@ -4157,7 +4183,9 @@
         "sv": "piss / skit",
         "pl": "siki / kupa",
         "tl": "ihi / tae",
-        "no": "bæsj / dritt"
+        "no": "bæsj / dritt",
+        "da": "pis / lort",
+        "fa": "ادرار / مدفوع"
       }
     },
     {
@@ -4181,7 +4209,9 @@
         "sv": "fan (bokstavligen må cancer äta mig)",
         "pl": "cholera (dosł. niech mnie rak zje)",
         "tl": "Sumpa (lit. sana kainin ako ng kanser)",
-        "no": "pokker (bokstavelig talt må kreft spise meg)"
+        "no": "pokker (bokstavelig talt må kreft spise meg)",
+        "da": "fandens (ordret: måtte kræft æde mig)",
+        "fa": "لعنتی (به معنای واقعی کلمه: سرطان مرا بخورد)"
       }
     },
     {
@@ -4205,7 +4235,9 @@
         "sv": "jävel",
         "pl": "dupek",
         "tl": "gago",
-        "no": "idiot"
+        "no": "idiot",
+        "da": "røvhul",
+        "fa": "کله‌خر"
       }
     },
     {
@@ -4229,7 +4261,9 @@
         "sv": "kukskalle",
         "pl": "chuj / palant",
         "tl": "Gago",
-        "no": "kukkhode"
+        "no": "kukkhode",
+        "da": "idiot",
+        "fa": "کله کیری / احمق"
       }
     }
   ],
@@ -4252,7 +4286,9 @@
         "sv": "Hygge",
         "pl": "Hygge",
         "tl": "Hygge",
-        "no": "Hygge"
+        "no": "Hygge",
+        "da": "Hygge",
+        "fa": "هوگا"
       },
       "gl2": {
         "id": "'Hygge' — kenyamanan dan kehangatan yang dibagikan bersama orang lain (lilin, kopi, teman yang menyenangkan) — sangat penting dalam kehidupan masyarakat Denmark. Diundang ke dalam momen 'hygge' seseorang adalah bentuk sambutan yang tulus.",
@@ -4270,7 +4306,9 @@
         "pl": "'Hygge' — przytulne, ciepłe zadowolenie dzielone z innymi (świece, kawa, dobre towarzystwo) — jest centralnym elementem duńskiego życia. Zaproszenie do czyjegoś hygge to prawdziwe powitanie.",
         "tl": "Ang 'Hygge' — komportable at mainit na kapanatagan kasama ang iba (kandila, kape, magandang samahan) — ay sentro sa buhay ng mga Danish. Ang maimbitahan sa hygge ng iba ay isang tunay na mainit na pagsalubong.",
         "no": "'Hygge' – koselig, varm tilfredshet delt med andre (lys, kaffe, godt selskap) – er sentralt i dansk liv. Å bli invitert inn i noens hygge er en ekte velkomst.",
-        "da": "'Hygge' — hyggelig, varm tilfredshed delt med andre (stearinlys, kaffe, godt selskab) — er central for det danske liv. At blive inviteret ind i nogens hygge er en ægte velkomst."
+        "da": "'Hygge' — hyggelig, varm tilfredshed delt med andre (stearinlys, kaffe, godt selskab) — er central for det danske liv. At blive inviteret ind i nogens hygge er en ægte velkomst.",
+        "fa": "«هوگه» — رضایت گرم و دلنشین مشترک با دیگران (شمع، قهوه، همنشینی خوب) — محور زندگی دانمارکی است. دعوت شدن به هوگه کسی یک خوش‌آمدگویی واقعی است.",
+        "fi": "'Hygge' — kodikas, lämmin tyytyväisyys jaettuna muiden kanssa (kynttilät, kahvi, hyvä seura) — on keskeistä tanskalaisessa elämässä. Kutsu jollekin hyggeen on todellinen tervetulotoivotus."
       }
     },
     {
@@ -4291,7 +4329,9 @@
         "sv": "Jantelagen",
         "pl": "Janteloven",
         "tl": "Janteloven",
-        "no": "Janteloven"
+        "no": "Janteloven",
+        "da": "Janteloven",
+        "fa": "یانتلوون"
       },
       "gl2": {
         "id": "'Hukum Jante' adalah norma sosial tidak tertulis: jangan menyombongkan diri atau bersikap seolah Anda lebih baik dari orang lain. Kesederhanaan dan sikap rendah hati jauh lebih dihargai daripada pamer.",
@@ -4308,7 +4348,9 @@
         "sv": "Den 'Jantelagen' är en oskriven social kod: skryt inte eller agera som om du är bättre än andra. Blygsamhet och underdrift landar mycket bättre än att skryta.",
         "pl": "„Prawo Jante” to niepisany kodeks społeczny: nie chwal się i nie zachowuj, jakbyś był lepszy od innych. Skromność i powściągliwość są cenione znacznie bardziej niż obnoszenie się ze sobą.",
         "tl": "Ang 'Law of Jante' ay isang hindi nakasulat na panlipunang tuntunin: huwag magyabang o umasta na mas mahusay ka kaysa sa iba. Mas pinahahalagahan ang pagiging mapagpakumbaba at mahinahon kaysa sa pagpapakitang-gilas.",
-        "no": "«Janteloven» er en uskreven sosial norm: ikke skryt eller oppfør deg som om du er bedre enn andre. Beskjedenhet og moderasjon fungerer langt bedre enn å briefe."
+        "no": "«Janteloven» er en uskreven sosial norm: ikke skryt eller oppfør deg som om du er bedre enn andre. Beskjedenhet og moderasjon fungerer langt bedre enn å briefe.",
+        "da": "'Janteloven' er en uskreven social kode: pral ikke eller opfør dig, som om du er bedre end andre. Beskedenhed og underdrivelse virker langt bedre end praleri.",
+        "fa": "\"قانون یانته\" یک کد اجتماعی نانوشته است: لاف نزنید یا طوری رفتار نکنید که انگار از دیگران بهتر هستید. فروتنی و کم‌گویی بسیار بهتر از خودنمایی است."
       }
     },
     {
@@ -4329,7 +4371,9 @@
         "sv": "Cykling",
         "pl": "Jazda na rowerze",
         "tl": "Pagbibisikleta",
-        "no": "Sykling"
+        "no": "Sykling",
+        "da": "Cykling",
+        "fa": "دوچرخه‌سواری"
       },
       "gl2": {
         "id": "Denmark adalah negara pesepeda dengan jalur sepeda khusus. Jangan pernah berjalan di jalur sepeda, dan selalu perhatikan pesepeda sebelum menyeberang — mereka memiliki hak jalan dan melaju dengan cepat.",
@@ -4346,7 +4390,10 @@
         "sv": "Danmark är en cykelnation med särskilda cykelbanor. Gå aldrig i cykelbanan och se dig alltid för efter cyklister innan du korsar den – de har företräde och cyklar snabbt.",
         "pl": "Dania to naród rowerzystów z wydzielonymi ścieżkami rowerowymi. Nigdy nie chodź po ścieżce rowerowej i zawsze szukaj rowerzystów przed przejściem — mają pierwszeństwo i poruszają się szybko.",
         "tl": "Ang Denmark ay isang bansang nagbibisikleta na may mga nakalaang bike lane. Huwag kailanman maglakad sa bike lane, at laging tumingin sa mga siklista bago tumawid — sila ang may karapatan at mabilis gumalaw.",
-        "no": "Danmark er en sykkelnasjon med egne sykkelveier. Gå aldri i sykkelfeltet, og se deg alltid for etter syklister før du krysser – de har forkjørsrett og sykler fort."
+        "no": "Danmark er en sykkelnasjon med egne sykkelveier. Gå aldri i sykkelfeltet, og se deg alltid for etter syklister før du krysser – de har forkjørsrett og sykler fort.",
+        "da": "Danmark er en cykelnation med dedikerede cykelstier. Gå aldrig på cykelstien, og se dig altid for efter cyklister, før du krydser – de har forkørselsret og kører hurtigt.",
+        "fa": "دانمارک یک ملت دوچرخه‌سواری با مسیرهای اختصاصی دوچرخه است. هرگز در مسیر دوچرخه راه نروید و قبل از عبور همیشه به دوچرخه‌سواران توجه کنید — آنها حق تقدم دارند و سریع حرکت می‌کنند.",
+        "fi": "Tanska on pyöräilykansaa, jolla on omat pyörätiet. Älä koskaan kävele pyörätiellä ja tarkkaile aina pyöräilijöitä ennen ylittämistä – heillä on etuajo-oikeus ja he liikkuvat nopeasti."
       }
     },
     {
@@ -4367,7 +4414,9 @@
         "sv": "Kontantfritt / MobilePay",
         "pl": "Bezgotówkowo / MobilePay",
         "tl": "Walang cash / MobilePay",
-        "no": "Kontantløs / MobilePay"
+        "no": "Kontantløs / MobilePay",
+        "da": "Kontantløs / MobilePay",
+        "fa": "بدون نقد / موبایل‌پی"
       },
       "gl2": {
         "id": "Denmark hampir sepenuhnya nontunai. Kartu diterima hampir di mana-mana, dan penduduk setempat saling membayar menggunakan aplikasi MobilePay. Beberapa tempat bahkan tidak lagi menerima uang tunai sama sekali.",
@@ -4384,7 +4433,10 @@
         "sv": "Danmark är nästan kontantlöst. Kort accepteras nästan överallt, och lokalbefolkningen betalar varandra med appen MobilePay. Vissa ställen tar inte emot kontanter alls.",
         "pl": "Dania jest prawie bezgotówkowa. Karty są akceptowane niemal wszędzie, a mieszkańcy płacą sobie nawzajem aplikacją MobilePay. Niektóre miejsca w ogóle nie przyjmują już gotówki.",
         "tl": "Ang Denmark ay halos walang cash. Tinatanggap ang mga card halos saanman, at nagbabayad ang mga lokal sa isa't isa gamit ang MobilePay app. Ang ilang lugar ay hindi na tumatanggap ng cash.",
-        "no": "Danmark er nesten kontantløst. Kort aksepteres nesten overalt, og lokalbefolkningen betaler hverandre med appen MobilePay. Enkelte steder tar ikke kontanter i det hele tatt."
+        "no": "Danmark er nesten kontantløst. Kort aksepteres nesten overalt, og lokalbefolkningen betaler hverandre med appen MobilePay. Enkelte steder tar ikke kontanter i det hele tatt.",
+        "da": "Danmark er næsten kontantløst. Kort accepteres næsten overalt, og lokale betaler hinanden med MobilePay-appen. Nogle steder tager slet ikke kontanter længere.",
+        "fa": "دانمارک تقریباً بدون پول نقد است. کارت‌ها تقریباً در همه‌جا پذیرفته می‌شوند و مردم محلی با اپلیکیشن MobilePay به یکدیگر پرداخت می‌کنند. برخی مکان‌ها دیگر پول نقد قبول نمی‌کنند.",
+        "fi": "Tanska on lähes käteisetön. Kortteja hyväksytään lähes kaikkialla, ja paikalliset maksavat toisilleen MobilePay-sovelluksella. Jotkut paikat eivät enää ota käteistä lainkaan."
       }
     },
     {
@@ -4409,7 +4461,9 @@
         "sv": "Skorna av",
         "pl": "Zdejmij buty",
         "tl": "Hubarin ang sapatos",
-        "no": "Ta av skoene"
+        "no": "Ta av skoene",
+        "da": "Sko af",
+        "fa": "کفش‌ها را درآورید"
       },
       "gl2": {
         "id": "Melepas sepatu saat memasuki rumah orang Denmark adalah hal yang biasa. Perhatikan apakah ada sepatu di dekat pintu dan ikuti kebiasaan tersebut kecuali jika diminta sebaliknya.",
@@ -4426,7 +4480,9 @@
         "sv": "Det är normalt att ta av sig skorna när man går in i ett danskt hem. Titta efter skor vid dörren och gör detsamma om du inte blir tillsagd annat.",
         "pl": "Normalne jest zdejmowanie butów po wejściu do duńskiego domu. Szukaj butów przy drzwiach i postępuj podobnie, chyba że powiedziano ci inaczej.",
         "tl": "Normal lang na hubarin ang sapatos kapag pumapasok sa isang Danish na bahay. Hanapin ang mga sapatos sa tabi ng pinto at gayahin maliban kung sinabi sa iba.",
-        "no": "Det er vanlig å ta av seg skoene når man går inn i et dansk hjem. Se etter sko ved døren og gjør det samme, med mindre du får beskjed om noe annet."
+        "no": "Det er vanlig å ta av seg skoene når man går inn i et dansk hjem. Se etter sko ved døren og gjør det samme, med mindre du får beskjed om noe annet.",
+        "da": "Det er normalt at tage skoene af, når man går ind i et dansk hjem. Se efter sko ved døren og gør det samme, medmindre du får besked på andet.",
+        "fa": "در خانه‌های دانمارکی، برداشتن کفش هنگام ورود طبیعی است. کفش‌ها را کنار در پیدا کنید و مگر اینکه خلاف آن گفته شود، همین کار را بکنید."
       }
     },
     {
@@ -4447,7 +4503,10 @@
         "sv": "Direkt men artig",
         "pl": "Bezpośredni, ale uprzejmy",
         "tl": "Diretso pero magalang",
-        "no": "Direkte, men høflig"
+        "no": "Direkte, men høflig",
+        "da": "Direkte, men høflig",
+        "fa": "مستقیم اما مودبانه",
+        "fi": "Suora mutta kohtelias"
       },
       "gl2": {
         "id": "Orang Denmark berbicara secara langsung dan apa adanya — mereka mengatakan apa yang mereka maksud tanpa banyak basa-basi. Ini bukan ketidaksopanan, dan tidak perlu meminta maaf atau berterima kasih secara berlebihan.",
@@ -4464,7 +4523,9 @@
         "sv": "Danskar är direkta och dämpade – de säger vad de menar utan mycket småprat. Det är inte oartighet, och det finns inget behov av att överdrivet be om ursäkt eller tacka.",
         "pl": "Duńczycy są bezpośredni i powściągliwi — mówią, co myślą, bez zbędnych pogawędek. To nie jest niegrzeczność i nie ma potrzeby przesadnego przepraszania ani dziękowania.",
         "tl": "Diretso at banayad ang mga Danes — sinasabi nila ang ibig sabihin nang walang gaanong small talk. Hindi ito kawalan ng galang, at hindi kailangang mag-over-apologize o mag-over-thank.",
-        "no": "Dansker er direkte og lavmælte – de sier det de mener uten mye småprat. Det er ikke uhøflighet, og det er ikke nødvendig å over-beklage eller over-takke."
+        "no": "Dansker er direkte og lavmælte – de sier det de mener uten mye småprat. Det er ikke uhøflighet, og det er ikke nødvendig å over-beklage eller over-takke.",
+        "da": "Danskere er direkte og underspillede — de siger, hvad de mener, uden meget smalltalk. Det er ikke uhøflighed, og der er ingen grund til at over-undskylde eller over-takke.",
+        "fa": "دانمارکی‌ها رک و بی‌تکلف هستند — آنها بدون گپ و گفت زیاد، منظور خود را می‌گویند. این بی‌ادبی نیست، و نیازی به عذرخواهی یا تشکر بیش از حد نیست."
       }
     },
     {
@@ -4489,7 +4550,9 @@
         "sv": "Punktlighet",
         "pl": "Punktualność",
         "tl": "Pagiging nasa oras",
-        "no": "Punktlighet"
+        "no": "Punktlighet",
+        "da": "Punktlighed",
+        "fa": "وقت‌شناسی"
       },
       "gl2": {
         "id": "Tepat waktu sangat diharapkan baik untuk urusan pekerjaan maupun acara sosial. Datang terlambat tanpa memberi tahu dianggap tidak sopan.",
@@ -4506,7 +4569,9 @@
         "sv": "Att komma i tid förväntas för både jobb och sociala sammanhang. Att komma sent utan att meddela sig ses som hänsynslöst.",
         "pl": "Punktualność jest oczekiwana zarówno w pracy, jak i w planach towarzyskich. Spóźnienie bez ostrzeżenia jest postrzegane jako brak szacunku.",
         "tl": "Ang pagiging nasa oras ay inaasahan para sa trabaho at mga social plan. Ang pagdating nang huli nang walang babala ay itinuturing na walang konsiderasyon.",
-        "no": "Det forventes at du er presis til både jobb og sosiale avtaler. Å komme for sent uten å si ifra blir sett på som hensynsløst."
+        "no": "Det forventes at du er presis til både jobb og sosiale avtaler. Å komme for sent uten å si ifra blir sett på som hensynsløst.",
+        "da": "Punktlighed forventes både til arbejde og sociale arrangementer. At komme for sent uden varsel betragtes som hensynsløst.",
+        "fa": "وقت‌شناسی هم برای برنامه‌های کاری و هم اجتماعی مورد انتظار است. دیر رسیدن بدون اطلاع قبلی بی‌ملاحظگی تلقی می‌شود."
       }
     },
     {
@@ -4531,7 +4596,9 @@
         "sv": "Dricks",
         "pl": "Napiwki",
         "tl": "Pagbibigay ng tip",
-        "no": "Tips"
+        "no": "Tips",
+        "da": "Drikkepenge",
+        "fa": "انعام دادن"
       },
       "gl2": {
         "id": "Biaya layanan dan pajak sudah termasuk dalam harga berdasarkan hukum, jadi tip tidak diharuskan. Membulatkan nominal atau menyisakan sedikit uang untuk pelayanan yang memuaskan akan dihargai, tetapi tidak pernah diwajibkan.",
@@ -4548,7 +4615,9 @@
         "sv": "Service och skatt ingår i priset enligt lag, så dricks förväntas inte. Att avrunda uppåt eller lämna lite för utmärkt service uppskattas men är aldrig ett krav.",
         "pl": "Obsługa i podatek są prawnie wliczone w cenę, więc napiwki nie są oczekiwane. Zaokrąglenie kwoty lub zostawienie drobnych za świetną obsługę jest mile widziane, ale nie wymagane.",
         "tl": "Kasama sa presyo ang serbisyo at buwis ayon sa batas, kaya hindi inaasahan ang pagbibigay ng tip. Pinahahalagahan ang pag-round up o pag-iwan ng kaunti para sa mahusay na serbisyo ngunit hindi ito sapilitan.",
-        "no": "Service og avgift er inkludert i prisen ved lov, så tips forventes ikke. Å runde opp eller legge igjen litt for god service settes pris på, men er aldri påkrevd."
+        "no": "Service og avgift er inkludert i prisen ved lov, så tips forventes ikke. Å runde opp eller legge igjen litt for god service settes pris på, men er aldri påkrevd.",
+        "da": "Service og skat er inkluderet i prisen ifølge loven, så drikkepenge forventes ikke. At runde op eller give lidt for god service værdsættes, men er aldrig et krav.",
+        "fa": "طبق قانون، خدمات و مالیات در قیمت گنجانده شده است، بنابراین انعام دادن انتظار نمی‌رود. گرد کردن مبلغ یا گذاشتن کمی پول برای خدمات عالی مورد قدردانی است اما هرگز الزامی نیست."
       }
     }
   ],
@@ -4573,7 +4642,10 @@
         "sv": "Danska uttalas som bekant inte som det stavas – många bokstäver mjukas upp eller sväljs. Lita mer på ljudet än på stavningen.",
         "pl": "Duński słynie z tego, że nie czyta się go tak, jak się pisze — wiele liter jest zmiękczanych lub pomijanych. Ufaj wskazówkom dźwiękowym bardziej niż pisowni.",
         "tl": "Ang Danish ay kilalang hindi binabasa ayon sa pagkakasulat — maraming letra ang pinapalambot o nilulunok. Magtiwala sa mga pahiwatig ng tunog kaysa sa baybay.",
-        "no": "Dansk er kjent for å ikke uttales slik det skrives – mange bokstaver mykes opp eller svelges. Stol mer på lydtipsene enn på stavemåten."
+        "no": "Dansk er kjent for å ikke uttales slik det skrives – mange bokstaver mykes opp eller svelges. Stol mer på lydtipsene enn på stavemåten.",
+        "da": "Dansk læses som bekendt ikke, som det skrives – mange bogstaver blødgøres eller sluges. Stol på lydhintene frem for stavningen.",
+        "fa": "زبان دانمارکی به طرز مشهوری آنطور که نوشته می‌شود خوانده نمی‌شود - بسیاری از حروف نرم یا بلعیده می‌شوند. به نکات صوتی بیش از املا اعتماد کنید.",
+        "fi": "Tanskaa ei lueta kuuluisasti niin kuin se kirjoitetaan – monet kirjaimet pehmenevät tai katoavat. Luota äänivihjeisiin kirjoitusasun sijaan."
       }
     },
     {
@@ -4597,7 +4669,9 @@
         "pl": "Litera 'd' między lub po samogłoskach staje się miękkim 'th' wymawianym z językiem nisko za dolnymi zębami — nie angielskie 'th'.",
         "tl": "Ang 'd' sa pagitan o pagkatapos ng mga patinig ay nagiging malambot na 'th' na binibigkas nang mababa ang dila sa likod ng mga ngipin sa ibaba — hindi ang 'th' sa Ingles.",
         "no": "En 'd' mellom eller etter vokaler blir en myk 'th' uttalt med tungen lavt bak de nedre tennene – ikke den engelske 'th'.",
-        "da": "Et 'd' mellem eller efter vokaler bliver til et blødt 'th' lavet med tungen lavt bag de nederste tænder — ikke det engelske 'th'."
+        "da": "Et 'd' mellem eller efter vokaler bliver til et blødt 'th' lavet med tungen lavt bag de nederste tænder — ikke det engelske 'th'.",
+        "fa": "«d» بین یا بعد از حروف صدادار به یک «ث» نرم تبدیل می‌شود که با زبان در پشت دندان‌های پایین ساخته می‌شود — نه «th» انگلیسی.",
+        "fi": "Vokaalien välissä tai jälkeen oleva 'd' muuttuu pehmeäksi 'th':ksi, joka muodostetaan kielellä alhaalla alahampaiden takana — ei englannin 'th'."
       }
     },
     {
@@ -4621,7 +4695,9 @@
         "pl": "Małe zwarcie krtaniowe (krótka przerwa w głosie), które rozróżnia niektóre słowa. Angielski nie ma odpowiednika; przybliż to jako krótką przerwę.",
         "tl": "Isang maliit na glottal catch (isang maikling paghinto sa boses) na nagpapaiba sa ilang salita. Walang katumbas sa Ingles; ituring itong isang maliit na paghinto.",
         "no": "Et lite glottalt stopp (en kort pause i stemmen) som skiller noen ord. Engelsk har ingen ekvivalent; tilnærm det som en liten pause.",
-        "da": "Et lille glottal-stop (en kort pause i stemmen), der adskiller nogle ord. Engelsk har ingen ækvivalent; approximer det som en lille pause."
+        "da": "Et lille glottal-stop (en kort pause i stemmen), der adskiller nogle ord. Engelsk har ingen ækvivalent; approximer det som en lille pause.",
+        "fa": "یک مکث کوچک حنجره‌ای (توقف کوتاه در صدا) که برخی کلمات را متمایز می‌کند. انگلیسی معادل ندارد؛ آن را به عنوان یک وقفه کوچک تقریب بزنید.",
+        "fi": "Pieni glottaalinen napsahdus (lyhyt äänen pysähdys), joka erottaa joitakin sanoja. Englannissa ei ole vastinetta; lähesty sitä pienenä tauona."
       }
     },
     {
@@ -4645,7 +4721,9 @@
         "pl": "'r' jest języczkowe/gardłowe, wymawiane z tyłu gardła i często zabarwia samogłoskę, zamiast brzmieć jak wyraźne 'r'.",
         "tl": "Ang 'r' ay uvular/guttural sa likod ng lalamunan at madalas na nagbibigay-kulay sa patinig sa halip na tumunog bilang isang malinaw na 'r'.",
         "no": "'r' er uvular/guttural bak i halsen og farger ofte vokalen i stedet for å høres ut som en klar 'r'.",
-        "da": "'r' er uvulær/guttural bagerst i halsen og farver ofte vokalen snarere end at lyde som et klart 'r'."
+        "da": "'r' er uvulær/guttural bagerst i halsen og farver ofte vokalen snarere end at lyde som et klart 'r'.",
+        "fa": "«r» حلقی/کامی در پشت گلو است و اغلب به جای صدای واضح «r»، به واکه رنگ می‌دهد.",
+        "fi": "'r' on uvulaarinen/kurkkuääni kurkun takaosassa ja värittää usein vokaalia selkeän 'r':n sijaan."
       }
     },
     {
@@ -4668,7 +4746,9 @@
         "sv": "Många slut- och mittkonsonant försvagas eller försvinner i tal, så ord låter kortare än de ser ut.",
         "pl": "Wiele końcowych i śródwyrazowych spółgłosek staje się miękkich lub zanika w mowie, więc słowa brzmią krócej niż wyglądają.",
         "tl": "Maraming huling at gitnang katinig sa salita ang lumalambot o nawawala sa pagsasalita, kaya ang mga salita ay mas maikli ang tunog kaysa sa itsura.",
-        "no": "Mange slutt- og midt-konsonantbokstaver blir myke eller forsvinner i tale, så ord høres kortere ut enn de ser ut."
+        "no": "Mange slutt- og midt-konsonantbokstaver blir myke eller forsvinner i tale, så ord høres kortere ut enn de ser ut.",
+        "da": "Mange endelige og midt-i-ordet konsonanter bliver bløde eller forsvinder i tale, så ord lyder kortere, end de ser ud.",
+        "fa": "بسیاری از صامت‌های پایانی و میانی کلمه در گفتار نرم می‌شوند یا از بین می‌روند، بنابراین کلمات کوتاه‌تر از آنچه به نظر می‌رسند، شنیده می‌شوند."
       }
     },
     {
@@ -4692,7 +4772,9 @@
         "pl": "'g' jest często nieme lub zmienia się w miękkie 'y'/'w', zwłaszcza na końcu słów.",
         "tl": "Ang 'g' ay madalas na tahimik (silent) o nagiging malambot na tunog na 'y'/'w', lalo na sa dulo ng mga salita.",
         "no": "'g' er ofte stum eller blir til en myk 'y'/'w'-glidelyd, spesielt på slutten av ord.",
-        "da": "'g' er ofte stumt eller bliver til en blød 'y'/'w' glide, især i slutningen af ord."
+        "da": "'g' er ofte stumt eller bliver til en blød 'y'/'w' glide, især i slutningen af ord.",
+        "fa": "«g» اغلب بی‌صدا است یا به یک «ی»/«و» نرم تبدیل می‌شود، به خصوص در انتهای کلمات.",
+        "fi": "'g' on usein hiljainen tai muuttuu pehmeäksi 'y'/'w' liukuvokaaliksi, erityisesti sanojen lopussa."
       }
     },
     {
@@ -4715,7 +4797,9 @@
         "sv": "Danskan har många vokalljud och ett avslappnat uttal med liten ansträngning – det kan låta som att orden flyter ihop.",
         "pl": "Duński ma wiele dźwięków samogłoskowych i swobodną, niewymagającą wysiłku wymowę — może brzmieć, jakby słowa zlewały się ze sobą.",
         "tl": "Maraming tunog ng patinig ang Danish at isang relax, mababang-effort na pagbigkas — maaaring tunog na nagkakadugtong ang mga salita.",
-        "no": "Dansk har mange vokallyder og en avslappet, uanstrengt uttale – det kan høres ut som ordene flyter over i hverandre."
+        "no": "Dansk har mange vokallyder og en avslappet, uanstrengt uttale – det kan høres ut som ordene flyter over i hverandre.",
+        "da": "Dansk har mange vokallyde og en afslappet, ubesværet udtale — det kan lyde som om ordene flyder sammen.",
+        "fa": "دانمارکی صداهای مصوت زیادی دارد و تلفظی آرام و کم‌تلاش — ممکن است به نظر برسد که کلمات به هم پیوسته هستند."
       }
     },
     {
@@ -4738,7 +4822,9 @@
         "sv": "Tre extra vokaler: æ = 'e' som i 'cat', ø = ett rundat 'ur' (säg 'ee' med rundade läppar), å = 'aw' som i 'law'.",
         "pl": "Trzy dodatkowe samogłoski: æ = „e” jak w „cat”, ø = zaokrąglone „ur” (wymów „i” z zaokrąglonymi wargami), å = „o” jak w „law”.",
         "tl": "Tatlong dagdag na patinig: æ = 'e' tulad sa 'cat', ø = isang bilog na 'ur' (sabihin ang 'ee' na may bilog na labi), å = 'aw' tulad sa 'law'.",
-        "no": "Tre ekstra vokaler: æ = 'e' som i 'cat', ø = en rundet 'ur'-lyd (si 'i' med rundede lepper), å = 'aw' som i 'law'."
+        "no": "Tre ekstra vokaler: æ = 'e' som i 'cat', ø = en rundet 'ur'-lyd (si 'i' med rundede lepper), å = 'aw' som i 'law'.",
+        "da": "Tre ekstra vokaler: æ = 'e' som i 'cat', ø = en rundet 'ur' (sig 'ee' med rundede læber), å = 'aw' som i 'law'.",
+        "fa": "سه حرف صدادار اضافی: æ = 'e' مانند 'cat'، ø = یک 'ur' گرد (با لب‌های گرد 'ee' بگویید)، å = 'aw' مانند 'law'."
       }
     },
     {
@@ -4761,7 +4847,9 @@
         "sv": "H:et är tyst: 'hv' låter som 'v' och 'hj' låter som 'y'.",
         "pl": "Litera „h” jest niema: „hv” brzmi jak „v”, a „hj” brzmi jak „y”.",
         "tl": "Ang 'h' ay tahimik: ang 'hv' ay parang 'v' at ang 'hj' ay parang 'y'.",
-        "no": "Bokstaven «h» er stum: «hv» høres ut som «v» og «hj» høres ut som «j»."
+        "no": "Bokstaven «h» er stum: «hv» høres ut som «v» og «hj» høres ut som «j».",
+        "da": "'h' er stumt: 'hv' lyder som 'v' og 'hj' lyder som 'j'.",
+        "fa": "\"h\" بی‌صدا است: \"hv\" شبیه \"v\" و \"hj\" شبیه \"y\" تلفظ می‌شود."
       }
     },
     {
@@ -4784,7 +4872,9 @@
         "sv": "Förutom stumt h är ett \"d\" ofta stumt före t eller efter l/n.",
         "pl": "Oprócz niemej 'h', 'd' jest często nieme przed 't' lub po 'l'/'n'.",
         "tl": "Bukod sa tahimik na h, ang 'd' ay madalas tahimik bago ang t o pagkatapos ng l/n.",
-        "no": "I tillegg til stum h, er en 'd' ofte stum foran t eller etter l/n."
+        "no": "I tillegg til stum h, er en 'd' ofte stum foran t eller etter l/n.",
+        "da": "Udover stumt h er et 'd' ofte stumt før t eller efter l/n.",
+        "fa": "علاوه بر «h» بی‌صدا، «d» اغلب قبل از «t» یا بعد از «l/n» بی‌صدا است."
       }
     },
     {
@@ -4808,7 +4898,9 @@
         "pl": "'u' to głębokie 'oo'; 'y' to zwarte, zaokrąglone 'ew' (powiedz 'ee' z zaokrąglonymi ustami) — dźwięk, którego brakuje w angielskim.",
         "tl": "Ang 'u' ay malalim na 'oo'; ang 'y' ay mabilis at pabilog na 'ew' (bigkasin ang 'ee' nang pabilog ang labi) — isang tunog na wala sa Ingles.",
         "no": "'u' er en dyp 'oo'; 'y' er en stram, rundet 'ew' (si 'ee' med rundede lepper) – en lyd engelsk mangler.",
-        "da": "'u' er et dybt 'oo'; 'y' er et stramt afrundet 'ew' (sig 'ee' med afrundede læber) — en lyd engelsk mangler."
+        "da": "'u' er et dybt 'oo'; 'y' er et stramt afrundet 'ew' (sig 'ee' med afrundede læber) — en lyd engelsk mangler.",
+        "fa": "«u» یک «او» عمیق است؛ «y» یک «ایو» گرد و فشرده است (مانند گفتن «ای» با لب‌های گرد) — صدایی که در انگلیسی وجود ندارد.",
+        "fi": "'u' on syvä 'oo'; 'y' on tiukka pyöristetty 'ew' (sano 'ee' pyöristetyin huulin) — ääni, jota englannissa ei ole."
       }
     },
     {
@@ -4831,7 +4923,9 @@
         "sv": "Att få till det mjuka 'd'-ljudet och stød någorlunda rätt gör dig mycket lättare att förstå – lokalbefolkningen märker ansträngningen.",
         "pl": "Nawet zgrubne opanowanie miękkiego 'd' i stød sprawia, że jesteś znacznie łatwiejszy do zrozumienia — miejscowi doceniają wysiłek.",
         "tl": "Ang pagkuha ng malambot na 'd' at stød kahit bahagya lang ay mas nagpapadali sa iyong pagkaunawa — napapansin ng mga lokal ang pagsisikap.",
-        "no": "Å få til den myke «d»-en og stødet sånn tålig gjør deg mye lettere å forstå – lokalbefolkningen legger merke til innsatsen."
+        "no": "Å få til den myke «d»-en og stødet sånn tålig gjør deg mye lettere å forstå – lokalbefolkningen legger merke til innsatsen.",
+        "da": "At få det bløde 'd' og stød bare nogenlunde rigtigt gør dig langt lettere at forstå — lokale bemærker indsatsen.",
+        "fa": "اگر 'd' نرم و 'stød' را حتی به طور تقریبی درست ادا کنید، بسیار قابل فهم‌تر خواهید بود — مردم محلی متوجه تلاش شما می‌شوند."
       }
     }
   ],
@@ -4857,7 +4951,9 @@
         "sv": "en / et genus",
         "pl": "rodzaj en / et",
         "tl": "en / et gender",
-        "no": "en / et kjønn"
+        "no": "en / et kjønn",
+        "da": "en / et køn",
+        "fa": "جنسیت en / et"
       },
       "gl2": {
         "id": "Kata benda dikategorikan sebagai 'common' (en) atau 'neuter' (et). Sekitar 75% adalah kata 'en', tetapi tidak ada aturan pasti — pelajari setiap kata benda beserta kata sandangnya.",
@@ -4874,7 +4970,9 @@
         "sv": "Substantiv är 'utrum' (en) eller 'neutrum' (et). Cirka 75% är 'en'-ord, men det finns ingen pålitlig regel – lär dig varje substantiv med dess artikel.",
         "pl": "Rzeczowniki są 'pospolite' (en) lub 'nijakie' (et). Około 75% to słowa z 'en', ale nie ma niezawodnej zasady — ucz się każdego rzeczownika z jego rodzajnikiem.",
         "tl": "Ang mga pangngalan ay 'common' (en) o 'neuter' (et). Humigit-kumulang 75% ay salitang 'en', ngunit walang maaasahang tuntunin — alamin ang bawat pangngalan kasama ang artikulo nito.",
-        "no": "Substantiv er felleskjønn (en) eller intetkjønn (et). Rundt 75 % er «en»-ord, men det finnes ingen sikker regel – lær hvert substantiv med artikkelen."
+        "no": "Substantiv er felleskjønn (en) eller intetkjønn (et). Rundt 75 % er «en»-ord, men det finnes ingen sikker regel – lær hvert substantiv med artikkelen.",
+        "da": "Substantiver er 'fælleskøn' (en) eller 'intetkøn' (et). Omkring 75% er 'en'-ord, men der er ingen pålidelig regel — lær hvert substantiv med dets artikel.",
+        "fa": "اسم‌ها \"عام\" (en) یا \"خنثی\" (et) هستند. حدود ۷۵٪ کلمات \"en\" هستند، اما هیچ قانون قابل اعتمادی وجود ندارد — هر اسم را با حرف تعریف آن یاد بگیرید."
       }
     },
     {
@@ -4897,7 +4995,9 @@
         "sv": "Bestämd formen kommer på slutet",
         "pl": "Forma określona znajduje się na końcu",
         "tl": "Ang definite ay nasa dulo.",
-        "no": "Bestemt form markeres i slutten av ordet"
+        "no": "Bestemt form markeres i slutten av ordet",
+        "da": "Bestemtheden sættes på enden",
+        "fa": "معرفه در انتها می‌آید."
       },
       "gl2": {
         "id": "'the' bukan kata terpisah — Anda menempelkan -en atau -et pada kata benda itu sendiri: bil -> bilen (mobil itu), hus -> huset (rumah itu).",
@@ -4915,7 +5015,9 @@
         "pl": "'the' nie jest oddzielnym słowem — dodajesz -en lub -et do samego rzeczownika: bil -> bilen (samochód), hus -> huset (dom).",
         "tl": "Ang 'the' ay hindi hiwalay na salita — ikinakabit mo ang -en o -et sa mismong pangngalan: bil -> bilen (ang kotse), hus -> huset (ang bahay).",
         "no": "'Den/det' er ikke et separat ord – du fester -en eller -et til selve substantivet: bil -> bilen, hus -> huset.",
-        "da": "'den' er ikke et separat ord — du tilføjer -en eller -et til selve navneordet: bil -> bilen (bilen), hus -> huset (huset)."
+        "da": "'den' er ikke et separat ord — du tilføjer -en eller -et til selve navneordet: bil -> bilen (bilen), hus -> huset (huset).",
+        "fa": "«the» یک کلمه جداگانه نیست — شما -en یا -et را به خود اسم اضافه می‌کنید: bil -> bilen (ماشین)، hus -> huset (خانه).",
+        "fi": "'the' ei ole erillinen sana — liität -en tai -et itse substantiiviin: bil -> bilen (auto), hus -> huset (talo)."
       }
     },
     {
@@ -4938,7 +5040,9 @@
         "sv": "Verb kommer som andra (V2)",
         "pl": "Czasownik na drugim miejscu (V2)",
         "tl": "Pangalawa ang pandiwa (V2)",
-        "no": "Verbet på andre plass (V2)"
+        "no": "Verbet på andre plass (V2)",
+        "da": "Verbum kommer som nummer to (V2)",
+        "fa": "فعل دوم می‌آید (V2)."
       },
       "gl2": {
         "id": "Dalam kalimat pernyataan biasa, kata kerja selalu menjadi elemen kedua; jika ada kata lain yang memulai kalimat, subjek berpindah ke setelah kata kerja.",
@@ -4955,7 +5059,9 @@
         "sv": "I ett vanligt påstående kommer verbet alltid på andra plats; om något annat inleder meningen flyttas subjektet till efter verbet.",
         "pl": "W normalnym zdaniu orzeczenie jest zawsze drugim elementem; jeśli zdanie zaczyna się od czegoś innego, podmiot przesuwa się za orzeczenie.",
         "tl": "Sa normal na pahayag, ang pandiwa ay palaging ang ikalawang elemento; kung may ibang nagsisimula sa pangungusap, ang simuno ay lumilipat pagkatapos ng pandiwa.",
-        "no": "I en vanlig fortellende setning er verbet alltid det andre leddet; hvis noe annet starter setningen, flyttes subjektet etter verbet."
+        "no": "I en vanlig fortellende setning er verbet alltid det andre leddet; hvis noe annet starter setningen, flyttes subjektet etter verbet.",
+        "da": "I en normal sætning er verbet altid det andet element; hvis noget andet indleder sætningen, flytter subjektet sig efter verbet.",
+        "fa": "در یک جمله عادی فعل همیشه عنصر دوم است؛ اگر چیز دیگری جمله را شروع کند، فاعل بعد از فعل می‌آید."
       }
     },
     {
@@ -4978,7 +5084,9 @@
         "sv": "Plural -er / -e / inget",
         "pl": "Liczba mnoga -er / -e / nic",
         "tl": "Mga maramihan -er / -e / wala",
-        "no": "Flertall -er / -e / ingenting"
+        "no": "Flertall -er / -e / ingenting",
+        "da": "Flertal -er / -e / intet",
+        "fa": "جمع‌ها -er / -e / هیچ چیز"
       },
       "gl2": {
         "id": "Bentuk jamak menambahkan -er (sebagian besar), -e (beberapa), atau tidak sama sekali — Anda harus menghafal masing-masing. Kata sandang jamak 'the' menambahkan -ne: bilerne.",
@@ -4995,7 +5103,9 @@
         "sv": "Plural lägger till -er (de flesta), -e (några), eller inget alls – du måste lära dig varje. Bestämd plural lägger till -ne: bilerne.",
         "pl": "Liczba mnoga dodaje -er (większość), -e (niektóre) lub nic — musisz nauczyć się każdego. Rodzajnik 'the' w liczbie mnogiej dodaje -ne: bilerne.",
         "tl": "Ang mga maramihan ay nagdaragdag ng -er (karamihan), -e (ilan), o wala — kailangan mong alamin ang bawat isa. Ang maramihang 'the' ay nagdaragdag ng -ne: bilerne.",
-        "no": "Flertall får endelsen -er (de fleste), -e (enkelte) eller ingenting – du må lære hvert enkelt. Bestemt form flertall får -ne: bilerne."
+        "no": "Flertall får endelsen -er (de fleste), -e (enkelte) eller ingenting – du må lære hvert enkelt. Bestemt form flertall får -ne: bilerne.",
+        "da": "Flertal tilføjer -er (de fleste), -e (nogle) eller intet overhovedet — du skal lære hver enkelt. Det flertalsbestemte 'the' tilføjer -ne: bilerne.",
+        "fa": "جمع‌ها -er (بیشتر)، -e (برخی) یا هیچ چیز اضافه نمی‌کنند — باید هر کدام را یاد بگیرید. حرف تعریف جمع \"the\" به -ne اضافه می‌شود: bilerne."
       }
     },
     {
@@ -5018,7 +5128,9 @@
         "sv": "Ingen progressiv tempus",
         "pl": "Brak czasu ciągłego",
         "tl": "Walang patuloy na panahunan",
-        "no": "Ingen pågående form"
+        "no": "Ingen pågående form",
+        "da": "Ingen igangværende tid",
+        "fa": "بدون زمان استمراری"
       },
       "gl2": {
         "id": "Bahasa Denmark tidak memiliki bentuk '-ing'. 'Saya sedang makan' dan 'Saya makan' keduanya hanya diterjemahkan sebagai 'jeg spiser'.",
@@ -5035,7 +5147,10 @@
         "sv": "Danska saknar '-ing'-form. 'I am eating' och 'I eat' blir båda bara 'jeg spiser'.",
         "pl": "W duńskim nie ma formy '-ing'. Zarówno 'I am eating', jak i 'I eat' to po prostu 'jeg spiser'.",
         "tl": "Ang Danish ay walang katumbas na '-ing'. Ang 'I am eating' at 'I eat' ay parehong 'jeg spiser'.",
-        "no": "Dansk har ingen '-ing'-form. 'I am eating' og 'I eat' er begge bare 'jeg spiser'."
+        "no": "Dansk har ingen '-ing'-form. 'I am eating' og 'I eat' er begge bare 'jeg spiser'.",
+        "da": "Dansk har ingen '-ing'-form. 'I am eating' og 'I eat' er begge bare 'jeg spiser'.",
+        "fa": "زبان دانمارکی شکل '-ing' ندارد. 'من در حال خوردن هستم' و 'من می‌خورم' هر دو فقط 'jeg spiser' هستند.",
+        "fi": "Tanskassa ei ole '-ing'-muotoa. 'Minä syön' ja 'Minä syön' ovat molemmat vain 'jeg spiser'."
       }
     },
     {
@@ -5059,7 +5174,9 @@
         "pl": "Zgodność przymiotnika",
         "tl": "Pagsang-ayon ng pang-uri",
         "no": "Adjektivbøyning",
-        "da": "Adjektiv kongruens"
+        "da": "Adjektiv kongruens",
+        "fa": "مطابقت صفت",
+        "fi": "Adjektiivin kongruenssi"
       },
       "gl2": {
         "id": "Tambahkan -t untuk kata berartikel 'et', -e untuk bentuk jamak atau setelah kata 'the'. Kata tunggal berartikel 'en' tidak memerlukan akhiran.",
@@ -5077,7 +5194,9 @@
         "pl": "Dodaj -t do słowa 'et', -e w liczbie mnogiej lub po 'the'. Słowo 'en' w liczbie pojedynczej nie przyjmuje końcówki.",
         "tl": "Idagdag ang -t sa isang et-word, -e sa maramihan o pagkatapos ng 'the'. Ang en-word na isahan ay walang dulo.",
         "no": "Legg til -t med et et-ord, -e i flertall eller etter 'the'. En-ord i entall tar ingen ending.",
-        "da": "Tilføj -t med et et-ord, -e i plural eller efter 'the'. En-ord singularis tager ingen endelse."
+        "da": "Tilføj -t med et et-ord, -e i plural eller efter 'the'. En-ord singularis tager ingen endelse.",
+        "fa": "با یک کلمه et-، -t اضافه کنید، در جمع یا بعد از «the»، -e. مفرد En-کلمه پایانی ندارد.",
+        "fi": "Lisää -t et-sanan kanssa, -e monikossa tai 'the'-sanan jälkeen. En-sanan yksikkö ei ota päätettä."
       }
     },
     {
@@ -5100,7 +5219,9 @@
         "sv": "Possessiv min / mit / mine",
         "pl": "Zaimki dzierżawcze min / mit / mine",
         "tl": "Mga panghalip na nagmamay-ari min / mit / mine",
-        "no": "Possessiver min / mit / mine"
+        "no": "Possessiver min / mit / mine",
+        "da": "Ejefaldsord min / mit / mine",
+        "fa": "ضمایر ملکی min / mit / mine"
       },
       "gl2": {
         "id": "'my' (milikku) menyesuaikan dengan kata benda: min (kata berartikel 'en'), mit (kata berartikel 'et'), mine (jamak). Pola yang sama berlaku untuk din (milikmu).",
@@ -5118,7 +5239,9 @@
         "pl": "'my' zgadza się z rzeczownikiem: min (słowo z 'en'), mit (słowo z 'et'), mine (liczba mnoga). Ten sam wzorzec dla din (twój).",
         "tl": "Umaayon ang 'my' sa pangngalan: min (salitang-en), mit (salitang-et), mine (pangmarami). Parehong pattern para sa din (your).",
         "no": "'Min' bøyes etter substantivet: min (en-ord), mit (et-ord), mine (flertall). Samme mønster for din.",
-        "da": "'min' stemmer overens med navneordet: min (en-ord), mit (et-ord), mine (flertal). Samme mønster for din (din)."
+        "da": "'min' stemmer overens med navneordet: min (en-ord), mit (et-ord), mine (flertal). Samme mønster for din (din).",
+        "fa": "«مال من» با اسم مطابقت دارد: min (کلمات en)، mit (کلمات et)، mine (جمع). همین الگو برای din (مال تو) نیز صدق می‌کند.",
+        "fi": "'my' taipuu substantiivin mukaan: min (en-sana), mit (et-sana), mine (monikko). Sama kuvio din (sinun) kohdalla."
       }
     },
     {
@@ -5141,7 +5264,9 @@
         "sv": "Frågeinversion",
         "pl": "Inwersja w pytaniach",
         "tl": "Pagbaliktad ng tanong",
-        "no": "Inversjon i spørsmål"
+        "no": "Inversjon i spørsmål",
+        "da": "Spørgsmålsinversion",
+        "fa": "وارونگی سوالی"
       },
       "gl2": {
         "id": "Pertanyaan ya/tidak hanya menukar subjek dan kata kerja — tidak perlu kata bantu.",
@@ -5158,7 +5283,9 @@
         "sv": "Ja/nej-frågor byter bara plats på subjekt och verb — inget hjälpord behövs.",
         "pl": "W pytaniach o rozstrzygnięcie (tak/nie) wystarczy zamienić miejscami podmiot i czasownik — nie potrzeba słowa posiłkowego.",
         "tl": "Sa yes/no questions, palitan lang ang subject at verb — walang kailangan na helper word.",
-        "no": "Ja/nei-spørsmål bytter bare om på subjekt og verb — ingen hjelpeverb trengs."
+        "no": "Ja/nei-spørsmål bytter bare om på subjekt og verb — ingen hjelpeverb trengs.",
+        "da": "Ja/nej-spørgsmål bytter blot om på subjekt og verbum — intet hjælpeord er nødvendigt.",
+        "fa": "سوالات بله/خیر فقط جای فاعل و فعل را عوض می‌کنند — نیازی به کلمه کمکی نیست."
       }
     },
     {
@@ -5181,7 +5308,10 @@
         "sv": "Dubbel bestämdhet",
         "pl": "Podwójne określenie",
         "tl": "Doble na tiyak",
-        "no": "Dobbelt bestemthet"
+        "no": "Dobbelt bestemthet",
+        "da": "Dobbelt bestemt",
+        "fa": "معرف دوگانه",
+        "fi": "Kaksoismääräisyys"
       },
       "gl2": {
         "id": "Ketika kata sifat ditambahkan, kata sandang 'the' menjadi kata terpisah (den / det / de) DAN kata bendanya tetap tidak tentu.",
@@ -5198,7 +5328,9 @@
         "sv": "När ett adjektiv läggs till, blir 'den' ett separat ord (den / det / de) OCH substantivet förblir obestämt.",
         "pl": "Gdy dodawany jest przymiotnik, rodzajnik staje się osobnym słowem (den / det / de), A rzeczownik pozostaje nieokreślony.",
         "tl": "Kapag nagdagdag ng pang-uri, ang 'the' ay nagiging hiwalay na salita (den / det / de) AT ang pangngalan ay nananatiling hindi tiyak.",
-        "no": "Når et adjektiv legges til, blir 'bestemt artikkel' et eget ord (den / det / de) OG substantivet forblir ubestemt."
+        "no": "Når et adjektiv legges til, blir 'bestemt artikkel' et eget ord (den / det / de) OG substantivet forblir ubestemt.",
+        "da": "Når et adjektiv tilføjes, bliver 'the' et separat ord (den / det / de), OG substantivet forbliver ubestemt.",
+        "fa": "وقتی یک صفت اضافه می‌شود، «the» به یک کلمه جداگانه (den / det / de) تبدیل می‌شود و اسم نامعین باقی می‌ماند."
       }
     },
     {
@@ -5221,7 +5353,9 @@
         "sv": "Genitiv -s",
         "pl": "Dopełniacz -s",
         "tl": "Genitive -s",
-        "no": "Genitiv -s"
+        "no": "Genitiv -s",
+        "da": "Genitiv -s",
+        "fa": "-'s حالت اضافه"
       },
       "gl2": {
         "id": "Kepemilikan menambahkan -s pada pemiliknya, tanpa tanda penyingkat (apostrof): Peters bil = mobil Peter.",
@@ -5238,7 +5372,9 @@
         "sv": "Possessiv lägger till -s till ägaren, utan apostrof: Peters bil = Peter's bil.",
         "pl": "Posiadanie wyraża się przez dodanie końcówki -s do właściciela, bez apostrofu: Peters bil = samochód Petera.",
         "tl": "Ang pagmamay-ari ay nagdaragdag ng -s sa may-ari, nang walang apostrophe: Peters bil = kotse ni Peter.",
-        "no": "Eiendomsform legger til -s på eieren, uten apostrof: Peters bil = Peters bil."
+        "no": "Eiendomsform legger til -s på eieren, uten apostrof: Peters bil = Peters bil.",
+        "da": "Ejefald tilføjer -s til ejeren, uden apostrof: Peters bil = Peters bil.",
+        "fa": "مالکیت با افزودن -s به مالک، بدون آپوستروف نشان داده می‌شود: Peters bil = ماشین پیتر."
       }
     }
   ],
@@ -5368,7 +5504,7 @@
       "gl": {
         "no": "Jeg er enig",
         "da": "Jeg er enig",
-        "fa": "موافقم",
+        "fa": "من موافقم",
         "ar": "أنا موافق",
         "zh": "我同意",
         "fr": "Je suis d'accord",
@@ -5407,7 +5543,7 @@
       "gl": {
         "no": "Jeg vet ikke",
         "da": "Jeg ved det ikke",
-        "fa": "من نمی‌دانم",
+        "fa": "نمی‌دانم",
         "ar": "لا أعرف",
         "zh": "我不知道",
         "fr": "Je ne sais pas",
@@ -5445,8 +5581,8 @@
       "st": "verified",
       "gl": {
         "no": "Jeg tror det",
-        "da": "Jeg tror det",
-        "fa": "من اینطور فکر می‌کنم",
+        "da": "Det tror jeg",
+        "fa": "فکر می‌کنم",
         "ar": "أعتقد ذلك",
         "zh": "我想是吧",
         "fr": "Je pense que oui",
@@ -5484,7 +5620,7 @@
       "st": "verified",
       "gl": {
         "no": "Det kommer an på",
-        "da": "Det afhænger",
+        "da": "Det kommer an på",
         "fa": "بستگی دارد",
         "ar": "يعتمد",
         "zh": "看情况",
@@ -5523,7 +5659,7 @@
       "st": "verified",
       "gl": {
         "no": "Omtrent / mer eller mindre",
-        "da": "Omtrent / mere eller mindre",
+        "da": "Cirka / mere eller mindre",
         "fa": "تقریباً / کم و بیش",
         "ar": "تقريباً / أو نحو ذلك",
         "zh": "大致 / 大约",
@@ -5601,8 +5737,8 @@
       "st": "verified",
       "gl": {
         "no": "Glem det / det går bra",
-        "da": "Ligegyldigt / det er okay",
-        "fa": "مهم نیست / اشکالی نداره",
+        "da": "Glem det / det er i orden",
+        "fa": "بی‌خیال / اشکالی ندارد",
         "ar": "لا عليك / لا بأس",
         "zh": "没关系 / 没事",
         "fr": "Pas de problème / C'est bon",
@@ -5640,7 +5776,7 @@
       "st": "verified",
       "gl": {
         "no": "Så synd",
-        "da": "Sikke en skam",
+        "da": "Hvor er det en skam",
         "fa": "چه شرم‌آور.",
         "ar": "يا للخجل",
         "zh": "真遗憾",
@@ -5679,8 +5815,8 @@
       "st": "verified",
       "gl": {
         "no": "Kjempebra!",
-        "da": "Stor!",
-        "fa": "عالیه!",
+        "da": "Fantastisk!",
+        "fa": "عالی!",
         "ar": "رائع!",
         "zh": "太棒了！",
         "fr": "Super !",
@@ -5719,7 +5855,7 @@
       "gl": {
         "no": "Lykke til",
         "da": "Held og lykke",
-        "fa": "موفق باشید",
+        "fa": "موفق باشی",
         "ar": "حظ سعيد",
         "zh": "祝你好运",
         "fr": "Bonne chance",
@@ -5796,8 +5932,8 @@
       "st": "verified",
       "gl": {
         "no": "Velkommen",
-        "da": "Velkomst",
-        "fa": "خوش آمدید",
+        "da": "Velkommen",
+        "fa": "خوش آمدید.",
         "ar": "أهلاً وسهلاً",
         "zh": "欢迎",
         "fr": "Bienvenue",
@@ -5836,7 +5972,7 @@
       "gl": {
         "no": "Hva er i veien?",
         "da": "Hvad er der galt?",
-        "fa": "چه اشکالی دارد؟",
+        "fa": "چه مشکلی پیش آمده؟",
         "ar": "ما الخطب؟",
         "zh": "怎么了？",
         "fr": "Qu'est-ce qui ne va pas ?",
@@ -5913,7 +6049,7 @@
       "st": "verified",
       "gl": {
         "no": "OK / Greit",
-        "da": "Okay / Alright",
+        "da": "OK / I orden",
         "fa": "باشه / بسیار خب",
         "ar": "حسنًا / تمام",
         "zh": "好的 / 行",
@@ -6030,7 +6166,7 @@
       "st": "verified",
       "gl": {
         "no": "Ro deg ned",
-        "da": "Rolig ned",
+        "da": "Fald ned",
         "fa": "آرام باش",
         "ar": "اهدأ",
         "zh": "冷静 / 镇定",
@@ -6147,8 +6283,8 @@
       "st": "verified",
       "gl": {
         "no": "Bare hyggelig",
-        "da": "Velbekomme",
-        "fa": "خواهش می‌کنم.",
+        "da": "Selv tak",
+        "fa": "خواهش می‌کنم",
         "ar": "عفواً",
         "zh": "不客气",
         "fr": "De rien",
@@ -6238,7 +6374,9 @@
         "sv": "Läget?",
         "pl": "Co tam?",
         "tl": "Kumusta? / Ano'ng balita?",
-        "no": "Hva skjer?"
+        "no": "Hva skjer?",
+        "da": "Hvad så?",
+        "fa": "چه خبر؟"
       }
     },
     {
@@ -6261,7 +6399,9 @@
         "sv": "Det suger",
         "pl": "Słabo / To beznadziejne",
         "tl": "Nakakainis / Ang pangit naman",
-        "no": "Det er kjipt"
+        "no": "Det er kjipt",
+        "da": "Det er træls",
+        "fa": "چه بد"
       }
     },
     {
@@ -6284,7 +6424,9 @@
         "sv": "Skit också!",
         "pl": "Cholera!",
         "tl": "Lintik!",
-        "no": "Søren heller!"
+        "no": "Søren heller!",
+        "da": "For pokker!",
+        "fa": "لعنتی!"
       }
     },
     {
@@ -6307,7 +6449,9 @@
         "sv": "För helvete! / fan!",
         "pl": "Na litość boską! / Cholera!",
         "tl": "Diyos ko! / Lagot!",
-        "no": "For helvete! / faen!"
+        "no": "For helvete! / faen!",
+        "da": "For helvede! / For pokker!",
+        "fa": "به جهنم! / لعنتی!"
       }
     },
     {
@@ -6330,7 +6474,9 @@
         "sv": "Håll tyst!",
         "pl": "Zamknij się!",
         "tl": "Tumahimik ka!",
-        "no": "Hold kjeft!"
+        "no": "Hold kjeft!",
+        "da": "Hold mund!",
+        "fa": "ساکت شو!"
       }
     }
   ],
@@ -6342,8 +6488,8 @@
       "st": "verified",
       "gl": {
         "no": "Hvor mye koster det?",
-        "da": "Hvor meget er det?",
-        "fa": "قیمتش چقدره؟",
+        "da": "Hvor meget koster det?",
+        "fa": "قیمتش چقدر است؟",
         "ar": "بكم هذا؟",
         "zh": "多少钱？",
         "fr": "C'est combien ?",
@@ -6421,7 +6567,7 @@
       "gl": {
         "no": "Hvor er...?",
         "da": "Hvor er...?",
-        "fa": "کجاست...؟",
+        "fa": "... کجاست؟",
         "ar": "أين...؟",
         "zh": "……在哪里？",
         "fr": "Où est... ?",
@@ -6460,7 +6606,7 @@
       "gl": {
         "no": "Har du...?",
         "da": "Har du...?",
-        "fa": "داری...؟",
+        "fa": "آیا شما دارید...؟",
         "ar": "هل لديك...؟",
         "zh": "你有……吗？",
         "fr": "Avez-vous... ?",
@@ -6538,7 +6684,7 @@
       "gl": {
         "no": "Hva er klokken?",
         "da": "Hvad er klokken?",
-        "fa": "ساعت چنده؟",
+        "fa": "ساعت چند است؟",
         "ar": "كم الساعة؟",
         "zh": "几点了？",
         "fr": "Quelle heure est-il ?",
@@ -6577,7 +6723,7 @@
       "gl": {
         "no": "Hvordan kommer jeg meg til...?",
         "da": "Hvordan kommer jeg til...?",
-        "fa": "چطور به ... برسم؟",
+        "fa": "چطور می‌توانم به ... بروم؟",
         "ar": "كيف أصل إلى...؟",
         "zh": "我怎么去……？",
         "fr": "Comment aller à... ?",
@@ -6615,8 +6761,8 @@
       "st": "verified",
       "gl": {
         "no": "Er det langt?",
-        "da": "Er det langt væk?",
-        "fa": "دور است؟",
+        "da": "Er det langt?",
+        "fa": "آیا دور است؟",
         "ar": "هل هو بعيد؟",
         "zh": "远吗？",
         "fr": "C'est loin ?",
@@ -6655,7 +6801,7 @@
       "gl": {
         "no": "Kan du hjelpe meg?",
         "da": "Kan du hjælpe mig?",
-        "fa": "میشه کمکم کنید؟",
+        "fa": "می‌توانی کمکم کنی؟",
         "ar": "هل يمكنك مساعدتي؟",
         "zh": "你能帮我吗？",
         "fr": "Pouvez-vous m'aider ?",
@@ -6694,7 +6840,7 @@
       "gl": {
         "no": "Snakker du engelsk?",
         "da": "Taler du engelsk?",
-        "fa": "آیا شما انگلیسی صحبت می‌کنید؟",
+        "fa": "آیا انگلیسی صحبت می‌کنید؟",
         "ar": "هل تتحدث الإنجليزية؟",
         "zh": "你会说英语吗？",
         "fr": "Parlez-vous anglais ?",
@@ -6772,7 +6918,7 @@
       "gl": {
         "no": "Kan jeg få regningen?",
         "da": "Regningen, tak?",
-        "fa": "صورتحساب، لطفا؟",
+        "fa": "صورتحساب، لطفاً؟",
         "ar": "الفاتورة، من فضلك؟",
         "zh": "请结账？",
         "fr": "L'addition, s'il vous plaît ?",
@@ -6811,7 +6957,7 @@
       "gl": {
         "no": "Kan jeg betale med kort?",
         "da": "Kan jeg betale med kort?",
-        "fa": "آیا می‌توانم با کارت پرداخت کنم؟",
+        "fa": "می‌توانم با کارت پرداخت کنم؟",
         "ar": "هل يمكنني الدفع بالبطاقة؟",
         "zh": "我可以刷卡支付吗？",
         "fr": "Puis-je payer par carte ?",
@@ -6849,8 +6995,8 @@
       "st": "verified",
       "gl": {
         "no": "Er det wifi?",
-        "da": "Er der Wi-Fi?",
-        "fa": "‏آیا Wi-Fi وجود دارد؟",
+        "da": "Er der wifi?",
+        "fa": "وای فای دارد؟",
         "ar": "هل يوجد واي فاي؟",
         "zh": "有无线网络吗？",
         "fr": "Y a-t-il du Wi-Fi ?",
@@ -6888,8 +7034,8 @@
       "st": "verified",
       "gl": {
         "no": "Hva heter du?",
-        "da": "Hvad er dit navn?",
-        "fa": "اسمت چیه؟",
+        "da": "Hvad hedder du?",
+        "fa": "اسم شما چیست؟",
         "ar": "ما اسمك؟",
         "zh": "你叫什么名字？",
         "fr": "Comment vous appelez-vous ?",
@@ -6928,7 +7074,7 @@
       "gl": {
         "no": "Hvor mye per natt?",
         "da": "Hvor meget pr. nat?",
-        "fa": "شبی چقدر؟",
+        "fa": "قیمت هر شب چقدر است؟",
         "ar": "كم الليلة الواحدة؟",
         "zh": "一晚多少钱？",
         "fr": "Combien par nuit ?",
@@ -7006,7 +7152,7 @@
       "gl": {
         "no": "Kan du ta et bilde?",
         "da": "Kan du tage et billede?",
-        "fa": "میشه عکس بذاری؟",
+        "fa": "می‌توانی یک عکس بگیری؟",
         "ar": "هل يمكنك التقاط صورة؟",
         "zh": "你能帮我拍张照吗？",
         "fr": "Pouvez-vous prendre une photo ?",
@@ -7044,8 +7190,8 @@
       "st": "verified",
       "gl": {
         "no": "Hva anbefaler du?",
-        "da": "Er der noget, du kan anbefale?",
-        "fa": "پیشنهاد شما چیست؟",
+        "da": "Hvad anbefaler du?",
+        "fa": "چه چیزی را توصیه می‌کنید؟",
         "ar": "بماذا تنصح؟",
         "zh": "你有什么推荐的？",
         "fr": "Que recommandez-vous ?",
@@ -7083,8 +7229,8 @@
       "st": "verified",
       "gl": {
         "no": "Jeg vil gjerne ha...",
-        "da": "Jeg ville gerne...",
-        "fa": "من دوست دارم...",
+        "da": "Jeg vil gerne have...",
+        "fa": "من می‌خواهم ...",
         "ar": "أود...",
         "zh": "我想要……",
         "fr": "Je voudrais...",
@@ -7152,8 +7298,8 @@
     },
     "Getting around": {
       "no": "Komme seg rundt",
-      "da": "Komme rundt",
-      "fa": "گشت و گذار",
+      "da": "At komme rundt",
+      "fa": "رفت و آمد",
       "ar": "التنقل",
       "zh": "出行",
       "fr": "Se déplacer",

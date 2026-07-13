@@ -750,8 +750,8 @@
         "tr": "pilav",
         "vi": "cơm",
         "no": "ris (kokt)",
-        "da": "ris (kogt)",
-        "fa": "برنج (پخته شده)",
+        "da": "ris (kogte)",
+        "fa": "برنج (پخته)",
         "fi": "riisi (keitettynä)",
         "uk": "рис (варений)",
         "cs": "rýže (vařená)",
@@ -831,7 +831,7 @@
         "vi": "súp mì",
         "no": "nudelsuppe",
         "da": "nudelsuppe",
-        "fa": "سوپ رشته فرنگی",
+        "fa": "سوپ نودل",
         "fi": "nuudelikeitto",
         "uk": "суп з локшиною",
         "cs": "nudlová polévka",
@@ -1310,8 +1310,8 @@
         "tr": "sağ",
         "vi": "phải",
         "no": "høyre",
-        "da": "højre",
-        "fa": "درست",
+        "da": "rigtigt",
+        "fa": "راست / درست",
         "fi": "oikea",
         "uk": "право",
         "cs": "právo",
@@ -1551,7 +1551,7 @@
         "vi": "bây giờ",
         "no": "nå",
         "da": "nu",
-        "fa": "الان",
+        "fa": "اکنون / حالا",
         "fi": "nyt",
         "uk": "зараз",
         "cs": "teď",
@@ -1910,7 +1910,7 @@
         "tr": "istemek",
         "vi": "muốn",
         "no": "å ville ha",
-        "da": "at ville",
+        "da": "at ville have / at ønske",
         "fa": "خواستن",
         "fi": "haluta",
         "uk": "хотіти",
@@ -1991,7 +1991,7 @@
         "vi": "nói",
         "no": "å snakke",
         "da": "at tale",
-        "fa": "صحبت کردن",
+        "fa": "صحبت کردن / حرف زدن",
         "fi": "puhua",
         "uk": "говорити",
         "cs": "mluvit",
@@ -2031,7 +2031,7 @@
         "vi": "nhìn thấy",
         "no": "å se",
         "da": "at se",
-        "fa": "برای دیدن",
+        "fa": "دیدن",
         "fi": "nähdä",
         "uk": "побачити",
         "cs": "vidět",
@@ -2071,7 +2071,7 @@
         "vi": "mua",
         "no": "å kjøpe",
         "da": "at købe",
-        "fa": "برای خرید",
+        "fa": "خریدن",
         "fi": "ostaa",
         "uk": "купити",
         "cs": "koupit",
@@ -2110,8 +2110,8 @@
         "tr": "bilmek",
         "vi": "biết",
         "no": "å vite",
-        "da": "at vide",
-        "fa": "دانستن",
+        "da": "at vide / at kende",
+        "fa": "دانستن / شناختن",
         "fi": "tietää",
         "uk": "знати",
         "cs": "vědět",
@@ -2230,8 +2230,8 @@
         "tr": "portakal",
         "vi": "màu cam",
         "no": "oransje",
-        "da": "orange",
-        "fa": "نارنجی",
+        "da": "appelsin",
+        "fa": "پرتقال / نارنجی",
         "fi": "oranssi",
         "uk": "помаранчевий",
         "cs": "pomerančový",
@@ -2470,8 +2470,8 @@
         "tr": "misket limonu",
         "vi": "chanh ta",
         "no": "lime",
-        "da": "kalk",
-        "fa": "آهک",
+        "da": "lime",
+        "fa": "لیموترش",
         "fi": "lime",
         "uk": "вапно",
         "cs": "vápno",
@@ -2830,7 +2830,7 @@
         "tr": "domuz",
         "vi": "lợn",
         "no": "gris",
-        "da": "svin",
+        "da": "gris",
         "fa": "خوک",
         "fi": "sika",
         "uk": "свиня",
@@ -2911,7 +2911,7 @@
         "vi": "trâu",
         "no": "bøffel",
         "da": "bøffel",
-        "fa": "بوفالو",
+        "fa": "گاومیش",
         "fi": "puhveli",
         "uk": "буйвол",
         "cs": "buvol",
@@ -2991,7 +2991,7 @@
         "vi": "đồn cảnh sát",
         "no": "politistasjon",
         "da": "politistation",
-        "fa": "کلانتری",
+        "fa": "ایستگاه پلیس",
         "fi": "poliisiasema",
         "uk": "поліцейська дільниця",
         "cs": "policejní stanice",
@@ -3150,7 +3150,7 @@
         "tr": "park",
         "vi": "công viên",
         "no": "park",
-        "da": "parkere",
+        "da": "park",
         "fa": "پارک",
         "fi": "pysäköidä",
         "uk": "парк",
@@ -3384,7 +3384,9 @@
         "sv": "cool (lit. fet)",
         "pl": "fajny (dosł. gruby)",
         "tl": "astig (lit. mataba)",
-        "no": "kul (bokstavelig talt fet)"
+        "no": "kul (bokstavelig talt fet)",
+        "da": "cool (bogst. fed)",
+        "fa": "باحال (به معنای واقعی: چاق)"
       }
     },
     {
@@ -3408,7 +3410,9 @@
         "sv": "cool / grym",
         "pl": "fajny / super",
         "tl": "astig / kahanga-hanga",
-        "no": "kul / fantastisk"
+        "no": "kul / fantastisk",
+        "da": "cool / fantastisk",
+        "fa": "باحال / عالی"
       }
     },
     {
@@ -3432,7 +3436,9 @@
         "sv": "cool / trevlig",
         "pl": "fajny / miły",
         "tl": "astig / maganda",
-        "no": "kul / fin"
+        "no": "kul / fin",
+        "da": "cool / rar",
+        "fa": "باحال / خوب"
       }
     },
     {
@@ -3456,7 +3462,9 @@
         "sv": "brorsan / mannen (mjukgörare)",
         "pl": "koleś / stary (złagodzenie)",
         "tl": "Pare / Lalaki (pampalambot)",
-        "no": "kompis / mann (mykner)"
+        "no": "kompis / mann (mykner)",
+        "da": "gut / mand (blødgører)",
+        "fa": "رفیق / مرد (کلمه ملایم کننده)"
       }
     },
     {
@@ -3480,7 +3488,9 @@
         "sv": "kille / polare",
         "pl": "facet / gość",
         "tl": "lalaki / binata",
-        "no": "kar / fyr"
+        "no": "kar / fyr",
+        "da": "fyr / gut",
+        "fa": "مرد / رفیق"
       }
     },
     {
@@ -3504,7 +3514,9 @@
         "sv": "brorsan / snubben",
         "pl": "koleś / facet",
         "tl": "Pare / Lalaki",
-        "no": "kompis / fyr"
+        "no": "kompis / fyr",
+        "da": "gut / fyr",
+        "fa": "رفیق / آقا"
       }
     },
     {
@@ -3528,7 +3540,9 @@
         "sv": "att chilla / hänga",
         "pl": "wyluzować się / spędzać czas",
         "tl": "mag-chill / magtambay",
-        "no": "å slappe av / henge"
+        "no": "å slappe av / henge",
+        "da": "at slappe af / hænge ud",
+        "fa": "استراحت کردن / وقت گذراندن"
       }
     },
     {
@@ -3552,7 +3566,9 @@
         "sv": "att vara besviken / nedstämd",
         "pl": "być zawiedzionym / podłamanym",
         "tl": "malungkot / masama ang loob",
-        "no": "å være nedfor / skuffet"
+        "no": "å være nedfor / skuffet",
+        "da": "at være skuffet / knust",
+        "fa": "ناراحت بودن / دل‌شکسته بودن"
       }
     },
     {
@@ -3576,7 +3592,9 @@
         "sv": "fin / god / välsmakande",
         "pl": "dobry / smaczny",
         "tl": "maganda / mabuti / masarap",
-        "no": "fin / god / velsmakende"
+        "no": "fin / god / velsmakende",
+        "da": "dejlig / god / velsmagende",
+        "fa": "خوب / خوب / خوش‌طعم"
       }
     },
     {
@@ -3600,7 +3618,9 @@
         "sv": "mysigt / kul tillsammans",
         "pl": "przytulny / miło spędzony czas",
         "tl": "komportable / masaya magkasama",
-        "no": "koselig / gøy sammen"
+        "no": "koselig / gøy sammen",
+        "da": "hyggelig / sjov sammen",
+        "fa": "دنج / با هم خوش گذراندن"
       }
     },
     {
@@ -3624,7 +3644,9 @@
         "sv": "hejdå",
         "pl": "pa",
         "tl": "paalam",
-        "no": "hade"
+        "no": "hade",
+        "da": "farvel",
+        "fa": "خداحافظ"
       }
     },
     {
@@ -3648,7 +3670,9 @@
         "sv": "vem bryr sig / strunt samma",
         "pl": "kogo to obchodzi / mniejsza z tym",
         "tl": "sino'ng pakialam / kahit ano",
-        "no": "hvem bryr seg / hva som helst"
+        "no": "hvem bryr seg / hva som helst",
+        "da": "hvem bekymrer sig / lige meget",
+        "fa": "کی اهمیت میده؟ / هرچی"
       }
     },
     {
@@ -3672,7 +3696,9 @@
         "sv": "fan / skit (bokstavligen fitta)",
         "pl": "cholera / gówno (dosł. pizda)",
         "tl": "Punyeta / Walang kuwenta (lit. puki)",
-        "no": "pokker / dritt (bokstavelig talt fitte)"
+        "no": "pokker / dritt (bokstavelig talt fitte)",
+        "da": "fandens / lort (ordret: fisse)",
+        "fa": "لعنتی / مزخرف (به معنای واقعی کلمه: کس)"
       }
     },
     {
@@ -3696,7 +3722,9 @@
         "sv": "jävlar",
         "pl": "cholerny / przeklęty",
         "tl": "lintik",
-        "no": "jævla"
+        "no": "jævla",
+        "da": "forbandet",
+        "fa": "لعنتی / کوفتی"
       }
     },
     {
@@ -3720,7 +3748,9 @@
         "sv": "jävel (bokst. pungpåse)",
         "pl": "dupek (dosł. worek mosznowy)",
         "tl": "gago (lit. bayag)",
-        "no": "idiot (lit. pung)"
+        "no": "idiot (lit. pung)",
+        "da": "røvhul (bogst. pung)",
+        "fa": "کله‌خر (به معنای واقعی: کیسه بیضه)"
       }
     },
     {
@@ -3744,7 +3774,9 @@
         "sv": "jävla (cancer; v. stötande)",
         "pl": "jebany (rak; b. obraźliwe)",
         "tl": "putangina (kanser; napaka-obseno)",
-        "no": "jævla (kreft; v. støtende)"
+        "no": "jævla (kreft; v. støtende)",
+        "da": "fucking (kræft; meget stødende)",
+        "fa": "لعنتی (سرطان؛ بسیار توهین‌آمیز)"
       }
     },
     {
@@ -3768,7 +3800,9 @@
         "sv": "fan (intensifierare, bokstavligen TB)",
         "pl": "cholernie / cholerny (wzmocnienie, dosł. gruźlica)",
         "tl": "Sumpa (pampatindi, lit. TB)",
-        "no": "pokker (intensiver, bokstavelig talt TB)"
+        "no": "pokker (intensiver, bokstavelig talt TB)",
+        "da": "fandens (forstærker, ordret: TB)",
+        "fa": "لعنتی (تشدید کننده، به معنای واقعی کلمه: سل)"
       }
     },
     {
@@ -3792,7 +3826,9 @@
         "sv": "kuk / jävel",
         "pl": "palant / kutas",
         "tl": "Titi / Gago",
-        "no": "kuk / dust"
+        "no": "kuk / dust",
+        "da": "pik / idiot",
+        "fa": "کیر / احمق"
       }
     },
     {
@@ -3816,7 +3852,9 @@
         "sv": "kukskalle (bokstavligen ekollon)",
         "pl": "palant (dosł. żołądź)",
         "tl": "Gago (lit. bunga ng oak)",
-        "no": "kukkhode (bokstavelig talt eikenøtt)"
+        "no": "kukkhode (bokstavelig talt eikenøtt)",
+        "da": "idiot (ordret: agern)",
+        "fa": "کله کیری / احمق (به معنای واقعی کلمه: بلوط)"
       }
     }
   ],
@@ -3843,7 +3881,10 @@
         "sv": "Direkthet",
         "pl": "Bezpośredniość",
         "tl": "Pagiging direkta",
-        "no": "Direktehet"
+        "no": "Direktehet",
+        "da": "Direkthed",
+        "fa": "صراحت",
+        "fi": "Suorapuheisuus"
       },
       "gl2": {
         "id": "Orang Belanda terkenal sangat blak-blakan — masukan yang jujur dan apa adanya bukanlah ketidaksopanan, melainkan bentuk rasa hormat. Katakan apa yang Anda maksud dengan jelas dan harapkan hal yang sama dari mereka.",
@@ -3860,7 +3901,9 @@
         "sv": "Holländarna är berömt direkta — plump, ärlig feedback är inte oartighet, det är respekt. Säg vad du menar rakt ut och förvänta dig samma tillbaka.",
         "pl": "Holendrzy słyną z bezpośredniości – szczera, prosta opinia to nie brak kultury, lecz wyraz szacunku. Mów wprost to, co myślisz, i oczekuj tego samego.",
         "tl": "Kilala ang mga Dutch sa pagiging direkta — ang prangka at tapat na puna ay hindi kabastusan, kundi paggalang. Sabihin nang malinaw ang ibig mong sabihin at asahan ang parehong tugon.",
-        "no": "Nederlendere er kjent for å være direkte – ærlige og usminkede tilbakemeldinger er ikke uhøflig, det er respekt. Si rett ut hva du mener, og forvent det samme tilbake."
+        "no": "Nederlendere er kjent for å være direkte – ærlige og usminkede tilbakemeldinger er ikke uhøflig, det er respekt. Si rett ut hva du mener, og forvent det samme tilbake.",
+        "da": "Hollænderne er berømt direkte — direkte, ærlig feedback er ikke uhøflighed, det er respekt. Sig, hvad du mener klart, og forvent det samme tilbage.",
+        "fa": "هلندی‌ها به صراحت معروفند — بازخورد رک و صادقانه بی‌ادبی نیست، احترام است. آنچه را که منظور دارید به وضوح بگویید و انتظار همین را داشته باشید."
       }
     },
     {
@@ -3881,7 +3924,9 @@
         "sv": "Dela på notan",
         "pl": "Podzielić się rachunkiem",
         "tl": "Magbayad bawat isa (Go Dutch)",
-        "no": "Dele regningen"
+        "no": "Dele regningen",
+        "da": "Del regningen",
+        "fa": "هزینه‌ها را تقسیم کنید"
       },
       "gl2": {
         "id": "Membagi tagihan secara merata, atau hanya membayar bagian Anda sendiri, adalah hal yang sangat biasa — bahkan saat berkencan. Istilah 'Going Dutch' berasal dari kebiasaan ini.",
@@ -3898,7 +3943,9 @@
         "sv": "Att dela notan jämnt, eller bara betala sin egen del, är helt normalt — även på en dejt. 'Going Dutch' är namnet på det.",
         "pl": "Dzielenie rachunku po równo lub płacenie tylko za siebie jest całkowicie normalne – nawet na randce. Stąd właśnie wzięło się angielskie określenie „going Dutch”.",
         "tl": "Ang paghahati ng bill nang pantay, o pagbabayad lamang ng sariling bahagi, ay ganap na normal — kahit sa isang date. Ang 'Going Dutch' ay ipinangalan dito.",
-        "no": "Å dele regningen likt, eller bare betale for sin egen del, er helt normalt – selv på date. Det engelske uttrykket «going Dutch» kommer av dette."
+        "no": "Å dele regningen likt, eller bare betale for sin egen del, er helt normalt – selv på date. Det engelske uttrykket «going Dutch» kommer av dette.",
+        "da": "At dele regningen ligeligt, eller kun betale sin egen andel, er helt normalt — selv på en date. 'Going Dutch' er opkaldt efter det.",
+        "fa": "تقسیم مساوی صورت‌حساب، یا پرداخت فقط سهم خود، کاملاً عادی است — حتی در قرار ملاقات. «Going Dutch» به همین دلیل نامگذاری شده است."
       }
     },
     {
@@ -3919,7 +3966,9 @@
         "sv": "Cyklar regerar",
         "pl": "Rowery rządzą",
         "tl": "Magaling ang mga bisikleta",
-        "no": "Sykler regjerer"
+        "no": "Sykler regjerer",
+        "da": "Cykler er konge",
+        "fa": "دوچرخه‌ها حرف اول را می‌زنند"
       },
       "gl2": {
         "id": "Sepeda memiliki jalur sendiri dan prioritas jalan. Selalu perhatikan jalan sebelum melangkah ke fietspad (jalur sepeda).",
@@ -3936,7 +3985,9 @@
         "sv": "Cyklar har egna filer och företräde. Titta alltid efter innan du kliver ut på en fietspad (cykelbana).",
         "pl": "Rowery mają własne pasy i pierwszeństwo przejazdu. Zawsze patrz, zanim wejdziesz na fietspad (ścieżkę rowerową).",
         "tl": "May sariling lane at karapatan sa daan ang mga bisikleta. Palaging tumingin bago tumapak sa isang fietspad (bike path).",
-        "no": "Sykler har egne felt og har forkjørsrett. Se deg alltid for før du går ut på en fietspad (sykkelsti)."
+        "no": "Sykler har egne felt og har forkjørsrett. Se deg alltid for før du går ut på en fietspad (sykkelsti).",
+        "da": "Cykler har deres egne baner og forkørselsret. Se dig altid for, før du træder ud på en fietspad (cykelsti).",
+        "fa": "دوچرخه‌ها مسیرهای مخصوص به خود و حق تقدم دارند. همیشه قبل از قدم گذاشتن در fietspad (مسیر دوچرخه) نگاه کنید."
       }
     },
     {
@@ -3957,7 +4008,9 @@
         "sv": "Kort",
         "pl": "Karta",
         "tl": "Card",
-        "no": "Kort"
+        "no": "Kort",
+        "da": "Kort",
+        "fa": "کارت"
       },
       "gl2": {
         "id": "non-tunai",
@@ -3974,7 +4027,9 @@
         "sv": "inte kontanter",
         "pl": "nie gotówka",
         "tl": "hindi cash",
-        "no": "ikke kontanter"
+        "no": "ikke kontanter",
+        "da": "ikke kontanter",
+        "fa": "غیر نقدی"
       }
     },
     {
@@ -3995,7 +4050,9 @@
         "sv": "Planera i förväg",
         "pl": "Planuj z wyprzedzeniem",
         "tl": "Magplano nang maaga",
-        "no": "Planlegg på forhånd"
+        "no": "Planlegg på forhånd",
+        "da": "Planlæg i forvejen",
+        "fa": "از قبل برنامه‌ریزی کنید."
       },
       "gl2": {
         "id": "Janji temu sangat penting. Orang Belanda mencatat semuanya 'in de agenda' (di kalender) — datang berkunjung tanpa memberi tahu terlebih dahulu adalah hal yang tidak biasa.",
@@ -4012,7 +4069,9 @@
         "sv": "Bokade tider är viktiga. Nederländarna skriver upp allt \"in de agenda\" (i kalendern) – att titta förbi oanmäld är ovanligt.",
         "pl": "Spotkania są ważne. Holendrzy wszystko wpisują 'in de agenda' (do kalendarza) — wpadanie bez zapowiedzi jest niezwykłe.",
         "tl": "Mahalaga ang mga appointment. Inilalagay ng mga Dutch ang lahat 'in de agenda' (sa kalendaryo) — ang pagbisita nang walang abiso ay hindi karaniwan.",
-        "no": "Avtaler er viktige. Nederlendere fører alt inn 'in de agenda' (i kalenderen) – å stikke innom uanmeldt er uvanlig."
+        "no": "Avtaler er viktige. Nederlendere fører alt inn 'in de agenda' (i kalenderen) – å stikke innom uanmeldt er uvanlig.",
+        "da": "Aftaler er vigtige. Hollænderne sætter alt 'in de agenda' (i kalenderen) – at dukke op uanmeldt er usædvanligt.",
+        "fa": "قرار ملاقات‌ها مهم هستند. هلندی‌ها همه چیز را «in de agenda» (در تقویم) می‌گذارند — سر زدن بدون اطلاع قبلی غیرمعمول است."
       }
     },
     {
@@ -4037,7 +4096,9 @@
         "sv": "Dricks",
         "pl": "Napiwki",
         "tl": "Pagbibigay ng tip",
-        "no": "Tips"
+        "no": "Tips",
+        "da": "Drikkepenge",
+        "fa": "انعام دادن"
       },
       "gl2": {
         "id": "Biaya layanan sudah termasuk. Membulatkan nominal atau memberi sekitar 5-10% untuk pelayanan yang baik sudah sangat cukup; tidak ada kewajiban.",
@@ -4054,7 +4115,9 @@
         "sv": "Service ingår. Att avrunda uppåt eller ge cirka 5-10% för god service är gott nog; det finns ingen skyldighet.",
         "pl": "Obsługa jest wliczona w cenę. Zaokrąglenie kwoty lub około 5–10% za dobrą obsługę w zupełności wystarczy; nie ma takiego obowiązku.",
         "tl": "Kasama ang serbisyo. Sapat na ang pag-round up o mga 5-10% para sa magandang serbisyo; walang obligasyon.",
-        "no": "Service er inkludert. Å runde opp eller gi rundt 5–10 % for god service er mer enn nok; det er ingen forpliktelse."
+        "no": "Service er inkludert. Å runde opp eller gi rundt 5–10 % for god service er mer enn nok; det er ingen forpliktelse.",
+        "da": "Service er inkluderet. At runde op eller give ca. 5-10% for god service er rigeligt; der er ingen forpligtelse.",
+        "fa": "خدمات شامل می‌شود. گرد کردن مبلغ یا حدود ۵ تا ۱۰ درصد برای خدمات خوب کافی است؛ هیچ الزامی وجود ندارد."
       }
     },
     {
@@ -4075,7 +4138,9 @@
         "sv": "Gratulera alla",
         "pl": "Pogratuluj wszystkim",
         "tl": "Batiin ang lahat",
-        "no": "Gratuler alle"
+        "no": "Gratuler alle",
+        "da": "Tillyk alle",
+        "fa": "به همه تبریک بگو"
       },
       "gl2": {
         "id": "Di pesta ulang tahun, Anda mengucapkan selamat kepada semua orang yang hadir, bukan hanya kepada yang berulang tahun: 'Gefeliciteerd!'",
@@ -4092,7 +4157,9 @@
         "sv": "På ett födelsedagskalas gratulerar man alla närvarande, inte bara födelsedagsbarnet: \"Gefeliciteerd!\"",
         "pl": "Na przyjęciu urodzinowym gratulujesz wszystkim obecnym, nie tylko solenizantowi: 'Gefeliciteerd!'",
         "tl": "Sa isang birthday party, binabati mo ang lahat ng naroroon, hindi lang ang may kaarawan: 'Gefeliciteerd!'",
-        "no": "I bursdagsselskaper gratulerer man alle som er til stede, ikke bare bursdagsbarnet: 'Gefeliciteerd!'"
+        "no": "I bursdagsselskaper gratulerer man alle som er til stede, ikke bare bursdagsbarnet: 'Gefeliciteerd!'",
+        "da": "Til en fødselsdagsfest lykønsker du alle tilstedeværende, ikke kun fødselaren: 'Gefeliciteerd!'",
+        "fa": "در یک جشن تولد به همه حاضران تبریک می‌گویید، نه فقط به فردی که تولدش است: «Gefeliciteerd!»"
       }
     },
     {
@@ -4113,7 +4180,9 @@
         "sv": "Gezelligheid",
         "pl": "Gezelligheid",
         "tl": "Gezelligheid",
-        "no": "Gezelligheid"
+        "no": "Gezelligheid",
+        "da": "Gezelligheid",
+        "fa": "خِزِلیخ‌هایت (صمیمیت و راحتی)"
       },
       "gl2": {
         "id": "'Gezellig' — kebersamaan yang nyaman dan hangat — adalah inti dari kehidupan sosial masyarakat Belanda, tanpa padanan kata yang persis dalam bahasa lain.",
@@ -4131,7 +4200,9 @@
         "pl": "'Gezellig' — przytulna, ciepła wspólnota — to serce holenderskiego życia towarzyskiego, bez dokładnego angielskiego odpowiednika.",
         "tl": "Ang 'Gezellig' — komportable at mainit na pagsasama — ang puso ng buhay-panlipunan ng mga Dutch, at walang eksaktong katumbas sa Ingles.",
         "no": "'Gezellig' – koselig, varmt samvær – er hjertet av nederlandsk sosialt liv, uten en eksakt engelsk ekvivalent.",
-        "da": "'Gezellig' — hyggelig, varm samvær — er hjertet af det hollandske sociale liv, uden en præcis engelsk ækvivalent."
+        "da": "'Gezellig' — hyggelig, varm samvær — er hjertet af det hollandske sociale liv, uden en præcis engelsk ækvivalent.",
+        "fa": "«خزلیک» — صمیمیت گرم و دلنشین — قلب زندگی اجتماعی هلندی است و معادل دقیقی در انگلیسی ندارد.",
+        "fi": "'Gezellig' — kodikas, lämmin yhdessäolo — on hollantilaisen sosiaalisen elämän sydän, jolla ei ole tarkkaa englanninkielistä vastinetta."
       }
     }
   ],
@@ -4156,7 +4227,9 @@
         "sv": "Båda är ett strupigt 'kh'-ljud som skrapas i halsen – det typiska nederländska ljudet. Mjukare i söder.",
         "pl": "Obie to gardłowe „kh” wydobywane z tyłu gardła — charakterystyczny holenderski dźwięk. Na południu łagodniejsze.",
         "tl": "Parehong malalim na 'kh' na kinakaskas sa likod ng lalamunan — ang tatak ng tunog ng Dutch. Mas malambot sa timog.",
-        "no": "Begge er en strupelyd 'kh' bakerst i halsen – den typiske nederlandske lyden. Mykere i sør."
+        "no": "Begge er en strupelyd 'kh' bakerst i halsen – den typiske nederlandske lyden. Mykere i sør.",
+        "da": "Begge er en guttural 'kh' skrabet bagest i halsen — den karakteristiske hollandske lyd. Blødere i syd.",
+        "fa": "هر دو صدای 'خ' حلقی دارند که از ته گلو خراشیده می‌شود — صدای خاص هلندی. در جنوب نرم‌تر است."
       }
     },
     {
@@ -4180,7 +4253,9 @@
         "pl": "Trudny dyftong: zaokrąglij usta i wymawiaj ciemne 'ow/oy' z tyłu ust.",
         "tl": "Isang mapanlinlang na diphthong: ibilog ang labi at bigkasin ang isang madilim na 'ow/oy' mula sa likod ng bibig.",
         "no": "En vanskelig diftong: rund leppene og si en mørk 'ow/oy' fra baksiden av munnen.",
-        "da": "En drilsk diftong: rund læberne og sig en mørk 'ow/oy' fra den bagerste del af munden."
+        "da": "En drilsk diftong: rund læberne og sig en mørk 'ow/oy' fra den bagerste del af munden.",
+        "fa": "یک واکه مرکب دشوار: لب‌هایتان را گرد کنید و یک «او/اُی» تیره از انتهای دهان بگویید.",
+        "fi": "Hankala diftongi: pyöristä huulet ja sano tumma 'ow/oy' suun takaosasta."
       }
     },
     {
@@ -4203,7 +4278,9 @@
         "sv": "Båda stavningarna låter likadant – som engelskans 'ay' dragande åt 'eye'.",
         "pl": "Obie pisownie brzmią tak samo — jak angielskie „ay” z tendencją do „eye”.",
         "tl": "Parehong baybay ay pareho ang tunog — tulad ng 'ay' sa Ingles na papunta sa 'ai'.",
-        "no": "Begge stavemåter høres like ut – som engelsk 'ay' som lener seg mot 'eye'."
+        "no": "Begge stavemåter høres like ut – som engelsk 'ay' som lener seg mot 'eye'.",
+        "da": "Begge stavemåder lyder ens — som engelsk 'ay', der læner sig mod 'eye'.",
+        "fa": "هر دو املا یکسان تلفظ می‌شوند — شبیه 'ay' انگلیسی که به سمت 'eye' متمایل است."
       }
     },
     {
@@ -4226,7 +4303,9 @@
         "sv": "Som 'oo' i 'boot'.",
         "pl": "Jak 'u' w 'but'.",
         "tl": "Tulad ng 'oo' sa 'boot'.",
-        "no": "Som 'oo' i 'boot'."
+        "no": "Som 'oo' i 'boot'.",
+        "da": "Som 'oo' i 'boot'.",
+        "fa": "مانند 'او' در 'boot'."
       }
     },
     {
@@ -4249,7 +4328,9 @@
         "sv": "Som 'u' i brittiska 'fur' — ett rundat 'ur'.",
         "pl": "Jak 'u' w brytyjskim 'fur' — zaokrąglone 'ur'.",
         "tl": "Tulad ng 'u' sa British 'fur' — isang bilugang 'ur'.",
-        "no": "Som 'u' i britisk 'fur' — en avrundet 'ur'."
+        "no": "Som 'u' i britisk 'fur' — en avrundet 'ur'.",
+        "da": "Som 'u' i britisk 'fur' — et rundet 'ur'.",
+        "fa": "مانند 'اِر' در 'fur' بریتانیایی — یک 'اِر' گرد."
       }
     },
     {
@@ -4273,7 +4354,9 @@
         "pl": "Ciasne 'ew' — wymawiaj 'ee' z zaokrąglonymi ustami.",
         "tl": "Isang masikip na 'ew' — bigkasin ang 'ee' nang nakabilog ang labi.",
         "no": "En stram 'ew' — si 'ee' med leppene rundet.",
-        "da": "En stram 'ew' — sig 'ee' med læberne afrundede."
+        "da": "En stram 'ew' — sig 'ee' med læberne afrundede.",
+        "fa": "صدای «او» سفت — «ای» را با لب‌های گرد بگویید.",
+        "fi": "Tiukka 'ew' — sano 'ee' huulet pyöristettyinä."
       }
     },
     {
@@ -4297,7 +4380,9 @@
         "pl": "Miękkie 'v', lżejsze niż angielskie 'w'.",
         "tl": "Isang mahinang 'v', mas magaan kaysa sa 'w' sa Ingles.",
         "no": "En myk 'v', lettere enn en engelsk 'w'.",
-        "da": "En blød 'v', lettere end en engelsk 'w'."
+        "da": "En blød 'v', lettere end en engelsk 'w'.",
+        "fa": "صدای «و» نرم، سبک‌تر از «w» انگلیسی.",
+        "fi": "Pehmeä 'v', kevyempi kuin englannin w."
       }
     },
     {
@@ -4320,7 +4405,9 @@
         "sv": "Mjukare än på engelska i början av ett ord; v tenderar mot 'f'.",
         "pl": "Słabsze niż w języku angielskim na początku słowa; „v” zbliża się do „f”.",
         "tl": "Mas malambot kaysa sa English sa simula ng salita; ang 'v' ay lumalapit sa 'f'.",
-        "no": "Mykere enn på engelsk i starten av et ord; v glir mot «f»."
+        "no": "Mykere enn på engelsk i starten av et ord; v glir mot «f».",
+        "da": "Blødere end på engelsk i starten af et ord; v bevæger sig mod 'f'.",
+        "fa": "در ابتدای کلمه نرم‌تر از انگلیسی است؛ «v» به سمت «f» متمایل می‌شود."
       }
     },
     {
@@ -4343,7 +4430,9 @@
         "sv": "Ett \"s\" följt av det strupiga \"kh\"-ljudet: \"s-kh\".",
         "pl": "„s” następuje po gardłowym „kh”: „s-kh”.",
         "tl": "Isang 's' na sinusundan ng tunog sa lalamunan na 'kh': 's-kh'.",
-        "no": "En 's' etterfulgt av den raspende halslyden 'kh': 's-kh'."
+        "no": "En 's' etterfulgt av den raspende halslyden 'kh': 's-kh'.",
+        "da": "Et 's' efterfulgt af den strubelydende 'kh': 's-kh'.",
+        "fa": "یک «s» که به دنبال آن «kh» حلقی می‌آید: «س‌خ»."
       }
     },
     {
@@ -4366,7 +4455,9 @@
         "sv": "Ändelsen -n tappas oftast i tal, så -en låter bara som 'uh'.",
         "pl": "Końcówka -n jest zwykle pomijana w mowie, więc -en brzmi po prostu jak „uh”.",
         "tl": "Ang -n ay karaniwang tinatanggal sa pagsasalita, kaya ang -en ay parang 'uh' lang.",
-        "no": "Endelsen -n faller vanligvis bort i talemål, så -en høres bare ut som en svak vokal («uh»)."
+        "no": "Endelsen -n faller vanligvis bort i talemål, så -en høres bare ut som en svak vokal («uh»).",
+        "da": "-n udelades normalt i tale, så -en lyder bare som 'øh'.",
+        "fa": "-n معمولاً در گفتار حذف می‌شود، بنابراین -en فقط شبیه \"uh\" به نظر می‌رسد."
       }
     },
     {
@@ -4389,7 +4480,10 @@
         "sv": "Dubbla vokaler (aa, ee, oo) är långa; enkla vokaler är korta.",
         "pl": "Podwójne samogłoski (aa, ee, oo) są długie; pojedyncze samogłoski są krótkie.",
         "tl": "Ang mga dobleng patinig (aa, ee, oo) ay mahaba; ang mga isahang patinig ay maikli.",
-        "no": "Doble vokaler (aa, ee, oo) er lange; enkle vokaler er korte."
+        "no": "Doble vokaler (aa, ee, oo) er lange; enkle vokaler er korte.",
+        "da": "Dobbeltvokaler (aa, ee, oo) er lange; enkeltvokaler er korte.",
+        "fa": "مصوتهای دوگانه (aa, ee, oo) کشیده هستند؛ مصوتهای تکی کوتاه هستند.",
+        "fi": "Kaksoisvokaalit (aa, ee, oo) ovat pitkiä; yksittäiset vokaalit ovat lyhyitä."
       }
     }
   ],
@@ -4415,7 +4509,9 @@
         "sv": "de / het",
         "pl": "de / het",
         "tl": "de / het",
-        "no": "de / het"
+        "no": "de / het",
+        "da": "de / het",
+        "fa": "de / het"
       },
       "gl2": {
         "id": "'the' bisa berupa 'de' (sebagian besar kata benda) atau 'het' (netral). Pelajari setiap kata benda beserta artikelnya — de man, het huis.",
@@ -4433,7 +4529,9 @@
         "pl": "'the' to albo 'de' (większość rzeczowników), albo 'het' (rodzaj nijaki). Naucz się każdego rzeczownika z jego rodzajnikiem — de man, het huis.",
         "tl": "Ang 'the' ay maaaring 'de' (karamihan sa mga pangngalan) o 'het' (neuter). Alamin ang bawat pangngalan kasama ang artikulo nito — de man, het huis.",
         "no": "'Den/det' er enten 'de' (de fleste substantiver) eller 'het' (intetkjønn). Lær hvert substantiv med sin artikkel – de man, het huis.",
-        "da": "'den' er enten 'de' (de fleste navneord) eller 'het' (intetkøn). Lær hvert navneord med dets artikel — de mand, het huis."
+        "da": "'den' er enten 'de' (de fleste navneord) eller 'het' (intetkøn). Lær hvert navneord med dets artikel — de mand, het huis.",
+        "fa": "«the» یا «de» (اکثر اسم‌ها) یا «het» (خنثی) است. هر اسم را با حرف تعریف آن یاد بگیرید — de man, het huis.",
+        "fi": "'the' on joko 'de' (useimmat substantiivit) tai 'het' (neutri). Opi jokainen substantiivi sen artikkelin kanssa — de man, het huis."
       }
     },
     {
@@ -4456,7 +4554,9 @@
         "sv": "een",
         "pl": "een",
         "tl": "een",
-        "no": "een"
+        "no": "een",
+        "da": "een",
+        "fa": "een"
       },
       "gl2": {
         "id": "'a / an' adalah 'een', diucapkan tanpa penekanan sebagai 'un'. Angka 'satu' dieja sama tetapi ditekan sebagai 'ayn'.",
@@ -4474,7 +4574,9 @@
         "pl": "'a / an' to 'een', wymawiane bez akcentu jako 'un'. Liczba 'jeden' pisana jest tak samo, ale akcentowana jako 'ayn'.",
         "tl": "Ang 'a / an' ay 'een', na binibigkas nang walang diin bilang 'un'. Ang numerong 'isa' ay pareho ang baybay ngunit may diin na 'ayn'.",
         "no": "'En / et' er 'een', uttalt ubetont som 'un'. Tallet 'én' staves likt, men uttales betont 'ayn'.",
-        "da": "'en / et' er 'een', udtalt uden tryk som 'un'. Tallet 'en' er stavet ens, men med tryk 'ayn'."
+        "da": "'en / et' er 'een', udtalt uden tryk som 'un'. Tallet 'en' er stavet ens, men med tryk 'ayn'.",
+        "fa": "«a / an» به صورت «een» است که بدون تأکید «un» تلفظ می‌شود. عدد «یک» به همین شکل نوشته می‌شود اما با تأکید «ayn» تلفظ می‌شود.",
+        "fi": "'a / an' on 'een', lausutaan painottomana 'un'. Luku 'yksi' kirjoitetaan samoin, mutta painotetaan 'ayn'."
       }
     },
     {
@@ -4497,7 +4599,9 @@
         "sv": "Verb kommer som andra",
         "pl": "Czasownik na drugim miejscu",
         "tl": "Pangalawa ang pandiwa",
-        "no": "Verbet kommer på andre plass"
+        "no": "Verbet kommer på andre plass",
+        "da": "Verbum kommer som nummer to",
+        "fa": "فعل دوم می‌آید."
       },
       "gl2": {
         "id": "Dalam kalimat pernyataan biasa, kata kerja adalah elemen kedua; bagian kalimat lainnya menyesuaikan di sekitarnya.",
@@ -4514,7 +4618,9 @@
         "sv": "I ett vanligt påstående kommer verbet på andra plats; resten av orden flyttas runt det.",
         "pl": "W normalnym zdaniu orzeczenie jest drugim elementem; reszta przestawia się wokół niego.",
         "tl": "Sa normal na pahayag, ang pandiwa ay palaging ang ikalawang elemento; ang iba ay nag-aayos sa paligid nito.",
-        "no": "I en vanlig fortellende setning er verbet det andre leddet; resten av setningen omorganiseres rundt det."
+        "no": "I en vanlig fortellende setning er verbet det andre leddet; resten av setningen omorganiseres rundt det.",
+        "da": "I en normal sætning er verbet det andet element; resten omarrangeres omkring det.",
+        "fa": "در یک جمله عادی فعل عنصر دوم است؛ بقیه اطراف آن بازآرایی می‌شوند."
       }
     },
     {
@@ -4537,7 +4643,9 @@
         "sv": "Verb till slutet",
         "pl": "Czasownik na koniec",
         "tl": "Pandiwa sa dulo",
-        "no": "Verbet til slutt"
+        "no": "Verbet til slutt",
+        "da": "Verbum til sidst",
+        "fa": "فعل به آخر."
       },
       "gl2": {
         "id": "Dalam anak kalimat (setelah omdat, dat, als...), kata kerja berpindah ke bagian paling akhir.",
@@ -4554,7 +4662,9 @@
         "sv": "I en bisats (efter omdat, dat, als...) hoppar verbet längst bak.",
         "pl": "W zdaniu podrzędnym (po omdat, dat, als...) czasownik przeskakuje na sam koniec.",
         "tl": "Sa isang sugnay (pagkatapos ng omdat, dat, als...) ang pandiwa ay lumulukso sa pinakadulo.",
-        "no": "I en leddsetning (etter omdat, dat, als...) hopper verbet helt til slutt."
+        "no": "I en leddsetning (etter omdat, dat, als...) hopper verbet helt til slutt.",
+        "da": "I en bisætning (efter omdat, dat, als...) hopper verbet helt til sidst.",
+        "fa": "در یک جمله فرعی (بعد از omdat، dat، als...) فعل به انتهای جمله می‌رود."
       }
     },
     {
@@ -4577,7 +4687,9 @@
         "sv": "Plural -en / -s",
         "pl": "Liczba mnoga -en / -s",
         "tl": "Mga maramihan -en / -s",
-        "no": "Flertall -en / -s"
+        "no": "Flertall -en / -s",
+        "da": "Flertal -en / -s",
+        "fa": "جمع‌ها -en / -s"
       },
       "gl2": {
         "id": "Sebagian besar bentuk jamak ditambahkan -en; banyak yang ditambahkan -s (terutama setelah -el, -er, -en).",
@@ -4594,7 +4706,9 @@
         "sv": "De flesta plural lägger till -en; många lägger till -s (särskilt efter -el, -er, -en).",
         "pl": "Większość liczby mnogiej dodaje -en; wiele dodaje -s (zwłaszcza po -el, -er, -en).",
         "tl": "Karamihan sa mga pangmaramihan ay nagdaragdag ng -en; marami ang nagdaragdag ng -s (lalo na pagkatapos ng -el, -er, -en).",
-        "no": "De fleste flertallsformer får -en; mange får -s (spesielt etter -el, -er, -en)."
+        "no": "De fleste flertallsformer får -en; mange får -s (spesielt etter -el, -er, -en).",
+        "da": "De fleste flertal tilføjer -en; mange tilføjer -s (især efter -el, -er, -en).",
+        "fa": "بیشتر جمع‌ها -en می‌گیرند؛ بسیاری -s می‌گیرند (به خصوص بعد از -el, -er, -en)."
       }
     },
     {
@@ -4617,7 +4731,10 @@
         "sv": "Diminutiv -je",
         "pl": "Zdrobnienie -je",
         "tl": "Diminutive -je",
-        "no": "Diminutiv -je"
+        "no": "Diminutiv -je",
+        "da": "Diminutiv -je",
+        "fa": "کاهنده -je",
+        "fi": "Diminutiivi -je"
       },
       "gl2": {
         "id": "Menambahkan akhiran -je membuat suatu benda terkesan kecil atau lucu — dan kata tersebut akan selalu menjadi kata berartikel 'het'.",
@@ -4635,7 +4752,9 @@
         "pl": "Dodanie -je sprawia, że rzecz staje się mała lub urocza — a słowo zawsze staje się słowem 'het'.",
         "tl": "Ang pagdaragdag ng -je ay nagpapaliit o nagpapakyut sa isang bagay — at ang salita ay laging nagiging 'het' word.",
         "no": "Å legge til -je gjør en ting liten eller søt — og ordet blir alltid et 'het'-ord.",
-        "da": "Tilføjelse af -je gør en ting lille eller sød — og ordet bliver altid et 'het'-ord."
+        "da": "Tilføjelse af -je gør en ting lille eller sød — og ordet bliver altid et 'het'-ord.",
+        "fa": "اضافه کردن -je یک چیز را کوچک یا بامزه می‌کند — و کلمه همیشه به یک کلمه «het» تبدیل می‌شود.",
+        "fi": "Lisäämällä -je tehdään asiasta pieni tai söpö — ja sanasta tulee aina 'het'-sana."
       }
     },
     {
@@ -4662,7 +4781,9 @@
         "sv": "Possessiv",
         "pl": "Zaimki dzierżawcze",
         "tl": "Mga panghalip na nagmamay-ari",
-        "no": "Possessiver"
+        "no": "Possessiver",
+        "da": "Ejefald",
+        "fa": "مالکیت‌ها"
       },
       "gl2": {
         "id": "mijn (saya), jouw/je (Anda/kamu), zijn (dia - lk), haar (dia - pr), ons/onze (kami/kita).",
@@ -4679,7 +4800,9 @@
         "sv": "mijn (min), jouw/je (din), zijn (hans), haar (hennes), ons/onze (vår).",
         "pl": "mijn (mój), jouw/je (twój), zijn (jego), haar (jej), ons/onze (nasz).",
         "tl": "mijn (aking), jouw/je (iyong), zijn (kanyang), haar (kanyang), ons/onze (ating).",
-        "no": "mijn (min), jouw/je (din), zijn (hans), haar (hennes), ons/onze (vår)."
+        "no": "mijn (min), jouw/je (din), zijn (hans), haar (hennes), ons/onze (vår).",
+        "da": "mijn (min), jouw/je (din), zijn (hans), haar (hendes), ons/onze (vores).",
+        "fa": "mijn (مال من), jouw/je (مال تو), zijn (مال او مذکر), haar (مال او مونث), ons/onze (مال ما)."
       }
     },
     {
@@ -4702,7 +4825,9 @@
         "sv": "niet vs geen",
         "pl": "niet vs geen",
         "tl": "niet vs geen",
-        "no": "niet vs geen"
+        "no": "niet vs geen",
+        "da": "niet vs geen",
+        "fa": "niet در مقابل geen"
       },
       "gl2": {
         "id": "'niet' menegasikan kata kerja atau kata sifat; 'geen' menegasikan kata benda (tidak ada / bukan).",
@@ -4720,7 +4845,9 @@
         "pl": "'niet' neguje czasownik lub przymiotnik; 'geen' neguje rzeczownik (nie / żaden).",
         "tl": "Ipinapawalang-bisa ng 'niet' ang pandiwa o pang-uri; ipinapawalang-bisa naman ng 'geen' ang pangngalan (hindi / walang).",
         "no": "'niet' negerer et verb eller adjektiv; 'geen' negerer et substantiv (ingen / ikke en).",
-        "da": "'niet' negerer et verbum eller adjektiv; 'geen' negerer et navneord (ingen / ikke en)."
+        "da": "'niet' negerer et verbum eller adjektiv; 'geen' negerer et navneord (ingen / ikke en).",
+        "fa": "«niet» یک فعل یا صفت را منفی می‌کند؛ «geen» یک اسم را منفی می‌کند (نه / نه یک).",
+        "fi": "'niet' kieltää verbin tai adjektiivin; 'geen' kieltää substantiivin (ei / ei mikään)."
       }
     },
     {
@@ -4743,7 +4870,9 @@
         "sv": "Modal skickar verbet till slutet",
         "pl": "Czasownik modalny przesuwa czasownik na koniec",
         "tl": "Ang modal ay naglalagay ng pandiwa sa dulo",
-        "no": "Modalt hjelpeverb sender verbet til slutten"
+        "no": "Modalt hjelpeverb sender verbet til slutten",
+        "da": "Modalverbum sender verbet til sidst",
+        "fa": "فعل کمکی، فعل اصلی را به آخر جمله می‌فرستد."
       },
       "gl2": {
         "id": "Kata kerja bantu (kan, wil, moet, mag) mendorong kata kerja utama ke akhir kalimat sebagai infinitif.",
@@ -4760,7 +4889,9 @@
         "sv": "Hjälpverb (kan, wil, moet, mag) flyttar huvudverbet till slutet som en infinitiv.",
         "pl": "Czasowniki modalne (kan, wil, moet, mag) przesuwają główny czasownik na koniec jako bezokolicznik.",
         "tl": "Ang mga modal (kan, wil, moet, mag) ay nagtutulak sa pangunahing pandiwa sa dulo bilang isang pandiwari.",
-        "no": "Modale hjelpeverb (kan, wil, moet, mag) skyver hovedverbet til slutten som en infinitiv."
+        "no": "Modale hjelpeverb (kan, wil, moet, mag) skyver hovedverbet til slutten som en infinitiv.",
+        "da": "Modalverber (kan, wil, moet, mag) skubber hovedverbet til sidst som en infinitiv.",
+        "fa": "افعال کمکی (kan, wil, moet, mag) فعل اصلی را به صورت مصدر به آخر جمله می‌فرستند."
       }
     },
     {
@@ -4784,7 +4915,9 @@
         "pl": "Przymiotnik + e",
         "tl": "Pang-uri + e",
         "no": "Adjektiv + e",
-        "da": "Adjektiv + e"
+        "da": "Adjektiv + e",
+        "fa": "صفت + e",
+        "fi": "Adjektiivi + e"
       },
       "gl2": {
         "id": "Kata sifat sebelum kata benda biasanya mendapat tambahan -e, kecuali untuk kata bergender 'het' yang diawali dengan 'een'.",
@@ -4801,7 +4934,9 @@
         "sv": "Ett adjektiv före ett substantiv får vanligtvis ändelsen -e, utom vid ett \"het\"-ord med \"een\".",
         "pl": "Przymiotnik przed rzeczownikiem zazwyczaj dodaje -e, z wyjątkiem słowa 'het' z 'een'.",
         "tl": "Ang pang-uri bago ang pangngalan ay karaniwang nagdaragdag ng -e, maliban sa salitang 'het' na may 'een'.",
-        "no": "Et adjektiv foran et substantiv får vanligvis endelsen -e, unntatt ved et 'het'-ord med 'een'."
+        "no": "Et adjektiv foran et substantiv får vanligvis endelsen -e, unntatt ved et 'het'-ord med 'een'.",
+        "da": "Et adjektiv før et substantiv tilføjer normalt -e, undtagen et 'het'-ord med 'een'.",
+        "fa": "یک صفت قبل از اسم معمولاً -e می‌گیرد، به جز کلمات «het» با «een»."
       }
     }
   ],
@@ -4950,7 +5085,7 @@
         "vi": "Tôi đồng ý",
         "no": "Jeg er enig",
         "da": "Jeg er enig",
-        "fa": "موافقم",
+        "fa": "من موافقم",
         "fi": "Olen samaa mieltä",
         "uk": "Я погоджуюся",
         "cs": "Souhlasím",
@@ -4989,7 +5124,7 @@
         "vi": "Tôi không biết",
         "no": "Jeg vet ikke",
         "da": "Jeg ved det ikke",
-        "fa": "من نمی‌دانم",
+        "fa": "نمی‌دانم",
         "fi": "En tiedä",
         "uk": "Я не знаю",
         "cs": "Nevím",
@@ -5027,8 +5162,8 @@
         "tr": "Sanırım",
         "vi": "Tôi nghĩ vậy",
         "no": "Jeg tror det",
-        "da": "Jeg tror det",
-        "fa": "من اینطور فکر می‌کنم",
+        "da": "Det tror jeg",
+        "fa": "فکر می‌کنم",
         "fi": "Mielestäni niin",
         "uk": "Я так думаю",
         "cs": "Myslím, že ano",
@@ -5066,7 +5201,7 @@
         "tr": "Duruma göre değişir",
         "vi": "Tùy thuộc",
         "no": "Det kommer an på",
-        "da": "Det afhænger",
+        "da": "Det kommer an på",
         "fa": "بستگی دارد",
         "fi": "Se riippuu",
         "uk": "Це залежить",
@@ -5105,7 +5240,7 @@
         "tr": "Yaklaşık olarak / aşağı yukarı",
         "vi": "Khoảng / xấp xỉ",
         "no": "Omtrent / mer eller mindre",
-        "da": "Omtrent / mere eller mindre",
+        "da": "Cirka / mere eller mindre",
         "fa": "تقریباً / کم و بیش",
         "fi": "Karkeasti / enemmän tai vähemmän",
         "uk": "Приблизно / більш-менш",
@@ -5183,8 +5318,8 @@
         "tr": "Boş ver / Sorun değil",
         "vi": "Không có gì / ổn rồi",
         "no": "Glem det / det går bra",
-        "da": "Ligegyldigt / det er okay",
-        "fa": "مهم نیست / اشکالی نداره",
+        "da": "Glem det / det er i orden",
+        "fa": "بی‌خیال / اشکالی ندارد",
         "fi": "Ei hätää / se on okei",
         "uk": "Неважливо / все гаразд",
         "cs": "Nevadí / je to v pořádku",
@@ -5222,7 +5357,7 @@
         "tr": "Ne ayıp.",
         "vi": "Thật đáng tiếc",
         "no": "Så synd",
-        "da": "Sikke en skam",
+        "da": "Hvor er det en skam",
         "fa": "چه شرم‌آور.",
         "fi": "Mikä sääli",
         "uk": "Який сором.",
@@ -5261,8 +5396,8 @@
         "tr": "Harika!",
         "vi": "Tuyệt vời!",
         "no": "Kjempebra!",
-        "da": "Stor!",
-        "fa": "عالیه!",
+        "da": "Fantastisk!",
+        "fa": "عالی!",
         "fi": "Hienoa!",
         "uk": "Чудово!",
         "cs": "Velký!",
@@ -5301,7 +5436,7 @@
         "vi": "Chúc may mắn",
         "no": "Lykke til",
         "da": "Held og lykke",
-        "fa": "موفق باشید",
+        "fa": "موفق باشی",
         "fi": "Onnea",
         "uk": "Удачі!",
         "cs": "Hodně štěstí",
@@ -5378,8 +5513,8 @@
         "tr": "Hoş geldiniz.",
         "vi": "Chào mừng",
         "no": "Velkommen",
-        "da": "Velkomst",
-        "fa": "خوش آمدید",
+        "da": "Velkommen",
+        "fa": "خوش آمدید.",
         "fi": "Tervetuloa",
         "uk": "Ласкаво просимо",
         "cs": "Vítejte",
@@ -5418,7 +5553,7 @@
         "vi": "Có chuyện gì vậy?",
         "no": "Hva er i veien?",
         "da": "Hvad er der galt?",
-        "fa": "چه اشکالی دارد؟",
+        "fa": "چه مشکلی پیش آمده؟",
         "fi": "Mikä on vialla?",
         "uk": "Що не так?",
         "cs": "Co je špatně?",
@@ -5495,7 +5630,7 @@
         "tr": "Tamam / Pekala",
         "vi": "OK / Được rồi",
         "no": "OK / Greit",
-        "da": "Okay / Alright",
+        "da": "OK / I orden",
         "fa": "باشه / بسیار خب",
         "fi": "Okei / Selvä",
         "uk": "Гаразд / Добре",
@@ -5612,7 +5747,7 @@
         "tr": "Sakin ol",
         "vi": "Bình tĩnh lại",
         "no": "Ro deg ned",
-        "da": "Rolig ned",
+        "da": "Fald ned",
         "fa": "آرام باش",
         "fi": "Rauhoittua",
         "uk": "Заспокойся",
@@ -5729,8 +5864,8 @@
         "tr": "Rica ederim",
         "vi": "Không có gì",
         "no": "Bare hyggelig",
-        "da": "Velbekomme",
-        "fa": "خواهش می‌کنم.",
+        "da": "Selv tak",
+        "fa": "خواهش می‌کنم",
         "fi": "Ole hyvä",
         "uk": "Будь ласка",
         "cs": "Není zač",
@@ -5801,7 +5936,9 @@
         "sv": "Läget? / hur går det?",
         "pl": "Co tam? / Jak leci?",
         "tl": "Kumusta? / Paano ang takbo?",
-        "no": "Hva skjer? / hvordan går det?"
+        "no": "Hva skjer? / hvordan går det?",
+        "da": "Hvad så? / Hvordan går det?",
+        "fa": "چه خبر؟ / چطور پیش می‌رود؟"
       }
     },
     {
@@ -5824,7 +5961,9 @@
         "sv": "Vem bryr sig! / strunt samma",
         "pl": "Kogo to obchodzi! / Obojętnie",
         "tl": "Sino'ng may pakialam! / Bahala na!",
-        "no": "Hvem bryr seg! / samme det"
+        "no": "Hvem bryr seg! / samme det",
+        "da": "Hvem rager det! / lige meget",
+        "fa": "کی اهمیت میده! / هرچی!"
       }
     },
     {
@@ -5848,7 +5987,9 @@
         "pl": "Zachowuj się normalnie! / Uspokój się!",
         "tl": "Kumilos nang normal! / Kumalma ka",
         "no": "Oppfør deg normalt! / ro deg ned",
-        "da": "Opfør dig normalt! / fald ned"
+        "da": "Opfør dig normalt! / fald ned",
+        "fa": "عادی باش! / آرام باش",
+        "fi": "Toimi normaalisti! / Rauhoitu"
       }
     },
     {
@@ -5871,7 +6012,9 @@
         "sv": "Skit också!",
         "pl": "Cholera!",
         "tl": "Lintik!",
-        "no": "Søren heller!"
+        "no": "Søren heller!",
+        "da": "For pokker!",
+        "fa": "لعنتی!"
       }
     },
     {
@@ -5894,7 +6037,9 @@
         "sv": "Skit också / skit",
         "pl": "Cholera / Gówno",
         "tl": "Lintik / Tanga",
-        "no": "Søren / dritt"
+        "no": "Søren / dritt",
+        "da": "For pokker / lort",
+        "fa": "لعنت / مزخرف"
       }
     }
   ],
@@ -5925,8 +6070,8 @@
         "tr": "Ne kadar?",
         "vi": "Bao nhiêu tiền?",
         "no": "Hvor mye koster det?",
-        "da": "Hvor meget er det?",
-        "fa": "قیمتش چقدره؟",
+        "da": "Hvor meget koster det?",
+        "fa": "قیمتش چقدر است؟",
         "fi": "Paljonko se maksaa?",
         "uk": "Скільки це коштує?",
         "cs": "Kolik to stojí?",
@@ -6004,7 +6149,7 @@
         "vi": "Ở đâu...?",
         "no": "Hvor er...?",
         "da": "Hvor er...?",
-        "fa": "کجاست...؟",
+        "fa": "... کجاست؟",
         "fi": "Missä on...?",
         "uk": "Де знаходиться...?",
         "cs": "Kde je...?",
@@ -6043,7 +6188,7 @@
         "vi": "Bạn có... không?",
         "no": "Har du...?",
         "da": "Har du...?",
-        "fa": "داری...؟",
+        "fa": "آیا شما دارید...؟",
         "fi": "Onko sinulla...?",
         "uk": "У вас є...?",
         "cs": "Máš...?",
@@ -6121,7 +6266,7 @@
         "vi": "Mấy giờ rồi?",
         "no": "Hva er klokken?",
         "da": "Hvad er klokken?",
-        "fa": "ساعت چنده؟",
+        "fa": "ساعت چند است؟",
         "fi": "Paljonko kello on?",
         "uk": "Котра година?",
         "cs": "Kolik je hodin?",
@@ -6160,7 +6305,7 @@
         "vi": "Tôi đi đến... bằng cách nào?",
         "no": "Hvordan kommer jeg meg til...?",
         "da": "Hvordan kommer jeg til...?",
-        "fa": "چطور به ... برسم؟",
+        "fa": "چطور می‌توانم به ... بروم؟",
         "fi": "Miten pääsen...?",
         "uk": "Як мені дістатися до...?",
         "cs": "Jak se dostanu k...?",
@@ -6198,8 +6343,8 @@
         "tr": "Uzak mı?",
         "vi": "Có xa không?",
         "no": "Er det langt?",
-        "da": "Er det langt væk?",
-        "fa": "دور است؟",
+        "da": "Er det langt?",
+        "fa": "آیا دور است؟",
         "fi": "Onko se kaukana?",
         "uk": "Чи далеко це?",
         "cs": "Je to daleko?",
@@ -6238,7 +6383,7 @@
         "vi": "Bạn có thể giúp tôi không?",
         "no": "Kan du hjelpe meg?",
         "da": "Kan du hjælpe mig?",
-        "fa": "میشه کمکم کنید؟",
+        "fa": "می‌توانی کمکم کنی؟",
         "fi": "Voitko auttaa minua?",
         "uk": "Чи можете ви мені допомогти?",
         "cs": "Můžete mi pomoct?",
@@ -6277,7 +6422,7 @@
         "vi": "Bạn có nói tiếng Anh không?",
         "no": "Snakker du engelsk?",
         "da": "Taler du engelsk?",
-        "fa": "آیا شما انگلیسی صحبت می‌کنید؟",
+        "fa": "آیا انگلیسی صحبت می‌کنید؟",
         "fi": "Puhutko englantia?",
         "uk": "Ви розмовляєте англійською?",
         "cs": "Mluvíte anglicky?",
@@ -6355,7 +6500,7 @@
         "vi": "Tính tiền?",
         "no": "Kan jeg få regningen?",
         "da": "Regningen, tak?",
-        "fa": "صورتحساب، لطفا؟",
+        "fa": "صورتحساب، لطفاً؟",
         "fi": "Lasku, kiitos?",
         "uk": "Рахунок, будь ласка?",
         "cs": "Účet, prosím?",
@@ -6394,7 +6539,7 @@
         "vi": "Tôi có thể thanh toán bằng thẻ không?",
         "no": "Kan jeg betale med kort?",
         "da": "Kan jeg betale med kort?",
-        "fa": "آیا می‌توانم با کارت پرداخت کنم؟",
+        "fa": "می‌توانم با کارت پرداخت کنم؟",
         "fi": "Voinko maksaa kortilla?",
         "uk": "Чи можу я сплатити карткою?",
         "cs": "Můžu platit kartou?",
@@ -6432,8 +6577,8 @@
         "tr": "Wi-fi var mı?",
         "vi": "Có wifi không?",
         "no": "Er det wifi?",
-        "da": "Er der Wi-Fi?",
-        "fa": "‏آیا Wi-Fi وجود دارد؟",
+        "da": "Er der wifi?",
+        "fa": "وای فای دارد؟",
         "fi": "Onko täällä Wi-Fi?",
         "uk": "Тут є Wi-Fi?",
         "cs": "Je tam wifi?",
@@ -6471,8 +6616,8 @@
         "tr": "Adınız ne?",
         "vi": "Bạn tên là gì?",
         "no": "Hva heter du?",
-        "da": "Hvad er dit navn?",
-        "fa": "اسمت چیه؟",
+        "da": "Hvad hedder du?",
+        "fa": "اسم شما چیست؟",
         "fi": "Mikä sinun nimesi on?",
         "uk": "Як тебе звати?",
         "cs": "Jak se jmenuješ?",
@@ -6511,7 +6656,7 @@
         "vi": "Bao nhiêu một đêm?",
         "no": "Hvor mye per natt?",
         "da": "Hvor meget pr. nat?",
-        "fa": "شبی چقدر؟",
+        "fa": "قیمت هر شب چقدر است؟",
         "fi": "Paljonko per yö?",
         "uk": "Скільки коштує за ніч?",
         "cs": "Kolik za noc?",
@@ -6589,7 +6734,7 @@
         "vi": "Bạn có thể chụp ảnh giúp tôi không?",
         "no": "Kan du ta et bilde?",
         "da": "Kan du tage et billede?",
-        "fa": "میشه عکس بذاری؟",
+        "fa": "می‌توانی یک عکس بگیری؟",
         "fi": "Voitko ottaa kuvan?",
         "uk": "Можете зробити фото?",
         "cs": "Můžeš to vyfotit?",
@@ -6627,8 +6772,8 @@
         "tr": "Ne tavsiye edersiniz?",
         "vi": "Bạn có gợi ý gì không?",
         "no": "Hva anbefaler du?",
-        "da": "Er der noget, du kan anbefale?",
-        "fa": "پیشنهاد شما چیست؟",
+        "da": "Hvad anbefaler du?",
+        "fa": "چه چیزی را توصیه می‌کنید؟",
         "fi": "Mitä suosittelette?",
         "uk": "Що ви порадите?",
         "cs": "Co byste mi doporučili?",
@@ -6666,8 +6811,8 @@
         "tr": "İsterim...",
         "vi": "Tôi muốn...",
         "no": "Jeg vil gjerne ha...",
-        "da": "Jeg ville gerne...",
-        "fa": "من دوست دارم...",
+        "da": "Jeg vil gerne have...",
+        "fa": "من می‌خواهم ...",
         "fi": "Haluaisin...",
         "uk": "Я б хотів/хотіла...",
         "cs": "Chtěl/a bych...",
@@ -6735,8 +6880,8 @@
       "tr": "Dolaşım / Ulaşım",
       "vi": "Đi lại / Di chuyển",
       "no": "Komme seg rundt",
-      "da": "Komme rundt",
-      "fa": "گشت و گذار",
+      "da": "At komme rundt",
+      "fa": "رفت و آمد",
       "fi": "Liikkuminen",
       "uk": "Пересування",
       "cs": "Doprava",
