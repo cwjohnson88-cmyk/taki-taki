@@ -1115,7 +1115,7 @@
         "no": "te",
         "da": "te",
         "fa": "چای",
-        "fi": "teetä",
+        "fi": "tee",
         "uk": "чай",
         "cs": "čaj",
         "ms": "teh",
@@ -1315,7 +1315,7 @@
         "no": "fisk",
         "da": "fisk",
         "fa": "ماهی",
-        "fi": "kalastaa",
+        "fi": "Kala",
         "uk": "риба",
         "cs": "ryba",
         "ms": "ikan",
@@ -1355,7 +1355,7 @@
         "no": "egg",
         "da": "æg",
         "fa": "تخم مرغ",
-        "fi": "muna",
+        "fi": "Muna",
         "uk": "яйце",
         "cs": "vejce",
         "ms": "telur",
@@ -1475,7 +1475,7 @@
         "no": "hvor?",
         "da": "hvor?",
         "fa": "کجا؟",
-        "fi": "jossa?",
+        "fi": "missä?",
         "uk": "де?",
         "cs": "kde?",
         "ms": "di mana?",
@@ -1515,7 +1515,7 @@
         "no": "toalett",
         "da": "toilet",
         "fa": "توالت / دستشویی",
-        "fi": "WC",
+        "fi": "vessa / WC",
         "uk": "туалет",
         "cs": "toaleta",
         "ms": "tandas",
@@ -1555,7 +1555,7 @@
         "no": "marked",
         "da": "marked",
         "fa": "بازار",
-        "fi": "markkinoida",
+        "fi": "markkinat / tori",
         "uk": "ринок",
         "cs": "trh",
         "ms": "pasaran",
@@ -1675,8 +1675,8 @@
         "no": "venstre",
         "da": "venstre",
         "fa": "چپ",
-        "fi": "vasemmalle",
-        "uk": "ліворуч",
+        "fi": "vasen",
+        "uk": "лівий",
         "cs": "vlevo",
         "ms": "kiri",
         "ur": "چھوڑ دیا",
@@ -1716,7 +1716,7 @@
         "da": "rigtigt",
         "fa": "راست / درست",
         "fi": "oikea",
-        "uk": "право",
+        "uk": "правий",
         "cs": "právo",
         "ms": "betul",
         "ur": "صحیح",
@@ -1956,7 +1956,7 @@
         "da": "i går",
         "fa": "دیروز",
         "fi": "eilen",
-        "uk": "вчора",
+        "uk": "учора",
         "cs": "včera",
         "ms": "semalam",
         "ur": "کل",
@@ -2035,7 +2035,7 @@
         "no": "dag",
         "da": "dag",
         "fa": "روز",
-        "fi": "päivä",
+        "fi": "Päivä",
         "uk": "день",
         "cs": "den",
         "ms": "hari",
@@ -2236,7 +2236,7 @@
         "da": "at komme",
         "fa": "آمدن",
         "fi": "tulla",
-        "uk": "прийти",
+        "uk": "приходити",
         "cs": "přijít",
         "ms": "akan datang",
         "ur": "آنے کے لیے",
@@ -2315,7 +2315,7 @@
         "no": "å ha",
         "da": "at have",
         "fa": "داشتن",
-        "fi": "olla",
+        "fi": "olla / omistaa",
         "uk": "мати",
         "cs": "mít",
         "ms": "untuk mempunyai",
@@ -2356,7 +2356,7 @@
         "da": "at købe",
         "fa": "خریدن",
         "fi": "ostaa",
-        "uk": "купити",
+        "uk": "купувати",
         "cs": "koupit",
         "ms": "untuk membeli",
         "ur": "خریدنے کے لئے",
@@ -2396,7 +2396,7 @@
         "da": "at se",
         "fa": "دیدن",
         "fi": "nähdä",
-        "uk": "побачити",
+        "uk": "бачити",
         "cs": "vidět",
         "ms": "untuk melihat",
         "ur": "دیکھنے کے لیے",
@@ -2435,7 +2435,7 @@
         "no": "hund",
         "da": "hund",
         "fa": "سگ",
-        "fi": "koira",
+        "fi": "Koira",
         "uk": "собака",
         "cs": "pes",
         "ms": "anjing",
@@ -2555,7 +2555,7 @@
         "no": "fisk",
         "da": "fisk",
         "fa": "ماهی",
-        "fi": "kalastaa",
+        "fi": "Kala",
         "uk": "риба",
         "cs": "ryba",
         "ms": "ikan",
@@ -2715,7 +2715,7 @@
         "no": "elefant",
         "da": "elefant",
         "fa": "فیل",
-        "fi": "norsu",
+        "fi": "Norsu",
         "uk": "слон",
         "cs": "slon",
         "ms": "gajah",
@@ -2795,7 +2795,7 @@
         "no": "politi",
         "da": "politi",
         "fa": "پلیس",
-        "fi": "valvoa",
+        "fi": "poliisi",
         "uk": "поліція",
         "cs": "POLICIE",
         "ms": "polis",
@@ -2836,7 +2836,7 @@
         "da": "apotek",
         "fa": "داروخانه",
         "fi": "apteekki",
-        "uk": "АПТЕКА",
+        "uk": "аптека",
         "cs": "LÉKÁRNA",
         "ms": "farmasi",
         "ur": "فارمیسی",
@@ -2915,7 +2915,7 @@
         "no": "marked",
         "da": "marked",
         "fa": "بازار",
-        "fi": "markkinoida",
+        "fi": "markkinat / tori",
         "uk": "ринок",
         "cs": "trh",
         "ms": "pasaran",
@@ -3069,7 +3069,9 @@
         "tl": "maganda / kaakit-akit",
         "no": "vakker / pen",
         "da": "smuk / køn",
-        "fa": "زیبا / قشنگ"
+        "fa": "زیبا / قشنگ",
+        "fi": "kaunis / nätti",
+        "uk": "красивий / гарний"
       }
     },
     {
@@ -3095,7 +3097,9 @@
         "tl": "mahal / kasintahan",
         "no": "kjæreste / partner",
         "da": "skat / partner",
-        "fa": "عزیز / شریک"
+        "fa": "عزیز / شریک",
+        "fi": "kulta / kumppani",
+        "uk": "коханий / партнер"
       }
     },
     {
@@ -3121,7 +3125,9 @@
         "tl": "ibahagi (sa social media)",
         "no": "å dele (sosiale medier)",
         "da": "at dele (sociale medier)",
-        "fa": "به اشتراک گذاشتن (رسانه‌های اجتماعی)"
+        "fa": "به اشتراک گذاشتن (رسانه‌های اجتماعی)",
+        "fi": "jakaa (sosiaalinen media)",
+        "uk": "ділитися (в соцмережах)"
       }
     },
     {
@@ -3147,7 +3153,9 @@
         "tl": "walang problema / ayos lang",
         "no": "ingen problem / det går bra",
         "da": "intet problem / det er fint",
-        "fa": "مشکلی نیست / خوب است"
+        "fa": "مشکلی نیست / خوب است",
+        "fi": "ei ongelmaa / se on ok",
+        "uk": "без проблем / все гаразд"
       }
     },
     {
@@ -3173,7 +3181,9 @@
         "tl": "napaka / marami",
         "no": "veldig / mye",
         "da": "meget / en masse",
-        "fa": "خیلی / زیاد"
+        "fa": "خیلی / زیاد",
+        "fi": "hyvin / paljon",
+        "uk": "дуже / багато"
       }
     },
     {
@@ -3199,7 +3209,9 @@
         "tl": "Ayos / Mabuti",
         "no": "greit / vel",
         "da": "fint / godt",
-        "fa": "خوب / به خوبی"
+        "fa": "خوب / به خوبی",
+        "fi": "Hyvä / hyvin",
+        "uk": "добре / гаразд"
       }
     },
     {
@@ -3225,7 +3237,9 @@
         "tl": "ikaw (bastos)",
         "no": "du (frekk)",
         "da": "du (uhøflig)",
-        "fa": "تو (بی‌ادبانه)"
+        "fa": "تو (بی‌ادبانه)",
+        "fi": "sinä (töykeä)",
+        "uk": "ти (грубо)"
       }
     },
     {
@@ -3251,7 +3265,10 @@
         "tl": "Ako (bastós)",
         "no": "Jeg / meg (uhøflig)",
         "da": "Jeg / mig (uhøfligt)",
-        "fa": "من / مرا (بی‌ادبانه)"
+        "fa": "من / مرا (بی‌ادبانه)",
+        "fi": "Minä / minut (epäkohtelias)",
+        "uk": "Я / мене (грубо)",
+        "cs": "Já / mně (hrubé)"
       }
     },
     {
@@ -3277,7 +3294,9 @@
         "tl": "Bobo / Tanga",
         "no": "dum / teit",
         "da": "dum / stupid",
-        "fa": "احمق / نادان"
+        "fa": "احمق / نادان",
+        "fi": "Tyhmä / typerä",
+        "uk": "тупий / дурний"
       }
     },
     {
@@ -3303,7 +3322,9 @@
         "tl": "tae / kalokohan",
         "no": "dritt / tull",
         "da": "lort / bullshit",
-        "fa": "گه / مزخرف"
+        "fa": "گه / مزخرف",
+        "fi": "paska / hölynpöly",
+        "uk": "лайно / маячня"
       }
     },
     {
@@ -3329,7 +3350,9 @@
         "tl": "Punyeta!",
         "no": "pokker",
         "da": "fandens også",
-        "fa": "لعنتی!"
+        "fa": "لعنتی!",
+        "fi": "Hitto vie",
+        "uk": "чорт забирай"
       }
     }
   ],
@@ -3358,7 +3381,9 @@
         "tl": "Ang pagbati ng sampeah",
         "no": "Sampeah-hilsenen",
         "da": "Sampeah-hilsenen",
-        "fa": "درود سامپیاه"
+        "fa": "درود سامپیاه",
+        "fi": "Sampeah-tervehdys",
+        "uk": "Привітання \"сампеах\""
       },
       "gl2": {
         "ar": "حيِّ بـ 'sampeah' — كفان مضمومتان عند مستوى الصدر مع انحناءة خفيفة. الأيدي المرتفعة والانحناءة الأعمق تظهر احترامًا أكبر. المصافحة مقبولة أيضًا مع الرجال.",
@@ -3381,7 +3406,10 @@
         "tl": "Bumati ng 'sampeah' — magkadikit na palad sa taas ng dibdib na may bahagyang pagyuko. Mas mataas na kamay at mas malalim na pagyuko ay nagpapakita ng higit na respeto. Ang pakikipagkamay ay okay din sa mga lalaki.",
         "no": "Hils med «sampeah» – håndflatene presses sammen i brysthøyde med et lite bukk. Høyere hender og dypere bukk viser mer respekt. Håndtrykk er også greit med menn.",
         "da": "Hils med 'sampeah' — håndfladerne presset sammen i brysthøjde med et let buk. Højere hænder og et dybere buk viser mere respekt. Et håndtryk er også fint med mænd.",
-        "fa": "با 'سمپه' احوالپرسی کنید — کف دست‌ها در ارتفاع سینه به هم فشرده شده با کمی تعظیم. دست‌های بالاتر و تعظیم عمیق‌تر احترام بیشتری را نشان می‌دهد. دست دادن با مردان نیز اشکالی ندارد."
+        "fa": "با 'سمپه' احوالپرسی کنید — کف دست‌ها در ارتفاع سینه به هم فشرده شده با کمی تعظیم. دست‌های بالاتر و تعظیم عمیق‌تر احترام بیشتری را نشان می‌دهد. دست دادن با مردان نیز اشکالی ندارد.",
+        "fi": "Tervehdi 'sampeah'-eleellä – kämmenet painettuna yhteen rinnan korkeudella kevyellä kumarruksella. Korkeammat kädet ja syvempi kumarrus osoittavat enemmän kunnioitusta. Kättely sopii myös miesten kanssa.",
+        "uk": "Вітайтеся 'сампеа' — долоні складені разом на рівні грудей з легким поклоном. Вищі руки та глибший уклін виявляють більше поваги. Рукостискання також прийнятне з чоловіками.",
+        "cs": "Zdravte 'sampeah' — dlaněmi spojenými u hrudníku s lehkým úklonem. Vyšší ruce a hlubší úklon ukazují větší respekt. Podání ruky je také v pořádku s muži."
       }
     },
     {
@@ -3408,7 +3436,9 @@
         "tl": "Igalang ang mga monghe",
         "no": "Respekter munker",
         "da": "Respekter munke",
-        "fa": "به راهبان احترام بگذارید"
+        "fa": "به راهبان احترام بگذارید",
+        "fi": "Kunnioita munkkeja",
+        "uk": "Поважайте ченців"
       },
       "gl2": {
         "ar": "الرهبان يحظون بتقدير كبير. لا تلمسهم؛ يجب ألا تسلم النساء أي شيء مباشرة لراهب. ارتدِ ملابس محتشمة واخلع حذائك بالقرب من المعابد.",
@@ -3431,7 +3461,9 @@
         "tl": "Ang mga monghe ay lubos na nirerespeto. Huwag silang hawakan; ang mga babae ay hindi dapat direktang magbigay ng anumang bagay sa isang monghe. Magsuot ng disenteng damit at hubarin ang sapatos malapit sa mga templo.",
         "no": "Munker er høyt respektert. Ikke ta på dem; kvinner må aldri gi noe direkte til en munk. Kle deg anstendig og ta av skoene nær templer.",
         "da": "Munke er højt respekterede. Rør dem ikke; kvinder bør aldrig give noget direkte til en munk. Klæd dig beskedent og tag skoene af nær templer.",
-        "fa": "راهبان بسیار مورد احترام هستند. به آنها دست نزنید؛ زنان هرگز نباید چیزی را مستقیماً به راهب بدهند. متواضعانه لباس بپوشید و کفش‌هایتان را نزدیک معابد درآورید."
+        "fa": "راهبان بسیار مورد احترام هستند. به آنها دست نزنید؛ زنان هرگز نباید چیزی را مستقیماً به راهب بدهند. متواضعانه لباس بپوشید و کفش‌هایتان را نزدیک معابد درآورید.",
+        "fi": "Munkkeja kunnioitetaan suuresti. Älä koske heihin; naisten ei tulisi koskaan ojentaa mitään suoraan munkille. Pukeudu vaatimattomasti ja riisu kengät temppelien lähellä.",
+        "uk": "Ченці дуже шановані. Не торкайтеся їх; жінки ніколи не повинні передавати щось безпосередньо ченцю. Одягайтеся скромно та знімайте взуття біля храмів."
       }
     },
     {
@@ -3458,7 +3490,10 @@
         "tl": "Ulo at paa",
         "no": "Hode og føtter",
         "da": "Hoved og fødder",
-        "fa": "سر و پا"
+        "fa": "سر و پا",
+        "fi": "Pää ja jalat",
+        "uk": "Голова та ноги",
+        "cs": "Hlava a nohy"
       },
       "gl2": {
         "ar": "الرأس مقدس — لا تلمس رأس أي شخص، حتى الأطفال. الأقدام هي الأدنى — لا توجه قدميك أبدًا نحو الناس أو تماثيل بوذا.",
@@ -3481,7 +3516,9 @@
         "tl": "Ang ulo ay sagrado — huwag hawakan ang ulo ng sinuman, kahit bata. Ang mga paa ang pinakamababa — huwag kailanman ituro ang iyong mga paa sa mga tao o imahe ng Buddha.",
         "no": "Hodet er hellig – ikke ta på noens hode, selv ikke barns. Føttene er lavest – pek aldri føttene dine mot mennesker eller Buddha-figurer.",
         "da": "Hovedet er helligt — rør ikke ved nogens hoved, selv ikke børns. Fødderne er lavest — peg aldrig dine fødder mod mennesker eller Buddha-billeder.",
-        "fa": "سر مقدس است — سر هیچ کس را لمس نکنید، حتی کودکان. پاها پایین‌ترین قسمت هستند — هرگز پاهای خود را به سمت افراد یا تصاویر بودا نگیرید."
+        "fa": "سر مقدس است — سر هیچ کس را لمس نکنید، حتی کودکان. پاها پایین‌ترین قسمت هستند — هرگز پاهای خود را به سمت افراد یا تصاویر بودا نگیرید.",
+        "fi": "Pää on pyhä – älä koske kenenkään päähän, edes lasten. Jalat ovat alhaisin osa – älä koskaan osoita jaloillasi ihmisiä tai Buddha-kuvia.",
+        "uk": "Голова священна — не торкайтеся нічиєї голови, навіть дітей. Ноги найнижчі — ніколи не спрямовуйте ноги на людей або зображення Будди."
       }
     },
     {
@@ -3508,7 +3545,9 @@
         "tl": "Gamitin ang kanang kamay",
         "no": "Bruk høyre hånd",
         "da": "Brug højre hånd",
-        "fa": "از دست راست استفاده کنید."
+        "fa": "از دست راست استفاده کنید.",
+        "fi": "Käytä oikeaa kättä.",
+        "uk": "Використовуйте праву руку"
       },
       "gl2": {
         "ar": "أعطِ واستقبل باليد اليمنى (أو بكلتا اليدين) — خاصة المال والهدايا، ومع كبار السن.",
@@ -3531,7 +3570,10 @@
         "tl": "Magbigay at tumanggap gamit ang kanang kamay (o parehong kamay) — lalo na pera at regalo, at sa mga nakatatanda.",
         "no": "Gi og ta imot med høyre hånd (eller begge hender) – spesielt penger og gaver, og særlig med eldre.",
         "da": "Giv og modtag med højre hånd (eller begge hænder) — især penge og gaver, og med ældre.",
-        "fa": "با دست راست (یا هر دو دست) بدهید و بگیرید — به خصوص پول و هدیه، و با بزرگترها."
+        "fa": "با دست راست (یا هر دو دست) بدهید و بگیرید — به خصوص پول و هدیه، و با بزرگترها.",
+        "fi": "Anna ja ota vastaan oikealla kädellä (tai molemmilla käsillä) – erityisesti rahaa ja lahjoja, ja vanhusten kanssa.",
+        "uk": "Даруйте та приймайте правою рукою (або обома руками) — особливо гроші та подарунки, а також від старших.",
+        "cs": "Podávejte a přijímejte pravou rukou (nebo oběma rukama) — zejména peníze a dárky, a u starších."
       }
     },
     {
@@ -3558,7 +3600,9 @@
         "tl": "Manatiling kalmado",
         "no": "Bevar roen",
         "da": "Bevar roen",
-        "fa": "آرام باش"
+        "fa": "آرام باش",
+        "fi": "Pysy rauhallisena",
+        "uk": "Зберігайте спокій"
       },
       "gl2": {
         "ar": "حافظ على هدوئك وابتسم. رفع صوتك أو إظهار الغضب يجعل الجميع يفقدون ماء الوجه ونادراً ما يساعد.",
@@ -3581,7 +3625,9 @@
         "tl": "Manatiling kalmado at nakangiti. Ang pagtaas ng boses o pagpapakita ng galit ay nagiging sanhi ng pagkawala ng dangal ng lahat at bihirang makatulong.",
         "no": "Hold deg rolig og smilende. Å heve stemmen eller vise sinne gjør at alle mister ansikt, og det hjelper sjeldent.",
         "da": "Bevar roen og smil. At hæve stemmen eller vise vrede får alle til at tabe ansigt og hjælper sjældent.",
-        "fa": "آرام و خندان بمانید. بالا بردن صدا یا نشان دادن خشم باعث از دست دادن آبرو برای همه می‌شود و به ندرت کمک می‌کند."
+        "fa": "آرام و خندان بمانید. بالا بردن صدا یا نشان دادن خشم باعث از دست دادن آبرو برای همه می‌شود و به ندرت کمک می‌کند.",
+        "fi": "Pysy rauhallisena ja hymyilevänä. Äänen korottaminen tai vihan näyttäminen saa kaikki menettämään kasvonsa ja auttaa harvoin.",
+        "uk": "Зберігайте спокій і посміхайтеся. Підвищення голосу або прояв гніву призводить до втрати обличчя для всіх і рідко допомагає."
       }
     },
     {
@@ -3609,7 +3655,10 @@
         "tl": "Pagtawad",
         "no": "Pruting",
         "da": "Prutning",
-        "fa": "چانه زدن / معامله کردن"
+        "fa": "چانه زدن / معامله کردن",
+        "fi": "Tinkiminen",
+        "uk": "Торгування",
+        "cs": "Smlouvání"
       },
       "gl2": {
         "ar": "ساوم بلطف بابتسامة في الأسواق ومع عربات التوك توك (اتفق على السعر أولاً). المراكز التجارية لديها أسعار ثابتة.",
@@ -3632,7 +3681,10 @@
         "tl": "Matawaran nang magalang na may ngiti sa mga palengke at sa mga tuk-tuk (magkasundo muna sa presyo). Ang mga mall ay may nakapirming presyo.",
         "no": "Prut høflig med et smil på markeder og med tuk-tuker (avtal pris først). Kjøpesentre har faste priser.",
         "da": "Prut høfligt med et smil på markeder og med tuk-tuks (aftal prisen først). Indkøbscentre har faste priser.",
-        "fa": "در بازارها و با توک‌توک‌ها (ابتدا بر سر قیمت توافق کنید) با لبخند مودبانه چانه بزنید. مراکز خرید قیمت‌های ثابت دارند."
+        "fa": "در بازارها و با توک‌توک‌ها (ابتدا بر سر قیمت توافق کنید) با لبخند مودبانه چانه بزنید. مراکز خرید قیمت‌های ثابت دارند.",
+        "fi": "Tingaa kohteliaasti hymyillen markkinoilla ja tuk-tukien kanssa (sovita hinta ensin). Ostoskeskuksissa on kiinteät hinnat.",
+        "uk": "Торгуйтеся ввічливо з посмішкою на ринках та з тук-туками (спочатку узгодьте ціну). У торгових центрах фіксовані ціни.",
+        "cs": "Smlouvejte zdvořile s úsměvem na trzích a s tuk-tuky (nejprve si domluvte cenu). Nákupní centra mají pevné ceny."
       }
     },
     {
@@ -3660,7 +3712,10 @@
         "tl": "Pera",
         "no": "Valuta",
         "da": "Valuta",
-        "fa": "واحد پول"
+        "fa": "واحد پول",
+        "fi": "Valuutta",
+        "uk": "Валюта",
+        "cs": "Měna"
       },
       "gl2": {
         "ar": "يُستخدم الريال الكمبودي والدولار الأمريكي في كل مكان؛ غالبًا ما ستحصل على الباقي مزيجًا من الاثنين.",
@@ -3684,7 +3739,10 @@
         "tl": "Parehong ginagamit ang Cambodian riel at US dollars kahit saan; madalas kang makakatanggap ng sukli na pinaghalong pareho.",
         "no": "Både kambodsjansk riel og amerikanske dollar brukes overalt; du vil ofte få vekslepenger i en blanding av begge.",
         "da": "Både cambodjanske riel og amerikanske dollars bruges overalt; du får ofte byttepenge i en blanding af begge.",
-        "fa": "هم ریِل کامبوج و هم دلار آمریکا در همه جا استفاده می‌شوند؛ اغلب اوقات پول خرد را ترکیبی از هر دو دریافت خواهید کرد."
+        "fa": "هم ریِل کامبوج و هم دلار آمریکا در همه جا استفاده می‌شوند؛ اغلب اوقات پول خرد را ترکیبی از هر دو دریافت خواهید کرد.",
+        "fi": "Sekä Kambodžan riel- että Yhdysvaltain dollarit ovat käytössä kaikkialla; saat usein vaihtorahaa molempina.",
+        "uk": "Всюди використовуються як камбоджійські рієлі, так і долари США; здачу часто дають у змішаній валюті.",
+        "cs": "Kambodžské riely i americké dolary se používají všude; často dostanete drobné v kombinaci obojího."
       }
     },
     {
@@ -3711,7 +3769,9 @@
         "tl": "Pagbibigay ng tip",
         "no": "Tips",
         "da": "Drikkepenge",
-        "fa": "انعام دادن"
+        "fa": "انعام دادن",
+        "fi": "Juomaraha",
+        "uk": "Чайові"
       },
       "gl2": {
         "ar": "ليس مطلوبًا تقليديًا ولكنه محل تقدير — قرّب الفاتورة، أو اترك دولارًا أو اثنين مقابل الخدمة الجيدة.",
@@ -3734,7 +3794,9 @@
         "tl": "Hindi tradisyonal na kinakailangan ngunit pinahahalagahan — bilugan pataas, o mag-iwan ng isa o dalawang dolyar para sa magandang serbisyo.",
         "no": "Ikke tradisjonelt påkrevd, men verdsatt – rund opp, eller legg igjen en dollar eller to for god service.",
         "da": "Ikke traditionelt påkrævet, men værdsat — rund op, eller efterlad en dollar eller to for god service.",
-        "fa": "به طور سنتی الزامی نیست اما مورد استقبال قرار می‌گیرد — مبلغ را گرد کنید، یا یک یا دو دلار برای خدمات خوب بگذارید."
+        "fa": "به طور سنتی الزامی نیست اما مورد استقبال قرار می‌گیرد — مبلغ را گرد کنید، یا یک یا دو دلار برای خدمات خوب بگذارید.",
+        "fi": "Ei perinteisesti vaadittua, mutta arvostettua — pyöristä ylöspäin tai jätä dollari tai kaksi hyvästä palvelusta.",
+        "uk": "Традиційно не вимагається, але цінується — округліть суму або залиште долар-два за гарне обслуговування."
       }
     }
   ],
@@ -3765,7 +3827,9 @@
         "tl": "Hindi tulad ng Thai o Vietnamese, walang tono ang Khmer — isang malaking ginhawa. Ang kahulugan ay nagmumula sa mga katinig at patinig.",
         "no": "I motsetning til thai eller vietnamesisk har khmer INGEN toner – en stor lettelse. Betydningen kommer fra konsonantene og vokalene.",
         "da": "I modsætning til thai eller vietnamesisk har khmer INGEN toner — en stor lettelse. Betydningen kommer fra konsonanterne og vokalerne.",
-        "fa": "برخلاف تایلندی یا ویتنامی، خمری هیچ تونی ندارد — یک آسودگی بزرگ. معنی از همخوان‌ها و حروف صدادار می‌آید."
+        "fa": "برخلاف تایلندی یا ویتنامی، خمری هیچ تونی ندارد — یک آسودگی بزرگ. معنی از همخوان‌ها و حروف صدادار می‌آید.",
+        "fi": "Toisin kuin thain tai vietnamin kielessä, khmerissä EI ole sävyjä – suuri helpotus. Merkitys tulee konsonanteista ja vokaaleista.",
+        "uk": "На відміну від тайської чи в'єтнамської, кхмерська мова НЕ МАЄ тонів — велике полегшення. Значення походить від приголосних і голосних."
       }
     },
     {
@@ -3795,7 +3859,9 @@
         "no": "Hver vokallyd varierer avhengig av om konsonanten tilhører 'a-serien' eller 'o-serien'. Dette er kjernen i Khmer-lesing.",
         "da": "Hver vokallyd varierer afhængigt af, om konsonanten er i 'a-serien' eller 'o-serien'. Dette er kernen i khmer-læsning.",
         "fa": "هر صدای مصوت بسته به اینکه صامت در سری 'a' یا سری 'o' باشد متفاوت است. این هسته اصلی خواندن زبان خمر است.",
-        "fi": "Jokainen vokaaliääni eroaa sen mukaan, onko konsonantti 'a-sarjassa' vai 'o-sarjassa'. Tämä on khmerin lukemisen ydin."
+        "fi": "Jokainen vokaaliääni eroaa sen mukaan, onko konsonantti 'a-sarjassa' vai 'o-sarjassa'. Tämä on khmerin lukemisen ydin.",
+        "uk": "Кожен голосний звук відрізняється залежно від того, чи стоїть приголосний у 'a-серії' чи 'o-серії'. Це основа кхмерського читання.",
+        "cs": "Každý zvuk samohlásky se liší v závislosti na tom, zda je souhláska v 'a-sérii' nebo 'o-sérii'. To je jádro khmerského čtení."
       }
     },
     {
@@ -3824,7 +3890,9 @@
         "tl": "Ang kh, ch, th, ph ay 'breathy' (may buga ng hangin); ang k, c, t, p ay payak. Ang 'h' ang nagmamarka ng buga.",
         "no": "kh, ch, th, ph er 'blåste' (en luftstrøm); k, c, t, p er vanlige. 'h' markerer pustet.",
         "da": "kh, ch, th, ph er 'aspirerede' (et pust af luft); k, c, t, p er uaspirerede. 'h' markerer pustet.",
-        "fa": "kh, ch, th, ph 'دم‌دار' هستند (با یک پف هوا)؛ k, c, t, p ساده هستند. 'h' نشان‌دهنده پف است."
+        "fa": "kh, ch, th, ph 'دم‌دار' هستند (با یک پف هوا)؛ k, c, t, p ساده هستند. 'h' نشان‌دهنده پف است.",
+        "fi": "kh, ch, th, ph ovat 'henkäyksellisiä' (ilmavirta); k, c, t, p ovat tavallisia. 'h' merkitsee henkäystä.",
+        "uk": "кх, ч, тх, фх - 'придихальні' (подих повітря); к, ц, т, п - звичайні. 'h' позначає придих."
       }
     },
     {
@@ -3855,7 +3923,9 @@
         "no": "En andre konsonant kan skrives UNDER den første (en 'fot') for å danne en konsonantgruppe — f.eks. ស្ត, ្រ.",
         "da": "En sekundær konsonant kan skrives UNDER den første (en 'fod') for at danne en klynge — f.eks. ស្ត, ្រ.",
         "fa": "یک صامت دوم می‌تواند زیر صامت اول نوشته شود (یک «پا») تا یک خوشه تشکیل دهد — مثال: ស្ត, ្រ.",
-        "fi": "Toinen konsonantti voidaan kirjoittaa ensimmäisen ALLE (jalaksi) muodostamaan klusteri — esim. ស្ត, ្រ."
+        "fi": "Toinen konsonantti voidaan kirjoittaa ensimmäisen ALLE (jalaksi) muodostamaan klusteri — esim. ស្ត, ្រ.",
+        "uk": "Другий приголосний може бути написаний ПІД першим ('стопа'), щоб утворити скупчення — наприклад, ស្ត, ្រ.",
+        "cs": "Druhá souhláska může být napsána POD první (jako 'noha'), aby vytvořila shluk – např. ស្ត, ្រ."
       }
     },
     {
@@ -3885,7 +3955,9 @@
         "no": "Konsonantene k, t, p i slutten av ord er uforløste – du stopper brått uten en vokal etter.",
         "da": "Endelige stop (k, t, p) er uudløste – du stopper kort uden en vokal efter.",
         "fa": "توقف‌های پایانی (k, t, p) آزاد نشده هستند — شما بدون مصوت بعد از آن، کوتاه متوقف می‌شوید.",
-        "fi": "Lopulliset pysähdykset (k, t, p) ovat vapautumattomia – pysähdyt lyhyesti ilman vokaalia perässä."
+        "fi": "Lopulliset pysähdykset (k, t, p) ovat vapautumattomia – pysähdyt lyhyesti ilman vokaalia perässä.",
+        "uk": "Кінцеві вибухові приголосні (k, t, p) — невибухові — ви зупиняєтеся коротко без наступного голосного.",
+        "cs": "Koncové plozivy (k, t, p) jsou neznělé — zastavíte krátce bez následující samohlásky."
       }
     },
     {
@@ -3914,7 +3986,10 @@
         "tl": "Sa kaswal na pananalita, ang 'r' ay madalas na bahagyang tinatamaan o halos nahuhulog.",
         "no": "I uformell tale blir 'r'-en ofte lett berørt (tappet) eller nesten helt borte.",
         "da": "I afslappet tale bliver 'r' ofte let tappet eller næsten udeladt.",
-        "fa": "در گفتار غیررسمی 'r' اغلب به آرامی ضربه می‌خورد یا تقریباً حذف می‌شود."
+        "fa": "در گفتار غیررسمی 'r' اغلب به آرامی ضربه می‌خورد یا تقریباً حذف می‌شود.",
+        "fi": "Arkipuheessa 'r' usein napautetaan kevyesti tai melkein jätetään pois.",
+        "uk": "У розмовній мові 'r' часто легко торкається або майже опускається.",
+        "cs": "V běžné řeči se 'r' často lehce ťukne nebo téměř vypustí."
       }
     },
     {
@@ -3945,7 +4020,8 @@
         "no": "En bar konsonant bærer allerede en innebygd vokal ('â' i a-serien, 'ô' i o-serien).",
         "da": "En bar konsonant bærer allerede en indbygget vokal ('â' i a-serien, 'ô' i o-serien).",
         "fa": "یک صامت تنها از قبل یک حرف صدادار داخلی دارد («â» در سری a، «ô» در سری o).",
-        "fi": "Paljas konsonantti sisältää jo sisäänrakennetun vokaalin ('â' a-sarjassa, 'ô' o-sarjassa)."
+        "fi": "Paljas konsonantti sisältää jo sisäänrakennetun vokaalin ('â' a-sarjassa, 'ô' o-sarjassa).",
+        "uk": "Гола приголосна вже несе вбудований голосний ('â' у серії a, 'ô' у серії o)."
       }
     }
   ],
@@ -3977,7 +4053,9 @@
         "tl": "Walang mga panahunan ng pandiwa",
         "no": "Ingen verbtider",
         "da": "Ingen verbaltider",
-        "fa": "بدون زمان‌های فعلی"
+        "fa": "بدون زمان‌های فعلی",
+        "fi": "Ei aikamuotoja",
+        "uk": "Без дієслівних часів"
       },
       "gl2": {
         "ar": "الأفعال لا تتغير أبدًا. يُشار إلى الزمن بكلمات مساعدة: នឹង (سوف)، កំពុង (الآن)، បាន (ماضٍ).",
@@ -4000,7 +4078,9 @@
         "tl": "Hindi nagbabago ang mga pandiwa. Ang oras ay ipinapakita sa pamamagitan ng mga pantulong na salita: នឹង (ay), កំពុង (ngayon), បាន (nakaraan).",
         "no": "Verb endrer seg aldri. Tid vises med hjelpeord: នឹង (vil), កំពុង (nå), បាន (fortid).",
         "da": "Verber ændrer sig aldrig. Tid vises med hjælpeord: នឹង (vil), កំពុង (nu), បាន (fortid).",
-        "fa": "افعال هرگز تغییر نمی‌کنند. زمان با کلمات کمکی نشان داده می‌شود: នឹង (خواهد)، កំពុង (اکنون)، បាន (گذشته)."
+        "fa": "افعال هرگز تغییر نمی‌کنند. زمان با کلمات کمکی نشان داده می‌شود: នឹង (خواهد)، កំពុង (اکنون)، បាន (گذشته).",
+        "fi": "Verbit eivät koskaan muutu. Aika ilmaistaan apusanoilla: នឹង (tulee), កំពុង (nyt), បាន (mennyt).",
+        "uk": "Дієслова ніколи не змінюються. Час показується допоміжними словами: នឹង (буде), កំពុង (зараз), បាន (минуле)."
       }
     },
     {
@@ -4029,7 +4109,9 @@
         "tl": "Walang kasarian o 'ang'",
         "no": "Ikke noe kjønn eller bestemt artikkel",
         "da": "Intet køn eller 'den/det'",
-        "fa": "بدون جنسیت یا \"the\""
+        "fa": "بدون جنسیت یا \"the\"",
+        "fi": "Ei sukua tai 'the'-artikkelia",
+        "uk": "Без роду чи 'the'"
       },
       "gl2": {
         "ar": "لا يوجد جنس نحوي ولا أدوات تعريف/تنكير. السياق يحمل المعنى.",
@@ -4052,7 +4134,9 @@
         "tl": "Walang gramatikal na kasarian at walang mga artikulo. Ang konteksto ang nagdadala ng kahulugan.",
         "no": "Ikke noe grammatisk kjønn og ingen artikler. Konteksten bærer betydningen.",
         "da": "Intet grammatisk køn og ingen artikler. Konteksten bærer betydningen.",
-        "fa": "بدون جنسیت دستوری و بدون حرف تعریف. مفهوم از طریق بافتار منتقل می‌شود."
+        "fa": "بدون جنسیت دستوری و بدون حرف تعریف. مفهوم از طریق بافتار منتقل می‌شود.",
+        "fi": "Ei kieliopillista sukua eikä artikkeleita. Konteksti välittää merkityksen.",
+        "uk": "Без граматичного роду та артиклів. Контекст передає значення."
       }
     },
     {
@@ -4081,7 +4165,9 @@
         "tl": "Ayos ng salita SVO",
         "no": "Ordstilling SVO",
         "da": "Ordstilling SVO",
-        "fa": "ترتیب کلمات فاعل-فعل-مفعول"
+        "fa": "ترتیب کلمات فاعل-فعل-مفعول",
+        "fi": "Sanajärjestys SVO",
+        "uk": "Порядок слів SVO"
       },
       "gl2": {
         "ar": "فاعل – فعل – مفعول به، مثل الإنجليزية.",
@@ -4104,7 +4190,9 @@
         "tl": "Paksa – Pandiwa – Layon, tulad ng sa English.",
         "no": "Subjekt – Verb – Objekt, som på engelsk.",
         "da": "Subjekt – Verbum – Objekt, som engelsk.",
-        "fa": "فاعل – فعل – مفعول، مانند انگلیسی."
+        "fa": "فاعل – فعل – مفعول، مانند انگلیسی.",
+        "fi": "Subjekti – Verbi – Objekti, kuten englannissa.",
+        "uk": "Підмет – Дієслово – Додаток, як в англійській."
       }
     },
     {
@@ -4135,7 +4223,9 @@
         "no": "Adjektiv etter substantiv",
         "da": "Adjektiv efter navneord",
         "fa": "صفت بعد از اسم",
-        "fi": "Adjektiivi substantiivin jälkeen"
+        "fi": "Adjektiivi substantiivin jälkeen",
+        "uk": "Прикметник після іменника",
+        "cs": "Přídavné jméno za podstatným jménem"
       },
       "gl2": {
         "ar": "الصفات تأتي بعد الاسم الذي تصفه.",
@@ -4160,7 +4250,9 @@
         "no": "Adjektiver kommer ETTER substantivet de beskriver.",
         "da": "Adjektiver kommer EFTER navneordet, de beskriver.",
         "fa": "صفت‌ها بعد از اسمی که توصیف می‌کنند می‌آیند.",
-        "fi": "Adjektiivit tulevat kuvaamansa substantiivin JÄLKEEN."
+        "fi": "Adjektiivit tulevat kuvaamansa substantiivin JÄLKEEN.",
+        "uk": "Прикметники йдуть ПІСЛЯ іменника, який вони описують.",
+        "cs": "Přídavná jména přicházejí PO podstatném jménu, které popisují."
       }
     },
     {
@@ -4190,7 +4282,10 @@
         "tl": "Mga classifier",
         "no": "Klassifikatorer",
         "da": "Klassifikatorer",
-        "fa": "طبقه‌بندی‌کننده‌ها"
+        "fa": "طبقه‌بندی‌کننده‌ها",
+        "fi": "Luokittelusanat",
+        "uk": "Класифікатори",
+        "cs": "Klasifikátory"
       },
       "gl2": {
         "ar": "العد يستخدم أداة تصنيف بعد العدد: عدد + أداة تصنيف + اسم.",
@@ -4214,7 +4309,10 @@
         "tl": "Ang pagbibilang ay gumagamit ng classifier pagkatapos ng numero: numero + classifier + pangngalan.",
         "no": "Telling bruker en klassifikator etter tallet: tall + klassifikator + substantiv.",
         "da": "Tælling bruger en klassifikator efter tallet: tal + klassifikator + navneord.",
-        "fa": "شمارش از یک طبقه‌بندی‌کننده بعد از عدد استفاده می‌کند: عدد + طبقه‌بندی‌کننده + اسم."
+        "fa": "شمارش از یک طبقه‌بندی‌کننده بعد از عدد استفاده می‌کند: عدد + طبقه‌بندی‌کننده + اسم.",
+        "fi": "Laskeminen käyttää luokittelusanaa numeron jälkeen: numero + luokittelusana + substantiivi.",
+        "uk": "При лічбі використовується класифікатор після числа: число + класифікатор + іменник.",
+        "cs": "Počítání používá klasifikátor po čísle: číslo + klasifikátor + podstatné jméno."
       }
     },
     {
@@ -4243,7 +4341,9 @@
         "tl": "Pagiging magalang gamit ang baat / chaa",
         "no": "Høflighet med baat / chaa",
         "da": "Høflighed med baat / chaa",
-        "fa": "ادب با baat / chaa"
+        "fa": "ادب با baat / chaa",
+        "fi": "Kohteliaisuus baat / chaa -sanojen kanssa",
+        "uk": "Ввічливість з baat / chaa"
       },
       "gl2": {
         "ar": "ينهي الرجال الجمل المهذبة بـ បាទ (baat)، والنساء بـ ចាស (chaa) — وتعني أيضًا 'نعم'.",
@@ -4266,7 +4366,9 @@
         "tl": "Ang mga lalaki ay nagtatapos ng magalang na pangungusap sa បាទ (baat), ang mga babae sa ចាស (chaa) — na nangangahulugang 'oo' din.",
         "no": "Menn avslutter høflige setninger med បាទ (baat), kvinner med ចាស (chaa) – som også betyr «ja».",
         "da": "Mænd afslutter høflige sætninger med បាទ (baat), kvinder med ចាស (chaa) — betyder også 'ja'.",
-        "fa": "مردان جملات مودبانه را با បាទ (baat) و زنان با ចាស (chaa) به پایان می‌رسانند — که همچنین به معنی \"بله\" است."
+        "fa": "مردان جملات مودبانه را با បាទ (baat) و زنان با ចាស (chaa) به پایان می‌رسانند — که همچنین به معنی \"بله\" است.",
+        "fi": "Miehet päättävät kohteliaat lauseet sanalla បាទ (baat), naiset sanalla ចាស (chaa) — tarkoittaen myös 'kyllä'.",
+        "uk": "Чоловіки закінчують ввічливі речення на បាទ (baat), жінки — на ចាស (chaa) — що також означає 'так'."
       }
     },
     {
@@ -4295,7 +4397,9 @@
         "tl": "Walang pagitan sa mga salita",
         "no": "Ingen mellomrom mellom ord",
         "da": "Ingen mellemrum mellem ord",
-        "fa": "بدون فاصله بین کلمات"
+        "fa": "بدون فاصله بین کلمات",
+        "fi": "Ei välilyöntejä sanojen välissä",
+        "uk": "Без пробілів між словами"
       },
       "gl2": {
         "ar": "تُكتب اللغة الخميرية بمسافات بين العبارات فقط، وليس بين كل كلمة — لذا تتطلب القراءة ممارسة.",
@@ -4318,7 +4422,9 @@
         "tl": "Ang Khmer ay isinusulat na may mga espasyo lamang sa pagitan ng mga parirala, hindi bawat salita — kaya't nangangailangan ng pagsasanay ang pagbabasa.",
         "no": "Khmer skrives med kun mellomrom mellom fraser, ikke hvert ord — så lesing krever øvelse.",
         "da": "Khmer skrives kun med mellemrum mellem fraser, ikke mellem hvert ord — så læsning kræver øvelse.",
-        "fa": "خمر فقط بین عبارت‌ها فاصله دارد، نه بین هر کلمه — بنابراین خواندن آن نیاز به تمرین دارد."
+        "fa": "خمر فقط بین عبارت‌ها فاصله دارد، نه بین هر کلمه — بنابراین خواندن آن نیاز به تمرین دارد.",
+        "fi": "Khmerin kieltä kirjoitetaan välilyönneillä vain lauseiden väliin, ei jokaisen sanan väliin – joten lukeminen vaatii harjoittelua.",
+        "uk": "Кхмерська мова пишеться з пробілами лише між фразами, а не між кожним словом — тому читання вимагає практики."
       }
     },
     {
@@ -4347,7 +4453,9 @@
         "tl": "Mga panghalip ayon sa katayuan",
         "no": "Pronomen etter status",
         "da": "Stedord efter status",
-        "fa": "ضمایر بر اساس جایگاه"
+        "fa": "ضمایر بر اساس جایگاه",
+        "fi": "Pronominit aseman mukaan",
+        "uk": "Займенники за статусом"
       },
       "gl2": {
         "ar": "تتغير كلمة \"أنا/أنت\" حسب العمر والاحترام، كما هو الحال في التايلاندية.",
@@ -4370,7 +4478,9 @@
         "tl": "Ang salita para sa 'ako/ikaw' ay nagbabago batay sa edad at paggalang, tulad sa Thai.",
         "no": "Ordet for 'jeg/du' endrer seg etter alder og respekt, som på thai.",
         "da": "Ordet for 'jeg/du' ændrer sig med alder og respekt, ligesom på thai.",
-        "fa": "کلمه \"من/تو\" با سن و احترام تغییر می‌کند، مانند زبان تایلندی."
+        "fa": "کلمه \"من/تو\" با سن و احترام تغییر می‌کند، مانند زبان تایلندی.",
+        "fi": "Sana 'minä/sinä' muuttuu iän ja kunnioituksen mukaan, kuten thain kielessä.",
+        "uk": "Слово для \"я/ти\" змінюється залежно від віку та поваги, як у тайській мові."
       }
     }
   ],
@@ -4443,7 +4553,7 @@
         "da": "Tak",
         "fa": "متشکرم",
         "fi": "Kiitos",
-        "uk": "Дякую.",
+        "uk": "Дякую",
         "cs": "Děkuju",
         "ms": "Terima kasih",
         "ur": "شکریہ",
@@ -4481,8 +4591,8 @@
         "no": "Tusen takk",
         "da": "Mange tak",
         "fa": "خیلی متشکرم",
-        "fi": "Paljon kiitoksia",
-        "uk": "Щиро дякую.",
+        "fi": "Kiitos paljon",
+        "uk": "Дуже дякую",
         "cs": "Moc děkuji",
         "ms": "Terima kasih banyak-banyak",
         "ur": "آپ کا بہت بہت شکریہ",
@@ -4637,8 +4747,8 @@
         "no": "Beklager / Unnskyld",
         "da": "Undskyld / undskyld mig",
         "fa": "متاسفم / ببخشید",
-        "fi": "Anteeksi / anteeksi",
-        "uk": "Вибачте / вибачте",
+        "fi": "Anteeksi / Suokaa anteeksi",
+        "uk": "Вибачте / Перепрошую",
         "cs": "Promiňte / Omlouvám se",
         "ms": "Maaf / maafkan saya",
         "ur": "معذرت / معاف کرنا",
@@ -4717,7 +4827,7 @@
         "fa": "خوب / عالی",
         "fi": "Hyvä / mukava",
         "uk": "Добре / приємно",
-        "cs": "Dobré / pěkné",
+        "cs": "Dobře / milé",
         "ms": "Baik / bagus",
         "ur": "اچھا/اچھا",
         "sw": "Nzuri / nzuri",
@@ -4754,7 +4864,7 @@
         "no": "Ikke noe problem / det går bra",
         "da": "Intet problem / det er i orden",
         "fa": "مشکلی نیست / اشکالی ندارد",
-        "fi": "Ei ongelmaa / kaikki on ok",
+        "fi": "Ei ongelmaa / se on ok",
         "uk": "Без проблем / все гаразд",
         "cs": "Žádný problém / je to v pořádku",
         "ms": "Tiada masalah / tidak mengapa",
@@ -4871,9 +4981,9 @@
         "no": "Ha det bra",
         "da": "Farvel",
         "fa": "خداحافظ",
-        "fi": "Hyvästi",
-        "uk": "Прощавай",
-        "cs": "Sbohem",
+        "fi": "Näkemiin",
+        "uk": "До побачення",
+        "cs": "Na shledanou",
         "ms": "Selamat tinggal",
         "ur": "الوداع",
         "sw": "Kwaheri",
@@ -4950,7 +5060,7 @@
         "da": "Smuk",
         "fa": "زیبا",
         "fi": "Kaunis",
-        "uk": "Гарний",
+        "uk": "Красивий",
         "cs": "Krásný",
         "ms": "Cantik",
         "ur": "خوبصورت",
@@ -5029,7 +5139,7 @@
         "fa": "زیاد",
         "fi": "Paljon",
         "uk": "Багато",
-        "cs": "Mnoho",
+        "cs": "Hodně",
         "ms": "Banyak",
         "ur": "بہت کچھ",
         "sw": "Mengi",
@@ -5066,7 +5176,7 @@
         "no": "Velkommen",
         "da": "Velkommen",
         "fa": "خوش آمدید.",
-        "fi": "Tervetuloa",
+        "fi": "Tervetuloa.",
         "uk": "Ласкаво просимо",
         "cs": "Vítejte",
         "ms": "Selamat datang",
@@ -5099,7 +5209,10 @@
         "tl": "Kamusta / Hello (kaswal)",
         "no": "Hei / hallo (uformelt)",
         "da": "Hej / hallo (afslappet)",
-        "fa": "سلام / درود (غیررسمی)"
+        "fa": "سلام / درود (غیررسمی)",
+        "fi": "Hei / terve (arkinen)",
+        "uk": "Привіт / привіт (неформально)",
+        "cs": "Ahoj / čau (neformální)"
       }
     },
     {
@@ -5124,7 +5237,10 @@
         "tl": "Cheers! (i-bump ang baso)",
         "no": "Skål! (støt sammen)",
         "da": "Skål! (stød sammen)",
-        "fa": "به سلامتی! (بزن قدش)"
+        "fa": "به سلامتی! (بزن قدش)",
+        "fi": "Kippis! (kilistys)",
+        "uk": "Будьмо! (цокнутися)",
+        "cs": "Na zdraví! (připij)"
       }
     },
     {
@@ -5149,7 +5265,10 @@
         "tl": "Baliw ka ba?",
         "no": "Er du gal?",
         "da": "Er du skør?",
-        "fa": "دیوانه شدی؟"
+        "fa": "دیوانه شدی؟",
+        "fi": "Oletko hullu?",
+        "uk": "Ти з глузду з'їхав?",
+        "cs": "Jsi blázen?"
       }
     },
     {
@@ -5174,7 +5293,10 @@
         "tl": "Lintik!",
         "no": "Søren heller!",
         "da": "For pokker!",
-        "fa": "لعنتی!"
+        "fa": "لعنتی!",
+        "fi": "Hitto vie!",
+        "uk": "Чорт забирай!",
+        "cs": "Sakra!"
       }
     },
     {
@@ -5199,7 +5321,10 @@
         "tl": "Umalis ka!",
         "no": "Gå din vei!",
         "da": "Gå væk!",
-        "fa": "برو گمشو!"
+        "fa": "برو گمشو!",
+        "fi": "Mene pois!",
+        "uk": "Іди геть!",
+        "cs": "Jdi pryč!"
       }
     }
   ],
@@ -5271,8 +5396,8 @@
         "no": "Hvor er toalettet?",
         "da": "Hvor er toilettet?",
         "fa": "توالت کجاست؟",
-        "fi": "Missä on wc?",
-        "uk": "Де знаходиться туалет?",
+        "fi": "Missä vessa on?",
+        "uk": "Де туалет?",
         "cs": "Kde je toaleta?",
         "ms": "Di manakah tandas itu?",
         "ur": "بیت الخلا کہاں ہے؟",
@@ -5310,8 +5435,8 @@
         "no": "Hvor er...?",
         "da": "Hvor er...?",
         "fa": "... کجاست؟",
-        "fi": "Missä on...?",
-        "uk": "Де знаходиться...?",
+        "fi": "Missä... on?",
+        "uk": "Де...?",
         "cs": "Kde je...?",
         "ms": "Di mana...?",
         "ur": "کہاں ہے...؟",
@@ -5428,8 +5553,8 @@
         "da": "Kan du hjælpe mig?",
         "fa": "می‌توانی کمکم کنی؟",
         "fi": "Voitko auttaa minua?",
-        "uk": "Чи можете ви мені допомогти?",
-        "cs": "Můžete mi pomoct?",
+        "uk": "Можеш мені допомогти?",
+        "cs": "Můžete mi pomoci?",
         "ms": "Bolehkah awak bantu saya?",
         "ur": "کیا آپ میری مدد کر سکتے ہیں؟",
         "sw": "Je, unaweza kunisaidia?",
@@ -5506,7 +5631,7 @@
         "da": "Er det langt?",
         "fa": "آیا دور است؟",
         "fi": "Onko se kaukana?",
-        "uk": "Чи далеко це?",
+        "uk": "Це далеко?",
         "cs": "Je to daleko?",
         "ms": "Jauh kan?",
         "ur": "کیا یہ دور ہے؟",
@@ -5544,7 +5669,7 @@
         "no": "Regningen, takk",
         "da": "Regningen, tak",
         "fa": "صورتحساب لطفاً",
-        "fi": "Lasku kiitos",
+        "fi": "Lasku, kiitos.",
         "uk": "Рахунок, будь ласка",
         "cs": "Účet prosím",
         "ms": "Bil itu tolong",
@@ -5662,7 +5787,7 @@
         "da": "Hvor er hospitalet?",
         "fa": "بیمارستان کجاست؟",
         "fi": "Missä sairaala on?",
-        "uk": "Де знаходиться лікарня?",
+        "uk": "Де лікарня?",
         "cs": "Kde je nemocnice?",
         "ms": "Di manakah hospital itu?",
         "ur": "ہسپتال کہاں ہے؟",
@@ -5796,7 +5921,7 @@
       "no": "Vanlige verb",
       "da": "Almindelige verber",
       "fa": "افعال رایج",
-      "fi": "Yleisiä verbejä",
+      "fi": "Yleiset verbit",
       "uk": "Поширені дієслова",
       "cs": "Běžná slovesa",
       "ms": "Kata kerja biasa",
