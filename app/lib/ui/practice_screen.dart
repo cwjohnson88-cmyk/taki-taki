@@ -210,8 +210,8 @@ class _PracticeScreenState extends State<PracticeScreen> {
       _cloudTts.playFile(m.path).listen((SynthEvent e) {
         if (e is SynthStarted) {
           _hi.startMarked(m.startSec);
-        } else if (e is SynthCompleted) {
-          _hi.stop();
+        } else {
+          _hi.onEvent(e); // progress re-anchors the highlight to real audio
         }
       }, onError: (_) => _hi.stop());
       return;

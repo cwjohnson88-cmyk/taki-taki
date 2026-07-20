@@ -17,6 +17,40 @@ const MethodChannel _channel = MethodChannel('taki/segment');
 /// Cache: the same phrase is segmented on display AND on each playback.
 final Map<String, List<String>> _cache = <String, List<String>>{};
 
+/// A unit that is ONLY punctuation/symbols (no letters or digits) — e.g. the
+/// bare "?" French spacing produces ("Ça va ?"), or a "。" grapheme.
+final RegExp _punctOnly = RegExp(r'^[^\p{L}\p{N}]+$', unicode: true);
+
+/// Merge punctuation-only units into their neighbor so no unit is ever bare
+/// punctuation: TTS would read it aloud ("point d'interrogation") and the
+/// highlight would dwell on a silent "word". Display stays faithful — the
+/// punctuation still renders, attached to the word it belongs to.
+List<String> mergePunctUnits(List<String> units, {required String joiner}) {
+  final List<String> out = <String>[];
+  String pendingLead = ''; // leading punctuation (¿ ¡ «) → next real unit
+  for (final String u in units) {
+    if (_punctOnly.hasMatch(u)) {
+      if (out.isEmpty) {
+        pendingLead = pendingLead.isEmpty ? u : '$pendingLead$joiner$u';
+      } else {
+        out[out.length - 1] = '${out.last}$joiner$u';
+      }
+    } else {
+      out.add(pendingLead.isEmpty ? u : '$pendingLead$joiner$u');
+      pendingLead = '';
+    }
+  }
+  if (out.isEmpty && pendingLead.isNotEmpty) out.add(pendingLead);
+  return out;
+}
+
+/// What to actually SEND TO TTS for one unit: the unit without its surrounding
+/// punctuation. Empty means "nothing speakable — skip the TTS call".
+String sayableUnit(String unit) => unit
+    .replaceAll(RegExp(r'^[^\p{L}\p{N}]+', unicode: true), '')
+    .replaceAll(RegExp(r'[^\p{L}\p{N}]+$', unicode: true), '')
+    .trim();
+
 /// The space-less script actually present in [t] → the ICU locale that best
 /// segments it ('th'/'ja'/'zh'), or null when the text is space-delimited.
 /// Detecting from the TEXT (not the language code) makes it robust when a saved
@@ -49,7 +83,9 @@ Future<List<String>> segmentWords(String text, String lang) async {
   // space-less scripts go through ICU (which handles any incidental spaces).
   final String? script = _spacelessScript(t);
   if (script == null) {
-    return t.split(RegExp(r'\s+')).where((String w) => w.isNotEmpty).toList();
+    return mergePunctUnits(
+        t.split(RegExp(r'\s+')).where((String w) => w.isNotEmpty).toList(),
+        joiner: ' ');
   }
 
   final String key = '$script $t';
@@ -62,10 +98,12 @@ Future<List<String>> segmentWords(String text, String lang) async {
       <String, String>{'text': t, 'lang': script},
     );
     if (res != null && res.isNotEmpty) {
-      final List<String> words = res
-          .map((dynamic e) => e.toString())
-          .where((String w) => w.trim().isNotEmpty)
-          .toList();
+      final List<String> words = mergePunctUnits(
+          res
+              .map((dynamic e) => e.toString())
+              .where((String w) => w.trim().isNotEmpty)
+              .toList(),
+          joiner: '');
       if (words.isNotEmpty) {
         _cache[key] = words;
         return words;
@@ -75,8 +113,9 @@ Future<List<String>> segmentWords(String text, String lang) async {
     // channel missing (iOS/desktop) or error → grapheme fallback below
   }
 
-  final List<String> graphemes =
-      t.characters.where((String c) => c.trim().isNotEmpty).toList();
+  final List<String> graphemes = mergePunctUnits(
+      t.characters.where((String c) => c.trim().isNotEmpty).toList(),
+      joiner: '');
   _cache[key] = graphemes;
   return graphemes;
 }

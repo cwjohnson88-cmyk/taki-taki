@@ -11,6 +11,7 @@ import 'package:flutter/material.dart';
 import '../taki.dart';
 import '../languages.dart';
 import '../pipeline/pipeline_events.dart';
+import '../text/word_segmenter.dart' show mergePunctUnits;
 
 /// Whether this language is written without spaces (Chinese/Japanese/Thai).
 /// These need dictionary word-splitting for the highlight; see word_segmenter.
@@ -21,12 +22,13 @@ bool perCharLang(String lang) {
 }
 
 /// Split [text] into highlight units: per grapheme for space-less scripts,
-/// per word otherwise.
+/// per word otherwise. Punctuation never gets its own unit.
 List<String> syllabify(String text, String lang) {
-  if (perCharLang(lang)) {
-    return text.characters.where((String c) => c.trim().isNotEmpty).toList();
-  }
-  return text.split(RegExp(r'\s+')).where((String w) => w.isNotEmpty).toList();
+  final bool perChar = perCharLang(lang);
+  final List<String> raw = perChar
+      ? text.characters.where((String c) => c.trim().isNotEmpty).toList()
+      : text.split(RegExp(r'\s+')).where((String w) => w.isNotEmpty).toList();
+  return mergePunctUnits(raw, joiner: perChar ? '' : ' ');
 }
 
 /// Drives which syllable is highlighted as the TTS plays.
@@ -50,10 +52,15 @@ class SpeechHighlightController extends ChangeNotifier {
   int get activeIndex => _active;
 
   /// Highlight from EXACT per-unit start times [startSec] (Google TTS timepoints),
-  /// driven by a real-time clock from playback start. Call on SynthStarted.
+  /// driven by a real-time clock from playback start. Call on SynthStarted, and
+  /// keep feeding [onEvent] the player's SynthProgress — the clock alone starts
+  /// BEFORE audio reaches the speaker, so without re-anchoring to the real
+  /// position the highlight runs early by the output latency.
   void startMarked(List<double> startSec) {
     stop();
     _marks = startSec;
+    _anchorMs = 0;
+    _anchorClock = 0;
     _clock
       ..reset()
       ..start();
@@ -63,7 +70,10 @@ class SpeechHighlightController extends ChangeNotifier {
   }
 
   void _tickMarked() {
-    final double t = _clock.elapsedMilliseconds / 1000.0;
+    // Same anchor interpolation as the estimate mode: true audio position at
+    // the last report + wall-clock since then.
+    final double t =
+        (_anchorMs + (_clock.elapsedMilliseconds - _anchorClock)) / 1000.0;
     int idx = _active;
     for (int i = _active + 1; i < _marks.length; i++) {
       if (_marks[i] <= t) {
@@ -123,10 +133,16 @@ class SpeechHighlightController extends ChangeNotifier {
 
   /// Feed TTS lifecycle events to re-anchor to the true audio position.
   void onEvent(SynthEvent e) {
-    if (e is SynthProgress && e.duration.inMilliseconds > 0) {
-      _totalMs = e.duration.inMilliseconds.toDouble();
-      _anchorMs = e.position.inMilliseconds.toDouble();
-      _anchorClock = _clock.elapsedMilliseconds.toDouble();
+    if (e is SynthProgress) {
+      // Marked mode needs only the position; estimate mode also needs a real
+      // duration before trusting the report.
+      if (_marks.isNotEmpty || e.duration.inMilliseconds > 0) {
+        if (e.duration.inMilliseconds > 0) {
+          _totalMs = e.duration.inMilliseconds.toDouble();
+        }
+        _anchorMs = e.position.inMilliseconds.toDouble();
+        _anchorClock = _clock.elapsedMilliseconds.toDouble();
+      }
     } else if (e is SynthCompleted) {
       stop();
     }

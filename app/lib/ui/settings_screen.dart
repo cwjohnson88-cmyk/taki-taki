@@ -97,8 +97,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final String? code = await takiLanguageSheet(context,
         current: _myLang, title: tr('picker_youSpeak'), accent: _c);
     if (code == null) return;
-    await widget.machine?.setMyLang(code);
+    // Kick the engine re-prepare (MT/TTS warm-up takes seconds) but flip the
+    // UI language FIRST — the switch must be instant, like the home-page swap.
+    final Future<void>? enginePrep = widget.machine?.setMyLang(code);
     await widget.prefs.setNativeLang(code); // the app always reopens in this
+    if (mounted) setState(() {});
+    await enginePrep;
     if (mounted) setState(() {});
   }
 

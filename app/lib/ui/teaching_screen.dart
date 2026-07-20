@@ -271,8 +271,8 @@ class _TeachingScreenState extends State<TeachingScreen> {
       _cloudTts.playFile(m.path).listen((SynthEvent e) {
         if (e is SynthStarted) {
           _hi.startMarked(m.startSec);
-        } else if (e is SynthCompleted) {
-          _hi.stop();
+        } else {
+          _hi.onEvent(e); // progress re-anchors the highlight to real audio
         }
       }, onError: (_) => _hi.stop());
       return;
@@ -312,12 +312,16 @@ class _TeachingScreenState extends State<TeachingScreen> {
     for (int i = 0; i < units.length; i++) {
       if (!mounted || !_breakingDown) break;
       _hi.setActiveIndex(i);
+      // Speak the unit WITHOUT its punctuation — a trailing "?" would be read
+      // aloud as a word ("point d'interrogation") by some voices.
+      final String say = sayableUnit(units[i]);
+      if (say.isEmpty) continue;
       try {
         // Word langs: marked voice (matches "Hear it"). Per-char langs: natural
         // synthesis (marks would read letter-by-letter).
         MarkedSpeech? m;
         if (!perChar) {
-          m = await _cloudTts.prepareMarked(<String>[units[i]], _theirLang,
+          m = await _cloudTts.prepareMarked(<String>[say], _theirLang,
               voiceGender: genderToString(_gender), rate: 0.7);
           if (!mounted || !_breakingDown) break;
         }
@@ -325,7 +329,7 @@ class _TeachingScreenState extends State<TeachingScreen> {
           await _cloudTts.playFile(m.path).drain<void>();
         } else {
           await _tts
-              .speak(units[i], _theirLang,
+              .speak(say, _theirLang,
                   voiceGender: genderToString(_gender), rate: 0.7)
               .drain<void>();
         }
