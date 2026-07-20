@@ -123,9 +123,9 @@ class _SplashScreenState extends State<SplashScreen>
                           style: TextStyle(
                               fontFamily: 'Manrope',
                               fontSize: 12,
-                              fontWeight: FontWeight.w700,
+                              fontWeight: FontWeight.w800,
                               letterSpacing: 0.4,
-                              color: Colors.white.withValues(alpha: 0.4))),
+                              color: Colors.white.withValues(alpha: 0.85))),
                     ],
                   ),
                 ),
