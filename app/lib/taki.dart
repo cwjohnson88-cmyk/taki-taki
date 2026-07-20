@@ -193,7 +193,7 @@ class _TakiLogoState extends State<TakiLogo>
 
   Widget _paint(List<double> ops) => SizedBox(
         width: widget.size,
-        height: widget.size * (66 / 136),
+        height: widget.size * (_TwoBubbles._vbH / _TwoBubbles._vbW),
         child: CustomPaint(
           painter: _TwoBubbles(
             leftScale: widget.leftScale,
@@ -221,7 +221,14 @@ class _TwoBubbles extends CustomPainter {
   final double leftScale, rightScale;
   final List<double> faceOps;
 
-  static const double _vbW = 136;
+  // Chat-thread layout matching the app icon: the purple "message" bubble is
+  // larger and sits top-left; the teal "reply" is 0.8125× its size, offset
+  // right and dropped below — same proportions as assets/icon/icon.png.
+  static const double _vbW = 114.5;
+  static const double _vbH = 85.3;
+  static const double _replyScale = 0.8125;
+  static const double _replyDx = 60;
+  static const double _replyDy = 34;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -230,6 +237,8 @@ class _TwoBubbles extends CustomPainter {
     canvas.scale(s);
     _bubble(canvas,
         dx: 0,
+        dy: 0,
+        baseScale: 1,
         mirror: false,
         body: T.indigo,
         face: Colors.white,
@@ -238,7 +247,9 @@ class _TwoBubbles extends CustomPainter {
         eye2: faceOps[1],
         mouth: faceOps[2]);
     _bubble(canvas,
-        dx: 66,
+        dx: _replyDx,
+        dy: _replyDy,
+        baseScale: _replyScale,
         mirror: true,
         body: T.cyan,
         face: T.faceDark,
@@ -251,6 +262,8 @@ class _TwoBubbles extends CustomPainter {
 
   void _bubble(Canvas canvas,
       {required double dx,
+      required double dy,
+      required double baseScale,
       required bool mirror,
       required Color body,
       required Color face,
@@ -259,7 +272,8 @@ class _TwoBubbles extends CustomPainter {
       required double eye2,
       required double mouth}) {
     canvas.save();
-    canvas.translate(dx, 0);
+    canvas.translate(dx, dy);
+    if (baseScale != 1.0) canvas.scale(baseScale);
     if (scale != 1.0) {
       canvas.translate(35, 27);
       canvas.scale(scale);
