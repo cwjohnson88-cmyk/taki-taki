@@ -14,7 +14,9 @@ import '../app_prefs.dart';
 import '../languages.dart';
 import '../i18n/i18n.dart';
 import '../taki.dart';
+import '../phrasebook/thai_gender.dart';
 import '../pipeline/adapters/file_speech_recognizer.dart';
+import '../pipeline/adapters/genderizing_translator.dart';
 import '../pipeline/adapters/google_cloud_translator.dart';
 import '../pipeline/adapters/slang_gloss_translator.dart';
 import '../pipeline/adapters/google_cloud_tts.dart';
@@ -66,12 +68,18 @@ class _MessageScreenState extends State<MessageScreen> {
   late final GoogleCloudTranslator _cloudMt =
       GoogleCloudTranslator(() => widget.prefs.googleApiKey);
 
-  // Reading a received message is always incoming → slang comes back as meaning.
-  late final Translator _translator = SlangGlossTranslator(HybridTranslator(
+  late final Translator _mt = HybridTranslator(
     GoogleCloudTranslator(() => widget.prefs.googleApiKey),
     OfflineTranslator(),
     (_) => widget.prefs.googleApiKey.isNotEmpty,
-  ));
+  );
+  // Reading a received message is always incoming → slang comes back as meaning.
+  late final Translator _translator = SlangGlossTranslator(_mt);
+  // Composing MY reply = my words: Thai output must match MY gender
+  // (ผม/ครับ vs ฉัน/ค่ะ) — same wrap as the take-turns loop and Phone Link.
+  late final Translator _composeTranslator = SlangGlossTranslator(
+      GenderizingTranslator(
+          _mt, () => genderFromString(widget.prefs.ownerGender)));
   late final Synthesizer _synth = HybridSynthesizer(
     GoogleCloudTts(() => widget.prefs.googleApiKey,
         gain: () => widget.prefs.volumeBoost),
@@ -204,6 +212,11 @@ class _MessageScreenState extends State<MessageScreen> {
     }
   }
 
+  /// My words (source = my language) get the gender-correcting wrap; someone
+  /// else's incoming words are rendered as-is.
+  Translator _composeOrRead() =>
+      _from == widget.myLang ? _composeTranslator : _translator;
+
   Future<void> _translate() async {
     final String text = _input.text.trim();
     if (text.isEmpty || _translating) return;
@@ -224,9 +237,17 @@ class _MessageScreenState extends State<MessageScreen> {
         // Slang comprehension on the auto-detected source (the online path
         // bypasses the wrapped _translator, so apply the gloss here).
         out = await SlangGlossTranslator.gloss(text, out, detected ?? _from, _into);
+        // Composing MY words into Thai: match MY gender (the online path also
+        // bypasses the genderizing wrap).
+        if ((detected ?? _from) == widget.myLang &&
+            languageFor(_into).mtCode == 'th') {
+          out = genderizeThai(
+              out, genderFromString(widget.prefs.ownerGender),
+              isQuestion: text.endsWith('?'));
+        }
       } else {
         await for (final MtEvent e
-            in _translator.translate(text, _from, _into)) {
+            in _composeOrRead().translate(text, _from, _into)) {
           if (e is MtFinal) out = e.text;
         }
       }
@@ -234,7 +255,7 @@ class _MessageScreenState extends State<MessageScreen> {
       // Fall back to the explicit From language via the hybrid translator.
       try {
         await for (final MtEvent e
-            in _translator.translate(text, _from, _into)) {
+            in _composeOrRead().translate(text, _from, _into)) {
           if (e is MtFinal) out = e.text;
         }
       } catch (_) {

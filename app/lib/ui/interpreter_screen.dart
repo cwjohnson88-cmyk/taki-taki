@@ -19,6 +19,8 @@ import '../languages.dart';
 import '../i18n/i18n.dart';
 import '../taki.dart';
 import 'taki_ui.dart';
+import '../phrasebook/thai_gender.dart';
+import '../pipeline/adapters/genderizing_translator.dart';
 import '../pipeline/adapters/google_cloud_translator.dart';
 import '../pipeline/adapters/google_cloud_tts.dart';
 import '../pipeline/adapters/hybrid_translator.dart';
@@ -79,10 +81,15 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
   );
   final OfflineTranslator _offline = OfflineTranslator();
   final LanguageId _langId = LanguageId();
-  late final Translator _translator = HybridTranslator(
-    GoogleCloudTranslator(() => widget.prefs.googleApiKey),
-    _offline,
-    (_) => widget.prefs.googleApiKey.isNotEmpty,
+  // Genderized like the take-turns loop: the owner's speech into Thai gets
+  // ผม/ครับ (or ฉัน/ค่ะ) per the saved gender; Thai→other is untouched.
+  late final Translator _translator = GenderizingTranslator(
+    HybridTranslator(
+      GoogleCloudTranslator(() => widget.prefs.googleApiKey),
+      _offline,
+      (_) => widget.prefs.googleApiKey.isNotEmpty,
+    ),
+    () => genderFromString(widget.prefs.ownerGender),
   );
 
   bool _running = false;
