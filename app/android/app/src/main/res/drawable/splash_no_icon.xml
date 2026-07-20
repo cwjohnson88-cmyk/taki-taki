@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12+ shows the app icon on its system splash by default; this empty
+     drawable suppresses it so launch is a clean dark screen until the Flutter
+     splash blooms in (no icon popping in and vanishing first). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="@android:color/transparent" />
+</shape>
