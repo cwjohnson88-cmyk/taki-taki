@@ -42,16 +42,62 @@ import 'ui/splash_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  final AppPrefs prefs = await AppPrefs.load();
-  // Render the whole UI in the owner's native language (falls back to English).
-  await I18n.load(prefs.nativeLang ?? prefs.myLang);
-  Phrasebook book;
-  try {
-    book = await Phrasebook.load();
-  } catch (_) {
-    book = Phrasebook.empty(); // degrade to MT-only if the asset is missing
+  // Draw the FIRST frame immediately — a flat splash-dark screen — and do the
+  // async boot (prefs, i18n bundle, phrasebook asset) behind it. Awaiting those
+  // before runApp left the native launch window sitting blank the whole time.
+  runApp(const _Boot());
+}
+
+/// Instant dark first frame while prefs/i18n/phrasebook load (~hundreds of ms),
+/// then the real app (whose brand splash plays as usual). Its background matches
+/// the native launch window AND the splash's own dark, so the handoff is
+/// invisible — tap the icon, see the splash.
+class _Boot extends StatefulWidget {
+  const _Boot();
+
+  @override
+  State<_Boot> createState() => _BootState();
+}
+
+class _BootState extends State<_Boot> {
+  AppPrefs? _prefs;
+  Phrasebook? _book;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
   }
-  runApp(TranslationApp(prefs: prefs, phrasebook: book));
+
+  Future<void> _load() async {
+    final AppPrefs prefs = await AppPrefs.load();
+    // Render the whole UI in the owner's native language (falls back to English).
+    await I18n.load(prefs.nativeLang ?? prefs.myLang);
+    Phrasebook book;
+    try {
+      book = await Phrasebook.load();
+    } catch (_) {
+      book = Phrasebook.empty(); // degrade to MT-only if the asset is missing
+    }
+    if (!mounted) return;
+    setState(() {
+      _prefs = prefs;
+      _book = book;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final AppPrefs? prefs = _prefs;
+    if (prefs == null) {
+      return const MaterialApp(
+        debugShowCheckedModeBanner: false,
+        home: Scaffold(
+            backgroundColor: Color(0xFF0F1226), body: SizedBox.expand()),
+      );
+    }
+    return TranslationApp(prefs: prefs, phrasebook: _book!);
+  }
 }
 
 class TranslationApp extends StatefulWidget {

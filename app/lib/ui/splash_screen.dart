@@ -97,13 +97,37 @@ class _SplashScreenState extends State<SplashScreen>
                 right: 0,
                 bottom: 26,
                 child: Center(
-                  child: Text(tr('worksOffline'),
-                      style: TextStyle(
-                          fontFamily: 'Manrope',
-                          fontSize: 12,
-                          fontWeight: FontWeight.w700,
-                          letterSpacing: 0.4,
-                          color: Colors.white.withValues(alpha: 0.4))),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      // The language count, ringed — the splash's one stat.
+                      Container(
+                        width: 30,
+                        height: 30,
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          border: Border.all(
+                              color: Colors.white.withValues(alpha: 0.55),
+                              width: 1.4),
+                        ),
+                        child: Text('33',
+                            style: TextStyle(
+                                fontFamily: 'Manrope',
+                                fontSize: 12,
+                                fontWeight: FontWeight.w800,
+                                color: Colors.white.withValues(alpha: 0.85))),
+                      ),
+                      const SizedBox(width: 8),
+                      Text(tr('splash_langsWord'),
+                          style: TextStyle(
+                              fontFamily: 'Manrope',
+                              fontSize: 12,
+                              fontWeight: FontWeight.w700,
+                              letterSpacing: 0.4,
+                              color: Colors.white.withValues(alpha: 0.4))),
+                    ],
+                  ),
                 ),
               ),
             ],
