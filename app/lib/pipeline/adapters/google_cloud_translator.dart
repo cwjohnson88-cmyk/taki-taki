@@ -11,6 +11,8 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 
+import 'http_shared.dart';
+
 import '../../languages.dart';
 import '../pipeline_events.dart';
 import '../translator.dart';
@@ -31,7 +33,7 @@ class GoogleCloudTranslator implements Translator {
     if (key.isEmpty) {
       throw StateError('Google API key not set');
     }
-    final http.Response resp = await http
+    final http.Response resp = await sharedHttp
         .post(Uri.parse('$_endpoint?key=$key'), body: {
           'q': text,
           'source': _googleCode(sourceLang),
@@ -60,7 +62,7 @@ class GoogleCloudTranslator implements Translator {
       String text, LangCode targetLang) async {
     final String key = _apiKey();
     if (key.isEmpty) throw StateError('Google API key not set');
-    final http.Response resp = await http
+    final http.Response resp = await sharedHttp
         .post(Uri.parse('$_endpoint?key=$key'), body: {
           'q': text,
           'target': _googleCode(targetLang),

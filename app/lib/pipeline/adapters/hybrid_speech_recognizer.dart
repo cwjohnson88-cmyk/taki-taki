@@ -17,6 +17,8 @@ import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
+import 'http_shared.dart';
+
 import '../pipeline_events.dart';
 import '../speech_recognizer.dart';
 import 'platform_speech_recognizer.dart';
@@ -74,7 +76,7 @@ class HybridSpeechRecognizer implements SpeechRecognizer {
   // Real reachability — "connected" isn't enough (Wi-Fi with no WAN).
   Future<void> _probe() async {
     try {
-      final http.Response resp = await http
+      final http.Response resp = await sharedHttp
           .get(Uri.parse('https://www.gstatic.com/generate_204'))
           .timeout(const Duration(milliseconds: 1500));
       _online = resp.statusCode < 400;

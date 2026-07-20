@@ -13,6 +13,8 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
+import 'http_shared.dart';
+
 /// Result of transcribing a voice file.
 class FileTranscription {
   const FileTranscription({required this.text, required this.languageCode});
@@ -66,7 +68,7 @@ class FileSpeechRecognizer {
       // A received message is translated accurately, profanity and all — no mask.
       'profanityFilter': false,
     };
-    final http.Response r = await http.post(
+    final http.Response r = await sharedHttp.post(
       Uri.parse('https://speech.googleapis.com/v1/speech:recognize?key=$key'),
       headers: const <String, String>{'Content-Type': 'application/json'},
       body: jsonEncode(<String, dynamic>{

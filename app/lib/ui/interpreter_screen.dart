@@ -541,7 +541,6 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
   }
 
   Widget _quickButtons() {
-    final bool oneWay = _active.length == 1;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
@@ -558,12 +557,6 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
                   () => _toggleActive(_langB)),
             ],
           ),
-        ),
-        Text(
-          oneWay
-              ? tr('int_oneWayHint')
-              : tr('int_bothLockedHint'),
-          style: TextStyle(color: T.subtext, fontSize: 11),
         ),
       ],
     );

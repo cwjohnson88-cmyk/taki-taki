@@ -11,6 +11,9 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
+import '../pipeline/adapters/http_shared.dart';
+
+import '../i18n/i18n.dart';
 import '../languages.dart';
 import '../phrasebook/phrasebook.dart';
 import '../phrasebook/thai_gender.dart';
@@ -78,7 +81,7 @@ class Teacher {
     return fix(TeachingResult(
       translation: t,
       pronunciation: '',
-      tip: 'Add a Gemini key in Settings for a pronunciation guide.',
+      tip: tr('lrn_tipNeedsGeminiKey'), // localized; shown only with no key set
       source: 'google',
     ));
   }
@@ -108,7 +111,7 @@ class Teacher {
       // gemini-2.5-flash, not -flash-lite: the lite model frequently returns
       // 429/503 (quota/overload) on the free tier, which silently dropped the
       // pronunciation guide and fell back to plain Google translation.
-      final http.Response resp = await http
+      final http.Response resp = await sharedHttp
           .post(
             Uri.parse(
                 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${_geminiKey()}'),
@@ -170,7 +173,7 @@ class Teacher {
     final String key = _googleKey();
     if (key.isEmpty) return '';
     try {
-      final http.Response resp = await http.post(
+      final http.Response resp = await sharedHttp.post(
         Uri.parse(
             'https://translation.googleapis.com/language/translate/v2?key=$key'),
         body: {

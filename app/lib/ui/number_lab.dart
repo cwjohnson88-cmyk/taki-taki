@@ -14,6 +14,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
 
+import '../pipeline/adapters/http_shared.dart';
+
 import '../app_prefs.dart';
 import '../i18n/i18n.dart';
 import '../languages.dart';
@@ -144,7 +146,7 @@ class _NumberLabState extends State<NumberLab> {
           'Write the number $n in ${languageName(widget.lang)} words, then a '
           'simple Latin-letter pronunciation of it. Reply with ONLY: '
           'words | pronunciation';
-      final http.Response r = await http
+      final http.Response r = await sharedHttp
           .post(
             Uri.parse(
                 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=$key'),

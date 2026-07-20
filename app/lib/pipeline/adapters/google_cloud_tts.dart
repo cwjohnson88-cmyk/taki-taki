@@ -15,6 +15,8 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:http/http.dart' as http;
+
+import 'http_shared.dart';
 import 'package:path_provider/path_provider.dart';
 
 import '../../languages.dart';
@@ -251,7 +253,7 @@ class GoogleCloudTts implements Synthesizer, Preparable {
         ssml.write(sep);
       }
       ssml.write('</speak>');
-      final http.Response resp = await http
+      final http.Response resp = await sharedHttp
           .post(
             Uri.parse(
                 'https://texttospeech.googleapis.com/v1beta1/text:synthesize?key=$key'),
@@ -718,7 +720,7 @@ class GoogleCloudTts implements Synthesizer, Preparable {
 
   Future<Uint8List> _synthesize(
       String text, _Voice v, String key, double rate) async {
-    final http.Response resp = await http
+    final http.Response resp = await sharedHttp
         .post(
           Uri.parse(
               'https://texttospeech.googleapis.com/v1/text:synthesize?key=$key'),
@@ -791,7 +793,7 @@ class GoogleCloudTts implements Synthesizer, Preparable {
   Future<List<_Voice>> _loadVoices(String mt, String key) async {
     final List<_Voice>? cached = _voicesByLang[mt];
     if (cached != null) return cached;
-    final http.Response resp = await http
+    final http.Response resp = await sharedHttp
         .get(Uri.parse(
             'https://texttospeech.googleapis.com/v1/voices?key=$key&languageCode=$mt'))
         .timeout(const Duration(seconds: 10));

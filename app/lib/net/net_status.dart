@@ -14,7 +14,8 @@ import 'dart:async';
 
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/foundation.dart';
-import 'package:http/http.dart' as http;
+
+import '../pipeline/adapters/http_shared.dart';
 
 class NetStatus {
   NetStatus._() {
@@ -61,7 +62,7 @@ class NetStatus {
       'https://clients3.google.com/generate_204',
     ]) {
       try {
-        await http.get(Uri.parse(url)).timeout(const Duration(seconds: 4));
+        await sharedHttp.get(Uri.parse(url)).timeout(const Duration(seconds: 4));
         return true; // any HTTP response = the internet is reachable
       } catch (_) {/* try the next endpoint */}
     }

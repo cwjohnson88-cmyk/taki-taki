@@ -10,6 +10,8 @@ import 'dart:ui' show Rect, Size;
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
+import 'http_shared.dart';
+
 import '../../languages.dart';
 import 'live_text_recognizer.dart' show OcrBlock, OcrFrame;
 
@@ -37,7 +39,7 @@ class CloudVisionOcr {
         }
       ],
     });
-    final http.Response resp = await http
+    final http.Response resp = await sharedHttp
         .post(
           Uri.parse('https://vision.googleapis.com/v1/images:annotate?key=$key'),
           headers: const <String, String>{'Content-Type': 'application/json'},

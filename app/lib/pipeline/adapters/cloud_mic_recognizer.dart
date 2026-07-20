@@ -21,6 +21,8 @@ import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
+
+import 'http_shared.dart';
 import 'package:record/record.dart';
 
 import '../../languages.dart';
@@ -217,7 +219,7 @@ class CloudMicRecognizer {
         },
         'audio': {'content': base64Encode(pcm)},
       });
-      final http.Response res = await http
+      final http.Response res = await sharedHttp
           .post(uri,
               headers: {'Content-Type': 'application/json; charset=utf-8'},
               body: body)

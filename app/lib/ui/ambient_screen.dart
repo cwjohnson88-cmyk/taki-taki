@@ -618,21 +618,25 @@ class _AmbientScreenState extends State<AmbientScreen> {
                         padding: const EdgeInsets.symmetric(vertical: 10),
                         child: Column(
                           children: [
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Icon(Icons.auto_awesome, color: T.fg(_c), size: 11),
-                                const SizedBox(width: 3),
-                                Text(
-                                    _listenLangs.isEmpty
-                                        ? tr('lis_hearingAny')
-                                        : trv('lis_hearingN',
-                                            {'n': '${_listenLangs.length}'}),
-                                    style: TextStyle(
-                                        color: T.subtext, fontSize: 12)),
-                              ],
-                            ),
-                            const SizedBox(height: 2),
+                            // One specific language selected = the big label
+                            // below already says it — no "(any)"/count hint.
+                            if (_listenLangs.length != 1) ...[
+                              Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Icon(Icons.auto_awesome, color: T.fg(_c), size: 11),
+                                  const SizedBox(width: 3),
+                                  Text(
+                                      _listenLangs.isEmpty
+                                          ? tr('lis_hearingAny')
+                                          : trv('lis_hearingN',
+                                              {'n': '${_listenLangs.length}'}),
+                                      style: TextStyle(
+                                          color: T.subtext, fontSize: 12)),
+                                ],
+                              ),
+                              const SizedBox(height: 2),
+                            ],
                             Text(languageLabel(_source),
                                 textAlign: TextAlign.center,
                                 maxLines: 1,

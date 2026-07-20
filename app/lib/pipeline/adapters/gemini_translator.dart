@@ -12,6 +12,8 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 
+import 'http_shared.dart';
+
 import '../../languages.dart';
 import '../../phrasebook/thai_gender.dart';
 import '../pipeline_events.dart';
@@ -59,7 +61,7 @@ class GeminiTranslator implements Translator {
 
     final Uri uri = Uri.parse(
         'https://generativelanguage.googleapis.com/v1beta/models/$model:generateContent?key=$key');
-    final http.Response resp = await http
+    final http.Response resp = await sharedHttp
         .post(uri,
             headers: {'Content-Type': 'application/json'},
             body: jsonEncode({
