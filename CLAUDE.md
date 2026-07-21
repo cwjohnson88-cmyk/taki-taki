@@ -205,3 +205,20 @@ wiring), (3) custom fine-tuned Thai model = future, needs the dataset first. HF 
 - ⏭️ Cloud (online) adapters still stubs (`pipeline/adapters/online_*`) — wire when Pro
   tier lands (ASK before selecting cloud vendors).
 - git: initial commit `dd489b9` (take-turns core); language selection committed after.
+
+## Desktop Pro (Windows) — Counter Mode (Phase 1 DONE 2026-07-21)
+
+Business edition in progress (plan: memory project_taki_desktop_pro). Working today:
+`flutter build windows --release` (needs `nuget.exe` on PATH; bundle lands in
+`build/windows/x64/plugin_install/` — copy over `runner/Release/`; that redirect works
+around whisper_ggml_plus's ggml install()ing to Program Files). Desktop hosts Phone Link
+over the LAN via `LanPeerLink` (pure dart:io TCP + UDP beacon :47810, no plugins;
+`CompositePeerLink` lets phones see Nearby phones AND computers in one list). Desktop
+advertises as the machine hostname; `TAKI_AUTOHOST=1` auto-opens hosting (test hook).
+Keyless desktops send outbound text with `{'raw':1,'sl':...}` and the RECEIVING phone
+translates locally; clerk replies via the desktop-only "Type to talk" row. VERIFIED with a
+real Redmi⇄Windows session both directions (text→phone speaks; phone voice→desktop speaks).
+Known desktop limits (Phase 2): hold-to-talk uses the legacy Windows recognizer (jumbled –
+Whisper planned; its native code already compiles on Windows), hands-free needs a cloud key.
+Offline MT spike PASSED: MADLAD-400-3B int8 (2.8GB, Apache) at desktop/spike/ — convert
+with transformers<5 ONLY (v5 silently corrupts the weights).
