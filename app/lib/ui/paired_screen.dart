@@ -126,6 +126,16 @@ class _PairedScreenState extends State<PairedScreen> {
     (tgt) => widget.prefs.geminiApiKey.isNotEmpty && needsLlmForGender(tgt),
   ));
 
+  // Incoming 'raw' text (sender had no engine): WE translate it into our
+  // language — plain hybrid, no gender wrap (the sender's gender is applied
+  // separately for Thai).
+  late final Translator _rxTranslator = HybridTranslator(
+    GoogleCloudTranslator(() => widget.prefs.googleApiKey),
+    OfflineTranslator(),
+    (_) => widget.prefs.googleApiKey.isNotEmpty,
+  );
+  final TextEditingController _typeCtl = TextEditingController();
+
   StreamSubscription<PeerEvent>? _linkSub;
   StreamSubscription<AsrEvent>? _asrSub;
 
@@ -207,6 +217,7 @@ class _PairedScreenState extends State<PairedScreen> {
     _talkWatchdog?.cancel();
     _asrSub?.cancel();
     _recognizer.cancel();
+    _typeCtl.dispose();
     _linkSub?.cancel();
     _link.stop();
     _synth.stop();
@@ -328,6 +339,35 @@ class _PairedScreenState extends State<PairedScreen> {
       _partnerTalkClear = Timer(const Duration(milliseconds: 2500), () {
         if (mounted) setState(() => _partnerTalking = false);
       });
+      return;
+    }
+    if (m['raw'] == 1) {
+      // The sender had no translation engine (keyless desktop) — WE translate
+      // their original into our language locally.
+      final String original = (m['o'] as String?) ?? '';
+      final String sl = (m['sl'] as String?) ?? _peerLang;
+      final Gender g = genderFromString((m['g'] as String?) ?? 'male');
+      if (original.isEmpty) return;
+      _partnerTalkClear?.cancel();
+      String t = '';
+      try {
+        await for (final MtEvent e
+            in _rxTranslator.translate(original, sl, widget.myLang)) {
+          if (e is MtFinal) t = e.text;
+        }
+      } catch (_) {}
+      if (t.isEmpty) t = original; // last resort: show it untranslated
+      if (languageFor(widget.myLang).mtCode == 'th') {
+        // Their words in Thai must carry THEIR gender's particles.
+        t = genderizeThai(t, g, isQuestion: original.trim().endsWith('?'));
+      }
+      if (!mounted) return;
+      setState(() {
+        _partnerTalking = false;
+        _msgs.add(_Msg(false, original, t));
+      });
+      _autoScroll();
+      _speakIncoming(t, g);
       return;
     }
     // A spoken message: 'o' = their language (original), 't' = my language.
@@ -584,7 +624,23 @@ class _PairedScreenState extends State<PairedScreen> {
     // Target-side filter: a clean source can translate to a swear in the peer's
     // language — strip it so they're not offended (only when censoring).
     if (censor) translation = stripProfanity(translation, _peerLang);
-    if (translation.isEmpty) return;
+    if (translation.isEmpty) {
+      // No usable translation engine on THIS device (e.g. a keyless desktop:
+      // no ML Kit on Windows, no cloud key yet) — send the original marked
+      // 'raw' and let the RECEIVER translate it locally; phones always carry
+      // engines. 'sl' = the language the text is in.
+      setState(() => _msgs.add(_Msg(true, myDisplay, '')));
+      _autoScroll();
+      _link.send(
+          _peerId!,
+          _bytes(jsonEncode({
+            'o': forPeer,
+            'raw': 1,
+            'sl': widget.myLang,
+            'g': genderToString(_myGender),
+          })));
+      return;
+    }
     setState(() => _msgs.add(_Msg(true, myDisplay, translation)));
     _autoScroll();
     // Peer receives the STRIPPED original + clean translation.
@@ -983,7 +1039,9 @@ class _PairedScreenState extends State<PairedScreen> {
           ),
         Padding(
           padding: const EdgeInsets.fromLTRB(14, 6, 14, 14),
-          child: _handsFree
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            if (_isDesktop) _typeRow(),
+            _handsFree
               ? Container(
                   width: double.infinity,
                   padding: const EdgeInsets.symmetric(vertical: 16),
@@ -1050,9 +1108,52 @@ class _PairedScreenState extends State<PairedScreen> {
                     ),
                   ),
                 ),
+          ]),
         ),
       ],
     );
+  }
+
+  /// Desktop clerk's reply path: type + Enter (voice stays available too).
+  Widget _typeRow() {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: Row(children: [
+        Expanded(
+          child: TextField(
+            controller: _typeCtl,
+            onSubmitted: (_) => _sendTyped(),
+            textInputAction: TextInputAction.send,
+            decoration: InputDecoration(
+              hintText: tr('pl_typeToTalk'),
+              isDense: true,
+              filled: true,
+              fillColor: T.surface,
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(T.rTile),
+                borderSide: BorderSide(color: _c, width: 1.5),
+              ),
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(T.rTile),
+                borderSide: BorderSide(color: _c, width: 1.5),
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(width: 8),
+        IconButton(
+          onPressed: _sendTyped,
+          icon: Icon(Icons.send_rounded, color: T.fg(_c), size: 28),
+        ),
+      ]),
+    );
+  }
+
+  void _sendTyped() {
+    final String t = _typeCtl.text.trim();
+    if (t.isEmpty) return;
+    _typeCtl.clear();
+    unawaited(_translateAndSend(t));
   }
 
   /// A chat bubble: mine = tinted cyan on the right, theirs = surface on the left.

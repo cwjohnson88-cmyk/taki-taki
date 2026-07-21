@@ -25,7 +25,13 @@ void main() {
       }
     });
     join.events.listen((PeerEvent e) {
-      if (e is PeerFound && !found.isCompleted) found.complete(e.peer);
+      // Filter by name: OTHER real hosts may be beaconing on the same LAN
+      // (e.g. the actual desktop app) — only complete on our test host.
+      if (e is PeerFound &&
+          e.peer.name == 'FRONT-DESK' &&
+          !found.isCompleted) {
+        found.complete(e.peer);
+      }
       if (e is PeerData && !joinGot.isCompleted) {
         joinGot.complete(utf8.decode(e.bytes));
       }
