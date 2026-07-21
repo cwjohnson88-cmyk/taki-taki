@@ -56,10 +56,16 @@ class _Msg {
 }
 
 class PairedScreen extends StatefulWidget {
-  const PairedScreen({super.key, required this.prefs, required this.myLang});
+  const PairedScreen(
+      {super.key, required this.prefs, required this.myLang, this.autoHost = false});
 
   final AppPrefs prefs;
   final String myLang;
+
+  /// Start hosting immediately (Counter Mode desktops: the clerk's machine is
+  /// always the host — skip the role screen; also used by TAKI_AUTOHOST dev
+  /// launches for automated testing).
+  final bool autoHost;
 
   @override
   State<PairedScreen> createState() => _PairedScreenState();
@@ -186,6 +192,9 @@ class _PairedScreenState extends State<PairedScreen> {
   void initState() {
     super.initState();
     _linkSub = _link.events.listen(_onPeerEvent);
+    if (widget.autoHost) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _host());
+    }
   }
 
   @override

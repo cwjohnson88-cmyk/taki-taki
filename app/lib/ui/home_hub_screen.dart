@@ -3,6 +3,8 @@
 /// design_handoff_taki_taki/README.md.
 library;
 
+import 'dart:io' show Platform;
+
 import 'package:flutter/material.dart';
 
 import '../app_prefs.dart';
@@ -35,6 +37,12 @@ class HomeHubScreen extends StatelessWidget {
   final AppPrefs prefs;
   final Phrasebook phrasebook;
 
+  /// Dev/automation hook: launching with TAKI_AUTOHOST=1 in the environment
+  /// opens Phone Link hosting immediately (used for Counter Mode testing).
+  static final bool _autoHost =
+      Platform.environment.containsKey('TAKI_AUTOHOST');
+  static bool _autoHostLaunched = false;
+
   void _push(BuildContext context, Widget screen) {
     Navigator.of(context)
         .push(MaterialPageRoute<void>(builder: (_) => screen));
@@ -63,7 +71,10 @@ class HomeHubScreen extends StatelessWidget {
         return TakeTurnsScreen(
             machine: machine, prefs: prefs, phrasebook: phrasebook);
       case 'phonelink':
-        return PairedScreen(prefs: prefs, myLang: machine.myLang);
+        return PairedScreen(
+            prefs: prefs,
+            myLang: machine.myLang,
+            autoHost: _autoHost);
       case 'seminar':
         return SeminarScreen(prefs: prefs, myLang: machine.myLang);
       case 'interpreter':
@@ -98,6 +109,11 @@ class HomeHubScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (_autoHost && !_autoHostLaunched) {
+      _autoHostLaunched = true;
+      WidgetsBinding.instance.addPostFrameCallback(
+          (_) => _push(context, _screenFor(context, 'phonelink')));
+    }
     return AnimatedBuilder(
       animation: machine,
       builder: (context, _) {
