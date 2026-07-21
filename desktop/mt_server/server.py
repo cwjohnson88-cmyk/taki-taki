@@ -17,6 +17,14 @@ import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
+# Windows stdout defaults to cp1252, which can't encode Thai/CJK/etc — any log
+# line with translated output would raise and 500 the request. Force UTF-8.
+try:
+    sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+    sys.stderr.reconfigure(encoding='utf-8', errors='replace')
+except Exception:  # noqa: BLE001
+    pass
+
 import ctranslate2
 import sentencepiece as spm
 
@@ -78,7 +86,9 @@ class H(BaseHTTPRequestHandler):
             if not text or not target:
                 self._send(400, {'error': 'q and target required'})
                 return
-            self._send(200, {'text': translate(text, target)})
+            out = translate(text, target)
+            print(f'[mt] {text!r} -> [{target}] {out!r}', flush=True)
+            self._send(200, {'text': out})
         except Exception as e:  # noqa: BLE001
             self._send(500, {'error': str(e)})
 
