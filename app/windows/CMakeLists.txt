@@ -10,6 +10,12 @@ set(BINARY_NAME "translation_app")
 # versions of CMake.
 cmake_policy(VERSION 3.14...3.25)
 
+# Some plugin sub-builds (whisper_ggml_plus's ggml) declare install() rules with
+# relative destinations, which resolve against the DEFAULT prefix — Program
+# Files — and fail with access denied. Keep everything inside the build tree;
+# Flutter's own bundle install uses absolute destinations and is unaffected.
+set(CMAKE_INSTALL_PREFIX "${CMAKE_BINARY_DIR}/plugin_install" CACHE PATH "" FORCE)
+
 # Define build configuration option.
 get_property(IS_MULTICONFIG GLOBAL PROPERTY GENERATOR_IS_MULTI_CONFIG)
 if(IS_MULTICONFIG)
