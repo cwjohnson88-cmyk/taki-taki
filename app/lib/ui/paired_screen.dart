@@ -10,6 +10,7 @@ library;
 
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io' show Platform;
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
@@ -28,6 +29,8 @@ import '../pipeline/adapters/google_cloud_translator.dart';
 import '../pipeline/adapters/google_cloud_tts.dart';
 import '../pipeline/adapters/hybrid_synthesizer.dart';
 import '../pipeline/adapters/hybrid_translator.dart';
+import '../pipeline/adapters/composite_peer_link.dart';
+import '../pipeline/adapters/lan_peer_link.dart';
 import '../pipeline/adapters/nearby_peer_link.dart';
 import '../pipeline/adapters/offline_synthesizer.dart';
 import '../pipeline/adapters/offline_translator.dart';
@@ -64,7 +67,14 @@ class PairedScreen extends StatefulWidget {
 
 class _PairedScreenState extends State<PairedScreen> {
   static final Color _c = takiFn('phonelink').base; // cyan
-  final PeerLink _link = NearbyPeerLink.paired();
+  // Desktop (Counter Mode) has no Google Nearby — it hosts over the LAN.
+  // Phones run BOTH transports so one list shows nearby phones AND computers.
+  static final bool _isDesktop =
+      Platform.isWindows || Platform.isLinux || Platform.isMacOS;
+  final PeerLink _link = _isDesktop
+      ? LanPeerLink.paired()
+      : CompositePeerLink(
+          <PeerLink>[NearbyPeerLink.paired(), LanPeerLink.paired()]);
   // Tap-to-talk uses the platform recognizer (pauseFor 1.5s auto-end).
   final SpeechRecognizer _recognizer =
       PlatformSpeechRecognizer(pauseFor: const Duration(milliseconds: 1500));
@@ -166,7 +176,9 @@ class _PairedScreenState extends State<PairedScreen> {
   }
 
   String get _myName {
-    final String l = languageLabel(widget.myLang);
+    // A joining phone should see WHICH computer this is, not a language name.
+    final String l =
+        _isDesktop ? Platform.localHostname : languageLabel(widget.myLang);
     return l.length > 14 ? l.substring(0, 14) : l;
   }
 
@@ -190,11 +202,12 @@ class _PairedScreenState extends State<PairedScreen> {
     _link.stop();
     _synth.stop();
     _scroll.dispose();
-    BackgroundLink.stop(); // leaving Phone Link ends the background service
+    if (!_isDesktop) BackgroundLink.stop(); // Android foreground service only
     super.dispose();
   }
 
   Future<bool> _ensurePermissions() async {
+    if (_isDesktop) return true; // LAN transport needs no runtime permissions
     final List<Permission> needed = [
       Permission.bluetoothAdvertise,
       Permission.bluetoothConnect,
@@ -214,7 +227,9 @@ class _PairedScreenState extends State<PairedScreen> {
 
   Future<void> _host() async {
     debugPrint('[peer] role=HOST name="$_myName"');
-    if (!await _ensurePermissions()) return;
+    // Nearby needs the permissions; the LAN side works without them, so a
+    // denial no longer aborts — a computer/phone on the same Wi-Fi still works.
+    await _ensurePermissions();
     setState(() {
       _stage = _Stage.hosting;
       _status = tr('pl_waitingForJoin');
@@ -224,7 +239,7 @@ class _PairedScreenState extends State<PairedScreen> {
 
   Future<void> _join() async {
     debugPrint('[peer] role=JOIN name="$_myName"');
-    if (!await _ensurePermissions()) return;
+    await _ensurePermissions();
     setState(() {
       _stage = _Stage.joining;
       _status = tr('pl_lookingForPhone');
@@ -251,9 +266,9 @@ class _PairedScreenState extends State<PairedScreen> {
         });
         _sendHandshake();
         // Keep the link alive when the app is backgrounded (open Maps/Photos).
-        BackgroundLink.start(peer.name);
+        if (!_isDesktop) BackgroundLink.start(peer.name);
       case PeerDisconnected():
-        BackgroundLink.stop();
+        if (!_isDesktop) BackgroundLink.stop();
         setState(() {
           _stage = _Stage.role;
           _status = tr('pl_disconnected');
