@@ -13,6 +13,7 @@
 library;
 
 import 'dart:async';
+import 'dart:io' show Platform;
 
 import 'package:google_mlkit_translation/google_mlkit_translation.dart';
 
@@ -20,8 +21,16 @@ import '../../languages.dart';
 import '../pipeline_events.dart';
 import '../preparable.dart';
 import '../translator.dart';
+import 'madlad_translator.dart';
 
 class OfflineTranslator implements Translator, Preparable {
+  /// Desktop has no ML Kit — offline translation is the local MADLAD engine
+  /// instead. Routing here keeps every call site (all the Hybrid stacks)
+  /// untouched; each vendor still lives in its own adapter file.
+  static final bool _isDesktop =
+      Platform.isWindows || Platform.isLinux || Platform.isMacOS;
+  final MadladTranslator _desktopEngine = MadladTranslator();
+
   final OnDeviceTranslatorModelManager _models =
       OnDeviceTranslatorModelManager();
 
@@ -32,6 +41,10 @@ class OfflineTranslator implements Translator, Preparable {
   @override
   Stream<MtEvent> translate(
       String text, LangCode sourceLang, LangCode targetLang) async* {
+    if (_isDesktop) {
+      yield* _desktopEngine.translate(text, sourceLang, targetLang);
+      return;
+    }
     final OnDeviceTranslator translator =
         await _translatorFor(sourceLang, targetLang);
     // v1 translates the final ASR text. The stream return type leaves room for
@@ -46,6 +59,7 @@ class OfflineTranslator implements Translator, Preparable {
   /// it downloads next time there's a connection.
   @override
   Future<void> prepare(Iterable<LangCode> languages) async {
+    if (_isDesktop) return; // the local engine keeps its model resident
     final List<LangCode> langs = languages.toList();
     final List<LangCode> ready = <LangCode>[];
     for (final LangCode code in langs) {

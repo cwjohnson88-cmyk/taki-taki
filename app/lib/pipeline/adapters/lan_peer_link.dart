@@ -21,10 +21,13 @@ import 'package:flutter/foundation.dart';
 import '../peer_link.dart';
 
 class LanPeerLink implements PeerLink {
-  LanPeerLink._(this._service, {this.keepAdvertising = false});
+  LanPeerLink._(this._service, {this.keepAdvertising = false, int? beaconPort})
+      : beaconPort = beaconPort ?? defaultBeaconPort;
 
   /// 1:1 paired conversation (Counter Mode when the host is a desktop).
-  factory LanPeerLink.paired() => LanPeerLink._('paired');
+  /// [beaconPort] override exists only so parallel tests can use a unique port.
+  factory LanPeerLink.paired({int? beaconPort}) =>
+      LanPeerLink._('paired', beaconPort: beaconPort);
 
   /// Seminar/classroom HOST — one-to-many; keeps listening for more joiners.
   factory LanPeerLink.seminarHost() =>
@@ -35,7 +38,10 @@ class LanPeerLink implements PeerLink {
 
   /// One well-known beacon port per install; the service string in the beacon
   /// payload separates paired from seminar sessions.
-  static const int beaconPort = 47810;
+  static const int defaultBeaconPort = 47810;
+
+  /// The actual beacon port for this instance (default in production).
+  final int beaconPort;
 
   final String _service;
   final bool keepAdvertising;
@@ -46,6 +52,7 @@ class LanPeerLink implements PeerLink {
   RawDatagramSocket? _beaconTx;
   RawDatagramSocket? _beaconRx;
   Timer? _beaconTimer;
+  void Function()? _beaconSend; // kept so beaconing can RESUME after a drop
   final Map<String, Socket> _peers = <String, Socket>{};
   final Map<String, _FrameReader> _readers = <String, _FrameReader>{};
 
@@ -107,9 +114,12 @@ class LanPeerLink implements PeerLink {
         }
       }
 
+      _beaconSend = sendBeacon;
       sendBeacon();
-      _beaconTimer =
-          Timer.periodic(const Duration(seconds: 1), (_) => sendBeacon());
+      // 400ms cadence: fast discovery at a counter, and resilient to individual
+      // UDP-broadcast drops (a lost beacon is re-sent within half a second).
+      _beaconTimer = Timer.periodic(
+          const Duration(milliseconds: 400), (_) => sendBeacon());
       debugPrint('[lan] hosting "$myName" ($_service) on tcp ${_server!.port}');
     } catch (e) {
       _emit(PeerError('advertise failed: $e'));
@@ -191,6 +201,15 @@ class LanPeerLink implements PeerLink {
     _peers.remove(id)?.destroy();
     _readers.remove(id);
     _emit(PeerDisconnected(id));
+    // 1:1 host whose peer left: the server is still listening but the beacon
+    // stopped on connect — RESUME it so the next customer can find the desk.
+    final void Function()? send = _beaconSend;
+    if (_peers.isEmpty && _server != null && send != null &&
+        _beaconTimer == null) {
+      send();
+      _beaconTimer = Timer.periodic(
+          const Duration(milliseconds: 400), (_) => send());
+    }
   }
 
   @override
@@ -210,6 +229,7 @@ class LanPeerLink implements PeerLink {
   Future<void> stop() async {
     _beaconTimer?.cancel();
     _beaconTimer = null;
+    _beaconSend = null;
     _beaconTx?.close();
     _beaconTx = null;
     _beaconRx?.close();

@@ -10,8 +10,9 @@ import 'package:translation_app/pipeline/peer_link.dart';
 void main() {
   test('host advertises, joiner discovers + connects, frames round-trip',
       () async {
-    final LanPeerLink host = LanPeerLink.paired();
-    final LanPeerLink join = LanPeerLink.paired();
+    const int testPort = 47931; // unique test port (avoid parallel-isolate clashes)
+    final LanPeerLink host = LanPeerLink.paired(beaconPort: testPort);
+    final LanPeerLink join = LanPeerLink.paired(beaconPort: testPort);
 
     final Completer<Peer> found = Completer<Peer>();
     final Completer<String> hostGot = Completer<String>();
