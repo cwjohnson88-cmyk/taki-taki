@@ -37,8 +37,13 @@ class HomeHubScreen extends StatelessWidget {
   final AppPrefs prefs;
   final Phrasebook phrasebook;
 
-  /// Dev/automation hook: launching with TAKI_AUTOHOST=1 in the environment
-  /// opens Phone Link hosting immediately (used for Counter Mode testing).
+  /// Desktop is ALWAYS the host in Counter Mode, so entering Phone Link on a
+  /// computer skips the Host/Join choice and starts hosting immediately.
+  static final bool _isDesktop =
+      Platform.isWindows || Platform.isLinux || Platform.isMacOS;
+  static final bool _hostImmediately = _isDesktop;
+
+  /// Automation hook only: TAKI_AUTOHOST jumps straight into hosting on launch.
   static final bool _autoHost =
       Platform.environment.containsKey('TAKI_AUTOHOST');
   static bool _autoHostLaunched = false;
@@ -74,7 +79,7 @@ class HomeHubScreen extends StatelessWidget {
         return PairedScreen(
             prefs: prefs,
             myLang: machine.myLang,
-            autoHost: _autoHost);
+            autoHost: _hostImmediately || _autoHost);
       case 'seminar':
         return SeminarScreen(prefs: prefs, myLang: machine.myLang);
       case 'interpreter':

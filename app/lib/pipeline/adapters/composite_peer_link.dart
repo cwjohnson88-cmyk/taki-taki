@@ -50,16 +50,27 @@ class CompositePeerLink implements PeerLink {
 
   @override
   Future<void> advertise(String myName) async {
-    for (final PeerLink l in _links) {
-      await l.advertise(myName);
-    }
+    // Start all transports in PARALLEL — the LAN link is instant, but Nearby
+    // (Bluetooth/Wi-Fi-Direct) can take seconds to spin up; awaiting it in
+    // sequence made discovery feel slow. Each failure is isolated.
+    await Future.wait(
+        _links.map((PeerLink l) async {
+          try {
+            await l.advertise(myName);
+          } catch (_) {}
+        }),
+        eagerError: false);
   }
 
   @override
   Future<void> discover(String myName) async {
-    for (final PeerLink l in _links) {
-      await l.discover(myName);
-    }
+    await Future.wait(
+        _links.map((PeerLink l) async {
+          try {
+            await l.discover(myName);
+          } catch (_) {}
+        }),
+        eagerError: false);
   }
 
   @override
