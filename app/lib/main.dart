@@ -7,6 +7,7 @@
 library;
 
 import 'dart:async';
+import 'dart:io' show Platform;
 
 import 'package:flutter/material.dart';
 import 'package:receive_sharing_intent/receive_sharing_intent.dart';
@@ -33,6 +34,7 @@ import 'pipeline/adapters/offline_translator.dart';
 import 'pipeline/adapters/sherpa_recognizer.dart';
 import 'pipeline/adapters/phrasebook_translator.dart';
 import 'pipeline/adapters/platform_speech_recognizer.dart';
+import 'pipeline/adapters/whisper_mic_recognizer.dart';
 import 'taki.dart';
 import 'turn/turn_machine.dart';
 import 'ui/first_run_screen.dart';
@@ -189,7 +191,11 @@ class _TranslationAppState extends State<TranslationApp>
       // usable offline / on the free tier. Mirrors the translation/TTS hybrids.
       HybridSpeechRecognizer(
         CloudTurnRecognizer(() => widget.prefs.googleApiKey),
-        PlatformSpeechRecognizer(),
+        // Desktop has no usable dictation → local Whisper (Quick Chat is the
+        // single-device counter mode when the customer has no phone).
+        (Platform.isWindows || Platform.isLinux || Platform.isMacOS)
+            ? WhisperMicRecognizer()
+            : PlatformSpeechRecognizer(),
         () => widget.prefs.googleApiKey.isNotEmpty,
         offline: _sherpa, // bundled offline engine, preferred when its pack is installed
         offlineReady: () => _sherpa.isAvailable,
