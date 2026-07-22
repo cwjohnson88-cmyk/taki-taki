@@ -10,6 +10,7 @@
 library;
 
 import 'dart:async';
+import 'dart:io' show Platform;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_tts/flutter_tts.dart';
@@ -18,6 +19,7 @@ import '../../languages.dart';
 import '../pipeline_events.dart';
 import '../preparable.dart';
 import '../synthesizer.dart';
+import 'local_tts_synthesizer.dart';
 
 class OfflineSynthesizer implements Synthesizer, Preparable {
   OfflineSynthesizer() {
@@ -47,6 +49,24 @@ class OfflineSynthesizer implements Synthesizer, Preparable {
   StreamController<SynthEvent>? _active;
   List<Map<String, String>>? _voices; // cached from getVoices
 
+  static final bool _isDesktop =
+      Platform.isWindows || Platform.isLinux || Platform.isMacOS;
+  final LocalTtsSynthesizer _desktopEngine = LocalTtsSynthesizer();
+
+  /// Desktop: speak via the local MMS voice engine; if it's unreachable, fall
+  /// back to flutter_tts (whatever system voices exist).
+  Stream<SynthEvent> _desktopSpeak(String text, LangCode targetLang,
+      {String? voiceGender, double rate = 1.0}) async* {
+    try {
+      yield* _desktopEngine.speak(text, targetLang,
+          voiceGender: voiceGender, rate: rate);
+    } catch (e) {
+      debugPrint('[TTS] local engine failed -> flutter_tts: $e');
+      yield* _flutterTtsSpeak(text, targetLang,
+          voiceGender: voiceGender, rate: rate);
+    }
+  }
+
   @override
   Future<void> prepare(Iterable<LangCode> languages) async {
     // Fully warm the engine here (behind the "preparing" spinner) so the FIRST
@@ -71,6 +91,17 @@ class OfflineSynthesizer implements Synthesizer, Preparable {
 
   @override
   Stream<SynthEvent> speak(String text, LangCode targetLang,
+      {String? voiceGender, double rate = 1.0}) {
+    // Desktop has no system voice for most languages (no Thai/Khmer/etc. on
+    // Windows) — speak via the local MMS voice engine instead. If it's not
+    // running, fall through to flutter_tts (English-only on Windows).
+    if (_isDesktop) {
+      return _desktopSpeak(text, targetLang, voiceGender: voiceGender, rate: rate);
+    }
+    return _flutterTtsSpeak(text, targetLang, voiceGender: voiceGender, rate: rate);
+  }
+
+  Stream<SynthEvent> _flutterTtsSpeak(String text, LangCode targetLang,
       {String? voiceGender, double rate = 1.0}) {
     final StreamController<SynthEvent> out = StreamController<SynthEvent>();
     _active = out;
@@ -179,6 +210,9 @@ class OfflineSynthesizer implements Synthesizer, Preparable {
 
   @override
   Future<void> stop() async {
+    if (_isDesktop) {
+      await _desktopEngine.stop();
+    }
     _active = null;
     await _tts.stop();
   }
