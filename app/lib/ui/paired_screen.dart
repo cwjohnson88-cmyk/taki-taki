@@ -35,6 +35,7 @@ import '../pipeline/adapters/nearby_peer_link.dart';
 import '../pipeline/adapters/offline_synthesizer.dart';
 import '../pipeline/adapters/offline_translator.dart';
 import '../pipeline/adapters/platform_speech_recognizer.dart';
+import '../pipeline/adapters/whisper_mic_recognizer.dart';
 import '../pipeline/adapters/streaming_mic_recognizer.dart';
 import '../pipeline/peer_link.dart';
 import '../pipeline/pipeline_events.dart';
@@ -82,8 +83,11 @@ class _PairedScreenState extends State<PairedScreen> {
       : CompositePeerLink(
           <PeerLink>[NearbyPeerLink.paired(), LanPeerLink.paired()]);
   // Tap-to-talk uses the platform recognizer (pauseFor 1.5s auto-end).
-  final SpeechRecognizer _recognizer =
-      PlatformSpeechRecognizer(pauseFor: const Duration(milliseconds: 1500));
+  // Desktop has no usable dictation → local Whisper (records the held clip,
+  // transcribes offline on release). Phones use the platform recognizer.
+  final SpeechRecognizer _recognizer = _isDesktop
+      ? WhisperMicRecognizer()
+      : PlatformSpeechRecognizer(pauseFor: const Duration(milliseconds: 1500));
   // Hands-free uses the cloud streaming recognizer (continuous; the platform one
   // times out / gets throttled when re-armed in a loop). allowBluetoothMic so an
   // earbud mic is used when earbuds are in (talk with the phone in your pocket).
@@ -564,7 +568,15 @@ class _PairedScreenState extends State<PairedScreen> {
               if (text.trim().isNotEmpty) _heartbeatTalking();
               if (mounted) setState(() => _partial = text);
             case AsrFinal(:final text):
-              if (text.trim().isNotEmpty) _lastPartial = text;
+              if (text.trim().isNotEmpty) {
+                _lastPartial = text;
+                // Non-streaming (Whisper on desktop): the transcript arrives
+                // AFTER the user released, so send it here — _endHold already
+                // returned without reading _lastPartial.
+                if (_isDesktop && !_listening) {
+                  unawaited(_translateAndSend(text.trim()));
+                }
+              }
           }
         },
         onError: (_) {},
@@ -589,6 +601,12 @@ class _PairedScreenState extends State<PairedScreen> {
       await _hfSub?.cancel();
       _hfSub = null;
       await _streamMic.stop();
+    } else if (_isDesktop) {
+      // Whisper: transcribe the held clip; the AsrFinal handler sends the
+      // result (it arrives async). Keep the subscription alive for it.
+      _lastPartial = '';
+      await _recognizer.finish();
+      return;
     } else {
       await _asrSub?.cancel();
       _asrSub = null;
