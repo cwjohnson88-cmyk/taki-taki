@@ -668,6 +668,15 @@ class _PairedScreenState extends State<PairedScreen> {
       'g': genderToString(_myGender),
     });
     _link.send(_peerId!, _bytes(msg));
+    // Counter Mode: the computer may be the ONLY device (customer has no phone
+    // / dead battery), so it must also SPEAK the outgoing translation aloud in
+    // the peer's language for the person standing at the counter.
+    if (_isDesktop) {
+      unawaited(_synth
+          .speak(translation, _peerLang, voiceGender: genderToString(_myGender))
+          .drain<void>()
+          .catchError((_) {}));
+    }
   }
 
   void _autoScroll() {
