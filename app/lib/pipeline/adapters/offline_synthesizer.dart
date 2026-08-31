@@ -20,9 +20,14 @@ import '../pipeline_events.dart';
 import '../preparable.dart';
 import '../synthesizer.dart';
 import 'local_tts_synthesizer.dart';
+import 'mms_tts_store.dart';
+import 'sherpa_mms_synthesizer.dart';
 
 class OfflineSynthesizer implements Synthesizer, Preparable {
   OfflineSynthesizer() {
+    // Desktop never speaks through flutter_tts (it crashes on Windows), so don't
+    // even wire it up there — the MMS engine handles offline desktop voices.
+    if (_isDesktop) return;
     _tts.awaitSpeakCompletion(true);
     _tts.setStartHandler(() {
       if (_active?.isClosed == false) _active!.add(const SynthStarted());
@@ -52,23 +57,31 @@ class OfflineSynthesizer implements Synthesizer, Preparable {
   static final bool _isDesktop =
       Platform.isWindows || Platform.isLinux || Platform.isMacOS;
   final LocalTtsSynthesizer _desktopEngine = LocalTtsSynthesizer();
+  // On-device MMS voice for the languages Google Cloud can't speak (Persian,
+  // Khmer). Created lazily on first use (its model downloads ~114 MB then).
+  SherpaMmsSynthesizer? _mms;
 
-  /// Desktop: speak via the local MMS voice engine; if it's unreachable, fall
-  /// back to flutter_tts (whatever system voices exist).
+  /// Desktop: speak via the local MMS voice engine. NEVER falls back to
+  /// flutter_tts on Windows — that plugin crashes hard there (native access
+  /// violation in flutter_tts_plugin.dll). If MMS is down, complete silently so
+  /// the turn/broadcast keeps running instead of taking the app down.
   Stream<SynthEvent> _desktopSpeak(String text, LangCode targetLang,
       {String? voiceGender, double rate = 1.0}) async* {
     try {
       yield* _desktopEngine.speak(text, targetLang,
           voiceGender: voiceGender, rate: rate);
     } catch (e) {
-      debugPrint('[TTS] local engine failed -> flutter_tts: $e');
-      yield* _flutterTtsSpeak(text, targetLang,
-          voiceGender: voiceGender, rate: rate);
+      debugPrint('[TTS] desktop MMS engine unavailable (no fallback): $e');
+      yield const SynthStarted();
+      yield const SynthCompleted();
     }
   }
 
   @override
   Future<void> prepare(Iterable<LangCode> languages) async {
+    // Desktop never uses flutter_tts (it crashes on Windows — see _desktopSpeak)
+    // and the MMS engine is a warm HTTP server, so there's nothing to pre-warm.
+    if (_isDesktop) return;
     // Fully warm the engine here (behind the "preparing" spinner) so the FIRST
     // real turn doesn't pay the platform-TTS cold start (~2s on device). Each
     // voice cold-starts independently, so warm EVERY session language (the first
@@ -97,6 +110,13 @@ class OfflineSynthesizer implements Synthesizer, Preparable {
     // running, fall through to flutter_tts (English-only on Windows).
     if (_isDesktop) {
       return _desktopSpeak(text, targetLang, voiceGender: voiceGender, rate: rate);
+    }
+    // Persian + Khmer have no system/cloud voice on the phone → speak them with
+    // the on-device MMS engine (downloads its model on first use). Everything
+    // else uses the platform voice.
+    if (MmsTtsStore.supports(targetLang)) {
+      return (_mms ??= SherpaMmsSynthesizer())
+          .speak(text, targetLang, voiceGender: voiceGender, rate: rate);
     }
     return _flutterTtsSpeak(text, targetLang, voiceGender: voiceGender, rate: rate);
   }
@@ -212,7 +232,14 @@ class OfflineSynthesizer implements Synthesizer, Preparable {
   Future<void> stop() async {
     if (_isDesktop) {
       await _desktopEngine.stop();
+      // RETURN — do NOT fall through to _tts.stop(). flutter_tts is registered
+      // on Windows and its native stop() is the documented access-violation path
+      // (it dereferences a moved-from result pointer). The constructor already
+      // skips wiring the plugin on desktop, so there is nothing here to stop
+      // anyway; calling it only risks the crash this whole class routes around.
+      return;
     }
+    await _mms?.stop();
     _active = null;
     await _tts.stop();
   }

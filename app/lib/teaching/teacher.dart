@@ -8,6 +8,7 @@ library;
 
 import 'dart:convert';
 
+import '../pipeline/adapters/gemini_models.dart';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
@@ -108,13 +109,15 @@ class Teacher {
         'is tonal) and one short pronunciation tip. Respond ONLY as compact '
         'JSON with keys "translation", "pronunciation", "tip".\n\nText: $text';
     try {
-      // gemini-2.5-flash, not -flash-lite: the lite model frequently returns
-      // 429/503 (quota/overload) on the free tier, which silently dropped the
-      // pronunciation guide and fell back to plain Google translation.
+      // The FULL flash model via GeminiModels, never a `-lite` one: lite
+      // frequently returns 429/503 (quota/overload) on the free tier, which
+      // silently dropped the pronunciation guide and fell back to plain Google
+      // translation. Going through GeminiModels also means a model retirement
+      // moves this call to the next one instead of breaking Learn.
       final http.Response resp = await sharedHttp
           .post(
             Uri.parse(
-                'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${_geminiKey()}'),
+                'https://generativelanguage.googleapis.com/v1beta/models/${GeminiModels.current}:generateContent?key=${_geminiKey()}'),
             headers: {'Content-Type': 'application/json'},
             body: jsonEncode({
               'contents': [

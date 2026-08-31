@@ -18,6 +18,7 @@ import '../../languages.dart';
 import '../../phrasebook/thai_gender.dart';
 import '../pipeline_events.dart';
 import '../translator.dart';
+import 'gemini_models.dart';
 
 class GeminiTranslator implements Translator {
   GeminiTranslator(
@@ -26,7 +27,7 @@ class GeminiTranslator implements Translator {
     this._partnerGender, {
     // -flash, not -flash-lite: the lite model frequently 429/503s on the free
     // tier, dropping the gender-aware translation back to plain Google/offline.
-    this.model = 'gemini-2.5-flash',
+    this.model,
     // Bounds the worst case on latency-sensitive live loops (Listen subtitles
     // use a short one so a slow LLM can't stall the feed — it falls back fast).
     this.timeout = const Duration(seconds: 12),
@@ -35,7 +36,14 @@ class GeminiTranslator implements Translator {
   final String Function() _apiKey;
   final Gender Function() _ownerGender;
   final Gender? Function() _partnerGender;
-  final String model;
+  /// Pin a specific model, or null (the default) to follow [GeminiModels] —
+  /// which is what lets a retirement be survived automatically. A pinned model
+  /// is never swapped: if a caller asked for one specifically, silently using a
+  /// different one would be worse than failing.
+  final String? model;
+
+  /// The id this call actually uses.
+  String get _modelId => model ?? GeminiModels.current;
   final Duration timeout;
 
   @override
@@ -60,7 +68,7 @@ class GeminiTranslator implements Translator {
         'Text: $text';
 
     final Uri uri = Uri.parse(
-        'https://generativelanguage.googleapis.com/v1beta/models/$model:generateContent?key=$key');
+        'https://generativelanguage.googleapis.com/v1beta/models/$_modelId:generateContent?key=$key');
     final http.Response resp = await sharedHttp
         .post(uri,
             headers: {'Content-Type': 'application/json'},
@@ -99,6 +107,18 @@ class GeminiTranslator implements Translator {
         .timeout(timeout);
 
     if (resp.statusCode != 200) {
+      // A RETIRED model must not take the feature down. Advance the cascade and
+      // retry once — the switch is remembered, so this costs one round-trip on
+      // the day Google pulls a model, not on every call afterwards.
+      // Deliberately NOT done for 429/5xx: those mean "try me again", and
+      // treating them as death would shunt everyone onto the pricier fallback
+      // over a momentary blip.
+      if (model == null && GeminiModels.isModelGone(resp.statusCode, resp.body)) {
+        if (GeminiModels.advance()) {
+          yield* translate(text, sourceLang, targetLang);
+          return;
+        }
+      }
       throw http.ClientException('Gemini ${resp.statusCode}: ${resp.body}');
     }
     final Map<String, dynamic> body =

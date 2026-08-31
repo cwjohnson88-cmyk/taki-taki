@@ -362,7 +362,7 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
         current: left ? _langA : _langB,
         accent: _c,
         title: left ? tr('int_leftEarbudLang') : tr('int_rightEarbudLang'));
-    if (code == null) return;
+    if (code == null || !mounted) return;
     final bool wasRunning = _running;
     if (wasRunning) {
       _running = false;
@@ -616,8 +616,25 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
     );
   }
 
+  /// Tap a line to hear it again in the ear it was meant for. "Say that again"
+  /// is the commonest repair move in a real conversation and only Quick Chat had it.
+  Future<void> _replayLine(_Line l) async {
+    final String text = l.translation.trim();
+    if (text.isEmpty || _speaking) return; // never cut across a live turn
+    await _tts.stop();
+    // Pan to the ear it was originally sent to (-1 left / +1 right), matching
+    // the live queue, so a replay lands in the same person's earbud.
+    _tts.balance = l.toLeft ? -1.0 : 1.0;
+    _tts
+        .speak(text, l.toLeft ? _langA : _langB,
+            voiceGender: widget.prefs.ownerGender)
+        .listen((_) {}, onError: (Object _) {});
+  }
+
   Widget _lineCard(_Line l) {
-    return Container(
+    return GestureDetector(
+      onTap: () => _replayLine(l),
+      child: Container(
       margin: const EdgeInsets.only(bottom: 9),
       padding: const EdgeInsets.all(13),
       decoration: BoxDecoration(
@@ -642,6 +659,7 @@ class _InterpreterScreenState extends State<InterpreterScreen> {
           Text(l.original,
               style: TextStyle(fontSize: 14, color: T.subtext)),
         ],
+      ),
       ),
     );
   }

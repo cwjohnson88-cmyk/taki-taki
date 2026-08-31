@@ -18,6 +18,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import '../i18n/i18n.dart';
+import '../app_prefs.dart';
 import '../languages.dart';
 import '../taki.dart';
 import 'taki_ui.dart';
@@ -49,10 +50,14 @@ class LiveOcrScreen extends StatefulWidget {
     required this.myLang,
     required this.theirLang,
     required this.apiKey,
+    required this.prefs,
   });
   final String myLang;
   final String theirLang;
   final String apiKey;
+
+  /// Read for the "save captures to the device gallery" opt-out.
+  final AppPrefs prefs;
 
   @override
   State<LiveOcrScreen> createState() => _LiveOcrScreenState();
@@ -125,6 +130,9 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
       return;
     }
     final PermissionStatus p = await Permission.camera.request();
+    // The permission sheet is modal and slow — the rest of _start() already
+    // checks _disposed after its awaits; this branch was the one that missed it.
+    if (_disposed || !mounted) return;
     if (!p.isGranted) {
       setState(() => _error = 'no-permission');
       return;
@@ -476,8 +484,13 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
                 ? tr('cam_unknownLanguage')
                 : languageLabel(effSource);
       });
-      // Save to the gallery (status shown in the panel).
-      unawaited(_trySave(shot.path));
+      // Save to the DEVICE gallery — opt-out (Settings → Save photos to gallery).
+      // Writing a photographed sign/menu/document to the camera roll is a side
+      // effect the user can now decline; Saved → Photos inside the app is
+      // unaffected either way.
+      if (widget.prefs.savePhotosToGallery.value) {
+        unawaited(_trySave(shot.path));
+      }
       String translation = '';
       if (cleaned.isNotEmpty && effSource.isNotEmpty) {
         translation = await _translateStill(cleaned, effSource);
@@ -613,7 +626,7 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
         extraTop: <MapEntry<String, String>>[
           MapEntry<String, String>('auto', tr('cam_autoDetectLanguage'))
         ]);
-    if (code == null || code == _from) return;
+    if (code == null || code == _from || !mounted) return;
     if (!_canRead(code)) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
@@ -635,7 +648,7 @@ class _LiveOcrScreenState extends State<LiveOcrScreen>
     if (!mounted) return;
     final String? code = await takiLanguageSheet(context,
         current: _into, accent: _c, title: tr('cam_showTranslationIn'));
-    if (code == null || code == _into) return;
+    if (code == null || code == _into || !mounted) return;
     setState(() {
       _into = code;
       _tr.clear();

@@ -23,6 +23,24 @@ import 'taki_ui.dart';
 const String kPlayStoreUrl =
     'https://play.google.com/store/apps/details?id=co.translationapp.translation_app';
 
+/// Where the install QR actually points.
+///
+/// It must NOT be a store link directly: the person scanning could be on either
+/// platform, and an iPhone that lands on Google Play sees a page it cannot
+/// install from — which defeats the entire point of a QR nobody has to type or
+/// search. This URL serves `web/get/index.html`, which sends each phone to its
+/// own store and shows both buttons to anything it can't identify.
+///
+/// TODO(owner): host `web/get/` and put its address here (Cloudflare Pages
+/// already serves the Anchor Point site, so a `/get` path there is free).
+/// Until then this stays a placeholder and the QR falls back to Play only —
+/// correct for the Android-only closed test, wrong the day iOS ships.
+const String kInstallRedirectUrl = 'https://<host>/get';
+
+/// The QR payload: the cross-platform redirect once configured, else Play.
+String get kInstallQrUrl =>
+    kInstallRedirectUrl.contains('<host>') ? kPlayStoreUrl : kInstallRedirectUrl;
+
 class AppQrScreen extends StatelessWidget {
   const AppQrScreen({super.key});
 
@@ -76,7 +94,7 @@ class _MulticolorAppQr extends StatelessWidget {
           CustomPaint(
             size: Size(size, size),
             painter: _MulticolorQrPainter(
-              data: kPlayStoreUrl,
+              data: kInstallQrUrl,
               palette: kFunctions.map((f) => f.base).toList(),
             ),
           ),

@@ -36,12 +36,22 @@ class WhisperMicRecognizer implements SpeechRecognizer {
   String _lang = 'en';
   bool _recording = false;
 
+  /// Bumped by every start() and cancel(). An async start closure compares its
+  /// captured value against this before installing any state, so a cancel that
+  /// lands mid-startup can't be undone by the closure it raced.
+  int _generation = 0;
+
   @override
   Stream<AsrEvent> start(LangCode sourceLang) {
     _lang = languageFor(sourceLang).mtCode;
     final StreamController<AsrEvent> out = StreamController<AsrEvent>();
     _out = out;
     _pcm.clear();
+    // Startup is async (permission + startStream), so cancel() can complete
+    // BEFORE this closure resumes. Without a generation check the closure then
+    // re-armed _recording/_micSub after teardown and the mic recorded forever,
+    // with no indicator and no way to stop short of killing the app.
+    final int gen = ++_generation;
     () async {
       try {
         if (!await _recorder.hasPermission()) {
@@ -49,6 +59,7 @@ class WhisperMicRecognizer implements SpeechRecognizer {
           await out.close();
           return;
         }
+        if (gen != _generation) return; // cancelled while asking permission
         final Stream<Uint8List> stream = await _recorder.startStream(
           const RecordConfig(
             encoder: AudioEncoder.pcm16bits,
@@ -56,6 +67,13 @@ class WhisperMicRecognizer implements SpeechRecognizer {
             numChannels: 1,
           ),
         );
+        if (gen != _generation) {
+          // Cancelled while the recorder was starting — it's live but orphaned.
+          try {
+            await _recorder.stop();
+          } catch (_) {}
+          return;
+        }
         _recording = true;
         _micSub = stream.listen(_pcm.add,
             onError: (Object e) => debugPrint('[whisper] mic: $e'));
@@ -105,6 +123,7 @@ class WhisperMicRecognizer implements SpeechRecognizer {
 
   @override
   Future<void> cancel() async {
+    _generation++; // invalidate any in-flight start()
     _recording = false;
     await _stopMic();
     _pcm.clear();

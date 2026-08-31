@@ -20,6 +20,7 @@ import 'http_shared.dart';
 import 'package:path_provider/path_provider.dart';
 
 import '../../languages.dart';
+import 'pack_audio_store.dart';
 import '../../net/net_status.dart';
 import '../pipeline_events.dart';
 import '../preparable.dart';
@@ -271,7 +272,9 @@ class GoogleCloudTts implements Synthesizer, Preparable {
           )
           .timeout(const Duration(seconds: 12));
       if (resp.statusCode != 200) {
-        debugPrint('[markedTTS] ${resp.statusCode}: ${resp.body}');
+        // Truncated — the error body echoes the text we asked it to speak.
+        debugPrint('[markedTTS] ${resp.statusCode}: '
+            '${resp.body.substring(0, resp.body.length.clamp(0, 200))}');
         return null;
       }
       final Map<String, dynamic> body =
@@ -622,15 +625,45 @@ class GoogleCloudTts implements Synthesizer, Preparable {
     return best;
   }
 
-  /// Pre-rendered MP3 bundled with the app (built by tools/render_pack_audio.py),
-  /// keyed by the SAME hash as the runtime cache. Instant, fully offline, validated
-  /// loud at build time, never needs a key/cloud. null if not bundled.
+  /// Pre-rendered MP3 for this phrase, keyed by the SAME hash as the runtime
+  /// cache. Instant, fully offline, validated loud at render time, no cloud call.
+  ///
+  /// Looks in the DOWNLOADED pack first ([PackAudioStore]), then falls back to
+  /// anything still bundled in the APK. The app used to ship every language's
+  /// audio (84 MB delivered to every device); packs are now fetched per language
+  /// on first run or on purchase, so the bundle path only matters during the
+  /// transition and for any language deliberately left in the binary.
+  /// Returns null when there's no pre-rendered clip — the caller synthesizes.
+  /// True when this exact clip is ALREADY on the device — a downloaded pack
+  /// file, a bundled one, or a previously-synthesized cache entry.
+  ///
+  /// Exists so [HybridSynthesizer] can route to this adapter even with NO API
+  /// key. Playing a local MP3 needs no key and costs nothing, but the hybrid
+  /// used to skip this adapter entirely whenever the key was empty — so free
+  /// users downloaded ~3 MB of native-speaker audio per language and then heard
+  /// robotic device TTS instead, with the good files sitting unused on disk.
+  Future<bool> hasLocalAudio(String text, LangCode lang,
+      {String? gender, double rate = 1.0}) async {
+    if (await _loadBundled(text, lang, gender, rate) != null) return true;
+    try {
+      return (await _cacheFile(text, lang, gender, rate)).existsSync();
+    } catch (_) {
+      return false;
+    }
+  }
+
   Future<Uint8List?> _loadBundled(
       String text, LangCode lang, String? gender, double rate) async {
+    final String mt = languageFor(lang).mtCode;
+    final String g = gender == 'female' ? 'f' : 'm';
+    final String h = _stableHash('$mt|$g|$rate|$text');
+    // 1) downloaded pack
     try {
-      final String mt = languageFor(lang).mtCode;
-      final String g = gender == 'female' ? 'f' : 'm';
-      final String h = _stableHash('$mt|$g|$rate|$text');
+      final File f = await PackAudioStore.instance.clipFile(mt, h);
+      if (f.existsSync()) return await f.readAsBytes();
+    } catch (_) {/* fall through to the bundle */}
+    // 2) still bundled (transition / deliberately-shipped languages)
+    try {
       final ByteData d =
           await rootBundle.load('assets/lang_packs/audio/$mt/$h.mp3');
       return d.buffer.asUint8List(d.offsetInBytes, d.lengthInBytes);

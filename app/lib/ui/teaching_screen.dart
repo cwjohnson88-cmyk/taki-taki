@@ -400,7 +400,7 @@ class _TeachingScreenState extends State<TeachingScreen> {
         current: mine ? _myLang : _theirLang,
         accent: _c,
         title: mine ? tr('lrn_youSpeak') : tr('lrn_youWantToLearn'));
-    if (code == null) return;
+    if (code == null || !mounted) return;
     setState(() {
       if (mine) {
         _myLang = code;
@@ -420,6 +420,8 @@ class _TeachingScreenState extends State<TeachingScreen> {
     return TakiFrame(
       color: _c,
       title: tr('fn_learn'),
+      // Mic-live indicator (compliance) — this screen only recolored a button.
+      recording: _listening,
       trailing: InkWell(
         onTap: _result == null ? null : _bookmark,
         borderRadius: BorderRadius.circular(24),

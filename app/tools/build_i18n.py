@@ -39,6 +39,7 @@ TARGETS = {
     'fi': 'fi', 'uk': 'uk', 'cs': 'cs',
     'ms': 'ms', 'ur': 'ur', 'sw': 'sw',
     'he': 'he', 'el': 'el', 'bn': 'bn',
+    'ro': 'ro', 'pa': 'pa', 'ta': 'ta', 'yue': 'yue',
 }
 
 # Terms that must survive translation verbatim.

@@ -68,11 +68,34 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
   @override
   void initState() {
     super.initState();
-    LanguagePack.loadBundled(widget.lang).then((LanguagePack? p) {
-      if (!mounted) return;
+    _loadPack();
+  }
+
+  @override
+  void didUpdateWidget(covariant FlashcardsScreen old) {
+    super.didUpdateWidget(old);
+    // The hub swaps languages WITHOUT rebuilding this State (same widget type,
+    // same slot, no key), so initState does not re-run. Without this the pack
+    // and the selected section stay on the PREVIOUS language — switching from
+    // an alphabetic language to Cantonese/Chinese left _section on `alphabet`,
+    // which they don't have, and Flashcards opened blank with only the Numbers
+    // tab responding.
+    if (old.lang != widget.lang) {
+      setState(() => _loading = true);
+      _loadPack();
+    }
+  }
+
+  /// Loads the pack for [widget.lang] and lands on a section it ACTUALLY HAS
+  /// (Cantonese/Chinese have no alphabet, so they open on Numbers).
+  void _loadPack() {
+    final String forLang = widget.lang;
+    LanguagePack.loadBundled(forLang).then((LanguagePack? p) {
+      if (!mounted || forLang != widget.lang) return; // stale load, discard
       setState(() {
         _pack = p;
         _nonLatin = p != null && p.script.toLowerCase() != 'latin';
+        if (p != null) _section = _firstAvailableSection(p);
         _loading = false;
       });
     });
@@ -499,8 +522,13 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
     return k != null ? tr(k) : packLabel;
   }
 
-  Widget _sectionBar(LanguagePack p) {
-    final List<MapEntry<_Section, String>> labels = <MapEntry<_Section, String>>[
+  /// The sections this pack actually has, in display order.
+  ///
+  /// SINGLE SOURCE for both the tab bar and the initially-selected section —
+  /// when those two were derived separately, a language missing the first
+  /// section opened on a blank body.
+  List<MapEntry<_Section, String>> _availableSections(LanguagePack p) {
+    return <MapEntry<_Section, String>>[
       if (p.alphabet.isNotEmpty) MapEntry(_Section.alphabet, tr('fc_alphabet')),
       if (p.numbers.isNotEmpty) MapEntry(_Section.numbers, tr('fc_numbers')),
       if (p.vocab.isNotEmpty) MapEntry(_Section.words, tr('fc_words')),
@@ -519,6 +547,17 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
         MapEntry(_Section.toneChart, tr('fc_toneChart')),
       if (p.culture.isNotEmpty) MapEntry(_Section.culture, tr('fc_culture')),
     ];
+  }
+
+  /// Falls back to [_Section.alphabet] only if a pack somehow has nothing at
+  /// all, in which case the screen is empty either way.
+  _Section _firstAvailableSection(LanguagePack p) {
+    final List<MapEntry<_Section, String>> s = _availableSections(p);
+    return s.isEmpty ? _Section.alphabet : s.first.key;
+  }
+
+  Widget _sectionBar(LanguagePack p) {
+    final List<MapEntry<_Section, String>> labels = _availableSections(p);
     // SingleChildScrollView + Row (not a height-boxed ListView) so each pill
     // sizes to its own natural content height — a fixed-height cross axis
     // would force-clip descenders (e.g. the "p" in "Alphabet") once the
@@ -552,17 +591,41 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
           children: p.alphabet.asMap().entries.map((e) {
             final AlphabetCard a = e.value;
             final String key = 'a${e.key}';
+            // How to sound the letter out, in the reader's OWN script when it's
+            // non-Latin (localized), else the romanized pron. Uniform on every
+            // card in every pack.
+            final String snd = (a.pronLoc?[I18n.lang] ?? a.pron).trim();
             return _tapCard(
               selected: _playingKey == key,
               onTap: () =>
                   _say(key, a.say.isNotEmpty ? a.say : a.name, stripLatin: false),
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
-                child: Center(
-                  // Just the letter — big and uniform across every card. Tap the
-                  // tile to hear it; no labels clutter the grid.
-                  child: FittedBox(
-                      fit: BoxFit.scaleDown, child: _alphaGlyph(a.glyph)),
+                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 8),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Expanded(
+                      child: Center(
+                        child: FittedBox(
+                            fit: BoxFit.scaleDown, child: _alphaGlyph(a.glyph)),
+                      ),
+                    ),
+                    if (snd.isNotEmpty)
+                      // Its own centered line so an RTL letter and the sounding
+                      // never bidi-jumble together (the old Hebrew problem).
+                      Text(
+                        snd,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontFamily: 'Manrope',
+                          fontSize: 12.5,
+                          fontWeight: FontWeight.w700,
+                          color: T.subtext,
+                        ),
+                      ),
+                  ],
                 ),
               ),
             );

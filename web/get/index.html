@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get Taki·Taki</title>
+<!--
+  One QR, either phone.
+
+  The app's install QR cannot point straight at Google Play, because an iPhone
+  scanning it lands on a page it can't install from — and the whole point of the
+  QR is that nobody has to type or search. So it points here, and this page sends
+  each phone to its own store.
+
+  Deploy anywhere static and free (Cloudflare Pages already hosts the Anchor
+  Point site). Then set kInstallUrl in app/lib/ui/app_qr_screen.dart to wherever
+  this lands.
+
+  IMPORTANT: the buttons below are not a fallback nobody sees — they are the
+  page for anyone on a desktop, on a device we guess wrong, or with JS disabled.
+  Never make the redirect the only way through.
+-->
+<style>
+  :root { color-scheme: light dark; --bg:#fff; --fg:#12131a; --muted:#5b5f70;
+          --card:#f6f7fb; --line:#e3e5ee; --brand:#3b3fd8; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0f1226; --fg:#f2f3f8; --muted:#a9adc4; --card:#191d38;
+            --line:#2a2f52; --brand:#8b8fff; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+         font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+         display:flex; align-items:center; justify-content:center;
+         min-height:100vh; padding:24px; text-align:center; }
+  .wrap { width:100%; max-width:420px; }
+  h1 { font-size:28px; margin:0 0 6px; letter-spacing:-.02em; }
+  p { color:var(--muted); margin:0 0 26px; }
+  a.btn { display:flex; align-items:center; justify-content:center; gap:10px;
+          padding:16px 20px; margin-bottom:12px; border-radius:14px;
+          background:var(--card); border:1px solid var(--line);
+          color:var(--fg); text-decoration:none; font-weight:600; }
+  a.btn:hover { border-color:var(--brand); }
+  .note { font-size:13px; color:var(--muted); margin-top:18px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Taki·Taki</h1>
+  <p id="msg">Opening your app store…</p>
+
+  <a class="btn" id="android" href="https://play.google.com/store/apps/details?id=co.translationapp.translation_app">Google Play — Android</a>
+  <a class="btn" id="ios" href="https://apps.apple.com/app/id0000000000">App Store — iPhone</a>
+
+  <p class="note">Talk with anyone, in their language.</p>
+</div>
+
+<script>
+(function () {
+  var ua = navigator.userAgent || '';
+  // iPadOS 13+ reports itself as a Mac, so a Mac WITH touch points is an iPad.
+  var isIOS = /iPhone|iPad|iPod/i.test(ua) ||
+              (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+  var isAndroid = /Android/i.test(ua);
+
+  var el = isIOS ? document.getElementById('ios')
+         : isAndroid ? document.getElementById('android')
+         : null;
+
+  if (!el) {
+    // Desktop, or a phone we could not identify: show both and say so, rather
+    // than guessing and sending someone to the wrong store.
+    document.getElementById('msg').textContent = 'Choose your phone:';
+    return;
+  }
+  // Replace rather than assign, so the back button returns to whatever the user
+  // was doing instead of trapping them on this page.
+  window.location.replace(el.href);
+})();
+</script>
+</body>
+</html>

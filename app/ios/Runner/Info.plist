@@ -10,6 +10,25 @@
 	<string>Used to photograph text (signs, menus) so it can be translated.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Used to pick a photo of text to translate.</string>
+	<!-- REQUIRED or iOS hard-crashes the first time speech recognition starts.
+	     The mic key alone is not enough: SFSpeechRecognizer is a separate,
+	     separately-consented capability. -->
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Used to turn what you say into text so it can be translated.</string>
+	<!-- Phone Link pairs two devices over Bluetooth/Wi-Fi with no internet. -->
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>Used to connect directly to the other person's phone, with no internet.</string>
+	<key>NSBluetoothPeripheralUsageDescription</key>
+	<string>Used to connect directly to the other person's phone, with no internet.</string>
+	<!-- iOS 14+ blocks the LAN discovery beacon (UDP :47810) without these, so
+	     Phone Link / Seminar simply never finds a host on the same Wi-Fi. -->
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Used to find the other phone or computer on your Wi-Fi so you can talk without internet.</string>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_takitaki._tcp</string>
+		<string>_takitaki._udp</string>
+	</array>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>

@@ -29,7 +29,11 @@ import '../pipeline/adapters/google_cloud_translator.dart';
 import '../pipeline/adapters/google_cloud_tts.dart';
 import '../pipeline/adapters/hybrid_synthesizer.dart';
 import '../pipeline/adapters/hybrid_translator.dart';
+import '../pipeline/adapters/peer_translator.dart';
+import '../license/license_service.dart';
 import '../pipeline/adapters/composite_peer_link.dart';
+import '../pipeline/adapters/deepgram_streaming_recognizer.dart';
+import '../pipeline/adapters/hybrid_speech_recognizer.dart';
 import '../pipeline/adapters/lan_peer_link.dart';
 import '../pipeline/adapters/nearby_peer_link.dart';
 import '../pipeline/adapters/offline_synthesizer.dart';
@@ -82,11 +86,18 @@ class _PairedScreenState extends State<PairedScreen> {
       ? LanPeerLink.paired()
       : CompositePeerLink(
           <PeerLink>[NearbyPeerLink.paired(), LanPeerLink.paired()]);
-  // Tap-to-talk uses the platform recognizer (pauseFor 1.5s auto-end).
-  // Desktop has no usable dictation → local Whisper (records the held clip,
-  // transcribes offline on release). Phones use the platform recognizer.
-  final SpeechRecognizer _recognizer = _isDesktop
-      ? WhisperMicRecognizer()
+  // Tap-to-talk. Desktop (Counter Mode) uses the PREMIUM cloud STT — Deepgram
+  // nova-3 streaming (professional accuracy, live partials while held) — with a
+  // Deepgram key set + online; else local Whisper (offline, also Khmer/Swahili).
+  // autoEndpoint:false so a pause mid-hold doesn't cut the turn — the release
+  // (finish()) is the boundary. Phones use the platform recognizer.
+  late final SpeechRecognizer _recognizer = _isDesktop
+      ? HybridSpeechRecognizer(
+          DeepgramStreamingRecognizer(() => widget.prefs.deepgramApiKey,
+              autoEndpoint: false),
+          WhisperMicRecognizer(),
+          () => widget.prefs.deepgramApiKey.isNotEmpty && _proCloudOk(),
+        )
       : PlatformSpeechRecognizer(pauseFor: const Duration(milliseconds: 1500));
   // Hands-free uses the cloud streaming recognizer (continuous; the platform one
   // times out / gets throttled when re-armed in a loop). allowBluetoothMic so an
@@ -103,8 +114,12 @@ class _PairedScreenState extends State<PairedScreen> {
   late final Synthesizer _synth = HybridSynthesizer(
     _cloudTts,
     OfflineSynthesizer(),
-    () => widget.prefs.googleApiKey.isNotEmpty,
+    () => widget.prefs.googleApiKey.isNotEmpty && _proCloudOk(),
   );
+
+  /// Desktop Pro premium cloud engines are license-gated; phones (free app) are
+  /// always allowed (the license only applies to the desktop edition).
+  bool _proCloudOk() => !_isDesktop || LicenseService.instance.licensed.value;
 
   Gender get _myGender => genderFromString(widget.prefs.ownerGender);
   Gender _peerGender = Gender.male; // learned at handshake (default)
@@ -133,6 +148,41 @@ class _PairedScreenState extends State<PairedScreen> {
   // Incoming 'raw' text (sender had no engine): WE translate it into our
   // language — plain hybrid, no gender wrap (the sender's gender is applied
   // separately for Thai).
+  /// True when the peer offered to translate for us AND we can't ourselves.
+  bool _peerSharesCloud = false;
+
+  /// Buddy-Pass, ask side: routes our text through the peer's subscription.
+  late final PeerTranslator _peerTranslator = PeerTranslator(
+    send: (String json) async => _peerId.let((id) => _link.send(id, _bytes(json))),
+  );
+
+  /// Buddy-Pass, answer side: translate for a friend on OUR subscription.
+  ///
+  /// Refuses unless we are genuinely entitled — a peer can claim anything, so
+  /// the check lives HERE rather than trusting that we only get asked when we
+  /// advertised. Answering with an empty `t` is an explicit "I can't", which
+  /// makes their side fall back to its own offline engine immediately instead
+  /// of waiting out the timeout.
+  Future<void> _answerPeerTranslation(Map<String, dynamic> m) async {
+    final int? id = (m['id'] as num?)?.toInt();
+    if (id == null) return;
+    String out = '';
+    if (widget.prefs.cloudEntitled) {
+      final String o = (m['o'] as String?) ?? '';
+      final String sl = (m['sl'] as String?) ?? _peerLang;
+      final String tl = (m['tl'] as String?) ?? widget.myLang;
+      if (o.isNotEmpty) {
+        try {
+          await for (final MtEvent e in _rxTranslator.translate(o, sl, tl)) {
+            if (e is MtFinal) out = e.text;
+          }
+        } catch (_) {/* answer empty — they fall back locally */}
+      }
+    }
+    _peerId.let((pid) => _link.send(
+        pid, _bytes(jsonEncode({PeerMt.answer: 1, 'id': id, 't': out}))));
+  }
+
   late final Translator _rxTranslator = HybridTranslator(
     GoogleCloudTranslator(() => widget.prefs.googleApiKey),
     OfflineTranslator(),
@@ -150,6 +200,10 @@ class _PairedScreenState extends State<PairedScreen> {
   String _peerName = '';
   String _peerLang = '';
   bool _listening = false;
+  // True when the CURRENT hold-to-talk session is using the on-device / Deepgram
+  // recognizer (either because there's no cloud key, or the cloud mic failed and
+  // we fell back). Drives how _endHold stops + reads the transcript.
+  bool _usingDeviceMic = false;
   String _partial = '';
   String _lastPartial = ''; // newest partial — sent on release
   Timer? _talkWatchdog;
@@ -196,10 +250,15 @@ class _PairedScreenState extends State<PairedScreen> {
   }
 
   String get _myName {
-    // A joining phone should see WHICH computer this is, not a language name.
-    final String l =
-        _isDesktop ? Platform.localHostname : languageLabel(widget.myLang);
-    return l.length > 14 ? l.substring(0, 14) : l;
+    // Prefer the person's own first name (set at first run / Settings) so the
+    // other side can show WHO they're talking with. Fall back to the machine
+    // name on a desktop terminal (tells a joining phone which computer this is)
+    // or the language label as a last resort.
+    final String name = widget.prefs.studentName.trim();
+    final String l = name.isNotEmpty
+        ? name
+        : (_isDesktop ? Platform.localHostname : languageLabel(widget.myLang));
+    return l.length > 20 ? l.substring(0, 20) : l;
   }
 
   @override
@@ -245,25 +304,49 @@ class _PairedScreenState extends State<PairedScreen> {
     // may report "denied" on versions where they don't apply.
     final bool ok = (r[Permission.location]?.isGranted ?? false) ||
         (r[Permission.bluetoothScan]?.isGranted ?? false);
-    if (!ok) setState(() => _status = tr('pl_permissionRequired'));
+    if (!ok && mounted) setState(() => _status = tr('pl_permissionRequired'));
     return ok;
   }
 
+  /// The pairing code shown by the host / typed by the joiner. Empty until a
+  /// session starts. Without it, anything on the same wifi could join a live
+  /// Counter Mode conversation, read it, and inject text spoken aloud.
+  String _pairCode = '';
+
   Future<void> _host() async {
     debugPrint('[peer] role=HOST name="$_myName"');
+    // Fresh code per session, shown large so the customer can read it off.
+    _pairCode = LanPeerLink.newPairingCode();
+    _applyPairCode();
     // Nearby needs the permissions; the LAN side works without them, so a
     // denial no longer aborts — a computer/phone on the same Wi-Fi still works.
     await _ensurePermissions();
+    // The permission sheet is modal — the user can leave while it's up.
+    if (!mounted) return;
     setState(() {
       _stage = _Stage.hosting;
-      _status = tr('pl_waitingForJoin');
+      // On a computer the "other phone" wording is wrong — it's waiting for the
+      // customer's phone to connect.
+      _status = tr(_isDesktop ? 'pl_waitingForPhone' : 'pl_waitingForJoin');
     });
     await _link.advertise(_myName);
+  }
+
+  /// Give the code to the transport(s). Nearby does its own pairing, so this
+  /// only affects the LAN link (Composite forwards it for us on phones).
+  void _applyPairCode() {
+    final PeerLink l = _link;
+    if (l is LanPeerLink) {
+      l.sessionPin = _pairCode.isEmpty ? null : _pairCode;
+    } else if (l is CompositePeerLink) {
+      l.sessionPin = _pairCode.isEmpty ? null : _pairCode;
+    }
   }
 
   Future<void> _join() async {
     debugPrint('[peer] role=JOIN name="$_myName"');
     await _ensurePermissions();
+    if (!mounted) return;
     setState(() {
       _stage = _Stage.joining;
       _status = tr('pl_lookingForPhone');
@@ -305,10 +388,18 @@ class _PairedScreenState extends State<PairedScreen> {
     }
   }
 
-  void _connectTo(Peer p) {
+  /// Ask for the code shown on the host, then connect. Cancelling here connects
+  /// to nothing — better than joining and being silently refused.
+  Future<void> _connectTo(Peer p) async {
+    final String? code = await askPairingCode(context, p.name, _c);
+    if (code == null || !mounted) return;
+    _pairCode = code;
+    _applyPairCode();
     setState(() => _status = trv('pl_connectingTo', {'name': p.name}));
     _link.connect(_myName, p.id);
   }
+
+
 
   void _sendHandshake() {
     final String msg = jsonEncode({
@@ -316,6 +407,10 @@ class _PairedScreenState extends State<PairedScreen> {
       'name': _myName,
       'lang': widget.myLang,
       'g': genderToString(_myGender),
+      // Buddy-Pass: tell the other phone we can translate on its behalf. Only
+      // true when WE actually have cloud entitlement — otherwise we'd promise
+      // an upgrade and hand back our own offline quality.
+      if (widget.prefs.cloudEntitled) PeerMt.shares: 1,
     });
     _peerId.let((id) => _link.send(id, _bytes(msg)));
   }
@@ -332,9 +427,18 @@ class _PairedScreenState extends State<PairedScreen> {
         _peerName = (m['name'] as String?) ?? tr('pl_partner');
         _peerLang = (m['lang'] as String?) ?? '';
         _peerGender = genderFromString((m['g'] as String?) ?? 'male');
+        // Only worth using if WE can't already do it ourselves.
+        _peerSharesCloud =
+            m[PeerMt.shares] == 1 && !widget.prefs.cloudEntitled;
       });
       return;
     }
+    // Buddy-Pass, answer side: our friend asked us to translate for them.
+    if (m[PeerMt.request] == 1) {
+      await _answerPeerTranslation(m);
+      return;
+    }
+    if (_peerTranslator.handleMessage(m)) return;
     if (m['talk'] == 1) {
       // Partner is speaking — show the indicator; auto-clear if no heartbeat
       // arrives for a bit (they stopped).
@@ -543,6 +647,7 @@ class _PairedScreenState extends State<PairedScreen> {
     _asrSub?.cancel();
     _hfSub?.cancel();
     _lastPartial = '';
+    _usingDeviceMic = false;
     setState(() {
       _listening = true;
       _partial = '';
@@ -550,43 +655,64 @@ class _PairedScreenState extends State<PairedScreen> {
     if (_cloudMic) {
       // Cloud streaming mic: continuous, covers every language (incl. Thai), and
       // never auto-cuts on a pause — perfect for "record while held".
+      bool gotAny = false;
       _hfSub = _streamMic.start(widget.myLang).listen(
         (SttPhrase p) {
+          gotAny = true;
           _lastPartial = p.text;
           if (p.text.trim().isNotEmpty) _heartbeatTalking();
           if (mounted) setState(() => _partial = p.text);
         },
-        onError: (Object e) => debugPrint('[paired] hold mic error: $e'),
-      );
-    } else {
-      // Offline fallback: the device recognizer (no cloud key).
-      _asrSub = _recognizer.start(widget.myLang).listen(
-        (AsrEvent e) {
-          switch (e) {
-            case AsrPartial(:final text):
-              _lastPartial = text;
-              if (text.trim().isNotEmpty) _heartbeatTalking();
-              if (mounted) setState(() => _partial = text);
-            case AsrFinal(:final text):
-              if (text.trim().isNotEmpty) {
-                _lastPartial = text;
-                // Non-streaming (Whisper on desktop): the transcript arrives
-                // AFTER the user released, so send it here — _endHold already
-                // returned without reading _lastPartial.
-                if (_isDesktop && !_listening) {
-                  unawaited(_translateAndSend(text.trim()));
-                }
-              }
+        onError: (Object e) {
+          // The cloud STT can be unavailable (Speech-to-Text API not enabled on
+          // the key, offline, quota). Rather than go silent, seamlessly fall
+          // back to the on-device / Deepgram recognizer if the user is still
+          // holding and nothing was captured yet.
+          debugPrint('[paired] cloud mic failed, falling back to device: $e');
+          if (!gotAny && _listening && !_usingDeviceMic) {
+            unawaited(_streamMic.stop());
+            _hfSub?.cancel();
+            _hfSub = null;
+            _startDeviceRecognizer();
           }
         },
-        onError: (_) {},
       );
+    } else {
+      // No cloud key: the device recognizer straight away.
+      _startDeviceRecognizer();
     }
     // Safety: a held button shouldn't record forever (stuck finger / glitch).
     _talkWatchdog?.cancel();
     _talkWatchdog = Timer(const Duration(seconds: 30), () {
       if (_listening) _endHold();
     });
+  }
+
+  /// Start the on-device (phone) / Deepgram-or-Whisper (desktop) recognizer for
+  /// the current hold — used when there's no cloud key OR the cloud mic failed.
+  void _startDeviceRecognizer() {
+    _usingDeviceMic = true;
+    _asrSub = _recognizer.start(widget.myLang).listen(
+      (AsrEvent e) {
+        switch (e) {
+          case AsrPartial(:final text):
+            _lastPartial = text;
+            if (text.trim().isNotEmpty) _heartbeatTalking();
+            if (mounted) setState(() => _partial = text);
+          case AsrFinal(:final text):
+            if (text.trim().isNotEmpty) {
+              _lastPartial = text;
+              // Non-streaming (Whisper on desktop): the transcript arrives AFTER
+              // the user released, so send it here — _endHold already returned
+              // without reading _lastPartial.
+              if (_isDesktop && !_listening) {
+                unawaited(_translateAndSend(text.trim()));
+              }
+            }
+        }
+      },
+      onError: (_) {},
+    );
   }
 
   /// Released the button: stop recording, then translate + send what was heard.
@@ -597,13 +723,15 @@ class _PairedScreenState extends State<PairedScreen> {
       _listening = false;
       _partial = '';
     });
-    if (_cloudMic) {
+    // Stop whichever recognizer this hold actually used (the cloud mic may have
+    // failed over to the device one mid-hold — see _startDeviceRecognizer).
+    if (!_usingDeviceMic) {
       await _hfSub?.cancel();
       _hfSub = null;
       await _streamMic.stop();
     } else if (_isDesktop) {
-      // Whisper: transcribe the held clip; the AsrFinal handler sends the
-      // result (it arrives async). Keep the subscription alive for it.
+      // Whisper/Deepgram: transcribe the held clip; the AsrFinal handler sends
+      // the result (it arrives async). Keep the subscription alive for it.
       _lastPartial = '';
       await _recognizer.finish();
       return;
@@ -628,17 +756,30 @@ class _PairedScreenState extends State<PairedScreen> {
         censor ? maskProfanityDisplay(raw, widget.myLang) : raw;
     final String forPeer = censor ? stripProfanity(raw, widget.myLang) : raw;
     if (forPeer.trim().isEmpty) {
-      setState(() => _msgs.add(_Msg(true, myDisplay, '')));
-      _autoScroll();
+      _addMsg(_Msg(true, myDisplay, ''));
       return; // said only a slur → send the partner nothing
     }
     String translation = '';
-    try {
-      await for (final MtEvent e
-          in _translator.translate(forPeer, widget.myLang, _peerLang)) {
-        if (e is MtFinal) translation = e.text;
-      }
-    } catch (_) {}
+    // BUDDY-PASS: when our friend has a subscription and we don't, ask THEIR
+    // phone first — same conversation, their cloud quality, their minutes.
+    // Tried before our own engine, not after: our offline engine would happily
+    // return a mediocre answer and we'd never ask, which is the whole point.
+    if (_peerSharesCloud) {
+      try {
+        await for (final MtEvent e
+            in _peerTranslator.translate(forPeer, widget.myLang, _peerLang)) {
+          if (e is MtFinal) translation = e.text;
+        }
+      } catch (_) {/* peer refused, timed out or walked away — fall through */}
+    }
+    if (translation.isEmpty) {
+      try {
+        await for (final MtEvent e
+            in _translator.translate(forPeer, widget.myLang, _peerLang)) {
+          if (e is MtFinal) translation = e.text;
+        }
+      } catch (_) {}
+    }
     // Target-side filter: a clean source can translate to a swear in the peer's
     // language — strip it so they're not offended (only when censoring).
     if (censor) translation = stripProfanity(translation, _peerLang);
@@ -647,8 +788,7 @@ class _PairedScreenState extends State<PairedScreen> {
       // no ML Kit on Windows, no cloud key yet) — send the original marked
       // 'raw' and let the RECEIVER translate it locally; phones always carry
       // engines. 'sl' = the language the text is in.
-      setState(() => _msgs.add(_Msg(true, myDisplay, '')));
-      _autoScroll();
+      _addMsg(_Msg(true, myDisplay, ''));
       _link.send(
           _peerId!,
           _bytes(jsonEncode({
@@ -659,8 +799,7 @@ class _PairedScreenState extends State<PairedScreen> {
           })));
       return;
     }
-    setState(() => _msgs.add(_Msg(true, myDisplay, translation)));
-    _autoScroll();
+    _addMsg(_Msg(true, myDisplay, translation));
     // Peer receives the STRIPPED original + clean translation.
     final String msg = jsonEncode({
       'o': forPeer,
@@ -677,6 +816,24 @@ class _PairedScreenState extends State<PairedScreen> {
           .drain<void>()
           .catchError((_) {}));
     }
+  }
+
+  /// Append a bubble and refresh — safe to call after an await.
+  ///
+  /// Translation and send are fire-and-forget (`unawaited`) and the LAN link
+  /// deliberately outlives this screen, so a message can land after the user has
+  /// backed out. `setState` then throws "called after dispose". The list itself
+  /// is just a field, so mutate it either way and only rebuild if we're still
+  /// mounted — the transcript stays correct if the screen is reopened.
+  void _addMsg(_Msg m) {
+    _msgs.add(m);
+    // Cap the in-memory transcript so a long counter shift can't grow unbounded
+    // (Interpreter uses the same 200). Saving happens from this list, so keep it
+    // generous — this is a memory backstop, not a UX limit.
+    if (_msgs.length > 200) _msgs.removeAt(0);
+    if (!mounted) return;
+    setState(() {});
+    _autoScroll();
   }
 
   void _autoScroll() {
@@ -742,7 +899,8 @@ class _PairedScreenState extends State<PairedScreen> {
       },
       child: TakiFrame(
         color: _c,
-        title: tr('fn_phonelink'),
+        wide: true,
+        title: tr(_isDesktop ? 'fn_linktophone' : 'fn_phonelink'),
         onBack: connected ? _confirmLeave : () => Navigator.of(context).pop(),
         trailing: _stage == _Stage.connected
             ? Row(
@@ -833,6 +991,34 @@ class _PairedScreenState extends State<PairedScreen> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
+          if (_pairCode.isNotEmpty) ...[
+            Text(tr('pl_codeLabel'),
+                style: TextStyle(
+                    color: T.subtext,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 1.2)),
+            const SizedBox(height: 6),
+            // Big, spaced digits: the customer reads these off the clerk's
+            // screen, often at arm's length and at an angle.
+            Text(
+              _pairCode.split('').join(' '),
+              style: TextStyle(
+                  fontFamily: 'Sora',
+                  fontSize: 46,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: 4,
+                  color: T.fg(_c)),
+            ),
+            const SizedBox(height: 4),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 32),
+              child: Text(tr('pl_codeHint'),
+                  textAlign: TextAlign.center,
+                  style: TextStyle(color: T.subtext, fontSize: 13, height: 1.35)),
+            ),
+            const SizedBox(height: 22),
+          ],
           CircularProgressIndicator(color: _c),
           const SizedBox(height: 16),
           Padding(
@@ -944,11 +1130,117 @@ class _PairedScreenState extends State<PairedScreen> {
     );
   }
 
+  /// "Talking with …" header — who is on the other end and what language they
+  /// speak. A named person shows their name + gender; a guest (no name) shows
+  /// the gender only. The language is shown in its own script first, with the
+  /// English name smaller beside it when the two differ (e.g. ไทย · Thai).
+  Widget _peerIdentityCard() {
+    final String rawName = _peerName.trim();
+    final bool hasName = rawName.isNotEmpty && rawName != tr('pl_partner');
+    final bool female = _peerGender == Gender.female;
+    final AppLanguage? lang =
+        _peerLang.isNotEmpty ? languageFor(_peerLang) : null;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(14, 12, 14, 0),
+      child: Row(
+        children: [
+          Container(
+            width: 48,
+            height: 48,
+            decoration: BoxDecoration(
+              color: _c.withValues(alpha: 0.15),
+              shape: BoxShape.circle,
+            ),
+            alignment: Alignment.center,
+            child: hasName
+                ? Text(rawName.substring(0, 1).toUpperCase(),
+                    style: TextStyle(
+                        fontFamily: 'Sora',
+                        fontSize: 22,
+                        fontWeight: FontWeight.w800,
+                        color: T.fg(_c)))
+                : Icon(female ? Icons.female_rounded : Icons.male_rounded,
+                    color: T.fg(_c), size: 26),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(tr('pl_talkingWith').toUpperCase(),
+                    style: TextStyle(
+                        fontFamily: 'Manrope',
+                        fontSize: 10,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: 0.6,
+                        color: T.subtext)),
+                const SizedBox(height: 1),
+                Row(
+                  children: [
+                    Flexible(
+                      child: Text(hasName ? rawName : tr('pl_guest'),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                              fontFamily: 'Sora',
+                              fontSize: 18,
+                              fontWeight: FontWeight.w800,
+                              color: T.text)),
+                    ),
+                    const SizedBox(width: 6),
+                    Icon(female ? Icons.female_rounded : Icons.male_rounded,
+                        size: 16, color: T.subtext),
+                  ],
+                ),
+                if (lang != null) _peerLangLine(lang),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// The peer's language: native script prominent, English name smaller beside
+  /// it when different (Thai/Arabic/etc.); just the one name when they match.
+  Widget _peerLangLine(AppLanguage lang) {
+    final bool showBoth = lang.nativeName.trim() != lang.name.trim();
+    return Padding(
+      padding: const EdgeInsets.only(top: 1),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.baseline,
+        textBaseline: TextBaseline.alphabetic,
+        children: [
+          Flexible(
+            child: Text(lang.nativeName,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w700,
+                    color: T.fg(_c))),
+          ),
+          if (showBoth) ...[
+            const SizedBox(width: 6),
+            Text(lang.name,
+                style: TextStyle(
+                    fontFamily: 'Manrope',
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    color: T.subtext)),
+          ],
+        ],
+      ),
+    );
+  }
+
   Widget _conversationView() {
     return Column(
       children: [
+        _peerIdentityCard(),
         Padding(
-          padding: const EdgeInsets.fromLTRB(14, 14, 14, 6),
+          padding: const EdgeInsets.fromLTRB(14, 10, 14, 6),
           child: Container(
             decoration: BoxDecoration(
               color: T.surface,
@@ -1184,12 +1476,32 @@ class _PairedScreenState extends State<PairedScreen> {
   }
 
   /// A chat bubble: mine = tinted cyan on the right, theirs = surface on the left.
+  /// Tap a bubble to hear it again. The bubble text is ALREADY in the reader's
+  /// language for incoming messages and in the PEER's language for your own, so
+  /// the language and voice gender are chosen per side. Never interrupts a live
+  /// hands-free turn (that owns the audio route).
+  Future<void> _replayBubble(_Msg m) async {
+    final String text = m.translation.trim();
+    if (text.isEmpty || _playing) return;
+    final String lang = m.mine ? _peerLang : widget.myLang;
+    if (lang.isEmpty) return;
+    // Whoever SPEAKS that language: my message is voiced as the peer hears it
+    // (my gender), an incoming one keeps the sender's gender.
+    final Gender g = m.mine ? _myGender : _peerGender;
+    await _synth.stop();
+    _synth
+        .speak(text, lang, voiceGender: genderToString(g))
+        .listen((_) {}, onError: (Object _) {});
+  }
+
   Widget _bubble(_Msg m) {
     return Align(
       alignment: m.mine
           ? AlignmentDirectional.centerEnd
           : AlignmentDirectional.centerStart,
-      child: Container(
+      child: GestureDetector(
+        onTap: () => _replayBubble(m),
+        child: Container(
         margin: const EdgeInsets.only(bottom: 10),
         padding: const EdgeInsets.all(12),
         constraints: BoxConstraints(
@@ -1212,6 +1524,7 @@ class _PairedScreenState extends State<PairedScreen> {
             ],
           ],
         ),
+      ),
       ),
     );
   }

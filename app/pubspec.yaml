@@ -25,6 +25,10 @@ dependencies:
     path: third_party/flutter_tesseract_ocr
   image_cropper: ^12.2.1
   http: ^1.6.0
+  crypto: ^3.0.3 # offline HMAC license-key verification (Desktop Pro)
+  archive: ^3.6.1 # unzip downloaded language audio packs (already transitive)
+  pointycastle: ^4.0.0 # Ed25519 license verification (public key only in-app)
+  desktop_drop: ^0.4.4 # drag-drop image files into the desktop Scanner
   audioplayers: ^6.7.1
   # Real-time streaming STT (gRPC) for ambient mode.
   google_speech: ^5.2.1
@@ -117,37 +121,10 @@ flutter:
     - assets/lang_packs/he.pack.json
     - assets/lang_packs/el.pack.json
     - assets/lang_packs/bn.pack.json
-    - assets/lang_packs/audio/th/
-    - assets/lang_packs/audio/ru/
-    - assets/lang_packs/audio/es/
-    - assets/lang_packs/audio/fr/
-    - assets/lang_packs/audio/it/
-    - assets/lang_packs/audio/pt/
-    - assets/lang_packs/audio/de/
-    - assets/lang_packs/audio/tr/
-    - assets/lang_packs/audio/id/
-    - assets/lang_packs/audio/vi/
-    - assets/lang_packs/audio/ko/
-    - assets/lang_packs/audio/ja/
-    - assets/lang_packs/audio/hi/
-    - assets/lang_packs/audio/zh/
-    - assets/lang_packs/audio/ar/
-    - assets/lang_packs/audio/en/
-    - assets/lang_packs/audio/nl/
-    - assets/lang_packs/audio/sv/
-    - assets/lang_packs/audio/pl/
-    - assets/lang_packs/audio/tl/
-    - assets/lang_packs/audio/no/
-    - assets/lang_packs/audio/da/
-    - assets/lang_packs/audio/fi/
-    - assets/lang_packs/audio/uk/
-    - assets/lang_packs/audio/cs/
-    - assets/lang_packs/audio/ms/
-    - assets/lang_packs/audio/ur/
-    - assets/lang_packs/audio/sw/
-    - assets/lang_packs/audio/he/
-    - assets/lang_packs/audio/el/
-    - assets/lang_packs/audio/bn/
+    - assets/lang_packs/ro.pack.json
+    - assets/lang_packs/pa.pack.json
+    - assets/lang_packs/ta.pack.json
+    - assets/lang_packs/yue.pack.json
 
 # NOTE: Online ASR/MT/TTS (cloud) dependencies get added ONLY after the vendor is
 # chosen (ask first) and ONLY inside that vendor's adapter.

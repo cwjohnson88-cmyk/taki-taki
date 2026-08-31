@@ -75,3 +75,33 @@ desktop.ini
 # Python cache
 **/__pycache__/
 *.pyc
+
+# Deepgram dev key (never commit)
+desktop/.deepgram_key
+**/.deepgram_key
+
+# Desktop Pro license SIGNING key — private, must never be committed or shipped.
+desktop/tools/taki_license_signing_key.pem
+
+# Android release signing — the upload key IS the publisher identity. Never commit.
+app/android/key.properties
+app/android/*.jks
+app/android/*.keystore
+
+# Built audio packs (112 MB) — regenerate with tools/build_audio_packs.py, never commit.
+dist/
+
+# Pack audio clips (~114 MB, ~16k mp3s). Live on disk / Hugging Face.
+# Already-tracked clips stay in git history; this blocks adding more.
+app/assets/lang_packs/audio/
+
+# Desktop Python venv (~1.2 GB) — recreate; do not copy or commit.
+desktop/spike/venv/
+
+# Bundled engine/installer artifacts
+desktop/dist_engines/
+desktop/installer/output/
+
+# Tooling junk
+**/.wrangler/
+~$*

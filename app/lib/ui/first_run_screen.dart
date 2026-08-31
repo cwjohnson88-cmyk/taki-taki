@@ -12,8 +12,9 @@ import '../taki.dart';
 class FirstRunScreen extends StatefulWidget {
   const FirstRunScreen({super.key, required this.onPicked});
 
-  /// Called with the chosen owner language code and gender ('male'|'female').
-  final void Function(String code, String gender) onPicked;
+  /// Called with the chosen owner language code, gender ('male'|'female') and
+  /// first name (non-empty — required before this fires).
+  final void Function(String code, String gender, String name) onPicked;
 
   @override
   State<FirstRunScreen> createState() => _FirstRunScreenState();
@@ -21,13 +22,35 @@ class FirstRunScreen extends StatefulWidget {
 
 class _FirstRunScreenState extends State<FirstRunScreen> {
   String _gender = 'male';
+  final TextEditingController _nameCtl = TextEditingController();
+  final FocusNode _nameFocus = FocusNode();
+
+  @override
+  void dispose() {
+    _nameCtl.dispose();
+    _nameFocus.dispose();
+    super.dispose();
+  }
+
+  /// Tapping a language is the "continue" action — but the first name is
+  /// required, so nudge the user to fill it in first rather than proceeding.
+  void _pick(String code) {
+    final String name = _nameCtl.text.trim();
+    if (name.isEmpty) {
+      _nameFocus.requestFocus();
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(
+            SnackBar(content: Text(tr('firstRun_namePrompt'))));
+      return;
+    }
+    widget.onPicked(code, _gender, name);
+  }
 
   @override
   Widget build(BuildContext context) {
     // Owner-language list excludes nothing; put common ones first for a friendly start.
-    final List<AppLanguage> langs = kSupportedLanguages
-        .where((l) => l.code != 'km') // Khmer is visual-only (no UI/audio yet)
-        .toList();
+    final List<AppLanguage> langs = kSupportedLanguages.toList();
     return Scaffold(
       backgroundColor: T.bg,
       body: SafeArea(
@@ -61,6 +84,35 @@ class _FirstRunScreenState extends State<FirstRunScreen> {
                   const SizedBox(width: 8),
                   _genderChip(tr('gender_male'), 'male'),
                 ],
+              ),
+            ),
+            const SizedBox(height: 12),
+            // First name (required) — reused to pre-fill the Seminar join screen.
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: TextField(
+                controller: _nameCtl,
+                focusNode: _nameFocus,
+                textCapitalization: TextCapitalization.words,
+                textInputAction: TextInputAction.done,
+                onChanged: (_) => setState(() {}), // refresh the prompt/hint
+                decoration: InputDecoration(
+                  labelText: tr('firstRun_name'),
+                  filled: true,
+                  fillColor: T.surface,
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(T.rTile),
+                    borderSide: BorderSide(color: T.border),
+                  ),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(T.rTile),
+                    borderSide: BorderSide(color: T.border),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(T.rTile),
+                    borderSide: const BorderSide(color: T.indigo, width: 1.5),
+                  ),
+                ),
               ),
             ),
             const SizedBox(height: 12),
@@ -108,7 +160,7 @@ class _FirstRunScreenState extends State<FirstRunScreen> {
       color: T.surface,
       borderRadius: BorderRadius.circular(T.rTile),
       child: InkWell(
-        onTap: () => widget.onPicked(l.code, _gender),
+        onTap: () => _pick(l.code),
         borderRadius: BorderRadius.circular(T.rTile),
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 15),

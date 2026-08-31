@@ -1,0 +1,1209 @@
+{
+  "code": "yue",
+  "name": "Cantonese",
+  "nativeName": "廣東話",
+  "script": "chinese",
+  "mtCode": "yue",
+  "version": 1,
+  "pronLabel": "Jyutping & tones",
+  "grammarLabel": "Measure words",
+  "audio": true,
+  "needsReview": false,
+  "asr": {},
+  "phrasebook": [],
+  "survival": [],
+  "numbers": [
+    {
+      "v": 0,
+      "w": "零",
+      "pron": "ling4"
+    },
+    {
+      "v": 1,
+      "w": "一",
+      "pron": "jat1"
+    },
+    {
+      "v": 2,
+      "w": "二",
+      "pron": "ji6"
+    },
+    {
+      "v": 3,
+      "w": "三",
+      "pron": "saam1"
+    },
+    {
+      "v": 4,
+      "w": "四",
+      "pron": "sei3"
+    },
+    {
+      "v": 5,
+      "w": "五",
+      "pron": "ng5"
+    },
+    {
+      "v": 6,
+      "w": "六",
+      "pron": "luk6"
+    },
+    {
+      "v": 7,
+      "w": "七",
+      "pron": "cat1"
+    },
+    {
+      "v": 8,
+      "w": "八",
+      "pron": "baat3"
+    },
+    {
+      "v": 9,
+      "w": "九",
+      "pron": "gau2"
+    },
+    {
+      "v": 10,
+      "w": "十",
+      "pron": "sap6"
+    },
+    {
+      "v": 11,
+      "w": "十一",
+      "pron": "sap6 jat1"
+    },
+    {
+      "v": 12,
+      "w": "十二",
+      "pron": "sap6 ji6"
+    },
+    {
+      "v": 13,
+      "w": "十三",
+      "pron": "sap6 saam1"
+    },
+    {
+      "v": 14,
+      "w": "十四",
+      "pron": "sap6 sei3"
+    },
+    {
+      "v": 15,
+      "w": "十五",
+      "pron": "sap6 ng5"
+    },
+    {
+      "v": 16,
+      "w": "十六",
+      "pron": "sap6 luk6"
+    },
+    {
+      "v": 17,
+      "w": "十七",
+      "pron": "sap6 cat1"
+    },
+    {
+      "v": 18,
+      "w": "十八",
+      "pron": "sap6 baat3"
+    },
+    {
+      "v": 19,
+      "w": "十九",
+      "pron": "sap6 gau2"
+    },
+    {
+      "v": 20,
+      "w": "二十",
+      "pron": "ji6 sap6"
+    },
+    {
+      "v": 30,
+      "w": "三十",
+      "pron": "saam1 sap6"
+    },
+    {
+      "v": 40,
+      "w": "四十",
+      "pron": "sei3 sap6"
+    },
+    {
+      "v": 50,
+      "w": "五十",
+      "pron": "ng5 sap6"
+    },
+    {
+      "v": 60,
+      "w": "六十",
+      "pron": "luk6 sap6"
+    },
+    {
+      "v": 70,
+      "w": "七十",
+      "pron": "cat1 sap6"
+    },
+    {
+      "v": 80,
+      "w": "八十",
+      "pron": "baat3 sap6"
+    },
+    {
+      "v": 90,
+      "w": "九十",
+      "pron": "gau2 sap6"
+    },
+    {
+      "v": 100,
+      "w": "一百",
+      "pron": "jat1 baak3"
+    },
+    {
+      "v": 1000,
+      "w": "一千",
+      "pron": "jat1 cin1"
+    },
+    {
+      "v": 1000000,
+      "w": "一百萬",
+      "pron": "jat1 baak3 maan6"
+    }
+  ],
+  "alphabet": [],
+  "vocab": [
+    {
+      "deck": "Food & drink",
+      "en": "water",
+      "t": "水",
+      "pron": "seoi2",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "coffee",
+      "t": "咖啡",
+      "pron": "gaa3 fe1",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "tea",
+      "t": "茶",
+      "pron": "caa4",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "beer",
+      "t": "啤酒",
+      "pron": "be1 zau2",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "chicken",
+      "t": "雞",
+      "pron": "gai1",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "meat",
+      "t": "肉",
+      "pron": "juk6",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "bread",
+      "t": "麵包",
+      "pron": "min6 baau1",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "rice (cooked)",
+      "t": "飯",
+      "pron": "faan6",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "egg",
+      "t": "蛋",
+      "pron": "daan2",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "noodle soup",
+      "t": "湯麵",
+      "pron": "tong1 min6",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "milk",
+      "t": "牛奶",
+      "pron": "ngau4 naai5",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "fish",
+      "t": "魚",
+      "pron": "jyu4",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "where?",
+      "t": "邊度",
+      "pron": "bin1 dou6",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "bathroom",
+      "t": "洗手間",
+      "pron": "sai2 sau2 gaan1",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "street",
+      "t": "街",
+      "pron": "gaai1",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "bus",
+      "t": "巴士",
+      "pron": "baa1 si2",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "train",
+      "t": "火車",
+      "pron": "fo2 ce1",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "ticket",
+      "t": "飛",
+      "pron": "fei1",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "airport",
+      "t": "機場",
+      "pron": "gei1 coeng4",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "hotel",
+      "t": "酒店",
+      "pron": "zau2 dim3",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "left",
+      "t": "左邊",
+      "pron": "zo2 bin6",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "right",
+      "t": "右邊",
+      "pron": "jau6 bin6",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "here",
+      "t": "呢度",
+      "pron": "nei1 dou6",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "there",
+      "t": "嗰度",
+      "pron": "go2 dou6",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "today",
+      "t": "今日",
+      "pron": "gam1 jat6",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "tomorrow",
+      "t": "聽日",
+      "pron": "ting1 jat6",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "yesterday",
+      "t": "琴日",
+      "pron": "kam4 jat6",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "now",
+      "t": "而家",
+      "pron": "ji4 gaa1",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "day",
+      "t": "日",
+      "pron": "jat6",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "night",
+      "t": "夜晚",
+      "pron": "je6 maan5",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "morning",
+      "t": "朝早",
+      "pron": "ziu1 zou2",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "evening",
+      "t": "傍晚",
+      "pron": "pong4 maan5",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to eat",
+      "t": "食",
+      "pron": "sik6",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to drink",
+      "t": "飲",
+      "pron": "jam2",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to go",
+      "t": "去",
+      "pron": "heoi3",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to come",
+      "t": "嚟",
+      "pron": "lai4",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to want",
+      "t": "想",
+      "pron": "soeng2",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to have",
+      "t": "有",
+      "pron": "jau5",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to speak",
+      "t": "講",
+      "pron": "gong2",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to see",
+      "t": "睇",
+      "pron": "tai2",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to buy",
+      "t": "買",
+      "pron": "maai5",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to know",
+      "t": "知",
+      "pron": "zi1",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "banana",
+      "t": "香蕉",
+      "pron": "hoeng1 ziu1",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "apple",
+      "t": "蘋果",
+      "pron": "ping4 gwo2",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "orange",
+      "t": "橙",
+      "pron": "caang2",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "strawberry",
+      "t": "士多啤梨",
+      "pron": "si6 do1 be1 lei2",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "watermelon",
+      "t": "西瓜",
+      "pron": "sai1 gwaa1",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "mango",
+      "t": "芒果",
+      "pron": "mong1 gwo2",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "grape",
+      "t": "提子",
+      "pron": "tai4 zi2",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "pineapple",
+      "t": "菠蘿",
+      "pron": "bo1 lo4",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "lime",
+      "t": "青檸",
+      "pron": "ceng1 ning2",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "coconut",
+      "t": "椰子",
+      "pron": "je4 zi2",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "dog",
+      "t": "狗",
+      "pron": "gau2",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "cat",
+      "t": "貓",
+      "pron": "maau1",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "bird",
+      "t": "雀仔",
+      "pron": "zoek3 zai2",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "fish",
+      "t": "魚",
+      "pron": "jyu4",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "horse",
+      "t": "馬",
+      "pron": "maa5",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "cow",
+      "t": "牛",
+      "pron": "ngau4",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "chicken",
+      "t": "雞",
+      "pron": "gai1",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "pig",
+      "t": "豬",
+      "pron": "zyu1",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "snake",
+      "t": "蛇",
+      "pron": "se4",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "buffalo",
+      "t": "水牛",
+      "pron": "seoi2 ngau4",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "hospital",
+      "t": "醫院",
+      "pron": "ji1 jyun2",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "police station",
+      "t": "警署",
+      "pron": "ging2 cyu5",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "pharmacy",
+      "t": "藥房",
+      "pron": "joek6 fong4",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "bank",
+      "t": "銀行",
+      "pron": "ngan4 hong4",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "market",
+      "t": "街市",
+      "pron": "gaai1 si5",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "park",
+      "t": "公園",
+      "pron": "gung1 jyun2",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "temple",
+      "t": "廟",
+      "pron": "miu2",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "restaurant",
+      "t": "餐廳",
+      "pron": "caan1 teng1",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "beach",
+      "t": "沙灘",
+      "pron": "saa1 taan1",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "supermarket",
+      "t": "超級市場",
+      "pron": "ciu1 kap1 si5 coeng4",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "embassy",
+      "t": "大使館",
+      "pron": "daai6 si5 gun2",
+      "ex": ""
+    },
+    {
+      "deck": "Slang",
+      "en": "awesome / impressive",
+      "t": "勁",
+      "pron": "ging6",
+      "ex": "好勁！"
+    },
+    {
+      "deck": "Slang",
+      "en": "excellent / great",
+      "t": "正",
+      "pron": "zing3",
+      "ex": "好正！"
+    },
+    {
+      "deck": "Slang",
+      "en": "extremely (intensifier)",
+      "t": "爆",
+      "pron": "baau3",
+      "ex": "靚到爆"
+    },
+    {
+      "deck": "Slang",
+      "en": "done / sorted",
+      "t": "搞掂",
+      "pron": "gaau2 dim6",
+      "ex": "搞掂！"
+    },
+    {
+      "deck": "Slang",
+      "en": "luckily / lucky",
+      "t": "好彩",
+      "pron": "hou2 coi2",
+      "ex": "好彩有你"
+    },
+    {
+      "deck": "Slang",
+      "en": "so-so",
+      "t": "麻麻地",
+      "pron": "maa4 maa2 dei2",
+      "ex": "麻麻地啦"
+    },
+    {
+      "deck": "Slang",
+      "en": "silly / dumb",
+      "t": "戇居",
+      "pron": "ngong6 geoi1",
+      "ex": "咪咁戇居"
+    },
+    {
+      "deck": "Slang",
+      "en": "clumsy",
+      "t": "論盡",
+      "pron": "leon6 zeon6",
+      "ex": "好論盡"
+    },
+    {
+      "deck": "Slang",
+      "en": "can't stand it",
+      "t": "頂唔順",
+      "pron": "ding2 m4 seon6",
+      "ex": "頂唔順"
+    },
+    {
+      "deck": "Slang",
+      "en": "tired / worn out",
+      "t": "攰",
+      "pron": "gui6",
+      "ex": "好攰"
+    },
+    {
+      "deck": "Slang",
+      "en": "worth it / good value",
+      "t": "抵",
+      "pron": "dai2",
+      "ex": "好抵"
+    },
+    {
+      "deck": "Slang",
+      "en": "naughty",
+      "t": "曳",
+      "pron": "jai5",
+      "ex": "好曳"
+    }
+  ],
+  "culture": [
+    {
+      "topic": "Yum cha & dim sum",
+      "tip": "'Going for tea' (飲茶) with small shared dishes is the classic Cantonese social meal, especially on weekend mornings."
+    },
+    {
+      "topic": "Tea-tapping thanks",
+      "tip": "When someone refills your tea, tap two fingers on the table to say thank you without interrupting the conversation."
+    },
+    {
+      "topic": "Lai see (red packets)",
+      "tip": "Money in red envelopes (利是) is given at Lunar New Year and weddings. Offer and receive them with both hands."
+    },
+    {
+      "topic": "Chopstick manners",
+      "tip": "Never stand chopsticks upright in a bowl of rice — it resembles incense for the dead — and don't tap your bowl with them."
+    },
+    {
+      "topic": "Lucky and unlucky numbers",
+      "tip": "8 sounds like 'prosperity' and is lucky; 4 sounds like 'death' and is avoided, sometimes even skipped in floor numbers."
+    },
+    {
+      "topic": "'Have you eaten?'",
+      "tip": "食咗飯未呀？ ('have you eaten yet?') is a warm everyday greeting — it shows care more than it asks a real question."
+    },
+    {
+      "topic": "Use both hands",
+      "tip": "Offer and receive business cards, gifts and money with both hands as a sign of respect."
+    },
+    {
+      "topic": "Shoes off indoors",
+      "tip": "Take your shoes off when entering someone's home; the host usually provides slippers."
+    }
+  ],
+  "pronunciation": [
+    {
+      "sound": "Six tones",
+      "desc": "Jyutping writes the tone as a number 1–6 after each syllable; that number carries the pitch of the word.",
+      "ex": "分",
+      "exPron": "fan1"
+    },
+    {
+      "sound": "Tone contours",
+      "desc": "1 is high level, 2 rising, 3 mid level, 4 low falling, 5 low rising, 6 low level.",
+      "ex": "時",
+      "exPron": "si4"
+    },
+    {
+      "sound": "Syllabic ng and m",
+      "desc": "五 (ng5, 'five') and 唔 (m4, 'not') are full syllables made of just a nasal — no vowel.",
+      "ex": "五",
+      "exPron": "ng5"
+    },
+    {
+      "sound": "Final stops -p -t -k",
+      "desc": "Some syllables end in a clipped, unreleased p, t or k with no vowel after it.",
+      "ex": "十",
+      "exPron": "sap6"
+    },
+    {
+      "sound": "aa versus a",
+      "desc": "'aa' is a long open 'ah'; a plain 'a' is a short 'uh' sound.",
+      "ex": "沙",
+      "exPron": "saa1"
+    },
+    {
+      "sound": "eo and oe vowels",
+      "desc": "Rounded vowels with no English match — 'eo' as in 需 (seoi1) and 'oe' as in 靴 (hoe1).",
+      "ex": "靴",
+      "exPron": "hoe1"
+    },
+    {
+      "sound": "jy rounded u",
+      "desc": "The 'yu' sound is made with tightly rounded lips, as in 魚 (jyu4, fish).",
+      "ex": "魚",
+      "exPron": "jyu4"
+    },
+    {
+      "sound": "No retroflex",
+      "desc": "Unlike Mandarin, there is no zh/ch/sh tongue-curl; z, c and s are flat.",
+      "ex": "知",
+      "exPron": "zi1"
+    }
+  ],
+  "classifiers": [],
+  "grammar": [
+    {
+      "topic": "Measure words",
+      "detail": "Every counted noun needs a measure word between the number and the noun: 一個人 (one person), 三杯茶 (three cups of tea).",
+      "ex": "一個人",
+      "exPron": "jat1 go3 jan4"
+    },
+    {
+      "topic": "No verb conjugation",
+      "detail": "Verbs never change form. Time and aspect are shown by particles after the verb: 咗 (done), 緊 (-ing), 過 (have ever).",
+      "ex": "食咗",
+      "exPron": "sik6 zo2"
+    },
+    {
+      "topic": "Six tones",
+      "detail": "The tone changes the meaning of the same syllable, so pitch is part of the word, not just emotion.",
+      "ex": "詩",
+      "exPron": "si1"
+    },
+    {
+      "topic": "Sentence-final particles",
+      "detail": "Little words at the very end (呀 啦 喎 㗎 咩) set the mood and politeness of a sentence.",
+      "ex": "好呀",
+      "exPron": "hou2 aa3"
+    },
+    {
+      "topic": "Negation 唔 and 冇",
+      "detail": "唔 means 'not' in general (唔去 = not going); 冇 means 'have not / did not' (冇食 = didn't eat).",
+      "ex": "我唔去",
+      "exPron": "ngo5 m4 heoi3"
+    },
+    {
+      "topic": "A-not-A questions",
+      "detail": "Ask yes/no by repeating the verb with 唔 in the middle: 食唔食？ = do you eat (or not)?",
+      "ex": "去唔去",
+      "exPron": "heoi3 m4 heoi3"
+    },
+    {
+      "topic": "Possessive 嘅",
+      "detail": "嘅 links an owner to the thing owned, like 's or 'of': 我嘅書 = my book.",
+      "ex": "我嘅",
+      "exPron": "ngo5 ge3"
+    },
+    {
+      "topic": "Written Cantonese",
+      "detail": "Spoken Cantonese uses special characters — 係, 唔, 喺, 嘅, 嘢 — that don't appear in standard Mandarin writing.",
+      "ex": "係",
+      "exPron": "hai6"
+    }
+  ],
+  "expressions": [
+    {
+      "en": "Of course!",
+      "t": "梗係啦",
+      "pron": "gang2 hai6 laa1",
+      "st": "verified"
+    },
+    {
+      "en": "Really?",
+      "t": "真係呀",
+      "pron": "zan1 hai6 aa3",
+      "st": "verified"
+    },
+    {
+      "en": "Me too",
+      "t": "我都係",
+      "pron": "ngo5 dou1 hai6",
+      "st": "verified"
+    },
+    {
+      "en": "I agree",
+      "t": "我同意",
+      "pron": "ngo5 tung4 ji3",
+      "st": "verified"
+    },
+    {
+      "en": "I don't know",
+      "t": "我唔知",
+      "pron": "ngo5 m4 zi1",
+      "st": "verified"
+    },
+    {
+      "en": "I think so",
+      "t": "我諗係",
+      "pron": "ngo5 nam2 hai6",
+      "st": "verified"
+    },
+    {
+      "en": "It depends",
+      "t": "睇情況",
+      "pron": "tai2 cing4 fong3",
+      "st": "verified"
+    },
+    {
+      "en": "Roughly / more or less",
+      "t": "差唔多",
+      "pron": "caa1 m4 do1",
+      "st": "verified"
+    },
+    {
+      "en": "Don't worry",
+      "t": "唔使擔心",
+      "pron": "m4 sai2 daam1 sam1",
+      "st": "verified"
+    },
+    {
+      "en": "Never mind / it's ok",
+      "t": "唔緊要",
+      "pron": "m4 gan2 jiu3",
+      "st": "verified"
+    },
+    {
+      "en": "What a shame",
+      "t": "好可惜",
+      "pron": "hou2 ho2 sik1",
+      "st": "verified"
+    },
+    {
+      "en": "Great!",
+      "t": "好嘢",
+      "pron": "hou2 je5",
+      "st": "verified"
+    },
+    {
+      "en": "Good luck",
+      "t": "祝你好運",
+      "pron": "zuk1 nei5 hou2 wan6",
+      "st": "verified"
+    },
+    {
+      "en": "Congratulations",
+      "t": "恭喜",
+      "pron": "gung1 hei2",
+      "st": "verified"
+    },
+    {
+      "en": "Welcome",
+      "t": "歡迎",
+      "pron": "fun1 jing4",
+      "st": "verified"
+    },
+    {
+      "en": "What's wrong?",
+      "t": "咩事呀",
+      "pron": "me1 si6 aa3",
+      "st": "verified"
+    },
+    {
+      "en": "Maybe",
+      "t": "可能",
+      "pron": "ho2 nang4",
+      "st": "verified"
+    },
+    {
+      "en": "OK / Alright",
+      "t": "好呀",
+      "pron": "hou2 aa3",
+      "st": "verified"
+    },
+    {
+      "en": "Let's go!",
+      "t": "走喇",
+      "pron": "zau2 laa3",
+      "st": "verified"
+    },
+    {
+      "en": "Hurry up!",
+      "t": "快啲啦",
+      "pron": "faai3 di1 laa1",
+      "st": "verified"
+    },
+    {
+      "en": "Calm down",
+      "t": "冷靜啲",
+      "pron": "laang5 zing6 di1",
+      "st": "verified"
+    },
+    {
+      "en": "No problem",
+      "t": "冇問題",
+      "pron": "mou5 man6 tai4",
+      "st": "verified"
+    },
+    {
+      "en": "Thank you",
+      "t": "多謝",
+      "pron": "do1 ze6",
+      "st": "verified"
+    },
+    {
+      "en": "You're welcome",
+      "t": "唔使客氣",
+      "pron": "m4 sai2 haak3 hei3",
+      "st": "verified"
+    },
+    {
+      "en": "Sorry / excuse me",
+      "t": "對唔住",
+      "pron": "deoi3 m4 zyu6",
+      "st": "verified"
+    },
+    {
+      "en": "Oh my God!",
+      "t": "哎呀",
+      "pron": "ai1 jaa3",
+      "st": "verified"
+    },
+    {
+      "en": "Take it easy / no stress",
+      "t": "唔使驚",
+      "pron": "m4 sai2 geng1",
+      "st": "verified"
+    },
+    {
+      "en": "Are you crazy?",
+      "t": "你癲咗呀",
+      "pron": "nei5 din1 zo2 aa3",
+      "st": "verified"
+    },
+    {
+      "en": "What's up?",
+      "t": "點呀",
+      "pron": "dim2 aa3",
+      "st": "verified"
+    },
+    {
+      "en": "Loads of fun / great time",
+      "t": "好好玩",
+      "pron": "hou2 hou2 waan2",
+      "st": "verified"
+    }
+  ],
+  "questions": [
+    {
+      "en": "How much is it?",
+      "t": "幾錢呀",
+      "pron": "gei2 cin2 aa3",
+      "st": "verified"
+    },
+    {
+      "en": "Where is the bathroom?",
+      "t": "洗手間喺邊度",
+      "pron": "sai2 sau2 gaan1 hai2 bin1 dou6",
+      "st": "verified"
+    },
+    {
+      "en": "Where is...?",
+      "t": "…喺邊度",
+      "pron": "… hai2 bin1 dou6",
+      "st": "verified"
+    },
+    {
+      "en": "Do you have...?",
+      "t": "你有冇…",
+      "pron": "nei5 jau5 mou5…",
+      "st": "verified"
+    },
+    {
+      "en": "What is this?",
+      "t": "呢個係咩",
+      "pron": "ni1 go3 hai6 me1",
+      "st": "verified"
+    },
+    {
+      "en": "What time is it?",
+      "t": "而家幾點",
+      "pron": "ji4 gaa1 gei2 dim2",
+      "st": "verified"
+    },
+    {
+      "en": "How do I get to...?",
+      "t": "點去…",
+      "pron": "dim2 heoi3…",
+      "st": "verified"
+    },
+    {
+      "en": "Is it far?",
+      "t": "遠唔遠",
+      "pron": "jyun5 m4 jyun5",
+      "st": "verified"
+    },
+    {
+      "en": "Can you help me?",
+      "t": "你可唔可以幫我",
+      "pron": "nei5 ho2 m4 ho2 ji5 bong1 ngo5",
+      "st": "verified"
+    },
+    {
+      "en": "Do you speak English?",
+      "t": "你識唔識講英文",
+      "pron": "nei5 sik1 m4 sik1 gong2 jing1 man2",
+      "st": "verified"
+    },
+    {
+      "en": "Where can I get a taxi?",
+      "t": "邊度有的士",
+      "pron": "bin1 dou6 jau5 dik1 si2",
+      "st": "verified"
+    },
+    {
+      "en": "The bill, please?",
+      "t": "埋單唔該",
+      "pron": "maai4 daan1 m4 goi1",
+      "st": "verified"
+    },
+    {
+      "en": "Can I pay by card?",
+      "t": "可唔可以碌卡",
+      "pron": "ho2 m4 ho2 ji5 luk1 kaat1",
+      "st": "verified"
+    },
+    {
+      "en": "Is there wifi?",
+      "t": "有冇wifi",
+      "pron": "jau5 mou5 […]",
+      "st": "verified"
+    },
+    {
+      "en": "What's your name?",
+      "t": "你叫咩名",
+      "pron": "nei5 giu3 me1 meng2",
+      "st": "verified"
+    },
+    {
+      "en": "How much per night?",
+      "t": "一晚幾錢",
+      "pron": "jat1 maan5 gei2 cin2",
+      "st": "verified"
+    },
+    {
+      "en": "Where is the bus station?",
+      "t": "巴士站喺邊度",
+      "pron": "baa1 si2 zaam6 hai2 bin1 dou6",
+      "st": "verified"
+    },
+    {
+      "en": "Can you take a photo?",
+      "t": "可唔可以幫我影相",
+      "pron": "ho2 m4 ho2 ji5 bong1 ngo5 jing2 soeng2",
+      "st": "verified"
+    },
+    {
+      "en": "What do you recommend?",
+      "t": "你有咩推介",
+      "pron": "nei5 jau5 me1 teoi1 gaai3",
+      "st": "verified"
+    },
+    {
+      "en": "I would like...",
+      "t": "我想要…",
+      "pron": "ngo5 soeng2 jiu3…",
+      "st": "verified"
+    }
+  ]
+}

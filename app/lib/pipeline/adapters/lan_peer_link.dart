@@ -14,8 +14,10 @@ library;
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math';
 import 'dart:typed_data';
 
+import 'package:crypto/crypto.dart';
 import 'package:flutter/foundation.dart';
 
 import '../peer_link.dart';
@@ -55,6 +57,61 @@ class LanPeerLink implements PeerLink {
   void Function()? _beaconSend; // kept so beaconing can RESUME after a drop
   final Map<String, Socket> _peers = <String, Socket>{};
   final Map<String, _FrameReader> _readers = <String, _FrameReader>{};
+
+  // ------------------------------------------------------------ pairing code
+  //
+  // The LAN transport is reachable by ANYTHING on the same wifi, and before this
+  // it admitted any TCP connection: a stranger in a café could join a Counter
+  // Mode session, read the customer's whole conversation, and inject text that
+  // the host spoke aloud. A short pairing code fixes that.
+  //
+  // The code itself NEVER crosses the wire. The host sends a fresh random nonce
+  // per connection; the joiner answers with HMAC-SHA256(code, nonce). So the
+  // exchange is replay-proof and a passive listener learns nothing about the
+  // code. Verification is constant-time.
+  //
+  // When [sessionPin] is null the link behaves exactly as before (no auth) —
+  // that keeps Nearby-only phone↔phone pairing and the existing tests unchanged.
+
+  /// The pairing code for this session: set on the HOST before [advertise] (it
+  /// is displayed to the operator), and on the JOINER before [connect] (typed by
+  /// the user). Null = no authentication, legacy behaviour.
+  String? sessionPin;
+
+  /// A joiner has this long to answer the challenge before being hung up on.
+  static const Duration authTimeout = Duration(seconds: 30);
+
+  /// Peers that have not yet proved they know the code. Their app frames are
+  /// NOT forwarded, and they are never surfaced as a connected peer.
+  final Map<String, _PendingAuth> _pendingAuth = <String, _PendingAuth>{};
+
+  static final Random _rng = Random.secure();
+
+  static String _newNonce() {
+    final List<int> b = List<int>.generate(18, (_) => _rng.nextInt(256));
+    return base64Url.encode(b);
+  }
+
+  static String _proof(String pin, String nonce) =>
+      Hmac(sha256, utf8.encode(pin.trim()))
+          .convert(utf8.encode(nonce))
+          .toString();
+
+  /// Length-independent, early-exit-free comparison so a wrong code can't be
+  /// recovered one character at a time by timing the reply.
+  static bool _constantTimeEquals(String a, String b) {
+    final List<int> x = utf8.encode(a);
+    final List<int> y = utf8.encode(b);
+    int diff = x.length ^ y.length;
+    for (int i = 0; i < x.length; i++) {
+      diff |= x[i] ^ y[i % (y.isEmpty ? 1 : y.length)];
+    }
+    return diff == 0;
+  }
+
+  /// A fresh 4-digit code for the host to show. Uniform over 1000–9999 (no
+  /// leading zero, so the operator never has to read one out).
+  static String newPairingCode() => (1000 + _rng.nextInt(9000)).toString();
 
   @override
   Stream<PeerEvent> get events => _out.stream;
@@ -126,11 +183,34 @@ class LanPeerLink implements PeerLink {
     }
   }
 
+  /// Hard ceiling on simultaneous peers.
+  ///
+  /// 1:1 (Counter Mode) means exactly ONE. Stopping the beacon was not enough —
+  /// the ServerSocket kept accepting, so a second device on the same wifi could
+  /// connect after the customer and take over the session: the UI adopts the
+  /// newest [PeerConnected] as its peer, so the clerk would have been talking to
+  /// the intruder. A seminar is one-to-many but still bounded, or one machine
+  /// could open thousands of sockets and exhaust memory.
+  int get _maxPeers => keepAdvertising ? 64 : 1;
+
   void _onAccept(Socket s) {
-    s.setOption(SocketOption.tcpNoDelay, true);
     final String id = '${s.remoteAddress.address}:${s.remotePort}';
+    if (_peers.length >= _maxPeers) {
+      debugPrint('[lan] refusing $id — session full (${_peers.length}/$_maxPeers)');
+      try {
+        s.destroy();
+      } catch (_) {}
+      return;
+    }
+    s.setOption(SocketOption.tcpNoDelay, true);
     _peers[id] = s;
     _attachReader(id, s);
+    // With a pairing code set, the peer is NOT a peer yet — challenge it first
+    // and only surface it once it answers correctly (see _onFrame/_authPass).
+    if ((sessionPin ?? '').isNotEmpty) {
+      _beginAuth(id, asHost: true);
+      return;
+    }
     _emit(PeerConnected(Peer(id, id))); // display name arrives via handshake
     if (!keepAdvertising) {
       // 1:1 session filled — stop inviting more.
@@ -181,6 +261,12 @@ class LanPeerLink implements PeerLink {
       s.setOption(SocketOption.tcpNoDelay, true);
       _peers[endpointId] = s;
       _attachReader(endpointId, s);
+      // A code means the host will challenge us; stay "connecting" until it
+      // says ok, so the UI never shows a session that was actually refused.
+      if ((sessionPin ?? '').isNotEmpty) {
+        _beginAuth(endpointId, asHost: false);
+        return;
+      }
       _emit(PeerConnected(Peer(endpointId, endpointId)));
     } catch (e) {
       _emit(PeerError('connect failed: $e'));
@@ -190,14 +276,133 @@ class LanPeerLink implements PeerLink {
   // ------------------------------------------------------------------ shared
 
   void _attachReader(String id, Socket s) {
-    final _FrameReader r = _FrameReader((Uint8List frame) {
-      _emit(PeerData(id, frame));
-    });
+    final _FrameReader r = _FrameReader(
+      (Uint8List frame) => _onFrame(id, frame),
+      // A peer that declares an absurd frame is broken or hostile — hang up
+      // rather than keep a poisoned connection open.
+      onProtocolError: (String reason) {
+        debugPrint('[lan] dropping $id: $reason');
+        _drop(id);
+      },
+    );
     _readers[id] = r;
     s.listen(r.add, onDone: () => _drop(id), onError: (Object _) => _drop(id));
   }
 
+  /// Every inbound frame passes through here. While a peer is unauthenticated,
+  /// ONLY auth frames are honoured — app payloads are dropped, never surfaced.
+  void _onFrame(String id, Uint8List frame) {
+    final _PendingAuth? pending = _pendingAuth[id];
+    if (pending == null) {
+      _emit(PeerData(id, frame)); // authenticated (or auth not in use)
+      return;
+    }
+    Map<String, dynamic>? m;
+    try {
+      final Object? j = jsonDecode(utf8.decode(frame));
+      if (j is Map<String, dynamic>) m = j;
+    } catch (_) {/* not JSON — ignore while unauthenticated */}
+    final String kind = (m?[_kAuthKey] as String?) ?? '';
+
+    switch (kind) {
+      case 'c': // JOINER received the host's challenge → answer it
+        final String nonce = (m?['n'] as String?) ?? '';
+        final String? pin = sessionPin;
+        if (nonce.isEmpty || pin == null || pin.isEmpty) {
+          _authFail(id, 'no pairing code to answer with');
+          return;
+        }
+        _sendRaw(id, <String, Object>{_kAuthKey: 'r', 'm': _proof(pin, nonce)});
+      case 'r': // HOST received the joiner's proof → verify
+        final String got = (m?['m'] as String?) ?? '';
+        final String want = _proof(sessionPin ?? '', pending.nonce);
+        if (!_constantTimeEquals(got, want)) {
+          _authFail(id, 'wrong pairing code');
+          return;
+        }
+        _sendRaw(id, <String, Object>{_kAuthKey: 'ok'});
+        _authPass(id);
+      case 'ok': // JOINER: the host accepted us
+        _authPass(id);
+      case 'no':
+        _authFail(id, (m?['why'] as String?) ?? 'rejected');
+      default:
+        // An app frame before auth completed — a well-behaved peer never does
+        // this. Drop it silently rather than leaking it to the UI.
+        debugPrint('[lan] $id sent data before auth — ignored');
+    }
+  }
+
+  /// Reserved frame key for the pairing handshake. Deliberately underscored so it
+  /// cannot collide with the app protocol's keys (o/t/raw/sl/g/hs/q/...).
+  static const String _kAuthKey = '_a';
+
+  void _sendRaw(String id, Map<String, Object> msg) {
+    final Socket? s = _peers[id];
+    if (s == null) return;
+    final Uint8List body = Uint8List.fromList(utf8.encode(jsonEncode(msg)));
+    final ByteData len = ByteData(4)..setUint32(0, body.length);
+    try {
+      s.add(len.buffer.asUint8List());
+      s.add(body);
+    } catch (_) {/* socket died mid-handshake; _drop will follow */}
+  }
+
+  void _authPass(String id) {
+    final _PendingAuth? p = _pendingAuth.remove(id);
+    p?.timer.cancel();
+    if (p == null) return;
+    debugPrint('[lan] $id authenticated');
+    _emit(PeerConnected(Peer(id, id)));
+    if (!keepAdvertising) {
+      _beaconTimer?.cancel();
+      _beaconTimer = null;
+    }
+  }
+
+  void _authFail(String id, String why) {
+    debugPrint('[lan] auth failed for $id: $why');
+    final _PendingAuth? p = _pendingAuth.remove(id);
+    p?.timer.cancel();
+    // Tell the other side WHY (so the joiner can say "wrong code" rather than
+    // sitting on a spinner), then hang up without ever emitting PeerConnected.
+    _sendRaw(id, <String, Object>{_kAuthKey: 'no', 'why': why});
+    _emit(PeerError(why));
+    final Socket? s = _peers.remove(id);
+    _readers.remove(id);
+    // Let the refusal reach the wire BEFORE tearing the socket down; destroy()
+    // discards anything still buffered, which left the other side hanging.
+    if (s != null) {
+      s.flush().timeout(const Duration(seconds: 2)).catchError((Object _) {})
+          .whenComplete(() {
+        try {
+          s.destroy();
+        } catch (_) {}
+      });
+    }
+  }
+
+  /// Begin the handshake for a peer that must prove it knows the code.
+  /// [asHost] sends the challenge; a joiner just waits for it.
+  void _beginAuth(String id, {required bool asHost}) {
+    final String nonce = asHost ? _newNonce() : '';
+    _pendingAuth[id] = _PendingAuth(
+      nonce,
+      Timer(authTimeout, () => _authFail(id, 'pairing timed out')),
+    );
+    if (asHost) {
+      _sendRaw(id, <String, Object>{_kAuthKey: 'c', 'n': nonce});
+    }
+  }
+
   void _drop(String id) {
+    final _PendingAuth? wasPending = _pendingAuth.remove(id);
+    wasPending?.timer.cancel();
+    if (wasPending != null) {
+      // Closed mid-handshake — almost always the host refusing our code. Say so
+      // now rather than leaving the joiner on a spinner until its own timeout.
+      _emit(PeerError('pairing refused'));
+    }
     _peers.remove(id)?.destroy();
     _readers.remove(id);
     _emit(PeerDisconnected(id));
@@ -248,23 +453,71 @@ class LanPeerLink implements PeerLink {
   }
 }
 
+/// A connection that has not yet proved it knows the pairing code.
+class _PendingAuth {
+  _PendingAuth(this.nonce, this.timer);
+
+  /// The challenge we issued (host side); empty on the joiner side.
+  final String nonce;
+
+  /// Hangs up if the other side never answers.
+  final Timer timer;
+}
+
 /// Reassembles 4-byte-length-prefixed frames from a TCP byte stream.
+///
+/// The length prefix arrives from an UNTRUSTED peer (anything on the same wifi
+/// can connect), so it is bounds-checked before a single byte is buffered: a
+/// declared 4 GB frame used to be accepted and accumulated until the app died.
+/// Frames are also read with an offset instead of `toBytes()` per chunk — that
+/// re-copied the whole pending buffer on every packet, which a slow drip of a
+/// large frame turned into quadratic work that froze the UI.
 class _FrameReader {
-  _FrameReader(this.onFrame);
+  _FrameReader(this.onFrame, {this.onProtocolError});
+
   final void Function(Uint8List) onFrame;
-  final BytesBuilder _buf = BytesBuilder();
+
+  /// Called when a peer declares a frame larger than [maxFrameBytes]; the caller
+  /// drops the connection (a well-behaved peer never sends one).
+  final void Function(String reason)? onProtocolError;
+
+  /// Generous for a line of speech + metadata, far below anything harmful.
+  static const int maxFrameBytes = 1 << 20; // 1 MiB
+
+  final BytesBuilder _buf = BytesBuilder(copy: false);
+  Uint8List _pending = Uint8List(0);
+  int _start = 0;
+  bool _broken = false;
 
   void add(Uint8List chunk) {
-    _buf.add(chunk);
-    while (true) {
-      final Uint8List all = _buf.toBytes();
-      if (all.length < 4) return;
-      final int len = ByteData.sublistView(all, 0, 4).getUint32(0);
-      if (all.length < 4 + len) return;
-      onFrame(Uint8List.sublistView(all, 4, 4 + len));
+    if (_broken) return;
+    if (_start > 0) {
+      _pending = Uint8List.sublistView(_pending, _start);
+      _start = 0;
+    }
+    if (_pending.isEmpty) {
+      _pending = chunk;
+    } else {
       _buf
-        ..clear()
-        ..add(Uint8List.sublistView(all, 4 + len));
+        ..add(_pending)
+        ..add(chunk);
+      _pending = _buf.takeBytes();
+    }
+    while (true) {
+      final int avail = _pending.length - _start;
+      if (avail < 4) return;
+      final int len =
+          ByteData.sublistView(_pending, _start, _start + 4).getUint32(0);
+      if (len < 0 || len > maxFrameBytes) {
+        _broken = true;
+        _pending = Uint8List(0);
+        _start = 0;
+        onProtocolError?.call('frame too large ($len bytes)');
+        return;
+      }
+      if (avail < 4 + len) return;
+      onFrame(Uint8List.sublistView(_pending, _start + 4, _start + 4 + len));
+      _start += 4 + len;
     }
   }
 }

@@ -77,7 +77,9 @@ class FileSpeechRecognizer {
       }),
     );
     if (r.statusCode != 200) {
-      debugPrint('[fileStt] ${r.statusCode}: ${r.body}');
+      // Truncated — the error body echoes the audio request metadata.
+      debugPrint('[fileStt] ${r.statusCode}: '
+          '${r.body.substring(0, r.body.length.clamp(0, 200))}');
       throw Exception('Transcription failed (${r.statusCode}).');
     }
     final Map<String, dynamic> json =

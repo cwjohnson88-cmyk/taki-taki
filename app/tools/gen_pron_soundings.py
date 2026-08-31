@@ -134,7 +134,14 @@ def main():
                     print(f'  {code}: batch skipped ({str(e)[:50]})', flush=True)
                     continue
                 for idx, pron in enumerate(chunk):
-                    loc = res.get(str(idx))
+                    # Gemini usually returns an index-keyed object, but sometimes
+                    # a bare JSON list — handle both instead of crashing.
+                    if isinstance(res, list):
+                        loc = res[idx] if idx < len(res) else None
+                    elif isinstance(res, dict):
+                        loc = res.get(str(idx))
+                    else:
+                        loc = None
                     if not isinstance(loc, dict):
                         continue
                     for card in by_pron[pron]:

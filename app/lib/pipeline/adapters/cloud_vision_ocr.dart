@@ -47,7 +47,10 @@ class CloudVisionOcr {
         )
         .timeout(const Duration(seconds: 8));
     if (resp.statusCode != 200) {
-      debugPrint('[vision] ${resp.statusCode}: ${resp.body}');
+      // Truncated: a Google error body echoes the REQUEST, i.e. the image/text
+      // we just sent. Enough to diagnose, not enough to leak content.
+      debugPrint('[vision] ${resp.statusCode}: '
+          '${resp.body.substring(0, resp.body.length.clamp(0, 200))}');
       return const OcrFrame(<OcrBlock>[], Size.zero);
     }
     final Map<String, dynamic> json =

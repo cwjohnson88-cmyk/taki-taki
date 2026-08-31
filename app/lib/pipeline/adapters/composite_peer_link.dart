@@ -8,6 +8,7 @@ import 'dart:async';
 import 'dart:typed_data';
 
 import '../peer_link.dart';
+import 'lan_peer_link.dart';
 
 class CompositePeerLink implements PeerLink {
   CompositePeerLink(this._links) {
@@ -24,6 +25,15 @@ class CompositePeerLink implements PeerLink {
 
   @override
   Stream<PeerEvent> get events => _out.stream;
+
+  /// Push the session pairing code down to every transport that authenticates.
+  /// Only the LAN transport needs it — Google Nearby does its own pairing — so
+  /// this quietly skips the others rather than widening the [PeerLink] contract.
+  set sessionPin(String? pin) {
+    for (final PeerLink l in _links) {
+      if (l is LanPeerLink) l.sessionPin = pin;
+    }
+  }
 
   String _tag(int i, String id) => '$i|$id';
 

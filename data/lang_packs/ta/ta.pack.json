@@ -1,0 +1,1522 @@
+{
+  "code": "ta",
+  "name": "Tamil",
+  "nativeName": "தமிழ்",
+  "script": "tamil",
+  "mtCode": "ta",
+  "version": 1,
+  "pronLabel": "Sounds",
+  "grammarLabel": "Grammar",
+  "audio": true,
+  "needsReview": false,
+  "asr": {},
+  "phrasebook": [],
+  "survival": [],
+  "numbers": [
+    {
+      "v": 0,
+      "w": "பூஜ்ஜியம்",
+      "pron": "POOJ-ji-yam",
+      "note": "௦"
+    },
+    {
+      "v": 1,
+      "w": "ஒன்று",
+      "pron": "on-ru",
+      "note": "௧"
+    },
+    {
+      "v": 2,
+      "w": "இரண்டு",
+      "pron": "i-RAN-du",
+      "note": "௨"
+    },
+    {
+      "v": 3,
+      "w": "மூன்று",
+      "pron": "MOON-ru",
+      "note": "௩"
+    },
+    {
+      "v": 4,
+      "w": "நான்கு",
+      "pron": "NAAN-gu",
+      "note": "௪"
+    },
+    {
+      "v": 5,
+      "w": "ஐந்து",
+      "pron": "AIN-thu",
+      "note": "௫"
+    },
+    {
+      "v": 6,
+      "w": "ஆறு",
+      "pron": "AA-ru",
+      "note": "௬"
+    },
+    {
+      "v": 7,
+      "w": "ஏழு",
+      "pron": "AY-zhu",
+      "note": "௭"
+    },
+    {
+      "v": 8,
+      "w": "எட்டு",
+      "pron": "ET-tu",
+      "note": "௮"
+    },
+    {
+      "v": 9,
+      "w": "ஒன்பது",
+      "pron": "on-BA-thu",
+      "note": "௯"
+    },
+    {
+      "v": 10,
+      "w": "பத்து",
+      "pron": "PAT-thu",
+      "note": "௰"
+    },
+    {
+      "v": 11,
+      "w": "பதினொன்று",
+      "pron": "pa-thi-NON-ru"
+    },
+    {
+      "v": 12,
+      "w": "பன்னிரண்டு",
+      "pron": "pan-ni-RAN-du"
+    },
+    {
+      "v": 13,
+      "w": "பதிமூன்று",
+      "pron": "pa-thi-MOON-ru"
+    },
+    {
+      "v": 14,
+      "w": "பதினான்கு",
+      "pron": "pa-thi-NAAN-gu"
+    },
+    {
+      "v": 15,
+      "w": "பதினைந்து",
+      "pron": "pa-thi-NAIN-thu"
+    },
+    {
+      "v": 16,
+      "w": "பதினாறு",
+      "pron": "pa-thi-NAA-ru"
+    },
+    {
+      "v": 17,
+      "w": "பதினேழு",
+      "pron": "pa-thi-NAY-zhu"
+    },
+    {
+      "v": 18,
+      "w": "பதினெட்டு",
+      "pron": "pa-thi-NET-tu"
+    },
+    {
+      "v": 19,
+      "w": "பத்தொன்பது",
+      "pron": "pat-thon-BA-thu"
+    },
+    {
+      "v": 20,
+      "w": "இருபது",
+      "pron": "i-RU-ba-thu"
+    },
+    {
+      "v": 30,
+      "w": "முப்பது",
+      "pron": "MUP-ba-thu"
+    },
+    {
+      "v": 40,
+      "w": "நாற்பது",
+      "pron": "NAAR-pa-thu"
+    },
+    {
+      "v": 50,
+      "w": "ஐம்பது",
+      "pron": "AIM-ba-thu"
+    },
+    {
+      "v": 60,
+      "w": "அறுபது",
+      "pron": "a-RU-ba-thu"
+    },
+    {
+      "v": 70,
+      "w": "எழுபது",
+      "pron": "e-zhu-BA-thu"
+    },
+    {
+      "v": 80,
+      "w": "எண்பது",
+      "pron": "EN-ba-thu"
+    },
+    {
+      "v": 90,
+      "w": "தொண்ணூறு",
+      "pron": "thon-NOO-ru"
+    },
+    {
+      "v": 100,
+      "w": "நூறு",
+      "pron": "NOO-ru"
+    },
+    {
+      "v": 1000,
+      "w": "ஆயிரம்",
+      "pron": "AA-yi-ram"
+    },
+    {
+      "v": 1000000,
+      "w": "பத்து லட்சம்",
+      "pron": "pat-thu LAT-cham",
+      "note": "1 million = 10 lakh"
+    }
+  ],
+  "alphabet": [
+    {
+      "c": "அ",
+      "name": "a",
+      "pron": "a",
+      "snd": "a",
+      "ex": {
+        "w": "அம்மா",
+        "m": "mother"
+      }
+    },
+    {
+      "c": "ஆ",
+      "name": "aa",
+      "pron": "aa",
+      "snd": "aa (long)",
+      "ex": {
+        "w": "ஆடு",
+        "m": "goat"
+      }
+    },
+    {
+      "c": "இ",
+      "name": "i",
+      "pron": "i",
+      "snd": "i",
+      "ex": {
+        "w": "இலை",
+        "m": "leaf"
+      }
+    },
+    {
+      "c": "ஈ",
+      "name": "ee",
+      "pron": "ee",
+      "snd": "ee (long)",
+      "ex": {
+        "w": "ஈ",
+        "m": "fly"
+      }
+    },
+    {
+      "c": "உ",
+      "name": "u",
+      "pron": "u",
+      "snd": "u",
+      "ex": {
+        "w": "உடல்",
+        "m": "body"
+      }
+    },
+    {
+      "c": "ஊ",
+      "name": "oo",
+      "pron": "oo",
+      "snd": "oo (long)",
+      "ex": {
+        "w": "ஊர்",
+        "m": "town"
+      }
+    },
+    {
+      "c": "எ",
+      "name": "e",
+      "pron": "e",
+      "snd": "e",
+      "ex": {
+        "w": "எலி",
+        "m": "rat"
+      }
+    },
+    {
+      "c": "ஏ",
+      "name": "ay",
+      "pron": "ay",
+      "snd": "ay (long)",
+      "ex": {
+        "w": "ஏணி",
+        "m": "ladder"
+      }
+    },
+    {
+      "c": "ஐ",
+      "name": "ai",
+      "pron": "ai",
+      "snd": "ai",
+      "ex": {
+        "w": "ஐந்து",
+        "m": "five"
+      }
+    },
+    {
+      "c": "ஒ",
+      "name": "o",
+      "pron": "o",
+      "snd": "o",
+      "ex": {
+        "w": "ஒட்டகம்",
+        "m": "camel"
+      }
+    },
+    {
+      "c": "ஓ",
+      "name": "oh",
+      "pron": "oh",
+      "snd": "oh (long)",
+      "ex": {
+        "w": "ஓடு",
+        "m": "run"
+      }
+    },
+    {
+      "c": "ஔ",
+      "name": "au",
+      "pron": "au",
+      "snd": "au",
+      "ex": {
+        "w": "ஔடதம்",
+        "m": "medicine"
+      }
+    },
+    {
+      "c": "க்",
+      "name": "ka",
+      "pron": "k",
+      "snd": "k / g",
+      "ex": {
+        "w": "கல்",
+        "m": "stone"
+      }
+    },
+    {
+      "c": "ங்",
+      "name": "nga",
+      "pron": "ng",
+      "snd": "ng",
+      "ex": {
+        "w": "பங்கு",
+        "m": "share"
+      }
+    },
+    {
+      "c": "ச்",
+      "name": "cha",
+      "pron": "ch",
+      "snd": "ch / s",
+      "ex": {
+        "w": "சட்டை",
+        "m": "shirt"
+      }
+    },
+    {
+      "c": "ஞ்",
+      "name": "nya",
+      "pron": "ny",
+      "snd": "ny",
+      "ex": {
+        "w": "ஞாயிறு",
+        "m": "Sunday"
+      }
+    },
+    {
+      "c": "ட்",
+      "name": "ta",
+      "pron": "t",
+      "snd": "t / d (retroflex)",
+      "ex": {
+        "w": "பாடம்",
+        "m": "lesson"
+      }
+    },
+    {
+      "c": "ண்",
+      "name": "na",
+      "pron": "n",
+      "snd": "n (retroflex)",
+      "ex": {
+        "w": "மண்",
+        "m": "soil"
+      }
+    },
+    {
+      "c": "த்",
+      "name": "tha",
+      "pron": "th",
+      "snd": "th / dh (dental)",
+      "ex": {
+        "w": "தமிழ்",
+        "m": "Tamil"
+      }
+    },
+    {
+      "c": "ந்",
+      "name": "na",
+      "pron": "n",
+      "snd": "n (dental)",
+      "ex": {
+        "w": "நதி",
+        "m": "river"
+      }
+    },
+    {
+      "c": "ப்",
+      "name": "pa",
+      "pron": "p",
+      "snd": "p / b",
+      "ex": {
+        "w": "பழம்",
+        "m": "fruit"
+      }
+    },
+    {
+      "c": "ம்",
+      "name": "ma",
+      "pron": "m",
+      "snd": "m",
+      "ex": {
+        "w": "மரம்",
+        "m": "tree"
+      }
+    },
+    {
+      "c": "ய்",
+      "name": "ya",
+      "pron": "y",
+      "snd": "y",
+      "ex": {
+        "w": "வயது",
+        "m": "age"
+      }
+    },
+    {
+      "c": "ர்",
+      "name": "ra",
+      "pron": "r",
+      "snd": "r",
+      "ex": {
+        "w": "வரி",
+        "m": "line"
+      }
+    },
+    {
+      "c": "ல்",
+      "name": "la",
+      "pron": "l",
+      "snd": "l",
+      "ex": {
+        "w": "மலை",
+        "m": "mountain"
+      }
+    },
+    {
+      "c": "வ்",
+      "name": "va",
+      "pron": "v",
+      "snd": "v / w",
+      "ex": {
+        "w": "வானம்",
+        "m": "sky"
+      }
+    },
+    {
+      "c": "ழ்",
+      "name": "zha",
+      "pron": "zh",
+      "snd": "zh (unique)",
+      "ex": {
+        "w": "தமிழ்",
+        "m": "Tamil"
+      }
+    },
+    {
+      "c": "ள்",
+      "name": "la",
+      "pron": "l",
+      "snd": "l (retroflex)",
+      "ex": {
+        "w": "வெள்ளம்",
+        "m": "flood"
+      }
+    },
+    {
+      "c": "ற்",
+      "name": "ra",
+      "pron": "r",
+      "snd": "r / tr",
+      "ex": {
+        "w": "நெற்றி",
+        "m": "forehead"
+      }
+    },
+    {
+      "c": "ன்",
+      "name": "na",
+      "pron": "n",
+      "snd": "n",
+      "ex": {
+        "w": "மீன்",
+        "m": "fish"
+      }
+    }
+  ],
+  "vocab": [
+    {
+      "deck": "Food & drink",
+      "en": "water",
+      "t": "தண்ணீர்",
+      "pron": "than-NEER",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "coffee",
+      "t": "காபி",
+      "pron": "KAA-pi",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "tea",
+      "t": "தேநீர்",
+      "pron": "THAY-neer",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "beer",
+      "t": "பீர்",
+      "pron": "beer",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "chicken",
+      "t": "கோழி",
+      "pron": "KO-zhi",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "meat",
+      "t": "இறைச்சி",
+      "pron": "i-RAI-chi",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "bread",
+      "t": "ரொட்டி",
+      "pron": "ROT-ti",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "rice (cooked)",
+      "t": "சாதம்",
+      "pron": "SAA-tham",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "egg",
+      "t": "முட்டை",
+      "pron": "MUT-tai",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "noodle soup",
+      "t": "நூடுல் சூப்",
+      "pron": "NOO-dul soup",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "milk",
+      "t": "பால்",
+      "pron": "paal",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "fish",
+      "t": "மீன்",
+      "pron": "meen",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "where?",
+      "t": "எங்கே",
+      "pron": "ENG-ge",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "bathroom",
+      "t": "கழிப்பறை",
+      "pron": "ka-zhip-pa-RAI",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "street",
+      "t": "தெரு",
+      "pron": "THE-ru",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "bus",
+      "t": "பேருந்து",
+      "pron": "PAY-run-thu",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "train",
+      "t": "ரயில்",
+      "pron": "RA-yil",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "ticket",
+      "t": "டிக்கெட்",
+      "pron": "TIK-ket",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "airport",
+      "t": "விமான நிலையம்",
+      "pron": "vi-MAA-na ni-LAI-yam",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "hotel",
+      "t": "ஹோட்டல்",
+      "pron": "HO-tal",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "left",
+      "t": "இடது",
+      "pron": "i-DA-thu",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "right",
+      "t": "வலது",
+      "pron": "va-LA-thu",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "here",
+      "t": "இங்கே",
+      "pron": "ING-ge",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "there",
+      "t": "அங்கே",
+      "pron": "ANG-ge",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "today",
+      "t": "இன்று",
+      "pron": "IN-ru",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "tomorrow",
+      "t": "நாளை",
+      "pron": "NAA-lai",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "yesterday",
+      "t": "நேற்று",
+      "pron": "NAY-tru",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "now",
+      "t": "இப்போது",
+      "pron": "IP-po-thu",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "day",
+      "t": "நாள்",
+      "pron": "naal",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "night",
+      "t": "இரவு",
+      "pron": "i-RA-vu",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "morning",
+      "t": "காலை",
+      "pron": "KAA-lai",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "evening",
+      "t": "மாலை",
+      "pron": "MAA-lai",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to eat",
+      "t": "சாப்பிட",
+      "pron": "SAAP-pi-da",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to drink",
+      "t": "குடிக்க",
+      "pron": "ku-DIK-ka",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to go",
+      "t": "செல்ல",
+      "pron": "SEL-la",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to come",
+      "t": "வர",
+      "pron": "VA-ra",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to want",
+      "t": "விரும்ப",
+      "pron": "vi-RUM-ba",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to have",
+      "t": "வைத்திருக்க",
+      "pron": "vait-thi-RUK-ka",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to speak",
+      "t": "பேச",
+      "pron": "PAY-sa",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to see",
+      "t": "பார்க்க",
+      "pron": "PAARK-ka",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to buy",
+      "t": "வாங்க",
+      "pron": "VAANG-ga",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to know",
+      "t": "தெரிந்துகொள்ள",
+      "pron": "the-rin-thu-KOL-la",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "banana",
+      "t": "வாழைப்பழம்",
+      "pron": "VAA-zhai-pa-zham",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "apple",
+      "t": "ஆப்பிள்",
+      "pron": "AAP-pil",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "orange",
+      "t": "ஆரஞ்சு",
+      "pron": "AA-ran-ju",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "strawberry",
+      "t": "ஸ்ட்ராபெர்ரி",
+      "pron": "STRAW-ber-ri",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "watermelon",
+      "t": "தர்பூசணி",
+      "pron": "thar-BOO-sa-ni",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "mango",
+      "t": "மாம்பழம்",
+      "pron": "MAAM-pa-zham",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "grape",
+      "t": "திராட்சை",
+      "pron": "thi-RAAT-chai",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "pineapple",
+      "t": "அன்னாசிப்பழம்",
+      "pron": "an-NAA-si-pa-zham",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "lime",
+      "t": "எலுமிச்சை",
+      "pron": "e-lu-MICH-chai",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "coconut",
+      "t": "தேங்காய்",
+      "pron": "THAYNG-gaai",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "dog",
+      "t": "நாய்",
+      "pron": "naai",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "cat",
+      "t": "பூனை",
+      "pron": "POO-nai",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "bird",
+      "t": "பறவை",
+      "pron": "pa-RA-vai",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "fish",
+      "t": "மீன்",
+      "pron": "meen",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "horse",
+      "t": "குதிரை",
+      "pron": "ku-thi-RAI",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "cow",
+      "t": "பசு",
+      "pron": "PA-su",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "chicken",
+      "t": "கோழி",
+      "pron": "KO-zhi",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "pig",
+      "t": "பன்றி",
+      "pron": "PAN-ri",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "snake",
+      "t": "பாம்பு",
+      "pron": "PAAM-bu",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "buffalo",
+      "t": "எருமை",
+      "pron": "e-RU-mai",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "hospital",
+      "t": "மருத்துவமனை",
+      "pron": "ma-RUT-thu-va-ma-nai",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "police station",
+      "t": "காவல் நிலையம்",
+      "pron": "KAA-val ni-LAI-yam",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "pharmacy",
+      "t": "மருந்தகம்",
+      "pron": "ma-RUN-tha-gam",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "bank",
+      "t": "வங்கி",
+      "pron": "VANG-gi",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "market",
+      "t": "சந்தை",
+      "pron": "SAN-thai",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "park",
+      "t": "பூங்கா",
+      "pron": "POONG-gaa",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "temple",
+      "t": "கோயில்",
+      "pron": "KO-yil",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "restaurant",
+      "t": "உணவகம்",
+      "pron": "u-NA-va-gam",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "beach",
+      "t": "கடற்கரை",
+      "pron": "ka-dal-ka-RAI",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "supermarket",
+      "t": "பல்பொருள் அங்காடி",
+      "pron": "pal-po-rul ANG-gaa-di",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "embassy",
+      "t": "தூதரகம்",
+      "pron": "THOO-tha-ra-gam",
+      "ex": ""
+    },
+    {
+      "deck": "Slang",
+      "en": "awesome / mass",
+      "t": "மாஸ்",
+      "pron": "maas",
+      "ex": "மாஸ்!"
+    },
+    {
+      "deck": "Slang",
+      "en": "brilliant / smashing",
+      "t": "கலக்கல்",
+      "pron": "ka-LAK-kal",
+      "ex": "கலக்கல்!"
+    },
+    {
+      "deck": "Slang",
+      "en": "super / great",
+      "t": "செம",
+      "pron": "se-ma",
+      "ex": "செம டேஸ்ட்"
+    },
+    {
+      "deck": "Slang",
+      "en": "lame / dull",
+      "t": "மொக்கை",
+      "pron": "MOK-kai",
+      "ex": "மொக்கை போடாதே"
+    },
+    {
+      "deck": "Slang",
+      "en": "next level",
+      "t": "வேற லெவல்",
+      "pron": "VE-ra le-vel",
+      "ex": "வேற லெவல்!"
+    },
+    {
+      "deck": "Slang",
+      "en": "terrific / awesome",
+      "t": "பயங்கரம்",
+      "pron": "pa-YANG-ga-ram",
+      "ex": "பயங்கரமா இருக்கு"
+    },
+    {
+      "deck": "Slang",
+      "en": "dude / bro",
+      "t": "மச்சி",
+      "pron": "MACH-chi",
+      "ex": "என்ன மச்சி"
+    },
+    {
+      "deck": "Slang",
+      "en": "hey / oh",
+      "t": "அட",
+      "pron": "a-da",
+      "ex": "அட போ"
+    },
+    {
+      "deck": "Slang",
+      "en": "teasing / joking",
+      "t": "கிண்டல்",
+      "pron": "KIN-dal",
+      "ex": "கிண்டல் பண்ணாதே"
+    },
+    {
+      "deck": "Slang",
+      "en": "super",
+      "t": "சூப்பர்",
+      "pron": "SOOP-par",
+      "ex": "சூப்பரா இருக்கு"
+    },
+    {
+      "deck": "Slang",
+      "en": "annoyance / irritation",
+      "t": "கடுப்பு",
+      "pron": "ka-DUP-pu",
+      "ex": "கடுப்பா இருக்கு"
+    },
+    {
+      "deck": "Slang",
+      "en": "worry / stress",
+      "t": "டென்ஷன்",
+      "pron": "ten-shan",
+      "ex": "டென்ஷன் ஆகாதே"
+    }
+  ],
+  "culture": [
+    {
+      "topic": "Vanakkam greeting",
+      "tip": "Press your palms together and say 'Vanakkam' — a warm, respectful hello that works everywhere."
+    },
+    {
+      "topic": "Footwear off",
+      "tip": "Remove your shoes before entering homes and temples, and step in with the right foot first."
+    },
+    {
+      "topic": "Right hand for food",
+      "tip": "Eat with the right hand; in the south a meal is often served on a fresh banana leaf."
+    },
+    {
+      "topic": "Respect for elders",
+      "tip": "Greet elders first; younger people may bow or touch an elder's feet as a mark of respect."
+    },
+    {
+      "topic": "Pongal",
+      "tip": "Pongal, the Tamil harvest festival in January, is the biggest celebration — sweet rice is boiled over until it spills for luck."
+    },
+    {
+      "topic": "Kolam",
+      "tip": "Each morning women draw geometric rice-flour patterns (kolam) at the doorstep to welcome prosperity."
+    },
+    {
+      "topic": "Filter coffee",
+      "tip": "Strong South-Indian filter coffee served in a steel tumbler is a point of pride and offered warmly to guests."
+    },
+    {
+      "topic": "Temple dress",
+      "tip": "Dress modestly at temples — cover shoulders and legs; some inner shrines ask men to remove their shirt."
+    }
+  ],
+  "pronunciation": [
+    {
+      "sound": "The ழ sound",
+      "desc": "Tamil's signature letter ழ has no English match — a retroflex glide made by curling the tongue back, between 'zh' and 'r'.",
+      "ex": "தமிழ்",
+      "exPron": "tha-MIZH"
+    },
+    {
+      "sound": "Soft or hard consonants",
+      "desc": "க ச த ப are hard (k, ch, t, p) at the start of a word but soften to g, s, dh, b between vowels.",
+      "ex": "பகல்",
+      "exPron": "pa-GAL"
+    },
+    {
+      "sound": "Two r, two l, two n",
+      "desc": "ர/ற, ல/ள, ன/ண are genuinely different sounds; the second of each pair is retroflex.",
+      "ex": "பறவை",
+      "exPron": "pa-RA-vai"
+    },
+    {
+      "sound": "Retroflex ட and ண",
+      "desc": "Said with the tongue curled back to touch the roof of the mouth.",
+      "ex": "மண்",
+      "exPron": "man"
+    },
+    {
+      "sound": "Dental த and ந",
+      "desc": "The tongue touches the back of the teeth — softer than an English t or n.",
+      "ex": "நதி",
+      "exPron": "na-THI"
+    },
+    {
+      "sound": "Long vs short vowels",
+      "desc": "Holding a vowel longer changes the word: பட (pada) vs பாட (paada).",
+      "ex": "பாடம்",
+      "exPron": "PAA-dam"
+    },
+    {
+      "sound": "No aspiration",
+      "desc": "Tamil has no puff-of-air kh/th/ph sounds like Hindi; consonants are clean.",
+      "ex": "காலை",
+      "exPron": "KAA-lai"
+    },
+    {
+      "sound": "Light first-syllable stress",
+      "desc": "Stress is gentle and usually sits on the first syllable.",
+      "ex": "தமிழ்",
+      "exPron": "THA-mizh"
+    }
+  ],
+  "classifiers": [],
+  "grammar": [
+    {
+      "topic": "Word order SOV",
+      "detail": "Subject–Object–Verb: the verb comes LAST. 'I eat rice' becomes 'I rice eat'.",
+      "ex": "நான் சாதம் சாப்பிடுகிறேன்",
+      "exPron": "naan SAA-tham saap-pi-du-gi-ren"
+    },
+    {
+      "topic": "Agglutinative",
+      "detail": "Endings stack onto a word to add meaning: வீடு (house) -> வீட்டுக்கு (to the house).",
+      "ex": "வீட்டுக்கு",
+      "exPron": "VEET-tuk-ku"
+    },
+    {
+      "topic": "No articles",
+      "detail": "There is no 'a' or 'the'. Number and context show what is meant.",
+      "ex": "புத்தகம்",
+      "exPron": "PUT-tha-gam"
+    },
+    {
+      "topic": "Case suffixes",
+      "detail": "Relationships attach AFTER the noun: -ஐ (object), -க்கு (to), -இல் (in/at).",
+      "ex": "மரத்தில்",
+      "exPron": "ma-RAT-thil"
+    },
+    {
+      "topic": "Verbs agree",
+      "detail": "The verb ending changes for person and tense: செய்கிறேன் (I do), செய்கிறாய் (you do).",
+      "ex": "செய்கிறேன்",
+      "exPron": "sey-gi-ren"
+    },
+    {
+      "topic": "Formal vs informal you",
+      "detail": "நீ (nee) is informal; நீங்கள் (neengal) is polite/plural. Use நீங்கள் with elders and strangers.",
+      "ex": "நீங்கள் எப்படி இருக்கீங்க",
+      "exPron": "neeng-gal ep-pa-di i-ruk-keeng-ga"
+    },
+    {
+      "topic": "Written vs spoken",
+      "detail": "Formal written Tamil differs from everyday spoken Tamil; travelers mostly hear the spoken form.",
+      "ex": "வந்தேன்",
+      "exPron": "van-then"
+    },
+    {
+      "topic": "Two r, two l, two n",
+      "detail": "Tamil keeps sounds English merges apart: ர/ற, ல/ள, ன/ண. The second of each is retroflex.",
+      "ex": "மற்றும்",
+      "exPron": "MAT-rum"
+    }
+  ],
+  "expressions": [
+    {
+      "en": "Of course!",
+      "t": "நிச்சயமாக!",
+      "pron": "NICH-cha-ya-maa-ga",
+      "st": "verified"
+    },
+    {
+      "en": "Really?",
+      "t": "உண்மையாவா?",
+      "pron": "un-mai-YAA-vaa",
+      "st": "verified"
+    },
+    {
+      "en": "Me too",
+      "t": "நானும் தான்",
+      "pron": "NAA-num thaan",
+      "st": "verified"
+    },
+    {
+      "en": "I agree",
+      "t": "நான் ஒப்புக்கொள்கிறேன்",
+      "pron": "naan op-puk-KOL-gi-ren",
+      "st": "verified"
+    },
+    {
+      "en": "I don't know",
+      "t": "எனக்குத் தெரியாது",
+      "pron": "e-nak-ku the-ri-YAA-thu",
+      "st": "verified"
+    },
+    {
+      "en": "I think so",
+      "t": "அப்படி நினைக்கிறேன்",
+      "pron": "ap-pa-di ni-NAIK-ki-ren",
+      "st": "verified"
+    },
+    {
+      "en": "It depends",
+      "t": "அது பொறுத்தது",
+      "pron": "a-thu po-RUT-tha-thu",
+      "st": "verified"
+    },
+    {
+      "en": "Roughly / more or less",
+      "t": "ஏறக்குறைய",
+      "pron": "AY-rak-ku-rai-ya",
+      "st": "verified"
+    },
+    {
+      "en": "Don't worry",
+      "t": "கவலைப்படாதே",
+      "pron": "ka-va-lai-pa-DAA-thay",
+      "st": "verified"
+    },
+    {
+      "en": "Never mind / it's ok",
+      "t": "பரவாயில்லை",
+      "pron": "pa-ra-VAA-yil-lai",
+      "st": "verified"
+    },
+    {
+      "en": "What a shame",
+      "t": "என்ன வருத்தம்",
+      "pron": "en-na va-RUT-tham",
+      "st": "verified"
+    },
+    {
+      "en": "Great!",
+      "t": "அருமை!",
+      "pron": "a-RU-mai",
+      "st": "verified"
+    },
+    {
+      "en": "Good luck",
+      "t": "நல்வாழ்த்துகள்",
+      "pron": "nal-VAAZH-thu-gal",
+      "st": "verified"
+    },
+    {
+      "en": "Congratulations",
+      "t": "வாழ்த்துக்கள்",
+      "pron": "VAAZH-thuk-kal",
+      "st": "verified"
+    },
+    {
+      "en": "Welcome",
+      "t": "வரவேற்கிறோம்",
+      "pron": "va-ra-VAYR-ki-rom",
+      "st": "verified"
+    },
+    {
+      "en": "What's wrong?",
+      "t": "என்ன பிரச்சனை?",
+      "pron": "en-na pi-RACH-cha-nai",
+      "st": "verified"
+    },
+    {
+      "en": "Maybe",
+      "t": "ஒருவேளை",
+      "pron": "o-ru-VAY-lai",
+      "st": "verified"
+    },
+    {
+      "en": "OK / Alright",
+      "t": "சரி",
+      "pron": "sa-ri",
+      "st": "verified"
+    },
+    {
+      "en": "Let's go!",
+      "t": "போகலாம்!",
+      "pron": "PO-ga-laam",
+      "st": "verified"
+    },
+    {
+      "en": "Hurry up!",
+      "t": "சீக்கிரம்!",
+      "pron": "SEEK-ki-ram",
+      "st": "verified"
+    },
+    {
+      "en": "Calm down",
+      "t": "அமைதியாக இரு",
+      "pron": "a-mai-thi-YAA-ga i-ru",
+      "st": "verified"
+    },
+    {
+      "en": "No problem",
+      "t": "பிரச்சனை இல்லை",
+      "pron": "pi-RACH-cha-nai il-lai",
+      "st": "verified"
+    },
+    {
+      "en": "Thank you",
+      "t": "நன்றி",
+      "pron": "NAN-ri",
+      "st": "verified"
+    },
+    {
+      "en": "You're welcome",
+      "t": "பரவாயில்லை",
+      "pron": "pa-ra-VAA-yil-lai",
+      "st": "verified"
+    },
+    {
+      "en": "Sorry / excuse me",
+      "t": "மன்னிக்கவும்",
+      "pron": "man-NIK-ka-vum",
+      "st": "verified"
+    },
+    {
+      "en": "Oh my God!",
+      "t": "ஐயோ!",
+      "pron": "ai-YO",
+      "st": "verified"
+    },
+    {
+      "en": "Take it easy / no stress",
+      "t": "நிதானமா இரு",
+      "pron": "ni-thaa-na-MAA i-ru",
+      "st": "verified"
+    },
+    {
+      "en": "Are you crazy?",
+      "t": "உனக்கு பைத்தியமா?",
+      "pron": "u-nak-ku pait-thi-YA-maa",
+      "st": "verified"
+    },
+    {
+      "en": "What's up?",
+      "t": "என்ன நடக்குது?",
+      "pron": "en-na na-DAK-ku-thu",
+      "st": "verified"
+    },
+    {
+      "en": "Loads of fun / great time",
+      "t": "ரொம்ப ஜாலியா இருந்தது",
+      "pron": "rom-ba JAA-li-yaa i-run-tha-thu",
+      "st": "verified"
+    }
+  ],
+  "questions": [
+    {
+      "en": "How much is it?",
+      "t": "இது எவ்வளவு?",
+      "pron": "i-thu ev-va-la-vu",
+      "st": "verified"
+    },
+    {
+      "en": "Where is the bathroom?",
+      "t": "கழிப்பறை எங்கே?",
+      "pron": "ka-zhip-pa-rai eng-ge",
+      "st": "verified"
+    },
+    {
+      "en": "Where is...?",
+      "t": "... எங்கே?",
+      "pron": "eng-ge",
+      "st": "verified"
+    },
+    {
+      "en": "Do you have...?",
+      "t": "உங்களிடம் ... இருக்கிறதா?",
+      "pron": "ung-ga-li-dam ... i-ruk-ki-ra-thaa",
+      "st": "verified"
+    },
+    {
+      "en": "What is this?",
+      "t": "இது என்ன?",
+      "pron": "i-thu en-na",
+      "st": "verified"
+    },
+    {
+      "en": "What time is it?",
+      "t": "மணி என்ன?",
+      "pron": "ma-ni en-na",
+      "st": "verified"
+    },
+    {
+      "en": "How do I get to...?",
+      "t": "... எப்படி போவது?",
+      "pron": "ep-pa-di PO-va-thu",
+      "st": "verified"
+    },
+    {
+      "en": "Is it far?",
+      "t": "தூரமா?",
+      "pron": "THOO-ra-maa",
+      "st": "verified"
+    },
+    {
+      "en": "Can you help me?",
+      "t": "எனக்கு உதவ முடியுமா?",
+      "pron": "e-nak-ku u-tha-va mu-di-YU-maa",
+      "st": "verified"
+    },
+    {
+      "en": "Do you speak English?",
+      "t": "ஆங்கிலம் பேசுவீர்களா?",
+      "pron": "aang-gi-lam pay-su-VEER-ka-laa",
+      "st": "verified"
+    },
+    {
+      "en": "Where can I get a taxi?",
+      "t": "டாக்சி எங்கே கிடைக்கும்?",
+      "pron": "taak-si eng-ge ki-DAIK-kum",
+      "st": "verified"
+    },
+    {
+      "en": "The bill, please?",
+      "t": "பில் கொடுங்கள்",
+      "pron": "bil ko-DUNG-gal",
+      "st": "verified"
+    },
+    {
+      "en": "Can I pay by card?",
+      "t": "கார்டில் பணம் செலுத்தலாமா?",
+      "pron": "kaar-dil pa-nam se-lut-tha-LAA-maa",
+      "st": "verified"
+    },
+    {
+      "en": "Is there wifi?",
+      "t": "இங்கே வைஃபை இருக்கிறதா?",
+      "pron": "ing-ge wai-fai i-ruk-ki-ra-thaa",
+      "st": "verified"
+    },
+    {
+      "en": "What's your name?",
+      "t": "உங்கள் பெயர் என்ன?",
+      "pron": "ung-gal pe-yar en-na",
+      "st": "verified"
+    },
+    {
+      "en": "How much per night?",
+      "t": "ஒரு இரவுக்கு எவ்வளவு?",
+      "pron": "o-ru i-ra-vuk-ku ev-va-la-vu",
+      "st": "verified"
+    },
+    {
+      "en": "Where is the bus station?",
+      "t": "பேருந்து நிலையம் எங்கே?",
+      "pron": "pay-run-thu ni-lai-yam eng-ge",
+      "st": "verified"
+    },
+    {
+      "en": "Can you take a photo?",
+      "t": "ஒரு புகைப்படம் எடுக்க முடியுமா?",
+      "pron": "o-ru pu-gai-pa-dam e-duk-ka mu-di-YU-maa",
+      "st": "verified"
+    },
+    {
+      "en": "What do you recommend?",
+      "t": "எதை பரிந்துரைக்கிறீர்கள்?",
+      "pron": "e-thai pa-rin-thu-raik-ki-REER-kal",
+      "st": "verified"
+    },
+    {
+      "en": "I would like...",
+      "t": "எனக்கு ... வேண்டும்",
+      "pron": "e-nak-ku ... VAYN-dum",
+      "st": "verified"
+    }
+  ]
+}

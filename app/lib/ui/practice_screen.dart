@@ -371,6 +371,8 @@ class _PracticeScreenState extends State<PracticeScreen> {
     return TakiFrame(
       color: _c,
       title: tr('practice'),
+      // Mic-live indicator (compliance) — this screen only tinted a button.
+      recording: _listening,
       trailing: widget.onDelete != null
           ? IconButton(
               icon: const Icon(Icons.delete_outline_rounded,

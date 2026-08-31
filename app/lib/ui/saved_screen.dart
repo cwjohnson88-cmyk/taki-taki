@@ -65,6 +65,32 @@ class _SavedScreenState extends State<SavedScreen> {
         .listen((_) {}, onError: (_) {});
   }
 
+  /// Photo deletion removes the image file from disk — irreversible, so ask.
+  Future<bool> _confirmDeletePhoto() async {
+    final bool? ok = await showDialog<bool>(
+      context: context,
+      builder: (BuildContext c) => AlertDialog(
+        backgroundColor: T.surface,
+        title: Text(tr('sv_deletePhotoTitle'),
+            style: TextStyle(color: T.text, fontFamily: 'Sora')),
+        content: Text(tr('sv_deletePhotoBody'),
+            style: TextStyle(color: T.subtext)),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(c, false),
+            child: Text(tr('cancel'), style: TextStyle(color: T.subtext)),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(c, true),
+            child: Text(tr('sv_delete'),
+                style: const TextStyle(color: Color(0xFFE5484D))),
+          ),
+        ],
+      ),
+    );
+    return ok == true;
+  }
+
   @override
   Widget build(BuildContext context) {
     final SavedStore? store = _store;
@@ -395,9 +421,31 @@ class _SavedScreenState extends State<SavedScreen> {
             IconButton(
               icon: Icon(Icons.delete_outline_rounded,
                   color: T.subtext, size: 24),
+              // One mis-tap next to a tappable card used to destroy a transcript
+              // with no confirm and no undo. Deleting still happens instantly
+              // (no modal in the way) but is reversible for a few seconds.
               onPressed: () async {
-                await _store?.removeConversation(index);
-                if (mounted) setState(() {});
+                final SavedStore? st = _store;
+                if (st == null) return;
+                final List<Map<String, dynamic>> list = st.conversations;
+                if (index < 0 || index >= list.length) return;
+                final Map<String, dynamic> removed = list[index];
+                await st.removeConversation(index);
+                if (!mounted) return;
+                setState(() {});
+                ScaffoldMessenger.of(context)
+                  ..hideCurrentSnackBar()
+                  ..showSnackBar(SnackBar(
+                    content: Text(tr('sv_deleted')),
+                    duration: const Duration(seconds: 5),
+                    action: SnackBarAction(
+                      label: tr('sv_undo'),
+                      onPressed: () async {
+                        await st.restoreConversation(index, removed);
+                        if (mounted) setState(() {});
+                      },
+                    ),
+                  ));
               },
             ),
             Icon(Icons.chevron_right_rounded, color: T.fg(_c), size: 24),
@@ -459,7 +507,11 @@ class _SavedScreenState extends State<SavedScreen> {
             IconButton(
               icon: Icon(Icons.delete_outline_rounded,
                   color: T.subtext, size: 24),
+              // Confirm rather than undo: removePhoto() deletes the image FILE
+              // from disk, so there is nothing to restore afterwards.
               onPressed: () async {
+                final bool ok = await _confirmDeletePhoto();
+                if (!ok || !mounted) return;
                 await _store?.removePhoto(index);
                 if (mounted) setState(() {});
               },

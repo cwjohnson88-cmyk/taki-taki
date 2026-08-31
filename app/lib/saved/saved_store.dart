@@ -81,6 +81,15 @@ class SavedStore {
     await _write(_kConvos, list);
   }
 
+  /// Put a removed conversation back where it was — powers the Undo on delete.
+  /// A transcript is pure data, so this is a complete restore (unlike a photo,
+  /// whose image file is deleted on removal and cannot be undone).
+  Future<void> restoreConversation(int index, Map<String, dynamic> c) async {
+    final List<Map<String, dynamic>> list = conversations;
+    list.insert(index.clamp(0, list.length), c);
+    await _write(_kConvos, list);
+  }
+
   /// Save a captured photo + its translation:
   /// {path, recognized, translation, src, tgt, at}.
   Future<void> addPhoto(Map<String, dynamic> p) async {

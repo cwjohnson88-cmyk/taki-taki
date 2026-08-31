@@ -1,0 +1,1571 @@
+{
+  "code": "pa",
+  "name": "Punjabi",
+  "nativeName": "ਪੰਜਾਬੀ",
+  "script": "gurmukhi",
+  "mtCode": "pa",
+  "version": 1,
+  "pronLabel": "Sounds",
+  "grammarLabel": "Grammar",
+  "audio": true,
+  "needsReview": false,
+  "asr": {},
+  "phrasebook": [],
+  "survival": [],
+  "numbers": [
+    {
+      "v": 0,
+      "w": "ਸਿਫ਼ਰ",
+      "pron": "SI-far",
+      "note": "੦"
+    },
+    {
+      "v": 1,
+      "w": "ਇੱਕ",
+      "pron": "ikk",
+      "note": "੧"
+    },
+    {
+      "v": 2,
+      "w": "ਦੋ",
+      "pron": "do",
+      "note": "੨"
+    },
+    {
+      "v": 3,
+      "w": "ਤਿੰਨ",
+      "pron": "tinn",
+      "note": "੩"
+    },
+    {
+      "v": 4,
+      "w": "ਚਾਰ",
+      "pron": "chaar",
+      "note": "੪"
+    },
+    {
+      "v": 5,
+      "w": "ਪੰਜ",
+      "pron": "panj",
+      "note": "੫"
+    },
+    {
+      "v": 6,
+      "w": "ਛੇ",
+      "pron": "chhe",
+      "note": "੬"
+    },
+    {
+      "v": 7,
+      "w": "ਸੱਤ",
+      "pron": "satt",
+      "note": "੭"
+    },
+    {
+      "v": 8,
+      "w": "ਅੱਠ",
+      "pron": "atth",
+      "note": "੮"
+    },
+    {
+      "v": 9,
+      "w": "ਨੌਂ",
+      "pron": "naun",
+      "note": "੯"
+    },
+    {
+      "v": 10,
+      "w": "ਦਸ",
+      "pron": "das"
+    },
+    {
+      "v": 11,
+      "w": "ਗਿਆਰਾਂ",
+      "pron": "gi-AA-raan"
+    },
+    {
+      "v": 12,
+      "w": "ਬਾਰਾਂ",
+      "pron": "BAA-raan"
+    },
+    {
+      "v": 13,
+      "w": "ਤੇਰਾਂ",
+      "pron": "TE-raan"
+    },
+    {
+      "v": 14,
+      "w": "ਚੌਦਾਂ",
+      "pron": "CHAU-daan"
+    },
+    {
+      "v": 15,
+      "w": "ਪੰਦਰਾਂ",
+      "pron": "PAN-draan"
+    },
+    {
+      "v": 16,
+      "w": "ਸੋਲਾਂ",
+      "pron": "SO-laan"
+    },
+    {
+      "v": 17,
+      "w": "ਸਤਾਰਾਂ",
+      "pron": "sa-TAA-raan"
+    },
+    {
+      "v": 18,
+      "w": "ਅਠਾਰਾਂ",
+      "pron": "a-THAA-raan"
+    },
+    {
+      "v": 19,
+      "w": "ਉੱਨੀ",
+      "pron": "UN-nee"
+    },
+    {
+      "v": 20,
+      "w": "ਵੀਹ",
+      "pron": "veeh"
+    },
+    {
+      "v": 30,
+      "w": "ਤੀਹ",
+      "pron": "teeh"
+    },
+    {
+      "v": 40,
+      "w": "ਚਾਲੀ",
+      "pron": "CHAA-lee"
+    },
+    {
+      "v": 50,
+      "w": "ਪੰਜਾਹ",
+      "pron": "pan-JAAH"
+    },
+    {
+      "v": 60,
+      "w": "ਸੱਠ",
+      "pron": "satth"
+    },
+    {
+      "v": 70,
+      "w": "ਸੱਤਰ",
+      "pron": "SAT-tar"
+    },
+    {
+      "v": 80,
+      "w": "ਅੱਸੀ",
+      "pron": "AS-see"
+    },
+    {
+      "v": 90,
+      "w": "ਨੱਬੇ",
+      "pron": "NAB-bay"
+    },
+    {
+      "v": 100,
+      "w": "ਸੌ",
+      "pron": "sau"
+    },
+    {
+      "v": 1000,
+      "w": "ਹਜ਼ਾਰ",
+      "pron": "ha-ZAAR"
+    },
+    {
+      "v": 1000000,
+      "w": "ਦਸ ਲੱਖ",
+      "pron": "das lakh",
+      "note": "1 million = 10 lakh"
+    }
+  ],
+  "alphabet": [
+    {
+      "c": "ੳ",
+      "name": "ura",
+      "pron": "OO-raa",
+      "snd": "vowel bearer (u/oo/o)",
+      "ex": {
+        "w": "ਉੱਲੂ",
+        "m": "owl"
+      }
+    },
+    {
+      "c": "ਅ",
+      "name": "aira",
+      "pron": "AI-raa",
+      "snd": "a",
+      "ex": {
+        "w": "ਅੰਬ",
+        "m": "mango"
+      }
+    },
+    {
+      "c": "ੲ",
+      "name": "iri",
+      "pron": "EE-ree",
+      "snd": "vowel bearer (i/ee/e)",
+      "ex": {
+        "w": "ਇੱਕ",
+        "m": "one"
+      }
+    },
+    {
+      "c": "ਸ",
+      "name": "sassa",
+      "pron": "SAS-saa",
+      "snd": "s",
+      "ex": {
+        "w": "ਸੇਬ",
+        "m": "apple"
+      }
+    },
+    {
+      "c": "ਹ",
+      "name": "haha",
+      "pron": "HAA-haa",
+      "snd": "h",
+      "ex": {
+        "w": "ਹਾਥੀ",
+        "m": "elephant"
+      }
+    },
+    {
+      "c": "ਕ",
+      "name": "kakka",
+      "pron": "KAK-kaa",
+      "snd": "k",
+      "ex": {
+        "w": "ਕੇਲਾ",
+        "m": "banana"
+      }
+    },
+    {
+      "c": "ਖ",
+      "name": "khakkha",
+      "pron": "KHAK-khaa",
+      "snd": "kh (aspirated)",
+      "ex": {
+        "w": "ਖਰਗੋਸ਼",
+        "m": "rabbit"
+      }
+    },
+    {
+      "c": "ਗ",
+      "name": "gagga",
+      "pron": "GAG-gaa",
+      "snd": "g",
+      "ex": {
+        "w": "ਗਾਂ",
+        "m": "cow"
+      }
+    },
+    {
+      "c": "ਘ",
+      "name": "ghagga",
+      "pron": "GHAG-gaa",
+      "snd": "gh (aspirated)",
+      "ex": {
+        "w": "ਘੋੜਾ",
+        "m": "horse"
+      }
+    },
+    {
+      "c": "ਙ",
+      "name": "nganga",
+      "pron": "NGA-ngaa",
+      "snd": "ng (rare)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ਚ",
+      "name": "chachcha",
+      "pron": "CHACH-chaa",
+      "snd": "ch",
+      "ex": {
+        "w": "ਚੰਦ",
+        "m": "moon"
+      }
+    },
+    {
+      "c": "ਛ",
+      "name": "chhachha",
+      "pron": "CHHACH-chaa",
+      "snd": "chh (aspirated)",
+      "ex": {
+        "w": "ਛੱਤਰੀ",
+        "m": "umbrella"
+      }
+    },
+    {
+      "c": "ਜ",
+      "name": "jajja",
+      "pron": "JAJ-jaa",
+      "snd": "j",
+      "ex": {
+        "w": "ਜਹਾਜ਼",
+        "m": "ship"
+      }
+    },
+    {
+      "c": "ਝ",
+      "name": "jhajja",
+      "pron": "JHAJ-jaa",
+      "snd": "jh (aspirated)",
+      "ex": {
+        "w": "ਝੰਡਾ",
+        "m": "flag"
+      }
+    },
+    {
+      "c": "ਞ",
+      "name": "nyanya",
+      "pron": "NYA-nyaa",
+      "snd": "ny (rare)",
+      "ex": {
+        "w": "",
+        "m": ""
+      }
+    },
+    {
+      "c": "ਟ",
+      "name": "tainka",
+      "pron": "TAIN-kaa",
+      "snd": "t (retroflex)",
+      "ex": {
+        "w": "ਟਮਾਟਰ",
+        "m": "tomato"
+      }
+    },
+    {
+      "c": "ਠ",
+      "name": "thattha",
+      "pron": "THAT-thaa",
+      "snd": "th (retroflex, aspirated)",
+      "ex": {
+        "w": "ਠੰਡ",
+        "m": "cold"
+      }
+    },
+    {
+      "c": "ਡ",
+      "name": "dadda",
+      "pron": "DAD-daa",
+      "snd": "d (retroflex)",
+      "ex": {
+        "w": "ਡੱਬਾ",
+        "m": "box"
+      }
+    },
+    {
+      "c": "ਢ",
+      "name": "dhadda",
+      "pron": "DHAD-daa",
+      "snd": "dh (retroflex, aspirated)",
+      "ex": {
+        "w": "ਢੋਲ",
+        "m": "drum"
+      }
+    },
+    {
+      "c": "ਣ",
+      "name": "nanna",
+      "pron": "NAN-naa",
+      "snd": "n (retroflex)",
+      "ex": {
+        "w": "ਬਾਣੀ",
+        "m": "hymn"
+      }
+    },
+    {
+      "c": "ਤ",
+      "name": "tatta",
+      "pron": "TAT-taa",
+      "snd": "t (dental)",
+      "ex": {
+        "w": "ਤਾਰਾ",
+        "m": "star"
+      }
+    },
+    {
+      "c": "ਥ",
+      "name": "thattha",
+      "pron": "THAT-thaa",
+      "snd": "th (dental, aspirated)",
+      "ex": {
+        "w": "ਥਾਲੀ",
+        "m": "plate"
+      }
+    },
+    {
+      "c": "ਦ",
+      "name": "dadda",
+      "pron": "DAD-daa",
+      "snd": "d (dental)",
+      "ex": {
+        "w": "ਦਰਵਾਜ਼ਾ",
+        "m": "door"
+      }
+    },
+    {
+      "c": "ਧ",
+      "name": "dhadda",
+      "pron": "DHAD-daa",
+      "snd": "dh (dental, aspirated)",
+      "ex": {
+        "w": "ਧਾਗਾ",
+        "m": "thread"
+      }
+    },
+    {
+      "c": "ਨ",
+      "name": "nanna",
+      "pron": "NAN-naa",
+      "snd": "n",
+      "ex": {
+        "w": "ਨੱਕ",
+        "m": "nose"
+      }
+    },
+    {
+      "c": "ਪ",
+      "name": "pappa",
+      "pron": "PAP-paa",
+      "snd": "p",
+      "ex": {
+        "w": "ਪਾਣੀ",
+        "m": "water"
+      }
+    },
+    {
+      "c": "ਫ",
+      "name": "phappha",
+      "pron": "PHAP-phaa",
+      "snd": "ph / f",
+      "ex": {
+        "w": "ਫੁੱਲ",
+        "m": "flower"
+      }
+    },
+    {
+      "c": "ਬ",
+      "name": "babba",
+      "pron": "BAB-baa",
+      "snd": "b",
+      "ex": {
+        "w": "ਬੱਕਰੀ",
+        "m": "goat"
+      }
+    },
+    {
+      "c": "ਭ",
+      "name": "bhabba",
+      "pron": "BHAB-baa",
+      "snd": "bh (aspirated)",
+      "ex": {
+        "w": "ਭਾਲੂ",
+        "m": "bear"
+      }
+    },
+    {
+      "c": "ਮ",
+      "name": "mamma",
+      "pron": "MAM-maa",
+      "snd": "m",
+      "ex": {
+        "w": "ਮੱਛੀ",
+        "m": "fish"
+      }
+    },
+    {
+      "c": "ਯ",
+      "name": "yaiya",
+      "pron": "YAI-yaa",
+      "snd": "y",
+      "ex": {
+        "w": "ਯਾਰ",
+        "m": "friend"
+      }
+    },
+    {
+      "c": "ਰ",
+      "name": "rara",
+      "pron": "RAA-raa",
+      "snd": "r (tapped)",
+      "ex": {
+        "w": "ਰੋਟੀ",
+        "m": "bread"
+      }
+    },
+    {
+      "c": "ਲ",
+      "name": "lalla",
+      "pron": "LAL-laa",
+      "snd": "l",
+      "ex": {
+        "w": "ਲੱਤ",
+        "m": "leg"
+      }
+    },
+    {
+      "c": "ਵ",
+      "name": "vava",
+      "pron": "VAA-vaa",
+      "snd": "v / w",
+      "ex": {
+        "w": "ਵਾਲ",
+        "m": "hair"
+      }
+    },
+    {
+      "c": "ੜ",
+      "name": "rarra",
+      "pron": "RAR-raa",
+      "snd": "r (retroflex)",
+      "ex": {
+        "w": "ਪਾੜਾ",
+        "m": "gap"
+      }
+    }
+  ],
+  "vocab": [
+    {
+      "deck": "Food & drink",
+      "en": "water",
+      "t": "ਪਾਣੀ",
+      "pron": "PAA-nee",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "coffee",
+      "t": "ਕਾਫੀ",
+      "pron": "KAA-fee",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "tea",
+      "t": "ਚਾਹ",
+      "pron": "chaah",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "beer",
+      "t": "ਬੀਅਰ",
+      "pron": "BEE-ar",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "chicken",
+      "t": "ਮੁਰਗਾ",
+      "pron": "MUR-gaa",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "meat",
+      "t": "ਮਾਸ",
+      "pron": "maas",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "bread",
+      "t": "ਰੋਟੀ",
+      "pron": "RO-tee",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "rice (cooked)",
+      "t": "ਚੌਲ",
+      "pron": "chaul",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "egg",
+      "t": "ਅੰਡਾ",
+      "pron": "AN-daa",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "noodle soup",
+      "t": "ਨੂਡਲ ਸੂਪ",
+      "pron": "NOO-dal soop",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "milk",
+      "t": "ਦੁੱਧ",
+      "pron": "duddh",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "fish",
+      "t": "ਮੱਛੀ",
+      "pron": "MACH-chee",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "where?",
+      "t": "ਕਿੱਥੇ",
+      "pron": "KITH-thay",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "bathroom",
+      "t": "ਬਾਥਰੂਮ",
+      "pron": "BAATH-room",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "street",
+      "t": "ਗਲੀ",
+      "pron": "GA-lee",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "bus",
+      "t": "ਬੱਸ",
+      "pron": "bass",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "train",
+      "t": "ਰੇਲਗੱਡੀ",
+      "pron": "RAYL-gad-dee",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "ticket",
+      "t": "ਟਿਕਟ",
+      "pron": "TI-kat",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "airport",
+      "t": "ਹਵਾਈ ਅੱਡਾ",
+      "pron": "ha-VAA-ee AD-daa",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "hotel",
+      "t": "ਹੋਟਲ",
+      "pron": "HO-tal",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "left",
+      "t": "ਖੱਬੇ",
+      "pron": "KHAB-bay",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "right",
+      "t": "ਸੱਜੇ",
+      "pron": "SAJ-jay",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "here",
+      "t": "ਇੱਥੇ",
+      "pron": "ITH-thay",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "there",
+      "t": "ਉੱਥੇ",
+      "pron": "UTH-thay",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "today",
+      "t": "ਅੱਜ",
+      "pron": "ajj",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "tomorrow",
+      "t": "ਕੱਲ੍ਹ",
+      "pron": "kallh",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "yesterday",
+      "t": "ਕੱਲ੍ਹ",
+      "pron": "kallh",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "now",
+      "t": "ਹੁਣ",
+      "pron": "hun",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "day",
+      "t": "ਦਿਨ",
+      "pron": "din",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "night",
+      "t": "ਰਾਤ",
+      "pron": "raat",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "morning",
+      "t": "ਸਵੇਰ",
+      "pron": "sa-VER",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "evening",
+      "t": "ਸ਼ਾਮ",
+      "pron": "shaam",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to eat",
+      "t": "ਖਾਣਾ",
+      "pron": "KHAA-naa",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to drink",
+      "t": "ਪੀਣਾ",
+      "pron": "PEE-naa",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to go",
+      "t": "ਜਾਣਾ",
+      "pron": "JAA-naa",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to come",
+      "t": "ਆਉਣਾ",
+      "pron": "AA-oo-naa",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to want",
+      "t": "ਚਾਹੁਣਾ",
+      "pron": "CHAA-hu-naa",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to have",
+      "t": "ਹੋਣਾ",
+      "pron": "HO-naa",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to speak",
+      "t": "ਬੋਲਣਾ",
+      "pron": "BOL-naa",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to see",
+      "t": "ਦੇਖਣਾ",
+      "pron": "DEKH-naa",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to buy",
+      "t": "ਖਰੀਦਣਾ",
+      "pron": "kha-REED-naa",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to know",
+      "t": "ਜਾਣਨਾ",
+      "pron": "JAAN-naa",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "banana",
+      "t": "ਕੇਲਾ",
+      "pron": "KE-laa",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "apple",
+      "t": "ਸੇਬ",
+      "pron": "seb",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "orange",
+      "t": "ਸੰਤਰਾ",
+      "pron": "SAN-traa",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "strawberry",
+      "t": "ਸਟ੍ਰਾਬੈਰੀ",
+      "pron": "STRAW-be-ree",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "watermelon",
+      "t": "ਤਰਬੂਜ਼",
+      "pron": "tar-BOOZ",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "mango",
+      "t": "ਅੰਬ",
+      "pron": "amb",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "grape",
+      "t": "ਅੰਗੂਰ",
+      "pron": "an-GOOR",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "pineapple",
+      "t": "ਅਨਾਨਾਸ",
+      "pron": "a-naa-NAAS",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "lime",
+      "t": "ਨਿੰਬੂ",
+      "pron": "NIM-boo",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "coconut",
+      "t": "ਨਾਰੀਅਲ",
+      "pron": "naa-ree-AL",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "dog",
+      "t": "ਕੁੱਤਾ",
+      "pron": "KUT-taa",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "cat",
+      "t": "ਬਿੱਲੀ",
+      "pron": "BIL-lee",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "bird",
+      "t": "ਪੰਛੀ",
+      "pron": "PAN-chhee",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "fish",
+      "t": "ਮੱਛੀ",
+      "pron": "MACH-chee",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "horse",
+      "t": "ਘੋੜਾ",
+      "pron": "GHO-raa",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "cow",
+      "t": "ਗਾਂ",
+      "pron": "gaan",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "chicken",
+      "t": "ਮੁਰਗਾ",
+      "pron": "MUR-gaa",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "pig",
+      "t": "ਸੂਰ",
+      "pron": "soor",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "snake",
+      "t": "ਸੱਪ",
+      "pron": "sapp",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "buffalo",
+      "t": "ਮੱਝ",
+      "pron": "majjh",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "hospital",
+      "t": "ਹਸਪਤਾਲ",
+      "pron": "has-pa-TAAL",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "police station",
+      "t": "ਪੁਲਿਸ ਸਟੇਸ਼ਨ",
+      "pron": "PU-lis STAY-shan",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "pharmacy",
+      "t": "ਫਾਰਮੇਸੀ",
+      "pron": "FAAR-me-see",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "bank",
+      "t": "ਬੈਂਕ",
+      "pron": "baynk",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "market",
+      "t": "ਬਾਜ਼ਾਰ",
+      "pron": "baa-ZAAR",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "park",
+      "t": "ਪਾਰਕ",
+      "pron": "paark",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "temple",
+      "t": "ਮੰਦਰ",
+      "pron": "MAN-dar",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "restaurant",
+      "t": "ਰੈਸਟੋਰੈਂਟ",
+      "pron": "RES-to-rent",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "beach",
+      "t": "ਬੀਚ",
+      "pron": "beech",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "supermarket",
+      "t": "ਸੁਪਰਮਾਰਕੀਟ",
+      "pron": "SU-par-maar-keet",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "embassy",
+      "t": "ਦੂਤਾਵਾਸ",
+      "pron": "doo-taa-VAAS",
+      "ex": ""
+    },
+    {
+      "deck": "Slang",
+      "en": "awesome / hooray",
+      "t": "ਬੱਲੇ ਬੱਲੇ",
+      "pron": "BAL-lay BAL-lay",
+      "ex": "ਬੱਲੇ ਬੱਲੇ!"
+    },
+    {
+      "deck": "Slang",
+      "en": "go smash it / awesome",
+      "t": "ਚੱਕ ਦੇ ਫੱਟੇ",
+      "pron": "chak day FAT-tay",
+      "ex": "ਚੱਕ ਦੇ ਫੱਟੇ!"
+    },
+    {
+      "deck": "Slang",
+      "en": "awesome / cool",
+      "t": "ਮਸਤ",
+      "pron": "mast",
+      "ex": "ਬੜਾ ਮਸਤ"
+    },
+    {
+      "deck": "Slang",
+      "en": "killer / impressive",
+      "t": "ਧਾਂਸੂ",
+      "pron": "DHAAN-soo",
+      "ex": "ਧਾਂਸੂ ਗੀਤ"
+    },
+    {
+      "deck": "Slang",
+      "en": "buddy / mate",
+      "t": "ਯਾਰ",
+      "pron": "yaar",
+      "ex": "ਓਏ ਯਾਰ"
+    },
+    {
+      "deck": "Slang",
+      "en": "swag / style",
+      "t": "ਟੌਹਰ",
+      "pron": "taur",
+      "ex": "ਪੂਰੀ ਟੌਹਰ"
+    },
+    {
+      "deck": "Slang",
+      "en": "clever fix / hack",
+      "t": "ਜੁਗਾੜ",
+      "pron": "ju-GAAR",
+      "ex": "ਜੁਗਾੜ ਲਾ ਲੈ"
+    },
+    {
+      "deck": "Slang",
+      "en": "trouble / beef",
+      "t": "ਪੰਗਾ",
+      "pron": "PAN-gaa",
+      "ex": "ਪੰਗਾ ਨਾ ਲੈ"
+    },
+    {
+      "deck": "Slang",
+      "en": "hassle / drama",
+      "t": "ਸਿਆਪਾ",
+      "pron": "si-AA-paa",
+      "ex": "ਕੀ ਸਿਆਪਾ ਏ"
+    },
+    {
+      "deck": "Slang",
+      "en": "totally / fully",
+      "t": "ਫੁੱਲ",
+      "pron": "full",
+      "ex": "ਫੁੱਲ ਮਸਤੀ"
+    },
+    {
+      "deck": "Slang",
+      "en": "awesome / extra good",
+      "t": "ਵਾਧੂ",
+      "pron": "VAA-dhoo",
+      "ex": "ਵਾਧੂ ਏ"
+    },
+    {
+      "deck": "Slang",
+      "en": "hey / oi",
+      "t": "ਓਏ",
+      "pron": "o-ay",
+      "ex": "ਓਏ ਸੁਣ"
+    }
+  ],
+  "culture": [
+    {
+      "topic": "Sat Sri Akal",
+      "tip": "Sikhs greet with 'Sat Sri Akal', palms pressed together — a warm all-purpose hello and goodbye."
+    },
+    {
+      "topic": "Langar & hospitality",
+      "tip": "Guests are fed generously. At a Gurdwara the free community kitchen (langar) serves a meal to everyone, seated together as equals."
+    },
+    {
+      "topic": "Shoes off, head covered",
+      "tip": "Remove your shoes and cover your head before entering a Gurdwara or temple."
+    },
+    {
+      "topic": "Right hand for food",
+      "tip": "Eat and give with the right hand; the left hand is considered unclean, especially at meals."
+    },
+    {
+      "topic": "Respect for elders",
+      "tip": "Greet elders first and add '-ji' to names for respect; younger people may touch elders' feet."
+    },
+    {
+      "topic": "Bhangra & festivals",
+      "tip": "Vaisakhi, Lohri and energetic bhangra dancing are at the heart of Punjabi celebration."
+    },
+    {
+      "topic": "Chah (tea)",
+      "tip": "Strong sweet milky tea is offered constantly; accepting a cup is a warm gesture of hospitality."
+    },
+    {
+      "topic": "Seva (service)",
+      "tip": "Selfless service and open-handed generosity are deeply valued in Punjabi and Sikh culture."
+    }
+  ],
+  "pronunciation": [
+    {
+      "sound": "Punjabi has tones",
+      "desc": "Unlike other big North-Indian languages, Punjabi uses pitch tones (low, level, high) that can change a word's meaning.",
+      "ex": "ਘੋੜਾ",
+      "exPron": "GHO-raa"
+    },
+    {
+      "sound": "Aspirated consonants",
+      "desc": "ਖ ਘ ਛ ਝ ਠ ਢ ਥ ਧ ਫ ਭ are said with a strong puff of air; their plain partners are not.",
+      "ex": "ਖਾਣਾ",
+      "exPron": "KHAA-naa"
+    },
+    {
+      "sound": "Retroflex consonants",
+      "desc": "ਟ ਠ ਡ ਢ ਣ ੜ are said with the tongue curled back, distinct from the dental ਤ ਥ ਦ ਧ ਨ.",
+      "ex": "ਟਮਾਟਰ",
+      "exPron": "ta-MAA-tar"
+    },
+    {
+      "sound": "Nasal vowels",
+      "desc": "The bindi and tippi (ਂ ੰ) nasalize the vowel or add an 'n/m' sound.",
+      "ex": "ਗਾਂ",
+      "exPron": "gaan"
+    },
+    {
+      "sound": "Doubled consonants",
+      "desc": "The addak (ੱ) doubles the next consonant, said with a short stop in the middle.",
+      "ex": "ਪੱਕਾ",
+      "exPron": "PAK-kaa"
+    },
+    {
+      "sound": "Two kinds of r",
+      "desc": "ਰ is a light tapped 'r'; ੜ is a hard retroflex 'r' made further back in the mouth.",
+      "ex": "ਪਾੜਾ",
+      "exPron": "PAA-raa"
+    },
+    {
+      "sound": "v / w sound",
+      "desc": "ਵ sits between English 'v' and 'w'.",
+      "ex": "ਵਾਲ",
+      "exPron": "vaal"
+    },
+    {
+      "sound": "Say it as written",
+      "desc": "Gurmukhi is highly phonetic — pronounce each letter clearly and evenly.",
+      "ex": "ਪੰਜਾਬੀ",
+      "exPron": "pan-JAA-bee"
+    }
+  ],
+  "classifiers": [],
+  "grammar": [
+    {
+      "topic": "Word order SOV",
+      "detail": "Subject–Object–Verb: the verb comes LAST. 'I eat bread' becomes 'I bread eat'.",
+      "ex": "ਮੈਂ ਰੋਟੀ ਖਾਂਦਾ ਹਾਂ",
+      "exPron": "main RO-tee KHAAN-daa haan"
+    },
+    {
+      "topic": "Gender changes the verb",
+      "detail": "Words and verb endings change for masculine vs feminine: ਖਾਂਦਾ (he eats) / ਖਾਂਦੀ (she eats).",
+      "ex": "ਮੁੰਡਾ / ਕੁੜੀ",
+      "exPron": "MUN-daa / KU-ree"
+    },
+    {
+      "topic": "Postpositions",
+      "detail": "Little words come AFTER the noun, not before: ਨੂੰ (to), ਦਾ (of), ਵਿੱਚ (in).",
+      "ex": "ਘਰ ਵਿੱਚ",
+      "exPron": "ghar vich"
+    },
+    {
+      "topic": "Punjabi has tones",
+      "detail": "Punjabi is tonal — pitch can change meaning. The letters ਘ ਝ ਢ ਧ ਭ often trigger a tone.",
+      "ex": "ਘੋੜਾ",
+      "exPron": "GHO-raa"
+    },
+    {
+      "topic": "Two you-forms",
+      "detail": "ਤੂੰ (tun) is informal; ਤੁਸੀਂ (tuseen) is polite/plural. Use ਤੁਸੀਂ with elders and strangers.",
+      "ex": "ਤੁਸੀਂ ਕਿਵੇਂ ਹੋ",
+      "exPron": "tu-SEEN ki-VEN ho"
+    },
+    {
+      "topic": "Ergative past",
+      "detail": "With a past transitive verb the doer takes ਨੇ (ne).",
+      "ex": "ਮੁੰਡੇ ਨੇ ਖਾਧਾ",
+      "exPron": "MUN-day nay KHAA-dhaa"
+    },
+    {
+      "topic": "Adjectives agree",
+      "detail": "Adjectives come before the noun and change for gender and number.",
+      "ex": "ਵੱਡਾ ਘਰ",
+      "exPron": "VAD-daa ghar"
+    },
+    {
+      "topic": "Gurmukhi script",
+      "detail": "Punjabi is written in Gurmukhi — phonetic, left to right, with letters hanging from a top line.",
+      "ex": "ਪੰਜਾਬੀ",
+      "exPron": "pan-JAA-bee"
+    }
+  ],
+  "expressions": [
+    {
+      "en": "Of course!",
+      "t": "ਬਿਲਕੁਲ!",
+      "pron": "BIL-kul",
+      "st": "verified"
+    },
+    {
+      "en": "Really?",
+      "t": "ਸੱਚੀਂ?",
+      "pron": "SACH-cheen",
+      "st": "verified"
+    },
+    {
+      "en": "Me too",
+      "t": "ਮੈਂ ਵੀ",
+      "pron": "main vee",
+      "st": "verified"
+    },
+    {
+      "en": "I agree",
+      "t": "ਮੈਂ ਸਹਿਮਤ ਹਾਂ",
+      "pron": "main SEH-mat haan",
+      "st": "verified"
+    },
+    {
+      "en": "I don't know",
+      "t": "ਮੈਨੂੰ ਨਹੀਂ ਪਤਾ",
+      "pron": "mai-NOON na-HEEN pa-TAA",
+      "st": "verified"
+    },
+    {
+      "en": "I think so",
+      "t": "ਮੈਨੂੰ ਲੱਗਦਾ ਹੈ",
+      "pron": "mai-NOON LAG-daa hai",
+      "st": "verified"
+    },
+    {
+      "en": "It depends",
+      "t": "ਇਹ ਨਿਰਭਰ ਕਰਦਾ ਹੈ",
+      "pron": "ih nir-BHAR kar-daa hai",
+      "st": "verified"
+    },
+    {
+      "en": "Roughly / more or less",
+      "t": "ਲਗਭਗ",
+      "pron": "LAG-bhag",
+      "st": "verified"
+    },
+    {
+      "en": "Don't worry",
+      "t": "ਚਿੰਤਾ ਨਾ ਕਰੋ",
+      "pron": "CHIN-taa naa ka-RO",
+      "st": "verified"
+    },
+    {
+      "en": "Never mind / it's ok",
+      "t": "ਕੋਈ ਗੱਲ ਨਹੀਂ",
+      "pron": "KO-ee gall na-HEEN",
+      "st": "verified"
+    },
+    {
+      "en": "What a shame",
+      "t": "ਬੜੇ ਅਫ਼ਸੋਸ ਦੀ ਗੱਲ",
+      "pron": "ba-RAY af-SOS dee gall",
+      "st": "verified"
+    },
+    {
+      "en": "Great!",
+      "t": "ਬਹੁਤ ਵਧੀਆ!",
+      "pron": "ba-HUT va-DHEE-aa",
+      "st": "verified"
+    },
+    {
+      "en": "Good luck",
+      "t": "ਸ਼ੁਭ ਕਾਮਨਾਵਾਂ",
+      "pron": "shubh kaam-naa-VAAN",
+      "st": "verified"
+    },
+    {
+      "en": "Congratulations",
+      "t": "ਵਧਾਈਆਂ",
+      "pron": "va-DHAA-ee-aan",
+      "st": "verified"
+    },
+    {
+      "en": "Welcome",
+      "t": "ਜੀ ਆਇਆਂ ਨੂੰ",
+      "pron": "jee AA-yaan noon",
+      "st": "verified"
+    },
+    {
+      "en": "What's wrong?",
+      "t": "ਕੀ ਹੋਇਆ?",
+      "pron": "kee HO-yaa",
+      "st": "verified"
+    },
+    {
+      "en": "Maybe",
+      "t": "ਸ਼ਾਇਦ",
+      "pron": "SHAA-yad",
+      "st": "verified"
+    },
+    {
+      "en": "OK / Alright",
+      "t": "ਠੀਕ ਹੈ",
+      "pron": "theek hai",
+      "st": "verified"
+    },
+    {
+      "en": "Let's go!",
+      "t": "ਚੱਲੋ!",
+      "pron": "chal-LO",
+      "st": "verified"
+    },
+    {
+      "en": "Hurry up!",
+      "t": "ਛੇਤੀ ਕਰੋ!",
+      "pron": "CHHE-tee ka-RO",
+      "st": "verified"
+    },
+    {
+      "en": "Calm down",
+      "t": "ਸ਼ਾਂਤ ਹੋ ਜਾਓ",
+      "pron": "shaant ho JAA-o",
+      "st": "verified"
+    },
+    {
+      "en": "No problem",
+      "t": "ਕੋਈ ਸਮੱਸਿਆ ਨਹੀਂ",
+      "pron": "KO-ee sa-MAS-si-aa na-HEEN",
+      "st": "verified"
+    },
+    {
+      "en": "Thank you",
+      "t": "ਧੰਨਵਾਦ",
+      "pron": "DHAN-na-vaad",
+      "st": "verified"
+    },
+    {
+      "en": "You're welcome",
+      "t": "ਕੋਈ ਗੱਲ ਨਹੀਂ",
+      "pron": "KO-ee gall na-HEEN",
+      "st": "verified"
+    },
+    {
+      "en": "Sorry / excuse me",
+      "t": "ਮਾਫ਼ ਕਰਨਾ",
+      "pron": "maaf kar-NAA",
+      "st": "verified"
+    },
+    {
+      "en": "Oh my God!",
+      "t": "ਹਾਏ ਰੱਬਾ!",
+      "pron": "HAA-ay RAB-baa",
+      "st": "verified"
+    },
+    {
+      "en": "Take it easy / no stress",
+      "t": "ਟੈਂਸ਼ਨ ਨਾ ਲੈ",
+      "pron": "TEN-shan naa lai",
+      "st": "verified"
+    },
+    {
+      "en": "Are you crazy?",
+      "t": "ਪਾਗਲ ਹੋ?",
+      "pron": "PAA-gal ho",
+      "st": "verified"
+    },
+    {
+      "en": "What's up?",
+      "t": "ਕੀ ਹਾਲ ਹੈ?",
+      "pron": "kee haal hai",
+      "st": "verified"
+    },
+    {
+      "en": "Loads of fun / great time",
+      "t": "ਬੜਾ ਮਜ਼ਾ ਆਇਆ",
+      "pron": "ba-RAA ma-ZAA AA-yaa",
+      "st": "verified"
+    }
+  ],
+  "questions": [
+    {
+      "en": "How much is it?",
+      "t": "ਇਹ ਕਿੰਨੇ ਦਾ ਹੈ?",
+      "pron": "ih KIN-nay daa hai",
+      "st": "verified"
+    },
+    {
+      "en": "Where is the bathroom?",
+      "t": "ਬਾਥਰੂਮ ਕਿੱਥੇ ਹੈ?",
+      "pron": "BAATH-room KITH-thay hai",
+      "st": "verified"
+    },
+    {
+      "en": "Where is...?",
+      "t": "... ਕਿੱਥੇ ਹੈ?",
+      "pron": "KITH-thay hai",
+      "st": "verified"
+    },
+    {
+      "en": "Do you have...?",
+      "t": "ਤੁਹਾਡੇ ਕੋਲ ... ਹੈ?",
+      "pron": "tu-HAA-day kol ... hai",
+      "st": "verified"
+    },
+    {
+      "en": "What is this?",
+      "t": "ਇਹ ਕੀ ਹੈ?",
+      "pron": "ih kee hai",
+      "st": "verified"
+    },
+    {
+      "en": "What time is it?",
+      "t": "ਕਿੰਨੇ ਵੱਜੇ ਨੇ?",
+      "pron": "KIN-nay VAJ-jay nay",
+      "st": "verified"
+    },
+    {
+      "en": "How do I get to...?",
+      "t": "ਮੈਂ ... ਕਿਵੇਂ ਜਾਵਾਂ?",
+      "pron": "main ... ki-VEN jaa-VAAN",
+      "st": "verified"
+    },
+    {
+      "en": "Is it far?",
+      "t": "ਕੀ ਇਹ ਦੂਰ ਹੈ?",
+      "pron": "kee ih door hai",
+      "st": "verified"
+    },
+    {
+      "en": "Can you help me?",
+      "t": "ਕੀ ਤੁਸੀਂ ਮੇਰੀ ਮਦਦ ਕਰ ਸਕਦੇ ਹੋ?",
+      "pron": "kee tu-SEEN me-ree MA-dad kar sak-day ho",
+      "st": "verified"
+    },
+    {
+      "en": "Do you speak English?",
+      "t": "ਕੀ ਤੁਸੀਂ ਅੰਗਰੇਜ਼ੀ ਬੋਲਦੇ ਹੋ?",
+      "pron": "kee tu-SEEN an-gre-ZEE bol-day ho",
+      "st": "verified"
+    },
+    {
+      "en": "Where can I get a taxi?",
+      "t": "ਮੈਨੂੰ ਟੈਕਸੀ ਕਿੱਥੋਂ ਮਿਲੇਗੀ?",
+      "pron": "mai-NOON TAIK-see KIT-thon mi-LE-gee",
+      "st": "verified"
+    },
+    {
+      "en": "The bill, please?",
+      "t": "ਬਿੱਲ ਲਿਆਓ ਜੀ",
+      "pron": "bill li-AA-o jee",
+      "st": "verified"
+    },
+    {
+      "en": "Can I pay by card?",
+      "t": "ਕੀ ਮੈਂ ਕਾਰਡ ਨਾਲ ਭੁਗਤਾਨ ਕਰ ਸਕਦਾ ਹਾਂ?",
+      "pron": "kee main kaard naal bhug-TAAN kar sak-daa haan",
+      "st": "verified"
+    },
+    {
+      "en": "Is there wifi?",
+      "t": "ਕੀ ਇੱਥੇ ਵਾਈਫਾਈ ਹੈ?",
+      "pron": "kee ITH-thay WAA-ee-faa-ee hai",
+      "st": "verified"
+    },
+    {
+      "en": "What's your name?",
+      "t": "ਤੁਹਾਡਾ ਨਾਂ ਕੀ ਹੈ?",
+      "pron": "tu-HAA-daa naan kee hai",
+      "st": "verified"
+    },
+    {
+      "en": "How much per night?",
+      "t": "ਇੱਕ ਰਾਤ ਦਾ ਕਿੰਨਾ ਹੈ?",
+      "pron": "ikk raat daa KIN-naa hai",
+      "st": "verified"
+    },
+    {
+      "en": "Where is the bus station?",
+      "t": "ਬੱਸ ਅੱਡਾ ਕਿੱਥੇ ਹੈ?",
+      "pron": "bass AD-daa KITH-thay hai",
+      "st": "verified"
+    },
+    {
+      "en": "Can you take a photo?",
+      "t": "ਕੀ ਤੁਸੀਂ ਫੋਟੋ ਖਿੱਚ ਸਕਦੇ ਹੋ?",
+      "pron": "kee tu-SEEN FO-to khich sak-day ho",
+      "st": "verified"
+    },
+    {
+      "en": "What do you recommend?",
+      "t": "ਤੁਸੀਂ ਕੀ ਸਲਾਹ ਦਿੰਦੇ ਹੋ?",
+      "pron": "tu-SEEN kee sa-LAAH din-day ho",
+      "st": "verified"
+    },
+    {
+      "en": "I would like...",
+      "t": "ਮੈਨੂੰ ... ਚਾਹੀਦਾ ਹੈ",
+      "pron": "mai-NOON ... chaa-HEE-daa hai",
+      "st": "verified"
+    }
+  ]
+}

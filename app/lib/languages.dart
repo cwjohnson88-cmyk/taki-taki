@@ -21,7 +21,7 @@ library;
 import 'package:flutter/widgets.dart' show Locale;
 
 /// Writing systems, used to route OCR to the right engine.
-enum OcrScript { latin, chinese, japanese, korean, devanagari, thai, cyrillic, arabic, khmer, hebrew, greek, bengali }
+enum OcrScript { latin, chinese, japanese, korean, devanagari, thai, cyrillic, arabic, khmer, hebrew, greek, bengali, gurmukhi, tamil }
 
 /// Scripts ML Kit's on-device text recognizer can read.
 const Set<OcrScript> kMlKitScripts = {
@@ -121,6 +121,10 @@ const List<AppLanguage> kSupportedLanguages = [
   AppLanguage(code: 'he', name: 'Hebrew', nativeName: 'עברית', mtCode: 'he', ttsLocale: 'he-IL', sttLocale: 'he_IL', ocrScript: OcrScript.hebrew),
   AppLanguage(code: 'el', name: 'Greek', nativeName: 'Ελληνικά', mtCode: 'el', ttsLocale: 'el-GR', sttLocale: 'el_GR', ocrScript: OcrScript.greek),
   AppLanguage(code: 'bn', name: 'Bengali', nativeName: 'বাংলা', mtCode: 'bn', ttsLocale: 'bn-IN', sttLocale: 'bn_IN', ocrScript: OcrScript.bengali),
+  AppLanguage(code: 'ro', name: 'Romanian', nativeName: 'Română', mtCode: 'ro', ttsLocale: 'ro-RO', sttLocale: 'ro_RO', ocrScript: OcrScript.latin),
+  AppLanguage(code: 'pa', name: 'Punjabi', nativeName: 'ਪੰਜਾਬੀ', mtCode: 'pa', ttsLocale: 'pa-IN', sttLocale: 'pa_IN', ocrScript: OcrScript.gurmukhi),
+  AppLanguage(code: 'ta', name: 'Tamil', nativeName: 'தமிழ்', mtCode: 'ta', ttsLocale: 'ta-IN', sttLocale: 'ta_IN', ocrScript: OcrScript.tamil),
+  AppLanguage(code: 'yue', name: 'Cantonese', nativeName: '廣東話', mtCode: 'yue', ttsLocale: 'yue-HK', sttLocale: 'yue_Hant_HK', ocrScript: OcrScript.chinese),
 ];
 
 /// Look up a language by [code]. Falls back to a best-effort latin entry for
@@ -210,6 +214,8 @@ bool textInScript(String text, OcrScript script) {
     OcrScript.hebrew => RegExp('[֐-׿]'),
     OcrScript.greek => RegExp('[Ͱ-Ͽἀ-῿]'),
     OcrScript.bengali => RegExp('[ঀ-৿]'),
+    OcrScript.gurmukhi => RegExp('[਀-੿]'),
+    OcrScript.tamil => RegExp('[஀-௿]'),
     OcrScript.latin => RegExp(r'[A-Za-z]'),
   };
   return re.hasMatch(text);

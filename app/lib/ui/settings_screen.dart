@@ -9,19 +9,29 @@ import 'package:qr_flutter/qr_flutter.dart';
 
 import '../app_prefs.dart';
 import '../i18n/i18n.dart';
+import '../license/license_service.dart';
 import '../pipeline/adapters/offline_model_store.dart';
 import '../taki.dart';
 import '../turn/turn_machine.dart';
 import 'app_qr_screen.dart';
 import 'guide_screen.dart';
+import 'key_setup_screen.dart';
+import 'license_screen.dart';
+import '../store/billing.dart';
+import '../store/store_screen.dart';
 import 'taki_ui.dart';
 
 class SettingsScreen extends StatefulWidget {
-  const SettingsScreen({super.key, required this.prefs, this.machine});
+  const SettingsScreen(
+      {super.key, required this.prefs, this.machine, this.embedded = false});
   final AppPrefs prefs;
 
   /// Optional — lets "I speak" change the live session language.
   final TurnMachine? machine;
+
+  /// Desktop: render as a side-drawer panel (compact header + close X, no
+  /// full-screen chrome) instead of a full page.
+  final bool embedded;
 
   @override
   State<SettingsScreen> createState() => _SettingsScreenState();
@@ -29,10 +39,14 @@ class SettingsScreen extends StatefulWidget {
 
 class _SettingsScreenState extends State<SettingsScreen> {
   static const Color _c = T.indigo; // Settings accent
+  late final TextEditingController _name =
+      TextEditingController(text: widget.prefs.studentName);
   late final TextEditingController _key =
-      TextEditingController(text: widget.prefs.googleApiKey);
+      TextEditingController(text: widget.prefs.googleApiKeyRaw);
   late final TextEditingController _gemini =
-      TextEditingController(text: widget.prefs.geminiApiKey);
+      TextEditingController(text: widget.prefs.geminiApiKeyRaw);
+  late final TextEditingController _deepgram =
+      TextEditingController(text: widget.prefs.deepgramApiKeyRaw);
   late String _gender = widget.prefs.ownerGender;
   bool _obscure = true;
 
@@ -79,14 +93,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   @override
   void dispose() {
+    _name.dispose();
     _key.dispose();
     _gemini.dispose();
+    _deepgram.dispose();
     super.dispose();
   }
 
   Future<void> _saveKeys() async {
     await widget.prefs.setGoogleApiKey(_key.text);
     await widget.prefs.setGeminiApiKey(_gemini.text);
+    await widget.prefs.setDeepgramApiKey(_deepgram.text);
     await widget.prefs.setOwnerGender(_gender);
     if (!mounted) return;
     ScaffoldMessenger.of(context)
@@ -96,7 +113,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Future<void> _pickMyLang() async {
     final String? code = await takiLanguageSheet(context,
         current: _myLang, title: tr('picker_youSpeak'), accent: _c);
-    if (code == null) return;
+    if (code == null || !mounted) return;
     // Kick the engine re-prepare (MT/TTS warm-up takes seconds) but flip the
     // UI language FIRST — the switch must be instant, like the home-page swap.
     final Future<void>? enginePrep = widget.machine?.setMyLang(code);
@@ -109,7 +126,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Future<void> _pickTheirLang() async {
     final String? code = await takiLanguageSheet(context,
         current: _theirLang, title: tr('picker_translateTo'), accent: _c);
-    if (code == null) return;
+    if (code == null || !mounted) return;
     await widget.machine?.setTheirLang(code);
     if (mounted) setState(() {});
   }
@@ -134,16 +151,67 @@ class _SettingsScreenState extends State<SettingsScreen> {
         .push(MaterialPageRoute<void>(builder: (_) => const GuideScreen()));
   }
 
+  /// The personable name header at the very top of Settings: an avatar with the
+  /// first initial + the editable name. Saved live to prefs.studentName (the
+  /// same name entered at first run and pre-filled into the Seminar join).
+  Widget _nameHeader() {
+    final String trimmed = _name.text.trim();
+    final String initial =
+        trimmed.isEmpty ? '?' : trimmed.substring(0, 1).toUpperCase();
+    return Row(
+      children: [
+        Container(
+          width: 54,
+          height: 54,
+          decoration: BoxDecoration(
+            color: _c.withValues(alpha: 0.15),
+            shape: BoxShape.circle,
+          ),
+          alignment: Alignment.center,
+          child: Text(initial,
+              style: TextStyle(
+                  fontFamily: 'Sora',
+                  fontSize: 24,
+                  fontWeight: FontWeight.w800,
+                  color: _c)),
+        ),
+        const SizedBox(width: 14),
+        Expanded(
+          child: TextField(
+            controller: _name,
+            textCapitalization: TextCapitalization.words,
+            textInputAction: TextInputAction.done,
+            onChanged: (String v) {
+              widget.prefs.setStudentName(v);
+              setState(() {}); // refresh the avatar initial live
+            },
+            style: TextStyle(
+                fontFamily: 'Sora',
+                fontSize: 20,
+                fontWeight: FontWeight.w700,
+                color: T.text),
+            decoration: InputDecoration(
+              labelText: tr('settings_yourName'),
+              isDense: true,
+              border: InputBorder.none,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    // The EFFECTIVE value, not the stored one: a key that exists but cannot be
+    // used (no subscription) must not report the cloud as on, or the user is
+    // told they have a feature that will never fire.
     final bool cloudOn = widget.prefs.googleApiKey.isNotEmpty;
-    return TakiFrame(
-      color: _c,
-      neutral: true,
-      title: tr('settings_title'),
-      body: ListView(
+    final Widget list = ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          _nameHeader(),
+          const SizedBox(height: 18),
           TakiSegmented(
             color: _c,
             options: [tr('gender_female'), tr('gender_male')],
@@ -164,6 +232,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
           _appearanceCard(),
           const SizedBox(height: 10),
           _censorCard(),
+          const SizedBox(height: 12),
+          _savePhotosCard(),
           const SizedBox(height: 10),
           _storeRow(Icons.help_outline_rounded, tr('settings_guide'),
               tr('settings_guideSub'), _openGuide),
@@ -173,9 +243,29 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ? tr('settings_cloudOn')
               : tr('settings_cloudOff')),
           const SizedBox(height: 12),
+          TakiButton(
+            color: _c,
+            filled: false,
+            icon: Icons.auto_awesome_rounded,
+            label: 'Guided setup (premium keys)',
+            height: 50,
+            onTap: () async {
+              await Navigator.of(context).push(MaterialPageRoute<bool>(
+                  builder: (_) => KeySetupScreen(prefs: widget.prefs)));
+              if (mounted) {
+                setState(() {
+                  _key.text = widget.prefs.googleApiKeyRaw;
+                  _deepgram.text = widget.prefs.deepgramApiKeyRaw;
+                });
+              }
+            },
+          ),
+          const SizedBox(height: 12),
           _field(_key, tr('settings_googleKey')),
           const SizedBox(height: 12),
           _field(_gemini, tr('settings_geminiKey')),
+          const SizedBox(height: 12),
+          _field(_deepgram, 'Deepgram key — premium speech (Pro)'),
           const SizedBox(height: 14),
           TakiButton(
               color: _c,
@@ -184,7 +274,33 @@ class _SettingsScreenState extends State<SettingsScreen> {
               height: 52,
               onTap: _saveKeys),
           const SizedBox(height: 14),
-          _row(Icons.translate_rounded, tr('settings_getMore'), tr('browse'), _soon),
+          ValueListenableBuilder<bool>(
+            valueListenable: LicenseService.instance.licensed,
+            builder: (_, licensed, __) => _row(
+              licensed ? Icons.verified_rounded : Icons.workspace_premium_rounded,
+              'License (Pro)',
+              licensed
+                  ? 'Licensed to ${LicenseService.instance.info?.company ?? 'you'}'
+                  : 'Activate your one-time company license',
+              () async {
+                await Navigator.of(context).push(MaterialPageRoute<void>(
+                    builder: (_) => LicenseScreen(prefs: widget.prefs)));
+                if (mounted) setState(() {});
+              },
+            ),
+          ),
+          const SizedBox(height: 10),
+          // The ONLY route to buy anything: locked languages are inert in every
+          // picker by design, so without this row there is no way to own more.
+          _row(Icons.translate_rounded, tr('settings_getMore'), tr('browse'),
+              () => Navigator.of(context).push(MaterialPageRoute<void>(
+                  builder: (_) => StoreScreen(
+                        prefs: widget.prefs,
+                        // FakeBilling until the store products are configured:
+                        // grants instantly so the flow is testable end-to-end.
+                        // Swap for the real implementation at launch.
+                        billing: FakeBilling(),
+                      )))),
           const SizedBox(height: 10),
           _offlinePackRow(),
           const SizedBox(height: 26),
@@ -198,7 +314,50 @@ class _SettingsScreenState extends State<SettingsScreen> {
           _storeRow(Icons.card_giftcard_rounded, tr('buddypass_gift'),
               tr('buddypass_giftSub'), _buddyPass),
           const SizedBox(height: 16),
-        ],
+        ]);
+    // Desktop drawer panel: compact header + close X, no full-screen chrome.
+    if (widget.embedded) {
+      return Material(
+        color: T.bg,
+        child: SafeArea(
+          child: Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(18, 14, 8, 4),
+                child: Row(
+                  children: [
+                    Text(tr('settings_title'),
+                        style: TextStyle(
+                            color: T.text,
+                            fontSize: 20,
+                            fontWeight: FontWeight.w800)),
+                    const Spacer(),
+                    Builder(
+                      builder: (ctx) => IconButton(
+                        icon: Icon(Icons.close_rounded, color: T.subtext),
+                        onPressed: () => Scaffold.of(ctx).closeDrawer(),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Expanded(child: list),
+            ],
+          ),
+        ),
+      );
+    }
+    // Phone / full page: keep the framed screen, content capped + centered.
+    return TakiFrame(
+      color: _c,
+      neutral: true,
+      settingsAction: false, // don't show a Settings gear on Settings itself
+      title: tr('settings_title'),
+      body: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 620),
+          child: list,
+        ),
       ),
     );
   }
@@ -322,6 +481,43 @@ class _SettingsScreenState extends State<SettingsScreen> {
               options: [tr('censor_on'), tr('censor_off')],
               selected: on ? 0 : 1,
               onSelect: (int i) => widget.prefs.setCensor(i == 0),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// Opt-out for copying Camera captures into the DEVICE photo gallery. Default
+  /// ON (long-standing behavior); off keeps captures inside the app only.
+  Widget _savePhotosCard() {
+    return ValueListenableBuilder<bool>(
+      valueListenable: widget.prefs.savePhotosToGallery,
+      builder: (BuildContext context, bool on, _) => Container(
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(
+          color: T.surface,
+          borderRadius: BorderRadius.circular(T.rCard),
+          border: Border.all(color: T.border),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(tr('settings_savePhotos').toUpperCase(),
+                style: TextStyle(
+                    color: T.subtext,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 0.8)),
+            const SizedBox(height: 4),
+            Text(tr('settings_savePhotosSub'),
+                style: TextStyle(color: T.subtext, fontSize: 13, height: 1.35)),
+            const SizedBox(height: 10),
+            TakiSegmented(
+              color: _c,
+              options: [tr('savePhotos_on'), tr('savePhotos_off')],
+              selected: on ? 0 : 1,
+              onSelect: (int i) => widget.prefs.setSavePhotosToGallery(i == 0),
             ),
           ],
         ),

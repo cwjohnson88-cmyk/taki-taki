@@ -83,6 +83,11 @@ class StreamingMicRecognizer {
   // briefly after a loud moment so words aren't chopped.
   static const int _gateHangoverMs = 300;
   int _gateHang = 0;
+
+  /// Bumped by every start() and stop(). The async start closure compares its
+  /// captured value before arming the mic, so a stop that lands mid-startup
+  /// can't be undone by the closure it raced.
+  int _generation = 0;
   bool _gateActive = false;
 
   /// Pass [bytes] through only when it's loud enough (close/direct speech);
@@ -133,6 +138,11 @@ class StreamingMicRecognizer {
     final StreamController<SttPhrase> out = StreamController<SttPhrase>();
     _out = out;
     _lastLang = lang;
+    // Startup is async (permission, device enumeration, startStream), so stop()
+    // can complete before this closure resumes — and it then re-armed _audio and
+    // _micSub AFTER teardown, leaving the mic recording with no indicator and
+    // nothing able to stop it. Each await point re-checks this generation.
+    final int gen = ++_generation;
     () async {
       try {
         if (!await _recorder.hasPermission()) {
@@ -189,6 +199,14 @@ class StreamingMicRecognizer {
             audioInterruption: AudioInterruptionMode.none,
           ),
         );
+
+        if (gen != _generation) {
+          // Stopped while the recorder was starting — release the orphan.
+          try {
+            await _recorder.stop();
+          } catch (_) {}
+          return;
+        }
 
         // BehaviorSubject is broadcast + replays the last chunk, so the service's
         // periodic stream restart doesn't drop audio at the boundary.
@@ -329,6 +347,7 @@ class StreamingMicRecognizer {
   }
 
   Future<void> stop() async {
+    _generation++; // invalidate any in-flight start()
     await _micSub?.cancel();
     _micSub = null;
     try {

@@ -8,7 +8,9 @@ import 'dart:io' show Platform;
 import 'package:flutter/material.dart';
 
 import '../app_prefs.dart';
+import '../hub_profiles.dart';
 import '../i18n/i18n.dart';
+import 'pack_download.dart';
 import 'taki_ui.dart';
 import '../phrasebook/phrasebook.dart';
 import '../taki.dart';
@@ -20,7 +22,9 @@ import 'live_ocr_screen.dart';
 import 'message_screen.dart';
 import 'paired_screen.dart';
 import 'saved_screen.dart';
+import 'scanner_screen.dart';
 import 'seminar_screen.dart';
+import 'client_language_screen.dart';
 import 'settings_screen.dart';
 import 'take_turns_screen.dart';
 import 'teaching_screen.dart';
@@ -53,12 +57,24 @@ class HomeHubScreen extends StatelessWidget {
         .push(MaterialPageRoute<void>(builder: (_) => screen));
   }
 
+  /// Show the big client language chooser; when the customer taps their
+  /// language, set the conversation to it and open Quick Chat.
+  Future<void> _askClientLanguage(BuildContext context) async {
+    final String? code = await Navigator.of(context).push(
+        MaterialPageRoute<String>(
+            builder: (_) => const ClientLanguageScreen()));
+    if (code == null) return;
+    await machine.setTheirLang(code);
+    if (context.mounted) _push(context, _screenFor(context, 'quickchat'));
+  }
+
   Future<void> _pickLanguage(BuildContext context, {required bool mine}) async {
     final String? code = await takiLanguageSheet(context,
         current: mine ? machine.myLang : machine.theirLang,
         accent: T.indigo,
+        entitlements: prefs.entitlements,
         title: mine ? tr('picker_youSpeak') : tr('picker_translateTo'));
-    if (code == null) return;
+    if (code == null || !context.mounted) return;
     if (mine) {
       // Kick the engine re-prepare but flip the UI language FIRST — the switch
       // must be instant; MT/TTS warm-up (seconds) continues in the background.
@@ -68,6 +84,10 @@ class HomeHubScreen extends StatelessWidget {
     } else {
       await machine.setTheirLang(code);
     }
+    // Offer this language's flashcard audio if it isn't on the device yet. It
+    // asks first and it's fine to decline — declining just means those words
+    // are spoken by the live voice instead of playing instantly offline.
+    if (context.mounted) await ensurePackWithUi(context, code);
   }
 
   Widget _screenFor(BuildContext context, String key) {
@@ -86,10 +106,18 @@ class HomeHubScreen extends StatelessWidget {
         return InterpreterScreen(
             prefs: prefs, langA: machine.myLang, langB: machine.theirLang);
       case 'camera':
-        return LiveOcrScreen(
-            myLang: machine.myLang,
-            theirLang: machine.theirLang,
-            apiKey: prefs.googleApiKey);
+        // Desktop: a drop-in file "Scanner" (webcams are awkward on a computer);
+        // phones keep the live camera OCR.
+        return _isDesktop
+            ? ScannerScreen(
+                myLang: machine.myLang,
+                theirLang: machine.theirLang,
+                apiKey: () => prefs.googleApiKey)
+            : LiveOcrScreen(
+                myLang: machine.myLang,
+                theirLang: machine.theirLang,
+                apiKey: prefs.googleApiKey,
+                prefs: prefs);
       case 'listen':
         return AmbientScreen(
             prefs: prefs,
@@ -122,23 +150,66 @@ class HomeHubScreen extends StatelessWidget {
     return AnimatedBuilder(
       animation: machine,
       builder: (context, _) {
-        return Scaffold(
-          backgroundColor: T.bg,
-          body: SafeArea(
-            child: Column(
-              children: [
-                _header(context),
-                _switcher(context),
-                Expanded(child: _grid(context)),
-              ],
-            ),
+        return ValueListenableBuilder<String>(
+          valueListenable: prefs.hubProfile,
+          builder: (context, profileKey, _) {
+            // Profiles are a DESKTOP-only feature; the phone app always shows the
+            // full hub (all features), exactly as before.
+            final HubProfile profile =
+                _isDesktop ? hubProfileFor(profileKey) : hubProfileFor('full');
+            return Scaffold(
+              backgroundColor: T.bg,
+              // Desktop settings = a left overlay panel (drawer) over the hub.
+              drawer: _isDesktop
+                  ? Drawer(
+                      width: 400,
+                      backgroundColor: T.bg,
+                      child: SettingsScreen(
+                          prefs: prefs, machine: machine, embedded: true),
+                    )
+                  : null,
+              body: SafeArea(
+                // Desktop: hybrid layout (left rail + top bar + card grid).
+                // Phone: the original stacked hub, unchanged.
+                // Builder gives us a context BELOW this Scaffold so the rail's
+                // settings button can reliably open the drawer via Scaffold.of.
+                child: _isDesktop
+                    ? Builder(builder: (ctx) => _desktopHub(ctx, profile))
+                    : _mobileHub(context, profile),
+              ),
+            );
+          },
+        );
+      },
+    );
+  }
+
+  /// The mobile (phone/tablet) stacked hub. On a phone (narrow) it fills the
+  /// screen exactly as before; on a landscape tablet (wide) the whole hub is
+  /// capped to a centered column so cards and the language bar don't stretch
+  /// awkwardly across the full width.
+  Widget _mobileHub(BuildContext context, HubProfile profile) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final Widget hub = Column(
+          children: [
+            _header(context, profile),
+            _switcher(context),
+            Expanded(child: _grid(context, profile)),
+          ],
+        );
+        if (constraints.maxWidth <= 800) return hub;
+        return Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 760),
+            child: hub,
           ),
         );
       },
     );
   }
 
-  Widget _header(BuildContext context) {
+  Widget _header(BuildContext context, HubProfile profile) {
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 8, 10, 8),
       child: Row(
@@ -147,12 +218,91 @@ class HomeHubScreen extends StatelessWidget {
           const SizedBox(width: 10),
           TakiWordmark(fontSize: 20, iColor1: T.indigo, iColor2: T.cyan),
           const Spacer(),
+          // "Hand them the phone": show the big customer-facing language chooser,
+          // they tap their own script, and we jump straight into Quick Chat in
+          // it. This is the fastest path to the app's core job — two people who
+          // don't share a language starting to talk — and it used to be
+          // UNREACHABLE on phones (they force the 'full' profile, whose `ask` is
+          // false), so the screen existed but nobody could ever open it.
+          // Icon-only on a phone header; labelled where there's room.
+          if (profile.ask || !_isDesktop)
+            Padding(
+              padding: const EdgeInsets.only(right: 4),
+              child: _isDesktop
+                  ? TakiButton(
+                      color: T.cyan,
+                      filled: false,
+                      height: 44,
+                      icon: Icons.translate_rounded,
+                      label: tr('hub_askLanguage'),
+                      onTap: () => _askClientLanguage(context),
+                    )
+                  : IconButton(
+                      tooltip: tr('hub_askLanguage'),
+                      icon: Icon(Icons.translate_rounded, color: T.cyan, size: 26),
+                      onPressed: () => _askClientLanguage(context),
+                    ),
+            ),
+          // Workspace profile picker — DESKTOP only (phone keeps the full hub).
+          if (_isDesktop)
+            IconButton(
+              tooltip: profile.name,
+              onPressed: () => _pickProfile(context, profile),
+              icon: Icon(profile.icon, color: T.indigo, size: 26),
+            ),
           IconButton(
             onPressed: () =>
                 _push(context, SettingsScreen(prefs: prefs, machine: machine)),
             icon: Icon(Icons.settings_rounded, color: T.subtext, size: 28),
           ),
         ],
+      ),
+    );
+  }
+
+  Future<void> _pickProfile(BuildContext context, HubProfile current) async {
+    await showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: T.surface,
+      builder: (ctx) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 16, 20, 4),
+              child: Row(
+                children: [
+                  Icon(Icons.tune_rounded, color: T.indigo),
+                  const SizedBox(width: 10),
+                  Text('Workspace',
+                      style: TextStyle(
+                          color: T.text,
+                          fontSize: 18,
+                          fontWeight: FontWeight.w800)),
+                ],
+              ),
+            ),
+            for (final HubProfile p in kHubProfiles)
+              ListTile(
+                leading: Icon(p.icon,
+                    color: p.key == current.key ? T.indigo : T.subtext),
+                title: Text(p.name,
+                    style: TextStyle(
+                        color: T.text,
+                        fontWeight: p.key == current.key
+                            ? FontWeight.w800
+                            : FontWeight.w600)),
+                trailing: p.key == current.key
+                    ? Icon(Icons.check_circle_rounded, color: T.indigo)
+                    : null,
+                onTap: () {
+                  prefs.setHubProfile(p.key);
+                  Navigator.of(ctx).pop();
+                },
+              ),
+            const SizedBox(height: 8),
+          ],
+        ),
       ),
     );
   }
@@ -230,10 +380,13 @@ class HomeHubScreen extends StatelessWidget {
     );
   }
 
-  Widget _grid(BuildContext context) {
+  Widget _grid(BuildContext context, HubProfile profile) {
+    final List<TakiFn> fns =
+        kFunctions.where((f) => profile.fns.contains(f.key)).toList();
     return LayoutBuilder(
       builder: (context, constraints) {
-        const int cols = 2, rows = 5;
+        const int cols = 2;
+        final int rows = (fns.length / cols).ceil().clamp(1, 5);
         const double pad = 16, gap = 10;
         final double tileW =
             (constraints.maxWidth - pad * 2 - gap * (cols - 1)) / cols;
@@ -247,11 +400,238 @@ class HomeHubScreen extends StatelessWidget {
           crossAxisSpacing: gap,
           childAspectRatio: tileH <= 0 ? 1.0 : tileW / tileH,
           children: [
-            for (final TakiFn f in kFunctions)
+            for (final TakiFn f in fns)
               _FnTile(fn: f, onTap: () => _push(context, _screenFor(context, f.key))),
           ],
         );
       },
+    );
+  }
+
+  // Rail tooltip labels — the rail only renders on desktop, so use the desktop
+  // wording (Camera→Scanner, Phone Link→Link to Phone).
+  String _fnLabel(TakiFn fn) {
+    switch (fn.key) {
+      case 'camera':
+        return tr('fn_scanner');
+      case 'phonelink':
+        return tr('fn_linktophone');
+      default:
+        return tr('fn_${fn.key}');
+    }
+  }
+
+  // ---- Desktop hybrid layout: left rail + top bar + card grid ---------------
+
+  Widget _desktopHub(BuildContext context, HubProfile profile) {
+    final List<TakiFn> fns =
+        kFunctions.where((f) => profile.fns.contains(f.key)).toList();
+    return Row(
+      children: [
+        // LEFT RAIL — logo, quick-launch icons, settings.
+        Container(
+          width: 86,
+          decoration: BoxDecoration(
+            color: T.surface,
+            border: Border(right: BorderSide(color: T.border)),
+          ),
+          child: Column(
+            children: [
+              const SizedBox(height: 16),
+              const TakiLogo(size: 40, animateBlink: true),
+              const SizedBox(height: 18),
+              Expanded(
+                child: ListView(
+                  padding: const EdgeInsets.symmetric(vertical: 4),
+                  children: [for (final TakiFn f in fns) _railItem(context, f)],
+                ),
+              ),
+              _railBtn(context, Icons.settings_rounded, tr('settings_title'),
+                  () => Scaffold.of(context).openDrawer()),
+              const SizedBox(height: 10),
+            ],
+          ),
+        ),
+        // MAIN — prominent centered wordmark, control bar, card grid.
+        Expanded(
+          child: Column(
+            children: [
+              _desktopWordmark(),
+              _desktopTopBar(context, profile),
+              Expanded(child: _desktopGrid(context, fns)),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _railItem(BuildContext context, TakiFn fn) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 5),
+      child: Tooltip(
+        message: _fnLabel(fn),
+        child: Material(
+          color: Colors.transparent,
+          child: InkWell(
+            onTap: () => _push(context, _screenFor(context, fn.key)),
+            borderRadius: BorderRadius.circular(14),
+            child: Container(
+              height: 56,
+              decoration: BoxDecoration(
+                color: fn.base.withValues(alpha: 0.14),
+                borderRadius: BorderRadius.circular(14),
+              ),
+              // Quick Chat uses the same custom round talk-bubble glyph as its
+              // tile so the rail and the tile match across from each other.
+              child: Center(
+                child: fn.key == 'quickchat'
+                    ? takiChatGlyph(size: 28, color: fn.base)
+                    : Icon(fn.icon, color: fn.base, size: 26),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _railBtn(
+      BuildContext context, IconData icon, String tip, VoidCallback onTap) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 14),
+      child: Tooltip(
+        message: tip,
+        child: Material(
+          color: Colors.transparent,
+          child: InkWell(
+            onTap: onTap,
+            borderRadius: BorderRadius.circular(14),
+            child: SizedBox(
+                height: 52, child: Icon(icon, color: T.subtext, size: 26)),
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// The big, centered brand wordmark that crowns the desktop hub, with the
+  /// motto beneath it in smaller purple letters.
+  Widget _desktopWordmark() {
+    return Padding(
+      padding: const EdgeInsets.only(top: 22, bottom: 10),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          TakiWordmark(fontSize: 42, iColor1: T.indigo, iColor2: T.cyan),
+          const SizedBox(height: 6),
+          Text(
+            tr('brand_motto'),
+            textAlign: TextAlign.center,
+            style: const TextStyle(
+              fontFamily: 'Manrope',
+              fontSize: 15,
+              fontWeight: FontWeight.w700,
+              letterSpacing: 0.3,
+              color: Color(0xFF8B2FD6), // brand purple (Interpreter accent)
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _desktopTopBar(BuildContext context, HubProfile profile) {
+    return Container(
+      height: 70,
+      padding: const EdgeInsets.symmetric(horizontal: 20),
+      decoration: BoxDecoration(
+        color: T.bg,
+        border: Border(bottom: BorderSide(color: T.border)),
+      ),
+      child: Row(
+        children: [
+          // Language pair pill.
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+            decoration: BoxDecoration(
+              color: T.surface,
+              borderRadius: BorderRadius.circular(T.rCard),
+              border: Border.all(color: T.border),
+            ),
+            child: Row(
+              children: [
+                _switcherSide(tr('youSpeak'), languageLabel(machine.myLang),
+                    () => _pickLanguage(context, mine: true)),
+                InkWell(
+                  onTap: () async {
+                    machine.swapLanguages();
+                    await prefs.setNativeLang(machine.myLang);
+                  },
+                  borderRadius: BorderRadius.circular(10),
+                  child: Container(
+                    width: 36,
+                    height: 36,
+                    margin: const EdgeInsets.symmetric(horizontal: 4),
+                    decoration: BoxDecoration(
+                        color: const Color(0xFFEEF0FE),
+                        borderRadius: BorderRadius.circular(10)),
+                    child: const Icon(Icons.swap_horiz_rounded,
+                        color: T.indigo, size: 22),
+                  ),
+                ),
+                _switcherSide(tr('translateTo'), languageLabel(machine.theirLang),
+                    () => _pickLanguage(context, mine: false)),
+              ],
+            ),
+          ),
+          const Spacer(),
+          if (profile.ask)
+            Padding(
+              padding: const EdgeInsets.only(right: 8),
+              child: TakiButton(
+                color: T.cyan,
+                filled: false,
+                height: 44,
+                icon: Icons.translate_rounded,
+                label: 'Ask language',
+                onTap: () => _askClientLanguage(context),
+              ),
+            ),
+          // Workspace profile picker.
+          Tooltip(
+            message: profile.name,
+            child: TextButton.icon(
+              onPressed: () => _pickProfile(context, profile),
+              icon: Icon(profile.icon, color: T.indigo, size: 22),
+              label: Text(profile.name,
+                  style: TextStyle(
+                      color: T.text, fontWeight: FontWeight.w700)),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _desktopGrid(BuildContext context, List<TakiFn> fns) {
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 1040),
+        child: GridView.builder(
+          padding: const EdgeInsets.all(24),
+          gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+            maxCrossAxisExtent: 320,
+            childAspectRatio: 1.5,
+            crossAxisSpacing: 16,
+            mainAxisSpacing: 16,
+          ),
+          itemCount: fns.length,
+          itemBuilder: (context, i) => _FnTile(
+              fn: fns[i],
+              onTap: () => _push(context, _screenFor(context, fns[i].key))),
+        ),
+      ),
     );
   }
 }
@@ -263,17 +643,35 @@ class _FnTile extends StatelessWidget {
   final TakiFn fn;
   final VoidCallback onTap;
 
-  /// Most tiles use their Material icon; Quick Chat and Phone Link use our own
-  /// custom brand glyphs (hollow talk bubbles / linked phones).
+  static final bool _isDesktop =
+      Platform.isWindows || Platform.isLinux || Platform.isMacOS;
+
+  /// Most tiles use their Material icon; Quick Chat uses our custom talk-bubble
+  /// glyph. Phone Link uses linked phones on mobile, but on desktop it's a
+  /// computer-plus-phone glyph (matching the left rail) since one side is a PC.
+  /// Icons are large on the roomy desktop tiles and the original compact size
+  /// on the phone (the desktop-only enlargement must NOT bleed onto mobile).
   Widget _glyph() {
+    final bool d = _isDesktop;
     switch (fn.key) {
       case 'quickchat':
-        return takiChatGlyph(size: 46, color: Colors.white);
+        return takiChatGlyph(size: d ? 92 : 46, color: Colors.white);
       case 'phonelink':
-        return takiPhoneLinkGlyph(height: 40, color: Colors.white);
+        return d
+            ? Icon(fn.icon, color: Colors.white, size: 88)
+            : takiPhoneLinkGlyph(height: 40, color: Colors.white);
       default:
-        return Icon(fn.icon, color: Colors.white, size: 42);
+        return Icon(fn.icon, color: Colors.white, size: d ? 88 : 42);
     }
+  }
+
+  /// Desktop relabels: Camera→Scanner, Phone Link→Link to Phone.
+  String _label() {
+    if (_isDesktop) {
+      if (fn.key == 'camera') return tr('fn_scanner');
+      if (fn.key == 'phonelink') return tr('fn_linktophone');
+    }
+    return tr('fn_${fn.key}');
   }
 
   @override
@@ -309,7 +707,8 @@ class _FnTile extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Expanded(child: Center(child: _glyph())),
-                Text(tr('fn_${fn.key}'),
+                Text(
+                    _label(),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
@@ -317,6 +716,22 @@ class _FnTile extends StatelessWidget {
                         color: Colors.white,
                         fontSize: 14,
                         fontWeight: FontWeight.w800)),
+                // One clause saying what makes this tile different from its
+                // neighbours. "Quick Chat / Phone Link / Interpreter / Listen"
+                // are four answers to "I want to talk to this person" and the
+                // label alone never distinguished them.
+                Text(
+                    tr('fnsub_${fn.key}'),
+                    // Two lines: most of the 36 languages render LONGER than
+                    // English, and a clipped explanation explains nothing.
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                        fontFamily: 'Manrope',
+                        color: Colors.white.withValues(alpha: 0.82),
+                        fontSize: 11,
+                        height: 1.25,
+                        fontWeight: FontWeight.w600)),
               ],
             ),
           ),

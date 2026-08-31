@@ -123,6 +123,15 @@ class _AmbientScreenState extends State<AmbientScreen> {
   final List<_Line> _lines = [];
   SavedStore? _saved;
 
+  /// Tap a subtitle line to hear it again. The room doesn't repeat itself, so
+  /// this is the only second chance at something you half-caught.
+  Future<void> _replayLine(_Line l) async {
+    final String text = l.translation.trim();
+    if (text.isEmpty || _speaking) return; // don't cut across the live read-out
+    await _synth.stop();
+    _synth.speak(text, _target).listen((_) {}, onError: (Object _) {});
+  }
+
   Future<void> _saveTranscript() async {
     if (_lines.isEmpty) return;
     _saved ??= await SavedStore.load();
@@ -365,7 +374,15 @@ class _AmbientScreenState extends State<AmbientScreen> {
   Future<void> _handle(String text) async {
     final Stopwatch sw = Stopwatch()..start();
     final _Line line = _Line(text, '…');
-    if (mounted) setState(() => _lines.add(line));
+    // Listen is the app's longest-running mode (it loops while _running), so an
+    // uncapped list grew for the whole session — a lecture or a long dinner
+    // could OOM a low-RAM phone. Same 200-line cap Interpreter already uses.
+    if (mounted) {
+      setState(() {
+        _lines.add(line);
+        if (_lines.length > 200) _lines.removeAt(0);
+      });
+    }
     _autoScroll();
     String translation = '';
     try {
@@ -823,7 +840,11 @@ class _AmbientScreenState extends State<AmbientScreen> {
                       final _Line l = _lines[i];
                       // Latest line = tinted blue; older = surface.
                       final bool latest = i == _lines.length - 1;
-                      return Container(
+                      return GestureDetector(
+                        // Tap a subtitle to hear it again — the room won't
+                        // repeat itself, so this is the only second chance.
+                        onTap: () => _replayLine(l),
+                        child: Container(
                         margin: const EdgeInsets.only(bottom: 9),
                         padding: const EdgeInsets.all(13),
                         decoration: BoxDecoration(
@@ -848,6 +869,7 @@ class _AmbientScreenState extends State<AmbientScreen> {
                             ],
                           ],
                         ),
+                      ),
                       );
                     },
                   ),

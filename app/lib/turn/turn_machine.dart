@@ -22,7 +22,9 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 
 import '../audio/audio_route.dart';
+import '../i18n/i18n.dart';
 import '../languages.dart';
+import '../pipeline/adapters/offline_translator.dart' show OfflineMtUnsupported;
 import '../phrasebook/thai_gender.dart';
 import '../pipeline/pipeline_events.dart';
 import '../pipeline/preparable.dart';
@@ -244,9 +246,20 @@ class TurnMachine extends ChangeNotifier {
       String text, LangCode from, LangCode to) async {
     if (text.trim().isEmpty) return '';
     String out = '';
-    await for (final MtEvent e in _translator.translate(text.trim(), from, to)) {
-      if (e is MtPartial) out = e.text;
-      if (e is MtFinal) out = e.text;
+    // Live-preview is fire-and-forget from a keystroke debounce, so ANY throw
+    // here lands in the void as an unhandled async error (it did: offline +
+    // a language with no on-device model crashed the zone on every keypress).
+    // A preview that can't be produced is not an error worth surfacing — the
+    // real turn reports properly via _fail — so degrade to empty.
+    try {
+      await for (final MtEvent e
+          in _translator.translate(text.trim(), from, to)) {
+        if (e is MtPartial) out = e.text;
+        if (e is MtFinal) out = e.text;
+      }
+    } catch (e) {
+      debugPrint('[MT] preview unavailable: $e');
+      return '';
     }
     return out;
   }
@@ -261,13 +274,21 @@ class TurnMachine extends ChangeNotifier {
       return;
     }
     _enter(TurnState.speaking);
-    // Same voice gender as the live read of this turn. NEVER pass null — the
-    // TTS engine would then pick whatever voice sorts first (often female),
-    // which is exactly the "female slipped in" bug. Fall back to the last
-    // speaker, then the owner's gender, then male, so a male owner + male
-    // guest can never get a female voice by accident.
-    final String voiceGender =
-        genderToString(_lastSpeaker ?? ownerGender?.call() ?? Gender.male);
+    // Voice gender = the gender of whoever SPEAKS this language, taken from the
+    // CURRENT selection — the owner for the owner's language, the guest
+    // (partnerGender) for theirs. Deriving it from the replayed language (not
+    // the last live turn's speaker) is what makes a replay respect a gender the
+    // user just changed: flipping the guest back to male must drop the female
+    // voice. NEVER null — the TTS engine would then pick whatever voice sorts
+    // first (often female), the "female slipped in" bug.
+    Gender? speaker;
+    if (lang == myLang) {
+      speaker = ownerGender?.call();
+    } else if (lang == theirLang) {
+      speaker = partnerGender;
+    }
+    final String voiceGender = genderToString(
+        speaker ?? _lastSpeaker ?? ownerGender?.call() ?? Gender.male);
     _ttsSub = _synthesizer.speak(text, lang, voiceGender: voiceGender).listen(
       (SynthEvent e) {
         if (e is SynthCompleted) _finish();
@@ -410,7 +431,7 @@ class TurnMachine extends ChangeNotifier {
             _speak(out);
         }
       },
-      onError: (Object e) => _fail('Translation failed: $e'),
+      onError: (Object e) => _fail(_mtErrorMessage(e, turn.targetLang)),
     );
   }
 
@@ -469,7 +490,24 @@ class TurnMachine extends ChangeNotifier {
     _enter(TurnState.idle);
   }
 
+  /// Guards [_finish] against running twice for one turn. `SynthCompleted` and
+  /// the stream's `onDone` BOTH call it, and `_finish` only flips the state to
+  /// idle *after* `await _teardown()` — so the `_state == speaking` check in
+  /// onDone still passed while the first call was suspended, appending the same
+  /// exchange to the transcript twice (duplicate bubbles, duplicated saves).
+  bool _finishing = false;
+
   Future<void> _finish() async {
+    if (_finishing) return;
+    _finishing = true;
+    try {
+      await _finishOnce();
+    } finally {
+      _finishing = false;
+    }
+  }
+
+  Future<void> _finishOnce() async {
     final Turn? t = _turn;
     if (t != null &&
         sourceText.trim().isNotEmpty &&
@@ -483,6 +521,17 @@ class TurnMachine extends ChangeNotifier {
     await _teardown();
     _turn = null;
     _enter(TurnState.idle);
+  }
+
+  /// Turn an MT failure into something a traveler can act on. A language with no
+  /// on-device model (Khmer/Punjabi/Cantonese) is not broken — it just needs a
+  /// connection — so say that by name instead of leaking the exception text.
+  String _mtErrorMessage(Object e, LangCode target) {
+    if (e is OfflineMtUnsupported) {
+      return trv('mt_needsInternetForLang',
+          <String, String>{'lang': languageLabel(target)});
+    }
+    return 'Translation failed: $e';
   }
 
   void _fail(String message) {

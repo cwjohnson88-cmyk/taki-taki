@@ -138,7 +138,7 @@ class _MessageScreenState extends State<MessageScreen> {
         current: from ? _from : _into,
         accent: _c,
         title: from ? tr('msg_messageIsIn') : tr('msg_translateInto'));
-    if (code == null) return;
+    if (code == null || !mounted) return;
     setState(() {
       if (from) {
         _from = code;
@@ -192,6 +192,11 @@ class _MessageScreenState extends State<MessageScreen> {
           languageFor(_into).sttLocale.replaceAll('_', '-'),
         ],
       );
+      // transcribe() is a multi-second cloud round-trip — the user can easily
+      // back out of the screen while it's in flight, and every setState below
+      // would then throw "called after dispose". (The finally block already
+      // guarded; these didn't.)
+      if (!mounted) return;
       // Snap the From language to whatever Google heard.
       final String? detected = appCodeForStt(t.languageCode);
       if (detected != null && detected != _into) _from = detected;

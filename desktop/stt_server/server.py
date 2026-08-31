@@ -99,4 +99,13 @@ class H(BaseHTTPRequestHandler):
 
 
 if __name__ == '__main__':
+    # Exit ~2 min after the desktop app closes so the loaded model's RAM is
+    # released instead of leaking a hidden python process (see engine_watchdog).
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    try:
+        from engine_watchdog import start_parent_watchdog
+        start_parent_watchdog('stt')
+    except Exception as _e:  # noqa: BLE001 - never block startup on the watchdog
+        print(f'[stt] watchdog unavailable: {_e}', flush=True)
+
     ThreadingHTTPServer(('127.0.0.1', PORT), H).serve_forever()

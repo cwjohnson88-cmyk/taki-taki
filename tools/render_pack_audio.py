@@ -24,6 +24,16 @@ import wave
 import base64
 import urllib.request
 
+# A LOG LINE MUST NEVER KILL A RENDER. Windows' console defaults to cp1252, so
+# printing a Romanian 'ă' inside an error message raised UnicodeEncodeError and
+# aborted the whole run mid-language — 14 clips were lost to a print statement,
+# and the summary still said the earlier languages were fine, so it looked clean.
+for _s in (sys.stdout, sys.stderr):
+    try:
+        _s.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
+
 GENDERS = ["m", "f"]
 RATE = "1.0"
 MIN_PEAK = 1500          # below this = degraded/silent synth -> retry
@@ -40,7 +50,12 @@ LANGS = {"th": ("th", "th-TH"), "ru": ("ru", "ru-RU"), "es-MX": ("es", "es-US"),
          "no": ("no", "nb-NO"), "da": ("da", "da-DK"),
          "fi": ("fi", "fi-FI"), "uk": ("uk", "uk-UA"), "cs": ("cs", "cs-CZ"),
          "ms": ("ms", "ms-MY"), "ur": ("ur", "ur-IN"), "sw": ("sw", "sw-KE"),
-         "he": ("he", "he-IL"), "el": ("el", "el-GR"), "bn": ("bn", "bn-IN")}
+         "he": ("he", "he-IL"), "el": ("el", "el-GR"), "bn": ("bn", "bn-IN"),
+         # 2026-07 expansion. fa + km are deliberately ABSENT: Google Cloud has
+         # no voice for either, so their flashcards fall back to the on-device
+         # MMS voice at runtime instead of pre-rendered clips.
+         "ro": ("ro", "ro-RO"), "pa": ("pa", "pa-IN"),
+         "ta": ("ta", "ta-IN"), "yue": ("yue", "yue-HK")}
 # Force ONE voice tier for a language (consistency). Default = Chirp3-HD (newest,
 # most uniform). Empty = no override.
 PREFER_TIER = {}
@@ -49,7 +64,10 @@ PREFER_TIER = {}
 # on ONE consistent Chirp3-HD voice instead of mixing in a 2nd voice.
 DOUBLE_TRIM = {"ru": {"а", "и", "ы", "э"},
                # Letter-names Chirp3-HD renders near-silent when very short.
-               "fr": {"a", "qu", "ka"},
+               # "meuf" is a WORD, not a letter — measured peak 102 plain vs
+               # 22040 doubled-and-trimmed. Short slang words hit the same
+               # under-voicing as bare letters, so they belong here too.
+               "fr": {"a", "qu", "ka", "meuf"},
                "it": {"a", "e", "ti"},
                "pt": {"á", "bê", "cá", "quê"},
                "de": {"e"},
@@ -68,7 +86,12 @@ DOUBLE_TRIM = {"ru": {"а", "и", "ы", "э"},
                "vi": {"a"},
                "ko": {"아", "음"},
                "ja": {"い", "く", "き"},
-               "hi": {"अ", "आ", "ह", "हाँ"}}
+               "hi": {"अ", "आ", "ह", "हाँ"},
+               # Romanian shipped with NO entry here — every other Latin-script
+               # language lists its bare letters and this table was simply never
+               # updated when ro was added, so its alphabet cards synth silent.
+               "ro": {"a", "ă", "țe"},
+               "ta": {"e"}}
 # Synthesize a louder phonetic spelling but FILE it under the real text's hash, for
 # letters a voice renders near-silent even when doubled (e.g. French "e" = a faint schwa).
 PHONETIC = {"fr": {"e": "euh"},

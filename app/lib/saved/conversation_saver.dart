@@ -8,7 +8,8 @@ library;
 
 import 'package:flutter/material.dart';
 
-import '../brand.dart';
+import '../taki.dart';
+import '../i18n/i18n.dart';
 import 'saved_store.dart';
 
 const List<String> _kMonths = <String>[
@@ -89,7 +90,7 @@ Future<(String, String)?> promptConversationDetails(
   List<String> recent = const <String>[],
   String name = '',
   String notes = '',
-  String dialogTitle = 'Save conversation',
+  String? dialogTitle,
 }) {
   final TextEditingController nameCtl = TextEditingController(text: name);
   final TextEditingController notesCtl = TextEditingController(text: notes);
@@ -99,18 +100,18 @@ Future<(String, String)?> promptConversationDetails(
     builder: (BuildContext ctx) => StatefulBuilder(
       builder: (BuildContext ctx, void Function(void Function()) setLocal) {
         OutlineInputBorder border(Color c, double w) => OutlineInputBorder(
-              borderRadius: BorderRadius.circular(K.rBox),
+              borderRadius: BorderRadius.circular(T.rCard),
               borderSide: BorderSide(color: c, width: w),
             );
         return AlertDialog(
-          backgroundColor: K.cream,
+          backgroundColor: T.surface,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(K.rBox),
-            side: const BorderSide(color: K.gold, width: K.boxBorder),
+            borderRadius: BorderRadius.circular(T.rCard),
+            side: const BorderSide(color: T.indigo, width: 1.5),
           ),
-          title: Text(dialogTitle,
+          title: Text(dialogTitle ?? tr('cs_saveConversation'),
               style:
-                  const TextStyle(color: K.navy, fontWeight: FontWeight.w700)),
+                  TextStyle(color: T.text, fontWeight: FontWeight.w700)),
           content: SingleChildScrollView(
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -119,21 +120,21 @@ Future<(String, String)?> promptConversationDetails(
                 if (dateMs != null) ...[
                   Text(formatSavedDate(dateMs),
                       style:
-                          const TextStyle(color: K.navyMuted, fontSize: 13)),
+                          TextStyle(color: T.subtext, fontSize: 13)),
                   const SizedBox(height: 14),
                 ],
                 TextField(
                   controller: nameCtl,
                   autofocus: name.isEmpty,
                   textCapitalization: TextCapitalization.words,
-                  style: const TextStyle(color: K.navy),
-                  decoration: const InputDecoration(
-                    labelText: 'Who you talked with (optional)',
-                    labelStyle: TextStyle(color: K.navyMuted),
+                  style: TextStyle(color: T.text),
+                  decoration: InputDecoration(
+                    labelText: tr('cs_who'),
+                    labelStyle: TextStyle(color: T.subtext),
                     enabledBorder: UnderlineInputBorder(
-                        borderSide: BorderSide(color: K.gold)),
+                        borderSide: BorderSide(color: T.indigo)),
                     focusedBorder: UnderlineInputBorder(
-                        borderSide: BorderSide(color: K.blue, width: 2)),
+                        borderSide: BorderSide(color: T.indigo, width: 2)),
                   ),
                 ),
                 if (recent.isNotEmpty) ...[
@@ -144,12 +145,12 @@ Future<(String, String)?> promptConversationDetails(
                     children: recent
                         .map((String n) => ActionChip(
                               label: Text(n,
-                                  style: const TextStyle(
-                                      color: K.navy, fontSize: 13)),
+                                  style: TextStyle(
+                                      color: T.text, fontSize: 13)),
                               backgroundColor: Colors.transparent,
                               shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(K.rPill),
-                                side: const BorderSide(color: K.gold),
+                                borderRadius: BorderRadius.circular(T.rTile),
+                                side: const BorderSide(color: T.indigo),
                               ),
                               onPressed: () =>
                                   setLocal(() => nameCtl.text = n),
@@ -162,30 +163,29 @@ Future<(String, String)?> promptConversationDetails(
                 Theme(
                   data: Theme.of(ctx).copyWith(
                       dividerColor: Colors.transparent,
-                      unselectedWidgetColor: K.navyMuted,
+                      unselectedWidgetColor: T.subtext,
                       colorScheme: Theme.of(ctx)
                           .colorScheme
-                          .copyWith(primary: K.navy)),
+                          .copyWith(primary: T.text)),
                   child: ExpansionTile(
                     initiallyExpanded: notesOpen,
                     tilePadding: EdgeInsets.zero,
                     childrenPadding: const EdgeInsets.only(bottom: 8),
-                    iconColor: K.navy,
-                    collapsedIconColor: K.navyMuted,
-                    title: const Text('Add notes (where, context, about them)',
-                        style: TextStyle(color: K.navyMuted, fontSize: 14)),
+                    iconColor: T.text,
+                    collapsedIconColor: T.subtext,
+                    title: Text(tr('cs_notes'),
+                        style: TextStyle(color: T.subtext, fontSize: 14)),
                     children: [
                       TextField(
                         controller: notesCtl,
                         maxLines: 3,
                         textCapitalization: TextCapitalization.sentences,
-                        style: const TextStyle(color: K.navy),
+                        style: TextStyle(color: T.text),
                         decoration: InputDecoration(
                           hintText: 'e.g. Met at the market in Chiang Mai…',
-                          hintStyle:
-                              const TextStyle(color: K.creamMuted, fontSize: 13),
-                          enabledBorder: border(K.gold, 1),
-                          focusedBorder: border(K.blue, 2),
+                          hintStyle: TextStyle(color: T.subtext, fontSize: 13),
+                          enabledBorder: border(T.indigo, 1),
+                          focusedBorder: border(T.indigo, 2),
                         ),
                       ),
                     ],
@@ -197,14 +197,13 @@ Future<(String, String)?> promptConversationDetails(
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(ctx),
-              child:
-                  const Text('Cancel', style: TextStyle(color: K.navyMuted)),
+              child: Text(tr('cancel'), style: TextStyle(color: T.subtext)),
             ),
             TextButton(
               onPressed: () => Navigator.pop(
                   ctx, (nameCtl.text.trim(), notesCtl.text.trim())),
-              child: const Text('Save',
-                  style: TextStyle(color: K.blue, fontWeight: FontWeight.w700)),
+              child: Text(tr('cs_save'),
+                  style: TextStyle(color: T.indigo, fontWeight: FontWeight.w700)),
             ),
           ],
         );

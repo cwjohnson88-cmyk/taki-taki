@@ -23,6 +23,20 @@ import '../preparable.dart';
 import '../translator.dart';
 import 'madlad_translator.dart';
 
+/// Thrown when a language has NO on-device ML Kit model, so the offline path
+/// simply cannot serve it (Khmer, Punjabi and Cantonese today). Cloud MT still
+/// covers these — this means "needs a connection", not "unsupported by the app".
+/// Typed so callers can show that instead of a raw ArgumentError.
+class OfflineMtUnsupported implements Exception {
+  const OfflineMtUnsupported(this.code);
+
+  /// The app language code (not the ML Kit code) so the UI can name it.
+  final String code;
+
+  @override
+  String toString() => 'No on-device translation model for "$code"';
+}
+
 class OfflineTranslator implements Translator, Preparable {
   /// Desktop has no ML Kit — offline translation is the local MADLAD engine
   /// instead. Routing here keeps every call site (all the Hybrid stacks)
@@ -130,10 +144,30 @@ class OfflineTranslator implements Translator, Preparable {
   /// Map our [LangCode] to ML Kit's enum: registry → MT base code → enum.
   /// Regional variants (e.g. es-MX) resolve through their shared mtCode (es).
   TranslateLanguage _resolve(LangCode code) {
+    final TranslateLanguage? l = _mlKitFor(code);
+    if (l == null) throw OfflineMtUnsupported(code);
+    return l;
+  }
+
+  /// ML Kit's enum for [code], or null when it has no on-device model.
+  static TranslateLanguage? _mlKitFor(LangCode code) {
     final String mt = languageFor(code).mtCode;
     for (final TranslateLanguage l in TranslateLanguage.values) {
       if (l.bcpCode == mt) return l;
     }
-    throw ArgumentError('Unsupported offline MT language: $code (mt=$mt)');
+    return null;
   }
+
+  /// Whether ML Kit ships an on-device model for [code]. Pure lookup, no
+  /// platform check — false for Khmer/Punjabi/Cantonese. Prefer
+  /// [supportsOffline] at call sites; this exists so the mapping itself stays
+  /// testable on a desktop test host (where [supportsOffline] is always true).
+  static bool hasOnDeviceModel(LangCode code) => _mlKitFor(code) != null;
+
+  /// Whether this language can be translated WITHOUT a connection ON THIS
+  /// PLATFORM. The UI uses it to say "needs internet" up front instead of
+  /// failing mid-conversation. Desktop runs MADLAD rather than ML Kit, and that
+  /// covers every language we ship.
+  static bool supportsOffline(LangCode code) =>
+      _isDesktop || hasOnDeviceModel(code);
 }

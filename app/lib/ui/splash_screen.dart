@@ -9,6 +9,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../i18n/i18n.dart';
+import '../languages.dart';
 import '../taki.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -63,11 +64,23 @@ class _SplashScreenState extends State<SplashScreen>
   @override
   void initState() {
     super.initState();
-    // Start the 3s hold only once the splash is actually on screen, so it's a
-    // full three seconds of the branded splash (not counting the OS launch frame).
+    // Start the hold only once the splash is actually on screen, so it's a full
+    // three seconds of the branded splash (not counting the OS launch frame).
+    // It was set to 5s while the doc comment (and main.dart) both said 3 —
+    // five seconds of brand on EVERY cold launch is a lot to ask of someone who
+    // just wants to ask for directions. Tap anywhere to skip (see _skip).
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      _timer = Timer(const Duration(seconds: 5), widget.onDone);
+      _timer = Timer(const Duration(seconds: 3), _skip);
     });
+  }
+
+  /// Advance once — guarded so a tap and the timer can't both fire onDone.
+  bool _done = false;
+  void _skip() {
+    if (_done) return;
+    _done = true;
+    _timer?.cancel();
+    widget.onDone();
   }
 
   @override
@@ -100,7 +113,12 @@ class _SplashScreenState extends State<SplashScreen>
       // Matches the boot frame + native launch window exactly — the gradient
       // fades in OVER this, so launch reads as one continuous dark surface.
       backgroundColor: const Color(0xFF0F1226),
-      body: FadeTransition(
+      // Tap anywhere to skip the brand moment (opaque so taps on the dark
+      // background register, not just on the artwork).
+      body: GestureDetector(
+        onTap: _skip,
+        behavior: HitTestBehavior.opaque,
+        child: FadeTransition(
         opacity: _bgIn,
         child: Container(
           decoration: const BoxDecoration(
@@ -183,7 +201,9 @@ class _SplashScreenState extends State<SplashScreen>
                               ),
                             ),
                             child: Text(
-                              '33',
+                              // Derived, never hardcoded — this read "33" for
+                              // four languages after the registry grew to 37.
+                              '${kSupportedLanguages.length}',
                               style: TextStyle(
                                 fontFamily: 'Manrope',
                                 fontSize: 12,
@@ -212,6 +232,7 @@ class _SplashScreenState extends State<SplashScreen>
             ),
           ),
         ),
+      ),
       ),
     );
   }

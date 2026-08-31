@@ -211,7 +211,13 @@ wiring), (3) custom fine-tuned Thai model = future, needs the dataset first. HF 
 Business edition in progress (plan: memory project_taki_desktop_pro). Working today:
 `flutter build windows --release` (needs `nuget.exe` on PATH; bundle lands in
 `build/windows/x64/plugin_install/` — copy over `runner/Release/`; that redirect works
-around whisper_ggml_plus's ggml install()ing to Program Files). Desktop hosts Phone Link
+around whisper_ggml_plus's ggml install()ing to Program Files).
+⚠️ DEPLOY GOTCHA (cost hours once): the real Dart code is `plugin_install/data/app.so`.
+You MUST copy the WHOLE bundle INCLUDING the `data/` folder — `cp -rf plugin_install/*
+runner/Release/`. A plain `cp plugin_install/*` (no `-r`) silently SKIPS `data/`, so the
+app keeps running STALE Dart from `runner/Release/data/app.so` and NONE of your changes
+take effect (you'll debug ghosts). Just run `app/build_windows.sh` — it builds + stages
+correctly and prints the two `app.so` timestamps so you can confirm they match. Desktop hosts Phone Link
 over the LAN via `LanPeerLink` (pure dart:io TCP + UDP beacon :47810, no plugins;
 `CompositePeerLink` lets phones see Nearby phones AND computers in one list). Desktop
 advertises as the machine hostname; `TAKI_AUTOHOST=1` auto-opens hosting (test hook).

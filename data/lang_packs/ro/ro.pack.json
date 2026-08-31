@@ -1,0 +1,1544 @@
+{
+  "code": "ro",
+  "name": "Romanian",
+  "nativeName": "Română",
+  "script": "latin",
+  "mtCode": "ro",
+  "version": 1,
+  "pronLabel": "Sounds",
+  "grammarLabel": "Grammar",
+  "audio": true,
+  "needsReview": false,
+  "asr": {},
+  "phrasebook": [],
+  "survival": [],
+  "numbers": [
+    {
+      "v": 0,
+      "w": "zero",
+      "pron": "ZEH-ro"
+    },
+    {
+      "v": 1,
+      "w": "unu",
+      "pron": "OO-noo"
+    },
+    {
+      "v": 2,
+      "w": "doi",
+      "pron": "doy"
+    },
+    {
+      "v": 3,
+      "w": "trei",
+      "pron": "tray"
+    },
+    {
+      "v": 4,
+      "w": "patru",
+      "pron": "PA-troo"
+    },
+    {
+      "v": 5,
+      "w": "cinci",
+      "pron": "cheench"
+    },
+    {
+      "v": 6,
+      "w": "șase",
+      "pron": "SHA-seh"
+    },
+    {
+      "v": 7,
+      "w": "șapte",
+      "pron": "SHAP-teh"
+    },
+    {
+      "v": 8,
+      "w": "opt",
+      "pron": "opt"
+    },
+    {
+      "v": 9,
+      "w": "nouă",
+      "pron": "NO-uh"
+    },
+    {
+      "v": 10,
+      "w": "zece",
+      "pron": "ZEH-cheh"
+    },
+    {
+      "v": 11,
+      "w": "unsprezece",
+      "pron": "OON-spreh-zeh-cheh"
+    },
+    {
+      "v": 12,
+      "w": "doisprezece",
+      "pron": "DOY-spreh-zeh-cheh"
+    },
+    {
+      "v": 13,
+      "w": "treisprezece",
+      "pron": "TRAY-spreh-zeh-cheh"
+    },
+    {
+      "v": 14,
+      "w": "paisprezece",
+      "pron": "PIE-spreh-zeh-cheh"
+    },
+    {
+      "v": 15,
+      "w": "cincisprezece",
+      "pron": "CHEENCH-spreh-zeh-cheh"
+    },
+    {
+      "v": 16,
+      "w": "șaisprezece",
+      "pron": "SHY-spreh-zeh-cheh"
+    },
+    {
+      "v": 17,
+      "w": "șaptesprezece",
+      "pron": "SHAP-teh-spreh-zeh-cheh"
+    },
+    {
+      "v": 18,
+      "w": "optsprezece",
+      "pron": "OPT-spreh-zeh-cheh"
+    },
+    {
+      "v": 19,
+      "w": "nouăsprezece",
+      "pron": "NO-uh-spreh-zeh-cheh"
+    },
+    {
+      "v": 20,
+      "w": "douăzeci",
+      "pron": "DOH-uh-zech"
+    },
+    {
+      "v": 30,
+      "w": "treizeci",
+      "pron": "TRAY-zech"
+    },
+    {
+      "v": 40,
+      "w": "patruzeci",
+      "pron": "PA-troo-zech"
+    },
+    {
+      "v": 50,
+      "w": "cincizeci",
+      "pron": "CHEENCH-zech"
+    },
+    {
+      "v": 60,
+      "w": "șaizeci",
+      "pron": "SHY-zech"
+    },
+    {
+      "v": 70,
+      "w": "șaptezeci",
+      "pron": "SHAP-teh-zech"
+    },
+    {
+      "v": 80,
+      "w": "optzeci",
+      "pron": "OPT-zech"
+    },
+    {
+      "v": 90,
+      "w": "nouăzeci",
+      "pron": "NO-uh-zech"
+    },
+    {
+      "v": 100,
+      "w": "o sută",
+      "pron": "o SOO-tuh"
+    },
+    {
+      "v": 1000,
+      "w": "o mie",
+      "pron": "o MEE-eh"
+    },
+    {
+      "v": 1000000,
+      "w": "un milion",
+      "pron": "oon mee-lee-ON"
+    }
+  ],
+  "alphabet": [
+    {
+      "c": "A a",
+      "name": "a",
+      "pron": "ah",
+      "snd": "ah",
+      "ex": {
+        "w": "apă",
+        "m": "water"
+      }
+    },
+    {
+      "c": "Ă ă",
+      "name": "ă",
+      "pron": "uh",
+      "snd": "uh (schwa)",
+      "ex": {
+        "w": "măr",
+        "m": "apple"
+      }
+    },
+    {
+      "c": "Â â",
+      "name": "â din a",
+      "pron": "ih",
+      "snd": "ih (central)",
+      "ex": {
+        "w": "român",
+        "m": "Romanian"
+      }
+    },
+    {
+      "c": "B b",
+      "name": "be",
+      "pron": "beh",
+      "snd": "b",
+      "ex": {
+        "w": "bere",
+        "m": "beer"
+      }
+    },
+    {
+      "c": "C c",
+      "name": "ce",
+      "pron": "cheh",
+      "snd": "k / ch",
+      "ex": {
+        "w": "casă",
+        "m": "house"
+      }
+    },
+    {
+      "c": "D d",
+      "name": "de",
+      "pron": "deh",
+      "snd": "d",
+      "ex": {
+        "w": "doi",
+        "m": "two"
+      }
+    },
+    {
+      "c": "E e",
+      "name": "e",
+      "pron": "eh",
+      "snd": "eh / yeh",
+      "ex": {
+        "w": "elev",
+        "m": "pupil"
+      }
+    },
+    {
+      "c": "F f",
+      "name": "fe",
+      "pron": "feh",
+      "snd": "f",
+      "ex": {
+        "w": "floare",
+        "m": "flower"
+      }
+    },
+    {
+      "c": "G g",
+      "name": "ge",
+      "pron": "jeh",
+      "snd": "g / j",
+      "ex": {
+        "w": "gară",
+        "m": "station"
+      }
+    },
+    {
+      "c": "H h",
+      "name": "haș",
+      "pron": "hash",
+      "snd": "h",
+      "ex": {
+        "w": "hotel",
+        "m": "hotel"
+      }
+    },
+    {
+      "c": "I i",
+      "name": "i",
+      "pron": "ee",
+      "snd": "ee",
+      "ex": {
+        "w": "inimă",
+        "m": "heart"
+      }
+    },
+    {
+      "c": "Î î",
+      "name": "î din i",
+      "pron": "ih",
+      "snd": "ih (central)",
+      "ex": {
+        "w": "în",
+        "m": "in"
+      }
+    },
+    {
+      "c": "J j",
+      "name": "je",
+      "pron": "zheh",
+      "snd": "zh",
+      "ex": {
+        "w": "jos",
+        "m": "down"
+      }
+    },
+    {
+      "c": "K k",
+      "name": "ca",
+      "pron": "ka",
+      "snd": "k",
+      "ex": {
+        "w": "kilogram",
+        "m": "kilogram"
+      }
+    },
+    {
+      "c": "L l",
+      "name": "le",
+      "pron": "leh",
+      "snd": "l",
+      "ex": {
+        "w": "lapte",
+        "m": "milk"
+      }
+    },
+    {
+      "c": "M m",
+      "name": "me",
+      "pron": "meh",
+      "snd": "m",
+      "ex": {
+        "w": "mare",
+        "m": "sea"
+      }
+    },
+    {
+      "c": "N n",
+      "name": "ne",
+      "pron": "neh",
+      "snd": "n",
+      "ex": {
+        "w": "nu",
+        "m": "no"
+      }
+    },
+    {
+      "c": "O o",
+      "name": "o",
+      "pron": "oh",
+      "snd": "oh",
+      "ex": {
+        "w": "om",
+        "m": "man"
+      }
+    },
+    {
+      "c": "P p",
+      "name": "pe",
+      "pron": "peh",
+      "snd": "p",
+      "ex": {
+        "w": "pâine",
+        "m": "bread"
+      }
+    },
+    {
+      "c": "Q q",
+      "name": "chiu",
+      "pron": "kyoo",
+      "snd": "k",
+      "ex": {
+        "w": "quasar",
+        "m": "quasar"
+      }
+    },
+    {
+      "c": "R r",
+      "name": "er",
+      "pron": "err",
+      "snd": "rolled r",
+      "ex": {
+        "w": "roșu",
+        "m": "red"
+      }
+    },
+    {
+      "c": "S s",
+      "name": "se",
+      "pron": "seh",
+      "snd": "s",
+      "ex": {
+        "w": "soare",
+        "m": "sun"
+      }
+    },
+    {
+      "c": "Ș ș",
+      "name": "șe",
+      "pron": "sheh",
+      "snd": "sh",
+      "ex": {
+        "w": "șapte",
+        "m": "seven"
+      }
+    },
+    {
+      "c": "T t",
+      "name": "te",
+      "pron": "teh",
+      "snd": "t",
+      "ex": {
+        "w": "trei",
+        "m": "three"
+      }
+    },
+    {
+      "c": "Ț ț",
+      "name": "țe",
+      "pron": "tseh",
+      "snd": "ts",
+      "ex": {
+        "w": "țară",
+        "m": "country"
+      }
+    },
+    {
+      "c": "U u",
+      "name": "u",
+      "pron": "oo",
+      "snd": "oo",
+      "ex": {
+        "w": "unu",
+        "m": "one"
+      }
+    },
+    {
+      "c": "V v",
+      "name": "ve",
+      "pron": "veh",
+      "snd": "v",
+      "ex": {
+        "w": "vin",
+        "m": "wine"
+      }
+    },
+    {
+      "c": "W w",
+      "name": "dublu ve",
+      "pron": "DOO-bloo veh",
+      "snd": "v / w",
+      "ex": {
+        "w": "watt",
+        "m": "watt"
+      }
+    },
+    {
+      "c": "X x",
+      "name": "ics",
+      "pron": "eeks",
+      "snd": "ks",
+      "ex": {
+        "w": "taxi",
+        "m": "taxi"
+      }
+    },
+    {
+      "c": "Y y",
+      "name": "igrec",
+      "pron": "EE-grek",
+      "snd": "ee / y",
+      "ex": {
+        "w": "yoga",
+        "m": "yoga"
+      }
+    },
+    {
+      "c": "Z z",
+      "name": "ze",
+      "pron": "zeh",
+      "snd": "z",
+      "ex": {
+        "w": "zece",
+        "m": "ten"
+      }
+    }
+  ],
+  "vocab": [
+    {
+      "deck": "Food & drink",
+      "en": "water",
+      "t": "apă",
+      "pron": "AH-puh",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "coffee",
+      "t": "cafea",
+      "pron": "ka-FYA",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "tea",
+      "t": "ceai",
+      "pron": "chai",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "beer",
+      "t": "bere",
+      "pron": "BEH-reh",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "chicken",
+      "t": "pui",
+      "pron": "pooy",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "meat",
+      "t": "carne",
+      "pron": "KAR-neh",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "bread",
+      "t": "pâine",
+      "pron": "PUH-ee-neh",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "rice (cooked)",
+      "t": "orez",
+      "pron": "o-REZ",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "egg",
+      "t": "ou",
+      "pron": "oh",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "noodle soup",
+      "t": "supă cu tăiței",
+      "pron": "SOO-puh koo tuh-ee-TSAY",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "milk",
+      "t": "lapte",
+      "pron": "LAP-teh",
+      "ex": ""
+    },
+    {
+      "deck": "Food & drink",
+      "en": "fish",
+      "t": "pește",
+      "pron": "PESH-teh",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "where?",
+      "t": "unde?",
+      "pron": "OON-deh",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "bathroom",
+      "t": "toaletă",
+      "pron": "twa-LEH-tuh",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "street",
+      "t": "stradă",
+      "pron": "STRA-duh",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "bus",
+      "t": "autobuz",
+      "pron": "ow-to-BOOZ",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "train",
+      "t": "tren",
+      "pron": "tren",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "ticket",
+      "t": "bilet",
+      "pron": "bee-LET",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "airport",
+      "t": "aeroport",
+      "pron": "a-eh-ro-PORT",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "hotel",
+      "t": "hotel",
+      "pron": "ho-TEL",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "left",
+      "t": "stânga",
+      "pron": "STUHN-ga",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "right",
+      "t": "dreapta",
+      "pron": "DRYAP-ta",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "here",
+      "t": "aici",
+      "pron": "ah-EECH",
+      "ex": ""
+    },
+    {
+      "deck": "Getting around",
+      "en": "there",
+      "t": "acolo",
+      "pron": "a-KO-lo",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "today",
+      "t": "azi",
+      "pron": "az",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "tomorrow",
+      "t": "mâine",
+      "pron": "MUH-ee-neh",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "yesterday",
+      "t": "ieri",
+      "pron": "yer",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "now",
+      "t": "acum",
+      "pron": "a-KOOM",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "day",
+      "t": "zi",
+      "pron": "zee",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "night",
+      "t": "noapte",
+      "pron": "NWAP-teh",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "morning",
+      "t": "dimineață",
+      "pron": "dee-mee-NYA-tsuh",
+      "ex": ""
+    },
+    {
+      "deck": "Time",
+      "en": "evening",
+      "t": "seară",
+      "pron": "SYA-ruh",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to eat",
+      "t": "a mânca",
+      "pron": "a muhn-KA",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to drink",
+      "t": "a bea",
+      "pron": "a BYA",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to go",
+      "t": "a merge",
+      "pron": "a MER-jeh",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to come",
+      "t": "a veni",
+      "pron": "a veh-NEE",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to want",
+      "t": "a vrea",
+      "pron": "a VRYA",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to have",
+      "t": "a avea",
+      "pron": "a a-VYA",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to speak",
+      "t": "a vorbi",
+      "pron": "a vor-BEE",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to see",
+      "t": "a vedea",
+      "pron": "a veh-DYA",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to buy",
+      "t": "a cumpăra",
+      "pron": "a koom-puh-RA",
+      "ex": ""
+    },
+    {
+      "deck": "Common verbs",
+      "en": "to know",
+      "t": "a ști",
+      "pron": "a shtee",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "banana",
+      "t": "banană",
+      "pron": "ba-NA-nuh",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "apple",
+      "t": "măr",
+      "pron": "muhr",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "orange",
+      "t": "portocală",
+      "pron": "por-to-KA-luh",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "strawberry",
+      "t": "căpșună",
+      "pron": "kuhp-SHOO-nuh",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "watermelon",
+      "t": "pepene roșu",
+      "pron": "PEH-peh-neh RO-shoo",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "mango",
+      "t": "mango",
+      "pron": "MAN-go",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "grape",
+      "t": "strugure",
+      "pron": "STROO-goo-reh",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "pineapple",
+      "t": "ananas",
+      "pron": "a-na-NAS",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "lime",
+      "t": "lămâie verde",
+      "pron": "luh-MUH-yeh VER-deh",
+      "ex": ""
+    },
+    {
+      "deck": "Fruit",
+      "en": "coconut",
+      "t": "nucă de cocos",
+      "pron": "NOO-kuh deh KO-kos",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "dog",
+      "t": "câine",
+      "pron": "KUH-ee-neh",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "cat",
+      "t": "pisică",
+      "pron": "pee-SEE-kuh",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "bird",
+      "t": "pasăre",
+      "pron": "PA-suh-reh",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "fish",
+      "t": "pește",
+      "pron": "PESH-teh",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "horse",
+      "t": "cal",
+      "pron": "kal",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "cow",
+      "t": "vacă",
+      "pron": "VA-kuh",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "chicken",
+      "t": "găină",
+      "pron": "guh-EE-nuh",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "pig",
+      "t": "porc",
+      "pron": "pork",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "snake",
+      "t": "șarpe",
+      "pron": "SHAR-peh",
+      "ex": ""
+    },
+    {
+      "deck": "Animals",
+      "en": "buffalo",
+      "t": "bivol",
+      "pron": "BEE-vol",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "hospital",
+      "t": "spital",
+      "pron": "spee-TAL",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "police station",
+      "t": "secție de poliție",
+      "pron": "SEK-tsee-eh deh po-LEE-tsee-eh",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "pharmacy",
+      "t": "farmacie",
+      "pron": "far-ma-CHEE-eh",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "bank",
+      "t": "bancă",
+      "pron": "BAN-kuh",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "market",
+      "t": "piață",
+      "pron": "PYA-tsuh",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "park",
+      "t": "parc",
+      "pron": "park",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "temple",
+      "t": "templu",
+      "pron": "TEM-ploo",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "restaurant",
+      "t": "restaurant",
+      "pron": "res-tow-RANT",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "beach",
+      "t": "plajă",
+      "pron": "PLA-zhuh",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "supermarket",
+      "t": "supermarket",
+      "pron": "soo-per-MAR-ket",
+      "ex": ""
+    },
+    {
+      "deck": "Places",
+      "en": "embassy",
+      "t": "ambasadă",
+      "pron": "am-ba-SA-duh",
+      "ex": ""
+    },
+    {
+      "deck": "Slang",
+      "en": "awesome / cool",
+      "t": "mișto",
+      "pron": "MEESH-to",
+      "ex": "E mișto!"
+    },
+    {
+      "deck": "Slang",
+      "en": "solid / great",
+      "t": "beton",
+      "pron": "beh-TON",
+      "ex": "E beton!"
+    },
+    {
+      "deck": "Slang",
+      "en": "dude / bro",
+      "t": "frate",
+      "pron": "FRA-teh",
+      "ex": "Frate, hai!"
+    },
+    {
+      "deck": "Slang",
+      "en": "really / very (intensifier)",
+      "t": "tare",
+      "pron": "TA-reh",
+      "ex": "tare de tot"
+    },
+    {
+      "deck": "Slang",
+      "en": "lame / crap",
+      "t": "nașpa",
+      "pron": "NASH-pa",
+      "ex": "E nașpa."
+    },
+    {
+      "deck": "Slang",
+      "en": "money (cash)",
+      "t": "biștari",
+      "pron": "beesh-TAR",
+      "ex": "N-am biștari."
+    },
+    {
+      "deck": "Slang",
+      "en": "guy / dude",
+      "t": "gagiu",
+      "pron": "ga-JOO",
+      "ex": "un gagiu"
+    },
+    {
+      "deck": "Slang",
+      "en": "girl / chick",
+      "t": "gagică",
+      "pron": "ga-JEE-kuh",
+      "ex": "o gagică"
+    },
+    {
+      "deck": "Slang",
+      "en": "take it easy / chill",
+      "t": "lejer",
+      "pron": "leh-ZHER",
+      "ex": "Stai lejer."
+    },
+    {
+      "deck": "Slang",
+      "en": "crazy",
+      "t": "nebun",
+      "pron": "neh-BOON",
+      "ex": "Ești nebun?"
+    },
+    {
+      "deck": "Slang",
+      "en": "drop it / forget it",
+      "t": "las-o baltă",
+      "pron": "LA-so BAL-tuh",
+      "ex": "Las-o baltă."
+    },
+    {
+      "deck": "Slang",
+      "en": "cheers / bye (casual)",
+      "t": "salut",
+      "pron": "sa-LOOT",
+      "ex": "Salut!"
+    }
+  ],
+  "culture": [
+    {
+      "topic": "Greetings",
+      "tip": "A firm handshake with eye contact is standard. 'Bună ziua' (good day) is the polite all-purpose greeting; 'Salut' or 'Bună' is casual among friends."
+    },
+    {
+      "topic": "Hospitality",
+      "tip": "Romanians are very hospitable. Guests are offered food and drink — often 'țuică' (plum brandy) — and it is polite to accept at least a little."
+    },
+    {
+      "topic": "Remove your shoes",
+      "tip": "Take your shoes off when entering someone's home; hosts usually offer slippers ('papuci')."
+    },
+    {
+      "topic": "Name days",
+      "tip": "Besides birthdays, Romanians celebrate their 'name day' (ziua numelui) — the feast of the saint they are named after, like Ion or Maria."
+    },
+    {
+      "topic": "Toasting",
+      "tip": "Say 'Noroc!' (luck) or 'Sănătate!' (health) when clinking glasses, and make eye contact while you drink."
+    },
+    {
+      "topic": "Bread and salt",
+      "tip": "Welcoming an honored guest with bread and salt is a traditional gesture of respect and friendship."
+    },
+    {
+      "topic": "Orthodox traditions",
+      "tip": "Most Romanians are Orthodox Christian. Easter and Christmas are major family holidays; dress modestly when visiting churches or monasteries."
+    },
+    {
+      "topic": "Tipping",
+      "tip": "Tipping about 10% in restaurants is normal and appreciated; round up for taxis and small services."
+    }
+  ],
+  "pronunciation": [
+    {
+      "sound": "ă",
+      "desc": "A schwa — the neutral 'uh' sound, like the 'a' in English 'about'.",
+      "ex": "masă",
+      "exPron": "MA-suh"
+    },
+    {
+      "sound": "â and î",
+      "desc": "The same central vowel (written â inside words, î at the edges). Say 'ee' but pull your tongue back — like the Russian ы. No English equivalent.",
+      "ex": "în",
+      "exPron": "ihn"
+    },
+    {
+      "sound": "c before e or i",
+      "desc": "Sounds like 'ch' in 'church'. Elsewhere c is a hard 'k'.",
+      "ex": "cinci",
+      "exPron": "cheench"
+    },
+    {
+      "sound": "g before e or i",
+      "desc": "Sounds like 'g' in 'gem' (a soft j). Elsewhere g is a hard 'g'.",
+      "ex": "ger",
+      "exPron": "jer"
+    },
+    {
+      "sound": "ch and gh",
+      "desc": "'ch' is a hard 'k' and 'gh' is a hard 'g', used before e/i to keep the hard sound.",
+      "ex": "cheie",
+      "exPron": "KEH-yeh"
+    },
+    {
+      "sound": "ș",
+      "desc": "Written with a comma-below, sounds like English 'sh'.",
+      "ex": "șapte",
+      "exPron": "SHAP-teh"
+    },
+    {
+      "sound": "ț",
+      "desc": "Written with a comma-below, sounds like the 'ts' in 'cats'.",
+      "ex": "țară",
+      "exPron": "TSA-ruh"
+    },
+    {
+      "sound": "Rolled r",
+      "desc": "r is tapped or trilled with the tip of the tongue, as in Italian or Spanish.",
+      "ex": "roșu",
+      "exPron": "RO-shoo"
+    },
+    {
+      "sound": "e at the start",
+      "desc": "At the start of a few common words (eu, este, el) e is pronounced 'ye'.",
+      "ex": "eu",
+      "exPron": "yeh-oo"
+    },
+    {
+      "sound": "Every letter is said",
+      "desc": "Romanian spelling is highly phonetic — pronounce every letter, and stress can fall on different syllables.",
+      "ex": "aeroport",
+      "exPron": "a-eh-ro-PORT"
+    }
+  ],
+  "classifiers": [],
+  "grammar": [
+    {
+      "topic": "A Romance language",
+      "detail": "Romanian is a Romance language descended from Latin — the only one in Eastern Europe. Much vocabulary looks familiar to Italian/Spanish speakers.",
+      "ex": "noapte bună",
+      "exPron": "NWAP-teh BOO-nuh"
+    },
+    {
+      "topic": "Definite article is a suffix",
+      "detail": "Unlike English 'the', the definite article attaches to the END of the noun: lup (a wolf) -> lupul (the wolf), casa (the house).",
+      "ex": "lupul / casa",
+      "exPron": "LOO-pool / KA-sa"
+    },
+    {
+      "topic": "Three genders",
+      "detail": "Nouns are masculine, feminine, or neuter. Neuter acts masculine in the singular and feminine in the plural.",
+      "ex": "un scaun / două scaune",
+      "exPron": "oon SKA-oon / DOH-uh SKA-oo-neh"
+    },
+    {
+      "topic": "Adjectives agree and usually follow",
+      "detail": "Adjectives come AFTER the noun and change for gender and number.",
+      "ex": "o casă mare",
+      "exPron": "o KA-suh MA-reh"
+    },
+    {
+      "topic": "Verbs conjugate by person",
+      "detail": "Verbs change ending for each person, so the pronoun is often dropped: (eu) vorbesc, (tu) vorbești.",
+      "ex": "vorbesc",
+      "exPron": "vor-BESK"
+    },
+    {
+      "topic": "Formal vs informal 'you'",
+      "detail": "Use 'tu' with friends and family; use 'dumneavoastră' (with plural verb) to be polite with strangers and elders.",
+      "ex": "Ce faceți?",
+      "exPron": "cheh FA-chets"
+    },
+    {
+      "topic": "Cases",
+      "detail": "Nouns have cases: nominative/accusative share a form, dative/genitive share another (often shown by the article).",
+      "ex": "unei fete",
+      "exPron": "OO-ney FEH-teh"
+    },
+    {
+      "topic": "Questions by intonation",
+      "detail": "Yes/no questions keep the same word order as statements — just raise your intonation at the end.",
+      "ex": "Vii?",
+      "exPron": "vee"
+    },
+    {
+      "topic": "The 'pe' before objects",
+      "detail": "Definite human direct objects take the marker 'pe': o văd pe Maria (I see Maria).",
+      "ex": "o văd pe Maria",
+      "exPron": "o vuhd peh ma-REE-a"
+    },
+    {
+      "topic": "Future and past made with helpers",
+      "detail": "Future uses 'voi/vei/va' + verb; the common past uses 'am/ai/a' + participle.",
+      "ex": "am mâncat",
+      "exPron": "am muhn-KAT"
+    }
+  ],
+  "expressions": [
+    {
+      "en": "Of course!",
+      "t": "Sigur!",
+      "pron": "SEE-goor",
+      "st": "verified"
+    },
+    {
+      "en": "Really?",
+      "t": "Serios?",
+      "pron": "seh-ree-OS",
+      "st": "verified"
+    },
+    {
+      "en": "Me too",
+      "t": "Și eu",
+      "pron": "shee YEH-oo",
+      "st": "verified"
+    },
+    {
+      "en": "I agree",
+      "t": "Sunt de acord",
+      "pron": "soont deh a-KORD",
+      "st": "verified"
+    },
+    {
+      "en": "I don't know",
+      "t": "Nu știu",
+      "pron": "noo SHTEE-oo",
+      "st": "verified"
+    },
+    {
+      "en": "I think so",
+      "t": "Cred că da",
+      "pron": "kred kuh da",
+      "st": "verified"
+    },
+    {
+      "en": "It depends",
+      "t": "Depinde",
+      "pron": "deh-PEEN-deh",
+      "st": "verified"
+    },
+    {
+      "en": "Roughly / more or less",
+      "t": "Aproximativ",
+      "pron": "a-prok-see-ma-TEEV",
+      "st": "verified"
+    },
+    {
+      "en": "Don't worry",
+      "t": "Nu-ți face griji",
+      "pron": "NOO-tsy FA-cheh GREEZH",
+      "st": "verified"
+    },
+    {
+      "en": "Never mind / it's ok",
+      "t": "Nu contează",
+      "pron": "noo kon-TYA-zuh",
+      "st": "verified"
+    },
+    {
+      "en": "What a shame",
+      "t": "Ce păcat",
+      "pron": "cheh puh-KAT",
+      "st": "verified"
+    },
+    {
+      "en": "Great!",
+      "t": "Grozav!",
+      "pron": "gro-ZAV",
+      "st": "verified"
+    },
+    {
+      "en": "Good luck",
+      "t": "Baftă!",
+      "pron": "BAF-tuh",
+      "st": "verified"
+    },
+    {
+      "en": "Congratulations",
+      "t": "Felicitări",
+      "pron": "feh-lee-chee-TUHR",
+      "st": "verified"
+    },
+    {
+      "en": "Welcome",
+      "t": "Bine ai venit",
+      "pron": "BEE-neh eye veh-NEET",
+      "st": "verified"
+    },
+    {
+      "en": "What's wrong?",
+      "t": "Ce s-a întâmplat?",
+      "pron": "cheh sa uhn-tuhm-PLAT",
+      "st": "verified"
+    },
+    {
+      "en": "Maybe",
+      "t": "Poate",
+      "pron": "PWA-teh",
+      "st": "verified"
+    },
+    {
+      "en": "OK / Alright",
+      "t": "Bine",
+      "pron": "BEE-neh",
+      "st": "verified"
+    },
+    {
+      "en": "Let's go!",
+      "t": "Hai să mergem!",
+      "pron": "hi suh MER-jem",
+      "st": "verified"
+    },
+    {
+      "en": "Hurry up!",
+      "t": "Grăbește-te!",
+      "pron": "gruh-BESH-teh-teh",
+      "st": "verified"
+    },
+    {
+      "en": "Calm down",
+      "t": "Calmează-te",
+      "pron": "kal-MYA-zuh-teh",
+      "st": "verified"
+    },
+    {
+      "en": "No problem",
+      "t": "Nicio problemă",
+      "pron": "NEE-cho pro-BLEH-muh",
+      "st": "verified"
+    },
+    {
+      "en": "Thank you",
+      "t": "Mulțumesc",
+      "pron": "mool-tsoo-MESK",
+      "st": "verified"
+    },
+    {
+      "en": "You're welcome",
+      "t": "Cu plăcere",
+      "pron": "koo pluh-CHEH-reh",
+      "st": "verified"
+    },
+    {
+      "en": "Sorry / excuse me",
+      "t": "Scuzați-mă",
+      "pron": "skoo-ZATS-muh",
+      "st": "verified"
+    },
+    {
+      "en": "Oh my God!",
+      "t": "Doamne!",
+      "pron": "DWAM-neh",
+      "st": "verified"
+    },
+    {
+      "en": "Take it easy / no stress",
+      "t": "Stai liniștit",
+      "pron": "sty lee-neesh-TEET",
+      "st": "verified"
+    },
+    {
+      "en": "Are you crazy?",
+      "t": "Ești nebun?",
+      "pron": "yesht neh-BOON",
+      "st": "verified"
+    },
+    {
+      "en": "What's up?",
+      "t": "Ce faci?",
+      "pron": "cheh FACH",
+      "st": "verified"
+    },
+    {
+      "en": "Loads of fun / great time",
+      "t": "Super distracție",
+      "pron": "SOO-per dees-TRAK-tsee-eh",
+      "st": "verified"
+    }
+  ],
+  "questions": [
+    {
+      "en": "How much is it?",
+      "t": "Cât costă?",
+      "pron": "kuht KOS-tuh",
+      "st": "verified"
+    },
+    {
+      "en": "Where is the bathroom?",
+      "t": "Unde e toaleta?",
+      "pron": "OON-deh yeh twa-LEH-ta",
+      "st": "verified"
+    },
+    {
+      "en": "Where is...?",
+      "t": "Unde e...?",
+      "pron": "OON-deh yeh",
+      "st": "verified"
+    },
+    {
+      "en": "Do you have...?",
+      "t": "Aveți...?",
+      "pron": "a-VETS",
+      "st": "verified"
+    },
+    {
+      "en": "What is this?",
+      "t": "Ce e asta?",
+      "pron": "cheh yeh AS-ta",
+      "st": "verified"
+    },
+    {
+      "en": "What time is it?",
+      "t": "Cât e ceasul?",
+      "pron": "kuht yeh CHYA-sool",
+      "st": "verified"
+    },
+    {
+      "en": "How do I get to...?",
+      "t": "Cum ajung la...?",
+      "pron": "koom a-ZHOONG la",
+      "st": "verified"
+    },
+    {
+      "en": "Is it far?",
+      "t": "E departe?",
+      "pron": "yeh deh-PAR-teh",
+      "st": "verified"
+    },
+    {
+      "en": "Can you help me?",
+      "t": "Mă puteți ajuta?",
+      "pron": "muh poo-TETS a-zhoo-TA",
+      "st": "verified"
+    },
+    {
+      "en": "Do you speak English?",
+      "t": "Vorbiți engleză?",
+      "pron": "vor-BEETS en-GLEH-zuh",
+      "st": "verified"
+    },
+    {
+      "en": "Where can I get a taxi?",
+      "t": "De unde pot lua un taxi?",
+      "pron": "deh OON-deh pot lwa oon TAK-see",
+      "st": "verified"
+    },
+    {
+      "en": "The bill, please?",
+      "t": "Nota, vă rog",
+      "pron": "NO-ta vuh rog",
+      "st": "verified"
+    },
+    {
+      "en": "Can I pay by card?",
+      "t": "Pot plăti cu cardul?",
+      "pron": "pot pluh-TEE koo KAR-dool",
+      "st": "verified"
+    },
+    {
+      "en": "Is there wifi?",
+      "t": "Există wifi?",
+      "pron": "eg-ZEES-tuh WY-fy",
+      "st": "verified"
+    },
+    {
+      "en": "What's your name?",
+      "t": "Cum vă numiți?",
+      "pron": "koom vuh noo-MEETS",
+      "st": "verified"
+    },
+    {
+      "en": "How much per night?",
+      "t": "Cât costă pe noapte?",
+      "pron": "kuht KOS-tuh peh NWAP-teh",
+      "st": "verified"
+    },
+    {
+      "en": "Where is the bus station?",
+      "t": "Unde e stația de autobuz?",
+      "pron": "OON-deh yeh STA-tsee-a deh ow-to-BOOZ",
+      "st": "verified"
+    },
+    {
+      "en": "Can you take a photo?",
+      "t": "Puteți face o poză?",
+      "pron": "poo-TETS FA-cheh o PO-zuh",
+      "st": "verified"
+    },
+    {
+      "en": "What do you recommend?",
+      "t": "Ce recomandați?",
+      "pron": "cheh reh-ko-man-DATS",
+      "st": "verified"
+    },
+    {
+      "en": "I would like...",
+      "t": "Aș dori...",
+      "pron": "ash do-REE",
+      "st": "verified"
+    }
+  ]
+}

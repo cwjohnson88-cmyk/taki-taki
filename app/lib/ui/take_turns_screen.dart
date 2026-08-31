@@ -72,12 +72,22 @@ class _TakeTurnsScreenState extends State<TakeTurnsScreen> {
   void initState() {
     super.initState();
     _typeFocus.addListener(_onFocusChange);
+    // The TurnMachine is app-scoped and outlives this screen, so its transcript
+    // carries over from previous visits (and previous LANGUAGE PAIRS). "Save
+    // transcript" then silently saved an unrelated older conversation — start
+    // each visit clean.
+    machine.clearHistory();
     WidgetsBinding.instance.addPostFrameCallback((_) => machine.prepareSession());
   }
 
   @override
   void dispose() {
     _previewTimer?.cancel();
+    // CANCEL THE LIVE TURN. The machine is app-scoped, so without this a turn
+    // that was capturing when the user pressed Back kept the mic open on the
+    // home hub — with no recording indicator visible (a compliance violation)
+    // — and then spoke the translation aloud on whatever screen they'd moved to.
+    machine.cancel();
     _typeFocus.removeListener(_onFocusChange);
     _typeFocus.dispose();
     _typeCtl.dispose();
@@ -155,7 +165,13 @@ class _TakeTurnsScreenState extends State<TakeTurnsScreen> {
         _livePreview = '';
       });
     }
-    _commitText(lang, text);
+    // Only commit (which re-translates AND speaks the turn) if the user actually
+    // CHANGED the text. Opening a box and closing it again — e.g. clicking the
+    // card, then clicking off it — must not re-submit and re-speak the existing
+    // line. That was the "click the field again and it plays" bug.
+    if (text.trim() != _loadedText.trim()) {
+      _commitText(lang, text);
+    }
   }
 
   Future<void> _commitText(String lang, String text) async {
@@ -283,6 +299,7 @@ class _TakeTurnsScreenState extends State<TakeTurnsScreen> {
 
         return TakiFrame(
           color: _c,
+          wide: true,
           title: tr('fn_quickchat'),
           trailing: _GuestGender(machine: machine),
           // Don't shrink the boxes when the keyboard opens — they keep their

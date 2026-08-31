@@ -6,11 +6,14 @@
 /// Design source of truth: design_handoff_taki_taki/README.md.
 library;
 
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../i18n/i18n.dart';
 import '../languages.dart';
+import '../settings_access.dart';
+import '../entitlements/entitlements.dart';
 import '../taki.dart';
 
 /// A function screen scaffold: a colored header band (the function color) with a
@@ -29,6 +32,9 @@ class TakiFrame extends StatelessWidget {
     this.headerColor,
     this.neutral = false,
     this.resizeToAvoidBottomInset = true,
+    this.wide = false,
+    this.settingsAction = true,
+    this.recording = false,
   });
 
   final Color color;
@@ -42,10 +48,51 @@ class TakiFrame extends StatelessWidget {
   /// Settings uses a plain surface header (not a function color).
   final bool neutral;
 
+  /// Show a Settings gear at the top-right of every screen so it's reachable
+  /// from anywhere — including while a Phone Link / Seminar connection is live
+  /// (opening Settings keeps this screen mounted underneath). The Settings
+  /// screen itself sets this false.
+  final bool settingsAction;
+
   /// False for screens that manage their own keyboard-avoidance (e.g. Quick
   /// Chat keeps its meta cards a fixed size and reorders instead of letting
   /// the whole body compress when the keyboard opens).
   final bool resizeToAvoidBottomInset;
+
+  /// True for multi-panel screens that fill the desktop width themselves (Quick
+  /// Chat, Phone Link, Seminar). Everything else is capped to a tidy centered
+  /// column on desktop so form/list content isn't stretched edge-to-edge.
+  final bool wide;
+
+  /// True while THIS screen is capturing the microphone. Renders the shared
+  /// pulsing [RecordingPill] directly under the header.
+  ///
+  /// The recording indicator is a compliance requirement (CLAUDE.md: "must be
+  /// visible whenever the mic is capturing — not optional, not cosmetic"), and
+  /// three screens were shipping without one because each screen had to
+  /// remember to add its own. Putting it on the frame makes it the default for
+  /// every current and future screen; pass `recording: <your mic flag>`.
+  final bool recording;
+
+  /// Cap body width on any WIDE viewport — desktop, laptop, or a tablet held in
+  /// landscape — so single-column form/list content reads as a tidy centered
+  /// column instead of stretching edge-to-edge. Size-based (not platform-based)
+  /// so tablets get the same polish as desktop; phones (narrow) are untouched,
+  /// and `wide` screens that manage their own multi-panel layout opt out.
+  Widget _capBody(Widget b) {
+    if (wide) return b;
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        if (constraints.maxWidth <= 800) return b;
+        return Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 760),
+            child: b,
+          ),
+        );
+      },
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -107,13 +154,30 @@ class TakiFrame extends StatelessWidget {
                                 onBack ?? () => Navigator.of(context).maybePop(),
                           ),
                         ),
-                        if (trailing != null)
+                        if (trailing != null ||
+                            (settingsAction && SettingsAccess.available))
                           Align(
                             alignment: AlignmentDirectional.centerEnd,
                             child: Padding(
                               padding:
                                   const EdgeInsetsDirectional.only(end: 10),
-                              child: trailing,
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  if (trailing != null) trailing!,
+                                  if (settingsAction &&
+                                      SettingsAccess.available) ...[
+                                    if (trailing != null)
+                                      const SizedBox(width: 2),
+                                    _RoundIconButton(
+                                      icon: Icons.settings_rounded,
+                                      color: onBand,
+                                      onTap: () =>
+                                          SettingsAccess.open(context),
+                                    ),
+                                  ],
+                                ],
+                              ),
                             ),
                           ),
                       ],
@@ -133,10 +197,17 @@ class TakiFrame extends StatelessWidget {
                 ],
               ),
             ),
+            // Mic-live indicator, directly under the header so it's visible on
+            // every screen that captures audio (compliance — see [recording]).
+            if (recording)
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: const RecordingPill(),
+              ),
             // bottom: true clears the on-screen nav bar / gesture inset so
             // fixed bottom buttons (talk buttons, save bars, etc.) never sit
             // flush against or under it.
-            Expanded(child: SafeArea(top: false, child: body)),
+            Expanded(child: SafeArea(top: false, child: _capBody(body))),
           ],
         ),
       ),
@@ -739,7 +810,13 @@ Future<String?> takiLanguageSheet(
   Color accent = T.indigo,
   Iterable<String>? only,
   List<MapEntry<String, String>> extraTop = const <MapEntry<String, String>>[],
+  Entitlements? entitlements,
 }) {
+  // Languages the user does not own are shown but INERT — greyed, no tap, no
+  // ripple. Deliberately still listed: seeing the full list is what tells a
+  // traveller the app covers their destination. Hiding them would make the app
+  // look like it only supports three languages.
+  final Entitlements ent = entitlements ?? const Entitlements.everything();
   final List<AppLanguage> langs = kSupportedLanguages
       .where((l) => only == null || only.contains(l.code))
       .toList()
@@ -755,6 +832,23 @@ Future<String?> takiLanguageSheet(
       borderRadius: BorderRadius.vertical(top: Radius.circular(T.rSheet)),
     ),
     builder: (BuildContext ctx) {
+      // Search state lives here so the sheet can filter without a full widget.
+      // 37 languages in one alphabetical scroll was the app's most-used control
+      // and had no way to jump to one.
+      String query = '';
+      return StatefulBuilder(builder: (BuildContext ctx, StateSetter setSheet) {
+      final String q = query.trim().toLowerCase();
+      // Match the localized name, the native name, AND the code — so a Thai
+      // speaker can type "ไทย", an English speaker "thai", either "th".
+      final List<AppLanguage> shown = q.isEmpty
+          ? langs
+          : langs
+              .where((l) =>
+                  languageLabel(l.code).toLowerCase().contains(q) ||
+                  l.nativeName.toLowerCase().contains(q) ||
+                  l.name.toLowerCase().contains(q) ||
+                  l.code.toLowerCase().startsWith(q))
+              .toList();
       return SafeArea(
         top: false,
         child: ConstrainedBox(
@@ -789,13 +883,51 @@ Future<String?> takiLanguageSheet(
                   ],
                 ),
               ),
+              // Search — only worth the space once the list is long enough to
+              // scroll. Hidden for short filtered pickers (e.g. `only:` lists).
+              if (langs.length > 8)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+                  child: TextField(
+                    autofocus: false,
+                    textInputAction: TextInputAction.search,
+                    onChanged: (String v) => setSheet(() => query = v),
+                    style: TextStyle(color: T.text, fontSize: 15),
+                    decoration: InputDecoration(
+                      isDense: true,
+                      hintText: tr('picker_search'),
+                      hintStyle: TextStyle(color: T.subtext, fontSize: 15),
+                      prefixIcon:
+                          Icon(Icons.search_rounded, color: T.subtext, size: 20),
+                      filled: true,
+                      fillColor: T.bg,
+                      contentPadding:
+                          const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
+                      enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(T.rCard),
+                        borderSide: BorderSide(color: T.border),
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(T.rCard),
+                        borderSide: BorderSide(color: accent, width: 1.5),
+                      ),
+                    ),
+                  ),
+                ),
+              if (shown.isEmpty && q.isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 18, 20, 26),
+                  child: Text(tr('picker_noMatch'),
+                      style: TextStyle(color: T.subtext, fontSize: 14)),
+                ),
               Flexible(
                 child: ListView.separated(
                   padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
-                  itemCount: extraTop.length + langs.length,
+                  itemCount: (q.isEmpty ? extraTop.length : 0) + shown.length,
                   separatorBuilder: (_, __) => const SizedBox(height: 6),
                   itemBuilder: (BuildContext c, int i) {
-                    if (i < extraTop.length) {
+                    final int nTop = q.isEmpty ? extraTop.length : 0;
+                    if (i < nTop) {
                       final MapEntry<String, String> e = extraTop[i];
                       final bool on = e.key == current;
                       return Material(
@@ -833,14 +965,19 @@ Future<String?> takiLanguageSheet(
                         ),
                       );
                     }
-                    final AppLanguage l = langs[i - extraTop.length];
+                    final AppLanguage l = shown[i - nTop];
                     final bool on = l.code == current;
+                    final bool locked = !ent.owns(l.code);
                     return Material(
-                      color: on ? accent.withValues(alpha: 0.10) : T.surface,
+                      color: locked
+                          ? T.surface
+                          : (on ? accent.withValues(alpha: 0.10) : T.surface),
                       borderRadius: BorderRadius.circular(T.rCard),
                       clipBehavior: Clip.antiAlias,
                       child: InkWell(
-                        onTap: () => Navigator.pop(ctx, l.code),
+                        // null onTap = no ripple and no selection, so a locked
+                        // row cannot be chosen even by a double-tap race.
+                        onTap: locked ? null : () => Navigator.pop(ctx, l.code),
                         child: Container(
                           padding: const EdgeInsets.symmetric(
                               horizontal: 16, vertical: 14),
@@ -862,17 +999,25 @@ Future<String?> takiLanguageSheet(
                                             fontFamily: 'Sora',
                                             fontSize: 16,
                                             fontWeight: FontWeight.w700,
-                                            color: T.text)),
+                                            color: locked
+                                                ? T.subtext.withValues(alpha: .45)
+                                                : T.text)),
                                     if (l.nativeName != languageLabel(l.code))
                                       Text(l.nativeName,
                                           style: TextStyle(
                                               fontFamily: 'Manrope',
                                               fontSize: 13,
-                                              color: T.subtext)),
+                                              color: locked
+                                                  ? T.subtext.withValues(alpha: .35)
+                                                  : T.subtext)),
                                   ],
                                 ),
                               ),
-                              if (on)
+                              if (locked)
+                                Icon(Icons.lock_outline_rounded,
+                                    color: T.subtext.withValues(alpha: .45),
+                                    size: 20)
+                              else if (on)
                                 Icon(Icons.check_circle_rounded,
                                     color: accent, size: 24),
                             ],
@@ -887,6 +1032,76 @@ Future<String?> takiLanguageSheet(
           ),
         ),
       );
+      });
     },
   );
+}
+
+/// Ask the user for the 4-digit pairing code shown on [hostName]'s screen.
+///
+/// Returns the code, or null if they cancelled (in which case the caller must
+/// NOT connect — joining and being silently refused is worse than not trying).
+/// Shared by Phone Link and Seminar so the flow is identical in both.
+Future<String?> askPairingCode(
+    BuildContext context, String hostName, Color accent) async {
+  final TextEditingController ctl = TextEditingController();
+  final String? code = await showDialog<String>(
+    context: context,
+    builder: (BuildContext ctx) => AlertDialog(
+      backgroundColor: T.surface,
+      title: Text(tr('pl_enterCodeTitle'),
+          style: TextStyle(color: T.text, fontWeight: FontWeight.w800)),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(trv('pl_enterCodeBody', <String, String>{'name': hostName}),
+              style: TextStyle(color: T.subtext, height: 1.4)),
+          const SizedBox(height: 14),
+          TextField(
+            controller: ctl,
+            autofocus: true,
+            keyboardType: TextInputType.number,
+            maxLength: 4,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+                color: T.text,
+                fontSize: 30,
+                fontWeight: FontWeight.w800,
+                letterSpacing: 8),
+            decoration: InputDecoration(
+              counterText: '',
+              hintText: '0000',
+              hintStyle: TextStyle(color: T.border, letterSpacing: 8),
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(T.rCard),
+                borderSide: BorderSide(color: T.border),
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(T.rCard),
+                borderSide: BorderSide(color: accent, width: 2),
+              ),
+            ),
+            // Enter submits, so the whole flow is type-four-digits-and-go.
+            onSubmitted: (String v) =>
+                Navigator.pop(ctx, v.trim().length == 4 ? v.trim() : null),
+          ),
+        ],
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(ctx),
+          child: Text(tr('cancel'), style: TextStyle(color: T.subtext)),
+        ),
+        TextButton(
+          onPressed: () => Navigator.pop(
+              ctx, ctl.text.trim().length == 4 ? ctl.text.trim() : null),
+          child: Text(tr('pl_connect'),
+              style: TextStyle(color: T.fg(accent), fontWeight: FontWeight.w800)),
+        ),
+      ],
+    ),
+  );
+  ctl.dispose();
+  return code;
 }

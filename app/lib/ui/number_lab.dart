@@ -10,6 +10,7 @@ library;
 import 'dart:async';
 import 'dart:convert';
 
+import '../pipeline/adapters/gemini_models.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
@@ -149,7 +150,7 @@ class _NumberLabState extends State<NumberLab> {
       final http.Response r = await sharedHttp
           .post(
             Uri.parse(
-                'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=$key'),
+                'https://generativelanguage.googleapis.com/v1beta/models/${GeminiModels.current}:generateContent?key=$key'),
             headers: <String, String>{'Content-Type': 'application/json'},
             body: jsonEncode(<String, dynamic>{
               'contents': <dynamic>[
